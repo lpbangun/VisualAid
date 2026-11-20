@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "id": "compost",
+  "title": "Measure the mixture",
+  "objective": "adjust-volume",
+  "mixtureUnit": "L",
+  "coverUnit": "cm",
+  "greens": 2,
+  "browns": 3,
+  "coverDepth": 2
+}

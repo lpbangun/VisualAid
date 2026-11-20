@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "id": "caption",
+  "title": "One scene, two captions",
+  "objective": "compare-legibility",
+  "caption": "The trail bends toward the ridge.",
+  "captionB": "The trail runs beside the river."
+}

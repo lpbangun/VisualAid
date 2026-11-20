@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "id": "stripe",
+  "title": "Which token crosses?",
+  "objective": "trace-crossing",
+  "before": {
+    "striped": "outside",
+    "plain": "outside"
+  },
+  "after": {
+    "striped": "inside",
+    "plain": "outside"
+  }
+}

@@ -1,0 +1,150 @@
+$ node --version
+v26.8.2
+
+$ node src/cli.mjs validate examples/compost.json
+{
+  "validation": "valid"
+}
+
+$ node src/cli.mjs route examples/photo.json
+{
+  "validation": "valid",
+  "route": "sourced",
+  "reason": "The learner must inspect a real view; a generated substitute would change the task."
+}
+
+$ node src/cli.mjs admit fixtures/earthrise.json fixtures/earthrise.jpg
+{
+  "status": "admitted",
+  "provenance": {
+    "version": 1,
+    "id": "earthrise",
+    "identity": "Earthrise, Apollo 8 frame AS08-14-2383, reoriented view",
+    "identityEvidence": "The English description of the pinned Commons revision names Apollo 8, Bill Anders, December 24, 1968 and NASA image number AS08-14-2383. The file records a processed view and links the uncalibrated source photograph separately.",
+    "creator": "Bill Anders / NASA",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?title=File:NASA-Apollo8-Dec24-Earthrise.jpg&oldid=1301252720",
+    "bytesUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg",
+    "attribution": "Earthrise (AS08-14-2383) · Bill Anders / NASA · 24 December 1968 · via Wikimedia Commons",
+    "mime": "image/jpeg",
+    "sha256": "24fd2a4f833534ca6741ed96d03b028ac1d8fda2cd129ded4d208535f541d4da",
+    "displayRights": {
+      "basis": "PD-USGov-NASA",
+      "evidenceUrl": "https://commons.wikimedia.org/w/index.php?title=File:NASA-Apollo8-Dec24-Earthrise.jpg&oldid=1301252720#Licensing",
+      "evidence": "The file page uses the NASA public-domain notice: ‘This file is in the public domain in the United States because it was solely created by NASA.’ The listed author and Apollo 8 frame number match the file description. No endorsement, worldwide rights, or AI-use permission is asserted.",
+      "checkedOn": "2026-11-20",
+      "label": "U.S. public domain (NASA government work)"
+    },
+    "aiUse": "not-assessed"
+  },
+  "artifact": {
+    "mime": "image/jpeg",
+    "width": 2400,
+    "height": 2400,
+    "byteLength": 311263,
+    "sha256": "24fd2a4f833534ca6741ed96d03b028ac1d8fda2cd129ded4d208535f541d4da"
+  }
+}
+
+$ node src/cli.mjs validate examples/bad/wrong-relationship.json
+{
+  "validation": "invalid",
+  "issue": "Both must start outside; only the striped token enters."
+}
+exit=2
+
+$ node src/cli.mjs validate examples/bad/changed-comparison.json
+{
+  "validation": "invalid",
+  "issue": "Unexpected or missing fields for this objective."
+}
+exit=2
+
+$ node src/cli.mjs validate examples/bad/bad-units.json
+{
+  "validation": "invalid",
+  "issue": "Mixture uses L; cover depth uses cm, not a volume."
+}
+exit=2
+
+$ node src/cli.mjs validate examples/bad/markup.json
+{
+  "validation": "invalid",
+  "issue": "Supply a plain-text rule."
+}
+exit=2
+
+$ node src/cli.mjs validate examples/bad/unsupported-version.json
+{
+  "validation": "unsupported",
+  "issue": "Only spec version 1 is supported."
+}
+exit=2
+
+$ node src/cli.mjs validate examples/bad/documentary-scene.json
+{
+  "validation": "invalid",
+  "issue": "Only registered fictional illustrations are eligible; not documentary or high-stakes evidence."
+}
+exit=2
+
+$ node src/cli.mjs render examples/scene.json .card/cli-check/disabled
+{
+  "version": 1,
+  "validation": "valid",
+  "route": "generated",
+  "reason": "Composition and visual depth contribute to this fictional scene; it is not evidence.",
+  "review": "not-applicable",
+  "id": "scene",
+  "media": {
+    "status": "disabled",
+    "called": false,
+    "review": "not-applicable",
+    "route": "disabled",
+    "sceneId": "hill-observatory",
+    "capability": "not-checked"
+  }
+}
+
+$ node src/cli.mjs render examples/scene.json .card/cli-check/simulated --simulate
+{
+  "version": 1,
+  "validation": "valid",
+  "route": "generated",
+  "reason": "Composition and visual depth contribute to this fictional scene; it is not evidence.",
+  "review": "unreviewed",
+  "id": "scene",
+  "media": {
+    "status": "ingested",
+    "called": true,
+    "provenance": {
+      "route": "simulated",
+      "sceneId": "hill-observatory",
+      "capability": "verified",
+      "adapterId": "offline-fixture",
+      "simulation": true,
+      "authorization": "granted"
+    },
+    "response": {
+      "requestId": "local-fixture-v1",
+      "model": "none: hand-authored artwork"
+    },
+    "usage": {
+      "imageCount": 1
+    },
+    "review": "unreviewed",
+    "artifact": {
+      "mime": "image/png",
+      "width": 960,
+      "height": 540,
+      "byteLength": 72728,
+      "sha256": "028d55b2237ea05ca059f2b1f9cc861c5e49143c209a5de2619cdde74e0e384a"
+    }
+  },
+  "reviewKey": "276d142ab61eadf485b90cf1bc65233df12ab6d08c63877d42eb4838253485cc"
+}
+
+$ cmp fixtures/earthrise.jpg preview/photo-24fd2a4f8335.jpg
+exit=0
+
+$ cmp fixtures/observatory.png preview/scene-028d55b2237e.png
+exit=0

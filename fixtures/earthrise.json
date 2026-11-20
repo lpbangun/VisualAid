@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "earthrise",
+  "identity": "Earthrise, Apollo 8 frame AS08-14-2383, reoriented view",
+  "identityEvidence": "The English description of the pinned Commons revision names Apollo 8, Bill Anders, December 24, 1968 and NASA image number AS08-14-2383. The file records a processed view and links the uncalibrated source photograph separately.",
+  "creator": "Bill Anders / NASA",
+  "sourceUrl": "https://commons.wikimedia.org/w/index.php?title=File:NASA-Apollo8-Dec24-Earthrise.jpg&oldid=1301252720",
+  "bytesUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg",
+  "attribution": "Earthrise (AS08-14-2383) · Bill Anders / NASA · 24 December 1968 · via Wikimedia Commons",
+  "mime": "image/jpeg",
+  "sha256": "24fd2a4f833534ca6741ed96d03b028ac1d8fda2cd129ded4d208535f541d4da",
+  "displayRights": {
+    "basis": "PD-USGov-NASA",
+    "evidenceUrl": "https://commons.wikimedia.org/w/index.php?title=File:NASA-Apollo8-Dec24-Earthrise.jpg&oldid=1301252720#Licensing",
+    "evidence": "The file page uses the NASA public-domain notice: ‘This file is in the public domain in the United States because it was solely created by NASA.’ The listed author and Apollo 8 frame number match the file description. No endorsement, worldwide rights, or AI-use permission is asserted.",
+    "checkedOn": "2026-11-20"
+  },
+  "aiUse": "not-assessed"
+}

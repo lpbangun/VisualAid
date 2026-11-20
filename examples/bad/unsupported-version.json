@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "id": "rule",
+  "title": "A rule in words",
+  "objective": "state-a-rule",
+  "rule": "Return borrowed scissors to the labeled drawer when you finish."
+}

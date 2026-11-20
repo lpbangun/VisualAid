@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "chart",
+  "title": "Books by shelf",
+  "objective": "compare-counts",
+  "unit": "books",
+  "rows": [
+    {
+      "label": "Top",
+      "value": 6
+    },
+    {
+      "label": "Middle",
+      "value": 10
+    },
+    {
+      "label": "Bottom",
+      "value": 4
+    }
+  ]
+}

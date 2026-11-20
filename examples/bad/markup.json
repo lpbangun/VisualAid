@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "id": "rule",
+  "title": "A rule in words",
+  "objective": "state-a-rule",
+  "rule": "<img src=x onerror=alert(1)>"
+}

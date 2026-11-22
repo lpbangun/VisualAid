@@ -1,4 +1,4 @@
-import { copyJSON, readIntent, requireThat, sourceReady } from './schema.mjs';
+import { copyJSON, readIntent, requireThat, sourceReady, unverifiedSourceIds } from './schema.mjs';
 import { exact, isId, isText, reviewKey } from '../spec.mjs';
 import { admitSource } from '../media.mjs';
 import { dispatchScene } from '../generate.mjs';
@@ -54,17 +54,39 @@ function select(i) {
   }
 }
 
+// The legacy assertion keeps its original routing, not an inferred assistance level.
+const independentObservation = e => e.kind === 'observed' && e.conditions.help === 'none' && e.conditions.outcome === 'correct';
+const taskFirst = e => e.kind === 'demonstrated' || independentObservation(e);
+
 function recommendation(i, type, hasHint) {
-  const prior = i.evidence.kind === 'demonstrated';
   const prediction = i.constraints.reveal === 'prediction-or-skip';
   const suggestedWhen = type === 'statement' ? 'when-needed' : prediction ? 'before-explanation' : 'at-point-of-use';
-  const scaffold = type === 'statement' || !hasHint ? 'none' : prior ? 'optional-on-demand' : 'offer-before-task';
-  const basis = prior ? 'The host reports a relevant prior demonstration on another example.'
-    : 'Task-specific evidence is unknown, not evidence of low skill.';
+  const scaffold = !hasHint ? 'none' : taskFirst(i.evidence) ? 'optional-on-demand' : 'offer-before-task';
+  const e = i.evidence;
+  let basis = 'Task-specific evidence is unknown, not evidence of low skill.';
+  if (e.kind === 'demonstrated') basis = 'The host reports a relevant prior demonstration on another example; attempt conditions were not supplied.';
+  if (e.kind === 'observed') {
+    basis = independentObservation(e) ? 'The host observed a correct attempt without help on another example.'
+      : e.conditions.help === 'full-solution-shown' ? 'The solution was shown on the prior attempt; independent demonstration remains unknown.'
+      : 'The host observed a prior attempt, but independent demonstration remains unknown.';
+  }
+  if (i.selfReport) basis += ' Self-report is learner-reported experience, not observed evidence.';
   const support = scaffold === 'offer-before-task' ? ' Offer the available hint without requiring it.'
     : scaffold === 'optional-on-demand' ? ' Start with the task and keep the hint optional.' : '';
   return { suggestedWhen, scaffold, uncertainty: 'provisional', basis: basis + support,
-  limits: 'The host decides when to insert or omit this aid. Use, skipping, choice and support clicks are not mastery evidence.' };
+    limits: 'The host decides when to insert or omit this aid. Use, skipping, choice and support clicks are not mastery evidence.' };
+}
+
+function hintDecisions(i, rows, exclusion) {
+  const offered = rows.flat().find(b => b.type === 'hint')?.fact;
+  const hints = i.facts.filter(f => f.kind === 'hint').map(f => {
+    const fact = f.id;
+    const sourceIds = unverifiedSourceIds(i, f);
+    if (sourceIds.length) return { fact, status: 'withheld', reason: 'unverified-source', sourceIds };
+    if (fact === offered) return { fact, status: 'offered' };
+    return { fact, status: 'excluded', reason: exclusion };
+  });
+  return { hints };
 }
 
 function layoutFor(i, { type, f }, proposed) {
@@ -73,7 +95,7 @@ function layoutFor(i, { type, f }, proposed) {
   const predictions = prediction ? [[block('prediction', f.id)]] : [];
   const hint = type === 'statement' ? null : i.facts.find(h => h.kind === 'hint' && sourceReady(i, h));
   const supports = hint ? [[block('hint', hint.id)]] : [];
-  const recommended = i.evidence.kind === 'unknown' ? [...supports, [primary], ...predictions] : [[primary], ...predictions, ...supports];
+  const recommended = taskFirst(i.evidence) ? [[primary], ...predictions, ...supports] : [...supports, [primary], ...predictions];
   if (proposed === undefined) return recommended;
   const layout = copyJSON(proposed);
   requireThat(exact(layout, ['version', 'rows']) && layout.version === version, 'Expected a declarative layout v1.');
@@ -148,15 +170,18 @@ export async function composeAid(input, { layout, host } = {}) {
   if (!checked.valid) return refuse('invalid', checked.issue);
   const i = checked.intent;
   const plan = select(i);
-  const base = { intentId: i.id, objective: i.lesson.objective, evidence: i.evidence, validation: 'mechanically-checked' };
-  if (!plan.type) return refuse('no-fit', plan.reason, base);
+  const base = { intentId: i.id, objective: i.lesson.objective, evidence: i.evidence, validation: 'mechanically-checked',
+    ...(i.selfReport ? { selfReport: i.selfReport } : {}) };
+  const noArtifact = (outcome, reason, extra) => refuse(outcome, reason, { ...base, ...extra,
+    support: hintDecisions(i, [], outcome === 'no-fit' ? 'no-aid' : 'layout-rejected') });
+  if (!plan.type) return noArtifact('no-fit', plan.reason);
   let rows;
   try { rows = layoutFor(i, plan, layout); }
-  catch (error) { return refuse('invalid', error.message, base); }
+  catch (error) { return noArtifact('invalid', error.message); }
   const { artifact: raster, alt, ...media } = await acquire(i, plan, host) ?? {};
   const hasMedia = !!raster;
   let { type, reason } = plan;
-  if (type === 'photo' && !hasMedia) return refuse('no-fit', media.issue, { ...base, media });
+  if (type === 'photo' && !hasMedia) return noArtifact('no-fit', media.issue, { media });
   if (type === 'illustration' && !hasMedia) {
     type = 'statement';
     rows = [[block(type, plan.f.id)]];
@@ -170,7 +195,9 @@ export async function composeAid(input, { layout, host } = {}) {
   const facts = i.facts.filter(f => rows.flat().some(b => b.fact === f.id));
   const refs = i.sources.filter(s => facts.some(f => f.refs.includes(s.id)));
   const artifact = { version, rows, facts, attemptKey, asset: asset ?? null };
-  const receipt = { ...baseReceipt, ...base, reason, timing: recommendation(i, type, rows.flat().some(b => b.type === 'hint')), refs,
+  const support = hintDecisions(i, rows, type === 'statement' ? 'direct-statement' : 'not-selected');
+  const receipt = { ...baseReceipt, ...base, reason, support, refs,
+    timing: recommendation(i, type, support.hints.some(h => h.status === 'offered')),
     ...(media.status ? { media: { ...media, ...(asset ? { asset } : {}) } } : {}) };
   const result = structuredClone({ version, outcome, artifact, receipt });
   prepared.set(result, { i, artifact, receipt, raster, alt, outcome });

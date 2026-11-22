@@ -57,7 +57,8 @@ for (const { name, category, input, layout, mode, custom } of [...cases, ...extr
   for (const { name, bytes } of rendering?.media ?? []) await emit(`media/${name}`, bytes);
   const lesson = input?.lesson ?? {};
   const title = typeof lesson.title === 'string' ? lesson.title : 'Caller-supplied lesson';
-  const { reason, timing } = result.receipt;
+  const { reason, timing, support } = result.receipt;
+  const withheldHint = support?.hints.some(h => h.reason === 'unverified-source');
   const status = outcomeLabel[result.outcome];
   const system = result.receipt.media;
   listing.push({ name, category, title, status });
@@ -67,6 +68,7 @@ ${typeof lesson.objective === 'string' ? `<div class="objective"><strong>Learnin
 ${rendering ? `<details class="host-slot"><summary>Open optional lesson aid</summary><div class="slot-body"><h2>Lesson aid</h2>${rendering.html}</div></details>` : `<div class="empty"><h2>${status}</h2><p>${esc(reason)}</p><p>Continue with the original lesson. Nothing has been inserted.</p></div>`}
 <aside class="decision"><h2>Why this route?</h2><p><strong>${status}.</strong> ${esc(reason)}</p>${system ? `<p>Media: <b>${esc(system.status)}</b>${'called' in system ? ` · adapter called: <b>${system.called ? 'yes' : 'no'}</b>` : ''}.</p>` : ''}
 ${timing ? `<p><strong>Suggested timing, not a requirement:</strong> ${esc(timingText[timing.suggestedWhen])} ${esc(timing.basis)}</p>` : ''}
+${withheldHint ? '<p><strong>Hint withheld:</strong> An optional hint has an unverified source. The host can check the source before offering it.</p>' : ''}
 <details><summary>Inspect the host input and result</summary><ul><li><a href="${name}.input.json">Lesson intent${layout ? ' and declarative layout' : ''}</a></li><li><a href="${name}.result.json">Typed artifact and decision receipt</a></li></ul></details></aside></article>`));
   await emit(`${name}.input.json`, json({ input, ...(layout ? { layout } : {}) }));
   await emit(`${name}.result.json`, json(result));

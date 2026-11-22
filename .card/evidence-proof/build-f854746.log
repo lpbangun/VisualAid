@@ -1,0 +1,34 @@
+npm notice
+npm notice 📦  @visualaid/core@1.0.0
+npm notice Tarball Contents
+npm notice 5.1kB INTEGRATION.md
+npm notice 12.5kB LIBRARY.md
+npm notice 10.6kB README.md
+npm notice 5.6kB browser/visualaid.css
+npm notice 4.4kB browser/visualaid.js
+npm notice 707B package.json
+npm notice 4.3kB src/generate.mjs
+npm notice 5.9kB src/library/index.d.mts
+npm notice 13.0kB src/library/index.mjs
+npm notice 8.8kB src/library/schema.mjs
+npm notice 9.3kB src/library/view.mjs
+npm notice 4.8kB src/media.mjs
+npm notice 5.5kB src/spec.mjs
+npm notice 12.8kB src/view.mjs
+npm notice 1.7kB tests/caller-sample.json
+npm notice Tarball Details
+npm notice name: @visualaid/core
+npm notice version: 1.0.0
+npm notice filename: visualaid-core-1.0.0.tgz
+npm notice package size: 37.1 kB
+npm notice unpacked size: 105.0 kB
+npm notice shasum: e218312f437421f3ee1f1f8d28e654c3e09a7658
+npm notice integrity: sha512-FV3vNN3YPY3y9[...]W3OmXO1q1JWzA==
+npm notice total files: 15
+npm notice
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Packaged consumer built 15 offline inspection cases: /home/logani/projects/visualaid-worktrees/reusable-library/.visualaid-build/evidence-baseline-f854746/.visualaid-build/host/site/index.html

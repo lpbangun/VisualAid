@@ -1,0 +1,16 @@
+{
+  "input": {
+    "version": 1, "id": "ice-journey",
+    "lesson": { "id": "ice-lab", "title": "Melting ice", "objective": "Compare ice remaining at two times.", "context": "These are constructed practice values, not measured data." },
+    "task": { "kind": "trend", "fact": "ice-data", "skill": "compare-levels", "prompt": "Compare the ice remaining at the start and end.", "challenge": { "from": "start", "to": "end" } },
+    "facts": [
+      { "id": "ice-data", "kind": "dataset", "refs": ["practice"], "title": "Ice remaining", "domain": { "kind": "numeric", "label": "Time", "unit": "min" }, "measure": { "label": "Ice", "unit": "g" }, "rows": [{ "id": "start", "x": 0, "value": 30 }, { "id": "end", "x": 4, "value": 10 }] },
+      { "id": "method", "kind": "hint", "refs": ["directions"], "text": "Compare the two values in their reading order." }
+    ],
+    "sources": [{ "id": "practice", "citation": "Constructed practice values.", "status": "illustrative" }, { "id": "directions", "citation": "Host directions.", "status": "host-verified" }],
+    "evidence": { "kind": "observed", "skill": "compare-levels", "exampleId": "earlier-ice-task", "conditions": { "help": "full-solution-shown", "outcome": "correct" } },
+    "selfReport": { "skill": "compare-levels", "experience": "reports-practice" },
+    "preferences": { "needs": [] },
+    "constraints": { "allowVisuals": true, "imageMode": "disabled", "reveal": "prediction-or-skip" }
+  }
+}

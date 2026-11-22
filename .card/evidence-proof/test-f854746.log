@@ -1,0 +1,104 @@
+✖ separate self-report and observed conditions survive the public wire handoff (4.948491ms)
+✖ only a correct observation without help changes the default among contextual observations (0.901273ms)
+✔ validation fails closed for ambiguous or mismatched evidence, not by grading an attempt (4.263843ms)
+✖ receipt distinguishes absent, withheld and offered hints without emitting unverified content (1.842156ms)
+✖ receipt explains eligible hints excluded by a caller layout or no-fit route (0.766852ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 117.003348
+
+✖ failing tests:
+
+test at .visualaid-build/evidence-baseline-f854746/.visualaid-build/host/library-evidence.check.mjs:20:1
+✖ separate self-report and observed conditions survive the public wire handoff (4.948491ms)
+  AssertionError [ERR_ASSERTION]: Unexpected or missing intent fields.
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///home/logani/projects/visualaid-worktrees/reusable-library/.visualaid-build/evidence-baseline-f854746/.visualaid-build/host/library-evidence.check.mjs:24:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at .visualaid-build/evidence-baseline-f854746/.visualaid-build/host/library-evidence.check.mjs:40:1
+✖ only a correct observation without help changes the default among contextual observations (0.901273ms)
+  AssertionError [ERR_ASSERTION]: Unexpected or missing observed evidence fields.
+  + actual - expected
+
+  + 'invalid'
+  - 'visual'
+
+      at TestContext.<anonymous> (file:///home/logani/projects/visualaid-worktrees/reusable-library/.visualaid-build/evidence-baseline-f854746/.visualaid-build/host/library-evidence.check.mjs:47:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'visual',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at .visualaid-build/evidence-baseline-f854746/.visualaid-build/host/library-evidence.check.mjs:78:1
+✖ receipt distinguishes absent, withheld and offered hints without emitting unverified content (1.842156ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + undefined
+  - [
+  -   {
+  -     fact: 'method',
+  -     reason: 'unverified-source',
+  -     sourceIds: [
+  -       'directions'
+  -     ],
+  -     status: 'withheld'
+  -   }
+  - ]
+
+      at TestContext.<anonymous> (file:///home/logani/projects/visualaid-worktrees/reusable-library/.visualaid-build/evidence-baseline-f854746/.visualaid-build/host/library-evidence.check.mjs:85:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ { fact: 'method', status: 'withheld', reason: 'unverified-source', sourceIds: [Array] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at .visualaid-build/evidence-baseline-f854746/.visualaid-build/host/library-evidence.check.mjs:104:1
+✖ receipt explains eligible hints excluded by a caller layout or no-fit route (0.766852ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + undefined
+  - [
+  -   {
+  -     fact: 'method',
+  -     reason: 'not-selected',
+  -     status: 'excluded'
+  -   }
+  - ]
+
+      at TestContext.<anonymous> (file:///home/logani/projects/visualaid-worktrees/reusable-library/.visualaid-build/evidence-baseline-f854746/.visualaid-build/host/library-evidence.check.mjs:109:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ { fact: 'method', status: 'excluded', reason: 'not-selected' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

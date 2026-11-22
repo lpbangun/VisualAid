@@ -1,0 +1,31 @@
+npm notice
+npm notice 📦  @visualaid/core@1.1.0
+npm notice Tarball Contents
+npm notice 7.1kB INTEGRATION.md
+npm notice 16.3kB LIBRARY.md
+npm notice 10.6kB README.md
+npm notice 6.4kB browser/visualaid.css
+npm notice 4.4kB browser/visualaid.js
+npm notice 741B package.json
+npm notice 4.3kB src/generate.mjs
+npm notice 6.5kB src/library/index.d.mts
+npm notice 14.7kB src/library/index.mjs
+npm notice 9.9kB src/library/schema.mjs
+npm notice 9.5kB src/library/view.mjs
+npm notice 4.8kB src/media.mjs
+npm notice 5.5kB src/spec.mjs
+npm notice 12.8kB src/view.mjs
+npm notice 1.5kB tests/caller-evidence.json
+npm notice 1.7kB tests/caller-sample.json
+npm notice Tarball Details
+npm notice name: @visualaid/core
+npm notice version: 1.1.0
+npm notice filename: visualaid-core-1.1.0.tgz
+npm notice package size: 40.5 kB
+npm notice unpacked size: 116.7 kB
+npm notice shasum: bb90a244369ffd5e5c7c0bc28d72444f05da7f95
+npm notice integrity: sha512-mnEiUpZKIArox[...]OHXrT8HV5AYFA==
+npm notice total files: 16
+npm notice
+AL-shaped reader fixture: 8 cases, immutable release digests, 3 unsupported projections.
+Packaged consumer built 15 offline inspection cases: /home/logani/projects/visualaid-worktrees/reusable-library/.visualaid-build/host/site/index.html

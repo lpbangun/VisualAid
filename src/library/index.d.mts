@@ -1,7 +1,11 @@
 export type Id = string;
 export type Unit = 'count' | 'L' | 'mL' | 'mm' | 'cm' | 'm' | 'km' | 'g' | 'kg' | 's' | 'min' | 'h' | 'day' | '°C' | '%';
 export type SourceRef = { id: Id; citation: string; status: 'host-verified' | 'illustrative' | 'unverified' };
-export type Evidence = { kind: 'unknown' } | { kind: 'demonstrated'; skill: Id; exampleId: Id };
+export type Evidence = { kind: 'unknown' } | { kind: 'demonstrated'; skill: Id; exampleId: Id }
+  | { kind: 'observed'; skill: Id; exampleId: Id; conditions: {
+    help: 'none' | 'hint' | 'worked-example' | 'full-solution-shown' | 'unknown'; outcome: 'correct' | 'incorrect' | 'unknown';
+  } };
+export type SelfReport = { skill: Id; experience: 'reports-practice' | 'reports-no-practice' | 'unsure' };
 type FactBase = { id: Id; refs: Id[] };
 export type Dataset = FactBase & { kind: 'dataset'; title: string; measure: { label: string; unit: Unit } } & (
   | { domain: { kind: 'category'; label: string }; rows: { id: Id; label: string; value: number }[] }
@@ -16,7 +20,7 @@ export type Intent = {
   version: 1; id: Id; lesson: { id: Id; title: string; objective: string; context: string };
   task: { kind: 'compare' | 'trend' | 'inspect-photo' | 'imagine' | 'recall' | 'other'; fact: Id | null; skill: Id;
     prompt: string; challenge: { from: Id; to: Id } | null };
-  facts: Fact[]; sources: SourceRef[]; evidence: Evidence;
+  facts: Fact[]; sources: SourceRef[]; evidence: Evidence; selfReport?: SelfReport;
   preferences: { needs: ('prefer-text' | 'reduced-motion')[] };
   constraints: { allowVisuals: boolean; imageMode: 'disabled' | 'fixture-only' | 'host-authorized'; reveal: 'observe' | 'prediction-or-skip' };
 };
@@ -48,8 +52,12 @@ export type MediaReceipt = {
   provenance?: GeneratedProvenance | (Manifest & { displayRights: Manifest['displayRights'] & { label: string } });
   review?: 'host-reviewed' | 'unreviewed' | 'not-applicable'; response?: SceneResponse; usage?: Usage | null;
 };
+export type HintDecision = { fact: Id; status: 'offered' }
+  | { fact: Id; status: 'withheld'; reason: 'unverified-source'; sourceIds: Id[] }
+  | { fact: Id; status: 'excluded'; reason: 'not-selected' | 'direct-statement' | 'layout-rejected' | 'no-aid' };
 export type Receipt = { version: 1; reason: string; review: 'unreviewed'; author: 'deterministic-local-policy'; hostControlsDisplay: true;
-  intentId?: Id; evidence?: Evidence; objective?: string; validation?: 'mechanically-checked'; refs?: SourceRef[]; media?: MediaReceipt;
+  intentId?: Id; evidence?: Evidence; selfReport?: SelfReport; objective?: string; validation?: 'mechanically-checked';
+  support?: { hints: HintDecision[] }; refs?: SourceRef[]; media?: MediaReceipt;
   timing?: { suggestedWhen: 'when-needed' | 'before-explanation' | 'at-point-of-use'; scaffold: 'none' | 'optional-on-demand' | 'offer-before-task';
     uncertainty: 'provisional'; basis: string; limits: string } };
 export type Artifact = { version: 1; rows: Layout['rows']; facts: Fact[]; attemptKey: string | null; asset: Asset | null };

@@ -1,0 +1,232 @@
+{
+  "browser": "149.0.7827.55",
+  "input": {
+    "version": 1,
+    "id": "ice-journey",
+    "lesson": {
+      "id": "ice-lab",
+      "title": "Melting ice",
+      "objective": "Compare ice remaining at two times.",
+      "context": "These are constructed practice values, not measured data."
+    },
+    "task": {
+      "kind": "trend",
+      "fact": "ice-data",
+      "skill": "compare-levels",
+      "prompt": "Compare the ice remaining at the start and end.",
+      "challenge": {
+        "from": "start",
+        "to": "end"
+      }
+    },
+    "facts": [
+      {
+        "id": "ice-data",
+        "kind": "dataset",
+        "refs": [
+          "practice"
+        ],
+        "title": "Ice remaining",
+        "domain": {
+          "kind": "numeric",
+          "label": "Time",
+          "unit": "min"
+        },
+        "measure": {
+          "label": "Ice",
+          "unit": "g"
+        },
+        "rows": [
+          {
+            "id": "start",
+            "x": 0,
+            "value": 30
+          },
+          {
+            "id": "end",
+            "x": 4,
+            "value": 10
+          }
+        ]
+      },
+      {
+        "id": "method",
+        "kind": "hint",
+        "refs": [
+          "directions"
+        ],
+        "text": "Compare the two values in their reading order."
+      }
+    ],
+    "sources": [
+      {
+        "id": "practice",
+        "citation": "Constructed practice values.",
+        "status": "illustrative"
+      },
+      {
+        "id": "directions",
+        "citation": "Host directions.",
+        "status": "host-verified"
+      }
+    ],
+    "evidence": {
+      "kind": "observed",
+      "skill": "compare-levels",
+      "exampleId": "earlier-ice-task",
+      "conditions": {
+        "help": "full-solution-shown",
+        "outcome": "correct"
+      }
+    },
+    "selfReport": {
+      "skill": "compare-levels",
+      "experience": "reports-practice"
+    },
+    "preferences": {
+      "needs": []
+    },
+    "constraints": {
+      "allowVisuals": true,
+      "imageMode": "disabled",
+      "reveal": "prediction-or-skip"
+    }
+  },
+  "result": {
+    "version": 1,
+    "outcome": "visual",
+    "artifact": {
+      "version": 1,
+      "rows": [
+        [
+          {
+            "type": "hint",
+            "fact": "method"
+          }
+        ],
+        [
+          {
+            "type": "line",
+            "fact": "ice-data"
+          }
+        ],
+        [
+          {
+            "type": "prediction",
+            "fact": "ice-data"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "id": "ice-data",
+          "kind": "dataset",
+          "refs": [
+            "practice"
+          ],
+          "title": "Ice remaining",
+          "domain": {
+            "kind": "numeric",
+            "label": "Time",
+            "unit": "min"
+          },
+          "measure": {
+            "label": "Ice",
+            "unit": "g"
+          },
+          "rows": [
+            {
+              "id": "start",
+              "x": 0,
+              "value": 30
+            },
+            {
+              "id": "end",
+              "x": 4,
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "method",
+          "kind": "hint",
+          "refs": [
+            "directions"
+          ],
+          "text": "Compare the two values in their reading order."
+        }
+      ],
+      "attemptKey": "visualaid-v1-eeb55486e8823a039e5c7f761bdd65e932dafc0860726272f1d20bc9c02a6bd9",
+      "asset": null
+    },
+    "receipt": {
+      "version": 1,
+      "review": "unreviewed",
+      "author": "deterministic-local-policy",
+      "hostControlsDisplay": true,
+      "intentId": "ice-journey",
+      "objective": "Compare ice remaining at two times.",
+      "evidence": {
+        "kind": "observed",
+        "skill": "compare-levels",
+        "exampleId": "earlier-ice-task",
+        "conditions": {
+          "help": "full-solution-shown",
+          "outcome": "correct"
+        }
+      },
+      "validation": "mechanically-checked",
+      "selfReport": {
+        "skill": "compare-levels",
+        "experience": "reports-practice"
+      },
+      "reason": "An ordered line with proportional spacing shows change across measured positions.",
+      "support": {
+        "hints": [
+          {
+            "fact": "method",
+            "status": "offered"
+          }
+        ]
+      },
+      "refs": [
+        {
+          "id": "practice",
+          "citation": "Constructed practice values.",
+          "status": "illustrative"
+        },
+        {
+          "id": "directions",
+          "citation": "Host directions.",
+          "status": "host-verified"
+        }
+      ],
+      "timing": {
+        "suggestedWhen": "before-explanation",
+        "scaffold": "offer-before-task",
+        "uncertainty": "provisional",
+        "basis": "The solution was shown on the prior attempt; independent demonstration remains unknown. Self-report is learner-reported experience, not observed evidence. Offer the available hint without requiring it.",
+        "limits": "The host decides when to insert or omit this aid. Use, skipping, choice and support clicks are not mastery evidence."
+      }
+    }
+  },
+  "slotAvailable": true,
+  "errors": [],
+  "hintCount": 1,
+  "hintOpen": 0,
+  "feedbackBefore": false,
+  "route": "Why this route?\n\nVisual aid. An ordered line with proportional spacing shows change across measured positions.\n\nSuggested timing, not a requirement: Offer after presenting the task, before giving the explanation. The solution was shown on the prior attempt; independent demonstration remains unknown. Self-report is learner-reported experience, not observed evidence. Offer the available hint without requiring it.\n\nInspect the host input and result",
+  "feedbackAfter": "30 g → 10 g. The second value is 20 g lower. Your choice differs from the data. Your reason was not evaluated.",
+  "storage": [
+    [
+      "field-notes:anonymous-practice:visualaid-v1-eeb55486e8823a039e5c7f761bdd65e932dafc0860726272f1d20bc9c02a6bd9",
+      {
+        "version": 1,
+        "action": "predicted",
+        "choice": "higher",
+        "reason": "Practice: I compared the endpoints."
+      }
+    ]
+  ],
+  "feedbackAfterReload": "30 g → 10 g. The second value is 20 g lower. Your choice differs from the data. Your reason was not evaluated."
+}

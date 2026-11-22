@@ -1,0 +1,13 @@
+✔ separate self-report and observed conditions survive the public wire handoff (26.420284ms)
+✔ only a correct observation without help changes the default among contextual observations (21.240847ms)
+✔ validation fails closed for ambiguous or mismatched evidence, not by grading an attempt (6.379501ms)
+✔ receipt distinguishes absent, withheld and offered hints without emitting unverified content (3.333505ms)
+✔ receipt explains eligible hints excluded by a caller layout or no-fit route (1.478209ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 214.756177

@@ -1,0 +1,2 @@
+assisted: visual; scaffold=offer-before-task; reported hints=[{"fact":"method","status":"offered"}]; opened hint count=0; saved records=1
+withheld: visual; scaffold=none; reported hints=[{"fact":"method","status":"withheld","reason":"unverified-source","sourceIds":["directions"]}]; opened hint count=0; saved records=1

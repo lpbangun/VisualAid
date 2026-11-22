@@ -1,0 +1,208 @@
+✔ AL checkpoint evidence requires consent, membership, a matched criterion, and independent conditions (11.153288ms)
+✔ AL source mapping refuses citation-only, conflicting, private, unbound, stale and changed source evidence (3.384553ms)
+✔ AL proposal binds unchanged values, axes and table to the released sources and never creates a release artifact (4.177724ms)
+✔ host maps allowed visual, table and prose preferences without overriding a prose-only lesson (17.424605ms)
+✔ one deterministic author entry selects support-first or prediction-first from typed evidence (18.961494ms)
+✔ fresh facts make a fresh attempt; equivalent JSON property order does not (0.89964ms)
+✔ words-only and no-fit do not fabricate a visual, evidence or an attempt (0.913852ms)
+✔ unsupported input, untrusted extras, invalid evidence and changed output facts are rejected (19.030487ms)
+✔ same overlap rule includes tangency, works on a diagonal and checks the finite segment (1.588015ms)
+✔ checked A2UI mapping preserves order, facts and binding references for the same composition (5.631536ms)
+✔ bounded versioned intent rejects accessors, sparse arrays, markup, unknown refs, invalid evidence and unexpected fields (2.948819ms)
+✔ timing is provisional, changes scaffold ordering and leaves optional support closed (36.017335ms)
+✔ fresh facts change attempt identity, not order-only layout, representation preference or evidence (2.994356ms)
+✔ caller can compose unique arrangements of trusted components, but cannot alter the answer or bypass disclosure (5.030725ms)
+✔ graph locks data ranges, units, labels and order; unknown source or a wrong semantic encoding has no fit (1.43857ms)
+✔ photo admission is generic and ties overlay to unchanged original bytes and rights (14.331421ms)
+✔ image gates are checked before dispatch, including changed brief and invalid layout; fallback is clearly fictional text (4.070382ms)
+✔ one shared adapter contract admits simulated raster, withholds unreviewed provider results, and fails without retry (1.913764ms)
+✔ objectives select typed, evidence-based, fictional, or text routes independently of adapter availability (3.427938ms)
+✔ bad spec: wrong-relationship is invalid, no HTML (3.242288ms)
+✔ bad spec: changed-comparison is invalid, no HTML (3.659235ms)
+✔ bad spec: bad-units is invalid, no HTML (0.721984ms)
+✔ bad spec: markup is invalid, no HTML (0.749585ms)
+✔ bad spec: unsupported-version is unsupported, no HTML (0.567612ms)
+✔ bad spec: documentary-scene is invalid, no HTML (0.716316ms)
+✔ controlled comparison shares one exact frame and wording; free text is escaped (1.690178ms)
+✔ stripe positions, mixture defaults, and exact chart data are rendered by code (1.657579ms)
+✔ valid does not confer approval; trusted approval binds exact content (0.576365ms)
+✔ source admission pins original bytes and preserves distinct rights evidence (2.243789ms)
+✔ missing, ambiguous or mismatched source does not display a photo (2.592594ms)
+✔ adapter gates never call even with an installed provider-shaped spy (0.936777ms)
+✔ simulation ingests actual bytes, with explicit route, usage and unreviewed status (6.068673ms)
+✔ returned markup/URLs are not raster data; broken adapter fails once, with no retry (1.587935ms)
+✔ CLI emits useful receipts and nonzero status on invalid input (191.508187ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 356.668349
+Built 11 lessons/policy states, receipts and index: preview/index.html
+preview/caption.html: OK
+preview/caption.json: OK
+preview/chart.html: OK
+preview/chart.json: OK
+preview/compost.html: OK
+preview/compost.js: OK
+preview/compost.json: OK
+preview/index.html: OK
+preview/photo-24fd2a4f8335.jpg: OK
+preview/photo.html: OK
+preview/photo.json: OK
+preview/rule.html: OK
+preview/rule.json: OK
+preview/scene-028d55b2237e.png: OK
+preview/scene-disabled.html: OK
+preview/scene-disabled.json: OK
+preview/scene-no-consent.html: OK
+preview/scene-no-consent.json: OK
+preview/scene-unavailable.html: OK
+preview/scene-unavailable.json: OK
+preview/scene-unverified.html: OK
+preview/scene-unverified.json: OK
+preview/scene.html: OK
+preview/scene.json: OK
+preview/stripe.html: OK
+preview/stripe.json: OK
+preview/studio.css: OK
+preview/wrong-objective.json: OK
+Built 5 simulated offline compositions: lane-review/index.html
+npm notice
+npm notice 📦  @visualaid/core@1.1.0
+npm notice Tarball Contents
+npm notice 7.1kB INTEGRATION.md
+npm notice 16.3kB LIBRARY.md
+npm notice 10.6kB README.md
+npm notice 6.4kB browser/visualaid.css
+npm notice 4.4kB browser/visualaid.js
+npm notice 741B package.json
+npm notice 4.3kB src/generate.mjs
+npm notice 6.5kB src/library/index.d.mts
+npm notice 14.7kB src/library/index.mjs
+npm notice 9.9kB src/library/schema.mjs
+npm notice 9.5kB src/library/view.mjs
+npm notice 4.8kB src/media.mjs
+npm notice 5.5kB src/spec.mjs
+npm notice 12.8kB src/view.mjs
+npm notice 1.5kB tests/caller-evidence.json
+npm notice 1.7kB tests/caller-sample.json
+npm notice Tarball Details
+npm notice name: @visualaid/core
+npm notice version: 1.1.0
+npm notice filename: visualaid-core-1.1.0.tgz
+npm notice package size: 40.5 kB
+npm notice unpacked size: 116.7 kB
+npm notice shasum: bb90a244369ffd5e5c7c0bc28d72444f05da7f95
+npm notice integrity: sha512-mnEiUpZKIArox[...]OHXrT8HV5AYFA==
+npm notice total files: 16
+npm notice
+AL-shaped reader fixture: 8 cases, immutable release digests, 3 unsupported projections.
+Packaged consumer built 15 offline inspection cases: /home/logani/projects/visualaid-worktrees/reusable-library/.visualaid-build/host/site/index.html
+✔ separate self-report and observed conditions survive the public wire handoff (22.50913ms)
+✔ only a correct observation without help changes the default among contextual observations (6.789735ms)
+✔ validation fails closed for ambiguous or mismatched evidence, not by grading an attempt (5.436384ms)
+✔ receipt distinguishes absent, withheld and offered hints without emitting unverified content (2.753304ms)
+✔ receipt explains eligible hints excluded by a caller layout or no-fit route (0.973673ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 152.118749
+{
+  "browser": "Chromium 149.0.7827.55",
+  "transport": "file:// with offline browser context",
+  "networkOrPageErrors": [],
+  "captions": [
+    "The trail bends toward the ridge.",
+    "The trail bends toward the ridge."
+  ],
+  "tokenX": [
+    96,
+    96,
+    284,
+    96
+  ],
+  "compost": {
+    "storageKey": "visualaid:compost:v1:compost",
+    "saved": {
+      "version": 1,
+      "greens": 2,
+      "browns": 4
+    },
+    "afterReloadTotal": "6 L",
+    "coverDepth": "2 cm",
+    "reset": {
+      "version": 1,
+      "greens": 2,
+      "browns": 3
+    }
+  },
+  "chart": {
+    "unit": "books",
+    "rows": [
+      {
+        "label": "Top",
+        "value": 6
+      },
+      {
+        "label": "Middle",
+        "value": 10
+      },
+      {
+        "label": "Bottom",
+        "value": 4
+      }
+    ]
+  },
+  "photo": {
+    "status": "admitted",
+    "sha256": "24fd2a4f833534ca6741ed96d03b028ac1d8fda2cd129ded4d208535f541d4da",
+    "rights": "PD-USGov-NASA",
+    "aiUse": "not-assessed"
+  },
+  "scene": {
+    "provenance": {
+      "route": "simulated",
+      "sceneId": "hill-observatory",
+      "capability": "verified",
+      "adapterId": "offline-fixture",
+      "simulation": true,
+      "authorization": "granted"
+    },
+    "sha256": "028d55b2237ea05ca059f2b1f9cc861c5e49143c209a5de2619cdde74e0e384a",
+    "review": "unreviewed",
+    "usage": {
+      "imageCount": 1
+    }
+  },
+  "gates": {
+    "disabled": {
+      "called": false
+    },
+    "unavailable": {
+      "called": false
+    },
+    "unverified": {
+      "called": false
+    },
+    "consent-missing": {
+      "called": false
+    }
+  },
+  "wrongObjective": {
+    "status": "not-eligible",
+    "called": false,
+    "review": "not-applicable"
+  }
+}
+PASS: keyboard prediction + reason, neutral pitch/accessible table, draft reload and swap, choice feedback, changed facts, skip, words-only and no-fit; 0 errors.
+Readback and 11 screenshots: /home/logani/projects/visualaid-worktrees/reusable-library/.visualaid-build/proof/legacy-lane
+PASS (library, offline Chromium): pack consumer, host insertion, keyboard, state reload and isolation, fresh data, 3 widths, media/provenance and all gates; 0 errors.
+Readback and 13 screenshots: /home/logani/projects/visualaid-worktrees/reusable-library/.visualaid-build/proof/library
+PASS (AL-shaped reader, offline Chromium): consent/timing, no learner writes, pinned releases, source gates, exact native chart proposal, keyboard/ARIA, 200% CSS zoom; axe states: 6. Evidence: /home/logani/projects/visualaid-worktrees/reusable-library/.visualaid-build/proof/al-reader

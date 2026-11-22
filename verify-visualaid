@@ -6,6 +6,8 @@ node src/cli.mjs preview
 sha256sum -c tests/gallery-baseline.sha256
 node src/lane-cli.mjs review
 ./scripts/build-library tests/caller-sample.json
+cp tests/library-evidence.check.mjs tests/caller-evidence.json .visualaid-build/host/
+node --test .visualaid-build/host/library-evidence.check.mjs
 : "${PLAYWRIGHT_MODULE:=$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs}"
 if [ ! -f "$PLAYWRIGHT_MODULE" ]; then
   printf '%s\n' 'Verification requires an existing Playwright index.mjs and its matching Chromium. Set PLAYWRIGHT_MODULE; no browser will be installed.' >&2

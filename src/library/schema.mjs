@@ -81,7 +81,8 @@ function photo(f) {
 
 export function readIntent(value) {
   const i = copyJSON(value);
-  fields(i, 'version id lesson task facts sources evidence preferences constraints', 'intent');
+  const required = 'version id lesson task facts sources evidence preferences constraints';
+  fields(i, i && Object.hasOwn(i, 'selfReport') ? `${required} selfReport` : required, 'intent');
   requireThat(i.version === 1, 'Unsupported intent version.');
   id(i.id, 'intent');
   fields(i.lesson, 'id title objective context', 'lesson');
@@ -131,12 +132,24 @@ export function readIntent(value) {
     const from = ids.indexOf(task.challenge.from), to = ids.indexOf(task.challenge.to);
     requireThat(from >= 0 && to >= 0 && from !== to && (task.kind !== 'trend' || from < to), 'Prediction references two distinct rows in reading order for a trend.');
   }
-  if (evidence?.kind === 'unknown') fields(evidence, 'kind', 'unknown evidence');
+  oneOf(evidence?.kind, ['unknown', 'demonstrated', 'observed'], 'learner evidence kind');
+  if (evidence.kind === 'unknown') fields(evidence, 'kind', 'unknown evidence');
   else {
-    fields(evidence, 'kind skill exampleId', 'observed evidence');
-    requireThat(evidence.kind === 'demonstrated' && evidence.skill === task.skill, 'Supply unknown or a host-reported demonstration of this task skill.');
+    const observed = evidence.kind === 'observed';
+    fields(evidence, observed ? 'kind skill exampleId conditions' : 'kind skill exampleId', 'prior evidence');
+    requireThat(evidence.skill === task.skill, 'Prior evidence must match the task skill.');
     id(evidence.exampleId, 'prior example');
     requireThat(evidence.exampleId !== i.id, 'Prior evidence cannot refer to this intent.');
+    if (observed) {
+      fields(evidence.conditions, 'help outcome', 'observation conditions');
+      oneOf(evidence.conditions.help, ['none', 'hint', 'worked-example', 'full-solution-shown', 'unknown'], 'observed assistance');
+      oneOf(evidence.conditions.outcome, ['correct', 'incorrect', 'unknown'], 'observed outcome');
+    }
+  }
+  if (Object.hasOwn(i, 'selfReport')) {
+    fields(i.selfReport, 'skill experience', 'self-report');
+    requireThat(i.selfReport.skill === task.skill, 'Self-report must match the task skill.');
+    oneOf(i.selfReport.experience, ['reports-practice', 'reports-no-practice', 'unsure'], 'self-reported experience');
   }
   fields(preferences, 'needs', 'preferences');
   requireThat(list(preferences.needs, 0, 2) && unique(preferences.needs) && preferences.needs.every(n => needKinds.includes(n)), 'Invalid learner needs.');
@@ -148,4 +161,6 @@ export function readIntent(value) {
   return i;
 }
 
-export const sourceReady = (intent, fact) => fact.refs.every(ref => intent.sources.some(s => s.id === ref && s.status !== 'unverified'));
+// readIntent has already required every reference to resolve.
+export const unverifiedSourceIds = (intent, fact) => intent.sources.filter(s => s.status === 'unverified' && fact.refs.includes(s.id)).map(s => s.id);
+export const sourceReady = (intent, fact) => unverifiedSourceIds(intent, fact).length === 0;

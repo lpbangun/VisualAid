@@ -1,0 +1,174 @@
+{
+  "unknown": {
+    "validation": "valid",
+    "outcome": "visual",
+    "reason": "An ordered line with proportional spacing shows change across measured positions.",
+    "timing": {
+      "suggestedWhen": "before-explanation",
+      "scaffold": "offer-before-task",
+      "uncertainty": "provisional",
+      "basis": "Task-specific evidence is unknown, not evidence of low skill. Offer the available hint without requiring it.",
+      "limits": "The host decides when to insert or omit this aid. Use, skipping, choice and support clicks are not mastery evidence."
+    },
+    "rows": [
+      [
+        {
+          "type": "hint",
+          "fact": "method"
+        }
+      ],
+      [
+        {
+          "type": "line",
+          "fact": "ice-data"
+        }
+      ],
+      [
+        {
+          "type": "prediction",
+          "fact": "ice-data"
+        }
+      ]
+    ],
+    "evidence": {
+      "kind": "unknown"
+    }
+  },
+  "selfReport": {
+    "validation": "Supply unknown or a host-reported demonstration of this task skill.",
+    "outcome": "invalid",
+    "reason": "Supply unknown or a host-reported demonstration of this task skill."
+  },
+  "observedWithConditions": {
+    "validation": "Unexpected or missing observed evidence fields.",
+    "outcome": "invalid",
+    "reason": "Unexpected or missing observed evidence fields."
+  },
+  "bareDemonstrated": {
+    "validation": "valid",
+    "outcome": "visual",
+    "reason": "An ordered line with proportional spacing shows change across measured positions.",
+    "timing": {
+      "suggestedWhen": "before-explanation",
+      "scaffold": "optional-on-demand",
+      "uncertainty": "provisional",
+      "basis": "The host reports a relevant prior demonstration on another example. Start with the task and keep the hint optional.",
+      "limits": "The host decides when to insert or omit this aid. Use, skipping, choice and support clicks are not mastery evidence."
+    },
+    "rows": [
+      [
+        {
+          "type": "line",
+          "fact": "ice-data"
+        }
+      ],
+      [
+        {
+          "type": "prediction",
+          "fact": "ice-data"
+        }
+      ],
+      [
+        {
+          "type": "hint",
+          "fact": "method"
+        }
+      ]
+    ],
+    "evidence": {
+      "kind": "demonstrated",
+      "skill": "compare-levels",
+      "exampleId": "prior-task"
+    }
+  },
+  "unverifiedHint": {
+    "outcome": "visual",
+    "receipt": {
+      "version": 1,
+      "review": "unreviewed",
+      "author": "deterministic-local-policy",
+      "hostControlsDisplay": true,
+      "intentId": "melt-journey",
+      "objective": "Compare ice remaining at two times.",
+      "evidence": {
+        "kind": "unknown"
+      },
+      "validation": "mechanically-checked",
+      "reason": "An ordered line with proportional spacing shows change across measured positions.",
+      "timing": {
+        "suggestedWhen": "before-explanation",
+        "scaffold": "none",
+        "uncertainty": "provisional",
+        "basis": "Task-specific evidence is unknown, not evidence of low skill.",
+        "limits": "The host decides when to insert or omit this aid. Use, skipping, choice and support clicks are not mastery evidence."
+      },
+      "refs": [
+        {
+          "id": "practice",
+          "citation": "Constructed practice values.",
+          "status": "illustrative"
+        }
+      ]
+    },
+    "rows": [
+      [
+        {
+          "type": "line",
+          "fact": "ice-data"
+        }
+      ],
+      [
+        {
+          "type": "prediction",
+          "fact": "ice-data"
+        }
+      ]
+    ]
+  },
+  "customLayout": {
+    "timing": {
+      "suggestedWhen": "before-explanation",
+      "scaffold": "offer-before-task",
+      "uncertainty": "provisional",
+      "basis": "Task-specific evidence is unknown, not evidence of low skill. Offer the available hint without requiring it.",
+      "limits": "The host decides when to insert or omit this aid. Use, skipping, choice and support clicks are not mastery evidence."
+    },
+    "rows": [
+      [
+        {
+          "type": "line",
+          "fact": "ice-data"
+        }
+      ],
+      [
+        {
+          "type": "prediction",
+          "fact": "ice-data"
+        }
+      ],
+      [
+        {
+          "type": "hint",
+          "fact": "method"
+        }
+      ]
+    ]
+  },
+  "browserJourney": {
+    "before": {
+      "visible": false,
+      "text": "",
+      "offeredHint": "Optional hint",
+      "selectedType": [
+        "hint",
+        "line",
+        "prediction"
+      ]
+    },
+    "after": {
+      "visible": true,
+      "text": "30 g → 10 g. The second value is 20 g lower. Your choice differs from the data. Your reason was not evaluated."
+    },
+    "table": ""
+  }
+}

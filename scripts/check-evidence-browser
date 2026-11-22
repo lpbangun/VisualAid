@@ -1,0 +1,21 @@
+#!/bin/sh
+# Reproduce on the installed-in-place offline consumer, using the same two inputs before and after.
+set -eu
+cd "$(dirname "$0")/.."
+proof=$1
+mkdir -p "$proof" .visualaid-build
+: "${PLAYWRIGHT_MODULE:=$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs}"
+export PLAYWRIGHT_MODULE
+node --input-type=module -e '
+  import { readFileSync, writeFileSync } from "node:fs";
+  const fixture = JSON.parse(readFileSync("tests/caller-evidence.json", "utf8"));
+  delete fixture.input.selfReport;
+  fixture.input.evidence = {kind:"unknown"};
+  fixture.input.sources[1].status = "unverified";
+  fixture.input.sources[1].citation = "Unverified directions citation (do not display)";
+  writeFileSync(".visualaid-build/withheld-caller.json", JSON.stringify(fixture));
+'
+./scripts/build-library tests/caller-evidence.json > "$proof/build-assisted.log" 2>&1
+node scripts/evidence-browser-proof.mjs "$proof" assisted
+./scripts/build-library .visualaid-build/withheld-caller.json > "$proof/build-withheld.log" 2>&1
+node scripts/evidence-browser-proof.mjs "$proof" withheld

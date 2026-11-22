@@ -1,6 +1,9 @@
 // Fixture policy, not a general AL import API or a release/audit implementation.
-import { digest, sourceLines } from './al-fixture.mjs';
+import { isDeepStrictEqual } from 'node:util';
+import { digest, freeze, sourceLines } from './al-fixture.mjs';
 
+// Only the exact mapping issued by this adapter carries the checked chart and pairs.
+const checkedCharts = new WeakMap();
 const checked = ['verified', 'qualified'];
 const independent = ['immediate_unassisted', 'delayed_unassisted', 'transfer_unassisted'];
 const unique = (xs, test) => { const hits = xs?.filter(test) ?? []; return hits.length === 1 ? hits[0] : null; };
@@ -39,7 +42,9 @@ function resolveSource(release, block, pair, line) {
 
 function observe(release, session, objective, section, consent) {
   const unknown = { kind: 'unknown' };
-  if (!consent) return { evidence: unknown, summary: 'Unknown — host did not authorize use of attempt evidence.' };
+  if (consent !== true) return { evidence: unknown, summary: consent === undefined || consent === false
+    ? 'Unknown — host did not authorize use of attempt evidence.'
+    : 'Unknown — malformed attempt consent; only boolean true authorizes use of attempt evidence.' };
   const attempts = session.attempts.filter(a => a.path_version_id === release.path_version.id && a.user_id === session.preferences.user_id &&
     section.checkpoint.item_refs.some(ref => ref.id === a.item_id) && release.practice_items.some(item => item.id === a.item_id && item.component_ids.includes('compare-counts')));
   if (!attempts.length) return { evidence: unknown, summary: 'Unknown — no relevant, current-release attempt. Coverage is not an attempt.' };
@@ -56,23 +61,24 @@ function observe(release, session, objective, section, consent) {
     ? 'Observed — assisted attempt; independent evidence remains unknown.' : 'Observed — attempt records do not establish an independent demonstration.' };
 }
 
-export function adapt(release, session, selection, { consent = false } = {}) {
+export function adapt(release, session, selection, options) {
   try {
     const { section, objective, block } = locate(release, selection);
     demand(release.path_version.status === 'released', 'This reader fixture starts from a released version.');
     demand(release.kind !== 'citation_only', 'Citation-only metadata does not supply source text to check. Keep the original lesson.');
     demand(section.discourse_structure === 'comparative', 'This fixture only maps a comparative section with a host-authored tally extract.');
     demand(!block.visual_spec_ref, 'Keep the existing frozen visual reference. This fixture never overwrites it.');
-    const { rows, sources } = selection;
+    const rows = structuredClone(selection.rows);
+    const bindings = selection.sources?.map(({ claim_id, source_chunk_id }) => ({ claim_id, source_chunk_id }));
     const lines = sourceLines(rows);
-    demand(sources?.length === lines.length && new Set(sources.map(s => s.source_chunk_id)).size === lines.length, 'Missing or repeated per-element evidence in the host tally extract.');
-    const citations = lines.map((line, index) => resolveSource(release, block, sources[index], line));
-    const observation = observe(release, session, objective, section, consent);
+    demand(bindings?.length === lines.length && new Set(bindings.map(s => s.source_chunk_id)).size === lines.length, 'Missing or repeated per-element evidence in the host tally extract.');
+    const citations = lines.map((line, index) => resolveSource(release, block, bindings[index], line));
+    const observation = observe(release, session, objective, section, options?.consent);
     const { representation_modes, response_modes, reduced_motion, caption_required } = session.preferences;
     const representation = representation_modes.includes('visual') ? 'visual' : representation_modes.includes('table') ? 'table' : 'prose';
-    const preferences = { representation, responseModes: response_modes, reducedMotion: reduced_motion, captionRequired: caption_required };
+    const preferences = { representation, responseModes: structuredClone(response_modes), reducedMotion: reduced_motion, captionRequired: caption_required };
     if (representation === 'prose') return { issue: 'Host chose prose only. Continue with the released paragraphs; no aid inserted.', observation, preferences };
-    return { observation, preferences, bindings: structuredClone(sources), input: {
+    const mapped = freeze({ observation, preferences, bindings, input: {
       version: 1, id: 'al-tray-aid', lesson: { id: 'tray-section', title: section.title, objective: objective.statement, context: 'Read the closing tally in the selected teaching block.' },
       task: { kind: 'compare', fact: 'tally', skill: 'compare-counts', prompt: 'Compare the tray counts against a shared zero. What can you tell about the quantities?', challenge: null },
       facts: [{ id: 'tally', kind: 'dataset', refs: citations.map(c => c.id), title: 'Returned books by tray',
@@ -81,7 +87,9 @@ export function adapt(release, session, selection, { consent = false } = {}) {
       sources: citations, evidence: observation.evidence,
       preferences: { needs: [...(representation === 'table' ? ['prefer-text'] : []), ...(reduced_motion ? ['reduced-motion'] : [])] },
       constraints: { allowVisuals: true, imageMode: 'disabled', reveal: 'observe' },
-    } };
+    } });
+    checkedCharts.set(mapped, { fact: mapped.input.facts[0], bindings });
+    return mapped;
   } catch (error) { return { issue: error.message }; }
 }
 
@@ -92,11 +100,12 @@ export function nativeProposal(result, mapped) {
   if (rows.some(r => r.type === 'photo')) return refuse('AL draws an asset-ID placeholder; its inspected renderer does not display the source photo bytes.');
   if (rows.some(r => r.type === 'prediction')) return refuse('AL Reader does not wire interaction callbacks or response IDs; this interaction is not saved or assessed there.');
   if (rows.some(r => !['hint', 'bars'].includes(r.type))) return refuse('No native projection for this component or composition; keep it in the separate fixture.');
-  if (result?.outcome !== 'visual' || !mapped?.bindings || rows.filter(r => r.type === 'bars').length !== 1) return refuse('No evidence-bound static chart to project.');
-  const f = result.artifact.facts.find(f => f.id === rows.find(r => r.type === 'bars').fact);
-  const [axes, ...points] = mapped.bindings;
-  if (!f || points.length !== f.rows.length || f.domain.kind !== 'category' ||
-      JSON.stringify(f) !== JSON.stringify(mapped.input.facts[0])) return refuse('Chart values, labels, and units must match the evidence-bound host input.');
+  if (result?.outcome !== 'visual' || rows.filter(r => r.type === 'bars').length !== 1) return refuse('No evidence-bound static chart to project.');
+  const seal = checkedCharts.get(mapped);
+  if (!seal) return refuse('Use the original evidence-bound mapping returned by adapt.');
+  const resultFact = result.artifact.facts.find(f => f.id === rows.find(r => r.type === 'bars').fact);
+  const { fact: f, bindings: [axes, ...points] } = seal;
+  if (!isDeepStrictEqual(resultFact, f)) return refuse('Chart values, labels, and units must match the evidence-bound host input.');
   const bindings = [];
   const bind = (id, source) => {
     const binding_id = `binding-${id}`;

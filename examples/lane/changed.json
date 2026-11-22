@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "objective": "predict-passing-lane",
+  "evidence": {
+    "kind": "unknown"
+  },
+  "facts": {
+    "rule": "marker-overlap-v1",
+    "scenario": {
+      "id": "touchline-a",
+      "passer": [
+        32,
+        74
+      ],
+      "receiver": [
+        208,
+        74
+      ],
+      "defender": [
+        128,
+        98
+      ]
+    }
+  },
+  "constraints": {
+    "offline": true,
+    "allowDiagram": true,
+    "reveal": "after-prediction-or-skip"
+  }
+}

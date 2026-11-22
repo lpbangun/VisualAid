@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "objective": "predict-passing-lane",
+  "evidence": {
+    "kind": "demonstrated",
+    "skill": "marker-overlap-v1",
+    "exampleId": "prior-drill-08"
+  },
+  "facts": {
+    "rule": "marker-overlap-v1",
+    "scenario": {
+      "id": "touchline-b",
+      "passer": [
+        32,
+        96
+      ],
+      "receiver": [
+        208,
+        44
+      ],
+      "defender": [
+        125,
+        91
+      ]
+    }
+  },
+  "constraints": {
+    "offline": true,
+    "allowDiagram": true,
+    "reveal": "after-prediction-or-skip"
+  }
+}

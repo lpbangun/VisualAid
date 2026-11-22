@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "objective": "inspect-match-footage",
+  "evidence": {
+    "kind": "unknown"
+  },
+  "facts": {
+    "rule": "marker-overlap-v1"
+  },
+  "constraints": {
+    "offline": true,
+    "allowDiagram": true,
+    "reveal": "after-prediction-or-skip"
+  }
+}

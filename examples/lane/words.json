@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "objective": "state-passing-lane-rule",
+  "evidence": {
+    "kind": "unknown"
+  },
+  "facts": {
+    "rule": "marker-overlap-v1"
+  },
+  "constraints": {
+    "offline": true,
+    "allowDiagram": false,
+    "reveal": "after-prediction-or-skip"
+  }
+}

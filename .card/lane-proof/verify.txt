@@ -1,0 +1,32 @@
+✔ one deterministic author entry selects support-first or prediction-first from typed evidence (25.228242ms)
+✔ fresh facts make a fresh attempt; equivalent JSON property order does not (2.843698ms)
+✔ words-only and no-fit do not fabricate a visual, evidence or an attempt (1.33909ms)
+✔ unsupported input, untrusted extras, invalid evidence and changed output facts are rejected (3.48475ms)
+✔ same overlap rule includes tangency, works on a diagonal and checks the finite segment (1.154732ms)
+✔ checked A2UI mapping preserves order, facts and binding references for the same composition (4.846534ms)
+✔ objectives select typed, evidence-based, fictional, or text routes independently of adapter availability (3.415856ms)
+✔ bad spec: wrong-relationship is invalid, no HTML (10.988921ms)
+✔ bad spec: changed-comparison is invalid, no HTML (2.22532ms)
+✔ bad spec: bad-units is invalid, no HTML (1.456776ms)
+✔ bad spec: markup is invalid, no HTML (0.929905ms)
+✔ bad spec: unsupported-version is unsupported, no HTML (0.676205ms)
+✔ bad spec: documentary-scene is invalid, no HTML (3.207765ms)
+✔ controlled comparison shares one exact frame and wording; free text is escaped (1.923497ms)
+✔ stripe positions, mixture defaults, and exact chart data are rendered by code (2.754844ms)
+✔ valid does not confer approval; trusted approval binds exact content (0.665949ms)
+✔ source admission pins original bytes and preserves distinct rights evidence (2.397147ms)
+✔ missing, ambiguous or mismatched source does not display a photo (3.064359ms)
+✔ adapter gates never call even with an installed provider-shaped spy (0.693921ms)
+✔ simulation ingests actual bytes, with explicit route, usage and unreviewed status (5.735378ms)
+✔ returned markup/URLs are not raster data; broken adapter fails once, with no retry (1.208123ms)
+✔ CLI emits useful receipts and nonzero status on invalid input (208.995213ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 380.155485
+Built 11 lessons/policy states, receipts and index: preview/index.html
+Built 5 simulated offline compositions: lane-review/index.html

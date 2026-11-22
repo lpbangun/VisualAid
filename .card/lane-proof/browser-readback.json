@@ -1,0 +1,95 @@
+{
+  "browser": "Chromium 149.0.7827.55",
+  "transport": "file://, offline",
+  "errors": [],
+  "storageKeys": [
+    "visualaid:lane:v1:83d1d7c1c3534109b255df5b6a54e366ceee275797138cdb89451eae7aea6339",
+    "visualaid:lane:v1:902d4ad81874668861a68759f5c83bb92743218b3967091d2a8e44e32c5f58eb",
+    "visualaid:lane:v1:ac6a4a28471cb5b8a0ce1f1ec0b821f826fdfdbba32dbd545101012a0d9fde36"
+  ],
+  "accessibility": {
+    "accessibleBefore": "- paragraph: YOUR TASK\n- heading \"Predict and explain\" [level=3]\n- paragraph: If the pass travels straight from P to R, does the defender’s marker block it?\n- figure \"P Passer R Receiver D Defender Straight pass\"\n- group:\n  - text: Pitch positions in words\n  - paragraph: \"Grid: 240 by 140 units. Start at the top left: x increases right; y increases down. The pass is the segment from P to R. The defender’s circle has radius 8 units.\"\n  - table \"Marker centres\":\n    - caption: Marker centres\n    - rowgroup:\n      - row \"Marker x y\":\n        - columnheader \"Marker\"\n        - columnheader \"x\"\n        - columnheader \"y\"\n    - rowgroup:\n      - row \"Passer (P) 32 74\":\n        - rowheader \"Passer (P)\"\n        - cell \"32\"\n        - cell \"74\"\n      - row \"Receiver (R) 208 74\":\n        - rowheader \"Receiver (R)\"\n        - cell \"208\"\n        - cell \"74\"\n      - row \"Defender (D) 128 80\":\n        - rowheader \"Defender (D)\"\n        - cell \"128\"\n        - cell \"80\"\n- group \"Your prediction\":\n  - text: Your prediction\n  - radio \"Open lane\"\n  - text: Open lane\n  - radio \"Blocked lane\"\n  - text: Blocked lane\n- text: Why? Use something you notice about the positions.\n- textbox \"Why? Use something you notice about the positions.\"\n- paragraph: Your reason is saved on this device, not graded.\n- button \"Reveal after prediction\"\n- button \"Skip to explanation\"\n- status\n- status: Saved on this device.",
+    "narrowWidth": 390
+  },
+  "storage": {
+    "draft": {
+      "version": 1,
+      "evidenceBasis": {
+        "kind": "unknown"
+      },
+      "route": "support-first",
+      "learnerAction": "draft",
+      "supportUsed": {
+        "worked": true,
+        "hint": false
+      },
+      "choice": "blocked",
+      "reason": "The defender is 6 units from the line and the circle reaches 8.",
+      "layoutReversed": true
+    },
+    "afterReload": {
+      "version": 1,
+      "evidenceBasis": {
+        "kind": "unknown"
+      },
+      "route": "support-first",
+      "learnerAction": "draft",
+      "supportUsed": {
+        "worked": true,
+        "hint": false
+      },
+      "choice": "blocked",
+      "reason": "The defender is 6 units from the line and the circle reaches 8.",
+      "layoutReversed": true
+    },
+    "revealed": {
+      "version": 1,
+      "evidenceBasis": {
+        "kind": "unknown"
+      },
+      "route": "support-first",
+      "learnerAction": "predicted",
+      "supportUsed": {
+        "worked": true,
+        "hint": false
+      },
+      "choice": "blocked",
+      "reason": "The defender is 6 units from the line and the circle reaches 8.",
+      "layoutReversed": true
+    },
+    "known": {
+      "version": 1,
+      "evidenceBasis": {
+        "kind": "demonstrated",
+        "skill": "marker-overlap-v1",
+        "exampleId": "prior-drill-08"
+      },
+      "route": "prediction-first",
+      "learnerAction": "predicted",
+      "supportUsed": {
+        "worked": true,
+        "hint": true
+      },
+      "choice": "blocked",
+      "reason": "The defender is well below the diagonal path.",
+      "layoutReversed": false
+    },
+    "skipped": {
+      "version": 1,
+      "evidenceBasis": {
+        "kind": "unknown"
+      },
+      "route": "support-first",
+      "learnerAction": "skipped",
+      "supportUsed": {
+        "worked": false,
+        "hint": false
+      },
+      "choice": "",
+      "reason": "",
+      "layoutReversed": false
+    }
+  },
+  "layout": "Panel order swapped and restored; draft never revealed by either action",
+  "a2uiRender": "not run"
+}

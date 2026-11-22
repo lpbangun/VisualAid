@@ -1,0 +1,109 @@
+
+$ node src/lane-cli.mjs compose examples/lane/unknown.json .card/lane-cli-check/unknown
+{
+  "version": 1,
+  "author": {
+    "kind": "simulated-offline",
+    "id": "lane-layout-policy-v1",
+    "liveCalls": false
+  },
+  "route": "support-first",
+  "reason": "No task-specific evidence was supplied. Offer a separate worked example or let the learner go straight to predicting.",
+  "objective": "predict-passing-lane",
+  "evidenceBasis": {
+    "kind": "unknown"
+  },
+  "validation": "mechanically-checked",
+  "review": "unreviewed",
+  "scope": "illustrative; not a mastery verdict"
+}
+exit 0; standalone input, artifact, receipt (and mapping when applicable) match review; HTML exists
+
+$ node src/lane-cli.mjs compose examples/lane/demonstrated.json .card/lane-cli-check/demonstrated
+{
+  "version": 1,
+  "author": {
+    "kind": "simulated-offline",
+    "id": "lane-layout-policy-v1",
+    "liveCalls": false
+  },
+  "route": "prediction-first",
+  "reason": "The host reports a relevant prior demonstration. Start with a fresh prediction and leave support available.",
+  "objective": "predict-passing-lane",
+  "evidenceBasis": {
+    "kind": "demonstrated",
+    "skill": "marker-overlap-v1",
+    "exampleId": "prior-drill-08"
+  },
+  "validation": "mechanically-checked",
+  "review": "unreviewed",
+  "scope": "illustrative; not a mastery verdict"
+}
+exit 0; standalone input, artifact, receipt (and mapping when applicable) match review; HTML exists
+
+$ node src/lane-cli.mjs compose examples/lane/changed.json .card/lane-cli-check/changed
+{
+  "version": 1,
+  "author": {
+    "kind": "simulated-offline",
+    "id": "lane-layout-policy-v1",
+    "liveCalls": false
+  },
+  "route": "support-first",
+  "reason": "No task-specific evidence was supplied. Offer a separate worked example or let the learner go straight to predicting.",
+  "objective": "predict-passing-lane",
+  "evidenceBasis": {
+    "kind": "unknown"
+  },
+  "validation": "mechanically-checked",
+  "review": "unreviewed",
+  "scope": "illustrative; not a mastery verdict"
+}
+exit 0; standalone input, artifact, receipt (and mapping when applicable) match review; HTML exists
+
+$ node src/lane-cli.mjs compose examples/lane/words.json .card/lane-cli-check/words
+{
+  "version": 1,
+  "author": {
+    "kind": "simulated-offline",
+    "id": "lane-layout-policy-v1",
+    "liveCalls": false
+  },
+  "route": "words-only",
+  "reason": "The task is to state the rule. A diagram adds no required evidence.",
+  "objective": "state-passing-lane-rule",
+  "evidenceBasis": {
+    "kind": "unknown"
+  },
+  "validation": "mechanically-checked",
+  "review": "unreviewed",
+  "scope": "illustrative; not a mastery verdict"
+}
+exit 0; standalone input, artifact, receipt (and mapping when applicable) match review; HTML exists
+
+$ node src/lane-cli.mjs compose examples/lane/no-fit.json .card/lane-cli-check/no-fit
+{
+  "version": 1,
+  "author": {
+    "kind": "simulated-offline",
+    "id": "lane-layout-policy-v1",
+    "liveCalls": false
+  },
+  "route": "no-fit",
+  "reason": "This objective needs actual match footage. The offline toy pitch is not evidence of what happened in a match.",
+  "objective": "inspect-match-footage",
+  "evidenceBasis": {
+    "kind": "unknown"
+  },
+  "validation": "mechanically-checked",
+  "review": "unreviewed",
+  "scope": "illustrative; not a mastery verdict"
+}
+exit 0; standalone input, artifact, receipt (and mapping when applicable) match review; HTML exists
+
+$ node src/lane-cli.mjs compose examples/lane/unsupported.json .card/lane-cli-check/rejected
+{
+  "status": "rejected",
+  "issue": "Unsupported intent version."
+}
+exit 2; no output directory or artifact written

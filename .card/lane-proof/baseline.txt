@@ -1,0 +1,25 @@
+✔ objectives select typed, evidence-based, fictional, or text routes independently of adapter availability (4.46091ms)
+✔ bad spec: wrong-relationship is invalid, no HTML (7.958904ms)
+✔ bad spec: changed-comparison is invalid, no HTML (1.19152ms)
+✔ bad spec: bad-units is invalid, no HTML (2.111622ms)
+✔ bad spec: markup is invalid, no HTML (1.120273ms)
+✔ bad spec: unsupported-version is unsupported, no HTML (0.578458ms)
+✔ bad spec: documentary-scene is invalid, no HTML (1.265481ms)
+✔ controlled comparison shares one exact frame and wording; free text is escaped (1.514796ms)
+✔ stripe positions, mixture defaults, and exact chart data are rendered by code (2.09053ms)
+✔ valid does not confer approval; trusted approval binds exact content (0.658199ms)
+✔ source admission pins original bytes and preserves distinct rights evidence (2.526063ms)
+✔ missing, ambiguous or mismatched source does not display a photo (3.231915ms)
+✔ adapter gates never call even with an installed provider-shaped spy (1.01881ms)
+✔ simulation ingests actual bytes, with explicit route, usage and unreviewed status (6.210778ms)
+✔ returned markup/URLs are not raster data; broken adapter fails once, with no retry (1.33176ms)
+✔ CLI emits useful receipts and nonzero status on invalid input (214.734591ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 367.866448
+Built 11 lessons/policy states, receipts and index: preview/index.html

@@ -24,6 +24,28 @@ node src/cli.mjs validate examples/bad/wrong-relationship.json   # exit 2
 
 `validate` checks the format and the component's enforceable rules; `route` adds objective-based choice and reason. `admit` works directly on a host-checked manifest and a local file. `render` writes lesson HTML, a JSON receipt, trusted browser assets and any accepted raster bytes. Exit 2 means invalid/unsupported spec or rejected admission; file/operational failures exit 1. A valid spec may produce a useful no-image page (exit 0); check `media.status`. Use a dedicated output directory. The CLI has no switch for any live provider.
 
+## Passing-lane scaffold review (standalone)
+
+`./verify-visualaid` also generates **`lane-review/index.html`**, separate from the original gallery. Open it as a local file in Chromium. The same simulated offline composer uses typed host inputs to build both evidence paths, a changed-facts case, a words-only control, and a no-fit receipt. No model interprets the inputs, and no host is connected.
+
+- **Unknown evidence:** open a different worked example, ask for a hint, or go straight to the task. **Prior demonstration:** start with a fresh pitch; the same support is optional.
+- Predict and enter a reason before revealing, or choose **Skip to explanation** (not a submitted prediction). **Pitch positions in words** exposes the same grid and marker centres without the verdict. Feedback checks the choice only.
+- Swap the panels, reload, and return to the same case to check the saved draft. Then open **Changed facts** to see a fresh attempt despite the same scenario ID. Storage is browser-local; keep using the same file URL and browser profile. Other browsers/settings may deny or isolate `file://` storage; current-page work still works if storage is denied.
+- **Inspect this composition** links to the exact input, artifact, receipt and, where applicable, the checked A2UI mapping. A real A2UI render was **not run**.
+
+Compose a different host input into a dedicated output directory, or replay the official local review:
+
+```sh
+node src/lane-cli.mjs compose examples/lane/unknown.json lane-review/single-unknown
+node src/lane-cli.mjs compose examples/lane/demonstrated.json lane-review/single-demonstrated
+node src/lane-cli.mjs compose examples/lane/unsupported.json lane-review/rejected  # exit 2
+./verify-visualaid
+PLAYWRIGHT_MODULE=/absolute/path/to/existing/playwright/index.mjs \
+  node scripts/lane-browser-proof.mjs .card/lane-recheck
+```
+
+See [the passing-lane contract and framework comparison](LANE.md) and [builder proof](.card/lane-proof/). The prototype does not establish learner gains, mastery, production accessibility, real author quality, framework superiority or host compatibility.
+
 ## As an agent or host
 
 Start with [the examples](examples/) and change fields for the objective, rather than asking a model to choose drawing primitives. See the [v1 contract](SPEC.md) for exact fields. Pick `state-a-rule` when a visual adds no relationship, not as a catch-all for malformed data. A real-photo task with missing rights or bytes stays a real-photo task and explains what is missing. It is not rerouted to generation. A scene task with a disabled, unavailable, unverified or unauthorized image connection gets a text alternative, not a different image provider.

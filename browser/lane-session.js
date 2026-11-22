@@ -35,6 +35,32 @@
       const first = originalOrder[state.layoutReversed ? 1 : 0];
       if (composition.firstElementChild !== first) composition.prepend(first);
     }
+    function measurement(scenario) {
+      const [ax, ay] = scenario.passer, [bx, by] = scenario.receiver, [cx, cy] = scenario.defender;
+      const { x, y, distance } = passingLane.closest(scenario);
+      const { radius } = passingLane.rule;
+      const padding = radius + 8;
+      const left = Math.min(x, cx) - padding, top = Math.min(y, cy) - padding;
+      const svg = (tag, attrs) => {
+        const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+        return node;
+      };
+      const graphic = svg('svg', { 'aria-hidden': 'true', focusable: 'false', class: 'lane-detail',
+        viewBox: `${left} ${top} ${Math.abs(x - cx) + 2 * padding} ${Math.abs(y - cy) + 2 * padding}` });
+      graphic.append(svg('line', { class: 'segment', x1: ax, y1: ay, x2: bx, y2: by }),
+        svg('circle', { class: 'reach-ring', cx, cy, r: radius }),
+        svg('line', { class: 'distance-guide', x1: x, y1: y, x2: cx, y2: cy }),
+        svg('circle', { class: 'distance-point', cx, cy, r: .85 }),
+        svg('circle', { class: 'distance-point', cx: x, cy: y, r: .85 }));
+      const text = document.createElement('p');
+      const label = Number.isInteger(distance) ? distance : `about ${Number(distance.toPrecision(3))}`;
+      text.textContent = `Closest point on the pass: ${label} units from D’s centre. D’s reach: ${radius} units. The dotted guide marks that distance in the close-up.`;
+      const detail = document.createElement('div');
+      detail.className = 'lane-measurement';
+      detail.append(graphic, text);
+      return detail;
+    }
     function showFeedback() {
       form.querySelector('.actions').hidden = revealed();
       for (const radio of radios) radio.disabled = revealed();
@@ -44,8 +70,8 @@
       // Read the exact neutral marker positions. The assessed verdict is not
       // emitted by the author or HTML generator; evaluate only after reveal.
       const scenario = Object.fromEntries(['passer', 'receiver', 'defender'].map(role => {
-        const marker = lesson.querySelector(`.prediction .${role} circle`);
-        return [role, [Number(marker.getAttribute('cx')), Number(marker.getAttribute('cy'))]];
+        const { x, y } = lesson.querySelector(`.prediction .${role}`).dataset;
+        return [role, [Number(x), Number(y)]];
       }));
       const result = passingLane.evaluate(scenario);
       const title = document.createElement('strong');
@@ -55,7 +81,7 @@
       const choiceFeedback = document.createElement('p');
       choiceFeedback.textContent = state.learnerAction === 'skipped' ? 'Explanation only. No prediction submitted.'
         : `Your choice (${state.choice}) ${state.choice === result ? 'matches' : 'does not match'} the toy rule. Your reason was captured as entered, not evaluated.`;
-      feedback.append(title, explanation, choiceFeedback);
+      feedback.append(title, explanation, measurement(scenario), choiceFeedback);
     }
     function restore() {
       try {

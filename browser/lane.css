@@ -34,16 +34,24 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
 .support{background:#edf4eb}
 .support > details{border-top:1px solid var(--line);padding:.65rem 0 .2rem}
 .control{max-width:68ch}
-.field{margin:.7rem 0;width:min(100%,410px)}
-.pitch{display:block;width:100%;background:#244b42;border-radius:.45rem}
-.boundary,.markings{fill:none;stroke:#b1cdbd;stroke-width:.65}
-.markings{opacity:.65}
-.segment{stroke:#faffef;stroke-width:1.25}
-.marker circle{fill:#f7fff7;stroke:#162d2a;stroke-width:1.25}
-.marker.defender circle{fill:#ffcf7b;fill-opacity:.76;stroke:#141d1b}
-.marker text{text-anchor:middle;font-size:8px;font-weight:850;fill:#162d2a}
-figcaption{display:flex;flex-wrap:wrap;gap:.15rem .7rem;margin-top:.25rem;color:var(--muted);font-size:.78rem}
-figcaption i{display:inline-block;width:.95rem;border-top:2px solid var(--green);vertical-align:middle}
+.field,.lane-measurement{--lane-surface:var(--visualaid-surface,#fff);--lane-actor:var(--visualaid-ink,#202124);--lane-target:var(--visualaid-accent,#25568b);--lane-obstacle:var(--visualaid-ink,#202124);--lane-guide:var(--visualaid-muted,#495057);--lane-line:var(--visualaid-line,#bfc5cb);--lane-on-actor:var(--visualaid-on-accent,#fff)}
+.field{margin:.7rem 0;width:100%}
+.pitch,.lane-detail{display:block;width:100%;background:var(--lane-surface);border:1px solid var(--lane-line);border-radius:.45rem}
+.boundary,.markings{fill:none;stroke:var(--lane-line);stroke-width:.7}
+.segment,.scale{fill:none;stroke:var(--lane-guide);stroke-width:1.4}
+.marker text{text-anchor:middle;font-size:8px;font-weight:850;fill:var(--lane-actor)}
+.marker.passer circle{fill:var(--lane-actor)}
+.marker.passer text{fill:var(--lane-on-actor)}
+.marker.receiver circle{fill:var(--lane-surface);stroke:var(--lane-target);stroke-width:1.5}
+.marker.defender circle,.reach-ring{fill:none;stroke:var(--lane-obstacle);stroke-width:1.2}
+.scale-label{font-size:8px;fill:var(--lane-guide)}
+figcaption{display:flex;flex-wrap:wrap;gap:.15rem .7rem;margin-top:.25rem;color:var(--muted);font-size:.8rem}
+figcaption i{display:inline-block;width:.95rem;border-top:2px solid var(--lane-guide);vertical-align:middle}
+.lane-measurement{margin:.7rem 0}
+.lane-detail{width:auto;max-width:100%;height:9rem;margin-bottom:.4rem}
+.lane-detail :is(.segment,.reach-ring){stroke-width:.6}
+.distance-guide{stroke:var(--lane-obstacle);stroke-width:.55;stroke-dasharray:1 1}
+.distance-point{fill:var(--lane-obstacle)}
 .positions,.records{font-size:.9rem}
 .positions{padding-bottom:.45rem}
 .positions table{border-collapse:collapse;text-align:left;width:min(100%,300px)}
@@ -57,17 +65,17 @@ fieldset{min-width:0;padding:0;border:0;margin:0 0 .65rem}
 legend,.reason-label{font-weight:740;padding:0}
 .reason-label span{display:block;font-size:.87rem;color:var(--muted);font-weight:normal}
 .choices,.actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.3rem}
-.choices label{display:inline-flex;gap:.35rem;align-items:center;padding:.26rem .55rem;border:1px solid var(--line);border-radius:.3rem}
+.choices label{display:inline-flex;gap:.35rem;align-items:center;min-height:2.75rem;padding:.26rem .55rem;border:1px solid #6c817b;border-radius:.3rem}
 input[type=radio]{margin:0;accent-color:var(--green)}
 textarea{display:block;width:100%;resize:vertical;border:1px solid #6c817b;border-radius:.3rem;margin-top:.22rem;padding:.4rem;color:inherit;background:white;font:inherit}
 .reason-note,.storage,.records span,.foot{color:var(--muted);font-size:.8rem}
 .storage:empty{display:none}
 .storage{margin-top:.45rem}
-button{font:700 .9rem/1.3 system-ui,sans-serif;padding:.48rem .66rem;background:#165844;color:white;border:1px solid #165844;border-radius:.35rem;cursor:pointer}
+button{min-height:2.75rem;font:700 .9rem/1.3 system-ui,sans-serif;padding:.48rem .66rem;background:#165844;color:white;border:1px solid #165844;border-radius:.35rem;cursor:pointer}
 button.secondary{background:#fff;color:var(--green);border-color:#769b87}
 button:hover{box-shadow:inset 0 0 0 1px currentColor}
 .records{margin-top:.85rem}
 .records ul{margin:.35rem 0;padding-left:1.3rem}
 .foot{border-top:1px solid var(--line);padding:1rem 0;align-items:flex-start}
 @media(max-width:680px){.composition{grid-template-columns:1fr}.case-head{display:block}.case-head button{margin:.25rem 0 .75rem}.mast span{font-size:.66rem}.foot{display:block}}
-@media(forced-colors:active){.pitch{forced-color-adjust:none}}
+@media(forced-colors:active){.pitch,.lane-detail{forced-color-adjust:none}}

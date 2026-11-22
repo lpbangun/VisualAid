@@ -13,6 +13,6 @@ mkdir -p "$module"
 npm --offline --ignore-scripts --userconfig /dev/null --globalconfig "$build/empty-global-npmrc" --cache "$build/npm-cache" pack --pack-destination "$build" > "$build/archive-name.txt"
 archive=$(head -n 1 "$build/archive-name.txt")
 tar -xzf "$build/$archive" --strip-components=1 -C "$module"
-cp consumer/cases.mjs consumer/build.mjs consumer/host.css consumer/host.js "$consumer/"
+cp consumer/*.mjs consumer/host.css consumer/host.js "$consumer/"
 cp fixtures/earthrise.json fixtures/earthrise.jpg fixtures/observatory.png "$consumer/fixtures/"
 node "$consumer/build.mjs" "$@"

@@ -43,7 +43,12 @@ try {
     assert.equal(await pred().locator('svg').getAttribute('aria-hidden'), 'true');
     assert.equal(await pred().locator('svg').getAttribute('aria-label'), null);
     const ax = await pred().ariaSnapshot();
-    assert.doesNotMatch(ax, /Lane (blocked|open)\.|touches or crosses|There is a gap/);
+    assert.doesNotMatch(ax, /Lane (blocked|open)\.|The defender’s circle touches or crosses|There is a gap|Closest point on the pass/);
+    assert.equal(await pred().locator('.lane-detail').count(), 0);
+    const ring = pred().locator('.pitch .defender circle');
+    assert.equal(await ring.getAttribute('r'), '8');
+    assert.equal(await ring.evaluate(el => getComputedStyle(el).fill), 'none');
+    assert.ok((await ring.boundingBox()).width >= 20);
     const roles = ['passer', 'receiver', 'defender'];
     const coords = await pred().locator('.pitch circle').evaluateAll(circles => circles.map(c => ['cx', 'cy'].map(a => Number(c.getAttribute(a)))));
     assert.deepEqual(coords, roles.map(role => expected[role]));
@@ -115,10 +120,15 @@ try {
   await page.reload();
   assert.match(await verdict().innerText(), /Lane blocked/);
   assert.equal(await reason().inputValue(), draftReason);
+  const closeup = pred().locator('.lane-detail');
+  assert.match(await verdict().innerText(), /Closest point on the pass: 6 units.*reach: 8 units/);
+  assert.equal(await closeup.locator('.distance-guide').getAttribute('y2'), '80');
+  assert.ok((await closeup.locator('.reach-ring').boundingBox()).width > (await pred().locator('.pitch .defender circle').boundingBox()).width);
   await shot('04-unknown-reveal');
 
   // Fresh task first, no automatic support. Narrow width and keyboard disclosure.
   await page.setViewportSize({ width: 390, height: 844 });
+  await shot('04b-unknown-reveal-mobile');
   await navigate('Prior demonstration', 'demonstrated');
   assert.deepEqual(await order(), ['prediction', 'support']);
   assert.equal(await current().locator('[data-support][open]').count(), 0);
@@ -169,10 +179,10 @@ try {
   assert.deepEqual(storageKeys, (await Promise.all(['unknown', 'demonstrated', 'changed'].map(key))).sort());
   assert.deepEqual(errors, []);
   const report = { browser: `Chromium ${browser.version()}`, transport: 'file://, offline', errors, storageKeys,
-    accessibility: { accessibleBefore, narrowWidth: 390 }, storage: { draft, afterReload, revealed, known, skipped },
+    accessibility: { accessibleBefore, narrowWidth: 390, revealMeasurement: { distance: 6, radius: 8, units: 'grid units', beforeReveal: 'not present' } }, storage: { draft, afterReload, revealed, known, skipped },
     layout: 'Panel order swapped and restored; draft never revealed by either action', a2uiRender: 'not run' };
   const evidence = JSON.stringify(report, null, 2) + '\n';
   await writeFile(join(proof, 'browser-readback.json'), evidence);
   console.log('PASS: keyboard prediction + reason, neutral pitch/accessible table, draft reload and swap, choice feedback, changed facts, skip, words-only and no-fit; 0 errors.');
-  console.log(`Readback and 10 screenshots: ${proof}`);
+  console.log(`Readback and 11 screenshots: ${proof}`);
 } finally { await browser.close(); }

@@ -1,26 +1,29 @@
-.va-root { --va-ink:var(--visualaid-ink,#172d37); --va-muted:var(--visualaid-muted,#435763); --va-teal:var(--visualaid-accent,#235c57); --va-line:var(--visualaid-line,#bacac9); --va-paper:var(--visualaid-surface,#fff); color:var(--va-ink); font:1rem/1.55 var(--visualaid-font,system-ui,sans-serif); overflow-wrap:anywhere; min-width:0; }
+/* Host skin inputs; the figure maps them to task roles, not input geometry. */
+.va-root { --va-ink:var(--visualaid-ink,#202124); --va-muted:var(--visualaid-muted,#494e56); --va-line:var(--visualaid-line,#c6c8ce); --va-paper:var(--visualaid-surface,#fff); --va-wash:var(--visualaid-subtle,#f4f5f7); --va-emphasis:var(--visualaid-accent,#374151); --va-on-emphasis:var(--visualaid-on-accent,#fff); --va-guide:var(--va-muted); --va-title:var(--visualaid-title-font,Georgia,serif); --va-label:var(--visualaid-label-font,ui-monospace,monospace); color:var(--va-ink); font:1rem/1.55 var(--visualaid-font,system-ui,sans-serif); overflow-wrap:anywhere; min-width:0; }
 .va-root *, .va-root *::before, .va-root *::after { box-sizing:border-box; }
 .va-root [hidden] { display:none !important; }
 .va-root p, .va-root figure, .va-root h3, .va-root fieldset { margin:0; }
-.va-root :is(summary, a, button, input, textarea):focus-visible { outline:3px solid #086d9a; outline-offset:3px; }
-.va-root a { color:#15576b; text-underline-offset:.16em; }
+.va-root :is(summary, a, button, input, textarea):focus-visible { outline:3px solid var(--va-emphasis); outline-offset:3px; }
+.va-root a { color:var(--va-emphasis); text-underline-offset:.16em; }
 .va-task { font-weight:650; padding:.1rem 0 .4rem; }
 .va-row { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:1rem; margin:.75rem 0; }
 .va-row > * { min-width:0; }
 .va-root { container-type:inline-size; }
 @container (min-width: 45rem) { .va-pair { grid-template-columns:minmax(0, 1.7fr) minmax(0, 1fr); } }
 .va-chart, .va-prediction { padding:clamp(.7rem,2.5vw,1.5rem); background:var(--va-paper); border:1px solid var(--va-line); border-radius:var(--visualaid-radius,.4rem); }
-.va-chart :is(figcaption,h3) { font-weight:700; font-size:1.22rem; letter-spacing:-.02em; }
+.va-chart :is(figcaption,h3) { font:600 1.22rem/1.3 var(--va-title); }
 .va-chart .va-chart-source { font-size:.83rem; font-weight:500; color:var(--va-muted); }
 .va-axis-name { font-size:.84rem; font-weight:650; color:var(--va-muted); }
 .va-bars, .va-line { margin:1rem 0; }
 .va-bars .va-axis-name { margin-bottom:.5rem; }
 .va-bar-row { display:grid; grid-template-columns:minmax(3.2rem,.8fr) minmax(0,2.3fr) 3.55rem; align-items:center; gap:.55rem; min-height:2.25rem; font-size:.9rem; }
-.va-bar-row svg { display:block; width:100%; height:1.3rem; background:#e9f0ec; border-left:1px solid var(--va-ink); }
+.va-bar-row svg { display:block; width:100%; height:1.3rem; background:var(--va-wash); border-left:1px solid var(--va-guide); }
+.va-bar-row svg rect { fill:var(--va-emphasis); }
+.va-bar-row svg line { stroke:var(--va-guide); opacity:.27; }
 .va-bar-row strong { font-variant-numeric:tabular-nums; }
 .va-ticks { min-height:1.5rem; color:var(--va-muted); font-size:.75rem; }
 .va-ticks div { display:flex; justify-content:space-between; }
-.va-ticks div span { width:0; display:grid; justify-content:center; }
+.va-ticks div span { width:0; display:grid; justify-content:center; white-space:nowrap; }
 .va-ticks div span:first-child { justify-content:start; }
 .va-ticks div span:last-child { justify-content:end; }
 @container (max-width: 34rem) { .va-ticks div span:nth-child(2), .va-ticks div span:nth-child(4) { visibility:hidden; } }
@@ -28,11 +31,11 @@
 .va-plot text { fill:var(--va-muted); font:600 18px system-ui,sans-serif; }
 .va-grid { stroke:var(--va-line); }
 .va-baseline { stroke:var(--va-muted); fill:none; }
-.va-series { stroke:#1a6861; stroke-width:3; fill:none; }
-.va-plot circle { fill:#174e49; stroke:var(--va-paper); stroke-width:1.4; }
+.va-series { stroke:var(--va-emphasis); stroke-width:3; fill:none; }
+.va-plot circle { fill:var(--va-emphasis); stroke:var(--va-paper); stroke-width:1.4; }
 .va-x-name { text-align:center; }
 .va-scope { color:var(--va-muted); font-size:.86rem; margin-bottom:.8rem !important; }
-.va-root summary { min-height:2rem; padding:.26rem 0; cursor:pointer; font-weight:650; }
+.va-root summary { min-height:2.75rem; padding:.56rem 0; cursor:pointer; font-weight:650; }
 .va-table { border-collapse:collapse; width:100%; margin-top:.6rem; font-size:.94rem; font-variant-numeric:tabular-nums; }
 .va-table caption { text-align:left; color:var(--va-muted); margin-bottom:.3rem; }
 .va-table :is(th,td) { text-align:left; padding:.35rem .5rem; border-bottom:1px solid var(--va-line); }
@@ -42,28 +45,29 @@
 .va-photo img, .va-illustration img { display:block; width:100%; height:auto; }
 .va-photo-frame svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 .va-photo-frame svg :is(path,circle) { stroke:#ffdf9e; fill:#243039; }
-.va-photo-frame svg .va-dot { fill:#ffdf9e; stroke:#243039; }
+.va-photo-frame svg .va-dot { fill:none; stroke:#ffdf9e; }
+.va-photo-frame svg .va-dot-halo { fill:none; stroke:#202124; }
 .va-photo-frame svg text { fill:#ffefce; font-family:system-ui,sans-serif; font-weight:700; }
-.va-photo-status { padding:.45rem .7rem; background:#233b47; color:#fffdf7; font-size:.86rem; font-weight:650; }
+.va-photo-status, .va-illustration figcaption { padding:.65rem .8rem; background:var(--va-wash); color:var(--va-ink); font-size:.9rem; }
+.va-photo-status { font:600 .85rem/1.5 var(--va-label); }
 .va-anchors { padding-left:1.55rem; }
 .va-anchors li + li { margin-top:.4rem; }
-.va-photo figcaption { color:var(--va-muted); font-size:.88rem; }
-.va-illustration figcaption { padding:.7rem .9rem; background:#2b2541; color:#f7f0ff; font-size:.91rem; }
-.va-hint, .va-note, .va-statement { padding:.65rem .9rem; border-inline-start:3px solid #a16d35; background:#f6eddf; }
+.va-photo figcaption { display:grid; gap:.25rem; padding:.6rem .8rem; border-bottom:1px solid var(--va-line); color:var(--va-muted); background:var(--va-paper); font-size:.88rem; }
+.va-hint, .va-note, .va-statement { padding:.65rem .9rem; border-inline-start:3px solid var(--va-guide); background:var(--va-wash); }
 .va-hint[open] { padding-bottom:.9rem; }
-.va-statement { font:1.25rem/1.45 Georgia,serif; padding:1.1rem; }
+.va-statement { font:1.25rem/1.45 var(--va-title); padding:1.1rem; }
 .va-prediction h3 { margin-bottom:.4rem; }
 .va-prediction fieldset { border:0; padding:0; margin:.7rem 0; }
 .va-prediction legend { font-weight:650; }
 .va-options,.va-actions { display:flex; flex-wrap:wrap; gap:.45rem .8rem; }
-.va-options label { padding:.4rem .55rem .4rem .25rem; }
-.va-options input { accent-color:var(--va-teal); }
+.va-options label { display:flex; align-items:center; gap:.3rem; min-height:2.75rem; padding:.4rem .55rem .4rem .25rem; }
+.va-options input { accent-color:var(--va-emphasis); }
 .va-prediction textarea { display:block; margin:.35rem 0; width:100%; font:inherit; padding:.4rem; color:inherit; }
 .va-small { font-size:.84rem; color:var(--va-muted); }
 .va-actions { margin-top:.8rem; }
-.va-actions button { color:white; background:var(--va-teal); border:1px solid var(--va-teal); border-radius:.25rem; font:inherit; font-weight:650; padding:.5rem .75rem; cursor:pointer; }
-.va-actions button[data-va-skip] { color:#18443f; background:transparent; }
-.va-feedback { margin-top:.9rem !important; border-left:3px solid var(--va-teal); background:#e1efea; padding:.6rem .75rem; }
+.va-actions button { min-height:2.75rem; color:var(--va-on-emphasis); background:var(--va-emphasis); border:1px solid var(--va-emphasis); border-radius:.25rem; font:inherit; font-weight:650; padding:.5rem .75rem; cursor:pointer; }
+.va-actions button[data-va-skip] { color:var(--va-emphasis); background:transparent; }
+.va-feedback { margin-top:.9rem !important; border-left:3px solid var(--va-emphasis); background:var(--va-wash); padding:.6rem .75rem; }
 [data-va-status]:not(:empty) { margin-top:.45rem; }
 .va-references { font-size:.87rem; margin-top:1rem; color:var(--va-muted); }
 .va-references ul { margin-top:.2rem; padding-left:1.1rem; }

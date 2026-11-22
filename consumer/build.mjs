@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { browserAssets, composeAid, prepareImageRequest, renderAid } from '@visualaid/core';
 import { cases } from './cases.mjs';
+import { buildReader } from './al-reader.mjs';
 
 const root = fileURLToPath(new URL('./site/', import.meta.url));
 const fixture = file => readFile(new URL(`./fixtures/${file}`, import.meta.url));
@@ -13,7 +14,7 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 const json = x => JSON.stringify(x, null, 2) + '\n';
 const emit = (name, contents) => writeFile(join(root, name), contents);
 const csp = "default-src 'none'; img-src 'self' file:; style-src 'self' file:; script-src 'self' file:; base-uri 'none'; form-action 'none'; object-src 'none'";
-const doc = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${csp}"><title>${esc(title)} · VisualAid</title><link rel="stylesheet" href="host.css"><link rel="stylesheet" href="visualaid.css"><script defer src="visualaid.js"></script><script defer src="host.js"></script></head><body><header class="mast"><a href="index.html">VisualAid <span> / </span> Field notes</a><span>Offline reader fixture · v1</span></header><main>${body}</main><footer>Local inspection only. No lesson, progress or grades are sent to another service.</footer></body></html>\n`;
+const doc = (title, body, skin = 'field-notes') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${csp}"><title>${esc(title)} · VisualAid</title><link rel="stylesheet" href="host.css"><link rel="stylesheet" href="visualaid.css"><script defer src="visualaid.js"></script><script defer src="host.js"></script></head><body class="${skin}"><header class="mast"><a href="index.html">VisualAid <span> / </span> Field notes</a><span>Offline reader fixture · v1</span></header><main>${body}</main><footer>Local inspection only. No lesson, progress or grades are sent to another service.</footer></body></html>\n`;
 const outcomeLabel = { visual: 'Visual aid', text: 'Text alternative', 'no-fit': 'No suitable aid', invalid: 'Input not accepted' };
 
 await mkdir(join(root, 'media'), { recursive: true });
@@ -23,6 +24,7 @@ for (const [name, asset] of Object.entries({ 'visualaid.css': browserAssets.styl
 const extra = process.argv[2] ? [{ name: 'your-lesson', category: 'Caller-supplied', ...JSON.parse(await readFile(process.argv[2], 'utf8')), custom: true }]
   .map(({ input, layout, custom }) => ({ name: 'your-lesson', category: 'Caller-supplied', custom, input, layout })) : [];
 const listing = [];
+const examples = new Map();
 for (const { name, category, input, layout, mode, custom } of [...cases, ...extra]) {
   let calls = 0;
   const host = {};
@@ -45,6 +47,7 @@ for (const { name, category, input, layout, mode, custom } of [...cases, ...extr
     };
   }
   const result = await composeAid(input, { layout, host });
+  if (!custom) examples.set(name, result);
   if (!custom) {
     assert.equal(calls, Number(mode === 'simulated'), `Unexpected adapter dispatch: ${name}`);
     assert.notEqual(result.outcome, 'invalid', result.receipt.reason);
@@ -61,7 +64,7 @@ for (const { name, category, input, layout, mode, custom } of [...cases, ...extr
   const timingText = { 'at-point-of-use': 'Offer when the learner reaches this task.', 'before-explanation': 'Offer after presenting the task, before giving the explanation.', 'when-needed': 'Keep at hand where this wording is needed.' };
   await emit(`${name}.html`, doc(title, `<a class="back" href="index.html">← All lessons</a><article class="lesson"><header class="lesson-intro"><p class="eyebrow">${esc(category)}</p><h1>${esc(title)}</h1>${typeof lesson.context === 'string' ? `<p class="context">${esc(lesson.context)}</p>` : ''}</header>
 ${typeof lesson.objective === 'string' ? `<div class="objective"><strong>Learning objective</strong> ${esc(lesson.objective)}</div>` : ''}
-${rendering ? `<details class="host-slot"><summary>Open optional lesson aid</summary><div class="slot-body">${rendering.html}</div></details>` : `<div class="empty"><h2>${status}</h2><p>${esc(reason)}</p><p>Continue with the original lesson. Nothing has been inserted.</p></div>`}
+${rendering ? `<details class="host-slot"><summary>Open optional lesson aid</summary><div class="slot-body"><h2>Lesson aid</h2>${rendering.html}</div></details>` : `<div class="empty"><h2>${status}</h2><p>${esc(reason)}</p><p>Continue with the original lesson. Nothing has been inserted.</p></div>`}
 <aside class="decision"><h2>Why this route?</h2><p><strong>${status}.</strong> ${esc(reason)}</p>${system ? `<p>Media: <b>${esc(system.status)}</b>${'called' in system ? ` · adapter called: <b>${system.called ? 'yes' : 'no'}</b>` : ''}.</p>` : ''}
 ${timing ? `<p><strong>Suggested timing, not a requirement:</strong> ${esc(timingText[timing.suggestedWhen])} ${esc(timing.basis)}</p>` : ''}
 <details><summary>Inspect the host input and result</summary><ul><li><a href="${name}.input.json">Lesson intent${layout ? ' and declarative layout' : ''}</a></li><li><a href="${name}.result.json">Typed artifact and decision receipt</a></li></ul></details></aside></article>`));
@@ -69,6 +72,7 @@ ${timing ? `<p><strong>Suggested timing, not a requirement:</strong> ${esc(timin
   await emit(`${name}.result.json`, json(result));
 }
 const groups = [['Read the evidence', ['field-log', 'trays', 'earthrise', 'observatory']], ['Change the host input', ['field-log-prior', 'trays-updated', 'trays-text']], ['Inspect safeguards', listing.map(c => c.name).filter(n => /-(?:unverified|disabled|unavailable|unauthorized)$/.test(n) || ['workshop-rule', 'match-footage', 'your-lesson'].includes(n))]];
-await emit('index.html', doc('A field guide to lesson aids', `<header class="intro"><p class="eyebrow">VisualAid · Local inspection</p><h1>What does this lesson need?</h1><p class="context">Inspect the same library a lesson host imports. See why a chart, a real photograph, an illustration, words or no aid fits a particular task. In each lesson, the host leaves the aid optional.</p></header>
+await buildReader({ composeAid, renderAid, doc, esc, emit, json, examples });
+await emit('index.html', doc('A field guide to lesson aids', `<header class="intro"><p class="eyebrow">VisualAid · Local inspection</p><h1>What does this lesson need?</h1><p class="context">Inspect the same library a lesson host imports. See why a chart, a real photograph, an illustration, words or no aid fits a particular task. In each lesson, the host leaves the aid optional.</p><p><a href="al-reader.html">Open the separate Absolute Learning–shaped reader fixture</a></p></header>
 ${groups.map(([title, ids]) => `<section class="guide"><h2>${title}</h2><ol>${ids.map(id => listing.find(c => c.name === id)).map(c => `<li><a href="${c.name}.html"><span class="entry-type">${esc(c.category)}</span><strong>${esc(c.title)}</strong><span class="entry-status">${esc(c.status)}</span><span aria-hidden="true">↗</span></a></li>`).join('')}</ol></section>`).join('')}`));
 console.log(`Packaged consumer built ${listing.length} offline inspection cases: ${join(root, 'index.html')}`);

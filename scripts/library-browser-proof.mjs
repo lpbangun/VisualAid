@@ -158,7 +158,7 @@ try {
   await goto('earthrise'); await openAid(); await width(390);
   assert.equal(await photo.evaluate(img => img.naturalWidth), 2400);
   assert.match(await photo.getAttribute('alt'), /disk of Earth/);
-  assert.match(await root.locator('.va-photo figcaption').innerText(), /Bill Anders \/ NASA.*[\s\S]*U.S. public domain[\s\S]*Model-use rights not assessed/);
+  assert.match(await root.locator('.va-photo figcaption').innerText(), /Bill Anders \/ NASA.*[\s\S]*Display-rights basis:[\s\S]*U.S. public domain[\s\S]*Model-use rights: not assessed/);
   const mediaReceipt = (await read('earthrise')).receipt.media;
   report.media.photo = { sha256: await imageHash(photo), anchors: await root.locator('.va-dot').evaluateAll(nodes => nodes.map(n => [n.cx.baseVal.value, n.cy.baseVal.value])), rights: mediaReceipt.provenance.displayRights.basis, aiUse: mediaReceipt.provenance.aiUse };
   assert.equal(report.media.photo.sha256, '24fd2a4f833534ca6741ed96d03b028ac1d8fda2cd129ded4d208535f541d4da');
@@ -175,6 +175,8 @@ try {
   const scene = root.locator('.va-illustration img');
   assert.match(await root.locator('.va-illustration figcaption').innerText(), /Simulated image adapter.*no provider contacted[\s\S]*not documentary/);
   assert.equal(await scene.evaluate(img => img.naturalWidth), 960);
+  assert.match(await scene.getAttribute('alt'), /path.*domed observatory.*grasses.*hills/);
+  assert.doesNotMatch(await root.ariaSnapshot(), /narrows|narrowing|wider/i);
   const sim = (await read('observatory')).receipt.media;
   report.media.simulation = { sha256: await imageHash(scene), usage: sim.usage, provenance: sim.provenance };
   assert.equal(report.media.simulation.sha256, sim.asset.sha256);
@@ -183,7 +185,8 @@ try {
     const id = `observatory-${name}`;
     await goto(id); await openAid();
     assert.equal(await page.locator('img').count(), 0);
-    assert.match(await root.locator('.va-statement').innerText(), /Picture a wide path/);
+    assert.match(await root.locator('.va-statement').innerText(), /Picture a curving path.*domed observatory.*grasses.*hills/);
+    assert.doesNotMatch(await root.ariaSnapshot(), /narrows|narrowing|wider/i);
     assert.match(await page.locator('.decision').innerText(), /adapter called: no/);
     const { status, called } = (await read(id)).receipt.media;
     assert.equal(status, name === 'unauthorized' ? 'consent-missing' : name);

@@ -43,7 +43,7 @@ const photo = intent('earthrise-observation', lesson('earthrise', 'Look closely 
 const scene = intent('observatory-depth', lesson('draw-depth', 'Read depth in an illustration', 'Find one visual cue that makes an object appear farther away.', 'An illustration can be useful here because the scene is fictional. It does not stand in for a real observation.'),
   task('imagine', 'hill', 'find-depth-cue', 'Follow the path toward the observatory. Name a cue that suggests depth.'), [
     fact('hill', 'illustration', ['method'], { brief: 'Draw a fictional small domed hilltop observatory at dusk, with a wide foreground path narrowing toward the building, tall foreground grasses and layered hills. No text or numbers.',
-      alternative: 'Picture a wide path winding up a hill. It narrows toward a small domed observatory. Tall dark grasses are in the foreground and layers of hills are visible behind.', aspectRatio: '16:9' }),
+      alternative: 'Picture a curving path from the bottom of the scene to a domed observatory on a hill at dusk. Dark grasses frame the path and more hills lie beyond the building.', aspectRatio: '16:9' }),
   ], [method], { imageMode: 'fixture-only' });
 const rule = intent('room-rule', lesson('workshop', 'Check the workshop rule', 'Recall where to return borrowed rulers.', 'One short instruction is enough; no relationship needs a diagram.'),
   task('recall', 'rule', 'recall-rule', 'Where should a borrowed ruler go?'), [fact('rule', 'statement', ['method'], { text: 'Return borrowed rulers to the labeled tray by the door.' })], [method]);

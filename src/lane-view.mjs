@@ -11,15 +11,17 @@ function field(s, openTable = false) {
   const [ax, ay] = s.passer;
   const [bx, by] = s.receiver;
   return `<figure class="field">
-<svg viewBox="0 0 ${rule.width} ${rule.height}" aria-hidden="true" focusable="false" class="pitch">
+<svg viewBox="0 0 ${rule.width} ${rule.height + 15}" aria-hidden="true" focusable="false" class="pitch">
 <rect x="4" y="4" width="232" height="132" rx="5" class="boundary"/>
 <path d="M120 4v132 M4 43h22v54H4 M236 43h-22v54h22" class="markings"/>
 <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" class="segment"/>
 ${players.map(([, role, letter]) => {
   const [x, y] = s[role];
-  return `<g class="marker ${role}"><circle cx="${x}" cy="${y}" r="${rule.radius}"/><text x="${x}" y="${y + 2.8}">${letter}</text></g>`;
+  const defender = role === 'defender';
+  return `<g class="marker ${role}" data-x="${x}" data-y="${y}"><circle cx="${x}" cy="${y}" r="${defender ? rule.radius : 6}"/><text x="${x}" y="${defender ? (y > 114 ? y - 11 : y + 17) : y + 2.8}">${letter}</text></g>`;
 }).join('')}
-</svg><figcaption><span><b>P</b> Passer</span><span><b>R</b> Receiver</span><span><b>D</b> Defender</span><span><i aria-hidden="true"></i> Straight pass</span></figcaption></figure>
+<path class="scale" d="M7 143v6m0 -3h40m0 -3v6"/><text class="scale-label" x="51" y="149">40 units</text>
+</svg><figcaption><span><b>P</b> Passer</span><span><b>R</b> Receiver</span><span><b>D</b> Defender · ring = 8-unit reach</span><span><i aria-hidden="true"></i> Straight pass</span></figcaption></figure>
 <details class="positions"${openTable ? ' open' : ''}><summary>Pitch positions in words</summary>
 <p>Grid: ${rule.width} by ${rule.height} units. Start at the top left: x increases right; y increases down. The pass is the segment from P to R. The defender’s circle has radius ${rule.radius} units.</p>
 <table><caption>Marker centres</caption><thead><tr><th scope="col">Marker</th><th scope="col">x</th><th scope="col">y</th></tr></thead><tbody>
@@ -37,7 +39,7 @@ ${field(block.scenario)}<p class="example-result"><strong>Example: ${result}.</s
 }
 function prediction(block, name) {
   return `<section class="card prediction" data-block="prediction"><p class="kicker">YOUR TASK</p><h3 tabindex="-1" id="${name}-task">Predict and explain</h3>
-<p>If the pass travels straight from P to R, does the defender’s marker block it?</p>
+<p>If the pass travels straight from P to R, does the defender’s 8-unit circle touch or cross the segment?</p>
 ${field(block.scenario)}
 <noscript><p>JavaScript is required to save your prediction or reveal feedback. The pitch and position facts remain available above.</p></noscript>
 <form hidden><fieldset><legend>Your prediction</legend><div class="choices">

@@ -146,7 +146,9 @@ test('image gates are checked before dispatch, including changed brief and inval
     assert.equal(result.outcome, 'text');
     assert.equal(result.receipt.media.status, status);
     assert.equal(calls(), 0);
-    assert.match(render(result).html, /Picture a wide path/);
+    const html = render(result).html;
+    assert.match(html, /Picture a curving path.*domed observatory.*grasses.*hills/);
+    assert.doesNotMatch(html, /\bnarrow|\bwider/i);
     assert.doesNotMatch(render(result).html, /<img/);
   }
   const { host, calls } = adapter(input, 'provider');

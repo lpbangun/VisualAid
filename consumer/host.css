@@ -40,3 +40,29 @@ h2 { font-size:1.65rem; }
   .entry-type { grid-column:1/-1; }
   .entry-status { order:1; text-align:left; }
 }
+/* Example host skins. Figure layout, encodings and task roles remain in the library. */
+.field-notes .slot-body { --visualaid-accent:#235c57; --visualaid-ink:var(--ink); --visualaid-subtle:#edf3ef; }
+.al-page { --paper:#fff; --ink:#0f1115; --muted:#4a4e56; --line:#e4e7ec; --rust:#2563eb; }
+.al-page .mast { display:none; }
+.al-page main, .al-page footer { width:min(calc(100% - 2rem), 43rem); }
+.al-reader { --visualaid-ink:var(--ink); --visualaid-muted:var(--muted); --visualaid-line:var(--line); --visualaid-surface:#fff; --visualaid-subtle:#f8f9fb; --visualaid-accent:var(--rust); --visualaid-title-font:'Source Serif 4',Georgia,serif; --visualaid-font:'Inter Tight',system-ui,sans-serif; --visualaid-label-font:'JetBrains Mono',ui-monospace,monospace; font:1.08rem/1.62 var(--visualaid-title-font); }
+.al-page a { color:#1d4ed8; }
+.al-reader header { margin:1.2rem 0; }
+.al-reader h1 { max-width:none; font-size:2rem; line-height:1.2; }
+.al-reader h2 { font-size:1.32rem; }
+.al-reader p { margin:.45rem 0; }
+.al-label, .al-route dt { font:600 .82rem/1.5 var(--visualaid-label-font); }
+.al-lesson { padding-left:1.25rem; }
+.al-lesson li { padding:.35rem 0 .45rem; }
+.al-controls { padding:1rem; border:1px solid var(--line); border-radius:.5rem; background:#f8f9fb; }
+.al-controls label { display:flex; gap:.45rem; align-items:center; min-height:2.75rem; font:.95rem/1.4 var(--visualaid-font); cursor:pointer; }
+.al-reader :is(summary,button) { min-height:2.75rem; }
+.al-reader summary { padding:.55rem 0; cursor:pointer; font-weight:650; }
+.al-actions:not([hidden]) { display:flex; flex-wrap:wrap; gap:.55rem; margin:.3rem 0; }
+.al-actions button { font:600 .9rem/1.3 var(--visualaid-font); background:#fff; color:#1d4ed8; border:1px solid #6b7280; padding:.45rem .75rem; border-radius:.3rem; cursor:pointer; }
+.al-actions button:disabled { color:#4a4e56; cursor:default; }
+.al-route { margin:.7rem 0; padding:.7rem 0 0; border-top:1px solid var(--line); display:grid; grid-template-columns:minmax(7rem,auto) 1fr; gap:.35rem .9rem; font: .93rem/1.5 var(--visualaid-font); }
+.al-route dd { margin:0; }
+.al-offer { margin:.6rem 0 0; border-top:1px solid var(--line); }
+.al-inspect { margin:1rem 0; }
+@media(max-width:32rem) { .al-route { grid-template-columns:1fr; gap:.15rem; }.al-route dd { margin-bottom:.5rem; } }

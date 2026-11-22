@@ -15,9 +15,16 @@ const passingLane = (() => {
     if (dot >= squaredLength) return (cx - bx) ** 2 + (cy - by) ** 2 <= r2 ? 'blocked' : 'open';
     return (qx * dy - qy * dx) ** 2 <= r2 * squaredLength ? 'blocked' : 'open';
   }
+  // For display only: the actual decision above uses exact integer inequalities.
+  function closest({ passer: [ax, ay], receiver: [bx, by], defender: [cx, cy] }) {
+    const dx = bx - ax, dy = by - ay;
+    const t = Math.min(1, Math.max(0, ((cx - ax) * dx + (cy - ay) * dy) / (dx * dx + dy * dy)));
+    const x = ax + t * dx, y = ay + t * dy;
+    return { x, y, distance: Math.hypot(cx - x, cy - y) };
+  }
   const mechanism = result => result === 'blocked'
     ? 'The defender’s circle touches or crosses the straight segment between the passer and receiver.'
     : 'There is a gap between the defender’s circle and the straight segment between the passer and receiver.';
-  return { rule, evaluate, mechanism };
+  return { rule, evaluate, closest, mechanism };
 })();
 if (typeof module === 'object') module.exports = passingLane;

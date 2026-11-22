@@ -1,0 +1,25 @@
+{
+  "name": "@visualaid/core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first, pedagogy-first visual aid composition and rendering for lesson hosts",
+  "engines": { "node": ">=18" },
+  "exports": {
+    ".": { "types": "./src/library/index.d.mts", "import": "./src/library/index.mjs" },
+    "./style.css": "./browser/visualaid.css",
+    "./runtime.js": "./browser/visualaid.js"
+  },
+  "files": [
+    "LIBRARY.md",
+    "INTEGRATION.md",
+    "tests/caller-sample.json",
+    "src/library/",
+    "src/generate.mjs",
+    "src/media.mjs",
+    "src/spec.mjs",
+    "src/view.mjs",
+    "browser/visualaid.css",
+    "browser/visualaid.js"
+  ],
+  "scripts": { "test": "./verify-visualaid" }
+}

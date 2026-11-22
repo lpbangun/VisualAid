@@ -29,9 +29,14 @@ export function ingestScene(reply) {
 /** No provider discovery, retries or fallback. Only a trusted host may supply these controls. */
 export async function generateScene(input, host) {
   const scene = prepareScene(input);
+  if (scene.status !== 'ready') return { status: scene.status, called: false, review: 'not-applicable' };
+  return dispatchScene(scene.request, host);
+}
+
+// Shared gate for requests already constructed and validated by trusted library code.
+export async function dispatchScene(request, host) {
   const stop = (status, fields = {}) => ({ status, called: false, review: 'not-applicable', ...fields });
-  if (scene.status !== 'ready') return stop(scene.status);
-  const sceneId = scene.request.sceneId;
+  const { sceneId } = request;
   const route = host?.route ?? 'disabled';
   if (!['simulated', 'provider'].includes(route)) return stop('disabled', { route: 'disabled', sceneId, capability: 'not-checked' });
   const capability = host.capability?.status;
@@ -43,7 +48,7 @@ export async function generateScene(input, host) {
   if (authorization?.route !== route || authorization?.adapterId !== adapter.id || authorization?.sceneId !== sceneId) return stop('consent-missing', details);
   const provenance = { ...details, adapterId: adapter.id, simulation: route === 'simulated', authorization: 'granted' };
   try {
-    const reply = await adapter.request(scene.request);
+    const reply = await adapter.request(request);
     return { status: 'ingested', called: true, provenance, ...ingestScene(reply) };
   } catch {
     // Provider errors can carry private data. Keep this portable receipt deliberately generic.

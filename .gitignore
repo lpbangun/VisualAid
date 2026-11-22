@@ -1,4 +1,5 @@
 /preview/
 /lane-review/
+/.visualaid-build/
 /.card/*.tmp
 /.card/HANDOFF.md

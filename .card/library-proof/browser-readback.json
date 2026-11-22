@@ -1,0 +1,176 @@
+{
+  "browser": "Chromium 149.0.7827.55",
+  "transport": "file://, offline",
+  "storage": {
+    "draft": {
+      "version": 1,
+      "action": "draft",
+      "choice": "lower",
+      "reason": "The last point is below the first point."
+    },
+    "afterReload": {
+      "version": 1,
+      "action": "draft",
+      "choice": "lower",
+      "reason": "The last point is below the first point."
+    },
+    "revealed": {
+      "version": 1,
+      "action": "predicted",
+      "choice": "lower",
+      "reason": "The last point is below the first point."
+    },
+    "trayDraft": {
+      "version": 1,
+      "action": "draft",
+      "choice": "higher",
+      "reason": "The green bar extends farther."
+    },
+    "updatedSkip": {
+      "version": 1,
+      "action": "skipped",
+      "choice": "",
+      "reason": ""
+    },
+    "fresh": {
+      "version": 1,
+      "action": "predicted",
+      "choice": "higher",
+      "reason": "A deliberately mismatched choice."
+    },
+    "denied": "No save; current-page response and feedback still work"
+  },
+  "graphs": {
+    "water": [
+      [
+        "Time since first reading (h)",
+        "Water depth (cm)"
+      ],
+      [
+        "0",
+        "30"
+      ],
+      [
+        "2",
+        "26"
+      ],
+      [
+        "5",
+        "28"
+      ],
+      [
+        "9",
+        "18"
+      ]
+    ],
+    "bars": [
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "updated": [
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "fresh": [
+      [
+        "Elapsed time (min)",
+        "Shadow length (cm)"
+      ],
+      [
+        "0",
+        "62"
+      ],
+      [
+        "3",
+        "51"
+      ],
+      [
+        "8",
+        "43"
+      ]
+    ]
+  },
+  "media": {
+    "photo": {
+      "sha256": "24fd2a4f833534ca6741ed96d03b028ac1d8fda2cd129ded4d208535f541d4da",
+      "anchors": [
+        [
+          1459.199951171875,
+          1248
+        ],
+        [
+          1008,
+          1881.5999755859375
+        ]
+      ],
+      "rights": "PD-USGov-NASA",
+      "aiUse": "not-assessed"
+    },
+    "simulation": {
+      "sha256": "028d55b2237ea05ca059f2b1f9cc861c5e49143c209a5de2619cdde74e0e384a",
+      "usage": {
+        "imageCount": 1
+      },
+      "provenance": {
+        "route": "simulated",
+        "sceneId": "scene-f8541162ed69043e226cac66a636b0c3761da22080f7ef5760638777c5",
+        "capability": "verified",
+        "adapterId": "offline-art",
+        "simulation": true,
+        "authorization": "granted"
+      }
+    },
+    "disabled": {
+      "status": "disabled",
+      "called": false
+    },
+    "unavailable": {
+      "status": "unavailable",
+      "called": false
+    },
+    "unverified": {
+      "status": "unverified",
+      "called": false
+    },
+    "unauthorized": {
+      "status": "consent-missing",
+      "called": false
+    }
+  },
+  "contrast": {
+    "hostSlot": 11.15,
+    "chartLabel": 7.55,
+    "submit": 7.66
+  },
+  "errors": [],
+  "a11y": {
+    "keyboard": "Tab to optional hint, then exact values, then radios; Arrow and Space; reveal focus",
+    "tableSnapshot": "- region \"Lesson aid\":\n  - paragraph: Trace the observations, then compare the first and last reading.\n  - group:\n    - text: Optional hint\n    - paragraph: Find the first and last observation. Compare their heights or read their two table entries. The spaces between dots represent elapsed time.\n  - figure \"Practice log · water depth Includes illustrative data, not measured evidence.\":\n    - text: Practice log · water depth\n    - paragraph: Includes illustrative data, not measured evidence.\n    - paragraph: Dots are supplied observations. The line shows direction between them; intermediate values were not supplied.\n    - group:\n      - text: Read exact values as a table\n      - table \"Exact values · Practice log · water depth\":\n        - caption: Exact values · Practice log · water depth\n        - rowgroup:\n          - row \"Time since first reading (h) Water depth (cm)\":\n            - columnheader \"Time since first reading (h)\"\n            - columnheader \"Water depth (cm)\"\n        - rowgroup:\n          - row \"0 30\":\n            - rowheader \"0\"\n            - cell \"30\"\n          - row \"2 26\":\n            - rowheader \"2\"\n            - cell \"26\"\n          - row \"5 28\":\n            - rowheader \"5\"\n            - cell \"28\"\n          - row \"9 18\":\n            - rowheader \"9\"\n            - cell \"18\"\n  - heading \"Make a prediction\" [level=3]\n  - paragraph:\n    - text: Compared with\n    - strong: 0 h\n    - text: \", will\"\n    - strong: 9 h\n    - text: have a higher, lower, or equal value?\n  - group \"Choose one:\":\n    - text: \"Choose one:\"\n    - radio \"Higher\"\n    - text: Higher\n    - radio \"Lower\"\n    - text: Lower\n    - radio \"Equal\"\n    - text: Equal\n  - text: What in the data supports your prediction?\n  - textbox \"What in the data supports your prediction?\"\n  - paragraph: The host may store this practice response. Your explanation is not graded.\n  - button \"Compare with the data\"\n  - button \"Skip to explanation\"\n  - status\n  - group: Lesson sources",
+    "widths": [
+      320,
+      390,
+      1200
+    ],
+    "noJS": "native disclosures and exact data available"
+  }
+}

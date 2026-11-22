@@ -1,0 +1,18 @@
+#!/bin/sh
+# Offline npm tarball with the same export map a separate caller resolves. No dependency installation.
+set -eu
+cd "$(dirname "$0")/.."
+build="$PWD/.visualaid-build"
+consumer="$build/host"
+module="$consumer/node_modules/@visualaid/core"
+mkdir -p "$consumer/fixtures"
+# Don't let a leftover file from a prior archive satisfy the consumer import.
+rm -rf "$module"
+mkdir -p "$module"
+: > "$build/empty-global-npmrc"
+npm --offline --ignore-scripts --userconfig /dev/null --globalconfig "$build/empty-global-npmrc" --cache "$build/npm-cache" pack --pack-destination "$build" > "$build/archive-name.txt"
+archive=$(head -n 1 "$build/archive-name.txt")
+tar -xzf "$build/$archive" --strip-components=1 -C "$module"
+cp consumer/cases.mjs consumer/build.mjs consumer/host.css consumer/host.js "$consumer/"
+cp fixtures/earthrise.json fixtures/earthrise.jpg fixtures/observatory.png "$consumer/fixtures/"
+node "$consumer/build.mjs" "$@"

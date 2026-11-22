@@ -3,4 +3,16 @@ set -eu
 cd "$(dirname "$0")"
 node --test tests/*.test.mjs
 node src/cli.mjs preview
+sha256sum -c .card/lane-proof/gallery-baseline.sha256
 node src/lane-cli.mjs review
+./scripts/build-library tests/caller-sample.json
+: "${PLAYWRIGHT_MODULE:=$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs}"
+if [ ! -f "$PLAYWRIGHT_MODULE" ]; then
+  printf '%s\n' 'Verification requires an existing Playwright index.mjs and its matching Chromium. Set PLAYWRIGHT_MODULE; no browser will be installed.' >&2
+  exit 1
+fi
+export PLAYWRIGHT_MODULE
+proof=${VISUALAID_PROOF_DIR:-.visualaid-build/proof}
+node scripts/browser-proof.mjs "$proof/legacy-gallery"
+node scripts/lane-browser-proof.mjs "$proof/legacy-lane"
+node scripts/library-browser-proof.mjs "$proof/library"

@@ -1,0 +1,41 @@
+v26.8.2
+11.19.1
+
+Packaged files:
+package/browser/visualaid.css
+package/browser/visualaid.js
+package/tests/caller-sample.json
+package/package.json
+package/INTEGRATION.md
+package/LIBRARY.md
+package/README.md
+package/src/generate.mjs
+package/src/library/index.mjs
+package/src/media.mjs
+package/src/library/schema.mjs
+package/src/spec.mjs
+package/src/library/view.mjs
+package/src/view.mjs
+package/src/library/index.d.mts
+
+SHA-256:
+8b8bb23aa98b9f32853b9f3de0f66c4153d1749b7a57258eb61055f53fe9b9b4  .visualaid-build/visualaid-core-1.0.0.tgz
+24fd2a4f833534ca6741ed96d03b028ac1d8fda2cd129ded4d208535f541d4da  fixtures/earthrise.jpg
+028d55b2237ea05ca059f2b1f9cc861c5e49143c209a5de2619cdde74e0e384a  fixtures/observatory.png
+
+Offline consumer receipt outcomes:
+earthrise-unverified.result.json no-fit  rejected
+earthrise.result.json visual photo,note admitted
+field-log-prior.result.json visual line,prediction,hint
+field-log.result.json visual hint,line,prediction
+match-footage.result.json no-fit
+observatory-disabled.result.json text statement disabled false
+observatory-unauthorized.result.json text statement consent-missing false
+observatory-unavailable.result.json text statement unavailable false
+observatory-unverified.result.json text statement unverified false
+observatory.result.json visual illustration ingested true
+trays-text.result.json text hint,table,prediction
+trays-updated.result.json visual bars,note,prediction,hint
+trays.result.json visual bars,note,prediction,hint
+workshop-rule.result.json text statement
+your-lesson.result.json visual line,note,prediction

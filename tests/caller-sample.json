@@ -1,0 +1,28 @@
+{
+  "input": {
+    "version": 1,
+    "id": "shade-times",
+    "lesson": {
+      "id": "shade-walk", "title": "Read the shadow log",
+      "objective": "Compare shadow lengths at uneven observation times.",
+      "context": "These are practice readings from a hypothetical schoolyard shadow, not measurements of a particular day."
+    },
+    "task": { "kind": "trend", "fact": "shadow-log", "skill": "read-uneven-time", "prompt": "Read the actual intervals, then compare the two later observations.", "challenge": { "from": "middle", "to": "later" } },
+    "facts": [
+      {
+        "id": "shadow-log", "kind": "dataset", "refs": ["walk-example"], "title": "Practice shadow lengths",
+        "domain": { "kind": "numeric", "label": "Elapsed time", "unit": "min" },
+        "measure": { "label": "Shadow length", "unit": "cm" },
+        "rows": [{ "id": "first", "x": 0, "value": 62 }, { "id": "middle", "x": 3, "value": 51 }, { "id": "later", "x": 8, "value": 43 }]
+      },
+      { "id": "walk-note", "kind": "statement", "refs": ["walk-example"], "text": "Read the time labels as minutes from the first observation, not as a time of day." }
+    ],
+    "sources": [{ "id": "walk-example", "citation": "Constructed example for a schoolyard observation task.", "status": "illustrative" }],
+    "evidence": { "kind": "unknown" }, "preferences": { "needs": ["reduced-motion"] },
+    "constraints": { "allowVisuals": true, "imageMode": "disabled", "reveal": "prediction-or-skip" }
+  },
+  "layout": {
+    "version": 1,
+    "rows": [[{ "type": "line", "fact": "shadow-log" }, { "type": "note", "fact": "walk-note" }], [{ "type": "prediction", "fact": "shadow-log" }]]
+  }
+}

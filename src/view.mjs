@@ -50,12 +50,16 @@ function compost(s) {
 <button type="button" id="reset-plan">Reset measures</button><small id="storage-status" role="status"></small><noscript><p>JavaScript is off; the initial values are shown and controls do not update the mixture.</p></noscript></div>
 <p class="equiv"><strong>Scope:</strong> This is a volume arithmetic exercise, not a compost recipe or evidence that the mixture, ratio or cover is suitable.</p>`;
 }
+// Shared zero-origin bar geometry; callers validate values and units first.
+export function barSvg(value, limit, ticks) {
+  return `<svg viewBox="0 0 ${limit} 1" preserveAspectRatio="none" focusable="false"><rect x="0" y="0" width="${value}" height="1" fill="#2f766f"/>${ticks.map(t => `<line x1="${t}" x2="${t}" y1="0" y2="1" stroke="#31565b" opacity=".58" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`;
+}
 function chart(s) {
   const limit = Math.max(4, Math.ceil(Math.max(...s.rows.map(row => row.value)) / 4) * 4);
   const ticks = Array.from({length: 5}, (_, i) => limit * i / 4);
   return `${task('Which shelf has the most books? How many more books are on that shelf than on the shelf with the fewest?')}
 <div class="panel chart"><p><strong>Books per shelf</strong> · illustrative counts, not a survey</p><div class="bar-chart" aria-hidden="true">
-${s.rows.map(r => `<div class="bar-row"><b>${escape(r.label)}</b><svg viewBox="0 0 ${limit} 1" preserveAspectRatio="none" focusable="false"><rect x="0" y="0" width="${r.value}" height="1" fill="#2f766f"/>${ticks.map(t => `<line x1="${t}" x2="${t}" y1="0" y2="1" stroke="#31565b" opacity=".58" vector-effect="non-scaling-stroke"/>`).join('')}</svg><span>${r.value}</span></div>`).join('')}
+${s.rows.map(r => `<div class="bar-row"><b>${escape(r.label)}</b>${barSvg(r.value, limit, ticks)}<span>${r.value}</span></div>`).join('')}
 <div class="bar-axis"><span></span><div>${ticks.map(t => `<span>${t}</span>`).join('')}</div></div></div>
 <table><caption>Chart data · ${s.unit}</caption><thead><tr><th scope="col">Shelf</th><th scope="col">Books (count)</th></tr></thead><tbody>${s.rows.map(r => `<tr><th scope="row">${escape(r.label)}</th><td>${r.value}</td></tr>`).join('')}</tbody></table></div>`;
 }

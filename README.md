@@ -2,15 +2,19 @@
 
 An offline, files-first teaching lab. An agent supplies **data**, not executable markup. VisualAid picks a route from the teaching objective and runs a small trusted component. The default core has no model, provider, credentials, network, package install, or server requirement.
 
-## Run it
+## Reusable library and host fixture
 
-With Node 18+ and a POSIX shell, from this directory:
+For new integrations use [`@visualaid/core` v1](LIBRARY.md), not the legacy demo modules below. `./scripts/build-library` packs the local importable library and builds the separate host; open **`.visualaid-build/host/site/index.html`** directly in Chromium to inspect it offline. No provider, installation, or server is needed. See the [read-only Absolute Learning mapping](INTEGRATION.md).
+
+## Run verification and the legacy gallery
+
+With Node 18+, npm, a POSIX shell, and existing Playwright and Chromium, from this directory:
 
 ```sh
 ./verify-visualaid
 ```
 
-This runs the Node tests and builds `preview/index.html`. Open that file in a browser, including offline. Keep the HTML, CSS, script, images and JSON receipts together. The gallery includes four typed visuals, one annotated photograph, one simulated scene, one text-only control, and four image-policy pages. Each lesson links to its receipt; the gallery links to the wrong-objective receipt. To rebuild only the gallery: `node src/cli.mjs preview [OUT_DIR]`.
+This runs the Node tests, builds the library consumer and both legacy demos, and runs their offline browser checks. Set `PLAYWRIGHT_MODULE` to an existing Playwright `index.mjs` as needed. `preview/index.html` is the original gallery; open it in Chromium, including offline. Keep the HTML, CSS, script, images and JSON receipts together. The gallery includes four typed visuals, one annotated photograph, one simulated scene, one text-only control, and four image-policy pages. Each lesson links to its receipt; the gallery links to the wrong-objective receipt. To rebuild only the gallery: `node src/cli.mjs preview [OUT_DIR]`.
 
 ```sh
 node src/cli.mjs validate examples/compost.json
@@ -46,7 +50,7 @@ PLAYWRIGHT_MODULE=/absolute/path/to/existing/playwright/index.mjs \
 
 See [the passing-lane contract and framework comparison](LANE.md) and [builder proof](.card/lane-proof/). The prototype does not establish learner gains, mastery, production accessibility, real author quality, framework superiority or host compatibility.
 
-## As an agent or host
+## Legacy studio API
 
 Start with [the examples](examples/) and change fields for the objective, rather than asking a model to choose drawing primitives. See the [v1 contract](SPEC.md) for exact fields. Pick `state-a-rule` when a visual adds no relationship, not as a catch-all for malformed data. A real-photo task with missing rights or bytes stays a real-photo task and explains what is missing. It is not rerouted to generation. A scene task with a disabled, unavailable, unverified or unauthorized image connection gets a text alternative, not a different image provider.
 

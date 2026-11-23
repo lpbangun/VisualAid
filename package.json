@@ -1,16 +1,23 @@
 {
   "name": "@visualaid/core",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Offline-first, pedagogy-first visual aid composition and rendering for lesson hosts",
   "engines": { "node": ">=18" },
   "exports": {
     ".": { "types": "./src/library/index.d.mts", "import": "./src/library/index.mjs" },
+    "./explainer": { "types": "./src/explainer/index.d.mts", "import": "./src/explainer/index.mjs" },
+    "./explainer/browser.js": "./src/explainer/runtime.js",
+    "./explainer/kernel.cjs": "./src/explainer/kernel.cjs",
+    "./explainer/style.css": "./src/explainer/style.css",
+    "./explainer/proposal.schema.json": "./src/explainer/proposal.schema.json",
     "./style.css": "./browser/visualaid.css",
     "./runtime.js": "./browser/visualaid.js"
   },
   "files": [
     "LIBRARY.md",
+    "EXPLAINER.md",
+    "src/explainer/",
     "INTEGRATION.md",
     "tests/caller-sample.json",
     "tests/caller-evidence.json",

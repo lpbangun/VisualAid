@@ -1,0 +1,93 @@
+/* Host may override vax tokens; no host selectors or fonts are required. */
+.vax {
+  --vx-ink: var(--ink,#12151a); --vx-secondary: var(--ink-3,#4a5262); --vx-paper: var(--paper,#fff);
+  --vx-canvas: var(--paper-2,#f7f8fa); --vx-inset: var(--paper-3,#eef1f5); --vx-line: var(--line,#dfe3e9);
+  --vx-edge: var(--line-strong,#7a8394); --vx-accent: var(--accent,#1d4ed8); --vx-tint: var(--accent-bg,#eef4ff);
+  --vx-accent-ink: var(--accent-ink,#1e3a8a); --vx-radius: var(--r-lg,12px);
+  color:var(--vx-ink); font: 1rem/1.5 var(--sans,system-ui,sans-serif); overflow-wrap:anywhere;
+  container-type:inline-size;
+}
+.vax *, .vax *::before {box-sizing:border-box}
+.vax [hidden] {display:none!important}
+.vax h3 {font:600 1.28rem/1.25 var(--serif,Georgia,serif);margin:0 0 .6rem}
+.vax .vax-subtitle {font-weight:650;margin:0 0 .55rem}
+.vax p {margin:.55rem 0}
+.vax-row {display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:.9rem;margin:0 0 .9rem}
+.vax-block:empty,.vax-row:empty,.vax-status:empty {display:none}
+.vax button,.vax select,.vax textarea {font:inherit;color:inherit;background:var(--vx-paper);border:1px solid var(--vx-edge);border-radius:8px;padding:.48rem .7rem}
+.vax button,.vax summary,.vax input,.vax select {cursor:pointer}
+.vax button {min-height:44px;text-align:left;font-weight:600}
+.vax .vax-primary {color:#fff;background:var(--vx-accent);border-color:var(--vx-accent)}
+.vax :focus-visible {outline:3px solid var(--vx-accent);outline-offset:3px}
+.vax a {color:var(--vx-accent);text-underline-offset:.2em}
+.vax textarea {display:block;margin:.6rem 0;width:100%;resize:vertical}
+.vax .vax-do {background:var(--vx-paper);border:1px solid var(--vx-line);border-radius:var(--vx-radius);padding:1rem;box-shadow:0 4px 14px #12151a0e}
+.vax .vax-actions {display:flex;flex-wrap:wrap;gap:.6rem}
+.vax .vax-after {border-top:1px solid var(--vx-line);margin:1rem 0 0;padding-top:1rem}
+.vax .vax-model-note,.vax-hint {background:var(--vx-tint);padding:.65rem .8rem;border-radius:8px}
+.vax .vax-muted,.vax .vax-status {color:var(--vx-secondary);font-size:.92rem}
+.vax .vax-control {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .6rem;font-weight:600;align-items:center}
+.vax-controls .vax-block {display:grid;align-items:end}
+.vax-control > span:first-child {grid-column:1 / -1}
+.vax-control input {grid-row:2;min-height:36px;width:100%;margin:0;accent-color:var(--vx-accent)}
+.vax-control select {width:100%;grid-column:1 / -1;min-height:44px}
+.vax-control-value {grid-row:2;grid-column:2;font-variant-numeric:tabular-nums}
+.vax-figure {margin:0}
+.vax .vax-pill {display:table;font-size:.83rem;font-weight:600;background:var(--vx-inset);color:var(--vx-secondary);border:1px solid var(--vx-line);border-radius:30px;padding:.18rem .6rem;margin:.25rem 0 .55rem}
+.vax-canvas {background:var(--vx-canvas);border:1px solid var(--vx-line);border-radius:var(--vx-radius);padding:clamp(.65rem,3cqi,1rem)}
+.vax figcaption {font-size:.9rem;color:var(--vx-secondary);margin-top:.6rem}
+.vax-description {margin:.55rem 0;font-size:.93rem}
+.vax-description summary {font-weight:600;color:var(--vx-accent-ink);min-height:36px;padding:.35rem 0}
+.vax-hint summary {padding:.2rem 0;min-height:30px}
+.vax-cutaway .vax-section-label {font-weight:600;margin:0 0 .6rem 0}
+.vax .vax-section {padding:0;margin:0;border:4px solid var(--vx-edge);border-top:0;border-radius:0 0 13px 13px;list-style:none;overflow:hidden}
+.vax-section .vax-layer {padding:.72rem clamp(1.85rem,15cqi,9rem) .72rem .75rem;position:relative;min-height:4rem;isolation:isolate}
+.vax-section .vax-layer + .vax-layer {border-top:2px solid var(--vx-edge);padding-bottom:1.4rem}
+.vax-layer-copy > strong, .vax-layer-copy > span, .vax-node > strong, .vax-node > span {display:block}
+.vax-section .vax-layer-copy {position:relative;background:var(--vx-paper);border:1px solid var(--vx-edge);border-radius:7px;padding:.45rem .65rem;width:fit-content}
+.vax-section .vax-layer::before {content:'';inset:0;position:absolute;z-index:-1;background-color:var(--vx-inset)}
+.vax-section .vax-lines::before {background-image:repeating-linear-gradient(155deg,transparent 0 6px,var(--vx-edge) 6px 8px)}
+.vax-section .vax-dots::before {background-image:radial-gradient(var(--vx-edge) 1.6px,transparent 2px);background-size:10px 11px}
+.vax-section .vax-cross::before {background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--vx-edge) 6px 7px),repeating-linear-gradient(-45deg,transparent 0 6px,var(--vx-edge) 6px 7px)}
+.vax-flow .vax-path {display:flex;list-style:none;padding:0;margin:.5rem 0 0;align-items:stretch}
+.vax-flow .vax-step {display:flex;flex:2 1 0;min-width:0;align-items:stretch}
+.vax-flow .vax-step:first-child {flex:1 1 0}
+.vax-node {background:var(--vx-paper);border:1px solid var(--vx-edge);border-radius:8px;padding:.5rem;flex:1;align-content:center}
+.vax-node span,.vax-edge {font-size:.88rem;color:var(--vx-secondary)}
+.vax-edge {flex:1;display:grid;align-content:center;justify-items:center;text-align:center;padding:.2rem}
+.vax-arrow {font-size:1.25rem;color:var(--vx-accent-ink);font-weight:600}
+.vax-route + .vax-route {border-top:1px solid var(--vx-edge);padding-top:.8rem;margin-top:.8rem}
+.vax .vax-y-axis,.vax .vax-x-axis {font-size:.9rem;font-weight:600;margin:0}
+.vax .vax-x-axis {text-align:center}
+.vax-plot {display:block;width:100%;height:auto;min-height:210px;overflow:visible}
+.vax-plot text {fill:var(--vx-secondary);font-size:14px;font-variant-numeric:tabular-nums}
+.vax-grid {stroke:var(--vx-line)}
+.vax-axis {fill:none;stroke:var(--vx-edge);stroke-width:1.2}
+.vax-cursor {stroke:var(--vx-edge);stroke-dasharray:3 4}
+.vax-pole {stroke:var(--vx-accent-ink);stroke-width:1.7;stroke-dasharray:2 5}
+.vax-series {fill:none;stroke:var(--vx-series);stroke-width:2.7;stroke-linejoin:round}
+.vax-series-0 {--vx-series:var(--vx-accent)}
+.vax-series-1 {--vx-series:var(--vx-ink);stroke-dasharray:7 4}
+.vax-series-2 {--vx-series:var(--vx-secondary);stroke-dasharray:2 4}
+.vax-marker,.vax-hole {stroke:var(--vx-series);stroke-width:2.5;fill:var(--vx-paper);stroke-dasharray:none}
+.vax-swatch {display:inline-block;width:1.3em;border-top:3px solid var(--vx-series);margin-right:.45rem;vertical-align:middle}
+.vax-swatch.vax-series-1 {border-top-style:dashed}
+.vax-swatch.vax-series-2 {border-top-style:dotted}
+.vax-live {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.4rem .7rem;margin:.6rem 0 0;background:var(--vx-inset);padding:.7rem;border-radius:8px;font-variant-numeric:tabular-nums}
+.vax-live dt {font-weight:600}
+.vax-live dd {margin:0}
+.vax-table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.9rem}
+.vax-table caption {text-align:left;margin:.6rem 0;font-weight:600}
+.vax-table td,.vax-table th {padding:.35rem .4rem;text-align:left;border-bottom:1px solid var(--vx-line)}
+.vax-sr {position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vax-statement {max-width:65ch}
+@container (max-width: 580px) {
+  .vax-row {grid-auto-flow:row}
+  .vax-flow .vax-path,.vax-flow .vax-step {display:block}
+  .vax-flow .vax-edge {display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:.25rem .45rem}
+  .vax-flow .vax-arrow {transform:rotate(90deg);line-height:1}
+}
+@media (forced-colors:active) {
+  .vax-grid,.vax-axis,.vax-series,.vax-pole,.vax-marker,.vax-hole,.vax-cursor {stroke:CanvasText}
+  .vax-marker,.vax-hole {fill:Canvas}
+}

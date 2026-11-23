@@ -2,9 +2,11 @@
 
 An offline, files-first teaching lab. An agent supplies **data**, not executable markup. VisualAid picks a route from the teaching objective and runs a small trusted component. The default core has no model, provider, credentials, network, package install, or server requirement.
 
-## Reusable library and host fixture
+## Reusable library and host fixtures
 
-For new integrations use [`@visualaid/core` v1](LIBRARY.md), not the legacy demo modules below. `./scripts/build-library` packs the local importable library and builds the separate host; open **`.visualaid-build/host/site/index.html`** directly in Chromium to inspect it offline. No provider, installation, or server is needed. See the [read-only Absolute Learning mapping](INTEGRATION.md).
+[`@visualaid/core/explainer`](EXPLAINER.md) is the composable interaction API. The package build (`./scripts/build-library`) produces **`.visualaid-build/host/site/explainers/index.html`**: open it in Chromium to try a compost cross-section, photosynthesis tracing, a predict/change/explain mirror graph, and a host extension on print prices. The separate host controls insertion, styling and persistence.
+
+The [`@visualaid/core` v1](LIBRARY.md) entry point for verified-data charts, source-qualified photo overlays, and the optional host image adapter is still supported. Open **`.visualaid-build/host/site/index.html`** for those examples. No provider, installation, or server is needed. See the [read-only Absolute Learning mapping](INTEGRATION.md).
 
 ## Run verification and the legacy gallery
 
@@ -14,7 +16,7 @@ With Node 18+, npm, a POSIX shell, and existing Playwright and Chromium, from th
 ./verify-visualaid
 ```
 
-This runs the Node tests, builds the library consumer and both legacy demos, and runs their offline browser checks. Set `PLAYWRIGHT_MODULE` to an existing Playwright `index.mjs` as needed. `preview/index.html` is the original gallery; open it in Chromium, including offline. Keep the HTML, CSS, script, images and JSON receipts together. The gallery includes four typed visuals, one annotated photograph, one simulated scene, one text-only control, and four image-policy pages. Each lesson links to its receipt; the gallery links to the wrong-objective receipt. To rebuild only the gallery: `node src/cli.mjs preview [OUT_DIR]`.
+This runs the Node tests, builds the consumers and both legacy demos, and runs their offline browser checks. Optionally set `AXE_SCRIPT` to an already installed `axe.min.js` to run the recorded accessibility checks. Set `PLAYWRIGHT_MODULE` to an existing Playwright `index.mjs` as needed. `preview/index.html` is the original gallery; open it in Chromium, including offline. Keep the HTML, CSS, script, images and JSON receipts together. The gallery includes four typed visuals, one annotated photograph, one simulated scene, one text-only control, and four image-policy pages. Each lesson links to its receipt; the gallery links to the wrong-objective receipt. To rebuild only the gallery: `node src/cli.mjs preview [OUT_DIR]`.
 
 ```sh
 node src/cli.mjs validate examples/compost.json

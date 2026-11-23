@@ -1,0 +1,127 @@
+{
+  "pack": {
+    "version": 1,
+    "id": "print-shop",
+    "lesson": {
+      "title": "Two ways to price a print run",
+      "objective": "Find when a set-up fee pays off.",
+      "context": "A copy shop offers two fictional quotes for the same kind of booklet. Compare total cost, not the price per copy."
+    },
+    "task": {
+      "need": "data",
+      "prompt": "Move the run size until both plans cost the same. Then change the set-up fee and find the new tie."
+    },
+    "policy": {
+      "allowVisuals": true,
+      "preferText": false,
+      "allowInteraction": true,
+      "observationConsent": false
+    },
+    "parameters": [
+      {
+        "id": "copies",
+        "label": "Number of booklets",
+        "kind": "range",
+        "unit": "booklets",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "initial": 6
+      },
+      {
+        "id": "setup",
+        "label": "Plan B set-up fee",
+        "kind": "range",
+        "unit": "$",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "initial": 12
+      }
+    ],
+    "facts": [
+      {
+        "id": "shop-plot",
+        "kind": "curve",
+        "scope": "illustrative",
+        "refs": [],
+        "value": {
+          "title": "Total price by run size",
+          "x": {
+            "label": "Run size",
+            "unit": "booklets",
+            "domain": [
+              0,
+              20
+            ]
+          },
+          "y": {
+            "label": "Total price",
+            "unit": "$",
+            "domain": [
+              0,
+              100
+            ]
+          },
+          "cursor": "copies",
+          "series": [
+            {
+              "id": "walk-up",
+              "label": "Plan A · walk-up",
+              "coefficients": [
+                0,
+                4
+              ]
+            },
+            {
+              "id": "setup-plan",
+              "label": "Plan B · set-up",
+              "coefficients": [
+                {
+                  "param": "setup"
+                },
+                2
+              ]
+            }
+          ],
+          "limits": "Fictional quote: Plan A is $4 per booklet. Plan B is the selected fee plus $2 per booklet. Only whole-booklet quantities are usable; the lines guide comparison. No taxes, discounts or minimums."
+        }
+      }
+    ],
+    "sources": []
+  },
+  "proposal": {
+    "version": 1,
+    "rows": [
+      [
+        {
+          "type": "control",
+          "param": "copies"
+        },
+        {
+          "type": "control",
+          "param": "setup"
+        }
+      ],
+      [
+        {
+          "type": "curve",
+          "fact": "shop-plot"
+        }
+      ],
+      [
+        {
+          "type": "x-cost-gap",
+          "props": {
+            "model": "shop-plot"
+          }
+        }
+      ],
+      [
+        {
+          "type": "follow-up"
+        }
+      ]
+    ]
+  }
+}

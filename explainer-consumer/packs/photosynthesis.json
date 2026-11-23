@@ -1,0 +1,174 @@
+{
+  "pack": {
+    "version": 1,
+    "id": "photosynthesis",
+    "lesson": {
+      "title": "Carbon and light take different paths",
+      "objective": "Trace carbon into a sugar precursor and distinguish it from light’s contribution.",
+      "context": "Two tracks meet at the same Calvin cycle. Follow each track separately, then read them together."
+    },
+    "task": {
+      "need": "sequence",
+      "prompt": "Trace one carbon atom. Then point to what the light reactions contribute instead."
+    },
+    "policy": {
+      "allowVisuals": true,
+      "preferText": false,
+      "allowInteraction": true,
+      "observationConsent": false
+    },
+    "parameters": [
+      {
+        "kind": "select",
+        "id": "path",
+        "label": "Path to trace",
+        "initial": "all",
+        "options": [
+          {
+            "value": "all",
+            "label": "Both paths"
+          },
+          {
+            "value": "carbon",
+            "label": "Carbon atoms"
+          },
+          {
+            "value": "light-path",
+            "label": "Light’s contribution"
+          }
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "id": "pathways",
+        "kind": "flow",
+        "scope": "source-backed",
+        "refs": [
+          "chloroplast",
+          "photosystem",
+          "calvin"
+        ],
+        "value": {
+          "title": "Two paths, one Calvin cycle",
+          "nodes": [
+            {
+              "id": "carbon-dioxide",
+              "label": "Carbon dioxide",
+              "detail": "CO₂ supplies carbon atoms."
+            },
+            {
+              "id": "light",
+              "label": "Light",
+              "detail": "Energy from light, not a carbon source."
+            },
+            {
+              "id": "light-reactions",
+              "label": "Light reactions",
+              "detail": "At the thylakoid membranes."
+            },
+            {
+              "id": "calvin",
+              "label": "Calvin cycle",
+              "detail": "In the stroma of the chloroplast."
+            },
+            {
+              "id": "precursor",
+              "label": "Sugar precursor",
+              "detail": "G3P contains fixed carbon."
+            }
+          ],
+          "routes": [
+            {
+              "id": "carbon",
+              "label": "Track 1 · Carbon atoms",
+              "start": "carbon-dioxide",
+              "edges": [
+                {
+                  "to": "calvin",
+                  "label": "CO₂ is fixed"
+                },
+                {
+                  "to": "precursor",
+                  "label": "Fixed carbon enters G3P"
+                }
+              ]
+            },
+            {
+              "id": "light-path",
+              "label": "Track 2 · Light’s contribution",
+              "start": "light",
+              "edges": [
+                {
+                  "to": "light-reactions",
+                  "label": "Energy is absorbed"
+                },
+                {
+                  "to": "calvin",
+                  "label": "ATP and NADPH supply energy and reducing power"
+                }
+              ]
+            }
+          ],
+          "selector": "path",
+          "description": "Calvin cycle is repeated so you can read each path end to end. This map leaves out intermediate reactions and other inputs and outputs; it does not show reaction rates."
+        }
+      },
+      {
+        "id": "trace-tip",
+        "kind": "text",
+        "scope": "source-backed",
+        "refs": [
+          "chloroplast"
+        ],
+        "value": "Read the words on the arrows. One track follows atoms; the other follows how light helps the reactions proceed."
+      }
+    ],
+    "sources": [
+      {
+        "id": "chloroplast",
+        "status": "host-checked",
+        "label": "Chloroplast · Wikipedia",
+        "locator": "Thylakoids, stroma and photosynthesis sections; retained AL encyclopedia review.",
+        "url": "https://en.wikipedia.org/wiki/Chloroplast"
+      },
+      {
+        "id": "photosystem",
+        "status": "host-checked",
+        "label": "Photosystem · Wikipedia",
+        "locator": "Light capture and photosystems; retained AL encyclopedia review.",
+        "url": "https://en.wikipedia.org/wiki/Photosystem"
+      },
+      {
+        "id": "calvin",
+        "status": "host-checked",
+        "label": "Calvin cycle · Wikipedia",
+        "locator": "Carbon fixation, reduction, regeneration; retained AL encyclopedia review.",
+        "url": "https://en.wikipedia.org/wiki/Calvin_cycle"
+      }
+    ],
+    "hint": "trace-tip"
+  },
+  "proposal": {
+    "version": 1,
+    "rows": [
+      [
+        {
+          "type": "control",
+          "param": "path"
+        }
+      ],
+      [
+        {
+          "type": "flow",
+          "fact": "pathways"
+        }
+      ],
+      [
+        {
+          "type": "follow-up"
+        }
+      ]
+    ]
+  }
+}

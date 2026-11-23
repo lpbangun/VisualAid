@@ -25,3 +25,7 @@ TSX_DISABLE_CACHE=1 "$al/node_modules/.bin/tsx" scripts/check-inspected-al-shape
 ```
 
 This verifies selected nested schemas and two native chart specs; it does not validate the full fixture as a release or exercise AL rendering. **After separate approval**, test a reviewed lesson and native representation in the real Reader with AL-owned review, ref/hash and version machinery. Photo ingestion, display permissions and interactive assessment remain separate decisions.
+
+## Composable explainer seam (local v1)
+
+The separate `explainer-consumer/` package consumer uses the newer chosen **views-v2** token values (Nov 13–14 design; design-spec SHA-256 `c7dd2deb32413b7ea8be7e07a7f606fe69763968eeba2753792feca7d7822483`). This is a host skin and browser proof, not an assertion that the current AL app ships that design. An eventual approved adapter could derive a `Pack` from reviewed objectives, facts and permitted attempt context, map `parts`/`sequence`/`data` to a proposal, and supply an optional mounted aid at a host-controlled slot. No AL release/wire type accepts this runtime directly. Do not project its practice events into `onInteractionSubmit`, a checkpoint, or any learner record. Follow-up prepares only an aid id, state key and parameter values for an explicit host decision, not a chat call. Integrating media still uses the original admission and permissions seam; composable explainer nodes do not carry asset URLs. See [EXPLAINER.md](EXPLAINER.md).

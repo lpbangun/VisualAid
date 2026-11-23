@@ -1,0 +1,147 @@
+{
+  "pack": {
+    "version": 1,
+    "id": "mirror",
+    "lesson": {
+      "title": "What happens near the focus?",
+      "objective": "Predict how image distance changes as an object moves toward a concave mirror’s focus.",
+      "context": "Start at an object distance of 30 cm and a focal length of 10 cm. Keep focal length fixed for the first change."
+    },
+    "task": {
+      "need": "data",
+      "prompt": "Make a prediction, change a distance, then explain what the curve does."
+    },
+    "policy": {
+      "allowVisuals": true,
+      "preferText": false,
+      "allowInteraction": true,
+      "observationConsent": false
+    },
+    "parameters": [
+      {
+        "id": "object",
+        "label": "Object distance",
+        "kind": "range",
+        "unit": "cm",
+        "min": 2,
+        "max": 42,
+        "step": 1,
+        "initial": 30
+      },
+      {
+        "id": "focus",
+        "label": "Focal length",
+        "kind": "range",
+        "unit": "cm",
+        "min": 6,
+        "max": 16,
+        "step": 1,
+        "initial": 10
+      }
+    ],
+    "facts": [
+      {
+        "id": "mirror-curve",
+        "kind": "curve",
+        "scope": "illustrative",
+        "refs": [],
+        "value": {
+          "title": "Image distance versus object distance",
+          "x": {
+            "label": "Object distance",
+            "unit": "cm",
+            "domain": [
+              2,
+              42
+            ]
+          },
+          "y": {
+            "label": "Image distance",
+            "unit": "cm",
+            "domain": [
+              -60,
+              60
+            ]
+          },
+          "cursor": "object",
+          "series": [
+            {
+              "id": "image",
+              "label": "Image distance",
+              "coefficients": [
+                0,
+                {
+                  "param": "focus"
+                }
+              ],
+              "pole": {
+                "param": "focus"
+              }
+            }
+          ],
+          "limits": "Ideal paraxial concave mirror: v = fu/(u − f), with positive object distance u and focal length f. Positive v is in front of the mirror; negative v is behind it. The plot clips values outside ±60 cm. No measured rays or aberrations."
+        }
+      },
+      {
+        "id": "next-move",
+        "kind": "text",
+        "scope": "illustrative",
+        "refs": [],
+        "value": "Keep the focal length at 10 cm. Compare 30 cm and 20 cm, then see what happens at exactly 10 cm. Change just one quantity at a time."
+      },
+      {
+        "id": "mirror-method",
+        "kind": "text",
+        "scope": "illustrative",
+        "refs": [],
+        "value": "Keep the focal length fixed. Think about the difference between object distance and focal length, and whether it is positive, zero or negative."
+      },
+      {
+        "id": "mirror-note",
+        "kind": "text",
+        "scope": "illustrative",
+        "refs": [],
+        "value": "With f = 10 cm, changing u from 30 to 20 cm raises v from 15 to 20 cm. The denominator shrinks as u approaches f from above. At u = f, the reflected paraxial rays are parallel: there is no finite image distance. Below f the sign of v changes."
+      }
+    ],
+    "sources": [],
+    "hint": "mirror-method",
+    "exercise": {
+      "prediction": "At f = 10 cm, will the image distance be larger, smaller or unchanged at 20 cm compared with 30 cm?",
+      "explain": "What happens at the focus? Explain why the signed image distance behaves differently on each side.",
+      "note": "mirror-note"
+    }
+  },
+  "proposal": {
+    "version": 1,
+    "rows": [
+      [
+        {
+          "type": "control",
+          "param": "object"
+        },
+        {
+          "type": "control",
+          "param": "focus"
+        }
+      ],
+      [
+        {
+          "type": "curve",
+          "fact": "mirror-curve"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "fact": "next-move"
+        }
+      ],
+      [
+        {
+          "type": "follow-up"
+        }
+      ]
+    ]
+  }
+}

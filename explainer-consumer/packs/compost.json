@@ -1,0 +1,191 @@
+{
+  "pack": {
+    "version": 1,
+    "id": "compost",
+    "lesson": {
+      "title": "Inside a compost bin",
+      "objective": "Tell the mixture apart from the separate brown cover.",
+      "context": "Use a batch-planning example, then name what you would still have to check on a real bin."
+    },
+    "task": {
+      "need": "parts",
+      "prompt": "Point to the mixture and the cover. Which should change when you plan a larger batch?"
+    },
+    "policy": {
+      "allowVisuals": true,
+      "preferText": false,
+      "allowInteraction": true,
+      "observationConsent": false
+    },
+    "parameters": [
+      {
+        "id": "greens",
+        "label": "Greens in the mix",
+        "kind": "range",
+        "unit": "scoops",
+        "min": 1,
+        "max": 5,
+        "step": 1,
+        "initial": 1
+      },
+      {
+        "id": "browns",
+        "label": "Browns per scoop of greens",
+        "kind": "range",
+        "unit": "scoops",
+        "min": 2,
+        "max": 3,
+        "step": 1,
+        "initial": 3
+      }
+    ],
+    "facts": [
+      {
+        "id": "bin",
+        "kind": "strata",
+        "scope": "source-backed",
+        "refs": [
+          "epa"
+        ],
+        "value": {
+          "title": "Bin cutaway",
+          "layers": [
+            {
+              "id": "mix",
+              "label": "Mixture inside the bin",
+              "detail": "Vegetable scraps and dry leaves mixed together.",
+              "pattern": "dots"
+            },
+            {
+              "id": "cover",
+              "label": "Separate brown cover",
+              "detail": "Dry leaves over the mix. Backyard-pile guidance: cover food scraps with 4–8 inches of browns.",
+              "pattern": "lines"
+            }
+          ],
+          "description": "Schematic, not to scale. The cover is not part of the mixture tally. EPA guidance is for backyard composting; this sketch does not validate a small-bin design."
+        }
+      },
+      {
+        "id": "batch",
+        "kind": "readout",
+        "scope": "illustrative",
+        "refs": [],
+        "value": {
+          "title": "Mixture only · equal-sized scoops",
+          "metrics": [
+            {
+              "label": "Greens",
+              "unit": "scoops",
+              "value": {
+                "param": "greens"
+              }
+            },
+            {
+              "label": "Browns",
+              "unit": "scoops",
+              "value": {
+                "op": "multiply",
+                "args": [
+                  {
+                    "param": "greens"
+                  },
+                  {
+                    "param": "browns"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Total mixture",
+              "unit": "scoops",
+              "value": {
+                "op": "add",
+                "args": [
+                  {
+                    "param": "greens"
+                  },
+                  {
+                    "op": "multiply",
+                    "args": [
+                      {
+                        "param": "greens"
+                      },
+                      {
+                        "param": "browns"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "field-check",
+        "kind": "text",
+        "scope": "source-backed",
+        "refs": [
+          "epa"
+        ],
+        "value": "Before setting up a bin, check that it has room for a separate cover and enough space to manage moisture and turn the contents. Scoop counts do not tell you layer depth."
+      },
+      {
+        "id": "measure-hint",
+        "kind": "text",
+        "scope": "illustrative",
+        "refs": [],
+        "value": "Run your finger from the top down. The hatch changes where the cover ends. The scoops count only ingredients below that boundary."
+      }
+    ],
+    "sources": [
+      {
+        "id": "epa",
+        "status": "host-checked",
+        "label": "U.S. EPA · Composting at Home",
+        "locator": "Backyard composting: layering, covering food scraps, and pile maintenance. From the retained AL compost lesson source selection.",
+        "url": "https://www.epa.gov/recycle/composting-home"
+      }
+    ],
+    "hint": "measure-hint"
+  },
+  "proposal": {
+    "version": 1,
+    "rows": [
+      [
+        {
+          "type": "strata",
+          "fact": "bin"
+        }
+      ],
+      [
+        {
+          "type": "control",
+          "param": "greens"
+        },
+        {
+          "type": "control",
+          "param": "browns"
+        }
+      ],
+      [
+        {
+          "type": "readout",
+          "fact": "batch"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "fact": "field-check"
+        }
+      ],
+      [
+        {
+          "type": "follow-up"
+        }
+      ]
+    ]
+  }
+}

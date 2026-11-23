@@ -1,0 +1,23 @@
+/* The host skin interprets the chosen AL views-v2 tokens (13–14 Nov), not app CSS. */
+:root{--ink:#12151a;--ink-2:#2b303a;--ink-3:#4a5262;--paper:#fff;--paper-2:#f7f8fa;--paper-3:#eef1f5;--line:#dfe3e9;--line-strong:#7a8394;--accent:#1d4ed8;--accent-ink:#1e3a8a;--accent-bg:#eef4ff;--accent-line:#b7c9f5;--r-lg:12px;--sans:system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.6 var(--sans)}
+body a{color:var(--accent);text-underline-offset:.19em} :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.host-top{min-height:58px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.55rem max(1rem,calc((100% - 1040px) / 2));font-size:.88rem;color:var(--ink-3);white-space:nowrap}
+.host-top a{text-decoration:none;color:var(--ink);font-weight:700}.host-top a span{color:var(--line-strong);padding:0 .16rem}
+main,footer{max-width:720px;width:calc(100% - 2rem);margin-inline:auto}
+main{padding:1.15rem 0 2.4rem}footer{padding:1rem 0 2rem;border-top:1px solid var(--line);font-size:.875rem;color:var(--ink-3)}
+.host-back{font-size:.875rem;margin:0 0 1.2rem}.host-kind{color:var(--ink-3);font-weight:600;font-size:.9rem;margin:0 0 .4rem}
+.host-intro{margin:0 0 1.3rem}h1,h2{font-family:var(--serif);line-height:1.13;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(2.05rem,7vw,3.1rem);margin:.15rem 0 .5rem}h2{font-size:1.4rem;margin:.2rem 0 .5rem}
+.host-lead{font:1.25rem/1.46 var(--serif);max-width:55ch;color:var(--ink-2);margin:.4rem 0}
+.host-objective{border-left:3px solid var(--accent);padding:.15rem 0 .15rem .8rem;margin:1rem 0 1.4rem;color:var(--ink-2)}
+.host-objective strong{margin-right:.3rem}.host-slot,.host-decision{border-top:1px solid var(--line);padding:.55rem 0}
+.host-slot>summary,.host-decision>summary{cursor:pointer;min-height:44px;padding:.55rem 0;color:var(--accent-ink);font-weight:650}
+.host-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.host-task{max-width:60ch;margin:.35rem 0 1.05rem;font-weight:550}.host-decision{margin:1.2rem 0;color:var(--ink-3);font-size:.9rem}
+#revise{margin:.6rem 0 0;padding:.5rem .75rem;border:1px solid var(--line-strong);border-radius:8px;background:white;color:var(--ink-2);font:inherit;min-height:44px;cursor:pointer}
+#follow-up:not([hidden]),.host-cost-gap{border-left:3px solid var(--accent);background:var(--accent-bg);padding:.65rem .8rem}
+.host-list{padding:0;list-style:none;margin:1.4rem 0 2rem;border-bottom:1px solid var(--line)}
+.host-list li{display:flex;gap:1rem;border-top:1px solid var(--line);padding:1rem 0}.host-list p{margin:.15rem 0 0;color:var(--ink-3)}
+.host-list li>span{color:var(--ink-3);font-variant-numeric:tabular-nums}.host-list a{font-weight:700}.host-review li{margin:.4rem 0}
+@media(max-width:360px){.host-top{font-size:.79rem}}

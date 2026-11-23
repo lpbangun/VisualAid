@@ -5,7 +5,9 @@ node --test tests/*.test.mjs
 node src/cli.mjs preview
 sha256sum -c tests/gallery-baseline.sha256
 node src/lane-cli.mjs review
-./scripts/build-library tests/caller-sample.json
+mkdir -p .visualaid-build
+node scripts/explainer-caller-input.mjs > .visualaid-build/explainer-caller.json
+./scripts/build-library tests/caller-sample.json .visualaid-build/explainer-caller.json
 cp tests/library-evidence.check.mjs tests/caller-evidence.json .visualaid-build/host/
 node --test .visualaid-build/host/library-evidence.check.mjs
 : "${PLAYWRIGHT_MODULE:=$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs}"
@@ -19,3 +21,4 @@ node scripts/browser-proof.mjs "$proof/legacy-gallery"
 node scripts/lane-browser-proof.mjs "$proof/legacy-lane"
 node scripts/library-browser-proof.mjs "$proof/library"
 node scripts/al-browser-proof.mjs "$proof/al-reader"
+node scripts/explainer-browser-proof.mjs "$proof/explainer"

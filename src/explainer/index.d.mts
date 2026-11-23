@@ -3,16 +3,20 @@ export const assets: Readonly<{kernel: string; runtime: string; style: string}>;
 export const catalog: Readonly<Record<Builtin['type'], string>>;
 export type JSONValue = null | boolean | number | string | JSONValue[] | {[key: string]: JSONValue};
 export type Parameters = Record<string, number | string>;
-export type Range = {id: string; kind: 'range'; label: string; unit: string; min: number; max: number; step: number; initial: number};
+export type Range = {id: string; kind: 'range'; label: string; unit: string; unitOne?: string; presentation?: 'choices'; min: number; max: number; step: number; initial: number};
 export type Select = {id: string; kind: 'select'; label: string; options: {value: string; label: string}[]; initial: string};
 export type Expression = number | {param: string} | {op: 'add' | 'subtract' | 'multiply'; args: [Expression, Expression]};
 export type Axis = {label: string; unit: string; domain: [number, number]};
-export type Series = {id: string; label: string; coefficients: [Expression] | [Expression, Expression] | [Expression, Expression, Expression]; pole?: number | {param: string}};
+export type Series = {id: string; label: string; coefficients: [Expression] | [Expression, Expression] | [Expression, Expression, Expression]; pole?: number | {param: string}; poleLabel?: string};
+export type Metric = {label: string; unit: string; unitOne?: string; value: Expression};
+export type Layer = {id: string; label: string; detail: string; pattern: 'dots' | 'lines' | 'cross'};
+export type Strata<F = {fact: string; metric: string; max: number}> = {title: string; description: string; layers: (Layer & {fill?: F})[]};
+type RuntimeValues = Omit<Values, 'strata'> & {strata: Strata<Metric & {max: number}>};
 export interface Values {
   text: string;
-  readout: {title: string; metrics: {label: string; unit: string; value: Expression}[]};
-  strata: {title: string; description: string; layers: {id: string; label: string; detail: string; pattern: 'dots' | 'lines' | 'cross'}[]};
-  flow: {title: string; description: string; selector?: string; nodes: {id: string; label: string; detail: string}[]; routes: {id: string; label: string; start: string; edges: {to: string; label: string}[]}[]};
+  readout: {title: string; metrics: Metric[]};
+  strata: Strata;
+  flow: {title: string; description: string; selector?: string; join?: string; nodes: {id: string; label: string; detail: string}[]; routes: {id: string; label: string; start: string; edges: {to: string; label: string}[]}[]};
   curve: {title: string; x: Axis; y: Axis; cursor: string; series: Series[]; limits: string};
 }
 export type FactKind = keyof Values;
@@ -35,7 +39,7 @@ export type Extension = {type: `x-${string}`; revision: string; bind(props: JSON
 export interface RuntimeSpec {
   version: 1; id: string; key: string; lesson: Lesson; task: Task; parameters: Pack['parameters'];
   hint: string | null; exercise: Exercise | null;
-  rows: ({[K in FactKind]: {type: K; value: Values[K]}}[FactKind] | Exclude<Builtin, {fact: string}> | {type: `x-${string}`; revision: string; value: JSONValue})[][];
+  rows: ({[K in FactKind]: {type: K; value: RuntimeValues[K]}}[FactKind] | Exclude<Builtin, {fact: string}> | {type: `x-${string}`; revision: string; value: JSONValue})[][];
   interactive: boolean; allowVisuals: boolean; supportFirst: boolean; refs: Source[]; scope: Scope[];
 }
 export interface DecisionReceipt {
@@ -53,7 +57,9 @@ export interface State {
 }
 export type Action = {type: 'hint' | 'skip' | 'reset' | 'model-note'} | {type: 'set'; id: string; value: number | string} | {type: 'predict' | 'explain'; text: string};
 export interface Practice {version: 1; aid: string; condition: 'not-recorded' | 'assisted' | 'unassisted' | 'skipped'; hintOpened: boolean; explanationSupport: boolean; mastery: 'not-assessed'}
-export type CurveResult = {kind: 'finite'; value: number} | {kind: 'pole'; left: '+∞' | '-∞'; right: '+∞' | '-∞'} | {kind: 'hole'; limit: number};
+export type NumericResult = {value: number; exact: boolean};
+export type CurveResult = ({kind: 'finite'} & NumericResult) | {kind: 'pole'; left: '+∞' | '-∞'; right: '+∞' | '-∞'} | {kind: 'hole'; limit: number; exact: boolean};
+export function readout(expr: Expression, parameters: Parameters): NumericResult;
 export function calculate(expr: Expression, parameters: Parameters): number;
 export function evaluateCurve(series: Series, x: number, parameters: Parameters): CurveResult;
 export function initialState(spec: RuntimeSpec): State;

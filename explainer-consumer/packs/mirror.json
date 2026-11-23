@@ -76,7 +76,8 @@
               ],
               "pole": {
                 "param": "focus"
-              }
+              },
+              "poleLabel": "f"
             }
           ],
           "limits": "Ideal paraxial concave mirror: v = fu/(u − f), with positive object distance u and focal length f. Positive v is in front of the mirror; negative v is behind it. The plot clips values outside ±60 cm. No measured rays or aberrations."
@@ -87,7 +88,7 @@
         "kind": "text",
         "scope": "illustrative",
         "refs": [],
-        "value": "Keep the focal length at 10 cm. Compare 30 cm and 20 cm, then see what happens at exactly 10 cm. Change just one quantity at a time."
+        "value": "For the first comparison, use the starting focal length (10 cm) and compare 30 cm with 20 cm. Next, move the object to the current focal length. Reset restores the starting setup; change just one quantity at a time."
       },
       {
         "id": "mirror-method",

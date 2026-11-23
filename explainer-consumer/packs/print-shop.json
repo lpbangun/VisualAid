@@ -26,7 +26,7 @@
         "min": 0,
         "max": 20,
         "step": 1,
-        "initial": 6
+        "initial": 4
       },
       {
         "id": "setup",

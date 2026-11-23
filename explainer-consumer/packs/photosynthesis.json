@@ -5,7 +5,7 @@
     "lesson": {
       "title": "Carbon and light take different paths",
       "objective": "Trace carbon into a sugar precursor and distinguish it from light’s contribution.",
-      "context": "Two tracks meet at the same Calvin cycle. Follow each track separately, then read them together."
+      "context": "Two paths meet at one Calvin cycle. Emphasize either input while keeping the other visible."
     },
     "task": {
       "need": "sequence",
@@ -65,12 +65,12 @@
             {
               "id": "light-reactions",
               "label": "Light reactions",
-              "detail": "At the thylakoid membranes."
+              "detail": "At the thylakoid membranes, light energy helps produce ATP and NADPH."
             },
             {
               "id": "calvin",
               "label": "Calvin cycle",
-              "detail": "In the stroma of the chloroplast."
+              "detail": "In the stroma, fixed carbon is reduced using ATP and NADPH."
             },
             {
               "id": "precursor",
@@ -90,7 +90,7 @@
                 },
                 {
                   "to": "precursor",
-                  "label": "Fixed carbon enters G3P"
+                  "label": "Some G3P leaves the cycle"
                 }
               ]
             },
@@ -111,7 +111,8 @@
             }
           ],
           "selector": "path",
-          "description": "Calvin cycle is repeated so you can read each path end to end. This map leaves out intermediate reactions and other inputs and outputs; it does not show reaction rates."
+          "description": "CO₂ supplies carbon. In the Calvin cycle, ATP and NADPH from the light reactions help turn fixed carbon into G3P. Some G3P leaves as a sugar precursor; the rest helps regenerate the carbon acceptor. Intermediate reactions and rates are not shown.",
+          "join": "calvin"
         }
       },
       {
@@ -119,7 +120,7 @@
         "kind": "text",
         "scope": "source-backed",
         "refs": [
-          "chloroplast"
+          "calvin"
         ],
         "value": "Read the words on the arrows. One track follows atoms; the other follows how light helps the reactions proceed."
       }
@@ -142,9 +143,9 @@
       {
         "id": "calvin",
         "status": "host-checked",
-        "label": "Calvin cycle · Wikipedia",
-        "locator": "Carbon fixation, reduction, regeneration; retained AL encyclopedia review.",
-        "url": "https://en.wikipedia.org/wiki/Calvin_cycle"
+        "label": "OpenStax Biology 2e · Using Light Energy to Make Organic Molecules",
+        "locator": "§8.3, The Calvin Cycle: fixation, reduction with ATP and NADPH, and regeneration.",
+        "url": "https://openstax.org/books/biology-2e/pages/8-3-using-light-energy-to-make-organic-molecules"
       }
     ],
     "hint": "trace-tip"

@@ -4,8 +4,8 @@
     "id": "compost",
     "lesson": {
       "title": "Inside a compost bin",
-      "objective": "Tell the mixture apart from the separate brown cover.",
-      "context": "Use a batch-planning example, then name what you would still have to check on a real bin."
+      "objective": "Tell the changing mixture apart from the separate dry-leaf cover.",
+      "context": "Change a batch of equal-sized scoops, then name what you would still have to check on a real compost pile or bin."
     },
     "task": {
       "need": "parts",
@@ -20,23 +20,25 @@
     "parameters": [
       {
         "id": "greens",
-        "label": "Greens in the mix",
+        "label": "Scraps in the mix",
         "kind": "range",
         "unit": "scoops",
         "min": 1,
         "max": 5,
         "step": 1,
-        "initial": 1
+        "initial": 1,
+        "unitOne": "scoop"
       },
       {
         "id": "browns",
-        "label": "Browns per scoop of greens",
+        "label": "Dry-leaf scoops per scrap scoop",
         "kind": "range",
-        "unit": "scoops",
+        "unit": "1",
         "min": 2,
         "max": 3,
         "step": 1,
-        "initial": 3
+        "initial": 3,
+        "presentation": "choices"
       }
     ],
     "facts": [
@@ -54,16 +56,21 @@
               "id": "mix",
               "label": "Mixture inside the bin",
               "detail": "Vegetable scraps and dry leaves mixed together.",
-              "pattern": "dots"
+              "pattern": "dots",
+              "fill": {
+                "fact": "batch",
+                "metric": "Total mixture",
+                "max": 20
+              }
             },
             {
               "id": "cover",
-              "label": "Separate brown cover",
-              "detail": "Dry leaves over the mix. Backyard-pile guidance: cover food scraps with 4–8 inches of browns.",
+              "label": "Separate dry-leaf cover",
+              "detail": "The cover stays unchanged in this sketch. EPA backyard-pile guidance: cover food scraps with 4–8 inches of browns.",
               "pattern": "lines"
             }
           ],
-          "description": "Schematic, not to scale. The cover is not part of the mixture tally. EPA guidance is for backyard composting; this sketch does not validate a small-bin design."
+          "description": "The dotted band shows the scoop tally, not a physical layer depth. The separate hatched cover is not counted in the mixture. EPA guidance applies to backyard piles; this sketch does not validate a small-bin design."
         }
       },
       {
@@ -75,14 +82,15 @@
           "title": "Mixture only · equal-sized scoops",
           "metrics": [
             {
-              "label": "Greens",
+              "label": "Vegetable scraps",
               "unit": "scoops",
               "value": {
                 "param": "greens"
-              }
+              },
+              "unitOne": "scoop"
             },
             {
-              "label": "Browns",
+              "label": "Dry leaves in mix",
               "unit": "scoops",
               "value": {
                 "op": "multiply",
@@ -94,7 +102,8 @@
                     "param": "browns"
                   }
                 ]
-              }
+              },
+              "unitOne": "scoop"
             },
             {
               "label": "Total mixture",
@@ -117,7 +126,8 @@
                     ]
                   }
                 ]
-              }
+              },
+              "unitOne": "scoop"
             }
           ]
         }
@@ -129,14 +139,14 @@
         "refs": [
           "epa"
         ],
-        "value": "Before setting up a bin, check that it has room for a separate cover and enough space to manage moisture and turn the contents. Scoop counts do not tell you layer depth."
+        "value": "For a real pile, leave room for a separate cover and for managing moisture and turning the contents. Scoop counts do not tell you the depth of either layer."
       },
       {
         "id": "measure-hint",
         "kind": "text",
         "scope": "illustrative",
         "refs": [],
-        "value": "Run your finger from the top down. The hatch changes where the cover ends. The scoops count only ingredients below that boundary."
+        "value": "Compare the dotted mixture band with the hatched cover. Try more scraps, then try a different number of dry-leaf scoops per scrap scoop."
       }
     ],
     "sources": [
@@ -155,18 +165,18 @@
     "rows": [
       [
         {
-          "type": "strata",
-          "fact": "bin"
-        }
-      ],
-      [
-        {
           "type": "control",
           "param": "greens"
         },
         {
           "type": "control",
           "param": "browns"
+        }
+      ],
+      [
+        {
+          "type": "strata",
+          "fact": "bin"
         }
       ],
       [

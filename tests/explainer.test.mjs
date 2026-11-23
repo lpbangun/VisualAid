@@ -12,12 +12,13 @@ const set = (id, value) => ({ type: 'set', id, value });
 test('public composition, separately bound facts, and immutable prepared data', () => {
   const { pack, proposal } = fixture('compost');
   const host = createExplainerHost(pack);
-  pack.facts[0].value.layers.reverse(); proposal.rows[0][0].fact = 'unknown';
+  pack.facts[0].value.layers.reverse(); proposal.rows.flat().find(b => b.type === 'strata').fact = 'unknown';
   const result = host.compose(fixture('compost').proposal);
   assert.equal(result.outcome, 'visual');
   assert.deepEqual(result.receipt.bindings.find(b => b.id === 'bin').refs, ['epa']);
-  result.artifact.rows[0][0].value.layers.reverse();
-  assert.equal(runtimeSpec(result).rows[0][0].value.layers[0].id, 'mix');
+  const layers = spec => spec.rows.flat().find(b => b.type === 'strata').value.layers;
+  layers(result.artifact).reverse();
+  assert.equal(layers(runtimeSpec(result))[0].id, 'mix');
   assert.throws(() => runtimeSpec(structuredClone(result)), /prepared/);
   assert.match(host.compose(proposal).receipt.reason, /Unknown fact/);
 });
@@ -36,10 +37,44 @@ test('invalid version, markup, author-supplied values and reserved bindings are 
   assert.match(host.compose(Object.defineProperty({}, 'version', { get() { throw Error('should not run'); }, enumerable: true })).receipt.reason, /data properties/);
 });
 
+test('verbatim note duplicates are refused without treating paraphrases as a semantic classifier', () => {
+  const f = fixture();
+  const note = f.pack.facts.find(x => x.id === f.pack.exercise.note);
+  const hint = f.pack.facts.find(x => x.id === f.pack.hint);
+  const wording = hint.value;
+  hint.value = note.value.replace(' ', '  ');
+  assert.match(compose(f).receipt.reason, /duplicates the reserved model note/);
+  hint.value = 'Think about what happens to the denominator when the distances are nearly the same.';
+  assert.equal(compose(f).outcome, 'visual');
+  hint.value = wording;
+  f.pack.facts.push({ ...note, id: 'duplicated' });
+  f.proposal.rows.push([{ type: 'text', fact: 'duplicated' }]);
+  assert.match(compose(f).receipt.reason, /reserved reveal binding/);
+});
+
+test('a schematic amount resolves a named host metric with its own scope and source gate', () => {
+  const f = fixture('compost');
+  f.proposal.rows = f.proposal.rows.filter(row => row[0].type !== 'readout');
+  const result = compose(f);
+  assert.match(result.receipt.reason, /source-backed bindings with host-checked references and illustrative bindings/);
+  assert.deepEqual(result.receipt.bindings.find(b => b.id === 'batch'), { id:'batch', kind:'readout', scope:'illustrative', refs:[] });
+  const layers = runtimeSpec(result).rows.flat().find(b => b.type === 'strata').value.layers;
+  const { max, ...chosen } = layers[0].fill;
+  assert.deepEqual(chosen, f.pack.facts[1].value.metrics[2]);
+  assert.equal(max, 20);
+  assert.equal(layers[1].fill, undefined);
+  f.pack.sources.push({ id:'pending', status:'unverified', label:'Awaiting review', locator:'Draft' });
+  Object.assign(f.pack.facts[1], { scope:'source-backed', refs:['pending'] });
+  assert.match(compose(f).receipt.reason, /Fact batch requires a checked source/);
+  f.pack.facts[0].value.layers[0].fill.metric = 'Missing metric';
+  assert.throws(() => compose(f), /name a metric/);
+});
+
 test('no-fit, preferred words, unchecked binding and withheld support are distinct outcomes', () => {
   const f = fixture('photosynthesis');
   f.pack.policy.preferText = true;
   assert.equal(compose(f).outcome, 'text');
+  assert.match(compose(f).receipt.reason, /source-backed bindings with host-checked references/);
   f.pack.sources[0].status = 'unverified';
   assert.equal(compose(f).outcome, 'no-fit');
   assert.match(compose(f).receipt.reason, /requires a checked source/);
@@ -67,7 +102,11 @@ test('consent fails closed; assisted and self-reported experience are not indepe
   f.pack.policy.observationConsent = 'false';
   assert.throws(() => compose(f), /literal booleans/);
   f.pack.policy.observationConsent = true;
-  assert.equal(compose(f).receipt.timing.support, 'optional-on-demand');
+  result = compose(f);
+  assert.equal(result.receipt.timing.support, 'optional-on-demand');
+  assert.match(result.receipt.timing.basis, /setup and recency were not supplied/);
+  assert.match(result.receipt.reason, /illustrative bindings/);
+  assert.doesNotMatch(result.receipt.reason, /checked/);
   f.pack.observation.condition = 'assisted';
   assert.equal(compose(f).receipt.timing.support, 'offer-before-task');
   assert.equal(compose(f).receipt.timing.mastery, 'not-assessed');
@@ -80,6 +119,9 @@ test('scene geometry is structural, rejects missing flow endpoints and mismatche
   const g = fixture('photosynthesis');
   g.pack.parameters[0].options[2].value = 'missing';
   assert.throws(() => compose(g), /exact route id/);
+  const h = fixture('photosynthesis');
+  h.pack.facts[0].value.join = 'precursor';
+  assert.throws(() => compose(h), /lead into the join/);
 });
 
 test('reject plots with bad units, unlabelled series, misaligned grid, or invalid numbers/models', () => {
@@ -101,13 +143,13 @@ test('reject plots with bad units, unlabelled series, misaligned grid, or invali
 test('model arithmetic at zero, both sides, pole, removable hole and decimal boundary', () => {
   const spec = mirror(); const { series } = spec.rows[1][0].value; const f = {focus: 10};
   assert.deepEqual([30, 20, 10, 6, 2].map(x => evaluateCurve(series[0], x, f)), [
-    {kind:'finite',value:15}, {kind:'finite',value:20}, {kind:'pole',left:'-∞',right:'+∞'}, {kind:'finite',value:-15}, {kind:'finite',value:-2.5},
+    {kind:'finite',value:15,exact:true}, {kind:'finite',value:20,exact:true}, {kind:'pole',left:'-∞',right:'+∞'}, {kind:'finite',value:-15,exact:true}, {kind:'finite',value:-2.5,exact:true},
   ]);
   assert.equal(evaluateCurve(series[0], 10.000001, f).kind, 'finite');
   assert.equal(evaluateCurve(series[0], 9.999999, f).kind, 'finite');
-  assert.deepEqual(evaluateCurve({...series[0], coefficients: [2, -1], pole: 2}, 2, {}), { kind: 'hole', limit: -1 });
-  assert.deepEqual(evaluateCurve({...series[0], coefficients: [-.02, .1], pole: .2}, .2, {}), { kind: 'hole', limit: .1 });
-  assert.deepEqual(evaluateCurve({...series[0], coefficients:[0, 0], pole:undefined}, 0, {}), { kind:'finite',value:0 });
+  assert.deepEqual(evaluateCurve({...series[0], coefficients: [2, -1], pole: 2}, 2, {}), { kind: 'hole', limit: -1, exact: true });
+  assert.deepEqual(evaluateCurve({...series[0], coefficients: [-.02, .1], pole: .2}, .2, {}), { kind: 'hole', limit: .1, exact: true });
+  assert.deepEqual(evaluateCurve({...series[0], coefficients:[0, 0], pole:undefined}, 0, {}), { kind:'finite',value:0,exact:true });
   assert.deepEqual(evaluateCurve({...series[0], coefficients:[5], pole:.3}, .3, {}), { kind:'pole',left:'-∞',right:'+∞' });
   assert.equal(calculate({op:'multiply',args:[3,{param:'scoops'}]}, {scoops:4}), 12);
   const fresh = fixture('print-shop'); const q = fresh.pack.parameters[1]; q.step = .1;

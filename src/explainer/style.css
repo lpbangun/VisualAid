@@ -49,6 +49,27 @@
 .vax-section .vax-lines::before {background-image:repeating-linear-gradient(155deg,transparent 0 6px,var(--vx-edge) 6px 8px)}
 .vax-section .vax-dots::before {background-image:radial-gradient(var(--vx-edge) 1.6px,transparent 2px);background-size:10px 11px}
 .vax-section .vax-cross::before {background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--vx-edge) 6px 7px),repeating-linear-gradient(-45deg,transparent 0 6px,var(--vx-edge) 6px 7px)}
+.vax-bin {display:block;width:100%;max-width:34rem;height:auto;margin-inline:auto}
+.vax-bin-walls {fill:none;stroke:var(--vx-edge);stroke-width:3}
+.vax-bin-field {fill:var(--vx-inset)}
+.vax-bin-dot {fill:var(--vx-accent-ink)}
+.vax-bin-hatch {stroke:var(--vx-edge);stroke-width:2}
+.vax-layer-key {margin:0;padding-inline-start:1.5em}
+.vax-layer-key li + li {margin-top:.45rem}
+.vax-layer-key span {display:block}
+.vax-layer-amount {font-weight:650;font-variant-numeric:tabular-nums}
+.vax-inputs {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.vax-input {position:relative;display:flex;flex-direction:column;justify-content:end;padding:0 clamp(.2rem,2cqi,.75rem) 1.2rem}
+.vax-input::before {content:'';position:absolute;bottom:0;left:50%;height:1.15rem;border-inline-start:2px solid var(--vx-edge)}
+.vax-input::after {content:'';position:absolute;bottom:0;inset-inline:0;border-bottom:2px solid var(--vx-edge)}
+.vax-input:first-child::after {inset-inline-start:50%}
+.vax-input:last-child::after {inset-inline-end:50%}
+.vax-flow.vax-joined .vax-down {display:grid;text-align:center;justify-items:center;padding:.3rem .15rem}
+.vax-joined .vax-node,.vax-joined .vax-edge {flex:0 0 auto}
+.vax-join-tail {max-width:29rem;margin-inline:auto;text-align:center}
+.vax-join-arrow {line-height:1;margin:-.22em 0 .15em}
+.vax-emphasis .vax-subtitle {text-decoration:underline .16em;text-underline-offset:.2em}
+.vax-input.vax-emphasis .vax-node {border-color:var(--vx-accent);background:var(--vx-tint)}
 .vax-flow .vax-path {display:flex;list-style:none;padding:0;margin:.5rem 0 0;align-items:stretch}
 .vax-flow .vax-step {display:flex;flex:2 1 0;min-width:0;align-items:stretch}
 .vax-flow .vax-step:first-child {flex:1 1 0}
@@ -63,13 +84,18 @@
 .vax-plot text {fill:var(--vx-secondary);font-size:14px;font-variant-numeric:tabular-nums}
 .vax-grid {stroke:var(--vx-line)}
 .vax-axis {fill:none;stroke:var(--vx-edge);stroke-width:1.2}
-.vax-cursor {stroke:var(--vx-edge);stroke-dasharray:3 4}
-.vax-pole {stroke:var(--vx-accent-ink);stroke-width:1.7;stroke-dasharray:2 5}
+.vax-cursor {stroke:var(--vx-edge);stroke-width:1.2}
+.vax-pole {stroke:var(--vx-accent-ink);stroke-width:2.6;stroke-dasharray:6 4}
+.vax-cursor-tip {fill:var(--vx-secondary)}
+.vax-plot .vax-pole-label {fill:var(--vx-accent-ink);font-weight:600}
+.vax .vax-plot-key {margin:.15rem 0 0}
+.vax .vax-plot-key:empty {display:none}
 .vax-series {fill:none;stroke:var(--vx-series);stroke-width:2.7;stroke-linejoin:round}
 .vax-series-0 {--vx-series:var(--vx-accent)}
 .vax-series-1 {--vx-series:var(--vx-ink);stroke-dasharray:7 4}
 .vax-series-2 {--vx-series:var(--vx-secondary);stroke-dasharray:2 4}
 .vax-marker,.vax-hole {stroke:var(--vx-series);stroke-width:2.5;fill:var(--vx-paper);stroke-dasharray:none}
+.vax-marker {fill:var(--vx-series)}
 .vax-swatch {display:inline-block;width:1.3em;border-top:3px solid var(--vx-series);margin-right:.45rem;vertical-align:middle}
 .vax-swatch.vax-series-1 {border-top-style:dashed}
 .vax-swatch.vax-series-2 {border-top-style:dotted}
@@ -85,9 +111,11 @@
   .vax-row {grid-auto-flow:row}
   .vax-flow .vax-path,.vax-flow .vax-step {display:block}
   .vax-flow .vax-edge {display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:.25rem .45rem}
-  .vax-flow .vax-arrow {transform:rotate(90deg);line-height:1}
+  .vax-flow:not(.vax-joined) .vax-arrow {transform:rotate(90deg);line-height:1}
 }
 @media (forced-colors:active) {
   .vax-grid,.vax-axis,.vax-series,.vax-pole,.vax-marker,.vax-hole,.vax-cursor {stroke:CanvasText}
-  .vax-marker,.vax-hole {fill:Canvas}
+  .vax-hole,.vax-bin-field {fill:Canvas}
+  .vax-marker,.vax-bin-dot,.vax-cursor-tip,.vax-plot .vax-pole-label {fill:CanvasText}
+  .vax-bin-walls,.vax-bin-hatch {stroke:CanvasText}
 }

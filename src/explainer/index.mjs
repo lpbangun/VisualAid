@@ -34,6 +34,7 @@ function expression(v, params, depth = 0, atomic = false) {
     list(v.args, 2, 2); v.args.forEach(e => expression(e, params, depth + 1));
   }
 }
+const sameText = (a, b) => a.normalize().replace(/\s+/gu, ' ') === b.normalize().replace(/\s+/gu, ' ');
 const needTypes = { 'parts': 'strata', 'sequence': 'flow', 'data': 'curve', 'words': 'text' };
 function readPack(input) {
   const p = copyJSON(input);
@@ -53,11 +54,13 @@ function readPack(input) {
   list(p.parameters, 0, 8);
   for (const a of p.parameters) {
     const slider = a?.kind === 'range';
-    fields(a, ['id', 'kind', 'label', 'initial', ...(slider ? ['unit', 'min', 'max', 'step'] : ['options'])]);
+    fields(a, ['id', 'kind', 'label', 'initial', ...(slider ? ['unit', 'min', 'max', 'step'] : ['options'])], slider ? ['unitOne', 'presentation'] : []);
     text(a.label, 'parameter label', 48);
     if (slider) {
-      unit(a.unit); domain([a.min, a.max]);
+      unit(a.unit); if (a.unitOne !== undefined) unit(a.unitOne);
+      domain([a.min, a.max]);
       check([a.initial, a.step].every(number) && a.step > 0 && a.initial >= a.min && a.initial <= a.max && grid(a.initial, a.min, a.step) && grid(a.max, a.min, a.step), 'Range endpoints and initial value must be on the declared step grid.');
+      check(a.presentation === undefined || (a.presentation === 'choices' && Math.round((a.max - a.min) * 1e6) <= 5 * Math.round(a.step * 1e6)), 'Choices require at most six range values.');
     } else {
       check(a.kind === 'select', 'Unknown control parameter kind.'); list(a.options, 2, 6);
       for (const o of a.options) { fields(o, ['value', 'label']); text(o.label, 'option label', 45); }
@@ -83,14 +86,21 @@ function readPack(input) {
       case 'text': text(v, 'statement', 520); break;
       case 'readout':
         fields(v, ['title', 'metrics']); text(v.title, 'readout title', 70); list(v.metrics, 1, 6);
-        for (const m of v.metrics) { fields(m, ['label', 'unit', 'value']); text(m.label, 'quantity', 60); unit(m.unit); expression(m.value, parameters); }
+        for (const m of v.metrics) { fields(m, ['label', 'unit', 'value'], ['unitOne']); text(m.label, 'quantity', 60); unit(m.unit); if (m.unitOne !== undefined) unit(m.unitOne); expression(m.value, parameters); }
         unique(v.metrics.map(m => m.label)); break;
       case 'strata':
         fields(v, ['title', 'layers', 'description']); text(v.title, 'container name', 70); text(v.description, 'cutaway description', 440); list(v.layers, 2, 5);
-        for (const l of v.layers) { fields(l, ['id', 'label', 'detail', 'pattern']); text(l.label, 'layer name', 42); text(l.detail, 'layer detail', 140); check(['dots', 'lines', 'cross'].includes(l.pattern), 'Unsupported texture.'); }
+        for (const l of v.layers) {
+          fields(l, ['id', 'label', 'detail', 'pattern'], ['fill']); text(l.label, 'layer name', 42); text(l.detail, 'layer detail', 140);
+          check(['dots', 'lines', 'cross'].includes(l.pattern), 'Unsupported texture.');
+          if (l.fill !== undefined) {
+            fields(l.fill, ['fact', 'metric', 'max']); text(l.fill.metric, 'layer quantity', 60);
+            check(id(l.fill.fact) && number(l.fill.max) && l.fill.max > 0, 'Layer fill requires a readout fact and a positive schematic maximum.');
+          }
+        }
         tagged(v.layers, 'id'); unique(v.layers.map(l => l.label)); break;
       case 'flow': {
-        fields(v, ['title', 'nodes', 'routes', 'description'], ['selector']); text(v.title, 'flow title', 70); text(v.description, 'flow scope', 440);
+        fields(v, ['title', 'nodes', 'routes', 'description'], ['selector', 'join']); text(v.title, 'flow title', 70); text(v.description, 'flow scope', 440);
         list(v.nodes, 2, 12); list(v.routes, 1, 4);
         for (const n of v.nodes) { fields(n, ['id', 'label', 'detail']); text(n.label, 'node', 45); text(n.detail, 'node detail', 120); }
         tagged(v.nodes, 'id'); const nodes = mapBy(v.nodes); const used = new Set();
@@ -101,6 +111,20 @@ function readPack(input) {
           unique(path); path.forEach(n => { ref(nodes, n, 'node'); used.add(n); });
         }
         tagged(v.routes, 'id'); check(used.size === nodes.size, 'Unused flow node.');
+        if (v.join !== undefined) {
+          ref(nodes, v.join, 'join node');
+          check(v.routes.length >= 2, 'A flow join needs two or more inputs.');
+          const prefixes = [], downstream = [];
+          for (const r of v.routes) {
+            const i = r.edges.findIndex(e => e.to === v.join);
+            check(i >= 0, 'Each route must lead into the join node.');
+            prefixes.push(r.start, ...r.edges.slice(0, i).map(e => e.to));
+            if (i < r.edges.length - 1) downstream.push(r.edges.slice(i + 1));
+          }
+          unique(prefixes);
+          check(downstream.every(path => canonical(path) === canonical(downstream[0])) &&
+            !(downstream[0] ?? []).some(e => prefixes.includes(e.to)), 'A joined flow needs one shared downstream path.');
+        }
         if (v.selector !== undefined) {
           const selector = ref(parameters, v.selector, 'route selector');
           check(!v.routes.some(r => r.id === 'all') && selector.kind === 'select' && selector.options.length === v.routes.length + 1 && selector.options.every(o => o.value === 'all' || v.routes.some(r => r.id === o.value)), 'Route selector must offer all and each exact route id.');
@@ -114,7 +138,8 @@ function readPack(input) {
         check(cursor.kind === 'range' && cursor.unit === v.x.unit && cursor.min >= v.x.domain[0] && cursor.max <= v.x.domain[1], 'Cursor range and units must match the x axis.');
         list(v.series, 1, 3); unique(v.series.map(s => s?.label));
         for (const s of v.series) {
-          fields(s, ['id', 'label', 'coefficients'], ['pole']); text(s.label, 'series label', 45); list(s.coefficients, 1, 3);
+          fields(s, ['id', 'label', 'coefficients'], ['pole', 'poleLabel']); text(s.label, 'series label', 45);
+          if (s.poleLabel !== undefined) { check(s.pole !== undefined, 'A pole label needs a pole value.'); text(s.poleLabel, 'pole label', 20); } list(s.coefficients, 1, 3);
           s.coefficients.forEach(c => expression(c, parameters));
           if (s.pole !== undefined) expression(s.pole, parameters, 0, true);
         }
@@ -124,6 +149,10 @@ function readPack(input) {
     }
   }
   tagged(p.facts, 'id'); const facts = mapBy(p.facts);
+  for (const f of facts.values()) if (f.kind === 'strata') for (const { fill } of f.value.layers) if (fill) {
+    const source = ref(facts, fill.fact, 'layer readout');
+    check(source.kind === 'readout' && source.value.metrics.some(m => m.label === fill.metric), 'Layer fill must name a metric in a readout fact.');
+  }
   if (p.hint !== undefined) check(ref(facts, p.hint, 'hint').kind === 'text', 'Hint must cite a text fact.');
   if (p.exercise !== undefined) {
     fields(p.exercise, ['prediction', 'explain', 'note']); text(p.exercise.prediction, 'prediction prompt'); text(p.exercise.explain, 'explanation prompt');
@@ -151,11 +180,15 @@ export function createExplainerHost(pack, { extensions = [] } = {}) {
       if (!p.policy.allowInteraction && p.exercise) return refuse('no-fit', 'The prediction-and-change exercise requires interaction; do not reveal the model as a substitute.');
       const allowVisuals = p.task.need !== 'words' && p.policy.allowVisuals && !p.policy.preferText;
       const controls = new Set(); const used = new Map(); const hidden = new Set([p.hint, p.exercise?.note]);
+      const note = facts.get(p.exercise?.note)?.value;
+      if (note && p.hint) check(!sameText(facts.get(p.hint).value, note), 'The hint duplicates the reserved model note.');
       function bind(key, kind, reserved = false) {
         const f = ref(facts, key, 'fact');
-        check((reserved || !hidden.has(key)) && f.kind === kind, 'Wrong fact kind or reserved reveal binding.');
+        check(f.kind === kind && (reserved || (!hidden.has(key) && !(note && kind === 'text' && sameText(f.value, note)))), 'Wrong fact kind or reserved reveal binding.');
         if (f.refs.some(r => sources.get(r).status !== 'host-checked')) throw new MissingEvidence(`Fact ${key} requires a checked source.`);
-        used.set(key, f); return f.value;
+        used.set(key, f);
+        if (kind === 'strata') for (const { fill } of f.value.layers) if (fill) bind(fill.fact, 'readout');
+        return f.value;
       }
       const rows = d.rows.map(row => {
         list(row, 1, 3);
@@ -168,7 +201,13 @@ export function createExplainerHost(pack, { extensions = [] } = {}) {
           }
           if (b.type === 'follow-up') { fields(b, ['type']); return b; }
           if (own(catalog, b.type)) {
-            fields(b, ['type', 'fact']); return { type: b.type, value: bind(b.fact, b.type) };
+            fields(b, ['type', 'fact']); const value = bind(b.fact, b.type);
+            if (b.type !== 'strata') return { type: b.type, value };
+            return { type: b.type, value: { ...value, layers: value.layers.map(l => {
+              if (!l.fill) return l;
+              const { fact, metric, max } = l.fill;
+              return { ...l, fill: { max, ...facts.get(fact).value.metrics.find(m => m.label === metric) } };
+            }) } };
           }
           const e = extra.get(b.type);
           check(e, `Unsupported component: ${b.type}.`); fields(b, ['type', 'props']);
@@ -183,6 +222,7 @@ export function createExplainerHost(pack, { extensions = [] } = {}) {
       const blocks = rows.flat(); const primary = needTypes[p.task.need];
       if (primary ? !blocks.some(b => b.type === primary) : !blocks.some(b => b.type.startsWith('x-'))) return refuse('no-fit', 'Composition lacks a component for the requested relationship.');
       check(!p.exercise || controls.size, 'Exercise needs at least one usable control.');
+      const renderedScopes = new Set([...used.values()].map(f => f.scope));
       const hint = p.hint && facts.get(p.hint).refs.every(r => sources.get(r).status === 'host-checked') ? bind(p.hint, 'text', true) : null;
       const exercise = p.exercise ? { ...p.exercise, note: bind(p.exercise.note, 'text', true) } : null;
       // An ordering-only revision preserves practice; changing a model/selected binding does not.
@@ -190,13 +230,15 @@ export function createExplainerHost(pack, { extensions = [] } = {}) {
       const extensionsUsed = blocks.filter(b => b.revision).map(digest).sort();
       const visual = blocks.some(b => ['curve', 'flow', 'strata'].includes(b.type) || b.revision);
       const independent = p.policy.observationConsent && p.observation?.task === p.id && p.observation.condition === 'unassisted' && p.observation.outcome === 'matched';
-      const basis = !p.policy.observationConsent || !p.observation || p.observation.task !== p.id ? 'Relevant observed evidence is unknown.' : independent ? 'Host reports a matching unassisted attempt on another setup.' : 'A prior observation does not establish independent demonstration.';
+      const basis = !p.policy.observationConsent || !p.observation || p.observation.task !== p.id ? 'Relevant observed evidence is unknown.' : independent ? 'Host reports a matched unassisted attempt for this task; setup and recency were not supplied.' : 'A prior observation does not establish independent demonstration.';
       const refs = [...new Set([...used.values()].flatMap(f => f.refs))].map(r => sources.get(r));
       const artifact = { version, id: p.id, key: `visualaid-explainer-v1-${digest([identity, compositionIdentity, extensionsUsed, p.policy.allowInteraction])}`, lesson: p.lesson, task: p.task,
         parameters: p.parameters, hint, exercise, rows, allowVisuals, interactive: p.policy.allowInteraction, refs,
         scope: [...new Set([...used.values()].map(f => f.scope))], supportFirst: !!hint && !independent };
+      const bindingSummary = [renderedScopes.has('source-backed') && 'source-backed bindings with host-checked references',
+        renderedScopes.has('illustrative') && 'illustrative bindings (not observations)'].filter(Boolean).join(' and ');
       const result = structuredClone({ version, outcome: allowVisuals && visual ? 'visual' : 'text', artifact, receipt: { ...receipt,
-        reason: allowVisuals && visual ? 'The composition contains a checked binding for the requested relationship.' : 'Use the text and exact values rather than a visual encoding.',
+        reason: `${allowVisuals && visual ? 'Use the visual and its text equivalent' : 'Use the text equivalent'}; this composition uses ${bindingSummary}.`,
         bindings: [...used.values()].map(({ id, kind, scope, refs }) => ({ id, kind, scope, refs })),
         timing: { when: exercise ? 'before-exploration' : 'at-point-of-use', basis, selfReport: p.selfReport ? 'Learner report is separate from observations.' : 'not-supplied',
           support: hint ? independent ? 'optional-on-demand' : 'offer-before-task' : p.hint ? 'withheld-unverified-source' : 'none', mastery: 'not-assessed' } } });
@@ -208,4 +250,4 @@ export function runtimeSpec(result) {
   check(prepared.has(result), 'Replay from the original host pack and proposal; only a prepared result can be mounted.');
   return structuredClone(prepared.get(result));
 }
-export const { calculate, evaluateCurve, initialState, restoreState, transition, practice } = kernel;
+export const { calculate, readout, evaluateCurve, initialState, restoreState, transition, practice } = kernel;

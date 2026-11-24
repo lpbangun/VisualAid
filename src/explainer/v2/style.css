@@ -38,7 +38,7 @@
 .vax2 svg .vax2-scene-badge rect { fill: var(--vax2-paper); stroke: var(--vax2-ink); }
 .vax2 svg .vax2-scene-badge text { fill: var(--vax2-ink); font: 700 14px system-ui, sans-serif; direction: ltr; unicode-bidi: isolate; }
 /* Match canvas's fractional glyph advances rather than SVG's hinted rounding. */
-.vax2 svg :is(.vax2-label,.vax2-scene-badge text) { text-rendering: geometricPrecision; }
+.vax2 svg .vax2-label { text-rendering: geometricPrecision; }
 .vax2 svg .vax2-scene-badge[data-focused] rect { stroke-width: 3px; }
 .vax2 .vax2-chart-axes { font-size: .875rem; }
 .vax2 .vax2-bar-key { min-width: 0; padding: .6rem .65rem; border-inline-start: 2px solid var(--vax2-neutral); }

@@ -128,6 +128,7 @@
         rels.children.length ? make('h4','Relationships') : null,rels.children.length ? rels : null))];
   }
   function chart(v,register) {
+    if (v.withheld) return [make('p','Chart data withheld from writer preview. A human reviewer can inspect the original axes and values.','vax2-withheld')];
     const rows=v.rows, bars=v.encoding==='bars', h=247, T=16, B=206;
     let min=Math.min(...rows.map(r=>r.y)), max=Math.max(...rows.map(r=>r.y));
     if (bars) { min=Math.min(0,min); max=Math.max(0,max); }
@@ -203,16 +204,21 @@
     return [make('h4',v.title),axes,...register(rail('Data chart',g,floor,parts,layout)),
       make('p',bars?'Bar lengths share a zero baseline.':'Points use actual x positions. Lines guide the eye between supplied points.'),note,disclose('Read the exact values',tbl)];
   }
-  function photo(v, media) {
-    const a=media.get(v.asset);
-    if (!a || a.sha256!==v.basis.sha256 || a.mime!==v.basis.mime || !['image/jpeg','image/png'].includes(a.mime) || !/^[A-Za-z0-9+/]+=*$/.test(a.base64)) throw new Error('Missing admitted media projection.');
+  function photo(v, a, writer) {
+    const withheld=writer && ['model-ingestion-deny','model-ingestion-unknown'].includes(a?.withheld) && !Object.hasOwn(a,'base64');
+    if (!a || a.sha256!==v.basis.sha256 || a.mime!==v.basis.mime || !['image/jpeg','image/png'].includes(a.mime) ||
+      (!withheld && (Object.hasOwn(a,'withheld') || typeof a.base64!=='string' || !/^[A-Za-z0-9+/]+=*$/.test(a.base64)))) throw new Error('Missing admitted media projection.');
     const [w,h]=v.size, g=canvas(w,h);
-    g.setAttribute('class','vax2-photo'); g.setAttribute('data-decoding','pending');
-    const raster=svg('image',{width:v.basis.width,height:v.basis.height,transform:`matrix(${v.matrix.join(' ')})`,preserveAspectRatio:'none'});
-    const msg=make('p','Image unavailable. Use the description or ask the host for another view.'); msg.hidden=true;
-    raster.addEventListener('error',()=>{g.setAttribute('data-decoding','failed');g.setAttribute('hidden','');msg.hidden=false;});
-    raster.addEventListener('load',()=>g.setAttribute('data-decoding','loaded'));
-    raster.setAttribute('href',`data:${a.mime};base64,${a.base64}`); g.append(raster);
+    g.setAttribute('class','vax2-photo'); g.setAttribute('data-decoding',withheld?'withheld':'pending');
+    const msg=withheld ? make('p',`Image withheld from writer preview: model ingestion ${a.withheld==='model-ingestion-deny'?'denied':'not confirmed'}. The blank frame preserves the viewport and any marker positions; it does not show source pixels.`,'vax2-withheld') :
+      make('p','Image unavailable. Use the description or ask the host for another view.');
+    if (!withheld) {
+      const raster=svg('image',{width:v.basis.width,height:v.basis.height,transform:`matrix(${v.matrix.join(' ')})`,preserveAspectRatio:'none'});
+      msg.hidden=true;
+      raster.addEventListener('error',()=>{g.setAttribute('data-decoding','failed');g.setAttribute('hidden','');msg.hidden=false;});
+      raster.addEventListener('load',()=>g.setAttribute('data-decoding','loaded'));
+      raster.setAttribute('href',`data:${a.mime};base64,${a.base64}`); g.append(raster);
+    }
     const r=Math.min(w,h)*.035, used=[], key=make('ol',null,'vax2-keys');
     for (const [i,p] of v.pins.entries()) {
       const [x,y]=p.xy, clamp=(a,max)=>Math.max(r*1.2,Math.min(max-r*1.2,a));
@@ -227,18 +233,20 @@
       g.append(mark);
       key.append(tag(add(make('li'),make('strong',p.entity.label),` — ${p.entity.description}`),'entity',p.entity.id));
     }
-    const meta=v.provenance, owner=v.kind==='photo' ? make('p',null,'vax2-credit') : make('p',`${meta.provenance.simulation ? 'Simulated adapter output' : 'Generated illustration'} · fictional, not documentary. ${meta.alt}`,'vax2-credit');
-    if (v.kind==='photo') {
+    const meta=v.provenance;
+    const owner=writer ? (withheld ? null : make('p','For writer inspection only. Source and rights details remain with the host.','vax2-credit')) :
+      v.kind==='photo' ? make('p',null,'vax2-credit') : make('p',`${meta.provenance.simulation ? 'Simulated adapter output' : 'Generated illustration'} · fictional, not documentary. ${meta.alt}`,'vax2-credit');
+    if (!writer && v.kind==='photo') {
       const link=make('a','Source and rights');link.href=meta.sourceUrl;link.rel='noreferrer';
       owner.append(`${meta.attribution} · ${meta.displayRights.label}. `,link,
         v.presentation ? ` · ${v.presentation}. Original source bytes retained.` : '',
         v.pins.length ? ' · Separate markers refer to the admitted frame.' : '');
     }
-    return [g,msg,key.children.length?key:null,owner];
+    return [withheld?msg:null,g,withheld?null:msg,key.children.length?key:null,owner];
   }
   function mount(target,projection,options={}) {
-    const spec=structuredClone(projection?.spec);
-    if (!(target instanceof Element) || spec?.version!==2 || !['preview','released'].includes(spec.phase)) throw new TypeError('Expected a trusted v2 render projection and mount element.');
+    const spec=structuredClone(projection?.spec), writer=projection?.audience==='writer';
+    if (!(target instanceof Element) || spec?.version!==2 || !['preview','released'].includes(spec.phase) || (writer && (spec.phase!=='preview' || spec.followUp || options.state!==undefined))) throw new TypeError('Expected a trusted v2 render projection and mount element.');
     const verified=options.state===undefined ? {ok:true,state:blank(spec)} : validateState(spec,options.state);
     if (!verified.ok) throw Object.assign(new Error(verified.message),{code:verified.code});
     let state=verified.state, disposed=false;
@@ -250,7 +258,8 @@
     const pushEvent = (kind) => {
       if (spec.phase==='released' && typeof options.onEvent==='function') options.onEvent({version:2,kind,revision:spec.revision,stage:state.stage});
     };
-    root.append(make('p',spec.phase==='preview'?'Author preview · not approved':'VisualAid · task companion','vax2-kicker'),make('h2',spec.title),make('p',spec.objective,'vax2-objective'),make('p',spec.prompt,'vax2-prompt'));
+    root.append(make('p',writer?'Writer preview · not approved':spec.phase==='preview'?'Author preview · not approved · human only — do not share with a model':'VisualAid · task companion','vax2-kicker'),make('h2',spec.title),make('p',spec.objective,'vax2-objective'),make('p',spec.prompt,'vax2-prompt'));
+    if (writer && projection.redacted.length) root.append(make('p','Some content is withheld from model input. A human reviewer must check the complete view.','vax2-withheld'));
     if (spec.assumptions.length || spec.gaps.length) root.append(add(make('div',null,'vax2-scope'),...spec.assumptions.map(t=>make('p',t)),...spec.gaps.map(t=>make('p',`Not established: ${t}`))));
     if (spec.stages.length) {
       const select=make('select');
@@ -267,9 +276,11 @@
     const media=new Map(projection.media.map(a=>[a.id,a]));
     for (const [i,v] of spec.views.entries()) {
       const figure=make('figure',null,'vax2-view'); figure.dataset.view=v.id;
-      const kind=v.type==='image'?(v.kind==='photo'?(v.pins.length?'Source photograph · annotated':'Source photograph · plain'):'Fictional illustration'):v.type==='chart'?'Supplied data':'Schematic';
+      const raster=v.type==='image'?media.get(v.asset):null;
+      const kind=v.type==='image'?(raster?.withheld?'Image placeholder':v.kind==='photo'?(v.pins.length?'Source photograph · annotated':'Source photograph · plain'):'Fictional illustration'):
+        v.type==='chart'?(v.withheld?'Chart placeholder':'Supplied data'):'Schematic';
       figure.append(add(make('figcaption'),make('p',`${String(i+1).padStart(2,'0')}  /  ${kind}`,'vax2-kicker'),make('p',v.caption)));
-      add(figure,...(v.type==='scene'?scene(v,register):v.type==='chart'?chart(v,register):photo(v,media)));
+      add(figure,...(v.type==='scene'?scene(v,register):v.type==='chart'?chart(v,register):photo(v,raster,writer)));
       root.append(figure);
     }
     for (const word of spec.words) root.append(make('p',word,'vax2-words'));
@@ -294,7 +305,7 @@
     if (spec.refs.length || spec.illustrative) {
       const list=make('ul');
       for (const s of spec.refs) {
-        const link=make(s.url?'a':'span',s.label);if (s.url) {link.href=s.url;link.rel='noreferrer';}
+        const link=make(s.url?'a':'span',s.label??s.id);if (s.url) {link.href=s.url;link.rel='noreferrer';}
         list.append(add(make('li'),link,` — ${s.locator} (${s.revision})`));
       }
       root.append(disclose('Sources and scope',add(make('div'),spec.illustrative?make('p','Includes illustrative material; this is not observational evidence.'):null,list.children.length?list:null)));

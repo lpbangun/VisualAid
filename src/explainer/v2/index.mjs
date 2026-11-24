@@ -1,7 +1,7 @@
 import { readBrief } from './brief.mjs';
 import { readAssets, compileImage, metadata } from './images.mjs';
 import { compileScene } from './scene.mjs';
-import { canonical, schema, hash, freeze, readDraft, readJSON, get, def, byId, fields, requireAt, Diagnostic, text } from './validate.mjs';
+import { canonical, schema, hash, freeze, readDraft, readJSON, get, def, byId, path, fields, requireAt, Diagnostic, text } from './validate.mjs';
 
 export { prepareIllustration, acquireIllustration, reviewIllustration } from './images.mjs';
 export { schema as proposalSchema };
@@ -68,8 +68,15 @@ export function createExplainerHost(input, {assets: rawAssets = [], themes: rawT
     return clone({ ...catalog, themes:Object.fromEntries(themes), extensions:[...registry.values()].map(({type,revision,guide}) => ({type,revision,guide})), proposalSchema:schema });
   }
   const checked = c => c.sources.every(s => sources.get(s).status === 'checked');
+  const modelSafe = c => checked(c) && c.modelInput === 'allow';
+  const modelImage = a => a?.status === 'admitted' && a.rights.modelIngestion.status === 'allow';
+  const writerSources = values => [...new Set([...values].filter(modelSafe).flatMap(c=>c.sources))].map(id=>{
+    const {locator,revision} = sources.get(id); return {id,locator,revision};
+  });
+  const writerAsset = ({id,kind,rights,status,basis}) => ({id,kind,status, permissions:Object.fromEntries(Object.entries(rights).map(([k,v])=>[k,v.status])),
+    ...(basis ? {basis:{sha256:basis.sha256,width:basis.width,height:basis.height}} : {})});
   function authorBrief() {
-    const safe = new Set([...claims.values()].filter(c => checked(c) && c.modelInput === 'allow').map(c => c.id));
+    const safe = new Set([...claims.values()].filter(modelSafe).map(c => c.id));
     const es = b.entities.filter(e => safe.has(e.label) && safe.has(e.description));
     const ids = new Set(es.map(e => e.id));
     const summary = evidence.independent ? 'task-first' : 'optional-support-near-task';
@@ -77,16 +84,15 @@ export function createExplainerHost(input, {assets: rawAssets = [], themes: rawT
       recommendation:{initial:summary,...evidence,uncertainty:'provisional',mastery:'not-assessed'},
       claims:b.claims.filter(c => safe.has(c.id)), withheldClaimIds:b.claims.filter(c => !safe.has(c.id)).map(c=>c.id),
       // Source bodies are never input. Stable locators help the host inspect a binding, not authorize new retrieval.
-      sources:b.sources.filter(s => b.claims.some(c => safe.has(c.id) && c.sources.includes(s.id))).map(({id,locator,revision}) => ({id,locator,revision})),
+      sources:writerSources(claims.values()),
       entities:es,relationships:b.relationships.filter(r=>ids.has(r.from)&&ids.has(r.to)&&safe.has(r.claim)),
       datasets:[...datasets.values()].filter(d=>safe.has(d.claim)&&d.rows.every(r=>!r.entity||ids.has(r.entity))),
       supports:b.supports ? Object.fromEntries(Object.entries(b.supports).filter(([,id])=>safe.has(id))) : {},
-      assets:[...media.values()].map(({id,kind,rights,status,basis})=>({id,kind,status, permissions:Object.fromEntries(Object.entries(rights).map(([k,v])=>[k,v.status])),
-        ...(basis ? {basis:{sha256:basis.sha256,width:basis.width,height:basis.height}} : {})})) });
+      assets:[...media.values()].map(writerAsset) });
   }
   function authorImage(id) {
     const a = media.get(id);
-    if (!a || a.status !== 'admitted' || a.rights.modelIngestion.status !== 'allow') return null;
+    if (!modelImage(a)) return null;
     return {basis:clone(a.basis),bytes:Uint8Array.from(a.bytes)};
   }
   function compile(proposal, parent = null) {
@@ -104,11 +110,30 @@ export function createExplainerHost(input, {assets: rawAssets = [], themes: rawT
       if (d.stages && !b.policy.interaction) withhold('interaction-denied','/stages','Host policy does not permit stage controls.','Provide a reviewed static view or choose no-fit.');
       if (d.followUp && !(b.policy.interaction && b.policy.followUp)) withhold('event-denied','/followUp','The host does not permit follow-up events.','Remove followUp.');
       const used = new Map(), usedMedia = new Set(), diagnostics = [];
+      // Carry audience decisions from the binding point, before host values become
+      // plain data. Validate and expand once, then materialize the two audiences.
+      const tagged = new WeakMap(), redacted = [];
+      const protect = (human,writer,detail) => {
+        const cell = Object.freeze({}); tagged.set(cell,{human,writer,detail}); return cell;
+      };
+      const hostValue = node => tagged.has(node) ? tagged.get(node).human : node;
+      function project(node,writer,at='') {
+        const bound = tagged.get(node);
+        if (bound) {
+          if (writer && bound.detail) redacted.push({path:at,...bound.detail});
+          return project(writer ? bound.writer : bound.human,writer,at);
+        }
+        if (Array.isArray(node)) return node.map((v,i)=>project(v,writer,path(at,i)));
+        if (node && typeof node === 'object') return Object.fromEntries(Object.entries(node).map(([k,v])=>[k,project(v,writer,path(at,k))]));
+        return node;
+      }
+      const bindingDetails = (c,at) => ({bindingPath:at,claim:c.id,reason:`model-input-${c.modelInput}`});
       const bind = {
         claim(id,at) {
           const c = get(claims,id,at,'claim');
           if (!checked(c)) withhold('source-unverified',at,'The claim depends on a source that is not checked.','Request source review or use a fitting checked claim.');
-          used.set(id,c); return c.text;
+          used.set(id,c);
+          return modelSafe(c) ? c.text : protect(c.text,`[Withheld: ${id}]`,bindingDetails(c,at));
         },
         entity(id,at) {
           const e = get(entities,id,at,'entity');
@@ -123,7 +148,7 @@ export function createExplainerHost(input, {assets: rawAssets = [], themes: rawT
       get(themes,theme,'/theme','theme');
       byId(d.views ?? [],'/views');
       const expandedDrafts = [], extensionBindings = [];
-      const views = (d.views ?? []).map((original,i) => {
+      const boundViews = (d.views ?? []).map((original,i) => {
         let v = original, at = `/views/${i}`;
         if (v.type.startsWith('x-')) {
           const x = get(registry,v.type,`${at}/type`,'trusted extension');
@@ -139,13 +164,22 @@ export function createExplainerHost(input, {assets: rawAssets = [], themes: rawT
         }
         expandedDrafts.push(v);
         if (v.type === 'scene') return compileScene(v,at,bind);
-        if (v.type === 'image') return compileImage(v,at,bind,media,usedMedia);
-        const data = get(datasets,v.dataset,`${at}/dataset`,'dataset');
+        if (v.type === 'image') {
+          const image = compileImage(v,at,bind,media,usedMedia);
+          // Manifest, credit, review and provider text have no writer clearance.
+          return {...image,provenance:protect(image.provenance,null)};
+        }
+        const datasetPath = `${at}/dataset`, data = get(datasets,v.dataset,datasetPath,'dataset');
         requireAt(v.encoding === (data.kind === 'category' ? 'bars' : 'line'),`${at}/encoding`,'Encoding would change the meaning of the x axis.',{code:'encoding-mismatch'});
-        const rows = data.rows.map(r => ({...r, object:r.entity ? bind.entity(r.entity,`${at}/dataset`) : null}));
-        return {type:'chart',id:v.id,caption:bind.claim(v.caption,`${at}/caption`), title:bind.claim(data.claim,`${at}/dataset`),
-          encoding:v.encoding,dataset:v.dataset, x:data.x,y:data.y,rows,entities:rows.flatMap(r=>r.entity?[r.entity]:[]),relationships:[]};
+        const rows = data.rows.map(r => ({...r, object:r.entity ? bind.entity(r.entity,datasetPath) : null}));
+        const base = {type:'chart',id:v.id,caption:bind.claim(v.caption,`${at}/caption`),title:bind.claim(data.claim,datasetPath),dataset:v.dataset,relationships:[]};
+        const chart = {...base,encoding:v.encoding,x:data.x,y:data.y,rows,entities:rows.flatMap(r=>r.entity?[r.entity]:[])};
+        const claim = claims.get(data.claim);
+        // Do not model redacted quantities as zero or preserve axis/category data
+        // from a dataset the writer cannot inspect.
+        return modelSafe(claim) ? chart : protect(chart,{...base,entities:[],withheld:`model-input-${claim.modelInput}`});
       });
+      const views = boundViews.map(hostValue);
       const words = d.mode === 'words' ? t.words.map((id,i)=>bind.claim(id,`/task/words/${i}`)) : [];
       const viewEntities = new Set(views.flatMap(v=>v.entities)), viewRelations = new Set(views.flatMap(v=>v.relationships));
       let correspondence = null;
@@ -173,7 +207,8 @@ export function createExplainerHost(input, {assets: rawAssets = [], themes: rawT
         stageFocus.add(key);
         for (const [k,set] of [['entities',viewEntities],['relations',viewRelations]]) s[k].forEach((id,j) => requireAt(set.has(id),`${at}/${k}/${j}`,'Stage target does not appear in any view.',{code:'unknown-reference'}));
         const label = bind.claim(s.label,`${at}/label`);
-        requireAt(!stageLabels.has(label),`${at}/label`,'Stage labels must be distinguishable.'); stageLabels.add(label);
+        const humanLabel = hostValue(label);
+        requireAt(!stageLabels.has(humanLabel),`${at}/label`,'Stage labels must be distinguishable.'); stageLabels.add(humanLabel);
         return {...s,label,note:bind.claim(s.note,`${at}/note`)};
       });
       const supports = {};
@@ -189,10 +224,19 @@ export function createExplainerHost(input, {assets: rawAssets = [], themes: rawT
       const revision = hash([catalog.compiler,hostKey,parent,d,stateKey,themes.get(theme)]);
       const artifact = {version,id:b.id,revision,parent,stateKey,mode:d.mode,bindings,refs,assets:mediaMeta,extensionBindings};
       const spec = {version,revision,stateKey,mode:d.mode,title:b.title,objective:b.objective,prompt:t.prompt,theme:themes.get(theme),
-        views,words,stages,supports,refs,correspondence,reflect:b.policy.interaction ? t.reflection ?? null : null,followUp:!!d.followUp,
+        views:boundViews,words,stages,supports,refs:protect(refs,writerSources(used.values())),correspondence,reflect:b.policy.interaction ? t.reflection ?? null : null,followUp:!!d.followUp,
         illustrative:bindings.some(f=>f.scope==='illustrative'),assumptions:t.assumptions ?? [],gaps:t.gaps ?? []};
-      const result = clone({version,outcome:d.mode,artifact,diagnostics,receipt:{...receipt,mechanics:{structure:'checked',references:'checked',geometry:views.some(v=>v.type==='scene'||v.type==='image')?'bounded; not pixel review':'not-applicable'},supports:Object.keys(supports)}});
-      compiled.set(result,{artifact,spec,d,mediaIds:[...usedMedia]});
+      const hostSpec = project(spec,false), writerSpec = project(spec,true);
+      const warned = new Set();
+      for (const {bindingPath,claim} of redacted) {
+        const key = `${bindingPath}:${claim}`;
+        if (warned.has(key)) continue;
+        warned.add(key);
+        diagnostics.push({code:'model-withheld-binding',path:bindingPath,severity:'warning',message:'A binding is not cleared for model input.',repair:'Review the full binding in the human-only preview.'});
+      }
+      const writerArtifact = {...artifact, refs:writerSpec.refs, bindings:bindings.filter(f=>modelSafe(claims.get(f.id))), assets:mediaMeta.map(writerAsset)};
+      const result = clone({version,outcome:d.mode,artifact:writerArtifact,diagnostics,receipt:{...receipt,mechanics:{structure:'checked',references:'checked',geometry:views.some(v=>v.type==='scene'||v.type==='image')?'bounded; not pixel review':'not-applicable'},supports:Object.keys(supports)}});
+      compiled.set(result,{artifact,spec:hostSpec,writerSpec,redacted,d,mediaIds:[...usedMedia]});
       return result;
     } catch (e) {
       if (!(e instanceof Diagnostic)) throw e;
@@ -210,7 +254,17 @@ export function createExplainerHost(input, {assets: rawAssets = [], themes: rawT
     requireAt(p,'','Render only a prepared preview or a host-approved release.',{code:'unprepared'});
     const phase = released.has(entry) ? 'released' : 'preview';
     const spec = clone({...p.spec, phase, followUp:phase==='released' && p.spec.followUp});
-    return { spec, media:p.mediaIds.map(id=>{const a=media.get(id); return {id,mime:a.basis.mime,sha256:a.basis.sha256,base64:a.bytes.toString('base64')};}) };
+    return { audience:'host-only', spec, media:p.mediaIds.map(id=>projectMedia(media.get(id))) };
+  }
+  function projectMedia(a,writer=false) {
+    const {id,basis:{mime,sha256}} = a;
+    return {id,mime,sha256,...(writer && !modelImage(a) ? {withheld:`model-ingestion-${a.rights.modelIngestion.status}`} : {base64:a.bytes.toString('base64')})};
+  }
+  function authorPreview(entry) {
+    const p = released.get(entry) ?? compiled.get(entry);
+    requireAt(p?.writerSpec,'','Preview only a prepared writer projection from this host.',{code:'unprepared'});
+    return clone({audience:'writer',spec:{...p.writerSpec,phase:'preview',followUp:false},redacted:p.redacted,
+      media:p.mediaIds.map(id=>projectMedia(media.get(id),true))});
   }
   function approve(candidate, review) {
     const p = compiled.get(candidate);
@@ -243,9 +297,10 @@ export function createExplainerHost(input, {assets: rawAssets = [], themes: rawT
       requireAt(a.parent===null || validHash(a.parent),'/parent','Invalid parent revision.');
       const next = compile(draft,a.parent);
       if (!next.artifact) return {ok:false,diagnostics:next.diagnostics};
-      requireAt(next.artifact.revision===a.revision && next.artifact.stateKey===a.stateKey && canonical(next.artifact)===canonical(readJSON(artifact,'/artifact')),'/revision','Saved revision or provenance does not match recomputed bindings.',{code:'revision-mismatch'});
+      const full = compiled.get(next).artifact;
+      requireAt(full.revision===a.revision && full.stateKey===a.stateKey && canonical(full)===canonical(readJSON(artifact,'/artifact')),'/revision','Saved revision or provenance does not match recomputed bindings.',{code:'revision-mismatch'});
       return {ok:true,release:approve(next,a.review)};
     } catch (e) { if (!(e instanceof Diagnostic)) throw e; return {ok:false,diagnostics:[e.issue]}; }
   }
-  return Object.freeze({discover,authorBrief,authorImage,compile:proposal=>compile(proposal),revise,render,approve,archive,reopen});
+  return Object.freeze({discover,authorBrief,authorImage,compile:proposal=>compile(proposal),revise,authorPreview,render,approve,archive,reopen});
 }

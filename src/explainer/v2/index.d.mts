@@ -48,6 +48,9 @@ export type Diagnostic = {code:string;path:string;severity:'error'|'warning'|'wi
 export type Artifact = {version:2;id:string;revision:string;parent:string|null;stateKey:string;mode:'visual'|'words';
   refs:Source[];assets:{id:string;kind:'photo'|'illustration';rights:Rights;status:string;basis?:Basis;provenance?:unknown}[];
   bindings:Omit<Claim,'text'|'modelInput'>[];extensionBindings:{type:string;revision:string;view:string}[]};
+export type WriterSource = Pick<Source,'id'|'locator'|'revision'>;
+export type WriterAsset = {id:string;kind:Asset['kind'];status:string;permissions:Record<keyof Rights,Access>;basis?:Basis};
+export type WriterArtifact = Omit<Artifact,'refs'|'assets'> & {refs:WriterSource[];assets:WriterAsset[]};
 export type Review = {revision:string;reviewer:string;sourceFit:'checked';pixels:'checked'|'not-applicable';instruction:'checked'};
 export type Archive = {version:2;compiler:string;hostKey:string;parent:string|null;revision:string;stateKey:string;draft:Proposal;review:Review;artifact:Artifact};
 export type Release = {version:2;revision:string;stateKey:string;artifact:Artifact};
@@ -55,7 +58,7 @@ export type Receipt = {compiler:string;uncertainty:'provisional';review:string;o
   timing:{when:string;basis:string;support:string;mastery:'not-assessed';independent:boolean;selfReport:string};hostControlsDisplay:true;
   mechanics?:{structure:string;references:string;geometry:string};supports?:string[]};
 export type Result = {version:2;diagnostics:Diagnostic[];receipt?:Receipt;retained?:string|null} & (
-  {outcome:'visual'|'words';artifact:Artifact;receipt:Receipt} | {outcome:'invalid'|'no-fit';artifact:null});
+  {outcome:'visual'|'words';artifact:WriterArtifact;receipt:Receipt} | {outcome:'invalid'|'no-fit';artifact:null});
 export type BoundEntity = {id:string;label:string;description:string};
 export type Matrix = [number,number,number,number,number,number];
 export type RasterBasis = Basis & {mime:'image/jpeg'|'image/png';byteLength:number};
@@ -66,17 +69,24 @@ export type RenderView = {id:string;caption:string;entities:string[];relationshi
     rows:{x?:number;y:number;entity?:string;object:BoundEntity|null}[]} |
   {type:'image';asset:string;kind:Asset['kind'];basis:RasterBasis;size:Point;matrix:Matrix;presentation:string;
     pins:{entity:BoundEntity;at:Point;xy:Point}[];provenance:unknown});
-export type RenderProjection = {spec:{version:2;phase:'preview'|'released';revision:string;stateKey:string;mode:'visual'|'words';title:string;
+export type RenderProjection = {audience:'host-only';spec:{version:2;phase:'preview'|'released';revision:string;stateKey:string;mode:'visual'|'words';title:string;
   objective:string;prompt:string;theme:Theme;views:RenderView[];words:string[];stages:Stage[];supports:Record<string,string>;refs:Source[];
   correspondence:{text:string;entities:BoundEntity[]}|null;reflect:string|null;followUp:boolean;illustrative:boolean;assumptions:string[];gaps:string[]};
   media:{id:string;sha256:string;mime:'image/jpeg'|'image/png';base64:string}[]};
+export type WriterView = RenderView | {type:'chart';id:string;caption:string;title:string;dataset:string;entities:[];relationships:[];withheld:'model-input-deny'|'model-input-unknown'};
+export type WriterProjection = {audience:'writer';spec:Omit<RenderProjection['spec'],'refs'|'views'|'phase'|'followUp'> & {
+  phase:'preview';followUp:false;refs:WriterSource[];views:WriterView[]};
+  redacted:{path:string;bindingPath:string;claim:string;reason:'model-input-deny'|'model-input-unknown'}[];
+  media:(RenderProjection['media'][number] | (Omit<RenderProjection['media'][number],'base64'> & {withheld:'model-ingestion-deny'|'model-ingestion-unknown'}))[]};
 export interface ExplainerHost {
   discover():typeof catalog & {themes:Record<string,Theme>;extensions:Omit<Extension,'expand'>[];proposalSchema:typeof proposalSchema};
   authorBrief(): Omit<Brief,'observation'|'selfReport'|'sources'|'policy'> & {policy:Omit<Brief['policy'],'observationConsent'>;withheldClaimIds:string[];
-    sources:Pick<Source,'id'|'locator'|'revision'>[];recommendation:{basis:string;initial:string;independent:boolean;mastery:'not-assessed';uncertainty:'provisional';selfReport:string};
-    assets:{id:string;kind:Asset['kind'];status:string;permissions:Record<keyof Rights,Access>;basis?:Basis}[]};
+    sources:WriterSource[];recommendation:{basis:string;initial:string;independent:boolean;mastery:'not-assessed';uncertainty:'provisional';selfReport:string};
+    assets:WriterAsset[]};
   authorImage(id:string):{basis:RasterBasis;bytes:Uint8Array}|null;
   compile(proposal:unknown):Result; revise(current:Result|Release,baseRevision:string,proposal:unknown):Result;
+  authorPreview(entry:Result|Release):WriterProjection;
+  /** Human/learner only. Never give this projection, its mount, or screenshots to a model. */
   render(entry:Result|Release):RenderProjection; approve(candidate:Result,review:Review):Release;
   archive(release:Release):Archive; reopen(archive:unknown):{ok:true;release:Release}|{ok:false;diagnostics:Diagnostic[]};
 }
@@ -108,7 +118,7 @@ export interface Handle {
   destroy():void;
 }
 declare global {
-  var VisualAidExplainerV2: {mount(target:Element,projection:RenderProjection,options?:{state?:unknown;onEvent?:(event:ExplainerEvent)=>void}):Handle;
+  var VisualAidExplainerV2: {mount(target:Element,projection:RenderProjection|WriterProjection,options?:{state?:unknown;onEvent?:(event:ExplainerEvent)=>void}):Handle;
     validateState(spec:RenderProjection['spec'],state:unknown):{ok:true;state:State}|Failure};
   var VisualAidStoreV2: {readStored:typeof readStored;writeStored:typeof writeStored};
 }

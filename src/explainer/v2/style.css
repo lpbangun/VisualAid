@@ -25,6 +25,8 @@
 .vax2 .vax2-chart-axes { font-size: .875rem; }
 .vax2 .vax2-photo { display: block; width: min(100%, 36rem); height: auto; background: #171821; overflow: hidden; }
 .vax2 .vax2-photo[hidden] { display: none; }
+.vax2 .vax2-photo[data-decoding=withheld] { background: #e9edf1; outline: 1px dashed #46526b; outline-offset: -1px; }
+.vax2 .vax2-withheld { border-inline-start: .2rem solid currentColor; padding-inline-start: .65rem; }
 .vax2 svg [data-role] { --mark: var(--vax2-neutral); --dash: none; }
 .vax2 svg [data-role=primary] { --mark: var(--vax2-primary); }
 .vax2 svg [data-role=secondary] { --mark: var(--vax2-secondary); --dash: 9 5; }

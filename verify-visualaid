@@ -29,3 +29,5 @@ node scripts/explainer-repair-proof.mjs "$proof/explainer-linked"
 node scripts/explainer-numeric-browser-proof.mjs "$proof/explainer-numeric"
 node scripts/framework-browser-proof.mjs "$proof/framework"
 node scripts/framework-narrow-proof.mjs "$proof/framework-narrow"
+printf '%s\n' 'export * as v1 from "@visualaid/core/explainer";' 'export * as v2 from "@visualaid/core/explainer/v2";' > .visualaid-build/host/boundary-public.mjs
+VISUALAID_TEST_PACKAGED=1 node scripts/explainer-boundary-browser-proof.mjs "$proof/explainer-boundaries"

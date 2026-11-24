@@ -167,6 +167,88 @@ function readPack(input) {
   return { p: freeze(p), parameters, facts, sources };
 }
 class MissingEvidence extends Error {}
+
+// Primitive values in JS carry no provenance. Check actual object references, or
+// resolve explicit per-invocation selectors/derivations before copying to JSON.
+function extensionValue(extension, props, bind, parameters, at) {
+  const identities = new WeakMap(), tokens = new WeakMap(), facts = new Set(), outputs = [];
+  const reject = path => new TypeError(`${path}: Extension output needs a checked fact subtree, source selector or core derivation.`);
+  function fact(key, kind) {
+    const value = bind(key, kind);
+    facts.add(key);
+    function index(node, source) {
+      if (!node || typeof node !== 'object') return;
+      identities.set(node, {fact:key, kind, source});
+      for (const [k,v] of Object.entries(node)) index(v,[...source, Array.isArray(node) ? Number(k) : k]);
+    }
+    index(value, []);
+    return value;
+  }
+  function token(value, proof) {
+    const id = Object.freeze(Object.create(null));
+    tokens.set(id,{value,proof}); return id;
+  }
+  function source(key,kind,segments) {
+    let value = fact(key,kind);
+    const path = copyJSON(segments);
+    check(Array.isArray(path),'Expected a source path.');
+    for (const k of path) {
+      check(value && typeof value === 'object' && (Array.isArray(value) ? Number.isSafeInteger(k) && k >= 0 && k < value.length : typeof k === 'string' && own(value,k)), 'Unknown source path.');
+      value = value[k];
+    }
+    return token(value,{check:'source-selector',fact:key,source:path});
+  }
+  function curveAtInitial(key,seriesId) {
+    const curve = fact(key,'curve'), i = curve.series.findIndex(s => s.id === seriesId);
+    check(i >= 0,'Unknown series.');
+    const values = kernel.initialState({parameters:[...parameters.values()]}).parameters;
+    const x = values[curve.cursor];
+    const value = kernel.evaluateCurve(curve.series[i],x,values);
+    return token(value,{check:'curve-at-initial',fact:key,source:['series',i],cursor:curve.cursor,x});
+  }
+  let raw;
+  try { raw = extension.bind(props,Object.freeze({fact,source,curveAtInitial})); }
+  catch (e) { if (e instanceof MissingEvidence) throw e; throw new TypeError(`${at}: Trusted extension rejected the input or binding.`); }
+  check(facts.size, 'Extension must bind a host fact.');
+  const pointer = segments => segments.map(k=>`/${String(k).replaceAll('~','~0').replaceAll('/','~1')}`).join('');
+  const proved = (value, path, proof) => { outputs.push({path:pointer(path),...proof}); return value; };
+  let budget = 3200;
+  function walk(x,path,diagnostic) {
+    if (--budget < 0 || path.length > 14) throw reject(diagnostic);
+    const selected = tokens.get(x);
+    if (selected) return proved(selected.value,path,selected.proof);
+    const identity = identities.get(x);
+    if (identity && path.length <= identity.source.length && path.every((k,i)=>String(k)===String(identity.source.at(i-path.length)))) {
+      const {fact,source} = identity;
+      return proved(x,path,{check:'subtree-identity',fact,source});
+    }
+    if (!x || typeof x !== 'object' || identity) throw reject(diagnostic);
+    const arr = Array.isArray(x), proto = Object.getPrototypeOf(x);
+    if (arr ? proto !== Array.prototype : proto !== null && proto !== Object.prototype) throw reject(diagnostic);
+    const keys = Reflect.ownKeys(x).filter(k=>!arr || k!=='length');
+    if (keys.length > 100 || (arr && (x.length !== keys.length || !keys.every((k,i)=>k===String(i))))) throw reject(diagnostic);
+    // Legacy curve adapters (including cost-gap) pair the original series array
+    // with its cursor ID. This checks a control reference, not a factual scalar.
+    const series = path.length===0 && !arr && identities.get(Object.getOwnPropertyDescriptor(x,'series')?.value);
+    const entries = keys.map((k,i)=>{
+      const p = `${diagnostic}/${arr ? i : `@${i}`}`, d = Object.getOwnPropertyDescriptor(x,k);
+      if (typeof k !== 'string' || k.length > 80 || !d?.enumerable || !own(d,'value')) throw reject(p);
+      const next = [...path,k];
+      if (k==='cursor' && series?.kind==='curve' && series.source.length===1 && series.source[0]==='series' &&
+          typeof d.value==='string' && parameters.get(d.value)?.kind==='range' && d.value===bind(series.fact,'curve').cursor) {
+        return [k,proved(d.value,next,{check:'curve-cursor-reference',fact:series.fact,source:['cursor']})];
+      }
+      return [k,walk(d.value,next,p)];
+    });
+    return arr ? entries.map(([,v])=>v) : Object.fromEntries(entries);
+  }
+  const resolved = walk(raw,[],at);
+  if (!outputs.length) throw reject(at);
+  let value;
+  try { value = copyJSON(resolved); } catch { throw reject(at); }
+  return {value, facts:[...facts], outputs};
+}
+
 const prepared = new WeakMap();
 export function createExplainerHost(pack, { extensions = [] } = {}) {
   const { p, parameters, facts, sources } = readPack(pack);
@@ -196,9 +278,10 @@ export function createExplainerHost(pack, { extensions = [] } = {}) {
         if (kind === 'strata') for (const { fill } of f.value.layers) if (fill) bind(fill.fact, 'readout');
         return f.value;
       }
-      const rows = d.rows.map(row => {
+      const extensionChecks = [];
+      const rows = d.rows.map((row,i) => {
         list(row, 1, 3);
-        return row.map(b => {
+        return row.map((b,j) => {
           check(record(b) && typeof b.type === 'string', 'Expected component with a type.');
           if (b.type === 'control') {
             fields(b, ['type', 'param']); const param = ref(parameters, b.param, 'parameter');
@@ -217,11 +300,10 @@ export function createExplainerHost(pack, { extensions = [] } = {}) {
           }
           const e = extra.get(b.type);
           check(e, `Unsupported component: ${b.type}.`); fields(b, ['type', 'props']);
-          let bound = false;
-          const value = copyJSON(e.bind(freeze(b.props), Object.freeze({ fact: (key, kind) => {
-            const found = bind(key, kind); bound = true; return found;
-          } })));
-          check(bound, 'Extension must bind a host fact.');
+          const path = `/rows/${i}/${j}/value`;
+          const {value,facts:extensionFacts,outputs} = extensionValue(e,freeze(b.props),bind,parameters,path);
+          extensionChecks.push({type:b.type,revision:e.revision,path,facts:extensionFacts,outputs,
+            scope:'source paths and core evaluations; not field semantics or factual truth',runtime:'trusted-host-extension; not verified'});
           return { type: b.type, revision: e.revision, value };
         });
       });
@@ -247,6 +329,7 @@ export function createExplainerHost(pack, { extensions = [] } = {}) {
       const result = structuredClone({ version, outcome: allowVisuals && visual ? 'visual' : 'text', artifact, receipt: { ...receipt,
         reason: `${allowVisuals && visual ? 'Use the visual and its text equivalent' : 'Use the text equivalent'}; this composition uses ${bindingSummary}.`,
         bindings: [...used.values()].map(({ id, kind, scope, refs }) => ({ id, kind, scope, refs })),
+        ...(extensionChecks.length ? {extensions:extensionChecks} : {}),
         timing: { when: exercise ? 'before-exploration' : 'at-point-of-use', basis, selfReport: p.selfReport ? 'Learner report is separate from observations.' : 'not-supplied',
           support: hint ? independent ? 'optional-on-demand' : 'offer-before-task' : p.hint ? 'withheld-unverified-source' : 'none', mastery: 'not-assessed' } } });
       prepared.set(result, freeze(artifact)); return result;

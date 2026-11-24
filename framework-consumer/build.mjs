@@ -69,11 +69,14 @@ for (const [name,{brief,draft}] of cases) {
       const written=await writeStored(fileStore,'exchanger',stored.record?.token ?? null,archived);assert(written.ok);
       const reopened=host.reopen(written.record.value);assert(reopened.ok);
       projection=host.render(initial);candidate=revised;
-      notes={preview:host.render(preview),revisedProjection:host.render(reopened.release),archiveReadback:written.record,repair};
+      notes={revisedProjection:host.render(reopened.release),repair};
     } else projection=name==='caller-input' ? host.render(candidate) : host.render(host.approve(candidate,reviewVersion(candidate)));
   } else if (!['no-fit','photo-withheld','caller-input'].includes(name)) { throw new Error(`${name}: ${JSON.stringify(candidate.diagnostics)}`); }
-  const {preview,revisedProjection,...evidence}=notes;
-  const portable={name,authorInput:host.authorBrief(),draft,discovery:name==='exchanger'?host.discover():undefined,outcome:candidate.outcome,receipt:candidate.receipt,artifact:candidate.artifact,diagnostics:candidate.diagnostics,...evidence};
+  const {revisedProjection,repair:repairResult}=notes;
+  // Writer bundle and human HTML are intentionally separate; the archive stays in its host store.
+  const portable={audience:'writer',name,authorInput:host.authorBrief(),draft,discovery:name==='exchanger'?host.discover():undefined,
+    outcome:candidate.outcome,receipt:candidate.receipt,artifact:candidate.artifact,diagnostics:candidate.diagnostics,repair:repairResult,
+    preview:candidate.artifact?host.authorPreview(candidate):null};
   await writeFile(new URL(`${name}.api.json`,dir),JSON.stringify(portable,null,2));
   await writeFile(new URL(`${name}.html`,dir),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(label)} · VisualAid local host</title><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="figure.css"><body><main><header><a href="index.html">Studio notes</a><span>Local package consumer</span></header>${projection?`<div class="host-panel"><p>Reader preview · hand-authored lesson</p><div class="host-actions"><button id="offer">Open aid</button><button id="save">Save draft</button><button id="close">Close aid</button>${revisedProjection?'<button id="revision">Open revised edition</button>':''}</div><output id="status" role="status"></output></div>`:`<article><h1>${escape(label)}</h1><p>${escape(candidate.diagnostics[0]?.message ?? 'This task adds no reason to insert a visual. Keep the original lesson.')}</p><p>No image or substitute was shown.</p></article>`}<div id="slot"></div></main><script id="host-data" type="application/json">${safe({projection,revisedProjection})}</script><script defer src="store.js"></script><script defer src="runtime.js"></script><script defer src="reader.js"></script></body></html>`);
   statuses.push([name,label,candidate.outcome]);

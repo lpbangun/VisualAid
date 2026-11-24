@@ -35,7 +35,15 @@ export interface Pack {
 }
 export type Builtin = {type: FactKind; fact: string} | {type: 'control'; param: string} | {type: 'follow-up'};
 export type Proposal = {version: 1; rows: (Builtin | {type: `x-${string}`; props: JSONValue})[][]};
-export type Extension = {type: `x-${string}`; revision: string; bind(props: JSONValue, api: {fact<K extends FactKind>(id: string, kind: K): Readonly<Values[K]>}): JSONValue};
+declare const boundValue: unique symbol;
+export type BoundValue = {readonly [boundValue]: true};
+export type ExtensionOutput = JSONValue | BoundValue | readonly ExtensionOutput[] | {readonly [key: string]: ExtensionOutput};
+export interface ExtensionBinding {
+  fact<K extends FactKind>(id: string, kind: K): Readonly<Values[K]>;
+  source(id: string, kind: FactKind, path: readonly (string|number)[]): BoundValue;
+  curveAtInitial(id: string, series: string): BoundValue;
+}
+export type Extension = {type: `x-${string}`; revision: string; bind(props: JSONValue, api: ExtensionBinding): ExtensionOutput};
 export interface RuntimeSpec {
   version: 1; id: string; key: string; lesson: Lesson; task: Task; parameters: Pack['parameters'];
   hint: string | null; exercise: Exercise | null;
@@ -45,6 +53,9 @@ export interface RuntimeSpec {
 export interface DecisionReceipt {
   version: 1; hostControlsDisplay: true; review: string; uncertainty: 'provisional'; reason: string;
   bindings?: Pick<Fact, 'id' | 'kind' | 'scope' | 'refs'>[];
+  extensions?: {type:string;revision:string;path:string;facts:string[];scope:string;runtime:string;
+    outputs:({path:string;fact:string;source:(string|number)[]} & (
+      {check:'subtree-identity'|'source-selector'|'curve-cursor-reference'} | {check:'curve-at-initial';cursor:string;x:number}))[]}[];
   timing?: {when: 'before-exploration' | 'at-point-of-use'; basis: string; selfReport: string; support: 'optional-on-demand' | 'offer-before-task' | 'withheld-unverified-source' | 'none'; mastery: 'not-assessed'};
 }
 export type Result = {version: 1; receipt: DecisionReceipt} & ({outcome: 'visual' | 'text'; artifact: RuntimeSpec} | {outcome: 'invalid' | 'no-fit'; artifact: null});

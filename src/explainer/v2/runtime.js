@@ -34,12 +34,72 @@
   const tag = (node,k,id) => { if (id) node.setAttribute(`data-${k}`,id); return node; };
   function canvas(w,h) { return svg('svg',{viewBox:`0 0 ${w} ${h}`,width:w,height:h,'aria-hidden':'true',focusable:'false'}); }
   const parentOf=n=>n.assignedSlot??n.parentElement??n.getRootNode().host;
-  const hostRepair='Check host styles for visible, contrasting names, keys, values and relationships on a solid background; retry in a supported reader browser and font.';
-  const styleProperties=('display visibility opacity contentVisibility filter backdropFilter mixBlendMode maskImage clipPath clip transform scale rotate translate zoom '+
-    'backgroundColor backgroundImage color webkitTextFillColor webkitTextStrokeWidth textShadow fill fillOpacity stroke strokeOpacity strokeWidth paintOrder '+
-    'font fontFamily fontSize fontWeight fontStyle fontFeatureSettings fontVariationSettings fontVariantLigatures fontVariantCaps fontVariantNumeric fontSizeAdjust fontStretch '+
-    'direction writingMode letterSpacing wordSpacing fontKerning textRendering textTransform whiteSpace overflowX overflowY textOverflow '+
-    'transformOrigin transformBox textIndent strokeDasharray strokeDashoffset backgroundClip webkitLineClamp').split(' ');
+  const hostRepair='Check host styles for visible, contrasting names, keys, values and relationships on a solid background. For missing outlines, zero marks or routes, try a solid stroke. Retry in a supported reader browser and font.';
+  // Paint uses only this snapshot; the change signature samples the very same
+  // inputs. Typography/layout have separate inputs for the fit and glyph passes.
+  const paintProperties=('display visibility opacity contentVisibility filter backdropFilter mixBlendMode maskImage clipPath clip transform scale rotate translate zoom '+
+    'backgroundColor backgroundImage backgroundClip color webkitTextFillColor webkitTextStrokeWidth textShadow fill fillOpacity stroke strokeOpacity strokeWidth paintOrder '+
+    'overflowX overflowY transformOrigin webkitLineClamp fontSize').split(' ');
+  const layoutProperties=('font fontFamily fontWeight fontStyle fontFeatureSettings fontVariationSettings fontVariantLigatures fontVariantCaps fontVariantNumeric fontSizeAdjust fontStretch '+
+    'direction writingMode letterSpacing wordSpacing fontKerning textRendering textTransform whiteSpace textOverflow transformBox textIndent').split(' ');
+  function paintInputs(n,s) {
+    const paint=Object.fromEntries(paintProperties.map(p=>[p,s[p]]));
+    paint.animated=!!n.getAnimations?.().length;
+    paint.object=n.namespaceURI===NS&&n.hasAttribute('data-object');
+    paint.authored=paint.object?n.getAttribute('transform'):null;
+    return paint;
+  }
+  // The same geometry inputs feed admission and freshness, even if the mark is
+  // currently hidden by our text fallback. Translation is not stroke length.
+  function strokeInputs(n,s) {
+    // These renderer primitives have one continuous subpath. Do not assume
+    // the dash phase continues across moves in a general SVG path.
+    if (!['rect','ellipse','polygon','polyline','line'].includes(n.localName)) return null;
+    const {strokeWidth,strokeDasharray,strokeDashoffset,strokeLinecap,vectorEffect}=s;
+    try {
+      const m=n.getScreenCTM(), length=n.getTotalLength();
+      return {strokeWidth,strokeDasharray,strokeDashoffset,strokeLinecap,vectorEffect,
+        pathLength:n.hasAttribute('pathLength'),length,
+        // Some engines still return the inherently 2D legacy SVGMatrix.
+        linear:m&&m.is2D!==false?[m.a,m.b,m.c,m.d]:null};
+    } catch { return null; }
+  }
+  const pixels=value=>/^-?(?:\d+(?:\.\d+)?|\.\d+)px$/.test(value)?Number(value.slice(0,-2)):NaN;
+  function hasStrokeGeometry(input) {
+    if (!input) return false;
+    const {strokeWidth,strokeDasharray,strokeDashoffset,strokeLinecap,vectorEffect,pathLength,length,linear}=input;
+    const width=pixels(strokeWidth);
+    if (!(width>0&&Number.isFinite(width)&&length>0&&Number.isFinite(length))||pathLength||!linear?.every(Number.isFinite)||
+        !['none','non-scaling-stroke'].includes(vectorEffect)||!['butt','round','square'].includes(strokeLinecap)) return false;
+    const [a,b,c,d]=linear;
+    // Smallest singular value: a lower bound on stretch in *any* direction.
+    const stretch=Math.abs(a*d-b*c)/((Math.hypot(a+d,b-c)+Math.hypot(a-d,b+c))/2);
+    if (!(stretch>0&&Number.isFinite(stretch))) return false;
+    if (strokeDasharray==='none') return true;
+    if (!strokeDasharray||strokeDasharray.length>512) return false;
+    const dash=strokeDasharray.split(/[,\s]+/).map(pixels), offset=pixels(strokeDashoffset);
+    if (dash.length>32||!dash.every(v=>Number.isFinite(v)&&v>=0)||!Number.isFinite(offset)) return false;
+    if (dash.length%2) dash.push(...dash);
+    const period=dash.reduce((sum,v)=>sum+v,0);
+    if (!(period>0&&Number.isFinite(period))) return false;
+    // For non-scaling stroke require evidence even on the shorter of the
+    // local path and a lower bound on its viewport length. No dash-unit guess.
+    const limit=vectorEffect==='none'?length:length*Math.min(1,stretch);
+    let phase=offset%period;
+    if (phase<0) phase+=period;
+    let start=-phase;
+    for (let i=0;i<dash.length;i++) {
+      const end=start+dash[i];
+      if (i%2===0) {
+        // Ignore extensions of nonzero dashes. Only a round cap witnesses a
+        // zero-length dash, and only strictly inside the path, not at a seam.
+        const at=end<=0?start+period:start;
+        if (dash[i]>0 ? Math.max(0,at)<Math.min(limit,at+dash[i]) : strokeLinecap==='round'&&at>0&&at<limit) return true;
+      }
+      start=end;
+    }
+    return false;
+  }
   function styleReader() {
     const cache=new Map();
     return n=>{
@@ -51,15 +111,15 @@
       return cache.get(n);
     };
   }
-  function styleSignature(nodes) {
+  function styleSignature(nodes,spatial=[]) {
     try {
       const read=styleReader(), seen=new Set(), values=[];
       for (let n of nodes) for (;n&&!seen.has(n);n=parentOf(n)) {
         seen.add(n);
         const s=read(n);
-        values.push(styleProperties.map(p=>s[p]).join('\x1f'),n.getAttribute('lang'),!!n.getAnimations?.().length);
+        values.push(Object.values(paintInputs(n,s)),layoutProperties.map(p=>s[p]),n.getAttribute('lang'));
       }
-      return JSON.stringify(values);
+      return JSON.stringify([values,spatial.filter(([,mark])=>mark==='stroke').map(([n])=>strokeInputs(n,read(n)))]);
     } catch { return null; }
   }
   // Computed solid sRGB only. Canvas below qualifies glyphs, not this paint.
@@ -72,20 +132,24 @@
     const x=light(a), y=light(b);
     return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
   }
-  function authoredTransform(n,s) {
-    if (!n.hasAttribute('data-object')||!n.hasAttribute('transform')||s.transformOrigin!=='0px 0px') return false;
-    const expected=n.getAttribute('transform').slice(7,-1).split(' ').map(Number), actual=new DOMMatrixReadOnly(s.transform);
+  function authoredTransform(s) {
+    if (s.authored===null||s.transformOrigin!=='0px 0px') return false;
+    const expected=s.authored.slice(7,-1).split(' ').map(Number), actual=new DOMMatrixReadOnly(s.transform);
     return actual.is2D&&['a','b','c','d','e','f'].every((k,i)=>Math.abs(actual[k]-expected[i])<=1e-5*Math.max(1,Math.abs(expected[i])));
   }
-  function plainPaint(n,s,focusShadow=false) {
+  function plainPaint(s,focusShadow=false) {
     return s.display!=='none' && s.visibility==='visible' && +s.opacity===1 && (!s.contentVisibility||s.contentVisibility==='visible') &&
       (s.filter==='none'||focusShadow&&/^drop-shadow\(rgba?\([^)]+\) 0px 0px 1\.25px\)$/.test(s.filter)) &&
       (!s.backdropFilter||s.backdropFilter==='none') && s.mixBlendMode==='normal' && s.maskImage==='none' && s.clipPath==='none' && s.clip==='auto' &&
-      (n.namespaceURI===NS&&n.hasAttribute('data-object') ? authoredTransform(n,s) : s.transform==='none') &&
-      [s.scale,s.rotate,s.translate].every(x=>!x||x==='none') && (!s.zoom||s.zoom==='1'||s.zoom==='normal') && !n.getAnimations?.().length;
+      (s.object ? authoredTransform(s) : s.transform==='none') &&
+      [s.scale,s.rotate,s.translate].every(x=>!x||x==='none') && (!s.zoom||s.zoom==='1'||s.zoom==='normal') && !s.animated;
   }
   function paintWitness() {
-    const read=styleReader();
+    const computed=styleReader(), cache=new Map();
+    const read=n=>{
+      if (!cache.has(n)) cache.set(n,paintInputs(n,computed(n)));
+      return cache.get(n);
+    };
     return (n,{frame=null,mark=null}={})=>{
       const s=read(n), isSVG=n.namespaceURI===NS;
       let back=null;
@@ -93,12 +157,12 @@
       if (frame) {
         const f=read(frame), box=frame.getBoundingClientRect();
         back=rgba(f.fill);
-        if (!plainPaint(frame,f)||back?.[3]!==1||+f.fillOpacity!==1||!box.width||!box.height||
+        if (!plainPaint(f)||back?.[3]!==1||+f.fillOpacity!==1||!box.width||!box.height||
             b.left<box.left||b.right>box.right||b.top<box.top||b.bottom>box.bottom) return false;
       }
       for (let p=n;p;p=parentOf(p)) {
         const a=read(p);
-        if (!plainPaint(p,a,p===n&&mark==='fill'&&n.matches('.vax2-bar,.vax2-point'))) return false;
+        if (!plainPaint(a,p===n&&mark==='fill'&&n.matches('.vax2-bar,.vax2-point'))) return false;
         if (p.namespaceURI!==NS&&!p.matches('.vax2-rail')&&[a.overflowX,a.overflowY].some(v=>v==='hidden'||v==='clip') ||
             a.webkitLineClamp&&a.webkitLineClamp!=='none') return false;
         if (back) continue;
@@ -113,7 +177,7 @@
       if (!back||(!b.width&&!b.height)||(!mark&&(!b.width||!b.height))) return false;
       const stroke=mark==='stroke', ink=rgba(isSVG?(stroke?s.stroke:s.fill):(s.webkitTextFillColor||s.color));
       if (ink?.[3]!==1 || isSVG&&+(stroke?s.strokeOpacity:s.fillOpacity)!==1 || contrast(ink,back)<4.5) return false;
-      if (stroke) return parseFloat(s.strokeWidth)>0;
+      if (stroke) return hasStrokeGeometry(strokeInputs(n,computed(n)));
       if (mark) return true;
       if (isSVG) {
         const halo=rgba(s.stroke);
@@ -421,7 +485,7 @@
     const spatial=[...markGeometry.map(({n})=>[n,'stroke']),
       ...routeGeometry.flatMap(({route})=>[...route.children].map(n=>[n,n.matches('polygon')?'fill':'stroke']))];
     const sampleStyle=()=>styleSignature([...entries.flatMap(({label,glyph,frame})=>[label,glyph,frame]),
-      ...spatial.map(([n])=>n), ...[key,unresolved,visibleRelations,alternative].flatMap(textSurfaces),g]);
+      ...spatial.map(([n])=>n), ...[key,unresolved,visibleRelations,alternative].flatMap(textSurfaces),g],spatial);
     const railView=rail('Spatial or process view',g,minWidth(w),parts,layout,{
       probes:entries.flatMap(({plain,bold,glyph})=>[plain,bold,glyph]),fallback,sampleStyle
     });
@@ -817,6 +881,10 @@
       if (ambiguous) review.append(make('p','Numbers identify bars and values, not what the categories mean. The author needs to clarify missing or indistinguishable names.'));
       if (preview) for (const f of findings) review.append(make('p',`${f.message} ${f.repair}`));
     }
+    const spatial=()=>marks.map(m=>{
+      const n=m.firstElementChild;
+      return [n,n.matches('line')?'stroke':'fill'];
+    });
     function checkLabels(slot,fontChanged,focus) {
       let measured=false,fits=false,namesVisible=true,findings=[];
       const repair='Use distinct, visible category names, then preview the chart again in the reader’s font.';
@@ -869,7 +937,7 @@
         const html=[...ticks,...textSurfaces(axes),...textSurfaces(key)].filter(n=>!blankNames.has(n));
         const badgeText=badges.map(b=>b.lastElementChild);
         visible=html.every(n=>hasPaint(n)) &&
-          marks.every(m=>hasPaint(m.firstElementChild,{mark:m.firstElementChild.matches('line')?'stroke':'fill'})) &&
+          spatial().every(([n,mark])=>hasPaint(n,{mark})) &&
           (useNames?labels.every(n=>hasPaint(n)):badges.every(b=>hasPaint(b.lastElementChild,{frame:b.firstElementChild}))) &&
           (!findings.length ? textHasInk(html,fontChanged) && (useNames||keyHasInk(badgeText,fontChanged,true)) : true);
       } catch { /* Unavailable evidence is not an author-name defect. */ }
@@ -970,9 +1038,10 @@
       exactValues.open=false;
     }
     const sampleStyle=()=>{
-      const current=[...ticks,...textSurfaces(axes),...marks.map(m=>m.firstElementChild),...textSurfaces(key),...textSurfaces(exactValues),
+      const surfaces=spatial();
+      const current=[...ticks,...textSurfaces(axes),...surfaces.map(([n])=>n),...textSurfaces(key),...textSurfaces(exactValues),
         ...labels.filter(n=>n.parentElement!==dormant&&n.isConnected),...badges.flatMap(b=>b.isConnected?[...b.children]:[])];
-      const selected=styleSignature(current);
+      const selected=styleSignature(current,surfaces);
       if (!badges.some(b=>b.isConnected)) return selected;
       // Probe the alternate mode under its real selectors without displaying it.
       const prev=g.dataset.categoryMode, unresolved=dormant.hasChildNodes();

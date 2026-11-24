@@ -33,13 +33,128 @@
   const role = (node, r) => { node.setAttribute('data-role',r); return node; };
   const tag = (node,k,id) => { if (id) node.setAttribute(`data-${k}`,id); return node; };
   function canvas(w,h) { return svg('svg',{viewBox:`0 0 ${w} ${h}`,width:w,height:h,'aria-hidden':'true',focusable:'false'}); }
+  const parentOf=n=>n.assignedSlot??n.parentElement??n.getRootNode().host;
+  const hostRepair='Check host styles for visible, contrasting names, keys, values and relationships on a solid background; retry in a supported reader browser and font.';
+  const styleProperties=('display visibility opacity contentVisibility filter backdropFilter mixBlendMode maskImage clipPath clip transform scale rotate translate zoom '+
+    'backgroundColor backgroundImage color webkitTextFillColor webkitTextStrokeWidth textShadow fill fillOpacity stroke strokeOpacity strokeWidth paintOrder '+
+    'font fontFamily fontSize fontWeight fontStyle fontFeatureSettings fontVariationSettings fontVariantLigatures fontVariantCaps fontVariantNumeric fontSizeAdjust fontStretch '+
+    'direction writingMode letterSpacing wordSpacing fontKerning textRendering textTransform whiteSpace overflowX overflowY textOverflow '+
+    'transformOrigin transformBox textIndent strokeDasharray strokeDashoffset backgroundClip webkitLineClamp').split(' ');
+  function styleReader() {
+    const cache=new Map();
+    return n=>{
+      if (!cache.has(n)) {
+        const s=getComputedStyle(n);
+        if (!s) throw new Error('No computed style');
+        cache.set(n,s);
+      }
+      return cache.get(n);
+    };
+  }
+  function styleSignature(nodes) {
+    try {
+      const read=styleReader(), seen=new Set(), values=[];
+      for (let n of nodes) for (;n&&!seen.has(n);n=parentOf(n)) {
+        seen.add(n);
+        const s=read(n);
+        values.push(styleProperties.map(p=>s[p]).join('\x1f'),n.getAttribute('lang'),!!n.getAnimations?.().length);
+      }
+      return JSON.stringify(values);
+    } catch { return null; }
+  }
+  // Computed solid sRGB only. Canvas below qualifies glyphs, not this paint.
+  function rgba(value) {
+    const m=/^rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)$/.exec(value);
+    return m&&[+m[1],+m[2],+m[3],+(m[4]??1)];
+  }
+  function contrast(a,b) {
+    const light=c=>c.slice(0,3).map(x=>x/255).reduce((l,x,i)=>l+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4),0);
+    const x=light(a), y=light(b);
+    return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+  }
+  function authoredTransform(n,s) {
+    if (!n.hasAttribute('data-object')||!n.hasAttribute('transform')||s.transformOrigin!=='0px 0px') return false;
+    const expected=n.getAttribute('transform').slice(7,-1).split(' ').map(Number), actual=new DOMMatrixReadOnly(s.transform);
+    return actual.is2D&&['a','b','c','d','e','f'].every((k,i)=>Math.abs(actual[k]-expected[i])<=1e-5*Math.max(1,Math.abs(expected[i])));
+  }
+  function plainPaint(n,s,focusShadow=false) {
+    return s.display!=='none' && s.visibility==='visible' && +s.opacity===1 && (!s.contentVisibility||s.contentVisibility==='visible') &&
+      (s.filter==='none'||focusShadow&&/^drop-shadow\(rgba?\([^)]+\) 0px 0px 1\.25px\)$/.test(s.filter)) &&
+      (!s.backdropFilter||s.backdropFilter==='none') && s.mixBlendMode==='normal' && s.maskImage==='none' && s.clipPath==='none' && s.clip==='auto' &&
+      (n.namespaceURI===NS&&n.hasAttribute('data-object') ? authoredTransform(n,s) : s.transform==='none') &&
+      [s.scale,s.rotate,s.translate].every(x=>!x||x==='none') && (!s.zoom||s.zoom==='1'||s.zoom==='normal') && !n.getAnimations?.().length;
+  }
+  function paintWitness() {
+    const read=styleReader();
+    return (n,{frame=null,mark=null}={})=>{
+      const s=read(n), isSVG=n.namespaceURI===NS;
+      let back=null;
+      const b=n.getBoundingClientRect();
+      if (frame) {
+        const f=read(frame), box=frame.getBoundingClientRect();
+        back=rgba(f.fill);
+        if (!plainPaint(frame,f)||back?.[3]!==1||+f.fillOpacity!==1||!box.width||!box.height||
+            b.left<box.left||b.right>box.right||b.top<box.top||b.bottom>box.bottom) return false;
+      }
+      for (let p=n;p;p=parentOf(p)) {
+        const a=read(p);
+        if (!plainPaint(p,a,p===n&&mark==='fill'&&n.matches('.vax2-bar,.vax2-point'))) return false;
+        if (p.namespaceURI!==NS&&!p.matches('.vax2-rail')&&[a.overflowX,a.overflowY].some(v=>v==='hidden'||v==='clip') ||
+            a.webkitLineClamp&&a.webkitLineClamp!=='none') return false;
+        if (back) continue;
+        if (a.backgroundImage!=='none') return false;
+        const c=rgba(a.backgroundColor);
+        if (!c||c[3]!==0&&c[3]!==1) return false;
+        if (c[3]===1) {
+          if (!['border-box','padding-box','content-box'].includes(a.backgroundClip)) return false;
+          back=c;
+        }
+      }
+      if (!back||(!b.width&&!b.height)||(!mark&&(!b.width||!b.height))) return false;
+      const stroke=mark==='stroke', ink=rgba(isSVG?(stroke?s.stroke:s.fill):(s.webkitTextFillColor||s.color));
+      if (ink?.[3]!==1 || isSVG&&+(stroke?s.strokeOpacity:s.fillOpacity)!==1 || contrast(ink,back)<4.5) return false;
+      if (stroke) return parseFloat(s.strokeWidth)>0;
+      if (mark) return true;
+      if (isSVG) {
+        const halo=rgba(s.stroke);
+        if (s.stroke!=='none'&&+s.strokeOpacity!==0&&halo?.[3]!==0 &&
+            (halo?.[3]!==1||contrast(halo,back)!==1||!(s.paintOrder.startsWith('stroke')||s.paintOrder.startsWith('markers stroke'))||parseFloat(s.strokeWidth)>3)) return false;
+      } else if (s.textShadow!=='none'||parseFloat(s.webkitTextStrokeWidth)>0) return false;
+      return parseFloat(s.fontSize)>=8;
+    };
+  }
+  // Direct text nodes include e.g. value units, instance qualifiers and verbs,
+  // not just the nested spans that contain names. Exclude our own hidden aids.
+  function textSurfaces(root) {
+    const surfaces=new Set(), walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const n=walker.currentNode.parentElement;
+      if (walker.currentNode.data.trim()&&!n.closest('.vax2-focus-text,.vax2-sr-only,.vax2-name-note')) surfaces.add(n);
+    }
+    return [...surfaces];
+  }
+  function textInk() {
+    let last, valid;
+    return (nodes,fontChanged,distinct=false)=>{
+      const names=nodes.map(n=>[...n.childNodes].filter(t=>t.nodeType===Node.TEXT_NODE).map(t=>t.data).join(''));
+      const types=nodes.map(n=>({type:labelType(n,undefined,true)}));
+      const next=JSON.stringify([names,types,distinct]);
+      if (fontChanged||next!==last) {
+        const {blanks,pairs}=compareLabelInk([types],names,true);
+        valid=!blanks.length&&(!distinct||!pairs.length);
+        last=next;
+      }
+      return valid;
+    };
+  }
   let cueId=0;
-  function rail(label,image,minWidth,parts,layout,{probes=[],fallback=null,watchStyle=false}={}) {
+  function rail(label,image,minWidth,parts,layout,{probes=[],fallback=null,sampleStyle=null}={}) {
     const n=add(make('div',null,'vax2-rail'),image,fallback), cue=make('div',null,'vax2-rail-cue');
     image.style.setProperty('--vax2-drawing',`${minWidth}px`);
     n.setAttribute('role','region'); n.setAttribute('aria-label',label); n.dir='ltr'; n.tabIndex=0;
     cue.hidden=true; cue.id=`vax2-rail-cue-${++cueId}`;
-    let frame=0, previous='';
+    let previous='', knownStyle, knownWidth, stopped=false, pageAway=false;
+    const active=()=>!stopped&&n.isConnected&&!document.hidden&&!pageAway;
     function sync(reveal=false) {
       if (!n.clientWidth || n.hasAttribute('data-scene-fallback')) {
         cue.hidden=true; n.removeAttribute('aria-describedby'); return;
@@ -82,44 +197,59 @@
         cue.append(side);
       });
     }
-    const update=(entities,reveal,fontChanged,viewportChanged)=>{ layout?.(n.clientWidth,entities,fontChanged,viewportChanged); sync(reveal); };
-    const onScroll=()=>{ if (!frame) frame=requestAnimationFrame(()=>{frame=0;sync();}); };
+    const update=(entities,reveal,fontChanged,viewportChanged)=>{
+      if (!active()) return;
+      const next=sampleStyle?.(), width=n.clientWidth, changed=next!==knownStyle;
+      if (!changed&&!fontChanged&&!viewportChanged&&!reveal&&width===knownWidth) return;
+      layout?.(width,entities,changed,viewportChanged||width!==knownWidth,reveal,fontChanged);
+      if (sampleStyle) knownStyle=sampleStyle();
+      knownWidth=n.clientWidth;
+      sync(reveal);
+    };
+    // Keep the cue on the same native scroll delivery, not a later frame.
+    // This path only reads bounds; it does not re-check style or glyphs.
+    const onScroll=()=>{ if (active()) sync(); };
     n.addEventListener('scroll',onScroll,{passive:true});
-    return {nodes:[cue,n],update,
+    return {nodes:[cue,n],update,active,
       observe(entities){
-        let pending=0;
+        let pending=0, timer=0;
         const fonts=()=>update(entities(),false,true);
-        // Scene writes (viewBox and switching display modes) can resize the rail. Batch
-        // observer-driven work outside RO delivery; stable measurement nodes never flip weights.
-        const queue=fn=>{ if (!pending) pending=requestAnimationFrame(()=>{pending=0;fn();}); };
-        const resize=fallback ? ()=>queue(()=>update(entities(),false,false,true)) : watchStyle ? ()=>queue(()=>update(entities(),false)) : ()=>update(entities(),false);
-        const observer=typeof ResizeObserver==='function' ? new ResizeObserver(resize) : null;
+        const reconcile=()=>update(entities(),false);
+        const resized=()=>update(entities(),false,false,true);
+        const queue=fn=>{ if (active()&&!pending) pending=requestAnimationFrame(()=>{pending=0;fn();}); };
+        const observer=typeof ResizeObserver==='function' ? new ResizeObserver(()=>queue(reconcile)) : null;
         for (const el of [n,image,...probes]) observer?.observe(el);
-        // Inherited typography can change without resizing the drawing.
-        const attributes=(fallback || watchStyle) && typeof MutationObserver==='function' ? new MutationObserver(fonts) : null;
-        for (let el=n;el;el=el.parentElement ?? el.getRootNode().host) attributes?.observe(el,{attributes:true,attributeFilter:['class','style','dir','hidden','lang']});
-        const windowResize=()=>queue(()=>update(entities(),false,false,true));
-        // Head stylesheet changes can change ink without changing any box.
-        const sheet=node=>node?.matches?.('style,link[rel~="stylesheet"]');
-        const styles=watchStyle && typeof MutationObserver==='function' ? new MutationObserver(records=>{
-          if (records.some(r=>sheet(r.target.nodeType===1?r.target:r.target.parentElement) ||
-              [...r.addedNodes,...r.removedNodes].some(sheet))) fonts();
-        }) : null;
-        if (watchStyle) {
-          window.addEventListener('resize',windowResize);
-          document.head?.addEventListener('load',sheetLoad,true);
-          if (document.head) styles?.observe(document.head,{subtree:true,childList:true,characterData:true,attributes:true});
-        }
-        function sheetLoad(e) { if (sheet(e.target)) fonts(); }
+        const attributes=typeof MutationObserver==='function' ? new MutationObserver(()=>queue(reconcile)) : null;
+        for (let el=n;el;el=parentOf(el)) attributes?.observe(el,{attributes:true,attributeFilter:['class','style','dir','hidden','lang']});
+        const windowResize=()=>queue(resized);
+        window.addEventListener('resize',windowResize);
         document.fonts?.addEventListener('loadingdone',fonts);
-        if (fallback || watchStyle) document.fonts?.addEventListener('loadingerror',fonts);
-        return ()=>{observer?.disconnect();attributes?.disconnect();styles?.disconnect();document.fonts?.removeEventListener('loadingdone',fonts);
-          if (fallback || watchStyle) document.fonts?.removeEventListener('loadingerror',fonts);
-          if (watchStyle) {
-            window.removeEventListener('resize',windowResize);
-            document.head?.removeEventListener('load',sheetLoad,true);
-          }
-          n.removeEventListener('scroll',onScroll);cancelAnimationFrame(frame);cancelAnimationFrame(pending);};
+        document.fonts?.addEventListener('loadingerror',fonts);
+        // CSSOM/adopted rules have no universal event. Unchanged samples do not
+        // run the SVG fit or canvas passes. Hidden pages don't sample at all.
+        function schedule() { if (active()&&!timer&&sampleStyle) timer=setTimeout(tick,800); }
+        function tick() {
+          timer=0;
+          if (!n.isConnected) { stop();return; }
+          if (active()) reconcile();
+          schedule();
+        }
+        const visibility=()=>{
+          if (!active()) { clearTimeout(timer);timer=0; }
+          else { fonts();schedule(); }
+        };
+        const hide=()=>{pageAway=true;visibility();}, show=()=>{pageAway=false;visibility();};
+        document.addEventListener('visibilitychange',visibility);
+        window.addEventListener('pagehide',hide); window.addEventListener('pageshow',show);
+        function stop() {
+          stopped=true;observer?.disconnect();attributes?.disconnect();
+          document.fonts?.removeEventListener('loadingdone',fonts);document.fonts?.removeEventListener('loadingerror',fonts);
+          window.removeEventListener('resize',windowResize);document.removeEventListener('visibilitychange',visibility);
+          window.removeEventListener('pagehide',hide);window.removeEventListener('pageshow',show);
+          n.removeEventListener('scroll',onScroll);cancelAnimationFrame(pending);clearTimeout(timer);
+        }
+        schedule();
+        return stop;
       }};
   }
   // All boxes below are in scene coordinates. Keep stroke/underline clearance
@@ -165,7 +295,8 @@
     const key=add(make('section',null,'vax2-scene-key'),make('h4','Scene label key'),make('p','Match each boxed key in the drawing to its part below.'));
     const rows=add(key,make('ul')).lastChild;
     const fallback=make('p','Drawing unavailable. Read the parts and relationships below.','vax2-scene-unavailable');
-    const note=make('p',null,'vax2-scene-review'); note.hidden=true;
+    const note=make('p',null,'vax2-scene-review'); note.hidden=true;note.setAttribute('role','status');
+    const textHasInk=textInk();
     const objects=new Map(), groups=new Map();
     for (const [position,o] of view.objects.entries()) if (o.entity) {
       const group=groups.get(o.entity.id) ?? [];
@@ -212,7 +343,7 @@
         badge.append(frame,glyph);
         const token=make('bdi',code,'vax2-scene-token'); token.dir='ltr';token.dataset.key=code;
         const description=make('bdi',e.description);description.dataset.description='';
-        const blank=make('em',' Name has no visible ink.');
+        const blank=make('em',' Name has no visible ink.','vax2-name-note');
         const strong=add(make('strong'),isolate(e.label),ordinal(objects.get(o.id)));
         const row=tag(add(make('li'),token,add(make('span'),strong,description)),'entity',e.id);
         row.dataset.labelObject=o.id;
@@ -270,8 +401,9 @@
       words.replaceChildren(make('h4','Parts'),list,...(rels.childElementCount?[make('h4','Relationships'),rels]:[]));
       alternative.replaceChildren(...(textOnly?[...words.children].map(n=>n.cloneNode(true)):[]));
       const special=view.relations.filter(r=>endpoints(r,id=>!id||distinguish.has(id)||!objects.get(id)?.o.labelAt||labelFor(id).key).some(Boolean));
-      visibleRelations.hidden=textOnly||!special.length;
-      visibleRelations.replaceChildren(...(visibleRelations.hidden?[]:[make('h4','Relationship endpoints'),add(make('ul'),...special.map(relationshipRow))]));
+      const hasVisibleRelations=!textOnly&&special.length>0;
+      visibleRelations.hidden=!hasVisibleRelations;
+      visibleRelations.replaceChildren(...(!hasVisibleRelations?[]:[make('h4','Relationship endpoints'),add(make('ul'),...special.map(relationshipRow))]));
       const {entities,relations}=focus();
       for (const node of [words,alternative,visibleRelations]) markFocus(node,entities,relations);
       for (const {o,n} of markGeometry) {
@@ -285,24 +417,24 @@
     }
     const [w,h]=view.size;
     const minWidth=width=>Math.ceil(width*12/14); // Keep 14-unit labels at least 12 CSS px.
-    let viewport=g.getAttribute('viewBox'), camera, observation, signature;
-    const visible=()=>{
-      const n=g.parentElement, b=g.getBoundingClientRect();
-      return g.isConnected && !!n?.clientWidth && b.width>0 && b.height>0 &&
-        (n.checkVisibility?.({visibilityProperty:true,opacityProperty:true,contentVisibilityAuto:true}) ?? getComputedStyle(n).visibility==='visible');
-    };
+    let viewport=g.getAttribute('viewBox'), camera, observation, signature, drawingVisible=false;
+    const spatial=[...markGeometry.map(({n})=>[n,'stroke']),
+      ...routeGeometry.flatMap(({route})=>[...route.children].map(n=>[n,n.matches('polygon')?'fill':'stroke']))];
+    const sampleStyle=()=>styleSignature([...entries.flatMap(({label,glyph,frame})=>[label,glyph,frame]),
+      ...spatial.map(([n])=>n), ...[key,unresolved,visibleRelations,alternative].flatMap(textSurfaces),g]);
     const railView=rail('Spatial or process view',g,minWidth(w),parts,layout,{
-      probes:entries.flatMap(({plain,bold,glyph})=>[plain,bold,glyph]),fallback,watchStyle:true
+      probes:entries.flatMap(({plain,bold,glyph})=>[plain,bold,glyph]),fallback,sampleStyle
     });
     const unlabelledFindings=unlabelled.map(({o})=>({kind:'object/unlabelled',object:o.id,
       repair:'Add a usable labelAt to this exact object, or remove the entity binding if it is decorative.'}));
     const report=(measured,mode,findings=[],keyed=[])=>{
       const lookup=labelsFor(mode,keyed);
-      return {view:view.id,measured,mode,findings,keyed:keyed.map(({o,code})=>({object:o.id,entity:o.entity.id,key:code})),identity:{
+      return {view:view.id,measured,mode,findings,association:{verified:false},keyed:keyed.map(({o,code})=>({object:o.id,entity:o.entity.id,key:code})),identity:{
         unlabelled:unlabelled.map(({o})=>o.id), repeated:[...groups].filter(([,ids])=>ids.length>1).map(([entity,objects])=>({entity,objects})),
         relationships:view.relations.map(r=>{const [from,to]=endpoints(r,lookup);return {id:r.id,from,to};})}};
     };
-    railView.inspect=()=> visible() ? structuredClone(observation) : report(false,'unmeasured',[{kind:'not-visible'}]);
+    const unavailableStyle={kind:'association/verification-unavailable',repair:hostRepair};
+    railView.inspect=()=> drawingVisible&&railView.active() ? structuredClone(observation) : report(false,'unmeasured',[{kind:'not-visible',repair:hostRepair}]);
     const nameWarning=make('p',null,'vax2-scene-name-warning');
     function present(mode,findings=[],keyed=[],distinguish=affected) {
       const textOnly=mode==='text';
@@ -329,12 +461,15 @@
       const ambiguous=findings.some(f=>['name/blank','name/paint-collision','name/similar'].includes(f.kind));
       nameWarning.hidden=!ambiguous;
       nameWarning.textContent=ambiguous ? 'Object identifiers distinguish drawing instances, not what the names mean. Missing or indistinguishable names may need author clarification.' : '';
+      review(mode,findings);
+    }
+    function review(mode,findings) {
       note.hidden=!preview || !findings.length;
       if (!note.hidden) {
         const clues=findings.slice(0,4).map(({kind,object,with:other})=>[kind,object,other].filter(Boolean).join(' / '));
         const more=findings.length>4 ? ` (+${findings.length-4}; see layout inspection)` : '';
         const repairs=[...new Set(findings.map(f=>f.repair).filter(Boolean))].join(' ');
-        const summary=textOnly ? `Drawing not verified (${clues.join('; ')}${more}). Check in a visible browser with SVG text measurement. For placement conflicts, revise the named objects’ labelAt anchors with room around parts and arrows, then review the actual drawing.` :
+        const summary=mode==='text' ? `Drawing not verified (${clues.join('; ')}${more}). Check in a visible browser with SVG text measurement. For placement conflicts, revise the named objects’ labelAt anchors with room around parts and arrows, then review the actual drawing.` :
           repairs ? `Review these scene findings (${clues.join('; ')}${more}).` :
             `Review these possible crossings in the drawing (${clues.join('; ')}${more}). Intentional overlaps may be fine; check which part each label names and whether the route is still readable.`;
         note.textContent=`${summary}${repairs?' '+repairs:''}`;
@@ -345,15 +480,17 @@
     function measureNames() {
       const saved=entries.map(({label,badge})=>[label.hasAttribute('data-focused'),label.hasAttribute('data-scene-inactive'),badge.hasAttribute('data-scene-inactive'),badge.hasAttribute('data-focused')]);
       g.setAttribute('data-scene-measuring','');
-      const boxes=[], badgeBoxes=[];
+      const boxes=[], badgeBoxes=[], unsafe=new Set();
       try {
         for (const {label,badge} of entries) {
           label.removeAttribute('data-scene-inactive');badge.removeAttribute('data-scene-inactive');
         }
         const passes=[false,true].map(focused=>{
           for (const {label} of entries) label.toggleAttribute('data-focused',focused);
+          const visible=paintWitness();
           return entries.map(({label},i)=>{
-            const type=sceneLabelType(label), b=boxOf(label), stroke=parseFloat(getComputedStyle(label).strokeWidth);
+            const type=labelType(label), b=boxOf(label), stroke=parseFloat(getComputedStyle(label).strokeWidth);
+            if (!visible(label)) unsafe.add(entries[i]);
             const pad=Math.max(2,stroke/2,type.size*.22);
             if (![...b,pad].every(Number.isFinite)) throw new Error('Invalid label bounds');
             boxes[i]=boxes[i] ? {name:union(boxes[i].name,b),pad:Math.max(boxes[i].pad,pad)} : {name:b,pad};
@@ -365,10 +502,10 @@
           return entries.map(({glyph},i)=>{
             const b=boxOf(glyph);
             badgeBoxes[i]=badgeBoxes[i] ? union(badgeBoxes[i],b) : b;
-            return {type:sceneLabelType(glyph),advance:glyph.getComputedTextLength()};
+            return {type:labelType(glyph),advance:glyph.getComputedTextLength()};
           });
         });
-        return {boxes,passes,glyphs,badgeBoxes};
+        return {boxes,passes,glyphs,badgeBoxes,unsafe};
       } finally {
         entries.forEach(({label,badge},i)=>{
           const [focus,inactive,badgeInactive,badgeFocus]=saved[i];
@@ -378,15 +515,6 @@
         g.removeAttribute('data-scene-measuring');
       }
     }
-    // Reject styles we cannot compare as normal filled SVG text. Canvas sees
-    // glyph shape, not arbitrary transforms, masks, filters or host paint.
-    function sceneLabelType(n) {
-      const s=getComputedStyle(n);
-      if (n.checkVisibility?.({visibilityProperty:true,opacityProperty:true})===false ||
-          s.fill==='none'||s.fill==='transparent'||/rgba\([^)]*,\s*0\)$/.test(s.fill)||+s.fillOpacity===0||
-          s.transform!=='none'||s.filter!=='none'||s.clipPath!=='none'||s.maskImage!=='none') throw new Error('Unverified SVG paint');
-      return labelType(n);
-    }
     const inkCache=new Map();
     function ink(passes,names,differentNamesOnly=false) {
       const signature=JSON.stringify([passes,names]);
@@ -395,11 +523,49 @@
       const result=compareLabelInk(passes,names,differentNamesOnly,differentNamesOnly?2**21:2**22);
       inkCache.set(cacheKey,{signature,result});return result;
     }
-    function layout(_available,_entities,remeasure,viewportChanged) {
-      if (!visible()) { present('text',[{kind:'not-visible'}]);return; }
-      // Stage changes only select an already measured weight; they do not
-      // recompute the camera (SVG metrics can round differently after resizing).
-      if (!remeasure && !viewportChanged && observation && observation.findings[0]?.kind!=='not-visible') return;
+    function layout(_available,_entities,remeasure,viewportChanged,reveal,fontChanged) {
+      if (!remeasure&&!viewportChanged&&!reveal&&observation) return;
+      try {
+        drawingVisible=!!g.parentElement.clientWidth && getComputedStyle(g.parentElement).visibility==='visible';
+      } catch { drawingVisible=true; } // The individual evidence reads fail closed below.
+      if (!drawingVisible) { present('text',[{kind:'not-visible',repair:hostRepair}]);return; }
+      if (fontChanged) inkCache.clear();
+      chooseLayout();
+      let overBudget=false;
+      const check=()=>{
+        const visible=paintWitness();
+        const textOnly=observation.mode==='text';
+        const selected=new Set(observation.keyed.map(k=>k.object));
+        const html=textOnly?[fallback,...textSurfaces(alternative)]:[
+          ...entries.filter(e=>selected.has(e.o.id)).flatMap(e=>textSurfaces(e.row)),
+          ...[unresolved,visibleRelations].flatMap(textSurfaces)];
+        if (!html.every(n=>visible(n))) return false;
+        if (!textOnly&&(!spatial.every(([n,mark])=>visible(n,{mark}))||!entries.every(({o,label,frame,glyph})=>
+          selected.has(o.id) ? visible(glyph,{frame}) : visible(label)))) return false;
+        try { return !html.length||textHasInk(html,fontChanged); }
+        catch (error) {
+          overBudget=error instanceof InkBudgetError;
+          return false;
+        }
+      };
+      const supported=()=>{try { return check(); } catch { return false; }};
+      if (!supported()) {
+        if (overBudget) {
+          // Keep the existing association available for human review when the
+          // text pass exhausts its budget. Switching modes isn't proof either.
+          observation.measured=false;
+          observation.findings=[unavailableStyle,...observation.findings];
+          review(observation.mode,observation.findings);
+        } else {
+          const findings=observation.findings.filter(f=>f.kind!=='object/unlabelled');
+          present('text',[unavailableStyle,...findings],[],new Set(objects.keys()));
+          if (supported()&&!findings.some(f=>/name\/|unavailable/.test(f.kind))) observation.association.verified=true;
+        }
+      } else {
+        observation.association.verified=observation.measured && !observation.findings.some(f=>f.kind.startsWith('name/')||f.kind==='object/unlabelled');
+      }
+    }
+    function chooseLayout() {
       if (!entries.length) { present('direct');return; }
       if (typeof ResizeObserver!=='function') { present('text',[{kind:'measurement-unavailable'}]);return; }
       const distinguish=new Set(affected), identityFindings=similar.map(group=>({kind:'name/similar',object:group[0].o.id,objects:group.map(({o})=>o.id),repair:nameRepair}));
@@ -408,7 +574,6 @@
         inkCache.clear();
         present('text',[{kind:'name/verification-unavailable',repair:'Check the label paint in a supported reader browser and font; verify host styles leave names and keys visible.'},...identityFindings],[],new Set(objects.keys()));
       };
-      if (remeasure) inkCache.clear();
       try {
         paint=measureNames();
         // Ignore byte-equal copies of the same string here: repeats and matching
@@ -436,7 +601,8 @@
         }
         // Close the set over name/name and then badge/name intersections. A key
         // never moves; if the resulting keys cannot coexist, show text instead.
-        const keyed=new Set(entries.filter(e=>distinguish.has(e.o.id)));
+        const keyed=new Set(entries.filter(e=>distinguish.has(e.o.id)||paint.unsafe.has(e)));
+        if (paint.unsafe.size) identityFindings.push({kind:'association/host-style',repair:hostRepair});
         entries.forEach((e,i)=>{for(let j=i+1;j<entries.length;j++) if(hits(e.clearance,entries[j].clearance)) { keyed.add(e);keyed.add(entries[j]); }});
         for (const e of keyed) for (const other of entries) if (!keyed.has(other) && hits(e.badgeBox,other.clearance)) keyed.add(other);
         const findings=[];
@@ -503,18 +669,19 @@
   // exact glyph pixels at a common baseline; don't count the halo or focus
   // underline as part of the name. Capture typography from the attached nodes,
   // not theme defaults. Similar strings/boxes are not paint findings.
-  function labelType(node,direction) {
+  function labelType(node,direction,tabular=false) {
     const s=getComputedStyle(node), size=parseFloat(s.fontSize);
-    if (!Number.isFinite(size) || size<=0 || s.display==='none' || s.visibility!=='visible' || +s.opacity===0 ||
+    if (!Number.isFinite(size) || size<=0 ||
         s.fontFeatureSettings!=='normal' || s.fontVariationSettings!=='normal' ||
         s.textTransform!=='none' || s.writingMode!=='horizontal-tb' || s.fontVariantLigatures!=='normal' ||
-        s.fontVariantCaps!=='normal' || s.fontVariantNumeric!=='normal' || s.fontSizeAdjust!=='none' || s.fontStretch!=='100%') throw new Error('Unsupported label typography');
+        s.fontVariantCaps!=='normal' || s.fontVariantNumeric!=='normal'&&!(tabular&&s.fontVariantNumeric==='tabular-nums') || s.fontSizeAdjust!=='none' || s.fontStretch!=='100%') throw new Error('Unsupported label typography');
     let lang='';
-    for (let n=node;n&&!lang;n=n.parentElement??n.getRootNode().host) lang=n.getAttribute('lang')||'';
+    for (let n=node;n&&!lang;n=parentOf(n)) lang=n.getAttribute('lang')||'';
     return {font:`${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`,size,direction:direction??s.direction,lang,
       letterSpacing:s.letterSpacing==='normal'?'0px':s.letterSpacing,wordSpacing:s.wordSpacing==='normal'?'0px':s.wordSpacing,
       fontKerning:s.fontKerning,textRendering:({geometricprecision:'geometricPrecision',optimizelegibility:'optimizeLegibility',optimizespeed:'optimizeSpeed'})[s.textRendering]??s.textRendering};
   }
+  class InkBudgetError extends Error {}
   function compareLabelInk(passes,names,differentNamesOnly=false,pixelsLeft=2**21) {
     const canvas=make('canvas'), ctx=canvas.getContext('2d',{willReadFrequently:true});
     if (!ctx) throw new Error('No paint context');
@@ -539,7 +706,7 @@
       const left=Math.floor(Math.min(0,-l))-2, right=Math.ceil(Math.max(width,r,1))+2;
       const top=Math.floor(Math.min(-type.size,-t))-2, bottom=Math.ceil(Math.max(1,type.size/2,b))+2;
       const w=right-left,h=bottom-top;
-      if (w>4096 || h>1024 || (pixelsLeft-=2*w*h)<0) throw new Error('Paint budget exceeded');
+      if (w>4096 || h>1024 || (pixelsLeft-=2*w*h)<0) throw new InkBudgetError('Paint budget exceeded');
       if (canvas.width<w || canvas.height<h) {
         canvas.width=Math.max(w,canvas.width);canvas.height=Math.max(h,canvas.height);apply(type);
       }
@@ -612,14 +779,17 @@
     const keyNames=[], keyRows=[], blankNotes=[], ordinals=rows.map((_,i)=>i+1);
     const keyIntro=bars ? make('p') : null, key=bars ? barKey() : null;
     const review=bars ? make('div',null,'vax2-chart-note') : null;
-    if (review) review.hidden=true;
+    if (review) {review.hidden=true;review.setAttribute('role','status');}
     let observation, paintResult, typography, reported;
+    const badges=[], ticks=[], dormant=svg('defs'), textHasInk=textInk(), keyHasInk=textInk(), tableHasInk=textInk();
+    const unavailable={kind:'verification-unavailable',bars:ordinals,
+      message:'Unable to verify the chart association in the current host styles or browser.',repair:hostRepair};
     function barKey() {
       const heading='Bar categories and values', list=make('ol');
       list.setAttribute('role','list');
       for (const [i,r] of rows.entries()) {
         const badge=make('span',i+1,'vax2-bar-badge'); badge.setAttribute('aria-hidden','true');
-        const missing=make('em',' Name has no visible ink in at least one chart or key style.');missing.hidden=true;blankNotes.push(missing);
+        const missing=make('em',' Name has no visible ink in at least one chart or key style.','vax2-name-note');missing.hidden=true;blankNotes.push(missing);
         const name=isolate(names[i]);keyNames.push(name);
         const copy=add(make('span',null,'vax2-bar-copy'),name,missing);
         const amount=make('span',String(r.y),'vax2-bar-amount');
@@ -633,15 +803,12 @@
       return section;
     }
     const y=value=>B-(B-T)*(value-min)/(max-min);
-    function present(useNames,measured,findings) {
-      g.dataset.categoryMode=useNames?'names':'key';
-      observation={view:v.id,measured,mode:useNames?'direct':'keyed',findings,
+    function present(useNames,measured,findings,verified=false) {
+      observation={view:v.id,measured,mode:useNames?'direct':'keyed',findings,association:{verified},
         keyed:useNames?[]:ordinals.map(bar=>({bar,key:String(bar)}))};
       const signature=JSON.stringify(observation);
       if (signature===reported) return;
       reported=signature;
-      keyIntro.textContent=useNames ? 'Match each name beneath a bar to the same category below. List numbers show the bars’ left-to-right order.' :
-        'Match each numbered badge to its category and value below. Bars are numbered left to right.';
       const blanks=new Set(findings.filter(f=>f.kind==='blank').map(f=>f.bars[0]));
       blankNotes.forEach((n,i)=>{ n.hidden=!blanks.has(i+1); });
       const ambiguous=findings.some(f=>f.kind!=='verification-unavailable');
@@ -650,8 +817,8 @@
       if (ambiguous) review.append(make('p','Numbers identify bars and values, not what the categories mean. The author needs to clarify missing or indistinguishable names.'));
       if (preview) for (const f of findings) review.append(make('p',`${f.message} ${f.repair}`));
     }
-    function checkLabels(slot,fontChanged) {
-      let measured=false,fits=false,findings=[];
+    function checkLabels(slot,fontChanged,focus) {
+      let measured=false,fits=false,namesVisible=true,findings=[];
       const repair='Use distinct, visible category names, then preview the chart again in the reader’s font.';
       try {
         const gBox=g.getBoundingClientRect();
@@ -660,11 +827,13 @@
         fits=true;
         for (const focused of [false,true]) {
           [...marks,...keyRows].forEach(m=>m.toggleAttribute('data-focused',focused));
+          const visible=paintWitness();
           const keyPass=keyNames.map(label=>({type:labelType(label)}));
           passes.push(labels.map((label,i)=>{
             // dir=auto on the isolated key name resolves the original paragraph
             // direction without rewriting or stripping any bidi controls.
             const type=labelType(label,keyPass[i].type.direction);
+            namesVisible=visible(label)&&namesVisible;
             const {x,y,width,height}=label.getBBox(), center=+label.getAttribute('x');
             fits &&= type.size>=12 && width>0 && x>=center-slot/2+3 && x+width<=center+slot/2-3 && y>=B+4 && y+height<=h-3;
             return {type,advance:label.getComputedTextLength()};
@@ -679,30 +848,59 @@
         measured=true;
       } catch {
         paintResult=null;
-        findings=[{kind:'verification-unavailable',bars:ordinals,message:'Unable to verify category name paint for this chart in the current browser and font.',repair:'Retry after fonts load or review the names in a supported reader browser and font.'}];
+        findings=[unavailable];
+      } finally {
+        marks.forEach((m,i)=>m.toggleAttribute('data-focused',focus[i]));
+        keyRows.forEach((m,i)=>m.toggleAttribute('data-focused',focus[i]));
       }
-      const useNames=measured&&fits&&!similar&&!findings.length;
-      present(useNames,measured,findings);
+      const useNames=measured&&fits&&!similar&&!findings.length&&namesVisible;
+      g.dataset.categoryMode=useNames?'names':'key';
+      keyIntro.textContent=useNames ? 'Match each name beneath a bar to the same category below. List numbers show the bars’ left-to-right order.' :
+        'Match each numbered badge to its category and value below. Bars are numbered left to right.';
       if (!useNames) labels.forEach((label,i)=>{
-        const X=+label.getAttribute('x'), badge=svg('g',{class:'vax2-bar-badge'});
-        badge.append(svg('rect',{x:X-10,y:B+8,width:20,height:20,rx:4}),
-          svg('text',{x:X,y:B+18,'text-anchor':'middle','dominant-baseline':'central'},i+1));
-        label.replaceWith(badge);parts.set(marks[i],[`sample:${i}`,`Bar ${i+1}`]);
+        label.replaceWith(badges[i]);parts.set(marks[i],[`sample:${i}`,`Bar ${i+1}`]);
       });
+      let visible=false;
+      try {
+        const hasPaint=paintWitness();
+        // A qualified blank already has its ordinal finding. Its zero-width
+        // box is not a second, unavailable measurement.
+        const blankNames=new Set(findings.filter(f=>f.kind==='blank').map(f=>keyNames[f.bars[0]-1]));
+        const html=[...ticks,...textSurfaces(axes),...textSurfaces(key)].filter(n=>!blankNames.has(n));
+        const badgeText=badges.map(b=>b.lastElementChild);
+        visible=html.every(n=>hasPaint(n)) &&
+          marks.every(m=>hasPaint(m.firstElementChild,{mark:m.firstElementChild.matches('line')?'stroke':'fill'})) &&
+          (useNames?labels.every(n=>hasPaint(n)):badges.every(b=>hasPaint(b.lastElementChild,{frame:b.firstElementChild}))) &&
+          (!findings.length ? textHasInk(html,fontChanged) && (useNames||keyHasInk(badgeText,fontChanged,true)) : true);
+      } catch { /* Unavailable evidence is not an author-name defect. */ }
+      if (!visible&&!findings.includes(unavailable)) findings.push(unavailable);
+      if (!visible&&measured&&!findings.some(f=>f.kind==='blank'||f.kind==='collision')) {
+        offerExactValues();
+        if (offered&&exactValues.open) keyIntro.textContent='Read the exact values table below. The drawing or key may be difficult to match in this view.';
+      }
+      const verified=measured&&visible&&!similar&&!findings.length;
+      // Keep unresolved candidates non-rendering and attached for local font
+      // diagnosis. They are not a second channel in the drawing or the AX tree.
+      if (!useNames&&!verified) dormant.append(...labels);
+      present(useNames,measured&&visible,findings,verified);
     }
     let drawn=0,previousAvailable;
-    function layout(available,entities,fontChanged,viewportChanged) {
+    function layout(available,entities,styleChanged,viewportChanged,reveal,fontChanged) {
       if (!available&&!bars) return;
       const w=Math.max(available,floor), R=w-24, width=R-L, slot=width/rows.length;
-      if (drawn!==w || bars && (fontChanged||viewportChanged||available!==previousAvailable)) {
+      const focused=rows.map(r=>entities.has(r.entity));
+      if (drawn!==w || bars && available!==previousAvailable) {
         drawn=w;previousAvailable=available;
         g.setAttribute('viewBox',`0 0 ${w} ${h}`);g.setAttribute('width',w);
         const grid=svg('g'), x=(r,i)=>L+width*(bars?(i+.5)/rows.length:(r.x-rows[0].x)/(rows.at(-1).x-rows[0].x));
+        ticks.length=0;
         for (const val of tickSet) {
-          grid.append(svg('line',{x1:L,y1:y(val),x2:R,y2:y(val),class:val===0?'vax2-base':'vax2-grid'}),svg('text',{x:L-8,y:y(val),class:'vax2-tick','text-anchor':'end','dominant-baseline':'middle'},String(val)));
+          const tick=svg('text',{x:L-8,y:y(val),class:'vax2-tick','text-anchor':'end','dominant-baseline':'middle'},String(val));
+          ticks.push(tick);
+          grid.append(svg('line',{x1:L,y1:y(val),x2:R,y2:y(val),class:val===0?'vax2-base':'vax2-grid'}),tick);
         }
         grid.append(svg('path',{d:`M ${L} ${T} V ${B} H ${R}`,fill:'none',class:'vax2-base'}));
-        g.replaceChildren(grid);
+        dormant.replaceChildren();g.replaceChildren(grid,dormant);
         if (!bars) g.append(role(svg('polyline',{points:points(rows.map((r,i)=>[x(r,i),y(r.y)])),class:'vax2-route'}),'primary'));
         parts.clear();
         const bw=Math.min(65,slot*.63);
@@ -713,12 +911,20 @@
           else mark.append(svg('line',{x1:X,x2:X,y1:B,y2:B+6,class:'vax2-base vax2-x-tick'}),svg('circle',{cx:X,cy:Y,r:5,class:'vax2-point'}));
           const anchor=bars?'middle':i===0?'start':i===rows.length-1?'end':'middle';
           labels[i]=svg('text',{x:X,y:B+23,'text-anchor':anchor,class:bars?'vax2-tick vax2-bar-name':'vax2-tick'},names[i]);
-          if (bars) mark.dataset.bar=i+1;
+          if (bars) {
+            mark.dataset.bar=i+1;
+            badges[i]=add(svg('g',{class:'vax2-bar-badge'}),svg('rect',{x:X-10,y:B+8,width:20,height:20,rx:4}),
+              svg('text',{x:X,y:B+18,'text-anchor':'middle','dominant-baseline':'central'},i+1));
+          }
           mark.append(labels[i]);marks[i]=mark;g.append(mark);parts.set(mark,[`sample:${i}`,names[i]]);
         });
-        if (bars) checkLabels(slot,fontChanged);
+        previousAvailable=available;
       }
-      const focused=rows.map(r=>entities.has(r.entity));
+      if (bars && (!observation||styleChanged||fontChanged||viewportChanged||reveal)) {
+        badges.forEach((b,i)=>{ if(b.isConnected) b.replaceWith(labels[i]); parts.set(marks[i],[`sample:${i}`,names[i]]); });
+        g.dataset.categoryMode='names';
+        checkLabels(slot,fontChanged,focused);
+      }
       marks.forEach((m,i)=>m.toggleAttribute('data-focused',focused[i]));
       keyRows.forEach((m,i)=>m.toggleAttribute('data-focused',focused[i]));
       if (!bars) {
@@ -750,11 +956,41 @@
     tbl.append(body);
     if (bars) { tbl.dir='ltr'; tbl.className='vax2-bar-table'; }
     const axes=add(make('p',null,'vax2-chart-axes'),make('strong','Horizontal: '),`${v.x.label}${unit(v.x.unit)} · `,make('strong','Vertical: '),`${v.y.label}${unit(v.y.unit)}`);
-    const railView=rail('Data chart',g,floor,parts,layout,{watchStyle:bars});
-    if (bars) railView.inspectChart=()=>structuredClone(observation);
+    const exactValues=disclose('Read the exact values',tbl);
+    let offered=false;
+    function offerExactValues() {
+      if (offered||exactValues.open) return;
+      exactValues.open=true;
+      try {
+        // Do not assert that the same host makes an alternative readable.
+        const hasPaint=paintWitness();
+        const text=textSurfaces(exactValues);
+        if (text.every(n=>hasPaint(n))&&tableHasInk(text,true)) { offered=true;return; }
+      } catch { /* Keep the ordinary disclosure available for a later retry. */ }
+      exactValues.open=false;
+    }
+    const sampleStyle=()=>{
+      const current=[...ticks,...textSurfaces(axes),...marks.map(m=>m.firstElementChild),...textSurfaces(key),...textSurfaces(exactValues),
+        ...labels.filter(n=>n.parentElement!==dormant&&n.isConnected),...badges.flatMap(b=>b.isConnected?[...b.children]:[])];
+      const selected=styleSignature(current);
+      if (!badges.some(b=>b.isConnected)) return selected;
+      // Probe the alternate mode under its real selectors without displaying it.
+      const prev=g.dataset.categoryMode, unresolved=dormant.hasChildNodes();
+      g.dataset.categoryMode='names';
+      badges.forEach((b,i)=>b.replaceWith(labels[i]));
+      try { return JSON.stringify([selected,styleSignature(labels)]); }
+      finally {
+        labels.forEach((n,i)=>n.replaceWith(badges[i]));
+        if (unresolved) dormant.append(...labels);
+        g.dataset.categoryMode=prev;
+      }
+    };
+    const railView=rail('Data chart',g,floor,parts,layout,{sampleStyle:bars?sampleStyle:null});
+    if (bars) railView.inspectChart=()=>railView.active() ? structuredClone(observation) : {
+      view:v.id,measured:false,mode:observation?.mode??'keyed',keyed:structuredClone(observation?.keyed??[]),findings:[structuredClone(unavailable)],association:{verified:false}};
     return [make('h4',v.title),axes,bars?make('p','Bar lengths share a zero baseline.'):null,
       ...register(railView),key,review,
-      bars?null:make('p','Points use actual x positions. Lines guide the eye between supplied points.'),bars?null:note,disclose('Read the exact values',tbl)];
+      bars?null:make('p','Points use actual x positions. Lines guide the eye between supplied points.'),bars?null:note,exactValues];
   }
   function photo(v, a, writer) {
     const withheld=writer && ['model-ingestion-deny','model-ingestion-unknown'].includes(a?.withheld) && !Object.hasOwn(a,'base64');
@@ -888,12 +1124,15 @@
         if (!globalThis.VisualAidStoreV2) return {ok:false,code:'missing-store-helper',message:'Load the packaged host store helper before saving.'};
         return globalThis.VisualAidStoreV2.writeStored(store,key,expectedToken,snapshot());
       },
-      inspect:()=>({phase:spec.phase,revision:spec.revision,stateKey:spec.stateKey,stage:state.stage,
+      inspect:()=>{
+        rails.forEach(r=>r.update(focusedEntities,false));
+        return {phase:spec.phase,revision:spec.revision,stateKey:spec.stateKey,stage:state.stage,
         scrollViews:[...root.querySelectorAll('.vax2-rail')].map(n=>({view:n.closest('figure').dataset.view,width:n.clientWidth,contentWidth:n.hasAttribute('data-scene-fallback')?n.clientWidth:n.scrollWidth})),
         media:[...root.querySelectorAll('[data-decoding]')].map(n=>({view:n.closest('figure').dataset.view,status:n.dataset.decoding})),
         labels:rails.filter(r=>r.inspect).map(r=>r.inspect()),
         charts:rails.filter(r=>r.inspectChart).map(r=>r.inspectChart()),
-        note:'Browser observations only; inspect pixels, semantic fit and correspondence separately.'}),
+        note:'Bounded browser observations only; review rendered placement, correspondence and assistive technology separately.'};
+      },
       destroy(){disposed=true;stopObserving.forEach(stop=>stop());root.remove();}
     });
   }

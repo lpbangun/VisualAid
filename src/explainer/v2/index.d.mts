@@ -111,9 +111,13 @@ export function readStored<T>(store:Pick<Store<T>,'read'>,key:string):Promise<{o
 export function writeStored<T>(store:Store<T>, key:string,expectedToken:string|null,value:T):Promise<{ok:true;record:Stored<T>}|Failure>;
 export type State = {version:2;stateKey:string;stage:string|null;opened:('hint'|'example'|'detail')[];reflection:string};
 export type ExplainerEvent = {version:2;kind:'stage'|'follow-up';revision:string;stage:string|null};
+/** Bounded browser evidence for the selected view, not a compositor or semantic check. */
+export type AssociationObservation = {verified:boolean};
 export type SceneLabelObservation = {view:string;measured:boolean;mode:'direct'|'keyed'|'text'|'unmeasured';
-  findings:{kind:string;object?:string;with?:string}[];keyed:{object:string;entity:string;key:string}[]};
+  association:AssociationObservation;
+  findings:{kind:string;object?:string;with?:string;repair?:string}[];keyed:{object:string;entity:string;key:string}[]};
 export type ChartIdentityObservation = {view:string;measured:boolean;mode:'direct'|'keyed';
+  association:AssociationObservation;
   findings:{kind:'blank'|'collision'|'verification-unavailable';bars:number[];message:string;repair:string}[];
   keyed:{bar:number;key:string}[]};
 export interface Handle {

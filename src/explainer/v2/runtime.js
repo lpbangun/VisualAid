@@ -7,6 +7,9 @@
   const svg = (tag,attrs={},text) => { const n=document.createElementNS(NS,tag); for (const [k,v] of Object.entries(attrs)) n.setAttribute(k,String(v)); if (text!=null) n.textContent=text; return n; };
   const disclose = (title, body) => add(make('details'),make('summary',title),body);
   const unit = u => !u || u === '1' ? '' : ` (${u})`;
+  const isolate = text => { const n=make('bdi',text); n.dir='auto'; return n; };
+  // Only a mode-selection heuristic, never a replacement for the author's name.
+  const categoryFingerprint = name => name.normalize('NFKC').replace(/[\s\p{Default_Ignorable_Code_Point}]/gu,'').normalize('NFKC').toLowerCase();
   const scopes = ['hint','example','detail'];
   const supportNames = {hint:'A hint',example:'An example',detail:'Go deeper'};
   const dataProp = (v,k) => {
@@ -70,22 +73,23 @@
         const side=make('p'), name=i?'Right':'Left'; side.dataset.side=name.toLowerCase();
         side.append(make('strong',`${name}: ${focused.length?'in focus — ':''}`));
         [...items].forEach(([id,text],j)=>{
-          const part=make('span',text); part.dataset.part=id;
+          const part=isolate(text); part.dataset.part=id;
           if (j) side.append('; ');
           side.append(part);
         });
         cue.append(side);
       });
     }
-    const update=(entities,reveal)=>{ layout?.(n.clientWidth,entities); sync(reveal); };
+    const update=(entities,reveal,fontChanged)=>{ layout?.(n.clientWidth,entities,fontChanged); sync(reveal); };
     const onScroll=()=>{ if (!frame) frame=requestAnimationFrame(()=>{frame=0;sync();}); };
     n.addEventListener('scroll',onScroll,{passive:true});
     return {nodes:[cue,n],update,
       observe(entities){
         const resize=()=>update(entities(),false);
         const observer=new ResizeObserver(resize); observer.observe(n); observer.observe(image);
-        document.fonts?.addEventListener('loadingdone',resize);
-        return ()=>{observer.disconnect();document.fonts?.removeEventListener('loadingdone',resize);n.removeEventListener('scroll',onScroll);cancelAnimationFrame(frame);};
+        const fonts=()=>update(entities(),false,true);
+        document.fonts?.addEventListener('loadingdone',fonts);
+        return ()=>{observer.disconnect();document.fonts?.removeEventListener('loadingdone',fonts);n.removeEventListener('scroll',onScroll);cancelAnimationFrame(frame);};
       }};
   }
   function scene(view,register) {
@@ -160,15 +164,34 @@
     const tickSet=new Set([min,max,min<0&&max>0 ? 0 : Number(((min+max)/2).toFixed(7))]);
     const L=Math.max(40,16+Math.max(...[...tickSet].map(n=>String(n).length))*9);
     const floor=Math.max(240,L+24+(bars?rows.length*24:85)), g=canvas(floor,h);
-    const note=make('p',null,'vax2-chart-note'), parts=new Map(), marks=[], labels=[], rowNames=[];
+    const note=make('p',null,'vax2-chart-note'), parts=new Map(), marks=[], labels=[];
     note.hidden=true;
     const names=rows.map(r=>bars?r.object.label:String(r.x));
+    const fingerprints=bars ? names.map(categoryFingerprint) : [];
+    const similar=fingerprints.includes('') || new Set(fingerprints).size!==fingerprints.length;
+    const keyIntro=bars ? make('p') : null, key=bars ? barKey() : null;
+    function barKey() {
+      const heading='Bar categories and values', list=make('ol');
+      list.setAttribute('role','list');
+      for (const [i,r] of rows.entries()) {
+        const badge=make('span',i+1,'vax2-bar-badge'); badge.setAttribute('aria-hidden','true');
+        const copy=add(make('span',null,'vax2-bar-copy'),isolate(names[i]),fingerprints[i] ? null : make('em','No visible category text'));
+        const amount=make('span',String(r.y),'vax2-bar-amount');
+        if (unit(v.y.unit)) amount.append(' ',isolate(v.y.unit));
+        const value=add(make('span','Value: ','vax2-bar-value'),amount);
+        const row=tag(add(make('li'),make('span',`Bar ${i+1}: `,'vax2-sr-only'),badge,add(make('span',null,'vax2-bar-entry'),copy,value)),'entity',r.entity);
+        row.dataset.bar=i+1; list.append(row);
+      }
+      const section=add(make('section',null,'vax2-bar-key'),make('h4',heading),keyIntro,list);
+      section.setAttribute('aria-label',heading); section.dir='ltr'; section.tabIndex=0;
+      return section;
+    }
     const y=value=>B-(B-T)*(value-min)/(max-min);
     let drawn=0;
-    function layout(available,entities) {
+    function layout(available,entities,fontChanged) {
       if (!available) return;
       const w=Math.max(available,floor), R=w-24, width=R-L, slot=width/rows.length;
-      if (drawn!==w) {
+      if (drawn!==w || bars && fontChanged) {
         drawn=w;
         g.setAttribute('viewBox',`0 0 ${w} ${h}`);g.setAttribute('width',w);
         const grid=svg('g'), x=(r,i)=>L+width*(bars?(i+.5)/rows.length:(r.x-rows[0].x)/(rows.at(-1).x-rows[0].x));
@@ -186,22 +209,35 @@
           else if (bars) mark.append(svg('line',{x1:X-bw/2,x2:X+bw/2,y1:Y,y2:Y,class:'vax2-route'}));
           else mark.append(svg('line',{x1:X,x2:X,y1:B,y2:B+6,class:'vax2-base vax2-x-tick'}),svg('circle',{cx:X,cy:Y,r:5,class:'vax2-point'}));
           const anchor=bars?'middle':i===0?'start':i===rows.length-1?'end':'middle';
-          labels[i]=svg('text',{x:X,y:B+23,'text-anchor':anchor,class:'vax2-tick'},names[i]);
+          labels[i]=svg('text',{x:X,y:B+23,'text-anchor':anchor,class:bars?'vax2-tick vax2-bar-name':'vax2-tick'},names[i]);
+          if (bars) mark.dataset.bar=i+1;
           mark.append(labels[i]);marks[i]=mark;g.append(mark);parts.set(mark,[`sample:${i}`,names[i]]);
         });
+        if (bars) {
+          const fits=()=>labels.every(label=>{
+            const {x,y,width,height}=label.getBBox(), center=Number(label.getAttribute('x'));
+            return width>0 && x>=center-slot/2+3 && x+width<=center+slot/2-3 && y>=B+4 && y+height<=h-3;
+          });
+          // Measure both styles once per width/font change. A stage must never change a bar's identifier.
+          let useNames=!similar && fits();
+          if (useNames) {
+            marks.forEach(m=>m.setAttribute('data-focused',''));
+            useNames=fits();
+          }
+          g.dataset.categoryMode=useNames?'names':'key';
+          keyIntro.textContent=useNames ? 'Match each name beneath a bar to the same category below. List numbers show the bars’ left-to-right order.' :
+            'Match each numbered badge to its category and value below. Bars are numbered left to right.';
+          if (!useNames) labels.forEach((label,i)=>{
+            const X=x(rows[i],i), badge=svg('g',{class:'vax2-bar-badge'});
+            badge.append(svg('rect',{x:X-10,y:B+8,width:20,height:20,rx:4}),
+              svg('text',{x:X,y:B+18,'text-anchor':'middle','dominant-baseline':'central'},i+1));
+            label.replaceWith(badge);parts.set(marks[i],[`sample:${i}`,`Bar ${i+1}`]);
+          });
+        }
       }
       const focused=rows.map(r=>entities.has(r.entity));
       marks.forEach((m,i)=>m.toggleAttribute('data-focused',focused[i]));
-      if (bars) {
-        const key=[];
-        labels.forEach((label,i)=>{
-          label.textContent=names[i];
-          const numbered=label.getBBox().width>slot-6;
-          if (numbered) {label.textContent=String(i+1);key.push(`${i+1} ${names[i]}`);}
-          rowNames[i].data=numbered?`${i+1}. ${names[i]}`:names[i];
-        });
-        note.textContent=key.length?`Category key: ${key.join('; ')}.`:'';
-      } else {
+      if (!bars) {
         const accepted=[], order=new Set([...rows.keys()].filter(i=>focused[i]).concat(0,rows.length-1,[...rows.keys()]));
         // Measure the actual attached font (including focus weight). Labels never move off
         // their sample x; conflicting labels are omitted, not rounded or replaced with ticks.
@@ -214,19 +250,25 @@
         }
         const omitted=rows.length-accepted.length;
         note.textContent=omitted?`${omitted} of ${rows.length} sample times are not labelled to avoid overlap. Use “Read the exact values” for every sample.`:'';
+        note.hidden=!note.textContent;
       }
-      note.hidden=!note.textContent;
     }
-    const tbl=make('table'); tbl.append(make('caption',`${v.title} · exact supplied values`),add(make('thead'),add(make('tr'),...[[v.x.label,v.x.unit],...(rows.some(r=>!bars&&r.object)?[['Linked part',undefined]]:[]),[v.y.label,v.y.unit]].map(([s,u])=>{const n=make('th',s+(u?unit(u):''));n.scope='col';return n;}))));
-    const body=make('tbody'), named=rows.some(r=>!bars&&r.object);
+    const tbl=make('table'), named=rows.some(r=>!bars&&r.object);
+    const columns=[...(bars?['Bar']:[]),v.x.label+unit(v.x.unit),...(named?['Linked part']:[]),v.y.label+unit(v.y.unit)];
+    tbl.append(make('caption',`${v.title} · exact supplied values`),add(make('thead'),add(make('tr'),...columns.map(s=>{const n=make('th',s);n.scope='col';return n;}))));
+    const body=make('tbody');
     rows.forEach((r,i)=>{
-      const name=make('th',names[i]); name.scope='row';rowNames[i]=name.firstChild;
-      body.append(tag(add(make('tr'),name,named?make('td',r.object?.label ?? '—'):null,make('td',String(r.y))),'entity',r.entity));
+      const name=bars ? add(make('th'),isolate(names[i])) : make('th',names[i]); name.scope='row';
+      const ordinal=bars ? add(make('td'),isolate(i+1)) : null;
+      if (ordinal) ordinal.className='vax2-bar-ordinal';
+      body.append(tag(add(make('tr'),ordinal,name,named?make('td',r.object?.label ?? '—'):null,make('td',String(r.y))),'entity',r.entity));
     });
     tbl.append(body);
+    if (bars) { tbl.dir='ltr'; tbl.className='vax2-bar-table'; }
     const axes=add(make('p',null,'vax2-chart-axes'),make('strong','Horizontal: '),`${v.x.label}${unit(v.x.unit)} · `,make('strong','Vertical: '),`${v.y.label}${unit(v.y.unit)}`);
-    return [make('h4',v.title),axes,...register(rail('Data chart',g,floor,parts,layout)),
-      make('p',bars?'Bar lengths share a zero baseline.':'Points use actual x positions. Lines guide the eye between supplied points.'),note,disclose('Read the exact values',tbl)];
+    return [make('h4',v.title),axes,bars?make('p','Bar lengths share a zero baseline.'):null,
+      ...register(rail('Data chart',g,floor,parts,layout)),key,
+      bars?null:make('p','Points use actual x positions. Lines guide the eye between supplied points.'),bars?null:note,disclose('Read the exact values',tbl)];
   }
   function photo(v, a, writer) {
     const withheld=writer && ['model-ingestion-deny','model-ingestion-unknown'].includes(a?.withheld) && !Object.hasOwn(a,'base64');
@@ -349,7 +391,7 @@
         root.querySelectorAll('[data-entity], [data-relation]').forEach(n=>{
           const on=focusedEntities.has(n.dataset.entity)||relations.has(n.dataset.relation);
           n.toggleAttribute('data-focused',on);
-          const cell=n.matches('li') ? n : n.matches('tr') ? n.querySelector('th') : null;
+          const cell=n.matches('li') ? n : n.matches('tr') ? n.querySelector('.vax2-bar-ordinal, th') : null;
           if (cell) {
             cell.querySelector('.vax2-focus-text')?.remove();
             if (on) cell.prepend(make('span','In focus: ','vax2-focus-text'));

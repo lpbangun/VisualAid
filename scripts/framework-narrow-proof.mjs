@@ -34,8 +34,8 @@ const measure=page=>page.locator('.vax2-rail').evaluateAll(rails=>rails.map(rail
   const host=rail.closest('figure'), g=rail.querySelector('svg'), box=rail.getBoundingClientRect();
   const left=box.left+rail.clientLeft, right=left+rail.clientWidth;
   const key=n=>n.dataset.entity ?? n.dataset.relation ?? n.dataset.sample;
-  const names=new Map([...host.querySelectorAll('li[data-entity],li[data-relation]')].map(n=>[key(n),n.querySelector('strong').textContent]));
-  [...host.querySelectorAll('tbody tr')].forEach((n,i)=>names.set(key(n)??String(i),n.querySelector('th').lastChild.textContent.replace(/^\d+\. /,'')));
+  const names=new Map([...host.querySelectorAll(':is(li[data-entity],li[data-relation]) > strong')].map(n=>[key(n.parentElement),n.textContent]));
+  [...host.querySelectorAll('tbody tr')].forEach((n,i)=>names.set(key(n)??String(i),g.dataset.categoryMode==='key' ? `Bar ${i+1}` : n.querySelector('th').lastChild.textContent));
   const parts=[...g.querySelectorAll('[data-entity],[data-relation],[data-sample]')];
   const focused=parts.filter(n=>n.hasAttribute('data-focused'));
   const relevant=focused.length ? focused : parts;

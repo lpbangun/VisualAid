@@ -30,5 +30,6 @@ node scripts/explainer-numeric-browser-proof.mjs "$proof/explainer-numeric"
 node scripts/framework-browser-proof.mjs "$proof/framework"
 node scripts/framework-narrow-proof.mjs "$proof/framework-narrow"
 node scripts/framework-scene-edges-proof.mjs "$proof/framework-scene-edges"
+node scripts/framework-bar-categories-proof.mjs "$proof/framework-bar-categories"
 printf '%s\n' 'export * as v1 from "@visualaid/core/explainer";' 'export * as v2 from "@visualaid/core/explainer/v2";' > .visualaid-build/host/boundary-public.mjs
 VISUALAID_TEST_PACKAGED=1 node scripts/explainer-boundary-browser-proof.mjs "$proof/explainer-boundaries"

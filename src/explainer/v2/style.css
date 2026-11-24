@@ -23,6 +23,20 @@
 .vax2 .vax2-rail-cue, .vax2 .vax2-chart-note { color: var(--vax2-ink); font-size: .875rem; padding: .45rem .65rem; border-inline-start: 2px solid var(--vax2-neutral); }
 .vax2 .vax2-rail-cue p + p { margin-top: .2rem; }
 .vax2 .vax2-chart-axes { font-size: .875rem; }
+.vax2 .vax2-bar-key { min-width: 0; padding: .6rem .65rem; border-inline-start: 2px solid var(--vax2-neutral); }
+.vax2 .vax2-bar-key > p { font-size: .875rem; }
+.vax2 .vax2-bar-key ol { list-style: none; padding: 0; }
+.vax2 .vax2-bar-key li { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: start; gap: .55rem; }
+.vax2 .vax2-bar-entry { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem .85rem; }
+.vax2 .vax2-bar-copy { flex: 1 1 auto; min-width: 0; max-width: 100%; }
+.vax2 :is(.vax2-bar-copy,.vax2-bar-table) bdi { white-space: pre-wrap; }
+.vax2 .vax2-bar-value { font-variant-numeric: tabular-nums; }
+.vax2 .vax2-bar-badge { font: 700 12px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.vax2 span.vax2-bar-badge { display: grid; place-items: center; min-width: 20px; min-height: 20px; border: 1px solid currentColor; border-radius: 4px; }
+.vax2 svg .vax2-bar-badge rect { fill: var(--vax2-paper); stroke: var(--vax2-ink); }
+.vax2 svg .vax2-bar-badge text { fill: var(--vax2-ink); }
+.vax2 svg [data-focused] .vax2-bar-badge rect { stroke-width: 2px; }
+.vax2 svg .vax2-bar-name { unicode-bidi: plaintext; white-space: pre; }
 .vax2 .vax2-photo { display: block; width: min(100%, 36rem); height: auto; background: #171821; overflow: hidden; }
 .vax2 .vax2-photo[hidden] { display: none; }
 .vax2 .vax2-photo[data-decoding=withheld] { background: #e9edf1; outline: 1px dashed #46526b; outline-offset: -1px; }
@@ -44,7 +58,7 @@
 .vax2 svg [data-focused] :is(.vax2-point,.vax2-bar) { stroke: var(--vax2-paper); stroke-width: 3; filter: drop-shadow(0 0 1.25px var(--vax2-ink)); }
 .vax2 svg [data-focused].vax2-pin circle:last-of-type { stroke-width: 13; }
 .vax2 li[data-focused], .vax2 tr[data-focused] th { text-decoration: underline; text-decoration-thickness: .13em; }
-.vax2 .vax2-focus-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vax2 :is(.vax2-focus-text,.vax2-sr-only) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .vax2 ul,.vax2 ol { padding-inline-start: 1.35rem; margin-block: .45rem; }
 .vax2 li + li { margin-top: .32rem; }
 .vax2 summary { cursor: pointer; font-weight: 650; min-height: 2.5rem; padding-block: .45rem; }
@@ -61,5 +75,7 @@
   .vax2 svg [data-role] { --mark: CanvasText; }
   .vax2 :is(.vax2-label,.vax2-tick) { fill: CanvasText; stroke: Canvas; }
   .vax2 .vax2-object { fill: Canvas; }
+  .vax2 svg .vax2-bar-badge rect { fill: Canvas; stroke: CanvasText; }
+  .vax2 svg .vax2-bar-badge text { fill: CanvasText; }
   .vax2 svg [data-focused] :is(.vax2-point,.vax2-bar) { stroke: Canvas; filter: drop-shadow(0 0 1.25px CanvasText); }
 }

@@ -113,10 +113,13 @@ export type State = {version:2;stateKey:string;stage:string|null;opened:('hint'|
 export type ExplainerEvent = {version:2;kind:'stage'|'follow-up';revision:string;stage:string|null};
 export type SceneLabelObservation = {view:string;measured:boolean;mode:'direct'|'keyed'|'text'|'unmeasured';
   findings:{kind:string;object?:string;with?:string}[];keyed:{object:string;entity:string;key:string}[]};
+export type ChartIdentityObservation = {view:string;measured:boolean;mode:'direct'|'keyed';
+  findings:{kind:'blank'|'collision'|'verification-unavailable';bars:number[];message:string;repair:string}[];
+  keyed:{bar:number;key:string}[]};
 export interface Handle {
   snapshot():State;
   save(store:Store<State>,key:string,expectedToken:string|null):ReturnType<typeof writeStored<State>>;
-  inspect():{phase:string;revision:string;stateKey:string;stage:string|null;scrollViews:{view:string;width:number;contentWidth:number}[];media:{view:string;status:string}[];labels:SceneLabelObservation[];note:string};
+  inspect():{phase:string;revision:string;stateKey:string;stage:string|null;scrollViews:{view:string;width:number;contentWidth:number}[];media:{view:string;status:string}[];labels:SceneLabelObservation[];charts:ChartIdentityObservation[];note:string};
   destroy():void;
 }
 declare global {

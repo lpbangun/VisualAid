@@ -34,7 +34,7 @@
   const tag = (node,k,id) => { if (id) node.setAttribute(`data-${k}`,id); return node; };
   function canvas(w,h) { return svg('svg',{viewBox:`0 0 ${w} ${h}`,width:w,height:h,'aria-hidden':'true',focusable:'false'}); }
   let cueId=0;
-  function rail(label,image,minWidth,parts,layout,{probes=[],fallback=null}={}) {
+  function rail(label,image,minWidth,parts,layout,{probes=[],fallback=null,watchStyle=false}={}) {
     const n=add(make('div',null,'vax2-rail'),image,fallback), cue=make('div',null,'vax2-rail-cue');
     image.style.setProperty('--vax2-drawing',`${minWidth}px`);
     n.setAttribute('role','region'); n.setAttribute('aria-label',label); n.dir='ltr'; n.tabIndex=0;
@@ -82,7 +82,7 @@
         cue.append(side);
       });
     }
-    const update=(entities,reveal,fontChanged)=>{ layout?.(n.clientWidth,entities,fontChanged); sync(reveal); };
+    const update=(entities,reveal,fontChanged,viewportChanged)=>{ layout?.(n.clientWidth,entities,fontChanged,viewportChanged); sync(reveal); };
     const onScroll=()=>{ if (!frame) frame=requestAnimationFrame(()=>{frame=0;sync();}); };
     n.addEventListener('scroll',onScroll,{passive:true});
     return {nodes:[cue,n],update,
@@ -91,18 +91,34 @@
         const fonts=()=>update(entities(),false,true);
         // Scene writes (viewBox and switching display modes) can resize the rail. Batch
         // observer-driven work outside RO delivery; stable measurement nodes never flip weights.
-        const resize=fallback ? ()=>{
-          if (!pending) pending=requestAnimationFrame(()=>{pending=0;fonts();});
-        } : ()=>update(entities(),false);
+        const queue=fn=>{ if (!pending) pending=requestAnimationFrame(()=>{pending=0;fn();}); };
+        const resize=fallback ? ()=>queue(fonts) : watchStyle ? ()=>queue(()=>update(entities(),false)) : ()=>update(entities(),false);
         const observer=typeof ResizeObserver==='function' ? new ResizeObserver(resize) : null;
         for (const el of [n,image,...probes]) observer?.observe(el);
-        // Inheritance can change the position/visibility of text without resizing its box.
-        const attributes=fallback && typeof MutationObserver==='function' ? new MutationObserver(fonts) : null;
-        for (let el=n;el;el=el.parentElement ?? el.getRootNode().host) attributes?.observe(el,{attributes:true,attributeFilter:['class','style','dir','hidden']});
+        // Inherited typography can change without resizing the drawing.
+        const attributes=(fallback || watchStyle) && typeof MutationObserver==='function' ? new MutationObserver(fonts) : null;
+        for (let el=n;el;el=el.parentElement ?? el.getRootNode().host) attributes?.observe(el,{attributes:true,attributeFilter:['class','style','dir','hidden','lang']});
+        const windowResize=()=>queue(()=>update(entities(),false,false,true));
+        // Head stylesheet changes can change ink without changing any box.
+        const sheet=node=>node?.matches?.('style,link[rel~="stylesheet"]');
+        const styles=watchStyle && typeof MutationObserver==='function' ? new MutationObserver(records=>{
+          if (records.some(r=>sheet(r.target.nodeType===1?r.target:r.target.parentElement) ||
+              [...r.addedNodes,...r.removedNodes].some(sheet))) fonts();
+        }) : null;
+        if (watchStyle) {
+          window.addEventListener('resize',windowResize);
+          document.head?.addEventListener('load',sheetLoad,true);
+          if (document.head) styles?.observe(document.head,{subtree:true,childList:true,characterData:true,attributes:true});
+        }
+        function sheetLoad(e) { if (sheet(e.target)) fonts(); }
         document.fonts?.addEventListener('loadingdone',fonts);
-        if (fallback) document.fonts?.addEventListener('loadingerror',fonts);
-        return ()=>{observer?.disconnect();attributes?.disconnect();document.fonts?.removeEventListener('loadingdone',fonts);
-          if (fallback) document.fonts?.removeEventListener('loadingerror',fonts);
+        if (fallback || watchStyle) document.fonts?.addEventListener('loadingerror',fonts);
+        return ()=>{observer?.disconnect();attributes?.disconnect();styles?.disconnect();document.fonts?.removeEventListener('loadingdone',fonts);
+          if (fallback || watchStyle) document.fonts?.removeEventListener('loadingerror',fonts);
+          if (watchStyle) {
+            window.removeEventListener('resize',windowResize);
+            document.head?.removeEventListener('load',sheetLoad,true);
+          }
           n.removeEventListener('scroll',onScroll);cancelAnimationFrame(frame);cancelAnimationFrame(pending);};
       }};
   }
@@ -318,7 +334,103 @@
     }
     return [...register(railView),key,alternative,note,disclose('Read the parts and relationships',words)];
   }
-  function chart(v,register) {
+  // Ink evidence is local, ephemeral and separate from the SVG fit test. Compare
+  // exact glyph pixels at a common baseline; don't count the halo or focus
+  // underline as part of the name. Capture typography from the attached nodes,
+  // not theme defaults. Similar strings/boxes are not paint findings.
+  function labelType(node,direction) {
+    const s=getComputedStyle(node), size=parseFloat(s.fontSize);
+    if (!Number.isFinite(size) || size<=0 || s.display==='none' || s.visibility!=='visible' || +s.opacity===0 ||
+        s.fontFeatureSettings!=='normal' || s.fontVariationSettings!=='normal' ||
+        s.textTransform!=='none' || s.writingMode!=='horizontal-tb' || s.fontVariantLigatures!=='normal' ||
+        s.fontVariantCaps!=='normal' || s.fontVariantNumeric!=='normal' || s.fontSizeAdjust!=='none' || s.fontStretch!=='100%') throw new Error('Unsupported label typography');
+    let lang='';
+    for (let n=node;n&&!lang;n=n.parentElement??n.getRootNode().host) lang=n.getAttribute('lang')||'';
+    return {font:`${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`,size,direction:direction??s.direction,lang,
+      letterSpacing:s.letterSpacing==='normal'?'0px':s.letterSpacing,wordSpacing:s.wordSpacing==='normal'?'0px':s.wordSpacing,
+      fontKerning:s.fontKerning,textRendering:s.textRendering};
+  }
+  function compareLabelInk(passes,names) {
+    const canvas=make('canvas'), ctx=canvas.getContext('2d',{willReadFrequently:true});
+    if (!ctx) throw new Error('No paint context');
+    // Budget readback, not rows. Large/custom glyphs or fonts that cannot be
+    // verified within this budget still get a complete, untruncated key.
+    let pixelsLeft=2**21;
+    const qualified=new Set(), cache=new Map(), blanks=new Set(), pairs=new Map();
+    const equal=(a,b)=>a.length===b.length&&a.every((byte,i)=>byte===b[i]);
+    const apply=({font,direction,lang,letterSpacing,wordSpacing,fontKerning,textRendering})=>{
+      ctx.font='1px monospace'; ctx.font=font;
+      if (ctx.font==='1px monospace' && font!=='normal 400 1px monospace') throw new Error('Font not applied');
+      ctx.direction=direction;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+      for (const [k,value,fallback] of [['lang',lang,''],['letterSpacing',letterSpacing,'0px'],['wordSpacing',wordSpacing,'0px'],['fontKerning',fontKerning,'auto'],['textRendering',textRendering,'auto']]) {
+        if (k in ctx) ctx[k]=value || 'inherit';
+        else if (k!=='lang' && value!==fallback) throw new Error('Incomplete canvas typography');
+      }
+    };
+    function paint(name,type) {
+      apply(type);
+      const m=ctx.measureText(name);
+      const {width,actualBoundingBoxLeft:l,actualBoundingBoxRight:r,actualBoundingBoxAscent:t,actualBoundingBoxDescent:b}=m;
+      if (![width,l,r,t,b].every(Number.isFinite)) throw new Error('No ink bounds');
+      const left=Math.floor(Math.min(0,-l))-2, right=Math.ceil(Math.max(width,r,1))+2;
+      const top=Math.floor(Math.min(-type.size,-t))-2, bottom=Math.ceil(Math.max(1,type.size/2,b))+2;
+      const w=right-left,h=bottom-top;
+      if (w>4096 || h>1024 || (pixelsLeft-=2*w*h)<0) throw new Error('Paint budget exceeded');
+      if (canvas.width<w || canvas.height<h) {
+        canvas.width=Math.max(w,canvas.width);canvas.height=Math.max(h,canvas.height);apply(type);
+      }
+      const read=()=>{
+        ctx.clearRect(0,0,w,h);
+        ctx.fillText(name,-left,-top);
+        const d=ctx.getImageData(0,0,w,h).data;
+        if (d.length!==w*h*4) throw new Error('Incomplete readback');
+        return d;
+      };
+      const first=read(), second=read();
+      if (!equal(first,second)) throw new Error('Unstable readback');
+      let x0=w,x1=0,y0=h,y1=0;
+      for (let i=3;i<first.length;i+=4) if (first[i]) {
+        const x=(i>>2)%w,y=Math.floor((i>>2)/w);
+        x0=Math.min(x0,x);x1=Math.max(x1,x+1);y0=Math.min(y0,y);y1=Math.max(y1,y+1);
+      }
+      const ink=x1>0;
+      // Catch clipped paint, fabricated transparent glyphs and readback with
+      // noise outside the measured ink. Allow a pixel for antialias rounding.
+      if (ink ? x0===0||y0===0||x1===w||y1===h||x0+left<-l-1||x1+left>r+1||y0+top<-t-1||y1+top>b+1 : r+l>0&&t+b>0) throw new Error('Readback disagrees with ink bounds');
+      const bytes=new Uint8Array(ink?(x1-x0)*(y1-y0)*4:0);
+      let hash=2166136261;
+      for (let y=y0,k=0;y<y1;y++) {
+        const row=first.subarray((y*w+x0)*4,(y*w+x1)*4);bytes.set(row,k);k+=row.length;
+        for (const v of row) hash=Math.imul(hash^v,16777619);
+      }
+      // Keep paint placement relative to the common baseline, not the canvas pad.
+      return {key:`${x0+left}/${y0+top}/${x1-x0}/${y1-y0}/${hash}`,bytes,width};
+    }
+    for (const pass of passes) {
+      const seen=new Map();
+      pass.forEach(({type,advance},i)=>{
+        const id=JSON.stringify(type);
+        if (!qualified.has(id)) {
+          const a=paint('A',type), b=paint('B',type), empty=paint('',type);
+          if (!a.bytes.length || !b.bytes.length || empty.bytes.length || a.key===b.key&&equal(a.bytes,b.bytes)) throw new Error('Paint controls failed');
+          qualified.add(id);
+        }
+        const cacheKey=JSON.stringify([id,names[i]]);
+        if (!cache.has(cacheKey)) cache.set(cacheKey,paint(names[i],type));
+        const p=cache.get(cacheKey);
+        // Canvas has no SVG plaintext bidi mode. Use the DOM's resolved base
+        // direction and cross-check shaping against the attached SVG advance.
+        // CSS/user-unit and per-glyph rounding can differ by fractions of a px.
+        if (advance!==undefined && (!Number.isFinite(advance) || Math.abs(advance-p.width)>1)) throw new Error('SVG and canvas advances disagree');
+        if (!p.bytes.length) { blanks.add(i+1);return; }
+        const bucket=seen.get(p.key)??[];
+        for (const [j,q] of bucket) if (equal(p.bytes,q.bytes)) pairs.set(`${j}:${i+1}`,[j,i+1]);
+        bucket.push([i+1,p]);seen.set(p.key,bucket);
+      });
+    }
+    return {blanks:[...blanks].sort((a,b)=>a-b),pairs:[...pairs.values()].sort(([a,b],[c,d])=>a-c||b-d)};
+  }
+  function chart(v,register,preview) {
     if (v.withheld) return [make('p','Chart data withheld from writer preview. A human reviewer can inspect the original axes and values.','vax2-withheld')];
     const rows=v.rows, bars=v.encoding==='bars', h=247, T=16, B=206;
     let min=Math.min(...rows.map(r=>r.y)), max=Math.max(...rows.map(r=>r.y));
@@ -332,30 +444,93 @@
     const names=rows.map(r=>bars?r.object.label:String(r.x));
     const fingerprints=bars ? names.map(categoryFingerprint) : [];
     const similar=fingerprints.includes('') || new Set(fingerprints).size!==fingerprints.length;
+    const keyNames=[], keyRows=[], blankNotes=[], ordinals=rows.map((_,i)=>i+1);
     const keyIntro=bars ? make('p') : null, key=bars ? barKey() : null;
+    const review=bars ? make('div',null,'vax2-chart-note') : null;
+    if (review) review.hidden=true;
+    let observation, paintResult, typography, reported;
     function barKey() {
       const heading='Bar categories and values', list=make('ol');
       list.setAttribute('role','list');
       for (const [i,r] of rows.entries()) {
         const badge=make('span',i+1,'vax2-bar-badge'); badge.setAttribute('aria-hidden','true');
-        const copy=add(make('span',null,'vax2-bar-copy'),isolate(names[i]),fingerprints[i] ? null : make('em','No visible category text'));
+        const missing=make('em',' Name has no visible ink in at least one chart or key style.');missing.hidden=true;blankNotes.push(missing);
+        const name=isolate(names[i]);keyNames.push(name);
+        const copy=add(make('span',null,'vax2-bar-copy'),name,missing);
         const amount=make('span',String(r.y),'vax2-bar-amount');
         if (unit(v.y.unit)) amount.append(' ',isolate(v.y.unit));
         const value=add(make('span','Value: ','vax2-bar-value'),amount);
         const row=tag(add(make('li'),make('span',`Bar ${i+1}: `,'vax2-sr-only'),badge,add(make('span',null,'vax2-bar-entry'),copy,value)),'entity',r.entity);
-        row.dataset.bar=i+1; list.append(row);
+        row.dataset.bar=i+1; list.append(row);keyRows.push(row);
       }
       const section=add(make('section',null,'vax2-bar-key'),make('h4',heading),keyIntro,list);
       section.setAttribute('aria-label',heading); section.dir='ltr'; section.tabIndex=0;
       return section;
     }
     const y=value=>B-(B-T)*(value-min)/(max-min);
-    let drawn=0;
-    function layout(available,entities,fontChanged) {
-      if (!available) return;
+    function present(useNames,measured,findings) {
+      g.dataset.categoryMode=useNames?'names':'key';
+      observation={view:v.id,measured,mode:useNames?'direct':'keyed',findings,
+        keyed:useNames?[]:ordinals.map(bar=>({bar,key:String(bar)}))};
+      const signature=JSON.stringify(observation);
+      if (signature===reported) return;
+      reported=signature;
+      keyIntro.textContent=useNames ? 'Match each name beneath a bar to the same category below. List numbers show the bars’ left-to-right order.' :
+        'Match each numbered badge to its category and value below. Bars are numbered left to right.';
+      const blanks=new Set(findings.filter(f=>f.kind==='blank').map(f=>f.bars[0]));
+      blankNotes.forEach((n,i)=>{ n.hidden=!blanks.has(i+1); });
+      const ambiguous=findings.some(f=>f.kind!=='verification-unavailable');
+      review.hidden=!ambiguous&&(!preview||!findings.length);
+      review.replaceChildren();
+      if (ambiguous) review.append(make('p','Numbers identify bars and values, not what the categories mean. The author needs to clarify missing or indistinguishable names.'));
+      if (preview) for (const f of findings) review.append(make('p',`${f.message} ${f.repair}`));
+    }
+    function checkLabels(slot,fontChanged) {
+      let measured=false,fits=false,findings=[];
+      const repair='Use distinct, visible category names, then preview the chart again in the reader’s font.';
+      try {
+        const gBox=g.getBoundingClientRect();
+        if (!gBox.width || !gBox.height || !(g.parentElement.checkVisibility?.({visibilityProperty:true,opacityProperty:true,contentVisibilityAuto:true}) ?? true)) throw new Error('Chart not visible');
+        const passes=[];
+        fits=true;
+        for (const focused of [false,true]) {
+          [...marks,...keyRows].forEach(m=>m.toggleAttribute('data-focused',focused));
+          const keyPass=keyNames.map(label=>({type:labelType(label)}));
+          passes.push(labels.map((label,i)=>{
+            // dir=auto on the isolated key name resolves the original paragraph
+            // direction without rewriting or stripping any bidi controls.
+            const type=labelType(label,keyPass[i].type.direction);
+            const {x,y,width,height}=label.getBBox(), center=+label.getAttribute('x');
+            fits &&= type.size>=12 && width>0 && x>=center-slot/2+3 && x+width<=center+slot/2-3 && y>=B+4 && y+height<=h-3;
+            return {type,advance:label.getComputedTextLength()};
+          }),keyPass);
+        }
+        const next=JSON.stringify(passes);
+        if (fontChanged || !paintResult || next!==typography) {
+          paintResult=compareLabelInk(passes,names); typography=next;
+        }
+        findings=paintResult.blanks.map(bar=>({kind:'blank',bars:[bar],message:`Bar ${bar}: the category name has no visible ink in at least one chart or key style in this browser.`,repair}));
+        findings.push(...paintResult.pairs.map(bars=>({kind:'collision',bars,message:`Bars ${bars.join(' and ')}: the category names paint identically in at least one chart or key style in this browser.`,repair})));
+        measured=true;
+      } catch {
+        paintResult=null;
+        findings=[{kind:'verification-unavailable',bars:ordinals,message:'Unable to verify category name paint for this chart in the current browser and font.',repair:'Retry after fonts load or review the names in a supported reader browser and font.'}];
+      }
+      const useNames=measured&&fits&&!similar&&!findings.length;
+      present(useNames,measured,findings);
+      if (!useNames) labels.forEach((label,i)=>{
+        const X=+label.getAttribute('x'), badge=svg('g',{class:'vax2-bar-badge'});
+        badge.append(svg('rect',{x:X-10,y:B+8,width:20,height:20,rx:4}),
+          svg('text',{x:X,y:B+18,'text-anchor':'middle','dominant-baseline':'central'},i+1));
+        label.replaceWith(badge);parts.set(marks[i],[`sample:${i}`,`Bar ${i+1}`]);
+      });
+    }
+    let drawn=0,previousAvailable;
+    function layout(available,entities,fontChanged,viewportChanged) {
+      if (!available&&!bars) return;
       const w=Math.max(available,floor), R=w-24, width=R-L, slot=width/rows.length;
-      if (drawn!==w || bars && fontChanged) {
-        drawn=w;
+      if (drawn!==w || bars && (fontChanged||viewportChanged||available!==previousAvailable)) {
+        drawn=w;previousAvailable=available;
         g.setAttribute('viewBox',`0 0 ${w} ${h}`);g.setAttribute('width',w);
         const grid=svg('g'), x=(r,i)=>L+width*(bars?(i+.5)/rows.length:(r.x-rows[0].x)/(rows.at(-1).x-rows[0].x));
         for (const val of tickSet) {
@@ -376,30 +551,11 @@
           if (bars) mark.dataset.bar=i+1;
           mark.append(labels[i]);marks[i]=mark;g.append(mark);parts.set(mark,[`sample:${i}`,names[i]]);
         });
-        if (bars) {
-          const fits=()=>labels.every(label=>{
-            const {x,y,width,height}=label.getBBox(), center=Number(label.getAttribute('x'));
-            return width>0 && x>=center-slot/2+3 && x+width<=center+slot/2-3 && y>=B+4 && y+height<=h-3;
-          });
-          // Measure both styles once per width/font change. A stage must never change a bar's identifier.
-          let useNames=!similar && fits();
-          if (useNames) {
-            marks.forEach(m=>m.setAttribute('data-focused',''));
-            useNames=fits();
-          }
-          g.dataset.categoryMode=useNames?'names':'key';
-          keyIntro.textContent=useNames ? 'Match each name beneath a bar to the same category below. List numbers show the bars’ left-to-right order.' :
-            'Match each numbered badge to its category and value below. Bars are numbered left to right.';
-          if (!useNames) labels.forEach((label,i)=>{
-            const X=x(rows[i],i), badge=svg('g',{class:'vax2-bar-badge'});
-            badge.append(svg('rect',{x:X-10,y:B+8,width:20,height:20,rx:4}),
-              svg('text',{x:X,y:B+18,'text-anchor':'middle','dominant-baseline':'central'},i+1));
-            label.replaceWith(badge);parts.set(marks[i],[`sample:${i}`,`Bar ${i+1}`]);
-          });
-        }
+        if (bars) checkLabels(slot,fontChanged);
       }
       const focused=rows.map(r=>entities.has(r.entity));
       marks.forEach((m,i)=>m.toggleAttribute('data-focused',focused[i]));
+      keyRows.forEach((m,i)=>m.toggleAttribute('data-focused',focused[i]));
       if (!bars) {
         const accepted=[], order=new Set([...rows.keys()].filter(i=>focused[i]).concat(0,rows.length-1,[...rows.keys()]));
         // Measure the actual attached font (including focus weight). Labels never move off
@@ -429,8 +585,10 @@
     tbl.append(body);
     if (bars) { tbl.dir='ltr'; tbl.className='vax2-bar-table'; }
     const axes=add(make('p',null,'vax2-chart-axes'),make('strong','Horizontal: '),`${v.x.label}${unit(v.x.unit)} · `,make('strong','Vertical: '),`${v.y.label}${unit(v.y.unit)}`);
+    const railView=rail('Data chart',g,floor,parts,layout,{watchStyle:bars});
+    if (bars) railView.inspectChart=()=>structuredClone(observation);
     return [make('h4',v.title),axes,bars?make('p','Bar lengths share a zero baseline.'):null,
-      ...register(rail('Data chart',g,floor,parts,layout)),key,
+      ...register(railView),key,review,
       bars?null:make('p','Points use actual x positions. Lines guide the eye between supplied points.'),bars?null:note,disclose('Read the exact values',tbl)];
   }
   function photo(v, a, writer) {
@@ -509,7 +667,7 @@
       const kind=v.type==='image'?(raster?.withheld?'Image placeholder':v.kind==='photo'?(v.pins.length?'Source photograph · annotated':'Source photograph · plain'):'Fictional illustration'):
         v.type==='chart'?(v.withheld?'Chart placeholder':'Supplied data'):'Schematic';
       figure.append(add(make('figcaption'),make('p',`${String(i+1).padStart(2,'0')}  /  ${kind}`,'vax2-kicker'),make('p',v.caption)));
-      add(figure,...(v.type==='scene'?scene(v,register,spec.phase==='preview'):v.type==='chart'?chart(v,register):photo(v,raster,writer)));
+      add(figure,...(v.type==='scene'?scene(v,register,spec.phase==='preview'):v.type==='chart'?chart(v,register,spec.phase==='preview'):photo(v,raster,writer)));
       root.append(figure);
     }
     for (const word of spec.words) root.append(make('p',word,'vax2-words'));
@@ -577,6 +735,7 @@
         scrollViews:[...root.querySelectorAll('.vax2-rail')].map(n=>({view:n.closest('figure').dataset.view,width:n.clientWidth,contentWidth:n.hasAttribute('data-scene-fallback')?n.clientWidth:n.scrollWidth})),
         media:[...root.querySelectorAll('[data-decoding]')].map(n=>({view:n.closest('figure').dataset.view,status:n.dataset.decoding})),
         labels:rails.filter(r=>r.inspect).map(r=>r.inspect()),
+        charts:rails.filter(r=>r.inspectChart).map(r=>r.inspectChart()),
         note:'Browser observations only; inspect pixels, semantic fit and correspondence separately.'}),
       destroy(){disposed=true;stopObserving.forEach(stop=>stop());root.remove();}
     });

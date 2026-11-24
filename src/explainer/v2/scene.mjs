@@ -37,7 +37,8 @@ function extents(shape, at) {
 }
 const coordinate = (b, [x,y]) => [b[0] + x*(b[2]-b[0]), b[1] + y*(b[3]-b[1])];
 
-export function compileScene(v, at, bind) {
+export function compileScene(v, at, bind, diagnostics) {
+  const warn = (code, path, message, repair) => diagnostics.push({code,path,severity:'warning',message,repair});
   const [w,h] = v.size, canvas = [0,0,w,h];
   const objects = byId(v.objects, `${at}/objects`), full = new Map(), stack = new Set();
   const location = new Map(v.objects.map((o,i) => [o.id, `${at}/objects/${i}`]));
@@ -69,6 +70,22 @@ export function compileScene(v, at, bind) {
     full.set(id,item); stack.delete(id); return item;
   }
   const placed = v.objects.map(o => solve(o.id));
+  const names = new Map(), counts = new Map();
+  for (const o of placed) if (o.entity) {
+    const {id,label} = o.entity, firstInstance = !counts.has(id);
+    counts.set(id,(counts.get(id) ?? 0)+1);
+    if (!o.labelAt) warn('scene-unlabelled-object',`${location.get(o.id)}/labelAt`,
+      `Object ${o.id} has no authored label position. A parts list does not locate the shape.`,
+      'Add labelAt at a clear position for this object, or remove the entity binding if the mark is decorative.');
+    // Only compare model-cleared strings here, never the contents of a protected binding.
+    if (!firstInstance || typeof label !== 'string') continue;
+    const first = names.get(label);
+    if (!first) names.set(label,o);
+    else {
+      warn('scene-duplicate-name',`${location.get(o.id)}/entity`,`Different entities on ${first.id} and ${o.id} have the same admitted name.`,
+        'Ask the brief owner for distinct names if the task depends on telling these entities apart; review the object key in reader preview.');
+    }
+  }
   const endpoint = (end, entity, p) => {
     const obj = get(full, end.object, `${p}/object`, 'endpoint object');
     requireAt(obj.entity?.id === entity, `${p}/object`, 'Endpoint does not depict the entity in the admitted relationship.', { code: 'relationship-mismatch', repair: 'Use an object bound to the exact source or destination entity.' });
@@ -100,7 +117,11 @@ export function compileScene(v, at, bind) {
       if (r.kind === 'separate') geo(from.outer[2] < to.outer[0]-EPS || to.outer[2] < from.outer[0]-EPS || from.outer[3] < to.outer[1]-EPS || to.outer[3] < from.outer[1]-EPS,
         p, 'The separate object bounds touch or overlap.', 'Separate their axis-aligned bounds. Route crossings do not imply joins.');
     }
-    return { ...r, points, role: d.role ?? from.role };
+    for (const [side,obj] of [['from',from],['to',to]]) if (!obj.labelAt && counts.get(obj.entity.id)>1) {
+      warn('scene-unlabelled-endpoint',`${p}/${side}/object`, `Relationship ${r.id} selects unlabelled instance ${obj.id}; its physical location is unresolved.`,
+        'Give that exact object a usable labelAt. If the instances represent different concepts, ask the brief owner to distinguish them.');
+    }
+    return { ...r, ends:{from:from.id,to:to.id}, points, role: d.role ?? from.role };
   });
   requireAt(placed.some(o => o.shape && o.entity), `${at}/objects`, 'A scene needs at least one evidenced object.');
   return { id: v.id, type: v.type, size: v.size, caption: bind.claim(v.caption,`${at}/caption`), entities: [...entityIds], relationships: [...relationIds],

@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
-import { copyJSON } from '../../library/schema.mjs';
+import { copyJSON, JSONCollectionLimit } from '../../library/schema.mjs';
 
 export const freeze = x => { if (x && typeof x === 'object' && !Object.isFrozen(x)) { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
 export const schema = freeze(createRequire(import.meta.url)('./proposal.schema.json'));
@@ -18,9 +18,14 @@ export class Diagnostic extends Error {
 export function requireAt(test, at, message, { code = 'invalid-field', repair = 'Use the declared schema and the current host brief.', severity } = {}) {
   if (!test) throw new Diagnostic(code, at, message, repair, severity);
 }
-export function readJSON(value, at = '') {
+export function readJSON(value, at = '', draft = false) {
   try { return copyJSON(value); }
-  catch { throw new Diagnostic('invalid-json', at, 'Expected bounded, inert JSON data.', 'Send plain JSON without executable properties, non-finite numbers or oversized collections.'); }
+  catch (error) {
+    if (draft && error instanceof JSONCollectionLimit && error.array && /^\/views\/\d+\/objects$/.test(error.path)) {
+      throw new Diagnostic('resource-limit',error.path,'A scene can contain at most 100 objects.','Split the drawing across views or use separate aids for different steps.');
+    }
+    throw new Diagnostic('invalid-json', at, 'Expected bounded, inert JSON data.', 'Send plain JSON without executable properties, non-finite numbers or oversized collections.');
+  }
 }
 // Implements only the keywords used by our shipped schema, not a general JSON Schema engine.
 function verify(x, s, at) {
@@ -61,7 +66,7 @@ function verify(x, s, at) {
 }
 export const def = (x, name, at) => verify(x, schema.$defs[name], at);
 export function readDraft(input) {
-  const draft = readJSON(input);
+  const draft = readJSON(input,'',true);
   requireAt(draft?.version === 2, '/version', 'Unsupported or missing author draft version.', { code: 'unsupported-version', repair: 'Discover the v2 schema; do not relabel an older draft.' });
   verify(draft, schema, '');
   for (const [key, v] of Object.entries(draft)) if (v === '') throw new Diagnostic('invalid-field', `/${key}`, 'Empty string is not supported.', 'Provide a non-empty value.');

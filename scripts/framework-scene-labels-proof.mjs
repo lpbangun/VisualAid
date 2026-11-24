@@ -96,8 +96,10 @@ const denseHost=createExplainerHost(denseFixture.brief), dense=denseHost.compile
 assert.equal(dense.outcome,'visual',JSON.stringify(dense.diagnostics));
 await pageFile('dense',denseHost.authorPreview(dense));
 const tooMany=structuredClone(denseFixture.draft);
-const denseView=tooMany.views[0];denseView.objects.push({...denseView.objects.at(-1),id:'too-many'});
+const denseView=tooMany.views[0];
+for(let i=81;i<=101;i++) denseView.objects.push({...denseView.objects.at(-1),id:`station-${i}`});
 assert.equal(denseHost.compile(tooMany).outcome,'invalid');
+assert.equal(denseHost.compile(tooMany).diagnostics[0].code,'resource-limit');
 // Renderer-only future-size stress: the public proposal schema cannot author 100+ objects.
 // Feed the public mount contract a synthetic larger version of the public projection.
 const stress=structuredClone(denseHost.authorPreview(dense)), stressView=stress.spec.views[0];

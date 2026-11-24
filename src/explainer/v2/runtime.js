@@ -92,7 +92,7 @@
         // Scene writes (viewBox and switching display modes) can resize the rail. Batch
         // observer-driven work outside RO delivery; stable measurement nodes never flip weights.
         const queue=fn=>{ if (!pending) pending=requestAnimationFrame(()=>{pending=0;fn();}); };
-        const resize=fallback ? ()=>queue(fonts) : watchStyle ? ()=>queue(()=>update(entities(),false)) : ()=>update(entities(),false);
+        const resize=fallback ? ()=>queue(()=>update(entities(),false,false,true)) : watchStyle ? ()=>queue(()=>update(entities(),false)) : ()=>update(entities(),false);
         const observer=typeof ResizeObserver==='function' ? new ResizeObserver(resize) : null;
         for (const el of [n,image,...probes]) observer?.observe(el);
         // Inherited typography can change without resizing the drawing.
@@ -147,7 +147,18 @@
     }
     return inside;
   }
-  function scene(view,register,preview) {
+  function markFocus(root,entities,relations) {
+    root.querySelectorAll('[data-entity], [data-relation]').forEach(n=>{
+      const on=entities.has(n.dataset.entity)||relations.has(n.dataset.relation);
+      n.toggleAttribute('data-focused',on);
+      const cell=n.matches('li') ? n : n.matches('tr') ? n.querySelector('.vax2-bar-ordinal, th') : null;
+      if (cell) {
+        cell.querySelector('.vax2-focus-text')?.remove();
+        if (on) cell.prepend(make('span','In focus: ','vax2-focus-text'));
+      }
+    });
+  }
+  function scene(view,register,preview,focus) {
     const g = canvas(...view.size);
     const marks=svg('g'), routes=svg('g'), labels=svg('g'), badges=svg('g'), probes=svg('g',{class:'vax2-scene-probes'}), parts=new Map();
     const entries=[], markGeometry=[], routeGeometry=[];
@@ -155,14 +166,38 @@
     const rows=add(key,make('ul')).lastChild;
     const fallback=make('p','Drawing unavailable. Read the parts and relationships below.','vax2-scene-unavailable');
     const note=make('p',null,'vax2-scene-review'); note.hidden=true;
-    const objects=new Map(view.objects.filter(o=>o.entity).map(o=>[o.entity.id,o.entity]));
+    const objects=new Map(), groups=new Map();
+    for (const [position,o] of view.objects.entries()) if (o.entity) {
+      const group=groups.get(o.entity.id) ?? [];
+      group.push(o.id); groups.set(o.entity.id,group);
+      objects.set(o.id,{o,index:group.length,position:position+1,group});
+    }
+    const ordinal=({index,group})=>group.length>1 ? ` (authored instance ${index} of ${group.length})` : '';
+    const unlabelled=[...objects.values()].filter(({o})=>!o.labelAt);
+    const affected=new Set(), fingerprints=new Map();
+    for (const instance of objects.values()) {
+      const {o,group}=instance, name=categoryFingerprint(o.entity.label), others=fingerprints.get(name) ?? [];
+      if (!name || group.length>1) affected.add(o.id);
+      others.push(instance); fingerprints.set(name,others);
+    }
+    const nameRepair='Use distinct, visible names; review the exact objects with the brief owner and recheck in the reader’s font.';
+    const similar=[...fingerprints.values()].filter(group=>new Set(group.map(({o})=>o.entity.id)).size>1);
+    for (const group of similar) group.forEach(({o})=>affected.add(o.id));
+    const unresolved=make('section',null,'vax2-scene-unresolved');
+    if (unlabelled.length) {
+      const list=make('ul');
+      for (const instance of unlabelled) {
+        const {o}=instance;
+        list.append(tag(add(make('li'),isolate(o.entity.label),ordinal(instance),` (object ${instance.position}: `,isolate(o.id),') — ',isolate(o.entity.description)),'entity',o.entity.id));
+      }
+      add(unresolved,make('h4','Drawn objects without labels'),make('p','Their locations are unresolved. This list does not locate these shapes in the drawing.'),list);
+    } else unresolved.hidden=true;
     for (const o of view.objects) {
       const s=o.shape, attrs={transform:`matrix(${o.matrix.join(' ')})`,class:'vax2-object','vector-effect':'non-scaling-stroke'};
       const n = s.type==='rect' ? svg('rect',{...attrs,width:s.width,height:s.height}) : s.type==='ellipse' ?
         svg('ellipse',{...attrs,cx:s.width/2,cy:s.height/2,rx:s.width/2,ry:s.height/2}) : svg(s.type,{...attrs,points:points(s.points)});
       marks.append(tag(tag(role(n,o.role),'object',o.id),'entity',o.entity?.id));
       if (o.entity) {
-        parts.set(n,[`entity:${o.entity.id}`,o.entity.label]);
         const [a,b,c,d,x,y]=o.matrix;
         const outline=(s.points ?? corners([0,0,s.width,s.height])).map(([u,v])=>[a*u+c*v+x,b*u+d*v+y]);
         markGeometry.push({o,n,outline,closed:s.type!=='polyline'});
@@ -177,11 +212,14 @@
         badge.append(frame,glyph);
         const token=make('bdi',code,'vax2-scene-token'); token.dir='ltr';token.dataset.key=code;
         const description=make('bdi',e.description);description.dataset.description='';
-        const row=tag(add(make('li'),token,add(make('span'),add(make('strong'),isolate(e.label)),description)),'entity',e.id);
+        const blank=make('em',' Name has no visible ink.');
+        const strong=add(make('strong'),isolate(e.label),ordinal(objects.get(o.id)));
+        const row=tag(add(make('li'),token,add(make('span'),strong,description)),'entity',e.id);
         row.dataset.labelObject=o.id;
-        const part=[`entity:${e.id}`,e.label];
+        const part=[`object:${o.id}`,`${e.label}${ordinal(objects.get(o.id))}`];
         labels.append(label); badges.append(badge); probes.append(plain,bold);rows.append(row);
-        entries.push({o,code,label,plain,bold,badge,frame,glyph,row,part});
+        const entry={o,code,label,plain,bold,badge,frame,glyph,row,part,blank,strong};
+        entries.push(entry);
       }
     }
     for (const r of view.relations) {
@@ -195,27 +233,56 @@
         arrow=[b,[b[0]-L*ux-4*uy,b[1]-L*uy+4*ux],[b[0]-L*ux+4*uy,b[1]-L*uy-4*ux]];
         route.append(svg('polygon',{class:'vax2-arrow',points:points(arrow)}));
       }
-      routeGeometry.push({r,arrow});
-      routes.append(route); parts.set(route,[`relation:${r.id}`,relationName(r)]);
+      routeGeometry.push({r,arrow,route});
+      routes.append(route);
     }
     g.append(marks,routes,labels,badges,probes);
-    function relationName(r) {
-      const verb={flow:'to',linked:'linked to',inside:'inside',above:'above',separate:'separate from'}[r.kind];
-      return `${objects.get(r.from).label} ${verb} ${objects.get(r.to).label}`;
-    }
-    const list=make('ul'), rels=make('ul');
     const verbs={flow:'to',linked:'linked to',inside:'inside',above:'above',separate:'separate from'};
-    const fingerprints=new Map(), duplicates=new Set();
-    for (const e of objects.values()) {
-      const name=categoryFingerprint(e.label);
-      if (fingerprints.has(name)) { duplicates.add(e.id);duplicates.add(fingerprints.get(name)); }
-      else fingerprints.set(name,e.id);
+    const alternative=make('div',null,'vax2-scene-alternative'), visibleRelations=make('div',null,'vax2-scene-relations');
+    const words=make('div'), details=disclose('Read the parts and relationships',words);
+    // A legacy projection can lack ends. Only a sole instance can be inferred;
+    // never guess which repeated object an old route meant.
+    const endpoint=(r,side)=>r.ends?.[side] ?? (groups.get(r[side])?.length===1 ? groups.get(r[side])[0] : null);
+    const endpoints=(r,fn)=>[fn(endpoint(r,'from'),r.from),fn(endpoint(r,'to'),r.to)];
+    function labelsFor(mode,keyed) {
+      const keys=new Map(keyed.map(({o,code})=>[o.id,code]));
+      return id=>{
+        const i=objects.get(id);
+        return {object:id,instance:i?.index??null,count:i?.group.length??null,key:keys.get(id)??null,
+          status:!i?'unknown':!i.o.labelAt?'unlabelled':mode==='text'||mode==='unmeasured'?'text':keys.has(id)?'keyed':'labelled'};
+      };
     }
-    const copy=id=>[isolate(objects.get(id).label),...(duplicates.has(id) ? [' (',isolate(id),')'] : [])];
-    for (const e of objects.values()) list.append(tag(add(make('li'),add(make('strong'),...copy(e.id)),' — ',isolate(e.description)),'entity',e.id));
-    for (const r of view.relations) rels.append(tag(add(make('li'),add(make('strong'),...copy(r.from),` ${verbs[r.kind]} `,...copy(r.to)),' — ',isolate(r.text)),'relation',r.id));
-    const words=add(make('div'),make('h4','Parts'),list,rels.children.length ? make('h4','Relationships') : null,rels.children.length ? rels : null);
-    const alternative=make('div',null,'vax2-scene-alternative');
+    function renderWords(mode,keyed,distinguish) {
+      const textOnly=mode==='text', labelFor=labelsFor(mode,keyed), list=make('ul'), rels=make('ul');
+      function copy(id,entity) {
+        const i=objects.get(id), label=labelFor(id), name=i?.o.entity.label ?? objects.get(groups.get(entity)?.[0])?.o.entity.label;
+        return [isolate(name),...(i ? [ordinal(i)] : []),...(label.key ? [' [',isolate(label.key),']'] :
+          i && (distinguish.has(id)||!i.o.labelAt) ? [` (object ${i.position}: `,isolate(id),')'] : []),
+          ...(!i?[' — authored endpoint unresolved']:!i.o.labelAt?[' — unlabelled; not locatable from the labels']:[])];
+      }
+      const relationshipRow=r=>{
+        const [from,to]=endpoints(r,copy);
+        return tag(add(make('li'),add(make('strong'),...from,` ${verbs[r.kind]} `,...to),' — ',isolate(r.text)),'relation',r.id);
+      };
+      for (const {o} of objects.values()) list.append(tag(tag(add(make('li'),add(make('strong'),...copy(o.id,o.entity.id)),
+        ' — ',isolate(o.entity.description)),'entity',o.entity.id),'object',o.id));
+      for (const r of view.relations) rels.append(relationshipRow(r));
+      words.replaceChildren(make('h4','Parts'),list,...(rels.childElementCount?[make('h4','Relationships'),rels]:[]));
+      alternative.replaceChildren(...(textOnly?[...words.children].map(n=>n.cloneNode(true)):[]));
+      const special=view.relations.filter(r=>endpoints(r,id=>!id||distinguish.has(id)||!objects.get(id)?.o.labelAt||labelFor(id).key).some(Boolean));
+      visibleRelations.hidden=textOnly||!special.length;
+      visibleRelations.replaceChildren(...(visibleRelations.hidden?[]:[make('h4','Relationship endpoints'),add(make('ul'),...special.map(relationshipRow))]));
+      const {entities,relations}=focus();
+      for (const node of [words,alternative,visibleRelations]) markFocus(node,entities,relations);
+      for (const {o,n} of markGeometry) {
+        const label=labelFor(o.id);
+        parts.set(n,[`object:${o.id}`,`${label.key ? label.key+' — ' : ''}${o.entity.label}${ordinal(objects.get(o.id))}`]);
+      }
+      for (const {r,route} of routeGeometry) {
+        const [from,to]=endpoints(r,(id,entity)=>copy(id,entity).map(x=>typeof x==='string'?x:x.textContent).join(''));
+        parts.set(route,[`relation:${r.id}`,`${from} ${verbs[r.kind]} ${to}`]);
+      }
+    }
     const [w,h]=view.size;
     const minWidth=width=>Math.ceil(width*12/14); // Keep 14-unit labels at least 12 CSS px.
     let viewport=g.getAttribute('viewBox'), camera, observation, signature;
@@ -225,65 +292,155 @@
         (n.checkVisibility?.({visibilityProperty:true,opacityProperty:true,contentVisibilityAuto:true}) ?? getComputedStyle(n).visibility==='visible');
     };
     const railView=rail('Spatial or process view',g,minWidth(w),parts,layout,{
-      probes:entries.flatMap(({plain,bold,glyph})=>[plain,bold,glyph]),fallback
+      probes:entries.flatMap(({plain,bold,glyph})=>[plain,bold,glyph]),fallback,watchStyle:true
     });
-    const report=(measured,mode,findings=[],keyed=[])=>({view:view.id,measured,mode,findings,keyed:keyed.map(({o,code})=>({object:o.id,entity:o.entity.id,key:code}))});
+    const unlabelledFindings=unlabelled.map(({o})=>({kind:'object/unlabelled',object:o.id,
+      repair:'Add a usable labelAt to this exact object, or remove the entity binding if it is decorative.'}));
+    const report=(measured,mode,findings=[],keyed=[])=>{
+      const lookup=labelsFor(mode,keyed);
+      return {view:view.id,measured,mode,findings,keyed:keyed.map(({o,code})=>({object:o.id,entity:o.entity.id,key:code})),identity:{
+        unlabelled:unlabelled.map(({o})=>o.id), repeated:[...groups].filter(([,ids])=>ids.length>1).map(([entity,objects])=>({entity,objects})),
+        relationships:view.relations.map(r=>{const [from,to]=endpoints(r,lookup);return {id:r.id,from,to};})}};
+    };
     railView.inspect=()=> visible() ? structuredClone(observation) : report(false,'unmeasured',[{kind:'not-visible'}]);
-    function present(mode,findings=[],keyed=[]) {
+    const nameWarning=make('p',null,'vax2-scene-name-warning');
+    function present(mode,findings=[],keyed=[],distinguish=affected) {
       const textOnly=mode==='text';
-      observation=report(!findings.some(f=>['not-visible','measurement-unavailable'].includes(f.kind)),mode,findings,keyed);
+      findings=[...findings,...unlabelledFindings];
+      observation=report(!findings.some(f=>f.kind==='not-visible'||f.kind.endsWith('unavailable')),mode,findings,keyed);
       const next=JSON.stringify(observation);
       if (next===signature) return;
       signature=next;
-      const keyedSet=new Set(keyed);
+      const keyedSet=new Set(keyed), blank=new Set(findings.filter(f=>f.kind==='name/blank').map(f=>f.object));
       for (const entry of entries) {
         const {label,badge,row,part}=entry, on=keyedSet.has(entry);
         label.toggleAttribute('data-scene-inactive',on||textOnly);
         badge.toggleAttribute('data-scene-inactive',!on);
         row.hidden=!on;
+        if (blank.has(entry.o.id)) entry.strong.append(entry.blank);
+        else entry.blank.remove();
         parts.delete(label);parts.delete(badge);
-        if (!textOnly) parts.set(on ? badge : label,part);
+        if (!textOnly) parts.set(on ? badge : label,on?[part[0],`${entry.code} — ${part[1]}`]:part);
       }
       key.hidden=!keyed.length;
-      if (textOnly && !alternative.childElementCount) alternative.append(...words.cloneNode(true).children);
+      renderWords(mode,keyed,distinguish);
       fallback.hidden=alternative.hidden=!textOnly;
       g.parentElement.toggleAttribute('data-scene-fallback',textOnly);
+      const ambiguous=findings.some(f=>['name/blank','name/paint-collision','name/similar'].includes(f.kind));
+      nameWarning.hidden=!ambiguous;
+      nameWarning.textContent=ambiguous ? 'Object identifiers distinguish drawing instances, not what the names mean. Missing or indistinguishable names may need author clarification.' : '';
       note.hidden=!preview || !findings.length;
       if (!note.hidden) {
         const clues=findings.slice(0,4).map(({kind,object,with:other})=>[kind,object,other].filter(Boolean).join(' / '));
         const more=findings.length>4 ? ` (+${findings.length-4}; see layout inspection)` : '';
-        note.textContent=textOnly ? `Drawing not verified (${clues.join('; ')}${more}). Check in a visible browser with SVG text measurement. For placement conflicts, revise the named objects’ labelAt anchors with room around parts and arrows, then review the actual drawing.` :
-          `Review these possible crossings in the drawing (${clues.join('; ')}${more}). Intentional overlaps may be fine; check which part each label names and whether the route is still readable.`;
+        const repairs=[...new Set(findings.map(f=>f.repair).filter(Boolean))].join(' ');
+        const summary=textOnly ? `Drawing not verified (${clues.join('; ')}${more}). Check in a visible browser with SVG text measurement. For placement conflicts, revise the named objects’ labelAt anchors with room around parts and arrows, then review the actual drawing.` :
+          repairs ? `Review these scene findings (${clues.join('; ')}${more}).` :
+            `Review these possible crossings in the drawing (${clues.join('; ')}${more}). Intentional overlaps may be fine; check which part each label names and whether the route is still readable.`;
+        note.textContent=`${summary}${repairs?' '+repairs:''}`;
       }
     }
-    function layout(_available,_entities,remeasure) {
+    // Read the actual attached labels, not copies missing host selectors. Restore
+    // both focus and visibility before yielding so only the decided mode paints.
+    function measureNames() {
+      const saved=entries.map(({label,badge})=>[label.hasAttribute('data-focused'),label.hasAttribute('data-scene-inactive'),badge.hasAttribute('data-scene-inactive'),badge.hasAttribute('data-focused')]);
+      g.setAttribute('data-scene-measuring','');
+      const boxes=[], badgeBoxes=[];
+      try {
+        for (const {label,badge} of entries) {
+          label.removeAttribute('data-scene-inactive');badge.removeAttribute('data-scene-inactive');
+        }
+        const passes=[false,true].map(focused=>{
+          for (const {label} of entries) label.toggleAttribute('data-focused',focused);
+          return entries.map(({label},i)=>{
+            const type=sceneLabelType(label), b=boxOf(label), stroke=parseFloat(getComputedStyle(label).strokeWidth);
+            const pad=Math.max(2,stroke/2,type.size*.22);
+            if (![...b,pad].every(Number.isFinite)) throw new Error('Invalid label bounds');
+            boxes[i]=boxes[i] ? {name:union(boxes[i].name,b),pad:Math.max(boxes[i].pad,pad)} : {name:b,pad};
+            return {type,advance:label.getComputedTextLength()};
+          });
+        });
+        const glyphs=[false,true].map(focused=>{
+          for (const {badge} of entries) badge.toggleAttribute('data-focused',focused);
+          return entries.map(({glyph},i)=>{
+            const b=boxOf(glyph);
+            badgeBoxes[i]=badgeBoxes[i] ? union(badgeBoxes[i],b) : b;
+            return {type:sceneLabelType(glyph),advance:glyph.getComputedTextLength()};
+          });
+        });
+        return {boxes,passes,glyphs,badgeBoxes};
+      } finally {
+        entries.forEach(({label,badge},i)=>{
+          const [focus,inactive,badgeInactive,badgeFocus]=saved[i];
+          label.toggleAttribute('data-focused',focus);label.toggleAttribute('data-scene-inactive',inactive);
+          badge.toggleAttribute('data-scene-inactive',badgeInactive);badge.toggleAttribute('data-focused',badgeFocus);
+        });
+        g.removeAttribute('data-scene-measuring');
+      }
+    }
+    // Reject styles we cannot compare as normal filled SVG text. Canvas sees
+    // glyph shape, not arbitrary transforms, masks, filters or host paint.
+    function sceneLabelType(n) {
+      const s=getComputedStyle(n);
+      if (n.checkVisibility?.({visibilityProperty:true,opacityProperty:true})===false ||
+          s.fill==='none'||s.fill==='transparent'||/rgba\([^)]*,\s*0\)$/.test(s.fill)||+s.fillOpacity===0||
+          s.transform!=='none'||s.filter!=='none'||s.clipPath!=='none'||s.maskImage!=='none') throw new Error('Unverified SVG paint');
+      return labelType(n);
+    }
+    const inkCache=new Map();
+    function ink(passes,names,differentNamesOnly=false) {
+      const signature=JSON.stringify([passes,names]);
+      const cacheKey=differentNamesOnly?'names':'keys', cached=inkCache.get(cacheKey);
+      if (cached?.signature===signature) return cached.result;
+      const result=compareLabelInk(passes,names,differentNamesOnly,differentNamesOnly?2**21:2**22);
+      inkCache.set(cacheKey,{signature,result});return result;
+    }
+    function layout(_available,_entities,remeasure,viewportChanged) {
       if (!visible()) { present('text',[{kind:'not-visible'}]);return; }
       // Stage changes only select an already measured weight; they do not
       // recompute the camera (SVG metrics can round differently after resizing).
-      if (!remeasure && observation && observation.findings[0]?.kind!=='not-visible') return;
+      if (!remeasure && !viewportChanged && observation && observation.findings[0]?.kind!=='not-visible') return;
       if (!entries.length) { present('direct');return; }
       if (typeof ResizeObserver!=='function') { present('text',[{kind:'measurement-unavailable'}]);return; }
+      const distinguish=new Set(affected), identityFindings=similar.map(group=>({kind:'name/similar',object:group[0].o.id,objects:group.map(({o})=>o.id),repair:nameRepair}));
+      let paint;
+      const unverified=()=>{
+        inkCache.clear();
+        present('text',[{kind:'name/verification-unavailable',repair:'Check the label paint in a supported reader browser and font; verify host styles leave names and keys visible.'},...identityFindings],[],new Set(objects.keys()));
+      };
+      if (remeasure) inkCache.clear();
       try {
-        for (const e of entries) {
-          const {plain,bold,glyph,frame}=e;
-          const b=[boxOf(plain),boxOf(bold),boxOf(glyph)];
-          if (!b.every(([l,t,r,b])=>[l,t,r,b].every(Number.isFinite) && r>l && b>t)) {
-            present('text',[{kind:'measurement-unavailable',object:e.o.id}]); return;
+        paint=measureNames();
+        // Ignore byte-equal copies of the same string here: repeats and matching
+        // name strings were already grouped; this pass finds new painted collisions.
+        const inkResult=ink(paint.passes,entries.map(({o})=>o.entity.label),true);
+        for (const i of inkResult.blanks) {
+          const object=entries[i-1].o.id;
+          distinguish.add(object);identityFindings.push({kind:'name/blank',object,repair:nameRepair});
+        }
+        for (const [i,j] of inkResult.pairs) {
+          const object=entries[i-1].o.id, other=entries[j-1].o.id;
+          distinguish.add(object);distinguish.add(other);identityFindings.push({kind:'name/paint-collision',object,with:other,repair:nameRepair});
+        }
+      } catch { unverified();return; }
+      try {
+        for (const [i,e] of entries.entries()) {
+          const {frame}=e, {name,pad}=paint.boxes[i], b=paint.badgeBoxes[i];
+          if (!b.every(Number.isFinite) || b[2]<=b[0] || b[3]<=b[1]) {
+            present('text',[{kind:'measurement-unavailable',object:e.o.id},...identityFindings],[],distinguish); return;
           }
-          const style=getComputedStyle(bold), pad=Math.max(2,parseFloat(style.strokeWidth)/2,parseFloat(style.fontSize)*.22);
-          if (!Number.isFinite(pad)) { present('text',[{kind:'measurement-unavailable',object:e.o.id}]); return; }
-          e.nameBox=union(b[0],b[1]); e.clearance=grow(e.nameBox,pad);
-          const [l,t,r,B]=grow(b[2],4);
+          e.nameBox=name; e.clearance=grow(name,pad);
+          const [l,t,r,B]=grow(b,4);
           for (const [k,v] of Object.entries({x:l,y:t,width:r-l,height:B-t})) if (+frame.getAttribute(k)!==v) frame.setAttribute(k,v);
           e.badgeBox=grow([l,t,r,B],2); // includes the focused outline
         }
         // Close the set over name/name and then badge/name intersections. A key
         // never moves; if the resulting keys cannot coexist, show text instead.
-        const keyed=new Set();
+        const keyed=new Set(entries.filter(e=>distinguish.has(e.o.id)));
         entries.forEach((e,i)=>{for(let j=i+1;j<entries.length;j++) if(hits(e.clearance,entries[j].clearance)) { keyed.add(e);keyed.add(entries[j]); }});
         for (const e of keyed) for (const other of entries) if (!keyed.has(other) && hits(e.badgeBox,other.clearance)) keyed.add(other);
         const findings=[];
-        const conflict=(kind,e,other)=>present('text',[{kind,object:e.o.id,with:other}]);
+        const conflict=(kind,e,other)=>present('text',[{kind,object:e.o.id,with:other},...identityFindings],[],distinguish);
         for (const [i,e] of entries.entries()) {
           const {o}=e, isKey=keyed.has(e), b=isKey ? e.badgeBox : e.clearance;
           if (isKey) for(let j=i+1;j<entries.length;j++) if(keyed.has(entries[j])&&hits(b,entries[j].badgeBox)) return conflict('key/key',e,entries[j].o.id);
@@ -326,13 +483,21 @@
             g.style.setProperty('--vax2-drawing',`${minWidth(width)}px`);
           }
         }
-        present(keyed.size?'keyed':'direct',findings,entries.filter(e=>keyed.has(e)));
+        const special=entries.filter(e=>keyed.has(e));
+        if (special.length) {
+          try {
+            const indices=entries.flatMap((e,i)=>keyed.has(e)?[i]:[]);
+            const glyphInk=ink(paint.glyphs.map(pass=>indices.map(i=>pass[i])),special.map(({code})=>code));
+            if (glyphInk.blanks.length||glyphInk.pairs.length) return unverified();
+          } catch { return unverified(); }
+        }
+        present(keyed.size?'keyed':'direct',[...findings,...identityFindings],special,distinguish);
       } catch {
         // Some engines/hosts expose an SVG node without usable metrics or hit tests.
-        present('text',[{kind:'measurement-unavailable'}]);
+        present('text',[{kind:'measurement-unavailable'},...identityFindings],[],distinguish);
       }
     }
-    return [...register(railView),key,alternative,note,disclose('Read the parts and relationships',words)];
+    return [...register(railView),unresolved,key,nameWarning,visibleRelations,alternative,note,details];
   }
   // Ink evidence is local, ephemeral and separate from the SVG fit test. Compare
   // exact glyph pixels at a common baseline; don't count the halo or focus
@@ -348,14 +513,13 @@
     for (let n=node;n&&!lang;n=n.parentElement??n.getRootNode().host) lang=n.getAttribute('lang')||'';
     return {font:`${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`,size,direction:direction??s.direction,lang,
       letterSpacing:s.letterSpacing==='normal'?'0px':s.letterSpacing,wordSpacing:s.wordSpacing==='normal'?'0px':s.wordSpacing,
-      fontKerning:s.fontKerning,textRendering:s.textRendering};
+      fontKerning:s.fontKerning,textRendering:({geometricprecision:'geometricPrecision',optimizelegibility:'optimizeLegibility',optimizespeed:'optimizeSpeed'})[s.textRendering]??s.textRendering};
   }
-  function compareLabelInk(passes,names) {
+  function compareLabelInk(passes,names,differentNamesOnly=false,pixelsLeft=2**21) {
     const canvas=make('canvas'), ctx=canvas.getContext('2d',{willReadFrequently:true});
     if (!ctx) throw new Error('No paint context');
     // Budget readback, not rows. Large/custom glyphs or fonts that cannot be
     // verified within this budget still get a complete, untruncated key.
-    let pixelsLeft=2**21;
     const qualified=new Set(), cache=new Map(), blanks=new Set(), pairs=new Map();
     const equal=(a,b)=>a.length===b.length&&a.every((byte,i)=>byte===b[i]);
     const apply=({font,direction,lang,letterSpacing,wordSpacing,fontKerning,textRendering})=>{
@@ -424,8 +588,9 @@
         if (advance!==undefined && (!Number.isFinite(advance) || Math.abs(advance-p.width)>1)) throw new Error('SVG and canvas advances disagree');
         if (!p.bytes.length) { blanks.add(i+1);return; }
         const bucket=seen.get(p.key)??[];
-        for (const [j,q] of bucket) if (equal(p.bytes,q.bytes)) pairs.set(`${j}:${i+1}`,[j,i+1]);
-        bucket.push([i+1,p]);seen.set(p.key,bucket);
+        for (const [j,q] of bucket) if ((!differentNamesOnly||names[j-1]!==names[i]) && equal(p.bytes,q.bytes)) pairs.set(`${j}:${i+1}`,[j,i+1]);
+        if (!differentNamesOnly || !bucket.some(([j,q])=>names[j-1]===names[i]&&equal(p.bytes,q.bytes))) bucket.push([i+1,p]);
+        seen.set(p.key,bucket);
       });
     }
     return {blanks:[...blanks].sort((a,b)=>a-b),pairs:[...pairs.values()].sort(([a,b],[c,d])=>a-c||b-d)};
@@ -639,7 +804,7 @@
     let state=verified.state, disposed=false;
     const root=make('section',null,'vax2'), updates=[], rails=[], supportDetails=new Map();
     const register=r=>{rails.push(r);return r.nodes;};
-    let focusedEntities=new Set();
+    let focusedEntities=new Set(), focusedRelations=new Set();
     root.setAttribute('aria-label',spec.title); root.dataset.revision=spec.revision;
     for (const [k,value] of Object.entries(spec.theme)) root.style.setProperty(`--vax2-${k}`,value);
     const pushEvent = (kind) => {
@@ -667,7 +832,7 @@
       const kind=v.type==='image'?(raster?.withheld?'Image placeholder':v.kind==='photo'?(v.pins.length?'Source photograph · annotated':'Source photograph · plain'):'Fictional illustration'):
         v.type==='chart'?(v.withheld?'Chart placeholder':'Supplied data'):'Schematic';
       figure.append(add(make('figcaption'),make('p',`${String(i+1).padStart(2,'0')}  /  ${kind}`,'vax2-kicker'),make('p',v.caption)));
-      add(figure,...(v.type==='scene'?scene(v,register,spec.phase==='preview'):v.type==='chart'?chart(v,register,spec.phase==='preview'):photo(v,raster,writer)));
+      add(figure,...(v.type==='scene'?scene(v,register,spec.phase==='preview',()=>({entities:focusedEntities,relations:focusedRelations})):v.type==='chart'?chart(v,register,spec.phase==='preview'):photo(v,raster,writer)));
       root.append(figure);
     }
     for (const word of spec.words) root.append(make('p',word,'vax2-words'));
@@ -708,16 +873,8 @@
       const s=spec.stages.find(x=>x.id===state.stage);
       if (s) {
         focusedEntities=new Set(s.entities);
-        const relations=new Set(s.relations);
-        root.querySelectorAll('[data-entity], [data-relation]').forEach(n=>{
-          const on=focusedEntities.has(n.dataset.entity)||relations.has(n.dataset.relation);
-          n.toggleAttribute('data-focused',on);
-          const cell=n.matches('li') ? n : n.matches('tr') ? n.querySelector('.vax2-bar-ordinal, th') : null;
-          if (cell) {
-            cell.querySelector('.vax2-focus-text')?.remove();
-            if (on) cell.prepend(make('span','In focus: ','vax2-focus-text'));
-          }
-        });
+        focusedRelations=new Set(s.relations);
+        markFocus(root,focusedEntities,focusedRelations);
         updates.forEach(fn=>fn(s));
       }
       rails.forEach(r=>r.update(focusedEntities,reveal));

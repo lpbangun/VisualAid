@@ -13,9 +13,12 @@ const list = (x, min, max) => Array.isArray(x) && integer(x.length, min, max);
 const hex = x => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x);
 
 // Public wire data is bounded JSON, not JS extension hooks, accessors or sparse arrays.
+export class JSONCollectionLimit extends TypeError {
+  constructor(path, array) { super('Invalid JSON collection.'); this.path = path; this.array = array; }
+}
 export function copyJSON(value) {
   let budget = 3200;
-  function copy(x, depth) {
+  function copy(x, depth, path) {
     requireThat(--budget >= 0 && depth <= 14, 'Input exceeds JSON bounds.');
     if (x === null || typeof x === 'boolean' || (typeof x === 'number' && Number.isFinite(x))) return x;
     if (typeof x === 'string' && x.length <= 4096) return x;
@@ -24,15 +27,16 @@ export function copyJSON(value) {
     const proto = Object.getPrototypeOf(x);
     requireThat(arr ? proto === Array.prototype : proto === Object.prototype || proto === null, 'Expected plain JSON records.');
     const keys = Reflect.ownKeys(x).filter(k => !arr || k !== 'length');
-    requireThat(keys.length <= 100 && (!arr || keys.length === x.length && keys.every((k, i) => k === String(i))), 'Invalid JSON collection.');
+    if (keys.length > 100) throw new JSONCollectionLimit(path, arr);
+    requireThat(!arr || keys.length === x.length && keys.every((k, i) => k === String(i)), 'Invalid JSON collection.');
     const entries = keys.map(k => {
       const d = Object.getOwnPropertyDescriptor(x, k);
       requireThat(typeof k === 'string' && k.length <= 80 && d.enumerable && Object.hasOwn(d, 'value'), 'Expected JSON data properties.');
-      return [k, copy(d.value, depth + 1)];
+      return [k, copy(d.value, depth + 1, `${path}/${k.replaceAll('~','~0').replaceAll('/','~1')}`)];
     });
     return arr ? entries.map(([, v]) => v) : Object.fromEntries(entries);
   }
-  return copy(value, 0);
+  return copy(value, 0, '');
 }
 
 function dataset(f) {

@@ -64,7 +64,7 @@ export type Matrix = [number,number,number,number,number,number];
 export type RasterBasis = Basis & {mime:'image/jpeg'|'image/png';byteLength:number};
 export type RenderView = {id:string;caption:string;entities:string[];relationships:string[]} & (
   {type:'scene';size:Point;objects:{id:string;matrix:Matrix;entity:BoundEntity|null;role:Role;shape:Geometry['shape'];labelAt:Point|null;ancestors?:string[]}[];
-    relations:(Relation & {text:string;points:Point[]|null;role:Role})[]} |
+    relations:(Relation & {ends:{from:string;to:string};text:string;points:Point[]|null;role:Role})[]} |
   {type:'chart';title:string;encoding:'bars'|'line';dataset:string;x:{label:string;unit?:string};y:Dataset['y'];
     rows:{x?:number;y:number;entity?:string;object:BoundEntity|null}[]} |
   {type:'image';asset:string;kind:Asset['kind'];basis:RasterBasis;size:Point;matrix:Matrix;presentation:string;
@@ -88,7 +88,7 @@ export interface ExplainerHost {
   authorPreview(entry:Result|Release):WriterProjection;
   /** Human/learner only. Never give this projection, its mount, or screenshots to a model. */
   render(entry:Result|Release):RenderProjection; approve(candidate:Result,review:Review):Release;
-  archive(release:Release):Archive; reopen(archive:unknown):{ok:true;release:Release}|{ok:false;diagnostics:Diagnostic[]};
+  archive(release:Release):Archive; reopen(archive:unknown):{ok:true;release:Release;diagnostics:Diagnostic[]}|{ok:false;diagnostics:Diagnostic[]};
 }
 export function createExplainerHost(brief:Brief, options?:{assets?:Asset[];themes?:Record<string,Theme>;extensions?:Extension[]}):ExplainerHost;
 export type Illustration = {id:string;prompt:string};

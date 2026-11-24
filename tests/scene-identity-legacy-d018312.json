@@ -1,0 +1,236 @@
+{
+  "version": 2,
+  "compiler": "visualaid-2.0",
+  "hostKey": "f707941a7c6700bf674dc42e459fb66b784755395a7ee6b15ac01288c9d5b4a0",
+  "parent": null,
+  "revision": "2efe4872e61aaeb8e464ee068829369345f1e4c61f6ce0402b30e0dc45933f2f",
+  "stateKey": "vax2-1f1b8ddc14d39c6ab49fbff0021d37c4101e57930248e914d42fead13a8f2a69",
+  "draft": {
+    "version": 2,
+    "task": "depot",
+    "mode": "visual",
+    "rationale": "Trace the route through fictional stations.",
+    "stages": [
+      {
+        "id": "overview",
+        "label": "overview-label",
+        "note": "overview-note",
+        "entities": [],
+        "relations": []
+      },
+      {
+        "id": "trace",
+        "label": "trace-label",
+        "note": "trace-note",
+        "entities": [
+          "a"
+        ],
+        "relations": [
+          "outbound"
+        ]
+      }
+    ],
+    "views": [
+      {
+        "id": "map",
+        "type": "scene",
+        "size": [
+          760,
+          330
+        ],
+        "caption": "caption",
+        "objects": [
+          {
+            "id": "a-one",
+            "entity": "a",
+            "symbol": "station",
+            "transform": {
+              "move": [
+                20,
+                100
+              ]
+            },
+            "labelAt": [
+              20,
+              88
+            ]
+          },
+          {
+            "id": "a-two",
+            "entity": "a",
+            "symbol": "station",
+            "transform": {
+              "move": [
+                400,
+                190
+              ]
+            }
+          },
+          {
+            "id": "b-one",
+            "entity": "b",
+            "symbol": "station",
+            "transform": {
+              "move": [
+                660,
+                100
+              ]
+            },
+            "labelAt": [
+              660,
+              88
+            ]
+          },
+          {
+            "id": "decoration",
+            "symbol": "station",
+            "transform": {
+              "move": [
+                310,
+                285
+              ]
+            }
+          }
+        ],
+        "relations": [
+          {
+            "relation": "outbound",
+            "from": {
+              "object": "a-two",
+              "anchor": "out"
+            },
+            "to": {
+              "object": "b-one",
+              "anchor": "in"
+            },
+            "via": [
+              [
+                530,
+                200
+              ],
+              [
+                600,
+                110
+              ]
+            ]
+          },
+          {
+            "relation": "return",
+            "from": {
+              "object": "b-one",
+              "anchor": "out"
+            },
+            "to": {
+              "object": "a-one",
+              "anchor": "in"
+            },
+            "via": [
+              [
+                635,
+                250
+              ],
+              [
+                55,
+                250
+              ]
+            ]
+          }
+        ],
+        "symbols": {
+          "station": {
+            "shape": {
+              "type": "rect",
+              "width": 38,
+              "height": 20
+            },
+            "anchors": {
+              "in": [
+                0,
+                0.5
+              ],
+              "out": [
+                1,
+                0.5
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "review": {
+    "revision": "2efe4872e61aaeb8e464ee068829369345f1e4c61f6ce0402b30e0dc45933f2f",
+    "reviewer": "Synthetic scene review",
+    "sourceFit": "checked",
+    "pixels": "checked",
+    "instruction": "checked"
+  },
+  "artifact": {
+    "version": 2,
+    "id": "depot",
+    "revision": "2efe4872e61aaeb8e464ee068829369345f1e4c61f6ce0402b30e0dc45933f2f",
+    "parent": null,
+    "stateKey": "vax2-1f1b8ddc14d39c6ab49fbff0021d37c4101e57930248e914d42fead13a8f2a69",
+    "mode": "visual",
+    "bindings": [
+      {
+        "id": "a-name",
+        "scope": "illustrative",
+        "sources": []
+      },
+      {
+        "id": "a-desc",
+        "scope": "illustrative",
+        "sources": []
+      },
+      {
+        "id": "b-name",
+        "scope": "illustrative",
+        "sources": []
+      },
+      {
+        "id": "b-desc",
+        "scope": "illustrative",
+        "sources": []
+      },
+      {
+        "id": "out-claim",
+        "scope": "illustrative",
+        "sources": []
+      },
+      {
+        "id": "back-claim",
+        "scope": "illustrative",
+        "sources": []
+      },
+      {
+        "id": "caption",
+        "scope": "illustrative",
+        "sources": []
+      },
+      {
+        "id": "overview-label",
+        "scope": "illustrative",
+        "sources": []
+      },
+      {
+        "id": "overview-note",
+        "scope": "illustrative",
+        "sources": []
+      },
+      {
+        "id": "trace-label",
+        "scope": "illustrative",
+        "sources": []
+      },
+      {
+        "id": "trace-note",
+        "scope": "illustrative",
+        "sources": []
+      }
+    ],
+    "refs": [],
+    "assets": [],
+    "extensionBindings": []
+  }
+}

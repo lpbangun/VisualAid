@@ -163,7 +163,7 @@ export function createExplainerHost(input, {assets: rawAssets = [], themes: rawT
           extensionBindings.push({type:original.type,revision:x.revision,view:v.id});
         }
         expandedDrafts.push(v);
-        if (v.type === 'scene') return compileScene(v,at,bind);
+        if (v.type === 'scene') return compileScene(v,at,bind,diagnostics);
         if (v.type === 'image') {
           const image = compileImage(v,at,bind,media,usedMedia);
           // Manifest, credit, review and provider text have no writer clearance.
@@ -299,7 +299,7 @@ export function createExplainerHost(input, {assets: rawAssets = [], themes: rawT
       if (!next.artifact) return {ok:false,diagnostics:next.diagnostics};
       const full = compiled.get(next).artifact;
       requireAt(full.revision===a.revision && full.stateKey===a.stateKey && canonical(full)===canonical(readJSON(artifact,'/artifact')),'/revision','Saved revision or provenance does not match recomputed bindings.',{code:'revision-mismatch'});
-      return {ok:true,release:approve(next,a.review)};
+      return {ok:true,release:approve(next,a.review),diagnostics:next.diagnostics};
     } catch (e) { if (!(e instanceof Diagnostic)) throw e; return {ok:false,diagnostics:[e.issue]}; }
   }
   return Object.freeze({discover,authorBrief,authorImage,compile:proposal=>compile(proposal),revise,authorPreview,render,approve,archive,reopen});

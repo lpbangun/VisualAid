@@ -1,0 +1,43 @@
+--- v1/run.mjs
++++ v1.1/run.mjs
+@@ -6,6 +6,7 @@
+ import {createHash} from 'node:crypto';
+ import {cases,widths,wire} from './cases.mjs';
+ import {measure,selectors} from './measure.mjs';
++import {authorJourney} from './author-observation.mjs';
+ const args=Object.fromEntries(process.argv.slice(2).reduce((a,s,i,all)=>i%2?a:[...a,[s.replace(/^--/,''),all[i+1]]],[]));
+ if(!args.package||!args.playwright||!args.out||!['all','control','regression'].includes(args.group??'all')) {
+   console.error('Usage: node run.mjs --package /unpacked/package --playwright /installed/playwright/index.mjs --chromium /installed/chromium --out /new/output --group all|control|regression');process.exit(2);
+@@ -18,7 +19,7 @@
+ const customSelectors=args.selectors?JSON.parse(await readFile(resolve(args.selectors),'utf8')):{};
+ if(Object.keys(customSelectors).some(k=>!(k in selectors))||Object.values(customSelectors).some(v=>typeof v!=='string'||!v))throw new Error('Invalid selector-only adapter');
+ const activeSelectors={...selectors,...customSelectors};
+-const results={suiteVersion:1,group:args.group??'all',packageIdentity:{},environment:{},counts:{},cases:[],fatalCount:0};
++const results={suiteVersion:'1.1',group:args.group??'all',packageIdentity:{},environment:{},counts:{},cases:[],fatalCount:0};
+ let browser;
+ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+ const settle=page=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+@@ -49,12 +50,14 @@
+     try {const input=wire(test);host=api.createExplainerHost(input.brief);compiled=host.compile(input.draft);issues=compiled.diagnostics??[];}
+     catch(e){if(e.issue)issues=[e.issue];else throw e;}
+     const diagnostic=diagnosticUseful(issues,test),visual=compiled?.outcome==='visual';
+-    addResult(entry,{compileOrUsefulDiagnostic:visual||(test.diagnosticAlternative&&diagnostic),blankAuthorDiagnostic:!test.blank||diagnostic},{diagnostics:issues.length,compiledVisual:visual?1:0});
++    // Only input-invalid empty/ordinary-space assertions remain at the compiler stage.
++    addResult(entry,{compileOrUsefulDiagnostic:visual||(test.diagnosticAlternative&&diagnostic),blankAuthorDiagnostic:!test.diagnosticOnly||diagnostic,fontDependentNamesReachMountedCheck:!test.rasterProbe||test.diagnosticOnly||visual},{diagnostics:issues.length,compiledVisual:visual?1:0});
+     if(!visual)continue;
+     // Synthetic protocol fixture approval is NOT a human approval of this failing candidate.
+     const release=host.approve(compiled,{revision:compiled.artifact.revision,reviewer:'Synthetic acceptance protocol fixture',sourceFit:'checked',pixels:'checked',instruction:'checked'});
+     const reopened=host.reopen(host.archive(release));
+     const projection=host.render(release);
++    const authorProjections={humanPreview:host.render(compiled),writerPreview:host.authorPreview(compiled),...(reopened.ok?{archiveReopenedWriter:host.authorPreview(reopened.release)}:{})};
+     addResult(entry,{archiveReopen:reopened.ok===true&&JSON.stringify(host.render(reopened.release))===JSON.stringify(projection)});
+     for(const width of widths) {
+       const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,offline:true,reducedMotion:'reduce',serviceWorkers:'block'});
+@@ -67,6 +70,7 @@
+       const page=await context.newPage();page.on('pageerror',()=>pageErrors++);
+       try {
+         await page.goto(pathToFileURL(join(output,'harness.html')).href);
++        await authorJourney(page,{projections:authorProjections,test,selectors:activeSelectors,settle,record:(m,meta)=>addResult(entry,m.checks,{width,...meta,...m.counts})});
+         await page.evaluate(({p,S})=>{
+           let handle=VisualAidExplainerV2.mount(document.querySelector('#slot'),p),savedIdentity='';
+           let record=null,sequence=0;

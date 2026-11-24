@@ -1,0 +1,226 @@
+{
+  "sourceCommit": "9bc01e5b09bf85db029ccaf75e77e2aca5e6e101",
+  "packageArchive": "visualaid-core-1.3.0.tgz",
+  "packageArchiveSha256": "e9fad9fc11cdee1cb539d39e3a954ce0084454b9c68c03ae6f26888b1ad63f62",
+  "packCommand": "npm pack --offline --ignore-scripts --cache /home/logani/oprun-evidence/visual-aid-runtime-research/library-goal/chart-adversarial-suite-v1.1/npm-cache --pack-destination /home/logani/oprun-evidence/visual-aid-runtime-research/library-goal/chart-adversarial-suite-v1.1 --json",
+  "files": [
+    {
+      "path": "EXPLAINER.md",
+      "sha256": "ff6d9cbca5c83da568e9558b1710682be3b7745baffd512f236277f75303a04c",
+      "bytes": 16650,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "FRAMEWORK.md",
+      "sha256": "bc30c0a91aa05a96de6cbcb55157ff4f328c6294ca3a6058d84406b216748937",
+      "bytes": 20432,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "INTEGRATION.md",
+      "sha256": "525e704e5d865803f171379ea7330ee328bf7a1ca055ee534ba27352b2cbd875",
+      "bytes": 9833,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "LIBRARY.md",
+      "sha256": "55e8526451a164f3bf12083df7814518f1e0ab0b686d6a85395296c2a8874220",
+      "bytes": 16417,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "README.md",
+      "sha256": "931c168706a588f5c910eab8acc78e7eecdcb4ed0ebb2cd094016e59afc139f9",
+      "bytes": 11461,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "browser/visualaid.css",
+      "sha256": "24a88c79d91af3bb314fc535dfe2e6a54c8e49630e67928ceb5f130d0e586c82",
+      "bytes": 6372,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "browser/visualaid.js",
+      "sha256": "79e72b5e92fd5c35fc6542a27f68e58bd83228b28bf8255967732cc604abc813",
+      "bytes": 4369,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "package.json",
+      "sha256": "24f7176923ba4adc26a25e0425886bd8693b5fc3c8d71d94488fdb6258067d65",
+      "bytes": 1554,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/index.d.mts",
+      "sha256": "f882728fb051b0b4628aa1286fef408ec4cb05103cd7f09b5e015c33f28f6454",
+      "bytes": 7434,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/index.mjs",
+      "sha256": "aefce0f2c68d716ef975469887ee46fb798048e1a96e02d59e2252925670655f",
+      "bytes": 25487,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/kernel.cjs",
+      "sha256": "e425d3ea754196f520f291c649670120fa53c9b9ddeef894c483a641600e23a2",
+      "bytes": 9138,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/proposal.schema.json",
+      "sha256": "eedef1582b318761d1520e0945878809464a33b78f264fbea188518465b101a8",
+      "bytes": 1562,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/runtime.js",
+      "sha256": "f1979b7da0936cf5fee9d338eecf1b1ef7559d1319dede3f49cd31f99a0bfc17",
+      "bytes": 28868,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/style.css",
+      "sha256": "30cc938435d2605352d165843352c2b6b143afc1d42f4ed3fba9d9efffc7c538",
+      "bytes": 9375,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/v2/brief.mjs",
+      "sha256": "537496f358834ad557277956645325facb753e8a3d09a5d739e9f1dc88b5ce33",
+      "bytes": 8048,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/v2/images.mjs",
+      "sha256": "47355507f1bd28304d04437fcd0244d653e25124ae8c073d86cdee7f7eca640d",
+      "bytes": 8878,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/v2/index.d.mts",
+      "sha256": "5e9a8faf2b29dff89457be9bf442c2a9a286537040c47c304e86d79145935393",
+      "bytes": 12520,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/v2/index.mjs",
+      "sha256": "dea818edfca8edbf121915f6e330cdc5ddb465cd2a865c6f6551e1743818bbcc",
+      "bytes": 24395,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/v2/proposal.schema.json",
+      "sha256": "250ca4894dda4eca404fb3104514f96ae05a5d44deb7cc48f9decfacfb7bdd6d",
+      "bytes": 6284,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/v2/runtime.js",
+      "sha256": "63d912d431a98ed717a489a9fc89eadf7763d422c82734b6878a168e2df2210e",
+      "bytes": 40883,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/v2/scene.mjs",
+      "sha256": "9541c8a309eb6ce15831ef953c40d5479343d0dd931a8880f15b7dce1fdfa17f",
+      "bytes": 8508,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/v2/store.cjs",
+      "sha256": "286e9c2a2eb0dd59ee6a48b8ea2e431dd60437efd1e039e8a1d787cb8e238054",
+      "bytes": 3664,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/v2/style.css",
+      "sha256": "e1b82290cabde2be96ea51908d49da7de14a2de606795a624d4c07bd534151f6",
+      "bytes": 8690,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/explainer/v2/validate.mjs",
+      "sha256": "9a376b6f5170cd136e3121d606d6367e7370de39ff511e0f87a92cf95fbbb3bd",
+      "bytes": 6429,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/generate.mjs",
+      "sha256": "710902fefebc2bddd6b5e8e7017b7d6bd60b22ec3d29d71c2b05e8c579b23874",
+      "bytes": 4326,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/library/index.d.mts",
+      "sha256": "cce30291b99d04337ed9199d049ef3cb21e21592588259700281787656509927",
+      "bytes": 6510,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/library/index.mjs",
+      "sha256": "ca30fb8a690231f3ab9153acd9911e2335e3a06ba20f8451a9a6b9ba04ba4154",
+      "bytes": 14709,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/library/schema.mjs",
+      "sha256": "3261671f1de1dfea9ac30e99eea5fd389a224918b9101d463c913570f5dfc35d",
+      "bytes": 9876,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/library/view.mjs",
+      "sha256": "98ae4f7d1f752a826c2a4640fd790369e90092835e676958696af5f337ffa502",
+      "bytes": 9499,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/media.mjs",
+      "sha256": "5ddd85a57cedbd98959a879d4c25e491a6ad0c583a84dab5d2eeee94a5e6a84f",
+      "bytes": 4757,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/spec.mjs",
+      "sha256": "7b33ad492cceed9205dd61d012db2787dcbda3cb54848ba88d3ab9409d70c8b8",
+      "bytes": 5543,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "src/view.mjs",
+      "sha256": "573ee25dd0b26eb0e8367e9fa433e458a7d8d6e157e464ae3b341a4e1a6652bc",
+      "bytes": 12769,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "tests/caller-evidence.json",
+      "sha256": "b64db073c154b398ea1bf3b328e49c4a6e3ede8908064ceaafb30d0fe5835489",
+      "bytes": 1451,
+      "matchesExactGitBlob": true
+    },
+    {
+      "path": "tests/caller-sample.json",
+      "sha256": "6dabc34fb45c156323a380f68842f5a0136dbc644b853069ce1080532917c159",
+      "bytes": 1668,
+      "matchesExactGitBlob": true
+    }
+  ],
+  "fonts": [
+    {
+      "requested": "system-ui",
+      "fontconfigPath": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+      "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+    },
+    {
+      "requested": "Unifont",
+      "fontconfigPath": "/usr/share/fonts/opentype/unifont/unifont.otf",
+      "sha256": "2498b80f9664fef91e6988d7e082146a2082a7e7bb4a2deb2fbf9a365aa2970c"
+    }
+  ],
+  "chromiumBinarySha256": "670ba079b75107746ba41abad131180a31a7c7219aa1bd4061fb471f4535d541",
+  "playwrightEntrySha256": "a0f5715ea22354f922791a9c53dc012d5d5c067ff9cc4cd35ffb7cd272071a9f"
+}

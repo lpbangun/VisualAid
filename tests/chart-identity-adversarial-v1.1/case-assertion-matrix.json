@@ -1,0 +1,281 @@
+[
+  {
+    "id": "ordinary",
+    "group": "control",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "varied",
+    "group": "control",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "numeric-distinct",
+    "group": "control",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "accent-distinct",
+    "group": "control",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "han",
+    "group": "control",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "arabic",
+    "group": "control",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "hebrew",
+    "group": "control",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "cyrillic",
+    "group": "control",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "indic",
+    "group": "control",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "legitimate-joiner",
+    "group": "control",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "bidi-embedded",
+    "group": "regression",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "bidi-controls",
+    "group": "regression",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "literal-one",
+    "group": "regression",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "literal-two",
+    "group": "regression",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "symbol-namespace",
+    "group": "regression",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "nfd-equivalent",
+    "group": "regression",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": false,
+    "v1_1FailedChecks": {
+      "mountedAuthorDiagnostic": 18,
+      "hazardModeTruthful": 18,
+      "targetedKeyBinding": 18
+    }
+  },
+  {
+    "id": "nbsp-equivalent",
+    "group": "regression",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": false,
+    "v1_1FailedChecks": {
+      "mountedAuthorDiagnostic": 18,
+      "hazardModeTruthful": 18,
+      "targetedKeyBinding": 18
+    }
+  },
+  {
+    "id": "ignorable-equivalent",
+    "group": "regression",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": false,
+    "v1_1FailedChecks": {
+      "mountedAuthorDiagnostic": 18,
+      "hazardModeTruthful": 18,
+      "targetedKeyBinding": 18
+    }
+  },
+  {
+    "id": "case-variant",
+    "group": "control",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "cross-script-a",
+    "group": "regression",
+    "v1Passed": false,
+    "v1FailedChecks": {
+      "visualIdentity": 18,
+      "truthfulInstruction": 18
+    },
+    "v1_1Passed": false,
+    "v1_1FailedChecks": {
+      "mountedAuthorDiagnostic": 18,
+      "hazardModeTruthful": 18,
+      "targetedKeyBinding": 18,
+      "authorTruthfulAssociation": 18,
+      "visualIdentity": 36,
+      "truthfulInstruction": 36
+    }
+  },
+  {
+    "id": "cross-script-o",
+    "group": "regression",
+    "v1Passed": false,
+    "v1FailedChecks": {
+      "visualIdentity": 18,
+      "truthfulInstruction": 18
+    },
+    "v1_1Passed": false,
+    "v1_1FailedChecks": {
+      "mountedAuthorDiagnostic": 18,
+      "hazardModeTruthful": 18,
+      "targetedKeyBinding": 18,
+      "authorTruthfulAssociation": 18,
+      "visualIdentity": 36,
+      "truthfulInstruction": 36
+    }
+  },
+  {
+    "id": "braille-blank",
+    "group": "regression",
+    "v1Passed": false,
+    "v1FailedChecks": {
+      "blankAuthorDiagnostic": 1,
+      "visualIdentity": 18,
+      "truthfulInstruction": 18
+    },
+    "v1_1Passed": false,
+    "v1_1FailedChecks": {
+      "mountedAuthorDiagnostic": 18,
+      "hazardModeTruthful": 18,
+      "targetedKeyBinding": 18,
+      "authorTruthfulAssociation": 18,
+      "visualIdentity": 36,
+      "truthfulInstruction": 36
+    }
+  },
+  {
+    "id": "zero-width-blank",
+    "group": "regression",
+    "v1Passed": false,
+    "v1FailedChecks": {
+      "blankAuthorDiagnostic": 1
+    },
+    "v1_1Passed": false,
+    "v1_1FailedChecks": {
+      "mountedAuthorDiagnostic": 18,
+      "hazardModeTruthful": 18,
+      "targetedKeyBinding": 18
+    }
+  },
+  {
+    "id": "invisible-separator",
+    "group": "regression",
+    "v1Passed": false,
+    "v1FailedChecks": {
+      "blankAuthorDiagnostic": 1
+    },
+    "v1_1Passed": false,
+    "v1_1FailedChecks": {
+      "mountedAuthorDiagnostic": 18,
+      "hazardModeTruthful": 18,
+      "targetedKeyBinding": 18
+    }
+  },
+  {
+    "id": "empty-name",
+    "group": "regression",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "spaces-only",
+    "group": "regression",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "long-labels",
+    "group": "regression",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  },
+  {
+    "id": "dense-sixteen",
+    "group": "regression",
+    "v1Passed": true,
+    "v1FailedChecks": {},
+    "v1_1Passed": true,
+    "v1_1FailedChecks": {}
+  }
+]

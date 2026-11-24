@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "suiteVersion": 1,
+  "algorithm": "SHA-256",
+  "baselineCommit": "4edbe318a238d19a7647f34054a9009fc73fd5b0",
+  "manifestScope": "Exact frozen source/docs/package-hash metadata and aggregate baseline outputs; excludes this manifest, SHA256SUMS, ZIP, unpacked package and calibration intermediates.",
+  "files": [
+    {
+      "path": "run.mjs",
+      "sha256": "aea69ac57c4195dd9331843373c46be81ab1a4cbc931d72df11950eaeaf4af09",
+      "bytes": 12261
+    },
+    {
+      "path": "cases.mjs",
+      "sha256": "3a88791bab69eae64701484a1fcc5db2a441e3aecf9cf571cd85a2a084786052",
+      "bytes": 4790
+    },
+    {
+      "path": "measure.mjs",
+      "sha256": "1c3ff0ad8b2b9fc2c91287560335528487d135c5dc7f005b30f3378bec3bfb92",
+      "bytes": 9497
+    },
+    {
+      "path": "README.md",
+      "sha256": "0938f23c97f2a47c63e9bfedc82a98803ea49e5cc61304adcd36f1ab1a311d50",
+      "bytes": 9619
+    },
+    {
+      "path": "REPORT.md",
+      "sha256": "d575bcb15c00bfe03cdb0cd778ab5d7abe59872048eadbcc752974682aa63911",
+      "bytes": 9092
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "e9bb31e04979a2bab9f7c056f001f19e89b33f84f26a04dc1e7ceb727f8cde6c",
+      "bytes": 4846
+    },
+    {
+      "path": "verify-manifest.py",
+      "sha256": "fdcf433fd2889f85a0b9af6ba01b93f5a349653f809d44b08e76b1f3283892a4",
+      "bytes": 921
+    },
+    {
+      "path": "baseline-package.json",
+      "sha256": "874ab0a38c0b270c6948802941069cc1b423583059870056edc4a7aee9a8bc2a",
+      "bytes": 3758
+    },
+    {
+      "path": "baseline-summary.json",
+      "sha256": "0abb9b0fb38d0739c022833dc9baf12558aa226bfb30e52a439a6e4a0e69505e",
+      "bytes": 3067
+    },
+    {
+      "path": "frozen-baseline/all/result.json",
+      "sha256": "814c7c8efc7229d8bbf0eb01eca9ae3265d1fd2eb82293246744b6a6be8c17a4",
+      "bytes": 762146
+    },
+    {
+      "path": "frozen-baseline/control/result.json",
+      "sha256": "a10919024ea09882fabe251b445ece5e7b2fa595e046164bbbea474f3833921f",
+      "bytes": 316701
+    },
+    {
+      "path": "frozen-baseline/regression/result.json",
+      "sha256": "f763d4fe577a9dd127d541def6dcf58f4c70c5abbd882ddc9a9b843381b1f209",
+      "bytes": 446361
+    },
+    {
+      "path": "frozen-baseline/repeat/result.json",
+      "sha256": "814c7c8efc7229d8bbf0eb01eca9ae3265d1fd2eb82293246744b6a6be8c17a4",
+      "bytes": 762146
+    }
+  ]
+}

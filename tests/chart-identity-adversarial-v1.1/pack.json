@@ -1,0 +1,186 @@
+[
+  {
+    "id": "@visualaid/core@1.3.0",
+    "name": "@visualaid/core",
+    "version": "1.3.0",
+    "size": 120718,
+    "unpackedSize": 368359,
+    "shasum": "01cf0d6a346b5686a93f193ff5b5ae1088d60adb",
+    "integrity": "sha512-2308t/L/o3c58sFygFcxf65C8mdUnvp/FxhCbPSjBVMNyW01cG1ijdy7dz2KxNhrPQ+YE3t6Y9ZbOV2PG74lqA==",
+    "filename": "visualaid-core-1.3.0.tgz",
+    "files": [
+      {
+        "path": "EXPLAINER.md",
+        "size": 16650,
+        "mode": 420
+      },
+      {
+        "path": "FRAMEWORK.md",
+        "size": 20432,
+        "mode": 420
+      },
+      {
+        "path": "INTEGRATION.md",
+        "size": 9833,
+        "mode": 420
+      },
+      {
+        "path": "LIBRARY.md",
+        "size": 16417,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 11461,
+        "mode": 420
+      },
+      {
+        "path": "browser/visualaid.css",
+        "size": 6372,
+        "mode": 420
+      },
+      {
+        "path": "browser/visualaid.js",
+        "size": 4369,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 1554,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/index.d.mts",
+        "size": 7434,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/index.mjs",
+        "size": 25487,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/kernel.cjs",
+        "size": 9138,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/proposal.schema.json",
+        "size": 1562,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/runtime.js",
+        "size": 28868,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/style.css",
+        "size": 9375,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/v2/brief.mjs",
+        "size": 8048,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/v2/images.mjs",
+        "size": 8878,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/v2/index.d.mts",
+        "size": 12520,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/v2/index.mjs",
+        "size": 24395,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/v2/proposal.schema.json",
+        "size": 6284,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/v2/runtime.js",
+        "size": 40883,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/v2/scene.mjs",
+        "size": 8508,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/v2/store.cjs",
+        "size": 3664,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/v2/style.css",
+        "size": 8690,
+        "mode": 420
+      },
+      {
+        "path": "src/explainer/v2/validate.mjs",
+        "size": 6429,
+        "mode": 420
+      },
+      {
+        "path": "src/generate.mjs",
+        "size": 4326,
+        "mode": 420
+      },
+      {
+        "path": "src/library/index.d.mts",
+        "size": 6510,
+        "mode": 420
+      },
+      {
+        "path": "src/library/index.mjs",
+        "size": 14709,
+        "mode": 420
+      },
+      {
+        "path": "src/library/schema.mjs",
+        "size": 9876,
+        "mode": 420
+      },
+      {
+        "path": "src/library/view.mjs",
+        "size": 9499,
+        "mode": 420
+      },
+      {
+        "path": "src/media.mjs",
+        "size": 4757,
+        "mode": 420
+      },
+      {
+        "path": "src/spec.mjs",
+        "size": 5543,
+        "mode": 420
+      },
+      {
+        "path": "src/view.mjs",
+        "size": 12769,
+        "mode": 420
+      },
+      {
+        "path": "tests/caller-evidence.json",
+        "size": 1451,
+        "mode": 420
+      },
+      {
+        "path": "tests/caller-sample.json",
+        "size": 1668,
+        "mode": 420
+      }
+    ],
+    "entryCount": 34,
+    "bundled": []
+  }
+]

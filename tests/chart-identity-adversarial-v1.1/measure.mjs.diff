@@ -1,0 +1,13 @@
+--- v1/measure.mjs
++++ v1.1/measure.mjs
+@@ -62,7 +62,9 @@
+     return parseFloat(getComputedStyle(t).fontSize)*(t.getScreenCTM?.().a??1)>=11.9;
+   });
+   // Deterministic font-local ink test, not screenshot similarity or a Unicode spoof oracle.
+-  const canvas=document.createElement('canvas');canvas.width=768;canvas.height=128;
++  // Added only for v1.1 hostile-canvas tests: the independent oracle is a clean
++  // iframe realm; the product still sees the deliberately unavailable main-realm API.
++  const canvas=(test.unavailableCanvas?window.chartOracleFrame.contentDocument:document).createElement('canvas');canvas.width=768;canvas.height=128;
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});
+   function ink(s,node) {
+     const style=getComputedStyle(node??g.querySelector('text'));

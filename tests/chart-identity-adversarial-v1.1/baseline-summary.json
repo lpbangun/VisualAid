@@ -1,0 +1,64 @@
+{
+  "sourceCommit": "9bc01e5b09bf85db029ccaf75e77e2aca5e6e101",
+  "v1Parent": {
+    "counts": {
+      "cases": 28,
+      "passedCases": 23,
+      "failedCases": 5,
+      "aggregateObservations": 1096,
+      "failedAssertions": 111,
+      "compatibilityFailures": 0
+    },
+    "exitCode": 1
+  },
+  "v1_1All": {
+    "counts": {
+      "cases": 28,
+      "passedCases": 20,
+      "failedCases": 8,
+      "aggregateObservations": 2032,
+      "failedAssertions": 702,
+      "compatibilityFailures": 0
+    },
+    "exitCode": 1
+  },
+  "v1_1Control": {
+    "counts": {
+      "cases": 11,
+      "passedCases": 11,
+      "failedCases": 0,
+      "aggregateObservations": 858,
+      "failedAssertions": 0,
+      "compatibilityFailures": 0
+    },
+    "exitCode": 0
+  },
+  "v1_1Supplemental": {
+    "counts": {
+      "cases": 13,
+      "passedCases": 2,
+      "failedCases": 11,
+      "failedAssertions": 396,
+      "compatibilityFailures": 0
+    },
+    "exitCode": 1
+  },
+  "environment": {
+    "node": "v26.8.2",
+    "chromium": "149.0.7827.55",
+    "widths": [
+      320,
+      390,
+      1280
+    ],
+    "reducedMotion": true,
+    "deviceScaleFactor": 1
+  },
+  "assets": {
+    "runtime": "63d912d431a98ed717a489a9fc89eadf7763d422c82734b6878a168e2df2210e",
+    "style": "e1b82290cabde2be96ea51908d49da7de14a2de606795a624d4c07bd534151f6",
+    "store": "286e9c2a2eb0dd59ee6a48b8ea2e431dd60437efd1e039e8a1d787cb8e238054"
+  },
+  "allFinalRerunAggregateBytesIdentical": true,
+  "noPageErrorsOrForbiddenRequestsOrJourneyExceptions": true
+}

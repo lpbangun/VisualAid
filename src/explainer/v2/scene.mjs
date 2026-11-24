@@ -104,5 +104,10 @@ export function compileScene(v, at, bind) {
   });
   requireAt(placed.some(o => o.shape && o.entity), `${at}/objects`, 'A scene needs at least one evidenced object.');
   return { id: v.id, type: v.type, size: v.size, caption: bind.claim(v.caption,`${at}/caption`), entities: [...entityIds], relationships: [...relationIds],
-    objects: placed.filter(o => o.shape).map(({id,matrix,entity,role,shape,labelAt}) => ({id,matrix,entity,role,shape,labelAt})), relations };
+    objects: placed.filter(o => o.shape).map(({id,matrix,entity,role,shape,labelAt,parent}) => {
+      // Projection-only context for browser label review, not a validity or archive rule.
+      const ancestors = [];
+      for (let p = parent; p; p = p.parent) if (p.entity) ancestors.push(p.id);
+      return {id,matrix,entity,role,shape,labelAt,...(labelAt && ancestors.length ? {ancestors} : {})};
+    }), relations };
 }

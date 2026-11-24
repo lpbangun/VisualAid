@@ -63,7 +63,7 @@ export type BoundEntity = {id:string;label:string;description:string};
 export type Matrix = [number,number,number,number,number,number];
 export type RasterBasis = Basis & {mime:'image/jpeg'|'image/png';byteLength:number};
 export type RenderView = {id:string;caption:string;entities:string[];relationships:string[]} & (
-  {type:'scene';size:Point;objects:{id:string;matrix:Matrix;entity:BoundEntity|null;role:Role;shape:Geometry['shape'];labelAt:Point|null}[];
+  {type:'scene';size:Point;objects:{id:string;matrix:Matrix;entity:BoundEntity|null;role:Role;shape:Geometry['shape'];labelAt:Point|null;ancestors?:string[]}[];
     relations:(Relation & {text:string;points:Point[]|null;role:Role})[]} |
   {type:'chart';title:string;encoding:'bars'|'line';dataset:string;x:{label:string;unit?:string};y:Dataset['y'];
     rows:{x?:number;y:number;entity?:string;object:BoundEntity|null}[]} |
@@ -111,10 +111,12 @@ export function readStored<T>(store:Pick<Store<T>,'read'>,key:string):Promise<{o
 export function writeStored<T>(store:Store<T>, key:string,expectedToken:string|null,value:T):Promise<{ok:true;record:Stored<T>}|Failure>;
 export type State = {version:2;stateKey:string;stage:string|null;opened:('hint'|'example'|'detail')[];reflection:string};
 export type ExplainerEvent = {version:2;kind:'stage'|'follow-up';revision:string;stage:string|null};
+export type SceneLabelObservation = {view:string;measured:boolean;mode:'direct'|'keyed'|'text'|'unmeasured';
+  findings:{kind:string;object?:string;with?:string}[];keyed:{object:string;entity:string;key:string}[]};
 export interface Handle {
   snapshot():State;
   save(store:Store<State>,key:string,expectedToken:string|null):ReturnType<typeof writeStored<State>>;
-  inspect():{phase:string;revision:string;stateKey:string;stage:string|null;scrollViews:{view:string;width:number;contentWidth:number}[];media:{view:string;status:string}[];note:string};
+  inspect():{phase:string;revision:string;stateKey:string;stage:string|null;scrollViews:{view:string;width:number;contentWidth:number}[];media:{view:string;status:string}[];labels:SceneLabelObservation[];note:string};
   destroy():void;
 }
 declare global {

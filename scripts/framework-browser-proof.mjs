@@ -41,7 +41,7 @@ try {
   const roleStyle=async r=>cut.locator(`[data-relation=${r}] polyline`).evaluate(n=>{const s=getComputedStyle(n);return {stroke:s.stroke,dash:s.strokeDasharray,width:s.strokeWidth};});
   const native=[await roleStyle('warm-enter'),await roleStyle('cool-enter'),await roleStyle('energy')];
   assert.equal(new Set(native.map(s=>s.stroke)).size,3); assert.equal(new Set(native.map(s=>s.dash)).size,3);
-  const labels=await cut.locator('svg text').allTextContents();
+  const labels=await cut.locator('svg text:visible').allTextContents();
   assert.deepEqual(labels,['Housing','Warm duct','Dividing wall','Cool duct','Warm inlet','Warm outlet','Cool inlet','Cool outlet','Heat: warm → cool']);
   await select.focus(); await select.press('ArrowDown'); assert.equal(await select.inputValue(),'warm-pass');
   assert.equal(await cut.locator('svg [data-relation=warm-enter][data-focused]').count(),1);

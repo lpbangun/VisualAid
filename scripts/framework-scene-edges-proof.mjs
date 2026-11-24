@@ -58,7 +58,7 @@ async function measure(page,key) {
     return {docWidth:document.documentElement.scrollWidth,windowWidth:innerWidth,svg:rect(svg),viewBox:svg.getAttribute('viewBox'),overflow:getComputedStyle(svg).overflow,
       rail:{left,right:left+rail.clientWidth,x:rail.scrollLeft,max:rail.scrollWidth-rail.clientWidth},cue:cue&&!cue.hidden?cue.innerText:null,
       side:Object.fromEntries(['left','right'].map(dir=>[dir,[...fig.querySelectorAll(`[data-side=${dir}] [data-part]`)].map(n=>n.textContent)])),
-      labels:[...svg.querySelectorAll('text')].map(n=>({id:n.dataset.entity,name:n.textContent,box:rect(n),anchor:[+n.getAttribute('x'),+n.getAttribute('y')],
+      labels:[...svg.querySelectorAll('text')].filter(n=>n.checkVisibility({visibilityProperty:true})).map(n=>({id:n.dataset.entity,name:n.textContent,box:rect(n),anchor:[+n.getAttribute('x'),+n.getAttribute('y')],
         px:parseFloat(getComputedStyle(n).fontSize)*svg.getScreenCTM().a,focused:n.hasAttribute('data-focused')})),
       stations:[...svg.querySelectorAll('[data-object]')].map(n=>{const p=n.transform.baseVal.getItem(0).matrix;return [p.e,p.f];}),
       route:svg.querySelector('polyline').getAttribute('points')};

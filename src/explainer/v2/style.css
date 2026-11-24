@@ -22,6 +22,21 @@
 .vax2 .vax2-rail svg { display: block; background: var(--vax2-paper); width: 100%; min-width: var(--vax2-drawing); height: auto; }
 .vax2 .vax2-rail-cue, .vax2 .vax2-chart-note { color: var(--vax2-ink); font-size: .875rem; padding: .45rem .65rem; border-inline-start: 2px solid var(--vax2-neutral); }
 .vax2 .vax2-rail-cue p + p { margin-top: .2rem; }
+.vax2 .vax2-rail[data-scene-fallback] { position: relative; overflow: clip; }
+/* Keep metrics available for recovery without painting or reserving the drawing. */
+.vax2 .vax2-rail[data-scene-fallback] > svg { position: absolute; visibility: hidden; inset: 0 auto auto 0; }
+.vax2 svg :is(.vax2-scene-probes, [data-scene-inactive]) { visibility: hidden; }
+.vax2 :is(.vax2-scene-unavailable, .vax2-scene-key, .vax2-scene-alternative, .vax2-scene-review) { padding: .6rem .65rem; }
+.vax2 :is(.vax2-scene-key, .vax2-scene-alternative, .vax2-scene-review) { border-inline-start: 2px solid var(--vax2-neutral); }
+.vax2 .vax2-scene-review { font-size: .875rem; }
+.vax2 .vax2-scene-key ul { list-style: none; padding: 0; }
+.vax2 .vax2-scene-key li:not([hidden]) { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: start; gap: .55rem; }
+.vax2 .vax2-scene-key :is(strong, [data-description]) { display: block; }
+.vax2 :is(.vax2-scene-key,.vax2-scene-alternative) bdi { white-space: pre-wrap; }
+.vax2 .vax2-scene-token { border: 1px solid currentColor; border-radius: 4px; padding: .05em .35em; font: 700 .875rem/1.45 system-ui, sans-serif; }
+.vax2 svg .vax2-scene-badge rect { fill: var(--vax2-paper); stroke: var(--vax2-ink); }
+.vax2 svg .vax2-scene-badge text { fill: var(--vax2-ink); font: 700 14px system-ui, sans-serif; direction: ltr; unicode-bidi: isolate; }
+.vax2 svg .vax2-scene-badge[data-focused] rect { stroke-width: 3px; }
 .vax2 .vax2-chart-axes { font-size: .875rem; }
 .vax2 .vax2-bar-key { min-width: 0; padding: .6rem .65rem; border-inline-start: 2px solid var(--vax2-neutral); }
 .vax2 .vax2-bar-key > p { font-size: .875rem; }
@@ -75,7 +90,7 @@
   .vax2 svg [data-role] { --mark: CanvasText; }
   .vax2 :is(.vax2-label,.vax2-tick) { fill: CanvasText; stroke: Canvas; }
   .vax2 .vax2-object { fill: Canvas; }
-  .vax2 svg .vax2-bar-badge rect { fill: Canvas; stroke: CanvasText; }
-  .vax2 svg .vax2-bar-badge text { fill: CanvasText; }
+  .vax2 svg :is(.vax2-bar-badge, .vax2-scene-badge) rect { fill: Canvas; stroke: CanvasText; }
+  .vax2 svg :is(.vax2-bar-badge, .vax2-scene-badge) text { fill: CanvasText; }
   .vax2 svg [data-focused] :is(.vax2-point,.vax2-bar) { stroke: Canvas; filter: drop-shadow(0 0 1.25px CanvasText); }
 }

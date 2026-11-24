@@ -34,14 +34,16 @@
   const tag = (node,k,id) => { if (id) node.setAttribute(`data-${k}`,id); return node; };
   function canvas(w,h) { return svg('svg',{viewBox:`0 0 ${w} ${h}`,width:w,height:h,'aria-hidden':'true',focusable:'false'}); }
   let cueId=0;
-  function rail(label,image,minWidth,parts,layout) {
-    const n=add(make('div',null,'vax2-rail'),image), cue=make('div',null,'vax2-rail-cue');
+  function rail(label,image,minWidth,parts,layout,{probes=[],fallback=null}={}) {
+    const n=add(make('div',null,'vax2-rail'),image,fallback), cue=make('div',null,'vax2-rail-cue');
     image.style.setProperty('--vax2-drawing',`${minWidth}px`);
     n.setAttribute('role','region'); n.setAttribute('aria-label',label); n.dir='ltr'; n.tabIndex=0;
     cue.hidden=true; cue.id=`vax2-rail-cue-${++cueId}`;
     let frame=0, previous='';
     function sync(reveal=false) {
-      if (!n.clientWidth) return;
+      if (!n.clientWidth || n.hasAttribute('data-scene-fallback')) {
+        cue.hidden=true; n.removeAttribute('aria-describedby'); return;
+      }
       const box=n.getBoundingClientRect(), scale=box.width/n.offsetWidth || 1;
       const left=box.left+n.clientLeft*scale, width=n.clientWidth*scale, right=left+width;
       const entries=[...parts], focused=entries.filter(([node])=>node.hasAttribute('data-focused'));
@@ -85,75 +87,236 @@
     n.addEventListener('scroll',onScroll,{passive:true});
     return {nodes:[cue,n],update,
       observe(entities){
-        const resize=()=>update(entities(),false);
-        const observer=new ResizeObserver(resize); observer.observe(n); observer.observe(image);
+        let pending=0;
         const fonts=()=>update(entities(),false,true);
+        // Scene writes (viewBox and switching display modes) can resize the rail. Batch
+        // observer-driven work outside RO delivery; stable measurement nodes never flip weights.
+        const resize=fallback ? ()=>{
+          if (!pending) pending=requestAnimationFrame(()=>{pending=0;fonts();});
+        } : ()=>update(entities(),false);
+        const observer=typeof ResizeObserver==='function' ? new ResizeObserver(resize) : null;
+        for (const el of [n,image,...probes]) observer?.observe(el);
+        // Inheritance can change the position/visibility of text without resizing its box.
+        const attributes=fallback && typeof MutationObserver==='function' ? new MutationObserver(fonts) : null;
+        for (let el=n;el;el=el.parentElement ?? el.getRootNode().host) attributes?.observe(el,{attributes:true,attributeFilter:['class','style','dir','hidden']});
         document.fonts?.addEventListener('loadingdone',fonts);
-        return ()=>{observer.disconnect();document.fonts?.removeEventListener('loadingdone',fonts);n.removeEventListener('scroll',onScroll);cancelAnimationFrame(frame);};
+        if (fallback) document.fonts?.addEventListener('loadingerror',fonts);
+        return ()=>{observer?.disconnect();attributes?.disconnect();document.fonts?.removeEventListener('loadingdone',fonts);
+          if (fallback) document.fonts?.removeEventListener('loadingerror',fonts);
+          n.removeEventListener('scroll',onScroll);cancelAnimationFrame(frame);cancelAnimationFrame(pending);};
       }};
   }
-  function scene(view,register) {
+  // All boxes below are in scene coordinates. Keep stroke/underline clearance
+  // explicit; getBBox() alone describes layout, not every painted pixel.
+  const boxOf=n=>{const {x,y,width,height}=n.getBBox();return [x,y,x+width,y+height];};
+  const grow=([l,t,r,b],d)=>[l-d,t-d,r+d,b+d];
+  const union=(a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])];
+  const hits=(a,b)=>a[0]<=b[2]&&a[1]<=b[3]&&a[2]>=b[0]&&a[3]>=b[1];
+  const corners=([l,t,r,b])=>[[l,t],[r,t],[r,b],[l,b]];
+  function pathHits(box,path,closed) {
+    // Clip each segment against the box, then check whether the path encloses it.
+    let inside=false;
+    for (let i=closed?0:1;i<path.length;i++) {
+      const a=path.at(i-1), b=path[i];
+      let enter=0, exit=1;
+      for (let k=0;k<2;k++) {
+        const d=b[k]-a[k];
+        if (!d) { if (a[k]<box[k] || a[k]>box[k+2]) exit=-1; continue; }
+        const p=(box[k]-a[k])/d, q=(box[k+2]-a[k])/d;
+        enter=Math.max(enter,Math.min(p,q)); exit=Math.min(exit,Math.max(p,q));
+      }
+      if (exit>=enter) return true;
+      const [x,y]=box;
+      if (closed && (a[1]>y)!==(b[1]>y) && x<a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1])) inside=!inside;
+    }
+    return inside;
+  }
+  function scene(view,register,preview) {
     const g = canvas(...view.size);
-    const marks=svg('g'), routes=svg('g'), labels=svg('g'), parts=new Map();
+    const marks=svg('g'), routes=svg('g'), labels=svg('g'), badges=svg('g'), probes=svg('g',{class:'vax2-scene-probes'}), parts=new Map();
+    const entries=[], markGeometry=[], routeGeometry=[];
+    const key=add(make('section',null,'vax2-scene-key'),make('h4','Scene label key'),make('p','Match each boxed key in the drawing to its part below.'));
+    const rows=add(key,make('ul')).lastChild;
+    const fallback=make('p','Drawing unavailable. Read the parts and relationships below.','vax2-scene-unavailable');
+    const note=make('p',null,'vax2-scene-review'); note.hidden=true;
     const objects=new Map(view.objects.filter(o=>o.entity).map(o=>[o.entity.id,o.entity]));
     for (const o of view.objects) {
       const s=o.shape, attrs={transform:`matrix(${o.matrix.join(' ')})`,class:'vax2-object','vector-effect':'non-scaling-stroke'};
       const n = s.type==='rect' ? svg('rect',{...attrs,width:s.width,height:s.height}) : s.type==='ellipse' ?
         svg('ellipse',{...attrs,cx:s.width/2,cy:s.height/2,rx:s.width/2,ry:s.height/2}) : svg(s.type,{...attrs,points:points(s.points)});
       marks.append(tag(tag(role(n,o.role),'object',o.id),'entity',o.entity?.id));
-      if (o.entity) parts.set(n,[`entity:${o.entity.id}`,o.entity.label]);
+      if (o.entity) {
+        parts.set(n,[`entity:${o.entity.id}`,o.entity.label]);
+        const [a,b,c,d,x,y]=o.matrix;
+        const outline=(s.points ?? corners([0,0,s.width,s.height])).map(([u,v])=>[a*u+c*v+x,b*u+d*v+y]);
+        markGeometry.push({o,n,outline,closed:s.type!=='polyline'});
+      }
       if (o.labelAt) {
-        const label=tag(svg('text',{x:o.labelAt[0],y:o.labelAt[1],class:'vax2-label'},o.entity.label),'entity',o.entity.id);
-        labels.append(label); parts.set(label,[`entity:${o.entity.id}`,o.entity.label]);
+        const [x,y]=o.labelAt, e=o.entity, code=`K${entries.length+1}`;
+        const attrs={x,y,class:'vax2-label'};
+        const label=tag(svg('text',{...attrs,'data-label-object':o.id},e.label),'entity',e.id);
+        const plain=svg('text',attrs,e.label), bold=svg('text',{...attrs,'data-focused':''},e.label);
+        const badge=tag(svg('g',{class:'vax2-scene-badge','data-label-object':o.id}),'entity',e.id);
+        const frame=svg('rect',{rx:4}), glyph=svg('text',{x,y},code);
+        badge.append(frame,glyph);
+        const token=make('bdi',code,'vax2-scene-token'); token.dir='ltr';token.dataset.key=code;
+        const description=make('bdi',e.description);description.dataset.description='';
+        const row=tag(add(make('li'),token,add(make('span'),add(make('strong'),isolate(e.label)),description)),'entity',e.id);
+        row.dataset.labelObject=o.id;
+        const part=[`entity:${e.id}`,e.label];
+        labels.append(label); badges.append(badge); probes.append(plain,bold);rows.append(row);
+        entries.push({o,code,label,plain,bold,badge,frame,glyph,row,part});
       }
     }
     for (const r of view.relations) {
       if (!r.points) continue;
       const route=tag(role(svg('g'),r.role),'relation',r.id);
       route.append(svg('polyline',{class:'vax2-route',points:points(r.points),'vector-effect':'non-scaling-stroke'}));
+      let arrow=null;
       if (r.kind==='flow') {
         const [a,b]=r.points.slice(-2), dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
         const ux=dx/len,uy=dy/len,L=Math.min(11,len*.8);
-        route.append(svg('polygon',{class:'vax2-arrow',points:points([b,[b[0]-L*ux-4*uy,b[1]-L*uy+4*ux],[b[0]-L*ux+4*uy,b[1]-L*uy-4*ux]])}));
+        arrow=[b,[b[0]-L*ux-4*uy,b[1]-L*uy+4*ux],[b[0]-L*ux+4*uy,b[1]-L*uy-4*ux]];
+        route.append(svg('polygon',{class:'vax2-arrow',points:points(arrow)}));
       }
+      routeGeometry.push({r,arrow});
       routes.append(route); parts.set(route,[`relation:${r.id}`,relationName(r)]);
     }
-    g.append(marks,routes,labels);
+    g.append(marks,routes,labels,badges,probes);
     function relationName(r) {
       const verb={flow:'to',linked:'linked to',inside:'inside',above:'above',separate:'separate from'}[r.kind];
       return `${objects.get(r.from).label} ${verb} ${objects.get(r.to).label}`;
     }
     const list=make('ul'), rels=make('ul');
-    for (const e of objects.values()) list.append(tag(add(make('li'),make('strong',e.label),` — ${e.description}`),'entity',e.id));
-    for (const r of view.relations) rels.append(tag(add(make('li'),make('strong',relationName(r)),` — ${r.text}`),'relation',r.id));
+    const verbs={flow:'to',linked:'linked to',inside:'inside',above:'above',separate:'separate from'};
+    const fingerprints=new Map(), duplicates=new Set();
+    for (const e of objects.values()) {
+      const name=categoryFingerprint(e.label);
+      if (fingerprints.has(name)) { duplicates.add(e.id);duplicates.add(fingerprints.get(name)); }
+      else fingerprints.set(name,e.id);
+    }
+    const copy=id=>[isolate(objects.get(id).label),...(duplicates.has(id) ? [' (',isolate(id),')'] : [])];
+    for (const e of objects.values()) list.append(tag(add(make('li'),add(make('strong'),...copy(e.id)),' — ',isolate(e.description)),'entity',e.id));
+    for (const r of view.relations) rels.append(tag(add(make('li'),add(make('strong'),...copy(r.from),` ${verbs[r.kind]} `,...copy(r.to)),' — ',isolate(r.text)),'relation',r.id));
+    const words=add(make('div'),make('h4','Parts'),list,rels.children.length ? make('h4','Relationships') : null,rels.children.length ? rels : null);
+    const alternative=make('div',null,'vax2-scene-alternative');
     const [w,h]=view.size;
     const minWidth=width=>Math.ceil(width*12/14); // Keep 14-unit labels at least 12 CSS px.
-    let viewport=g.getAttribute('viewBox');
-    function layout(available) {
-      if (!available || !labels.childElementCount) return;
-      // Label anchors can be inside the authored frame while the rendered text extends past it.
-      // Reserve space for both weights so stage changes don't resize or shift the drawing.
-      const texts=[...labels.children];
-      const flip=()=>texts.forEach(n=>n.toggleAttribute('data-focused'));
-      const current=labels.getBBox();
-      flip(); const alternate=labels.getBBox(); flip();
-      // Keep the authored geometry and label anchors exactly where they are. Add only the
-      // missing margins (including room for the text halo and focus underline).
-      let left=0, top=0, right=w, bottom=h;
-      const pad=8;
-      for (const {x,y,width,height} of [current,alternate]) {
-        left=Math.min(left,Math.floor(x-pad)); top=Math.min(top,Math.floor(y-pad));
-        right=Math.max(right,Math.ceil(x+width+pad)); bottom=Math.max(bottom,Math.ceil(y+height+pad));
+    let viewport=g.getAttribute('viewBox'), camera, observation, signature;
+    const visible=()=>{
+      const n=g.parentElement, b=g.getBoundingClientRect();
+      return g.isConnected && !!n?.clientWidth && b.width>0 && b.height>0 &&
+        (n.checkVisibility?.({visibilityProperty:true,opacityProperty:true,contentVisibilityAuto:true}) ?? getComputedStyle(n).visibility==='visible');
+    };
+    const railView=rail('Spatial or process view',g,minWidth(w),parts,layout,{
+      probes:entries.flatMap(({plain,bold,glyph})=>[plain,bold,glyph]),fallback
+    });
+    const report=(measured,mode,findings=[],keyed=[])=>({view:view.id,measured,mode,findings,keyed:keyed.map(({o,code})=>({object:o.id,entity:o.entity.id,key:code}))});
+    railView.inspect=()=> visible() ? structuredClone(observation) : report(false,'unmeasured',[{kind:'not-visible'}]);
+    function present(mode,findings=[],keyed=[]) {
+      const textOnly=mode==='text';
+      observation=report(!findings.some(f=>['not-visible','measurement-unavailable'].includes(f.kind)),mode,findings,keyed);
+      const next=JSON.stringify(observation);
+      if (next===signature) return;
+      signature=next;
+      const keyedSet=new Set(keyed);
+      for (const entry of entries) {
+        const {label,badge,row,part}=entry, on=keyedSet.has(entry);
+        label.toggleAttribute('data-scene-inactive',on||textOnly);
+        badge.toggleAttribute('data-scene-inactive',!on);
+        row.hidden=!on;
+        parts.delete(label);parts.delete(badge);
+        if (!textOnly) parts.set(on ? badge : label,part);
       }
-      const width=right-left, height=bottom-top, next=`${left} ${top} ${width} ${height}`;
-      if (next===viewport) return;
-      viewport=next;
-      g.setAttribute('viewBox',viewport); g.setAttribute('width',width); g.setAttribute('height',height);
-      g.style.setProperty('--vax2-drawing',`${minWidth(width)}px`);
+      key.hidden=!keyed.length;
+      if (textOnly && !alternative.childElementCount) alternative.append(...words.cloneNode(true).children);
+      fallback.hidden=alternative.hidden=!textOnly;
+      g.parentElement.toggleAttribute('data-scene-fallback',textOnly);
+      note.hidden=!preview || !findings.length;
+      if (!note.hidden) {
+        const clues=findings.slice(0,4).map(({kind,object,with:other})=>[kind,object,other].filter(Boolean).join(' / '));
+        const more=findings.length>4 ? ` (+${findings.length-4}; see layout inspection)` : '';
+        note.textContent=textOnly ? `Drawing not verified (${clues.join('; ')}${more}). Check in a visible browser with SVG text measurement. For placement conflicts, revise the named objects’ labelAt anchors with room around parts and arrows, then review the actual drawing.` :
+          `Review these possible crossings in the drawing (${clues.join('; ')}${more}). Intentional overlaps may be fine; check which part each label names and whether the route is still readable.`;
+      }
     }
-    return [...register(rail('Spatial or process view',g,minWidth(w),parts,layout)),
-      disclose('Read the parts and relationships',add(make('div'),make('h4','Parts'),list,
-        rels.children.length ? make('h4','Relationships') : null,rels.children.length ? rels : null))];
+    function layout(_available,_entities,remeasure) {
+      if (!visible()) { present('text',[{kind:'not-visible'}]);return; }
+      // Stage changes only select an already measured weight; they do not
+      // recompute the camera (SVG metrics can round differently after resizing).
+      if (!remeasure && observation && observation.findings[0]?.kind!=='not-visible') return;
+      if (!entries.length) { present('direct');return; }
+      if (typeof ResizeObserver!=='function') { present('text',[{kind:'measurement-unavailable'}]);return; }
+      try {
+        for (const e of entries) {
+          const {plain,bold,glyph,frame}=e;
+          const b=[boxOf(plain),boxOf(bold),boxOf(glyph)];
+          if (!b.every(([l,t,r,b])=>[l,t,r,b].every(Number.isFinite) && r>l && b>t)) {
+            present('text',[{kind:'measurement-unavailable',object:e.o.id}]); return;
+          }
+          const style=getComputedStyle(bold), pad=Math.max(2,parseFloat(style.strokeWidth)/2,parseFloat(style.fontSize)*.22);
+          if (!Number.isFinite(pad)) { present('text',[{kind:'measurement-unavailable',object:e.o.id}]); return; }
+          e.nameBox=union(b[0],b[1]); e.clearance=grow(e.nameBox,pad);
+          const [l,t,r,B]=grow(b[2],4);
+          for (const [k,v] of Object.entries({x:l,y:t,width:r-l,height:B-t})) if (+frame.getAttribute(k)!==v) frame.setAttribute(k,v);
+          e.badgeBox=grow([l,t,r,B],2); // includes the focused outline
+        }
+        // Close the set over name/name and then badge/name intersections. A key
+        // never moves; if the resulting keys cannot coexist, show text instead.
+        const keyed=new Set();
+        entries.forEach((e,i)=>{for(let j=i+1;j<entries.length;j++) if(hits(e.clearance,entries[j].clearance)) { keyed.add(e);keyed.add(entries[j]); }});
+        for (const e of keyed) for (const other of entries) if (!keyed.has(other) && hits(e.badgeBox,other.clearance)) keyed.add(other);
+        const findings=[];
+        const conflict=(kind,e,other)=>present('text',[{kind,object:e.o.id,with:other}]);
+        for (const [i,e] of entries.entries()) {
+          const {o}=e, isKey=keyed.has(e), b=isKey ? e.badgeBox : e.clearance;
+          if (isKey) for(let j=i+1;j<entries.length;j++) if(keyed.has(entries[j])&&hits(b,entries[j].badgeBox)) return conflict('key/key',e,entries[j].o.id);
+          // Check the topmost entity fill at the anchor, not a transformed bounding box.
+          // Parent parts are allowed; an arbitrary foreign part underneath is ambiguous.
+          const top=markGeometry.findLast(({o:mark,n,closed})=>{
+            if (!closed) return false;
+            const [a,b,c,d,x,y]=mark.matrix, [X,Y]=o.labelAt, det=a*d-b*c;
+            return n.isPointInFill(new DOMPoint((d*(X-x)-c*(Y-y))/det,(-b*(X-x)+a*(Y-y))/det));
+          });
+          const foreign=id=>id!==o.id && !o.ancestors?.includes(id);
+          if (top && foreign(top.o.id)) return conflict('anchor/foreign part',e,top.o.id);
+          for (const {r,arrow} of routeGeometry) {
+            const arrowHit=arrow&&pathHits(b,arrow,true), routeHit=pathHits(grow(b,3),r.points,false);
+            if (isKey && (arrowHit || routeHit)) return conflict(arrowHit?'key/arrowhead':'key/route',e,r.id);
+            if (arrowHit || routeHit) findings.push({kind:arrowHit?'name/arrowhead':'name/route',object:o.id,with:r.id});
+          }
+          for (const m of markGeometry) if (foreign(m.o.id) && pathHits(b,m.outline,m.closed)) {
+            // Ellipse outlines here are conservative bounds, not a pixel intersection.
+            if (isKey) return conflict('key/possible foreign part',e,m.o.id);
+            findings.push({kind:'name/possible foreign part',object:o.id,with:m.o.id});
+          }
+        }
+        // Hold both name weights in the camera calculation even when only a key
+        // is painted. Geometry and the key decision do not depend on the stage.
+        let clearance=[0,0,w,h], margins=clearance;
+        for (const e of entries) {
+          clearance=union(clearance,grow(e.clearance,2));
+          margins=union(margins,grow(e.nameBox,8));
+          if (keyed.has(e)) clearance=union(clearance,grow(e.badgeBox,2));
+        }
+        const nextEdges=union(clearance,margins).map((v,i)=>i<2 ? Math.floor(v) : Math.ceil(v));
+        // Rescaling SVG can change getBBox() by a fraction of a unit. Do not
+        // chase one-unit rounding at the margins when the painted area still fits.
+        if (!camera || !camera.every((v,i)=>Math.abs(v-nextEdges[i])<=1 && (i<2?v<=clearance[i]:v>=clearance[i]))) {
+          camera=nextEdges;
+          const [l,t,r,b]=camera, width=r-l,height=b-t,next=`${l} ${t} ${width} ${height}`;
+          if (next!==viewport) {
+            viewport=next;g.setAttribute('viewBox',next);g.setAttribute('width',width);g.setAttribute('height',height);
+            g.style.setProperty('--vax2-drawing',`${minWidth(width)}px`);
+          }
+        }
+        present(keyed.size?'keyed':'direct',findings,entries.filter(e=>keyed.has(e)));
+      } catch {
+        // Some engines/hosts expose an SVG node without usable metrics or hit tests.
+        present('text',[{kind:'measurement-unavailable'}]);
+      }
+    }
+    return [...register(railView),key,alternative,note,disclose('Read the parts and relationships',words)];
   }
   function chart(v,register) {
     if (v.withheld) return [make('p','Chart data withheld from writer preview. A human reviewer can inspect the original axes and values.','vax2-withheld')];
@@ -346,7 +509,7 @@
       const kind=v.type==='image'?(raster?.withheld?'Image placeholder':v.kind==='photo'?(v.pins.length?'Source photograph · annotated':'Source photograph · plain'):'Fictional illustration'):
         v.type==='chart'?(v.withheld?'Chart placeholder':'Supplied data'):'Schematic';
       figure.append(add(make('figcaption'),make('p',`${String(i+1).padStart(2,'0')}  /  ${kind}`,'vax2-kicker'),make('p',v.caption)));
-      add(figure,...(v.type==='scene'?scene(v,register):v.type==='chart'?chart(v,register):photo(v,raster,writer)));
+      add(figure,...(v.type==='scene'?scene(v,register,spec.phase==='preview'):v.type==='chart'?chart(v,register):photo(v,raster,writer)));
       root.append(figure);
     }
     for (const word of spec.words) root.append(make('p',word,'vax2-words'));
@@ -411,8 +574,9 @@
         return globalThis.VisualAidStoreV2.writeStored(store,key,expectedToken,snapshot());
       },
       inspect:()=>({phase:spec.phase,revision:spec.revision,stateKey:spec.stateKey,stage:state.stage,
-        scrollViews:[...root.querySelectorAll('.vax2-rail')].map(n=>({view:n.closest('figure').dataset.view,width:n.clientWidth,contentWidth:n.scrollWidth})),
+        scrollViews:[...root.querySelectorAll('.vax2-rail')].map(n=>({view:n.closest('figure').dataset.view,width:n.clientWidth,contentWidth:n.hasAttribute('data-scene-fallback')?n.clientWidth:n.scrollWidth})),
         media:[...root.querySelectorAll('[data-decoding]')].map(n=>({view:n.closest('figure').dataset.view,status:n.dataset.decoding})),
+        labels:rails.filter(r=>r.inspect).map(r=>r.inspect()),
         note:'Browser observations only; inspect pixels, semantic fit and correspondence separately.'}),
       destroy(){disposed=true;stopObserving.forEach(stop=>stop());root.remove();}
     });

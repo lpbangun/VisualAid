@@ -35,9 +35,9 @@ test('public discovery, strict draft, immutable result and input boundary', () =
 
 test('complex scene verifies endpoints, nesting, bounds, type and declared obligations', () => {
   const {brief,draft}=exchanger(), host=createExplainerHost(brief); const r=host.compile(draft);
-  const v=host.render(r).spec.views[0]; assert.equal(v.relations.length,10);assert.equal(v.objects.length,12);
+  const v=host.render(r).spec.views[0]; assert.equal(v.relations.length,10);assert.equal(v.objects.length,13);
   const port=v.relations.find(r=>r.id==='warm-leave').points.at(-1);
-  assert(Math.abs(port[0]-701.8)<1e-8 && port[1]===29);
+  assert(Math.abs(port[0]-686.6)<1e-8 && Math.abs(port[1]-56.2)<1e-8);
   for (const [code,path,change] of [
     ['relationship-mismatch','/views/0/relations/0/from/object',d=>{d.views[0].relations[0].from.object='in-b';}],
     ['unknown-anchor','/views/0/relations/0/from/anchor',d=>{d.views[0].relations[0].from.anchor='void';}],
@@ -67,7 +67,7 @@ test('graph preserves values and units; no mislabeled measure or implied spacing
 
 test('extensions cannot substitute factual strings, endpoints or values after expansion', () => {
   const {brief,draft}=editorial();const host=createExplainerHost(brief,{extensions:[feedbackStrip]});
-  const good=host.compile(draft);assert.equal(good.outcome,'visual');assert.equal(good.artifact.extensionBindings[0].revision,'strip-1');
+  const good=host.compile(draft);assert.equal(good.outcome,'visual');assert.equal(good.artifact.extensionBindings[0].revision,'strip-2');
   diagnostic(createExplainerHost(brief).compile(draft),'unknown-reference','/views/0/type');
   const rev=structuredClone(draft);rev.views[0].revision='unsupported';diagnostic(host.compile(rev),'extension-version','/views/0/revision');
   const attack=structuredClone(draft);attack.views[0].props.entities.reverse();diagnostic(host.compile(attack),'relationship-mismatch','/views/0/$expanded/relations/0/from/object');

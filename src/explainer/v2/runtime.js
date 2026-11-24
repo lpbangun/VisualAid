@@ -30,20 +30,78 @@
   const role = (node, r) => { node.setAttribute('data-role',r); return node; };
   const tag = (node,k,id) => { if (id) node.setAttribute(`data-${k}`,id); return node; };
   function canvas(w,h) { return svg('svg',{viewBox:`0 0 ${w} ${h}`,width:w,height:h,'aria-hidden':'true',focusable:'false'}); }
-  function rail(label, image) {
-    const n = add(make('div',null,'vax2-rail'),image);
-    n.setAttribute('role','region'); n.setAttribute('aria-label',`${label}; scroll diagram if needed`); n.tabIndex=0;
-    return n;
+  let cueId=0;
+  function rail(label,image,minWidth,parts,layout) {
+    const n=add(make('div',null,'vax2-rail'),image), cue=make('div',null,'vax2-rail-cue');
+    image.style.setProperty('--vax2-drawing',`${minWidth}px`);
+    n.setAttribute('role','region'); n.setAttribute('aria-label',label); n.dir='ltr'; n.tabIndex=0;
+    cue.hidden=true; cue.id=`vax2-rail-cue-${++cueId}`;
+    let frame=0, previous='';
+    function sync(reveal=false) {
+      if (!n.clientWidth) return;
+      const box=n.getBoundingClientRect(), scale=box.width/n.offsetWidth || 1;
+      const left=box.left+n.clientLeft*scale, width=n.clientWidth*scale, right=left+width;
+      const entries=[...parts], focused=entries.filter(([node])=>node.hasAttribute('data-focused'));
+      const bounds=(focused.length ? focused : entries).map(([node,part])=>[node.getBoundingClientRect(),part]).filter(([b])=>b.width||b.height);
+      if (reveal && focused.length && bounds.length && n.scrollWidth>n.clientWidth) {
+        const a=Math.min(...bounds.map(([b])=>b.left)), b=Math.max(...bounds.map(([b])=>b.right));
+        // Fit a small focus if possible. A wider focus has no single correct scroll position.
+        // Use instant rail-only movement (also under reduced motion); never move document focus.
+        if (b-a<=width && (a<left-.75 || b>right+.75)) {
+          n.scrollTo({left:n.scrollLeft+((a+b)/2-(left+right)/2)/scale,behavior:'instant'});
+          return sync();
+        }
+      }
+      const scrollable=n.scrollWidth>n.clientWidth;
+      cue.hidden=!scrollable;
+      if (!scrollable) { n.removeAttribute('aria-describedby'); return; }
+      n.setAttribute('aria-describedby',cue.id);
+      const sides=[new Map(),new Map()];
+      for (const [b,[id,name]] of bounds) {
+        if (b.left<left-.75) sides[0].set(id,name);
+        if (b.right>right+.75) sides[1].set(id,name);
+      }
+      const signature=JSON.stringify([focused.length>0,...sides.map(m=>[...m])]);
+      if (signature===previous) return;
+      previous=signature;
+      cue.replaceChildren(make('p','Scroll the drawing sideways: swipe, or focus the drawing and use the Left/Right arrow keys.'));
+      sides.forEach((items,i)=>{
+        if (!items.size) return;
+        const side=make('p'), name=i?'Right':'Left'; side.dataset.side=name.toLowerCase();
+        side.append(make('strong',`${name}: ${focused.length?'in focus — ':''}`));
+        [...items].forEach(([id,text],j)=>{
+          const part=make('span',text); part.dataset.part=id;
+          if (j) side.append('; ');
+          side.append(part);
+        });
+        cue.append(side);
+      });
+    }
+    const update=(entities,reveal)=>{ layout?.(n.clientWidth,entities); sync(reveal); };
+    const onScroll=()=>{ if (!frame) frame=requestAnimationFrame(()=>{frame=0;sync();}); };
+    n.addEventListener('scroll',onScroll,{passive:true});
+    return {nodes:[cue,n],update,
+      observe(entities){
+        const resize=()=>update(entities(),false);
+        const observer=new ResizeObserver(resize); observer.observe(n); observer.observe(image);
+        document.fonts?.addEventListener('loadingdone',resize);
+        return ()=>{observer.disconnect();document.fonts?.removeEventListener('loadingdone',resize);n.removeEventListener('scroll',onScroll);cancelAnimationFrame(frame);};
+      }};
   }
-  function scene(view) {
+  function scene(view,register) {
     const g = canvas(...view.size);
-    const marks=svg('g'), routes=svg('g'), labels=svg('g');
+    const marks=svg('g'), routes=svg('g'), labels=svg('g'), parts=new Map();
+    const objects=new Map(view.objects.filter(o=>o.entity).map(o=>[o.entity.id,o.entity]));
     for (const o of view.objects) {
       const s=o.shape, attrs={transform:`matrix(${o.matrix.join(' ')})`,class:'vax2-object','vector-effect':'non-scaling-stroke'};
       const n = s.type==='rect' ? svg('rect',{...attrs,width:s.width,height:s.height}) : s.type==='ellipse' ?
         svg('ellipse',{...attrs,cx:s.width/2,cy:s.height/2,rx:s.width/2,ry:s.height/2}) : svg(s.type,{...attrs,points:points(s.points)});
       marks.append(tag(tag(role(n,o.role),'object',o.id),'entity',o.entity?.id));
-      if (o.labelAt) labels.append(tag(svg('text',{x:o.labelAt[0],y:o.labelAt[1],class:'vax2-label'},o.entity.label),'entity',o.entity.id));
+      if (o.entity) parts.set(n,[`entity:${o.entity.id}`,o.entity.label]);
+      if (o.labelAt) {
+        const label=tag(svg('text',{x:o.labelAt[0],y:o.labelAt[1],class:'vax2-label'},o.entity.label),'entity',o.entity.id);
+        labels.append(label); parts.set(label,[`entity:${o.entity.id}`,o.entity.label]);
+      }
     }
     for (const r of view.relations) {
       if (!r.points) continue;
@@ -54,54 +112,96 @@
         const ux=dx/len,uy=dy/len,L=Math.min(11,len*.8);
         route.append(svg('polygon',{class:'vax2-arrow',points:points([b,[b[0]-L*ux-4*uy,b[1]-L*uy+4*ux],[b[0]-L*ux+4*uy,b[1]-L*uy-4*ux]])}));
       }
-      routes.append(route);
+      routes.append(route); parts.set(route,[`relation:${r.id}`,relationName(r)]);
     }
     g.append(marks,routes,labels);
-    const objects = new Map(view.objects.filter(o=>o.entity).map(o=>[o.entity.id,o.entity]));
-    const parts = make('ul'), rels = make('ul');
-    for (const e of objects.values()) parts.append(tag(add(make('li'),make('strong',e.label),` — ${e.description}`),'entity',e.id));
-    for (const r of view.relations) {
-      const from=objects.get(r.from).label, to=objects.get(r.to).label;
+    function relationName(r) {
       const verb={flow:'to',linked:'linked to',inside:'inside',above:'above',separate:'separate from'}[r.kind];
-      rels.append(tag(add(make('li'),make('strong',`${from} ${verb} ${to}`),` — ${r.text}`),'relation',r.id));
+      return `${objects.get(r.from).label} ${verb} ${objects.get(r.to).label}`;
     }
-    return [rail('Spatial or process view',g),disclose('Read the parts and relationships',add(make('div'),make('h4','Parts'),parts,
-      rels.children.length ? make('h4','Relationships') : null,rels.children.length ? rels : null))];
+    const list=make('ul'), rels=make('ul');
+    for (const e of objects.values()) list.append(tag(add(make('li'),make('strong',e.label),` — ${e.description}`),'entity',e.id));
+    for (const r of view.relations) rels.append(tag(add(make('li'),make('strong',relationName(r)),` — ${r.text}`),'relation',r.id));
+    // A 14-unit scene label must render at least 12 CSS px; keep authored 2-D geometry intact.
+    return [...register(rail('Spatial or process view',g,Math.ceil(view.size[0]*12/14),parts)),
+      disclose('Read the parts and relationships',add(make('div'),make('h4','Parts'),list,
+        rels.children.length ? make('h4','Relationships') : null,rels.children.length ? rels : null))];
   }
-  function chart(v) {
-    const w=680,h=300,g=canvas(w,h),R=w-28,T=31,B=h-58, rows=v.rows, bars=v.encoding==='bars';
+  function chart(v,register) {
+    const rows=v.rows, bars=v.encoding==='bars', h=247, T=16, B=206;
     let min=Math.min(...rows.map(r=>r.y)), max=Math.max(...rows.map(r=>r.y));
     if (bars) { min=Math.min(0,min); max=Math.max(0,max); }
     if (max===min) { if (bars) max=1; else { min-=1; max+=1; } }
     const tickSet=new Set([min,max,min<0&&max>0 ? 0 : Number(((min+max)/2).toFixed(7))]);
-    const L=Math.max(66,16+Math.max(...[...tickSet].map(n=>String(n).length))*7.5), width=R-L;
-    const x=(r,i)=>L+width*(bars?(i+.5)/rows.length:(r.x-rows[0].x)/(rows.at(-1).x-rows[0].x));
+    const L=Math.max(40,16+Math.max(...[...tickSet].map(n=>String(n).length))*9);
+    const floor=Math.max(240,L+24+(bars?rows.length*24:85)), g=canvas(floor,h);
+    const note=make('p',null,'vax2-chart-note'), parts=new Map(), marks=[], labels=[], rowNames=[];
+    note.hidden=true;
+    const names=rows.map(r=>bars?r.object.label:String(r.x));
     const y=value=>B-(B-T)*(value-min)/(max-min);
-    const grid=svg('g');
-    for (const val of tickSet) {
-      grid.append(svg('line',{x1:L,y1:y(val),x2:R,y2:y(val),class:val===0?'vax2-base':'vax2-grid'}),svg('text',{x:L-8,y:y(val),class:'vax2-tick','text-anchor':'end','dominant-baseline':'middle'},String(val)));
+    let drawn=0;
+    function layout(available,entities) {
+      if (!available) return;
+      const w=Math.max(available,floor), R=w-24, width=R-L, slot=width/rows.length;
+      if (drawn!==w) {
+        drawn=w;
+        g.setAttribute('viewBox',`0 0 ${w} ${h}`);g.setAttribute('width',w);
+        const grid=svg('g'), x=(r,i)=>L+width*(bars?(i+.5)/rows.length:(r.x-rows[0].x)/(rows.at(-1).x-rows[0].x));
+        for (const val of tickSet) {
+          grid.append(svg('line',{x1:L,y1:y(val),x2:R,y2:y(val),class:val===0?'vax2-base':'vax2-grid'}),svg('text',{x:L-8,y:y(val),class:'vax2-tick','text-anchor':'end','dominant-baseline':'middle'},String(val)));
+        }
+        grid.append(svg('path',{d:`M ${L} ${T} V ${B} H ${R}`,fill:'none',class:'vax2-base'}));
+        g.replaceChildren(grid);
+        if (!bars) g.append(role(svg('polyline',{points:points(rows.map((r,i)=>[x(r,i),y(r.y)])),class:'vax2-route'}),'primary'));
+        parts.clear();
+        const bw=Math.min(65,slot*.63);
+        rows.forEach((r,i)=>{
+          const X=x(r,i),Y=y(r.y),mark=tag(role(svg('g',{'data-sample':i}),bars?'neutral':'primary'),'entity',r.entity);
+          if (bars && r.y!==0) mark.append(svg('rect',{x:X-bw/2,y:Math.min(Y,y(0)),width:bw,height:Math.abs(Y-y(0)),class:'vax2-bar'}));
+          else if (bars) mark.append(svg('line',{x1:X-bw/2,x2:X+bw/2,y1:Y,y2:Y,class:'vax2-route'}));
+          else mark.append(svg('line',{x1:X,x2:X,y1:B,y2:B+6,class:'vax2-base vax2-x-tick'}),svg('circle',{cx:X,cy:Y,r:5,class:'vax2-point'}));
+          const anchor=bars?'middle':i===0?'start':i===rows.length-1?'end':'middle';
+          labels[i]=svg('text',{x:X,y:B+23,'text-anchor':anchor,class:'vax2-tick'},names[i]);
+          mark.append(labels[i]);marks[i]=mark;g.append(mark);parts.set(mark,[`sample:${i}`,names[i]]);
+        });
+      }
+      const focused=rows.map(r=>entities.has(r.entity));
+      marks.forEach((m,i)=>m.toggleAttribute('data-focused',focused[i]));
+      if (bars) {
+        const key=[];
+        labels.forEach((label,i)=>{
+          label.textContent=names[i];
+          const numbered=label.getBBox().width>slot-6;
+          if (numbered) {label.textContent=String(i+1);key.push(`${i+1} ${names[i]}`);}
+          rowNames[i].data=numbered?`${i+1}. ${names[i]}`:names[i];
+        });
+        note.textContent=key.length?`Category key: ${key.join('; ')}.`:'';
+      } else {
+        const accepted=[], order=new Set([...rows.keys()].filter(i=>focused[i]).concat(0,rows.length-1,[...rows.keys()]));
+        // Measure the actual attached font (including focus weight). Labels never move off
+        // their sample x; conflicting labels are omitted, not rounded or replaced with ticks.
+        labels.forEach(label=>label.removeAttribute('data-omitted'));
+        const boxes=labels.map(label=>label.getBBox());
+        for (const i of order) {
+          const {x,width}=boxes[i], right=x+width;
+          if (x<3 || right>w-3 || accepted.some(([a,b])=>right+5>a && x<b+5)) labels[i].setAttribute('data-omitted','');
+          else accepted.push([x,right]);
+        }
+        const omitted=rows.length-accepted.length;
+        note.textContent=omitted?`${omitted} of ${rows.length} sample times are not labelled to avoid overlap. Use “Read the exact values” for every sample.`:'';
+      }
+      note.hidden=!note.textContent;
     }
-    grid.append(svg('line',{x1:L,y1:T,x2:L,y2:B,class:'vax2-base'}),svg('text',{x:8,y:15,class:'vax2-tick'},`${v.y.label}${unit(v.y.unit)}`),
-      svg('text',{x:(L+R)/2,y:h-9,'text-anchor':'middle',class:'vax2-tick'},`${v.x.label}${unit(v.x.unit)}`));
-    g.append(grid);
-    if (!bars) g.append(role(svg('polyline',{points:points(rows.map((r,i)=>[x(r,i),y(r.y)])),class:'vax2-route'}),'primary'));
     const tbl=make('table'); tbl.append(make('caption',`${v.title} · exact supplied values`),add(make('thead'),add(make('tr'),...[[v.x.label,v.x.unit],...(rows.some(r=>!bars&&r.object)?[['Linked part',undefined]]:[]),[v.y.label,v.y.unit]].map(([s,u])=>{const n=make('th',s+(u?unit(u):''));n.scope='col';return n;}))));
-    const body=make('tbody');
-    const named=rows.some(r=>!bars&&r.object), bw=Math.min(65,(width/rows.length)*.63);
+    const body=make('tbody'), named=rows.some(r=>!bars&&r.object);
     rows.forEach((r,i)=>{
-      const X=x(r,i),Y=y(r.y),mark=tag(role(svg('g'),'primary'),'entity',r.entity);
-      if (bars && r.y!==0) mark.append(svg('rect',{x:X-bw/2,y:Math.min(Y,y(0)),width:bw,height:Math.abs(Y-y(0)),class:'vax2-bar'}));
-      else if (bars) mark.append(svg('line',{x1:X-bw/2,x2:X+bw/2,y1:Y,y2:Y,class:'vax2-route'}));
-      else mark.append(svg('circle',{cx:X,cy:Y,r:5,class:'vax2-point'}));
-      const label=bars?r.object.label:String(r.x);
-      if (bars) mark.append(svg('text',{x:X,y:B+24,'text-anchor':'middle',class:'vax2-tick'},label.length*7>width/rows.length-3 ? `${i+1}` : label));
-      else if (i===0||i===rows.length-1 || (rows.length<=7&&rows.every((q,j)=>j===0||x(q,j)-x(rows[j-1],j-1)>110))) mark.append(svg('text',{x:X,y:B+23,'text-anchor':i===0?'start':i===rows.length-1?'end':'middle',class:'vax2-tick'},String(r.x)));
-      g.append(mark);
-      const name=make('th',bars?(label.length*7>width/rows.length-3?`${i+1}. ${label}`:label):label); name.scope='row';
+      const name=make('th',names[i]); name.scope='row';rowNames[i]=name.firstChild;
       body.append(tag(add(make('tr'),name,named?make('td',r.object?.label ?? '—'):null,make('td',String(r.y))),'entity',r.entity));
     });
     tbl.append(body);
-    return [make('h4',v.title),rail('Data chart',g),make('p',bars?'Bar lengths share a zero baseline.':'Points use actual x positions. Lines guide the eye between supplied points.'),disclose('Read the exact values',tbl)];
+    const axes=add(make('p',null,'vax2-chart-axes'),make('strong','Horizontal: '),`${v.x.label}${unit(v.x.unit)} · `,make('strong','Vertical: '),`${v.y.label}${unit(v.y.unit)}`);
+    return [make('h4',v.title),axes,...register(rail('Data chart',g,floor,parts,layout)),
+      make('p',bars?'Bar lengths share a zero baseline.':'Points use actual x positions. Lines guide the eye between supplied points.'),note,disclose('Read the exact values',tbl)];
   }
   function photo(v, media) {
     const a=media.get(v.asset);
@@ -142,7 +242,9 @@
     const verified=options.state===undefined ? {ok:true,state:blank(spec)} : validateState(spec,options.state);
     if (!verified.ok) throw Object.assign(new Error(verified.message),{code:verified.code});
     let state=verified.state, disposed=false;
-    const root=make('section',null,'vax2'), updates=[];
+    const root=make('section',null,'vax2'), updates=[], rails=[], supportDetails=new Map();
+    const register=r=>{rails.push(r);return r.nodes;};
+    let focusedEntities=new Set();
     root.setAttribute('aria-label',spec.title); root.dataset.revision=spec.revision;
     for (const [k,value] of Object.entries(spec.theme)) root.style.setProperty(`--vax2-${k}`,value);
     const pushEvent = (kind) => {
@@ -157,7 +259,7 @@
       root.append(add(make('div',null,'vax2-stage'),add(make('label','Focus of the view'),select),status));
       select.addEventListener('change',()=>{
         if (disposed || !spec.stages.some(s=>s.id===select.value) || select.value===state.stage) return;
-        state={...state,stage:select.value}; refresh(); pushEvent('stage');
+        state={...state,stage:select.value}; refresh(true); pushEvent('stage');
       });
       updates.push(s=>{select.value=s.id;status.textContent=s.note;});
     }
@@ -167,7 +269,7 @@
       const figure=make('figure',null,'vax2-view'); figure.dataset.view=v.id;
       const kind=v.type==='image'?(v.kind==='photo'?(v.pins.length?'Source photograph · annotated':'Source photograph · plain'):'Fictional illustration'):v.type==='chart'?'Supplied data':'Schematic';
       figure.append(add(make('figcaption'),make('p',`${String(i+1).padStart(2,'0')}  /  ${kind}`,'vax2-kicker'),make('p',v.caption)));
-      figure.append(...(v.type==='scene'?scene(v):v.type==='chart'?chart(v):photo(v,media)));
+      add(figure,...(v.type==='scene'?scene(v,register):v.type==='chart'?chart(v,register):photo(v,media)));
       root.append(figure);
     }
     for (const word of spec.words) root.append(make('p',word,'vax2-words'));
@@ -175,7 +277,7 @@
       const supports=make('section',null,'vax2-support'); supports.append(make('h3','Optional support'));
       for (const k of scopes) if (spec.supports[k]) {
         const d=disclose(supportNames[k],make('p',spec.supports[k]));
-        d.addEventListener('toggle',()=>{if (!disposed && d.open && !state.opened.includes(k)) state={...state,opened:[...state.opened,k]};});
+        supportDetails.set(k,d);d.addEventListener('toggle',readAssistance);
         supports.append(d);
       }
       root.append(supports);
@@ -197,34 +299,45 @@
       }
       root.append(disclose('Sources and scope',add(make('div'),spec.illustrative?make('p','Includes illustrative material; this is not observational evidence.'):null,list.children.length?list:null)));
     }
-    function refresh() {
-      const s=spec.stages.find(x=>x.id===state.stage);
-      if (!s) return;
-      const entities=new Set(s.entities), relations=new Set(s.relations);
-      root.querySelectorAll('[data-entity], [data-relation]').forEach(n=>{
-        const on=entities.has(n.dataset.entity)||relations.has(n.dataset.relation);
-        n.toggleAttribute('data-focused',on);
-        const cell=n.matches('li') ? n : n.matches('tr') ? n.querySelector('th') : null;
-        if (cell) {
-          cell.querySelector('.vax2-focus-text')?.remove();
-          if (on) cell.prepend(make('span','In focus: ','vax2-focus-text'));
-        }
-      });
-      updates.forEach(fn=>fn(s));
+    function readAssistance() {
+      if (disposed) return;
+      // The native disclosure opens synchronously; its toggle event arrives later.
+      const newOpens=[...supportDetails].filter(([k,d])=>d.open&&!state.opened.includes(k)).map(([k])=>k);
+      if (newOpens.length) state={...state,opened:[...state.opened,...newOpens]};
     }
-    refresh(); target.append(root);
+    function snapshot() { readAssistance(); return structuredClone(state); }
+    function refresh(reveal) {
+      const s=spec.stages.find(x=>x.id===state.stage);
+      if (s) {
+        focusedEntities=new Set(s.entities);
+        const relations=new Set(s.relations);
+        root.querySelectorAll('[data-entity], [data-relation]').forEach(n=>{
+          const on=focusedEntities.has(n.dataset.entity)||relations.has(n.dataset.relation);
+          n.toggleAttribute('data-focused',on);
+          const cell=n.matches('li') ? n : n.matches('tr') ? n.querySelector('th') : null;
+          if (cell) {
+            cell.querySelector('.vax2-focus-text')?.remove();
+            if (on) cell.prepend(make('span','In focus: ','vax2-focus-text'));
+          }
+        });
+        updates.forEach(fn=>fn(s));
+      }
+      rails.forEach(r=>r.update(focusedEntities,reveal));
+    }
+    target.append(root); refresh(true);
+    const stopObserving=rails.map(r=>r.observe(()=>focusedEntities));
     return Object.freeze({
-      snapshot:()=>structuredClone(state),
+      snapshot,
       async save(store,key,expectedToken) {
         if (disposed || spec.phase!=='released') return {ok:false,code:'not-live',message:'Only a mounted released aid can save learner state.'};
         if (!globalThis.VisualAidStoreV2) return {ok:false,code:'missing-store-helper',message:'Load the packaged host store helper before saving.'};
-        return globalThis.VisualAidStoreV2.writeStored(store,key,expectedToken,state);
+        return globalThis.VisualAidStoreV2.writeStored(store,key,expectedToken,snapshot());
       },
       inspect:()=>({phase:spec.phase,revision:spec.revision,stateKey:spec.stateKey,stage:state.stage,
         scrollViews:[...root.querySelectorAll('.vax2-rail')].map(n=>({view:n.closest('figure').dataset.view,width:n.clientWidth,contentWidth:n.scrollWidth})),
         media:[...root.querySelectorAll('[data-decoding]')].map(n=>({view:n.closest('figure').dataset.view,status:n.dataset.decoding})),
         note:'Browser observations only; inspect pixels, semantic fit and correspondence separately.'}),
-      destroy(){disposed=true;root.remove();}
+      destroy(){disposed=true;stopObserving.forEach(stop=>stop());root.remove();}
     });
   }
   globalThis.VisualAidExplainerV2=Object.freeze({mount,validateState});

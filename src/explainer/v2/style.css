@@ -19,7 +19,10 @@
 .vax2 .vax2-view { margin-top: 1.35rem; border-top: 1px solid #78809075; padding-top: .85rem; display: grid; min-width: 0; gap: .6rem; }
 .vax2 figcaption p + p { margin-top: .25rem; }
 .vax2 .vax2-rail { overflow-x: auto; border: 1px solid #78809075; border-radius: .65rem; scrollbar-color: var(--vax2-neutral) transparent; }
-.vax2 .vax2-rail svg { display: block; background: var(--vax2-paper); width: 100%; min-width: min(620px, var(--vax2-drawing, 620px)); height: auto; }
+.vax2 .vax2-rail svg { display: block; background: var(--vax2-paper); width: 100%; min-width: var(--vax2-drawing); height: auto; }
+.vax2 .vax2-rail-cue, .vax2 .vax2-chart-note { color: var(--vax2-ink); font-size: .875rem; padding: .45rem .65rem; border-inline-start: 2px solid var(--vax2-neutral); }
+.vax2 .vax2-rail-cue p + p { margin-top: .2rem; }
+.vax2 .vax2-chart-axes { font-size: .875rem; }
 .vax2 .vax2-photo { display: block; width: min(100%, 36rem); height: auto; background: #171821; overflow: hidden; }
 .vax2 .vax2-photo[hidden] { display: none; }
 .vax2 svg [data-role] { --mark: var(--vax2-neutral); --dash: none; }
@@ -31,11 +34,12 @@
 .vax2 :is(.vax2-arrow,.vax2-bar,.vax2-point) { fill: var(--mark); }
 .vax2 .vax2-label, .vax2 .vax2-tick { fill: var(--vax2-ink); font: 650 14px var(--vax2-system); paint-order: stroke; stroke: var(--vax2-paper); stroke-width: 3px; stroke-linejoin: round; }
 .vax2 .vax2-tick { font-size: 12px; }
+.vax2 .vax2-tick[data-omitted] { display: none; }
 .vax2 :is(.vax2-grid,.vax2-base) { stroke: var(--vax2-neutral); stroke-width: 1; opacity: .25; }
 .vax2 .vax2-base { opacity: .85; }
 .vax2 svg [data-focused].vax2-object, .vax2 svg [data-focused] .vax2-route { stroke-width: 5; }
 .vax2 svg .vax2-label[data-focused], .vax2 svg [data-focused] .vax2-tick { text-decoration: underline; font-weight: 800; }
-.vax2 svg [data-focused] :is(.vax2-point,.vax2-bar) { stroke: var(--vax2-ink); stroke-width: 3; }
+.vax2 svg [data-focused] :is(.vax2-point,.vax2-bar) { stroke: var(--vax2-paper); stroke-width: 3; filter: drop-shadow(0 0 1.25px var(--vax2-ink)); }
 .vax2 svg [data-focused].vax2-pin circle:last-of-type { stroke-width: 13; }
 .vax2 li[data-focused], .vax2 tr[data-focused] th { text-decoration: underline; text-decoration-thickness: .13em; }
 .vax2 .vax2-focus-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -55,4 +59,5 @@
   .vax2 svg [data-role] { --mark: CanvasText; }
   .vax2 :is(.vax2-label,.vax2-tick) { fill: CanvasText; stroke: Canvas; }
   .vax2 .vax2-object { fill: Canvas; }
+  .vax2 svg [data-focused] :is(.vax2-point,.vax2-bar) { stroke: Canvas; filter: drop-shadow(0 0 1.25px CanvasText); }
 }

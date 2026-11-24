@@ -18,7 +18,10 @@ const pending=await acquireIllustration(illInput,imageHost);
 const admission=reviewIllustration(pending,(bytes,{basis})=>{assert.deepEqual(Buffer.from(bytes),imageBytes);return {sha256:basis.sha256,reviewer:'Local fixture host',alt:'An illustrated observatory stands at the end of a path tapering into the distance.'};});
 const illustration = {id:'observatory',kind:'illustration',admission,rights:{display:{status:'allow',evidence:'Host-authored pre-existing illustrative fixture.'},adaptation:{status:'unknown'},modelIngestion:{status:'deny'}}};
 const illustrationScenario=()=>({brief:{version:2,id:'hill',title:'Imagine the approach',objective:'Use perspective to imagine a route through a fictional space.',task:{id:'hill',need:'illustrate',asset:'observatory',prompt:'Where does the path appear widest?',keep:{entities:[],relationships:[],claims:['view']}},policy:{visuals:true,interaction:false,preferWords:false,observationConsent:false,followUp:false},sources:[],claims:[{id:'view',text:'The pictured path tapers toward an invented hilltop observatory. This is not evidence of an actual place.',scope:'illustrative',sources:[],modelInput:'allow'}],entities:[],relationships:[]},draft:{version:2,task:'hill',mode:'visual',rationale:'An invented scene helps the learner imagine depth; no factual observation is intended.',views:[{type:'image',id:'fiction',caption:'view',asset:'observatory',basis:Object.fromEntries(['sha256','width','height'].map(k=>[k,admission.basis[k]]))}]}});
-const theme={quartz:{paper:'#fffefa',ink:'#1f2532',neutral:'#455068',primary:'#262c6c',secondary:'#803930',tertiary:'#386052'}};
+const theme={
+  counterflow:{paper:'#fdfcfa',ink:'#222335',neutral:'#505769',primary:'#a23e2a',secondary:'#204d75',tertiary:'#624487'},
+  quartz:{paper:'#fffefa',ink:'#1f2532',neutral:'#455068',primary:'#803930',secondary:'#262c6c',tertiary:'#386052'}
+};
 const cases=[['exchanger',exchanger()],['workflow',editorial()],['trend',trend()],['photo-plain',earthrise(photoBasis,'plain')],
   ['photo-annotated',earthrise(photoBasis)],['photo-turned',earthrise(photoBasis,'turned')],['words',words()],['no-fit',words()],['photo-withheld',earthrise(photoBasis)],['illustration',illustrationScenario()]];
 const extras={themes:theme,extensions:[feedbackStrip]};
@@ -46,6 +49,7 @@ for (const [name,{brief,draft}] of cases) {
   const hostAssets=name.startsWith('photo')?[name==='photo-withheld'?{...photo,rights:{...photo.rights,adaptation:{status:'unknown'}}}:photo]:name==='illustration'?[illustration]:name==='caller-input'?[photo,illustration]:[];
   if (name==='no-fit') {draft.mode='no-fit';draft.rationale='The unit rule adds no spatial or data relationship. Keep the original lesson.';}
   if (name==='workflow') {brief.policy.observationConsent=true;brief.observation={task:brief.task.id,conditions:{help:'none',setup:'comparable'},outcome:'matched'};}
+  if (name==='exchanger') draft.theme='counterflow';
   const host=createExplainerHost(brief,{...extras,assets:hostAssets});
   let candidate=host.compile(draft), projection=null, revised=null, repair=null;
   let notes={};

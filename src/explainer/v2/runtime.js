@@ -122,8 +122,32 @@
     const list=make('ul'), rels=make('ul');
     for (const e of objects.values()) list.append(tag(add(make('li'),make('strong',e.label),` — ${e.description}`),'entity',e.id));
     for (const r of view.relations) rels.append(tag(add(make('li'),make('strong',relationName(r)),` — ${r.text}`),'relation',r.id));
-    // A 14-unit scene label must render at least 12 CSS px; keep authored 2-D geometry intact.
-    return [...register(rail('Spatial or process view',g,Math.ceil(view.size[0]*12/14),parts)),
+    const [w,h]=view.size;
+    const minWidth=width=>Math.ceil(width*12/14); // Keep 14-unit labels at least 12 CSS px.
+    let viewport=g.getAttribute('viewBox');
+    function layout(available) {
+      if (!available || !labels.childElementCount) return;
+      // Label anchors can be inside the authored frame while the rendered text extends past it.
+      // Reserve space for both weights so stage changes don't resize or shift the drawing.
+      const texts=[...labels.children];
+      const flip=()=>texts.forEach(n=>n.toggleAttribute('data-focused'));
+      const current=labels.getBBox();
+      flip(); const alternate=labels.getBBox(); flip();
+      // Keep the authored geometry and label anchors exactly where they are. Add only the
+      // missing margins (including room for the text halo and focus underline).
+      let left=0, top=0, right=w, bottom=h;
+      const pad=8;
+      for (const {x,y,width,height} of [current,alternate]) {
+        left=Math.min(left,Math.floor(x-pad)); top=Math.min(top,Math.floor(y-pad));
+        right=Math.max(right,Math.ceil(x+width+pad)); bottom=Math.max(bottom,Math.ceil(y+height+pad));
+      }
+      const width=right-left, height=bottom-top, next=`${left} ${top} ${width} ${height}`;
+      if (next===viewport) return;
+      viewport=next;
+      g.setAttribute('viewBox',viewport); g.setAttribute('width',width); g.setAttribute('height',height);
+      g.style.setProperty('--vax2-drawing',`${minWidth(width)}px`);
+    }
+    return [...register(rail('Spatial or process view',g,minWidth(w),parts,layout)),
       disclose('Read the parts and relationships',add(make('div'),make('h4','Parts'),list,
         rels.children.length ? make('h4','Relationships') : null,rels.children.length ? rels : null))];
   }

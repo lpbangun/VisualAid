@@ -1,0 +1,30 @@
+{
+  "brief": {
+    "version": 2, "id": "spool-cut", "title": "What sits inside the spool?",
+    "objective": "Distinguish the spool casing from its core in a simplified cutaway.",
+    "task": { "id": "spool-cut", "need": "spatial", "prompt": "Which part surrounds the core?", "keep": { "entities": ["casing", "core"], "relationships": ["nested"], "claims": ["caption"] } },
+    "policy": { "visuals": true, "interaction": false, "preferWords": false, "observationConsent": false, "followUp": false },
+    "claims": [
+      {"id":"casing-name","text":"Casing","scope":"illustrative","sources":[],"modelInput":"allow"},
+      {"id":"casing-detail","text":"The outer rectangular casing bounds the cross-section.","scope":"illustrative","sources":[],"modelInput":"allow"},
+      {"id":"core-name","text":"Core","scope":"illustrative","sources":[],"modelInput":"allow"},
+      {"id":"core-detail","text":"The central core is visible in this cutaway.","scope":"illustrative","sources":[],"modelInput":"allow"},
+      {"id":"nesting","text":"The core lies entirely inside the casing.","scope":"illustrative","sources":[],"modelInput":"allow"},
+      {"id":"caption","text":"Look for the smaller shape inside the boundary of the larger one. The drawing is not to scale.","scope":"illustrative","sources":[],"modelInput":"allow"}
+    ],
+    "sources": [],
+    "entities": [{"id":"casing","label":"casing-name","description":"casing-detail"},{"id":"core","label":"core-name","description":"core-detail"}],
+    "relationships": [{"id":"nested","kind":"inside","from":"core","to":"casing","claim":"nesting"}]
+  },
+  "draft": {
+    "version": 2, "task": "spool-cut", "mode": "visual", "rationale": "A cross-section exposes the containment that an exterior view would hide.",
+    "theme": "mineral",
+    "views": [{"type":"scene","id":"cross-section","caption":"caption","size":[640,208],
+      "objects":[
+        {"id":"outer","entity":"casing","geometry":{"shape":{"type":"rect","width":500,"height":150}},"transform":{"move":[70,28]},"labelAt":[91,57]},
+        {"id":"inner","entity":"core","parent":"outer","role":"secondary","geometry":{"shape":{"type":"ellipse","width":252,"height":84}},"transform":{"move":[121,35]},"labelAt":[296,108]}
+      ],
+      "relations":[{"relation":"nested","from":{"object":"inner"},"to":{"object":"outer"}}]
+    }]
+  }
+}

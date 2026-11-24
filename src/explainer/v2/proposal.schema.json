@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VisualAid author draft v2",
+  "description": "Data only. References bind to a host brief, never grant authority. Consult the compiler for relationship, permission and geometry diagnostics.",
+  "type": "object", "additionalProperties": false,
+  "required": ["version", "task", "mode", "rationale"],
+  "properties": {
+    "version": {"const": 2}, "task": {"$ref":"#/$defs/id"},
+    "mode": {"enum":["visual","words","no-fit"]}, "rationale": {"$ref":"#/$defs/text"},
+    "theme": {"$ref":"#/$defs/id"},
+    "views": {"type":"array","minItems":1,"maxItems":8,"items":{"$ref":"#/$defs/view"}},
+    "stages": {"type":"array","minItems":2,"maxItems":10,"items":{"$ref":"#/$defs/stage"}},
+    "followUp": {"const":true}
+  },
+  "allOf": [{"if":{"properties":{"mode":{"const":"visual"}}},"then":{"required":["views"]},"else":{"not":{"anyOf":[{"required":["views"]},{"required":["theme"]},{"required":["stages"]},{"required":["followUp"]}]}}}],
+  "$defs": {
+    "id": {"type":"string","pattern":"^[a-z][a-z0-9-]{0,47}$"},
+    "text": {"type":"string","minLength":1,"maxLength":600,"pattern":"^[^<>\\u0000-\\u001f\\u007f]+$"},
+    "hash": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "coord": {"type":"number","minimum":-2000,"maximum":2000},
+    "size": {"type":"number","minimum":0.1,"maximum":2000},
+    "fraction": {"type":"number","minimum":0,"maximum":1},
+    "point": {"type":"array","minItems":2,"maxItems":2,"items":{"$ref":"#/$defs/coord"}},
+    "fractionPoint": {"type":"array","minItems":2,"maxItems":2,"items":{"$ref":"#/$defs/fraction"}},
+    "ids": {"type":"array","maxItems":64,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+    "role": {"enum":["neutral","primary","secondary","tertiary"]},
+    "points": {"type":"array","minItems":2,"maxItems":32,"items":{"$ref":"#/$defs/point"}},
+    "shape": {"oneOf":[
+      {"type":"object","additionalProperties":false,"required":["type","width","height"],"properties":{"type":{"enum":["rect","ellipse"]},"width":{"$ref":"#/$defs/size"},"height":{"$ref":"#/$defs/size"}}},
+      {"type":"object","additionalProperties":false,"required":["type","points"],"properties":{"type":{"enum":["polygon","polyline"]},"points":{"$ref":"#/$defs/points"}}}
+    ]},
+    "geometry": {"type":"object","additionalProperties":false,"required":["shape"],"properties":{"shape":{"$ref":"#/$defs/shape"},"anchors":{"type":"object","maxProperties":16,"propertyNames":{"$ref":"#/$defs/id"},"additionalProperties":{"$ref":"#/$defs/fractionPoint"}}}},
+    "transform": {"type":"object","additionalProperties":false,"properties":{"move":{"$ref":"#/$defs/point"},"scale":{"type":"number","minimum":0.1,"maximum":10},"turn":{"type":"number","minimum":-360,"maximum":360}}},
+    "object": {"type":"object","additionalProperties":false,"required":["id"],"properties":{
+      "id":{"$ref":"#/$defs/id"},"entity":{"$ref":"#/$defs/id"},"parent":{"$ref":"#/$defs/id"},"role":{"$ref":"#/$defs/role"},
+      "geometry":{"$ref":"#/$defs/geometry"},"symbol":{"$ref":"#/$defs/id"},"transform":{"$ref":"#/$defs/transform"},"labelAt":{"$ref":"#/$defs/point"}
+    },"not":{"required":["geometry","symbol"]}},
+    "end": {"type":"object","additionalProperties":false,"required":["object"],"properties":{"object":{"$ref":"#/$defs/id"},"anchor":{"$ref":"#/$defs/id"}}},
+    "relation": {"type":"object","additionalProperties":false,"required":["relation","from","to"],"properties":{"relation":{"$ref":"#/$defs/id"},"from":{"$ref":"#/$defs/end"},"to":{"$ref":"#/$defs/end"},"via":{"type":"array","minItems":1,"maxItems":32,"items":{"$ref":"#/$defs/point"}},"role":{"$ref":"#/$defs/role"}}},
+    "basis": {"type":"object","additionalProperties":false,"required":["sha256","width","height"],"properties":{"sha256":{"$ref":"#/$defs/hash"},"width":{"type":"integer","minimum":1,"maximum":4096},"height":{"type":"integer","minimum":1,"maximum":4096}}},
+    "crop": {"type":"object","additionalProperties":false,"required":["origin","size"],"properties":{"origin":{"$ref":"#/$defs/fractionPoint"},"size":{"$ref":"#/$defs/fractionPoint"}}},
+    "pin": {"type":"object","additionalProperties":false,"required":["entity","at"],"properties":{"entity":{"$ref":"#/$defs/id"},"at":{"$ref":"#/$defs/fractionPoint"}}},
+    "view": {"oneOf":[
+      {"type":"object","additionalProperties":false,"required":["type","id","caption","size","objects","relations"],"properties":{
+        "type":{"const":"scene"},"id":{"$ref":"#/$defs/id"},"caption":{"$ref":"#/$defs/id"},"size":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"integer","minimum":100,"maximum":1600}},
+        "symbols":{"type":"object","maxProperties":24,"propertyNames":{"$ref":"#/$defs/id"},"additionalProperties":{"$ref":"#/$defs/geometry"}},
+        "objects":{"type":"array","minItems":1,"maxItems":80,"items":{"$ref":"#/$defs/object"}},"relations":{"type":"array","maxItems":64,"items":{"$ref":"#/$defs/relation"}}
+      }},
+      {"type":"object","additionalProperties":false,"required":["type","id","dataset","encoding","caption"],"properties":{
+        "type":{"const":"chart"},"id":{"$ref":"#/$defs/id"},"dataset":{"$ref":"#/$defs/id"},"encoding":{"enum":["bars","line"]},"caption":{"$ref":"#/$defs/id"}
+      }},
+      {"type":"object","additionalProperties":false,"required":["type","id","asset","basis","caption"],"properties":{
+        "type":{"const":"image"},"id":{"$ref":"#/$defs/id"},"asset":{"$ref":"#/$defs/id"},"basis":{"$ref":"#/$defs/basis"},"caption":{"$ref":"#/$defs/id"},
+        "pins":{"type":"array","minItems":1,"maxItems":12,"items":{"$ref":"#/$defs/pin"}},"crop":{"$ref":"#/$defs/crop"},"turn":{"enum":[90,180,270]}
+      }},
+      {"type":"object","additionalProperties":false,"required":["type","id","revision","props"],"properties":{
+        "type":{"type":"string","pattern":"^x-[a-z][a-z0-9-]{0,43}$"},"id":{"$ref":"#/$defs/id"},"revision":{"$ref":"#/$defs/id"},"props":{"type":"object"}
+      }}
+    ]},
+    "stage": {"type":"object","additionalProperties":false,"required":["id","label","note","entities","relations"],"properties":{
+      "id":{"$ref":"#/$defs/id"},"label":{"$ref":"#/$defs/id"},"note":{"$ref":"#/$defs/id"},"entities":{"$ref":"#/$defs/ids"},"relations":{"$ref":"#/$defs/ids"}
+    }}
+  }
+}

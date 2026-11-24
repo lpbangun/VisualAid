@@ -9,7 +9,7 @@
     },
     "task": {
       "need": "data",
-      "prompt": "Make a prediction, change a distance, then explain what the curve does."
+      "prompt": "Make a prediction, change object distance with focal length at 10 cm, then explain what the curve does."
     },
     "policy": {
       "allowVisuals": true,
@@ -110,7 +110,8 @@
     "exercise": {
       "prediction": "At f = 10 cm, will the image distance be larger, smaller or unchanged at 20 cm compared with 30 cm?",
       "explain": "What happens at the focus? Explain why the signed image distance behaves differently on each side.",
-      "note": "mirror-note"
+      "note": "mirror-note",
+      "change": { "parameter": "object", "holdAtInitial": ["focus"] }
     }
   },
   "proposal": {

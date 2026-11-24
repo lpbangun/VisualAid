@@ -180,6 +180,30 @@ test('gates, first attempt, help condition, reset, and invalid restore', () => {
   for (const invalid of [{...reset, version:2}, {...reset, prediction:null}, {...reset, parameters:{...reset.parameters, focus:0}}, {...reset, changed:false}, {...reset, hintUsed:'false'}]) assert.deepEqual(restoreState(m, invalid), blank);
 });
 
+test('mirror reasoning requires changing the object distance at the stated focal length', () => {
+  const m = mirror();
+  const start = transition(m, initialState(m), pred);
+  assert.equal(transition(m, start, set('object', 30)), start);
+  let wrong = transition(m, start, set('focus', 11));
+  assert.equal(wrong.changed, true);
+  assert.equal(wrong.taskChanged, false);
+  wrong = transition(m, wrong, set('object', 20));
+  assert.equal(wrong.taskChanged, false);
+  assert.equal(transition(m, wrong, {type:'explain',text:'not yet'}), wrong);
+  assert.equal(transition(m, wrong, {type:'model-note'}), wrong);
+  const reset = transition(m, wrong, {type:'reset'});
+  assert.equal(reset.taskChanged, false);
+  const correct = transition(m, reset, set('object', 20));
+  assert.equal(correct.taskChanged, true);
+  assert.equal(practice(m, correct).mastery, 'not-assessed');
+  const other = fixture();
+  other.proposal.rows[0].shift();
+  assert.match(compose(other).receipt.reason, /named exploration control/);
+  const legacy = fixture(); delete legacy.pack.exercise.change;
+  const l = runtimeSpec(compose(legacy)); assert.notEqual(l.key, m.key);
+  assert.equal(Object.hasOwn(initialState(l), 'taskChanged'), false);
+});
+
 test('layout-only revision keeps state; changed checked bytes fence off stale restore', () => {
   const f = fixture(); const s = runtimeSpec(compose(f));
   f.proposal.rows.reverse();

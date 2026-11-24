@@ -1,0 +1,58 @@
+/* Scoped figure styling. Diagram roles are not host status or warning roles. */
+.vax2 { --vax2-system: var(--sans, system-ui, sans-serif); --vax2-reading: var(--serif, Georgia, serif); color: var(--vax2-ink); background: var(--vax2-paper); padding: clamp(1rem, 4vw, 2.5rem); border: 1px solid #78809075; border-radius: 1.1rem; font: 1rem/1.54 var(--vax2-system); min-width: 0; overflow-wrap: anywhere; }
+.vax2 *, .vax2 *::before, .vax2 *::after { box-sizing: border-box; }
+.vax2 :is(h2,h3,h4,p,figure) { margin: 0; }
+.vax2 > * + * { margin-top: 1rem; }
+.vax2 h2 { font: 500 clamp(1.85rem, 4.5vw, 3rem)/1.04 var(--vax2-reading); letter-spacing: -.035em; }
+.vax2 h3 { font-size: 1.15rem; }
+.vax2 h4 { font-size: 1rem; }
+.vax2 .vax2-kicker { text-transform: uppercase; letter-spacing: .13em; font-size: .72rem; font-weight: 720; color: var(--vax2-neutral); }
+.vax2 .vax2-objective { font: 1.22rem/1.44 var(--vax2-reading); }
+.vax2 .vax2-prompt { border-inline-start: 3px solid var(--vax2-primary); padding: .15rem .85rem; font-weight: 650; max-width: 66ch; }
+.vax2 .vax2-scope, .vax2 .vax2-link, .vax2 .vax2-credit { color: var(--vax2-neutral); font-size: .88rem; }
+.vax2 .vax2-scope p + p { margin-top: .25rem; }
+.vax2 .vax2-stage { display: grid; gap: .5rem; padding: .85rem; border: 1px solid #78809075; border-radius: .65rem; }
+.vax2 label { display: flex; flex-direction: column; gap: .35rem; font-weight: 650; }
+.vax2 select { width: min(100%, 30rem); }
+.vax2 select, .vax2 button, .vax2 textarea { border-radius: .33rem; border: 1px solid var(--vax2-neutral); font: inherit; color: inherit; background: var(--vax2-paper); padding: .45rem .65rem; min-height: 2.6rem; }
+.vax2 textarea { width: 100%; }
+.vax2 .vax2-view { margin-top: 1.35rem; border-top: 1px solid #78809075; padding-top: .85rem; display: grid; min-width: 0; gap: .6rem; }
+.vax2 figcaption p + p { margin-top: .25rem; }
+.vax2 .vax2-rail { overflow-x: auto; border: 1px solid #78809075; border-radius: .65rem; scrollbar-color: var(--vax2-neutral) transparent; }
+.vax2 .vax2-rail svg { display: block; background: var(--vax2-paper); width: 100%; min-width: min(620px, var(--vax2-drawing, 620px)); height: auto; }
+.vax2 .vax2-photo { display: block; width: min(100%, 36rem); height: auto; background: #171821; overflow: hidden; }
+.vax2 .vax2-photo[hidden] { display: none; }
+.vax2 svg [data-role] { --mark: var(--vax2-neutral); --dash: none; }
+.vax2 svg [data-role=primary] { --mark: var(--vax2-primary); }
+.vax2 svg [data-role=secondary] { --mark: var(--vax2-secondary); --dash: 9 5; }
+.vax2 svg [data-role=tertiary] { --mark: var(--vax2-tertiary); --dash: 1 8; }
+.vax2 .vax2-object { fill: color-mix(in srgb, var(--mark) 8%, var(--vax2-paper)); stroke: var(--mark); stroke-width: 1.7; stroke-dasharray: var(--dash); stroke-linejoin: round; }
+.vax2 :is(polyline.vax2-object,.vax2-route) { fill: none; stroke: var(--mark); stroke-width: 2.5; stroke-dasharray: var(--dash); stroke-linecap: round; stroke-linejoin: round; }
+.vax2 :is(.vax2-arrow,.vax2-bar,.vax2-point) { fill: var(--mark); }
+.vax2 .vax2-label, .vax2 .vax2-tick { fill: var(--vax2-ink); font: 650 14px var(--vax2-system); paint-order: stroke; stroke: var(--vax2-paper); stroke-width: 3px; stroke-linejoin: round; }
+.vax2 .vax2-tick { font-size: 12px; }
+.vax2 :is(.vax2-grid,.vax2-base) { stroke: var(--vax2-neutral); stroke-width: 1; opacity: .25; }
+.vax2 .vax2-base { opacity: .85; }
+.vax2 svg [data-focused].vax2-object, .vax2 svg [data-focused] .vax2-route { stroke-width: 5; }
+.vax2 svg .vax2-label[data-focused], .vax2 svg [data-focused] .vax2-tick { text-decoration: underline; font-weight: 800; }
+.vax2 svg [data-focused] :is(.vax2-point,.vax2-bar) { stroke: var(--vax2-ink); stroke-width: 3; }
+.vax2 svg [data-focused].vax2-pin circle:last-of-type { stroke-width: 13; }
+.vax2 li[data-focused], .vax2 tr[data-focused] th { text-decoration: underline; text-decoration-thickness: .13em; }
+.vax2 .vax2-focus-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vax2 ul,.vax2 ol { padding-inline-start: 1.35rem; margin-block: .45rem; }
+.vax2 li + li { margin-top: .32rem; }
+.vax2 summary { cursor: pointer; font-weight: 650; min-height: 2.5rem; padding-block: .45rem; }
+.vax2 details > :not(summary) { margin-block-end: .65rem; }
+.vax2 table { width: 100%; border-collapse: collapse; text-align: start; }
+.vax2 caption { font-weight: 700; text-align: start; }
+.vax2 th,.vax2 td { padding: .32rem .4rem; text-align: start; border-bottom: 1px solid #78809080; }
+.vax2 th:last-child,.vax2 td:last-child { text-align: end; font-variant-numeric: tabular-nums; }
+.vax2 .vax2-reflection,.vax2 .vax2-support { border-top: 1px solid #78809075; padding-top: .9rem; }
+.vax2 .vax2-reflection p { font-size: .88rem; margin-top: .25rem; }
+.vax2 a { color: var(--vax2-primary); text-underline-offset: .14em; }
+.vax2 :focus-visible { outline: 3px solid var(--vax2-primary); outline-offset: 2px; }
+@media (forced-colors: active) {
+  .vax2 svg [data-role] { --mark: CanvasText; }
+  .vax2 :is(.vax2-label,.vax2-tick) { fill: CanvasText; stroke: Canvas; }
+  .vax2 .vax2-object { fill: Canvas; }
+}

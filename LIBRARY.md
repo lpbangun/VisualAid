@@ -11,7 +11,7 @@
 ./scripts/build-library tests/caller-sample.json
 ```
 
-This creates `.visualaid-build/visualaid-core-1.1.0.tgz` by local `npm pack --offline`, extracts it into a separate host, and imports the package by name. It does not install anything. The tarball contains the server API, ESM type declarations, stylesheet and optional browser runtime, not the demo media or the host. An authorized local Node host can extract the archive's `package/` contents into `node_modules/@visualaid/core`; no registry or credentials are required. Use Node 18+ and existing npm/tar to build. The inspection site stays separate from `preview/` and `lane-review/`; their original commands remain available in [README.md](README.md).
+This creates a tarball named in `.visualaid-build/archive-name.txt` by local `npm pack --offline`, extracts it into a separate host, and imports the package by name. It does not install anything. The tarball contains the server API, ESM type declarations, stylesheet and optional browser runtime, not the demo media or the host. An authorized local Node host can extract the archive's `package/` contents into `node_modules/@visualaid/core`; no registry or credentials are required. Use Node 18+ and existing npm/tar to build. For the task-first v2 framework see [FRAMEWORK.md](FRAMEWORK.md). The inspection site stays separate from `preview/` and `lane-review/`; their original commands remain available in [README.md](README.md).
 
 ```sh
 PLAYWRIGHT_MODULE=/absolute/path/to/existing/playwright/index.mjs ./verify-visualaid

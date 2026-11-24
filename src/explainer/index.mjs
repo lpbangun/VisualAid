@@ -155,7 +155,13 @@ function readPack(input) {
   }
   if (p.hint !== undefined) check(ref(facts, p.hint, 'hint').kind === 'text', 'Hint must cite a text fact.');
   if (p.exercise !== undefined) {
-    fields(p.exercise, ['prediction', 'explain', 'note']); text(p.exercise.prediction, 'prediction prompt'); text(p.exercise.explain, 'explanation prompt');
+    fields(p.exercise, ['prediction', 'explain', 'note'], ['change']); text(p.exercise.prediction, 'prediction prompt'); text(p.exercise.explain, 'explanation prompt');
+    if (p.exercise.change !== undefined) {
+      const c = p.exercise.change;
+      fields(c, ['parameter', 'holdAtInitial']); ref(parameters, c.parameter, 'exercise parameter');
+      list(c.holdAtInitial, 0, p.parameters.length - 1); unique(c.holdAtInitial);
+      for (const key of c.holdAtInitial) check(ref(parameters, key, 'held parameter').id !== c.parameter, 'Cannot hold the exploration parameter fixed.');
+    }
     check(ref(facts, p.exercise.note, 'model note').kind === 'text' && p.exercise.note !== p.hint && p.parameters.length > 0, 'Exercise needs a separate checked model note and manipulable parameters.');
   }
   return { p: freeze(p), parameters, facts, sources };
@@ -222,6 +228,7 @@ export function createExplainerHost(pack, { extensions = [] } = {}) {
       const blocks = rows.flat(); const primary = needTypes[p.task.need];
       if (primary ? !blocks.some(b => b.type === primary) : !blocks.some(b => b.type.startsWith('x-'))) return refuse('no-fit', 'Composition lacks a component for the requested relationship.');
       check(!p.exercise || controls.size, 'Exercise needs at least one usable control.');
+      check(!p.exercise?.change || controls.has(p.exercise.change.parameter), 'Exercise needs its named exploration control.');
       const renderedScopes = new Set([...used.values()].map(f => f.scope));
       const hint = p.hint && facts.get(p.hint).refs.every(r => sources.get(r).status === 'host-checked') ? bind(p.hint, 'text', true) : null;
       const exercise = p.exercise ? { ...p.exercise, note: bind(p.exercise.note, 'text', true) } : null;

@@ -94,7 +94,8 @@
   const evaluateCurve = (series, x, values) => prepareCurve(series, values)(x);
   const defaults = spec => Object.fromEntries(spec.parameters.map(p => [p.id, p.initial]));
   const initialState = spec => ({ version: 1, key: spec.key, parameters: defaults(spec), hintUsed: false,
-    prediction: null, changed: false, explanation: '', modelNoteRead: false });
+    prediction: null, changed: false, explanation: '', modelNoteRead: false, ...(spec.exercise?.change ? { taskChanged: false } : {}) });
+  const canExplain = (spec, state) => !!spec.exercise && (spec.exercise.change ? state.taskChanged : state.changed);
   const ready = (spec, s) => !spec.exercise || s.prediction !== null;
   const isDraft = v => typeof v === 'string' && v.length <= 800;
   function restoreState(spec, raw) {
@@ -107,7 +108,8 @@
     if (p !== null && (!spec.exercise || !shape(p, ['kind', 'text', 'supportBefore']) || typeof p.supportBefore !== 'boolean' ||
       (p.supportBefore && !raw.hintUsed) || (p.kind === 'prediction' ? !isDraft(p.text) || !p.text.trim() : p.kind !== 'skip' || p.text !== ''))) return blank;
     if (((!spec.interactive || !ready(spec, raw)) && raw.changed) || (!raw.changed && spec.parameters.some(p => raw.parameters[p.id] !== p.initial)) ||
-      ((!spec.exercise || !raw.changed) && (raw.explanation || raw.modelNoteRead))) return blank;
+      (spec.exercise?.change && (typeof raw.taskChanged !== 'boolean' || (raw.taskChanged && !raw.changed))) ||
+      (!canExplain(spec, raw) && (raw.explanation || raw.modelNoteRead))) return blank;
     return structuredClone(raw);
   }
   function transition(spec, state, action) {
@@ -124,11 +126,15 @@
       case 'set': {
         const p = spec.parameters.find(p => p.id === action.id);
         if (!spec.interactive || !ready(spec, s) || !p || !accepts(p, action.value) || action.value === s.parameters[p.id]) return s;
-        return { ...s, parameters: { ...s.parameters, [p.id]: action.value }, changed: true };
+        const gate = spec.exercise?.change;
+        const qualified = gate && p.id === gate.parameter && action.value !== p.initial &&
+          gate.holdAtInitial.every(id => s.parameters[id] === spec.parameters.find(q => q.id === id).initial);
+        return { ...s, parameters: { ...s.parameters, [p.id]: action.value }, changed: true,
+          ...(gate ? { taskChanged: s.taskChanged || !!qualified } : {}) };
       }
       case 'reset': return spec.interactive && ready(spec, s) && spec.parameters.some(p => p.initial !== s.parameters[p.id]) ? { ...s, parameters: defaults(spec) } : s;
-      case 'explain': return spec.exercise && s.changed && isDraft(action.text) && s.explanation !== action.text ? { ...s, explanation: action.text } : s;
-      case 'model-note': return spec.exercise && s.changed && !s.modelNoteRead ? { ...s, modelNoteRead: true } : s;
+      case 'explain': return canExplain(spec, s) && isDraft(action.text) && s.explanation !== action.text ? { ...s, explanation: action.text } : s;
+      case 'model-note': return canExplain(spec, s) && !s.modelNoteRead ? { ...s, modelNoteRead: true } : s;
       default: return s;
     }
   }
@@ -137,7 +143,7 @@
     return { version: 1, aid: spec.id, condition: !p ? 'not-recorded' : p.kind === 'skip' ? 'skipped' : p.supportBefore ? 'assisted' : 'unassisted',
       hintOpened: state.hintUsed, explanationSupport: state.hintUsed || state.modelNoteRead, mastery: 'not-assessed' };
   }
-  const kernel = Object.freeze({ calculate, readout, evaluateCurve, prepareCurve, initialState, restoreState, transition, ready, practice });
+  const kernel = Object.freeze({ calculate, readout, evaluateCurve, prepareCurve, initialState, restoreState, transition, ready, canExplain, practice });
   if (typeof module !== 'undefined' && module.exports) module.exports = kernel;
   else globalThis.VisualAidKernelV1 = kernel;
 })();

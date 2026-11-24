@@ -10,6 +10,9 @@ node scripts/explainer-caller-input.mjs > .visualaid-build/explainer-caller.json
 ./scripts/build-library tests/caller-sample.json .visualaid-build/explainer-caller.json
 cp tests/library-evidence.check.mjs tests/caller-evidence.json .visualaid-build/host/
 node --test .visualaid-build/host/library-evidence.check.mjs
+mkdir -p .visualaid-build/host/tests
+cp tests/framework.check.mjs .visualaid-build/host/tests/
+node --test .visualaid-build/host/tests/framework.check.mjs
 : "${PLAYWRIGHT_MODULE:=$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs}"
 if [ ! -f "$PLAYWRIGHT_MODULE" ]; then
   printf '%s\n' 'Verification requires an existing Playwright index.mjs and its matching Chromium. Set PLAYWRIGHT_MODULE; no browser will be installed.' >&2
@@ -24,3 +27,4 @@ node scripts/al-browser-proof.mjs "$proof/al-reader"
 node scripts/explainer-browser-proof.mjs "$proof/explainer"
 node scripts/explainer-repair-proof.mjs "$proof/explainer-linked"
 node scripts/explainer-numeric-browser-proof.mjs "$proof/explainer-numeric"
+node scripts/framework-browser-proof.mjs "$proof/framework"

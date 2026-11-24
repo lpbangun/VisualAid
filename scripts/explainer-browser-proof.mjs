@@ -113,7 +113,18 @@ try {
   assert.deepEqual(await metrics(), ['30 cm', '15 cm']);
   assert.doesNotMatch(await root.textContent(), hiddenAnswer);
   const object = ctrl(/Object distance/), focus = ctrl(/Focal length/);
+  const reasoning = root.getByText('What happens at the focus?', {exact:false}).last();
+  await focus.press('ArrowRight');
+  assert.equal(await reasoning.isVisible(), false);
+  assert.deepEqual((await saved()).parameters, {object:30,focus:11});
+  assert.equal((await saved()).taskChanged, false);
+  notes.storage.mirrorWrongVariable = await saved();
+  await object.press('ArrowLeft');
+  assert.equal(await reasoning.isVisible(), false, 'wrong focal setup does not qualify');
+  await btn('Reset controls').press('Enter');
+  assert.equal((await saved()).taskChanged, false);
   for (let i = 0; i < 10; i++) await object.press('ArrowLeft');
+  assert.equal((await saved()).taskChanged, true);
   assert.deepEqual(await metrics(), ['20 cm', '20 cm']);
   notes.values.mirrorChanged = await metrics();
   const plot = root.locator('.vax-plot'); const geometry = await plot.evaluate(g => {

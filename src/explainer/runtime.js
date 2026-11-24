@@ -424,7 +424,7 @@
         }
         renderBlocks();
         for (const update of updates) update(state.parameters);
-        after.hidden = !(spec.exercise && state.changed);
+        after.hidden = !K.canExplain(spec, state);
         if (state.modelNoteRead && !modelHolder.childElementCount) modelHolder.append(el('p', 'vax-model-note', spec.exercise.note));
       }
     }

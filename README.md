@@ -4,7 +4,9 @@ An offline, files-first teaching lab. An agent supplies **data**, not executable
 
 ## Reusable library and host fixtures
 
-[`@visualaid/core/explainer`](EXPLAINER.md) is the composable interaction API. The package build (`./scripts/build-library`) produces **`.visualaid-build/host/site/explainers/index.html`**: open it in Chromium to try a compost cross-section, photosynthesis tracing, a predict/change/explain mirror graph, and a host extension on print prices. The separate host controls insertion, styling and persistence.
+[`@visualaid/core/explainer/v2`](FRAMEWORK.md) is the task-first authoring framework: discover the proposal schema, compose spatial/process scenes, charts, photos and words, preview and revise, and save and reopen approved artifacts. Open **`.visualaid-build/host/site/framework/index.html`** for the packaged consumer and fresh-wire preview.
+
+[`@visualaid/core/explainer`](EXPLAINER.md) remains the composable parameterized interaction API. The package build (`./scripts/build-library`) produces **`.visualaid-build/host/site/explainers/index.html`**: open it in Chromium to try a compost cross-section, photosynthesis tracing, a predict/change/explain mirror graph, and a host extension on print prices. The separate host controls insertion, styling and persistence.
 
 The [`@visualaid/core` v1](LIBRARY.md) entry point for verified-data charts, source-qualified photo overlays, and the optional host image adapter is still supported. Open **`.visualaid-build/host/site/index.html`** for those examples. No provider, installation, or server is needed. See the [read-only Absolute Learning mapping](INTEGRATION.md).
 

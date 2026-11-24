@@ -25,7 +25,7 @@ export type Fact = {[K in FactKind]: {id: string; kind: K; value: Values[K]; sco
 export type Source = {id: string; status: 'host-checked' | 'unverified'; label: string; locator: string; url?: string};
 export type Lesson = {title: string; objective: string; context: string};
 export type Task = {need: 'parts' | 'sequence' | 'data' | 'words' | 'custom' | 'none'; prompt: string};
-export type Exercise = {prediction: string; explain: string; note: string};
+export type Exercise = {prediction: string; explain: string; note: string; change?: {parameter:string;holdAtInitial:string[]}};
 export interface Pack {
   version: 1; id: string; lesson: Lesson; task: Task;
   policy: {allowVisuals: boolean; preferText: boolean; allowInteraction: boolean; observationConsent: boolean};
@@ -53,6 +53,7 @@ export function createExplainerHost(pack: unknown, options?: {extensions?: Exten
 export function runtimeSpec(result: Result): RuntimeSpec;
 export interface State {
   version: 1; key: string; parameters: Parameters; hintUsed: boolean; changed: boolean; explanation: string; modelNoteRead: boolean;
+  taskChanged?: boolean; // present only when exercise.change is declared
   prediction: null | {kind: 'prediction' | 'skip'; text: string; supportBefore: boolean};
 }
 export type Action = {type: 'hint' | 'skip' | 'reset' | 'model-note'} | {type: 'set'; id: string; value: number | string} | {type: 'predict' | 'explain'; text: string};

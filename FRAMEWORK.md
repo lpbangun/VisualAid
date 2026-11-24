@@ -2,18 +2,52 @@
 
 `@visualaid/core/explainer/v2` in private package **1.3.0**. This is an offline authoring, review and playback contract, not a writer model, learning application, or a catalog of allowed topics. The root package and [`/explainer` v1](EXPLAINER.md) remain supported. Use v1 for the exact-arithmetic, parameterized chart/prediction lane; use v2 for open 2D geometry, staged and linked views, and admitted imagery in one lifecycle. The wire versions are distinct. There is no automatic downgrade or migration of drafts/attempts between them.
 
-## Run the packaged consumer
+## Run from the packed archive (no source checkout)
+
+Use an existing authorized local `.tgz`, Node 18+ and a browser. Start in a **new, empty host directory**, separate from the package. The host's own `package.json` sets its package scope so even a directory nested in a source checkout resolves the extracted module rather than the checkout's self-reference.
 
 ```sh
+TARBALL=/absolute/path/to/visualaid-core-1.3.0.tgz
+printf '%s\n' '{"name":"fictional-visualaid-host","private":true}' > package.json
+mkdir -p node_modules/@visualaid/core
+tar -xzf "$TARBALL" --strip-components=1 -C node_modules/@visualaid/core
+cp -R node_modules/@visualaid/core/examples/v2-host .
+cd v2-host
+node build.mjs prepare lesson.json
+node check.mjs
+```
+
+Open the printed **human** `index.html` via `file://` in Chromium. Try the task before opening the aid. Use **Open optional aid**, the focus selector and **A hint**, then **Read preview state**. Close/reopen or reload for a fresh preview. Open the **writer** file separately: its `bundle.json` has discovery (forms, themes and Proposal schema), filtered author input, compile diagnostics/receipt and writer projection. Inspect it rather than guessing supported shapes. Both surfaces are **unapproved previews**. The fixture is fictional, hand-authored, vector-only and offline; no external fetch, provider calls, installations or server needed.
+
+`lesson.json` contains a complete trusted v2 `brief` and a data-only `draft`. To revise it, start from its full draft (not HTML or a projection), edit a label placement, and pass the edited proposal:
+
+```sh
+node -e 'const d=require("./lesson.json").draft; d.views[0].objects[1].labelAt=[229,94]; process.stdout.write(JSON.stringify(d,null,2)+"\n")' > edited-proposal.json
+node build.mjs prepare lesson.json edited-proposal.json
+# Replace REVISION with the printed child revision (no angle brackets).
+node build.mjs read REVISION
+node build.mjs prepare waiting-time.json
+```
+
+`prepare` prints the diagnostic path/repair on invalid input and exits nonzero; it does not publish or replace a preview. Inspect and fix the proposal, then replay. A prepared candidate gets a fresh pair of pages and a host-only immutable `output/author/REVISION.json` record. `read` recompiles the stored draft chain and checks the revision and state identity. This record is **not** an approved `Archive`, learner record, or production store. The preview snapshot is transient; the host stores only author work. `waiting-time.json` explicitly declines a visual and a numerical answer because the source has no measurements. `check.mjs` also tests a words alternative using the host's known sequence rather than guessing the wait, invalid/stale drafts, and the review gate.
+
+For other authorized local tasks, copy the full Brief and supply only host-owned/admitted facts, including clearance for duplicated free text. Start a new branch when facts/policy/slot change. Only separate human review of the exact prepared revision (source fit, instruction and pixels where applicable) can precede approval/release. This example never approves or inserts into a learner slot. Serve neither the human folder nor `output/author` to the writer; folder separation in a local trusted demo is not ACLs. See [INTEGRATION.md](INTEGRATION.md#bounded-al-shaped-admission-example-packaged) for the separate AL-shaped fixture. Package remains private; no redistribution license has been selected.
+
+## Source-checkout gallery and verification
+
+These commands/files are **not** in the packed archive. From the VisualAid checkout, in an approved network-isolated environment with npm's notifier disabled:
+
+```sh
+export NPM_CONFIG_UPDATE_NOTIFIER=false
 ./scripts/build-library tests/caller-sample.json
 # Open .visualaid-build/host/site/framework/index.html in Chromium (file://).
-# To try fresh JSON, save {"brief": ..., "draft": ...}, then:
+# To try fresh {"brief": ..., "draft": ...} JSON in the source-checkout gallery:
 node .visualaid-build/host/framework/build.mjs /absolute/path/to/your-input.json
 # Open .visualaid-build/host/site/framework/caller-input.html (unapproved preview).
 ./verify-visualaid
 ```
 
-The build uses offline `npm pack`, extracts the actual tarball, and runs the consumer from its own package resolution context. For another authorized local host, unpack the tarball into `node_modules/@visualaid/core` and import the public subpath; copy/serve the URLs from `assets`. No service, model, dependencies or install is needed at runtime. `framework-consumer/caller-wire.json` is a complete small wire example, with larger examples and an extension in `framework-consumer/`. The build outputs writer-only `*.api.json` bundles with discovery, author input, diagnostics, retained revision and safe preview; host archives and learner HTML are separate. Examples are hand-authored, not independent agent output. Package remains private; no framework redistribution license has been selected.
+The source build packs offline into `.visualaid-build/visualaid-core-1.3.0.tgz` and exercises the gallery against the extracted package. `framework-consumer/caller-wire.json` is the prior checkout sample; larger fixtures and the extension example live in `framework-consumer/`. The full verify command uses existing Playwright/Chromium; it does not install them. For the new package onboarding and keyboard/browser checks from a fresh extraction, run `scripts/check-v2-host /absolute/archive.tgz /absolute/new-host-dir` with `PLAYWRIGHT_MODULE` pointing to an existing Playwright `index.mjs`.
 
 ## Writer protocol
 
@@ -90,7 +124,7 @@ Use `host.revise(current, baseRevision, proposal)` to prepare a child revision w
 
 ### Trusted extension and illustration adapters
 
-A host registers `{type:'x-…', revision, guide, expand(props, {id})}`. Validate extension-specific props, return **one** normal v2 `scene`, `chart` or `image` with the invoker's ID, and do not install custom browser code. The compiler revalidates every expanded field and resolves every caption, numeric dataset, object name, relationship and asset from host data; a claimed `fact()` call or an arbitrary JSON result is not accepted. Layout coordinates are still not facts, and geometry/source-fit still needs host review. `framework-consumer/feedback-strip.mjs` adds a feedback layout without touching core. A deterministic registered expansion and revision are part of artifact identity; bump an extension revision when semantics or authoring contract changes. Older v1 executable extension registration remains trusted host-only and is not the v2 writer extension path.
+A host registers `{type:'x-…', revision, guide, expand(props, {id})}`. Validate extension-specific props, return **one** normal v2 `scene`, `chart` or `image` with the invoker's ID, and do not install custom browser code. The compiler revalidates every expanded field and resolves every caption, numeric dataset, object name, relationship and asset from host data; a claimed `fact()` call or an arbitrary JSON result is not accepted. Layout coordinates are still not facts, and geometry/source-fit still needs host review. In the source checkout, `framework-consumer/feedback-strip.mjs` adds a feedback layout without touching core. A deterministic registered expansion and revision are part of artifact identity; bump an extension revision when semantics or authoring contract changes. Older v1 executable extension registration remains trusted host-only and is not the v2 writer extension path.
 
 For fictional imagery, use `prepareIllustration({id,prompt})` to form a request, then `acquireIllustration(input, imageHost)` with the authorized route/adapter/scene tuple. A `review-required` result has a local pending handle. `reviewIllustration(pending, inspect)` supplies only a local detached copy to a trusted reviewer; return exact SHA-256, reviewer ID and alt text only after review. Equivalently pass a pre-reviewed exact-hash decision to `acquireIllustration`. Register the returned admission under a host asset ID with explicit rights. The provider adapter is explicitly supplied by the host; there is no discovery, retry, fallback, built-in network, or live call in verification. The checked simulation uses the same API and existing illustrative bytes with a synthetic usage receipt.
 

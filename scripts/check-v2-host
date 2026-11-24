@@ -1,0 +1,55 @@
+#!/bin/sh
+# Reproduce the documented package-only setup plus the fresh-host checks.
+set -eu
+if [ "$#" -ne 2 ]; then
+  echo 'Usage: scripts/check-v2-host /absolute/archive.tgz /absolute/new-host-dir' >&2
+  exit 2
+fi
+archive=$1
+host=$2
+script_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+set -x
+mkdir "$host"
+cd "$host"
+printf '%s\n' '{"name":"fictional-visualaid-host","private":true}' > package.json
+mkdir -p node_modules/@visualaid/core
+tar -xzf "$archive" --strip-components=1 -C node_modules/@visualaid/core
+cp -R node_modules/@visualaid/core/examples/v2-host .
+cp -R node_modules/@visualaid/core/examples/al-v2-admission .
+node --input-type=module -e 'import assert from "node:assert/strict"; import {pathToFileURL} from "node:url"; const urls=["@visualaid/core/explainer/v2","@visualaid/core/explainer/v2/browser.js","@visualaid/core/explainer/v2/proposal.schema.json"].map(x=>import.meta.resolve(x)); assert(urls.every(url=>url.startsWith(pathToFileURL(process.cwd()+"/node_modules/@visualaid/core/").href))); console.log(JSON.stringify(urls));'
+cd v2-host
+node check.mjs
+node build.mjs prepare lesson.json > initial.ndjson
+tee /dev/null < initial.ndjson
+node -e 'const d=require("./lesson.json").draft; d.views[0].objects[1].labelAt=[229,94]; process.stdout.write(JSON.stringify(d,null,2)+"\n")' > edited-proposal.json
+node build.mjs prepare lesson.json edited-proposal.json > revised.ndjson
+tee /dev/null < revised.ndjson
+revision=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("revised.ndjson","utf8").split("\n")[0]).revision)')
+node build.mjs read "$revision" > readback.json
+tee /dev/null < readback.json
+node build.mjs prepare waiting-time.json > no-fit.ndjson
+tee /dev/null < no-fit.ndjson
+node -e 'const x=require("./lesson.json"); x.brief.policy.preferWords=true; x.draft={version:2,task:x.brief.task.id,mode:"words",rationale:"Use the known sequence without estimating the wait."}; console.log(JSON.stringify(x))' > words.json
+node build.mjs prepare words.json > words.ndjson
+tee /dev/null < words.ndjson
+node -e 'const x=require("./lesson.json").draft; x.views[0].relations[0].to.anchor="missing"; console.log(JSON.stringify(x))' > invalid-edit.json
+rc=0
+node build.mjs prepare lesson.json invalid-edit.json > invalid-edit.ndjson || rc=$?
+tee /dev/null < invalid-edit.ndjson
+[ "$rc" -eq 1 ]
+[ "$(wc -l < invalid-edit.ndjson)" -eq 1 ]
+grep -q '"code":"unknown-anchor"' invalid-edit.ndjson
+cd ../al-v2-admission
+node check.mjs
+node run.mjs > prepared.host-only.json
+node -e 'const {sidecar:s}=require("./prepared.host-only.json"); console.log(JSON.stringify({selection:s.packet.selection,prepared:s.prepared,manifest:s.packet.manifest.content_hash,locator:s.packet.chunks.at(-1).locator}))'
+node -e 'process.stdout.write(JSON.stringify(require("./prepared.host-only.json").wire))' > tiles-input.json
+node ../v2-host/build.mjs prepare tiles-input.json > tiles.ndjson
+tee /dev/null < tiles.ndjson
+node -e 'const b=JSON.parse(require("fs").readFileSync("tiles.ndjson","utf8").split("\n")[0]); const s=require("./prepared.host-only.json").sidecar.prepared; require("assert/strict").equal(b.revision,s.revision); require("assert/strict").equal(b.stateKey,s.stateKey)'
+node -e 'const {packet}=require("./prepared.host-only.json").sidecar; packet.manifest.sharing_policy="prohibited"; console.log(JSON.stringify(packet))' > prohibited.json
+rc=0
+node run.mjs prohibited.json > rejected.json || rc=$?
+[ "$rc" -eq 1 ]
+[ ! -s rejected.json ]
+node "$script_dir/v2-host-browser-proof.mjs" "$host"

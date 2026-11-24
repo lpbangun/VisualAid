@@ -1,0 +1,63 @@
+{
+  "brief": {
+    "version": 2,
+    "id": "moonpost-tags",
+    "title": "Trace a copper tag through Moonpost",
+    "objective": "Trace a tag through three stations in an invented workshop.",
+    "task": {
+      "id": "trace-tag", "need": "process",
+      "prompt": "A blank tag has just arrived. Where does it go before it can be hung?",
+      "assumptions": ["Trace one tag from left to right. Spacing does not stand for time or distance."],
+      "gaps": ["The workshop notes give no waiting times."],
+      "keep": {"entities": ["tray", "press", "rail"], "relationships": ["to-press", "to-rail"], "claims": ["route"]},
+      "words": ["route", "first", "second"]
+    },
+    "policy": {"visuals": true, "interaction": true, "preferWords": false, "observationConsent": false, "followUp": false},
+    "sources": [],
+    "claims": [
+      {"id": "tray-name", "text": "Intake tray", "scope": "illustrative", "sources": [], "modelInput": "allow"},
+      {"id": "tray-detail", "text": "This is where a blank tag arrives.", "scope": "illustrative", "sources": [], "modelInput": "allow"},
+      {"id": "press-name", "text": "Stamp press", "scope": "illustrative", "sources": [], "modelInput": "allow"},
+      {"id": "press-detail", "text": "The press stamps a crescent onto the tag.", "scope": "illustrative", "sources": [], "modelInput": "allow"},
+      {"id": "rail-name", "text": "Hanging rail", "scope": "illustrative", "sources": [], "modelInput": "allow"},
+      {"id": "rail-detail", "text": "Only stamped tags go onto the rail.", "scope": "illustrative", "sources": [], "modelInput": "allow"},
+      {"id": "first", "text": "Move the blank tag from the intake tray to the stamp press.", "scope": "illustrative", "sources": [], "modelInput": "allow"},
+      {"id": "second", "text": "Move the stamped tag from the press to the hanging rail.", "scope": "illustrative", "sources": [], "modelInput": "allow"},
+      {"id": "route", "text": "In this fictional workshop a blank tag is stamped before it is hung.", "scope": "illustrative", "sources": [], "modelInput": "allow"},
+      {"id": "overview", "text": "Whole route", "scope": "illustrative", "sources": [], "modelInput": "allow"},
+      {"id": "stamping", "text": "Before hanging", "scope": "illustrative", "sources": [], "modelInput": "allow"},
+      {"id": "hint", "text": "Start at the intake tray and follow the first arrow.", "scope": "illustrative", "sources": [], "modelInput": "allow"}
+    ],
+    "entities": [
+      {"id": "tray", "label": "tray-name", "description": "tray-detail"},
+      {"id": "press", "label": "press-name", "description": "press-detail"},
+      {"id": "rail", "label": "rail-name", "description": "rail-detail"}
+    ],
+    "relationships": [
+      {"id": "to-press", "kind": "flow", "from": "tray", "to": "press", "claim": "first"},
+      {"id": "to-rail", "kind": "flow", "from": "press", "to": "rail", "claim": "second"}
+    ],
+    "supports": {"hint": "hint"}
+  },
+  "draft": {
+    "version": 2, "task": "trace-tag", "mode": "visual", "theme": "mineral",
+    "rationale": "Two directed arrows expose the missing middle handoff without implying how long either move takes.",
+    "views": [{"type": "scene", "id": "tag-route", "size": [560, 164], "caption": "route",
+      "objects": [
+        {"id": "intake", "entity": "tray", "role": "neutral", "transform": {"move": [20, 54]}, "labelAt": [36, 93],
+          "geometry": {"shape": {"type": "rect", "width": 132, "height": 58}, "anchors": {"out": [1, 0.5]}}},
+        {"id": "stamp", "entity": "press", "role": "primary", "transform": {"move": [214, 54]}, "labelAt": [223, 93],
+          "geometry": {"shape": {"type": "rect", "width": 132, "height": 58}, "anchors": {"in": [0, 0.5], "out": [1, 0.5]}}},
+        {"id": "hang", "entity": "rail", "role": "secondary", "transform": {"move": [408, 54]}, "labelAt": [417, 93],
+          "geometry": {"shape": {"type": "rect", "width": 132, "height": 58}, "anchors": {"in": [0, 0.5]}}}
+      ],
+      "relations": [
+        {"relation": "to-press", "from": {"object": "intake", "anchor": "out"}, "to": {"object": "stamp", "anchor": "in"}},
+        {"relation": "to-rail", "from": {"object": "stamp", "anchor": "out"}, "to": {"object": "hang", "anchor": "in"}}
+      ]}],
+    "stages": [
+      {"id": "whole-route", "label": "overview", "note": "route", "entities": [], "relations": []},
+      {"id": "before-hanging", "label": "stamping", "note": "first", "entities": ["tray", "press"], "relations": ["to-press"]}
+    ]
+  }
+}

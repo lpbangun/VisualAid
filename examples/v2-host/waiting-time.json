@@ -1,0 +1,20 @@
+{
+  "brief": {
+    "version": 2,
+    "id": "moonpost-waiting",
+    "title": "Can we estimate the wait at Moonpost?",
+    "objective": "Separate the known workshop sequence from an unknown waiting time.",
+    "task": {
+      "id": "waiting-time", "need": "other",
+      "prompt": "How long does a copper tag wait before it is hung?",
+      "keep": {"entities": [], "relationships": [], "claims": []},
+      "gaps": ["The workshop notes specify which step comes first, but provide no waiting times or measurements."]
+    },
+    "policy": {"visuals": false, "interaction": false, "preferWords": false, "observationConsent": false, "followUp": false},
+    "claims": [], "sources": [], "entities": [], "relationships": []
+  },
+  "draft": {
+    "version": 2, "task": "waiting-time", "mode": "no-fit",
+    "rationale": "Sequence cannot answer a duration question. Neither a diagram drawn to scale nor a numerical answer is supported."
+  }
+}

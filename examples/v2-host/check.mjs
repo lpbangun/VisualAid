@@ -13,7 +13,7 @@ assert(discovery.forms.process && discovery.proposalSchema && Object.hasOwn(disc
 assert.equal(author.recommendation.independent, false);
 assert.equal(author.recommendation.mastery, 'not-assessed');
 console.log(JSON.stringify({ name: 'discover', version: discovery.version, forms: Object.keys(discovery.forms),
-  themes: Object.keys(discovery.themes), recommendation: author.recommendation }));
+  themes: Object.keys(discovery.themes) }));
 
 const bad = structuredClone(draft);
 bad.views[0].relations[0].to.anchor = 'missing';

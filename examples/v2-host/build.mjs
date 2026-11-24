@@ -21,13 +21,16 @@ try {
     else {
       const artifact = result.artifact;
       if (artifact) {
-        await saveAuthor(store, { kind: 'unapproved-author-branch', approval: null,
-          brief, draft, ...(edit === undefined ? {} : { edit }), prepared: summary(result) });
+        await saveAuthor(store, { brief, draft, edit, result });
         print(await readAuthor(store, artifact.revision));
       }
-      const authorInput = host.authorBrief();
+      // Context-dependent advice is for the live host, not the author surfaces or CLI logs.
+      const { recommendation, ...authorInput } = host.authorBrief();
+      const { receipt, ...authorResult } = result;
+      const { timing, ...authorReceipt } = receipt ?? {};
       const writer = { audience: 'writer', discovery: host.discover(), authorInput,
-        result, projection: artifact ? host.authorPreview(result) : null };
+        result: { ...authorResult, ...(receipt ? { receipt: authorReceipt } : {}) },
+        projection: artifact ? host.authorPreview(result) : null };
       const human = { audience: 'host-only', lesson: { title: brief.title, objective: brief.objective,
         prompt: brief.task.prompt, gaps: brief.task.gaps ?? [] }, projection: artifact ? host.render(result) : null };
       await mkdir(output, { recursive: true });
@@ -42,7 +45,11 @@ try {
     process.exitCode = 1;
   }
 } catch (error) {
-  console.error(JSON.stringify(error.issue ?? { message: error.message }));
+  const issue = error.issue;
+  // JSON parser errors and learner-field diagnostics can quote caller input.
+  const message = error instanceof SyntaxError ? 'Expected valid JSON input.' :
+    /^\/(observation|selfReport|policy\/observationConsent)(\/|$)/.test(issue?.path) ? 'Invalid live learner context.' : null;
+  console.error(JSON.stringify(message ? { message } : issue ?? { message: error.message }));
   process.exitCode = 1;
 }
 

@@ -9,11 +9,26 @@ export function prepare(brief, draft, edit) {
   return { host, initial, result };
 }
 
-export const summary = ({ outcome, artifact, diagnostics, receipt, retained }) => ({
+export const summary = ({ outcome, artifact, diagnostics, retained }) => ({
   outcome, revision: artifact?.revision ?? null, parent: artifact?.parent ?? null,
   stateKey: artifact?.stateKey ?? null, diagnostics, review: artifact ? 'required-before-release' : 'no-candidate',
-  ...(receipt ? { timing: receipt.timing } : {}), ...(retained !== undefined ? { retained } : {}),
+  ...(retained !== undefined ? { retained } : {}),
 });
+
+// Host-only reconstruction input, NOT the model-cleared authorBrief(). Keep
+// the source facts and decisions that affect identity, not live learner context.
+function authorWork({ version, id, title, objective, task, policy, claims, sources, entities, relationships, datasets, supports }) {
+  const { visuals, interaction, preferWords, followUp } = policy;
+  return { version, id, title, objective, task,
+    policy: { visuals, interaction, preferWords, followUp, observationConsent: false }, // schema constant, not actual consent
+    claims, sources, entities, relationships,
+    ...(datasets === undefined ? {} : { datasets }), ...(supports === undefined ? {} : { supports }) };
+}
+
+function branch(brief, draft, edit, prepared) {
+  return { kind: 'unapproved-author-branch', approval: null,
+    brief, draft, ...(edit === undefined ? {} : { edit }), prepared };
+}
 
 // Single local author, immutable files. Not a production store, crash-safe write, or cross-process lock.
 export function authorStore(dir) {
@@ -36,12 +51,16 @@ export function authorStore(dir) {
   };
 }
 
-export async function saveAuthor(store, value) {
-  const key = value.prepared.revision;
+export async function saveAuthor(store, { brief, draft, edit, result }) {
+  const prepared = summary(result);
+  const value = branch(authorWork(brief), draft, edit, prepared);
+  const key = prepared.revision;
   const prior = await readStored(store, key);
   if (!prior.ok) throw new Error(prior.message);
   if (prior.record) {
-    if (!isDeepStrictEqual(prior.record.value, value)) throw new Error('Existing author record differs; keep it and investigate.');
+    if (prior.record.token !== key || !isDeepStrictEqual(prior.record.value, value)) {
+      throw new Error('Existing author record differs; keep it unchanged. The host decides retention.');
+    }
     return prior.record;
   }
   const saved = await writeStored(store, key, null, value);
@@ -53,11 +72,16 @@ export async function readAuthor(store, revision) {
   const got = await readStored(store, revision);
   if (!got.ok || !got.record) throw new Error(`Cannot read author record: ${got.code ?? 'not-found'}`);
   const { value, token } = got.record;
-  if (value.kind !== 'unapproved-author-branch' || value.approval !== null) throw new Error('Not an unapproved author record.');
-  const { result } = prepare(value.brief, value.draft, value.edit);
-  const prepared = summary(result);
-  if (prepared.revision !== revision || token !== revision || !isDeepStrictEqual(prepared, value.prepared)) {
-    throw new Error('Author record does not reconstruct to the stored revision. Keep it and investigate.');
+  try {
+    const brief = authorWork(value.brief);
+    const { result } = prepare(brief, value.draft, value.edit);
+    const prepared = summary(result);
+    if (token === revision && prepared.revision === revision &&
+        isDeepStrictEqual(value, branch(brief, value.draft, value.edit, prepared))) {
+      return { kind: value.kind, token, ...prepared, approval: null };
+    }
+  } catch {
+    // Do not echo diagnostics from untrusted saved input; even a field name could contain learner data.
   }
-  return { kind: value.kind, token, ...prepared, approval: null };
+  throw new Error('Author record is not reconstructible author work; keep it unchanged. The host decides retention.');
 }

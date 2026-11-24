@@ -8,6 +8,7 @@ node src/lane-cli.mjs review
 mkdir -p .visualaid-build
 node scripts/explainer-caller-input.mjs > .visualaid-build/explainer-caller.json
 ./scripts/build-library tests/caller-sample.json .visualaid-build/explainer-caller.json
+node tests/v2-host-author.check.mjs .visualaid-build/host/node_modules/@visualaid/core .visualaid-build
 cp tests/library-evidence.check.mjs tests/caller-evidence.json .visualaid-build/host/
 node --test .visualaid-build/host/library-evidence.check.mjs
 mkdir -p .visualaid-build/host/tests

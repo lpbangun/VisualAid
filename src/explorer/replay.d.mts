@@ -1,0 +1,13 @@
+import type { Asset, Brief, Diagnostic, ExplainerHost, Extension, PhotoManifest, Proposal, RenderProjection, Result, Rights, Theme } from '../explainer/v2/index.mjs';
+import type { StyleId } from './index.mjs';
+export type Origin = {kind:'fixture'} | {kind:'external-writer';evidenceId:string;sha256:string};
+export type Replay = {id:string;origin:Origin;passage:string;writerPrompt:string;style:StyleId;
+  brief:Omit<Brief,'observation'|'selfReport'|'policy'> & {policy:Omit<Brief['policy'],'observationConsent'> & {observationConsent:false}};
+  draft:Proposal;photos?:{id:string;manifest:PhotoManifest;rights:Rights;base64:string}[]};
+export type ReplayReview = {replaySha256:string;revision:string|null;reviewer:string;display:'cleared';writerPrompt:'cleared';sourceFit:'checked';pixels:'checked'|'not-applicable';instruction:'checked'};
+export type ReplayBundle = {version:1;replay:Replay;review:ReplayReview};
+export type ReplayOptions = {assets?:Asset[];extensions?:Extension[]};
+export type Outcome = 'visual'|'words'|'no-fit';
+export function inspectReplay(replay:Replay,options?:ReplayOptions):{digest:string;revision:string|null;outcome:Outcome;diagnostics:Diagnostic[];host:ExplainerHost;hostOptions:ReplayOptions & {themes:Record<StyleId,Theme>};candidate:Result};
+export function importReplay(bundle:ReplayBundle,options?:ReplayOptions):{id:string;origin:Origin;passage:string;writerPrompt:string;style:StyleId;declaration:Proposal;
+  title:string;question:string;gaps:string[];projection:RenderProjection|null;approval:{revision:string|null;replaySha256:string;reviewer:string};outcome:Outcome};

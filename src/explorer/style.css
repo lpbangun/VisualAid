@@ -1,0 +1,24 @@
+/* Named presentations for reviewed v2 projections. Preserve role patterns, labels, and paint witnesses. */
+[data-va-style] { min-width: 0; }
+[data-va-style=field-notes] .vax2 { border-radius: 1rem; }
+[data-va-style=field-notes] .vax2 h2 { font-family: Georgia, serif; }
+[data-va-style=field-notes] .vax2 figcaption { border-inline-start: 3px solid var(--vax2-primary); padding-inline-start: .8rem; }
+[data-va-style=field-notes] .vax2 .vax2-object:not(polyline) { fill: color-mix(in srgb, var(--mark) 11%, var(--vax2-paper)); }
+[data-va-style=technical-plate] .vax2 { --vax2-reading: system-ui, sans-serif; border-radius: 0; }
+[data-va-style=technical-plate] .vax2 h2 { font-weight: 700; letter-spacing: -.025em; }
+[data-va-style=technical-plate] .vax2 .vax2-objective { font-size: 1rem; font-weight: 550; }
+[data-va-style=technical-plate] .vax2 .vax2-kicker { font-family: ui-monospace, monospace; letter-spacing: .09em; }
+[data-va-style=technical-plate] .vax2 :is(.vax2-stage,.vax2-rail) { border-radius: 0; }
+[data-va-style=technical-plate] .vax2 figcaption { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); align-items: baseline; gap: .35rem 1rem; border-block-end: 1px solid var(--vax2-neutral); padding-block-end: .55rem; }
+[data-va-style=technical-plate] .vax2 figcaption p + p { margin: 0; }
+[data-va-style=technical-plate] .vax2 .vax2-object { stroke-width: 2.55; stroke-linejoin: miter; }
+[data-va-style=technical-plate] .vax2 .vax2-route { stroke-linecap: butt; stroke-width: 3.3; }
+[data-va-style=technical-plate] .vax2 svg [data-focused].vax2-object,
+[data-va-style=technical-plate] .vax2 svg [data-focused] .vax2-route { stroke-width: 5; }
+[data-va-style=technical-plate] .vax2 :is(.vax2-grid,.vax2-base) { stroke-dasharray: 2 3; }
+@media (max-width: 40rem) {
+  [data-va-style=technical-plate] .vax2 figcaption { grid-template-columns: 1fr; }
+}
+@media (forced-colors: active) {
+  [data-va-style=field-notes] .vax2 .vax2-object:not(polyline) { fill: Canvas; }
+}

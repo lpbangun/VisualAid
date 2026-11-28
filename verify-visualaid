@@ -35,3 +35,6 @@ node scripts/framework-scene-labels-proof.mjs "$proof/framework-scene-labels"
 node scripts/framework-bar-categories-proof.mjs "$proof/framework-bar-categories"
 printf '%s\n' 'export * as v1 from "@visualaid/core/explainer";' 'export * as v2 from "@visualaid/core/explainer/v2";' > .visualaid-build/host/boundary-public.mjs
 VISUALAID_TEST_PACKAGED=1 node scripts/explainer-boundary-browser-proof.mjs "$proof/explainer-boundaries"
+explorer=$(mktemp -d "$PWD/.visualaid-build/explorer-site.XXXXXX")
+node .visualaid-build/host/node_modules/@visualaid/core/examples/explorer/build.mjs fixtures "$explorer"
+node scripts/explorer-browser-proof.mjs "$explorer" "$proof/explorer"

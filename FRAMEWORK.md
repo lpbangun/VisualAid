@@ -1,13 +1,13 @@
 # VisualAid Explainer Framework v2
 
-`@visualaid/core/explainer/v2` in private package **1.3.0**. This is an offline authoring, review and playback contract, not a writer model, learning application, or a catalog of allowed topics. The root package and [`/explainer` v1](EXPLAINER.md) remain supported. Use v1 for the exact-arithmetic, parameterized chart/prediction lane; use v2 for open 2D geometry, staged and linked views, and admitted imagery in one lifecycle. The wire versions are distinct. There is no automatic downgrade or migration of drafts/attempts between them.
+`@visualaid/core/explainer/v2` in private package **1.4.0**. For the component/style explorer and replay notebook, see [EXPLORER.md](EXPLORER.md). This is an offline authoring, review and playback contract, not a writer model, learning application, or a catalog of allowed topics. The root package and [`/explainer` v1](EXPLAINER.md) remain supported. Use v1 for the exact-arithmetic, parameterized chart/prediction lane; use v2 for open 2D geometry, staged and linked views, and admitted imagery in one lifecycle. The wire versions are distinct. There is no automatic downgrade or migration of drafts/attempts between them.
 
 ## Run from the packed archive (no source checkout)
 
 Use an existing authorized local `.tgz`, Node 18+ and a browser. Start in a **new, empty host directory**, separate from the package. The host's own `package.json` sets its package scope so even a directory nested in a source checkout resolves the extracted module rather than the checkout's self-reference.
 
 ```sh
-TARBALL=/absolute/path/to/visualaid-core-1.3.0.tgz
+TARBALL=/absolute/path/to/visualaid-core-1.4.0.tgz
 printf '%s\n' '{"name":"fictional-visualaid-host","private":true}' > package.json
 mkdir -p node_modules/@visualaid/core
 tar -xzf "$TARBALL" --strip-components=1 -C node_modules/@visualaid/core
@@ -51,7 +51,7 @@ node .visualaid-build/host/framework/build.mjs /absolute/path/to/your-input.json
 ./verify-visualaid
 ```
 
-The source build packs offline into `.visualaid-build/visualaid-core-1.3.0.tgz` and exercises the gallery against the extracted package. `framework-consumer/caller-wire.json` is the prior checkout sample; larger fixtures and the extension example live in `framework-consumer/`. The full verify command uses existing Playwright/Chromium; it does not install them. For the new package onboarding and keyboard/browser checks from a fresh extraction, run `scripts/check-v2-host /absolute/archive.tgz /absolute/new-host-dir` with `PLAYWRIGHT_MODULE` pointing to an existing Playwright `index.mjs`.
+The source build packs offline into `.visualaid-build/visualaid-core-1.4.0.tgz` and exercises the gallery against the extracted package. `framework-consumer/caller-wire.json` is the prior checkout sample; larger fixtures and the extension example live in `framework-consumer/`. The full verify command uses existing Playwright/Chromium; it does not install them. For the new package onboarding and keyboard/browser checks from a fresh extraction, run `scripts/check-v2-host /absolute/archive.tgz /absolute/new-host-dir` with `PLAYWRIGHT_MODULE` pointing to an existing Playwright `index.mjs`.
 
 ## Writer protocol
 

@@ -38,3 +38,13 @@ VISUALAID_TEST_PACKAGED=1 node scripts/explainer-boundary-browser-proof.mjs "$pr
 explorer=$(mktemp -d "$PWD/.visualaid-build/explorer-site.XXXXXX")
 node .visualaid-build/host/node_modules/@visualaid/core/examples/explorer/build.mjs fixtures "$explorer"
 node scripts/explorer-browser-proof.mjs "$explorer" "$proof/explorer"
+# The official client is an opt-in offline build; do not resolve an ambient or online install.
+if [ -n "${A2UI_CLIENT_DIR:-}${A2UI_EXPLORATORY_REPLAY:-}${A2UI_ESBUILD_MODULE:-}" ]; then
+  : "${A2UI_CLIENT_DIR:?Set the admitted offline A2UI client directory}"
+  : "${A2UI_EXPLORATORY_REPLAY:?Set the exact permitted exploratory replay file}"
+  : "${A2UI_ESBUILD_MODULE:?Set the existing esbuild lib/main.js}"
+  export A2UI_ESBUILD_MODULE
+  a2ui=$(mktemp -d "$PWD/.visualaid-build/a2ui-notebook.XXXXXX")
+  node .visualaid-build/host/node_modules/@visualaid/core/examples/explorer/build.mjs a2ui "$a2ui" "$A2UI_CLIENT_DIR" "$A2UI_EXPLORATORY_REPLAY"
+  node scripts/a2ui-notebook-proof.mjs "$a2ui" "$proof/a2ui-notebook" "$A2UI_EXPLORATORY_REPLAY"
+fi

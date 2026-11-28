@@ -84,6 +84,18 @@
   const shelfKey = 'visualaid:explorer:chapter:v1';
   let selected, style, view, entry;
   const profile = $('profile'), offer = $('offer'), slot = $('example-slot'), switchButton = $('switch-style');
+  const renderer = $('renderer'), client = globalThis.VisualAidA2ui;
+  if (renderer && client) {
+    const {dependencies} = data.client;
+    put('client-version',`A2UI protocol ${client.version} · @a2ui/lit ${dependencies['@a2ui/lit'].version} · @a2ui/web_core ${dependencies['@a2ui/web_core'].version}`);
+    wire('registrations',{catalogId:client.catalogId,components:client.registrations});
+    put('a2ui-messages','Open VisualAid with the official client to process a surface.');
+    put('a2ui-action','No action yet.');
+  } else if (renderer) {
+    renderer.value = 'direct';
+    renderer.options[0].disabled = true;
+    put('client-version','The bundled client did not load. Only the direct renderer is available.');
+  }
   const isChapter = () => selected === 'workshop';
   const otherStyle = 'technical-plate';
   const proposed = () => profile.value === 'comparable' ? otherStyle : defaultStyle;
@@ -98,18 +110,39 @@
     if (view) { view.destroy(); view = undefined; }
     offer.setAttribute('aria-expanded',String(open)); offer.textContent = open ? 'Close VisualAid' : 'Open VisualAid';
     slot.hidden = !open;
-    if (open) view = VisualAidExplorer.mount(slot,entry.projection,{style,...(state?{state}:{})});
+    put('render-status','');
+    if (open && renderer?.value==='a2ui') {
+      const mounted = client.mount(slot,entry.projection,{style,state,
+        onTraffic({messages,lastAction}) {
+          wire('a2ui-messages',messages);
+          if (lastAction) wire('a2ui-action',lastAction); else put('a2ui-action','No action on this surface yet.');
+        },
+        onReturn:()=> $('passage-title').focus()
+      });
+      view = mounted;
+      mounted.ready.catch(()=>{
+        if (view!==mounted) return;
+        hiddenState = mounted.snapshot(); setOpen(false);
+        put('render-status','A2UI could not open this view. Choose Direct VisualAid to try the existing renderer.');
+      });
+    } else if (open) {
+      view = VisualAidExplorer.mount(slot,entry.projection,{style,...(state?{state}:{})});
+      if (renderer) put('render-status','Direct comparison · same declaration and presentation; no A2UI messages processed here.');
+    }
     $('support-cue').hidden = !isChapter() || !view || profile.value === 'comparable';
   }
   function render({open = false, state} = {}) {
     entry = examples[selected].variants[style];
-    put('origin',entry.origin.kind==='fixture'?'Fictional fixture · not an agent run':'External writer replay · host-reviewed');
+    const preview = entry.origin.kind==='exploratory-preview';
+    put('origin',preview?'Exploratory writer · not approved · human only':entry.origin.kind==='fixture'?'Fictional fixture · not an agent run':'External writer replay · host-reviewed');
     put('passage-title',entry.title); put('passage',entry.passage); put('question',entry.question);
     put('named-style',`${styles[style].name}${entry.projection?'':' (not applied)'}`); put('rationale',entry.declaration.rationale);
     put('writer-prompt',entry.writerPrompt); wire('declaration',entry.declaration);
     if (entry.projection) wire('bound-spec',entry.projection.spec); else put('bound-spec','No bound spec: the writer returned no-fit.');
-    put('approval',entry.origin.kind==='fixture' ? entry.approval.reviewer : `Review recorded by ${entry.approval.reviewer} · ${entry.origin.evidenceId} · receipt SHA-256 ${entry.origin.sha256}.`);
+    put('approval',preview ? `Run 454 exploratory output (not the designated writer route). No review or release · revision ${entry.preview.revision}.` :
+      entry.origin.kind==='fixture' ? entry.approval.reviewer : `Review recorded by ${entry.approval.reviewer} · ${entry.origin.evidenceId} · receipt SHA-256 ${entry.origin.sha256}.`);
     $('chapter').hidden = !isChapter(); offer.hidden = !entry.projection;
+    if (renderer) $('renderer-choice').hidden = !entry.projection;
     setOpen(open && !!entry.projection,state);
     if (isChapter()) profileOffer();
     const fallback = $('fallback'); fallback.hidden = !!entry.projection;
@@ -138,6 +171,11 @@
       // Keep the draft in this open chapter even when the aid is temporarily closed.
       hiddenState = view.snapshot(); setOpen(false);
     } else setOpen(true,hiddenState);
+  });
+  renderer?.addEventListener('change',()=>{
+    if (!view) return;
+    hiddenState = view.snapshot() ?? hiddenState;
+    setOpen(true,hiddenState);
   });
   $('support-cue').addEventListener('click',()=>slot.querySelector('.vax2-support summary')?.focus());
   profile.addEventListener('change',()=>{profileOffer();put('chapter-status','Profile changed. The current view and draft are unchanged.');});

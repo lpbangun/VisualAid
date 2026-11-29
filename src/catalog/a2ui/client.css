@@ -1,0 +1,19 @@
+a2ui-surface[data-va-a2ui], .va-a2ui-view { display: block; min-inline-size: 0; }
+a2ui-surface[data-va-a2ui] {
+  --a2ui-color-primary: var(--va-blue-ink);
+  --a2ui-tabs-header-color: var(--va-ink-2);
+  --a2ui-tabs-header-color-active: var(--va-blue-ink);
+  --a2ui-tabs-border: 2px solid var(--va-rule);
+  --a2ui-tabs-content-padding: .75rem 0 0;
+}
+a2ui-surface[data-va-a2ui] a2ui-tabs .a2ui-tab-bar { flex-wrap: wrap; gap: .4rem; }
+a2ui-surface[data-va-a2ui] a2ui-tabs .a2ui-tab-button {
+  min-inline-size: 24px; min-block-size: 32px; max-inline-size: 100%;
+  font: inherit; font-weight: 600; overflow-wrap: anywhere;
+  border-radius: .2rem .2rem 0 0; text-align: start; padding: .3rem .65rem;
+}
+a2ui-surface[data-va-a2ui] a2ui-tabs .a2ui-tab-button-active { text-decoration: underline; text-underline-offset: .22em; }
+a2ui-surface[data-va-a2ui] :is([role="tab"], .va-visual):focus-visible { outline: 2px solid var(--va-ink); outline-offset: 2px; }
+@media (forced-colors: active) {
+  a2ui-surface[data-va-a2ui] :is([role="tab"], .va-visual):focus-visible { outline-color: currentColor; }
+}

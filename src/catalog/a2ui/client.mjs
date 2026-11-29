@@ -1,0 +1,173 @@
+import { A2uiLitElement, A2uiSurface } from '@a2ui/lit';
+import { Catalog, MessageProcessor } from '@a2ui/web_core';
+import { A2uiButton, A2uiColumn, A2uiSlider, A2uiTabs, A2uiText } from '@a2ui/web_core/catalogs/basic/v1';
+import { html } from 'lit';
+import { z } from 'zod';
+import { renderFrame } from '../frame.mjs';
+import { hueById, tokens } from '../tokens.mjs';
+import { idPattern, revisionPattern, wireJSON } from './wire.mjs';
+
+const text = z.string().min(1).regex(/\S/);
+const strings = z.array(text).min(1);
+const block = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('paragraph'), text }).strict(),
+  z.object({ type: z.literal('list'), items: strings, ordered: z.boolean() }).strict(),
+  z.object({ type: z.literal('table'), headers: strings, rows: z.array(strings).min(1) }).strict(),
+]);
+// Modules define proposal schemas, not compiled-data schemas. The closed spec
+// envelope carries opaque JSON, checked against the approved revision before use.
+const json = z.lazy(() => z.union([z.null(), z.boolean(), z.number().finite(), z.string(), z.array(json), z.record(json)]));
+const schema = z.object({
+  revision: z.string().regex(revisionPattern),
+  spec: z.object({ caption: text, data: z.record(json), assets: z.array(z.string().regex(idPattern)) }).strict(),
+  alt: z.array(block).min(1),
+}).strict();
+const admittedRaster = /^data:image\/(?:png|jpeg);base64,[a-z0-9+/]+={0,2}$/i;
+const sessions = new WeakMap();
+
+// The official client registers custom elements by constructor identity. Reuse
+// each tag's constructor across client instances, but keep its renderer per host.
+const elementTypes = new Map();
+function registration({ name, tagName }) {
+  if (!elementTypes.has(tagName)) elementTypes.set(tagName, class Visual extends A2uiLitElement {
+    render() { return html`<div class="va-a2ui-view"></div>`; }
+    updated(changes) {
+      super.updated(changes);
+      if (!this.isConnected) return;
+      const container = this.querySelector('.va-a2ui-view');
+      const session = sessions.get(this.closest('a2ui-surface'));
+      const props = this.controller?.props;
+      const expected = session?.expected.get(this.node?.componentId);
+      try {
+        const entry = expected && session.entries.get(expected.name);
+        if (entry?.tagName !== this.localName || !props) throw new Error('Missing approved visual.');
+        const { kind, requires } = entry;
+        const family = session.families[entry.family];
+        const renderer = session.renderers[kind];
+        // Pass only the component's three props (not official runtime mixins).
+        const parsed = schema.parse({ revision: props.revision, spec: props.spec, alt: props.alt });
+        if (parsed.alt.some(block => block.type === 'table' && block.rows.some(row => row.length !== block.headers.length))) {
+          throw new Error('Text alternative has unequal table rows.');
+        }
+        const identity = wireJSON(parsed);
+        if (parsed.revision !== expected.revision || identity !== expected.identity) throw new Error('Wrong visual revision or payload.');
+        if (this.identity === identity) return;
+        this.cleanup?.();
+        this.cleanup = undefined;
+        const { spec, alt } = parsed;
+        const raster = id => {
+          if (!spec.assets.includes(id)) throw new Error('Raster is not bound to this visual.');
+          const source = session.raster(id);
+          if (typeof source !== 'string' || !admittedRaster.test(source)) throw new Error('Host must resolve the admitted raster as a local PNG or JPEG.');
+          return source;
+        };
+        const visual = renderer.render(spec.data, { family, hue: hueById[family.hue], tokens, raster });
+        if (typeof visual !== 'string' || !visual.trim()) throw new Error('Invalid kind renderer output.');
+        // Only registry-generated markup reaches this sink; no message field is HTML.
+        container.innerHTML = renderFrame({ family, kind, caption: spec.caption, visual, alt });
+        const root = container.querySelector('.va-visual');
+        root.tabIndex = 0;
+        root.setAttribute('role', 'region');
+        root.setAttribute('aria-label', spec.caption);
+        if (session.interactive && requires.includes('render.interact') &&
+            !(requires.includes('render.motion') && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          this.cleanup = renderer.mount(root, spec.data);
+        }
+        this.identity = identity;
+      } catch (error) {
+        this.cleanup?.();
+        this.cleanup = undefined;
+        this.identity = undefined;
+        container.textContent = 'This visual could not be displayed.';
+        session?.onError(error);
+      }
+    }
+    connectedCallback() { super.connectedCallback(); this.requestUpdate(); }
+    disconnectedCallback() {
+      try { this.cleanup?.(); }
+      finally {
+        this.cleanup = undefined;
+        this.identity = undefined;
+        super.disconnectedCallback();
+      }
+    }
+  });
+  return { name, schema, tagName, element: elementTypes.get(tagName) };
+}
+
+// The official tabs already support Tab and native button activation. Add the
+// conventional tab-list shortcuts without replacing the basic component.
+function tabKeys(event) {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
+  const current = event.target.closest('a2ui-tabs [role="tab"]');
+  if (!current) return;
+  const tabs = [...current.closest('[role="tablist"]').querySelectorAll('[role="tab"]')];
+  const index = tabs.indexOf(current);
+  const last = tabs.length - 1;
+  const next = { Home: 0, End: last, ArrowLeft: index === 0 ? last : index - 1, ArrowRight: index === last ? 0 : index + 1 };
+  if (!Object.hasOwn(next, event.key)) return;
+  event.preventDefault();
+  const tab = tabs[next[event.key]];
+  tab.focus();
+  tab.click();
+}
+
+const sha256 = async text => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))),
+  b => b.toString(16).padStart(2, '0')).join('');
+
+// Inputs to this factory are build-generated registry entries and trusted code.
+export function createClient({ catalogs, families, renderers, advertisedCatalogs = catalogs.map(c => c.id) }) {
+  const advertised = new Set(advertisedCatalogs);
+  const supported = catalogs.filter(c => advertised.has(c.id));
+  const entries = new Map(supported.flatMap(c => c.components.map(entry => [entry.name, entry])));
+  const official = supported.map(({ id, protocol, components }) => new Catalog(id, protocol, [
+    A2uiColumn, A2uiText, A2uiButton, A2uiTabs, A2uiSlider, ...components.map(registration),
+  ]));
+  const ids = Object.freeze(official.map(c => c.id));
+  return Object.freeze({
+    advertisedCatalogs: ids,
+    // There is intentionally no raw processor or message ingress. approvedSeal
+    // must come from the trusted host, independent of the batch being checked.
+    async mount(target, batch, approvedSeal, { raster = () => null, interactive = true, onError = () => {} } = {}) {
+      const serialized = wireJSON(batch);
+      if (!revisionPattern.test(approvedSeal) || await sha256(serialized) !== approvedSeal) throw new TypeError('A2UI batch does not match the approved host revision.');
+      // Snapshot before awaiting verification; the caller cannot mutate the input
+      // between verification, component checks and processor dispatch.
+      const { messages, deletion } = JSON.parse(serialized);
+      const { catalogId } = messages[0].createSurface;
+      const components = messages[1].updateComponents.components;
+      for (const id of [catalogId, ...components.map(c => c['@catalogId'] ?? catalogId)]) {
+        if (!ids.includes(id)) throw new TypeError(`Client has not advertised ${id}.`);
+      }
+      const expected = new Map(components.filter(c => c.revision).map(({ id, component, revision, spec, alt }) =>
+        [id, { name: component, revision, identity: wireJSON({ revision, spec, alt }) }]));
+      const element = new A2uiSurface();
+      element.setAttribute('data-va-a2ui', '');
+      element.addEventListener('keydown', tabKeys);
+      const processor = new MessageProcessor(official, undefined, { version: messages[0].version,
+        validationConfig: { allowedMessages: ['createSurface', 'updateComponents', 'deleteSurface'] },
+      });
+      sessions.set(element, { expected, entries, families, renderers, raster, interactive, onError });
+      try {
+        processor.onSurfaceCreated(surface => { element.surface = surface; });
+        processor.processMessages(messages);
+        target.append(element);
+      } catch (error) {
+        sessions.delete(element);
+        element.remove();
+        processor.dispose();
+        throw error;
+      }
+      let disposed = false;
+      return Object.freeze({ destroy() {
+        if (disposed) return;
+        disposed = true;
+        sessions.delete(element);
+        element.removeEventListener('keydown', tabKeys);
+        element.remove();
+        try { processor.processMessages([deletion]); }
+        finally { processor.dispose(); }
+      } });
+    },
+  });
+}

@@ -134,7 +134,7 @@ export function drawFormula({ nodes, sides, terms }) {
       case 'product': return box('product', draw(node.left) + op(node.op) + draw(node.right));
       case 'group': return box('group', '(' + draw(node.body) + ')');
       case 'sub': case 'sup': return box(node.type === 'sub' ? 'low' : 'high', `${draw(node.base)}<${node.type}>${draw(node.script)}</${node.type}>`);
-      case 'frac': return box('fraction', box('numerator', draw(node.numerator)) + box('denominator', draw(node.denominator)));
+      case 'frac': return box('fraction', '<span class="eq-axis" aria-hidden="true">=</span>' + box('numerator', draw(node.numerator)) + box('denominator', draw(node.denominator)));
       case 'root': return box('root', `<svg viewBox="0 0 18 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 14 H4 L8 23 L16 1 H18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>${box('radicand', draw(node.body))}`);
       default: throw new TypeError(`Unknown math layout node ${node.type}`);
     }

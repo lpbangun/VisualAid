@@ -41,7 +41,7 @@ ${scope} .definition-entry { padding: .45rem .7rem .55rem; margin: 0 0 .8rem; ba
 ${scope} dt { font: 650 1.45rem/1.35 Georgia, serif; }
 ${scope} dd { margin: .18rem 0 0; }
 ${scope} .definition-lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .65rem 1.1rem; }
-${scope} h3 { display: flex; align-items: center; gap: .4rem; margin: 0; padding: .26rem .35rem; border-block-end: 1px solid var(--va-rule); font-size: .9rem; }
+${scope} h3 { display: flex; align-items: center; gap: .4rem; margin: 0; padding: .26rem .35rem; border-block-end: 1px solid var(--va-rule); font: 650 .9rem/1.4 system-ui, sans-serif; }
 ${scope} h3 svg { flex: none; color: var(--va-hue-ink); }
 ${scope} ul { padding: 0; list-style: none; margin: 0; }
 ${scope} li + li { border-block-start: 1px solid var(--va-grid); }

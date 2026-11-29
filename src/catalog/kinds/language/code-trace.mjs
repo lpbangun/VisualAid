@@ -48,7 +48,7 @@ ${scope} .trace-mobile-name { display: none; }
 ${scope} .trace-key { color: var(--va-ink-3); font-size: .8rem; margin-block: .45rem 0; }
 @container (max-width: 27rem) {
   ${scope} .trace-grid { grid-template-columns: repeat(var(--trace-columns), minmax(0, 1fr)); }
-  ${scope} .trace-head { display: none; }
+  ${scope} .trace-grid > .trace-head { display: none; }
   ${scope} .trace-lines > li { padding-block: .12rem; }
   ${scope} .trace-code { grid-column: 1 / -1; }
   ${scope} .trace-mobile-name { display: block; margin-block-end: .14rem; color: var(--va-ink-3); font: 650 .73rem/1.25 system-ui, sans-serif; }

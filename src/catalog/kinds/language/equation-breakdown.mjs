@@ -32,7 +32,9 @@ export const fallback = indexFallback;
 export function render(spec) {
   return `<div class="eq-formula" dir="ltr" role="group" aria-label="Equation: ${escape(spec.source)}">${drawFormula(spec)}</div>
     <ul class="eq-key" role="list" aria-label="Term annotations">${spec.terms.map(({ label, description }, i) =>
-    `<li data-eq-term="${i}"><details><summary><strong><bdi>${escape(label)}</bdi></strong></summary><p>${escape(description)}</p></details></li>`).join('')}</ul>`;
+    `<li data-eq-term="${i}"><details><summary><strong><bdi>${escape(label)}</bdi></strong></summary><p>${escape(description)}</p></details></li>`).join('')}</ul>
+    <div class="eq-inspect" aria-hidden="true">${spec.terms.map(({ label, description }, i) =>
+    `<p data-eq-term="${i}"><bdi>${escape(label)}</bdi> — ${escape(description)}</p>`).join('')}</div>`;
 }
 
 const scope = '[data-va-kind="equation-breakdown"]';
@@ -47,9 +49,11 @@ ${scope} :is(.eq-sum, .eq-rhs, .eq-product) { display: inline-flex; flex-wrap: w
 ${scope} .eq-unary { display: inline-block; }
 ${scope} :is(.eq-high, .eq-low, .eq-group) { display: inline-block; }
 ${scope} :is(sup, sub) { font-size: .69em; line-height: 1; }
-${scope} .eq-fraction { display: inline-grid; grid-template-columns: minmax(0, 1fr); text-align: center; vertical-align: middle; padding-inline: .11em; }
-${scope} .eq-numerator { padding: 0 .25em .12em; border-block-end: 2px solid var(--va-ink); }
-${scope} .eq-denominator { padding: .08em .25em 0; }
+${scope} .eq-fraction { display: inline-grid; grid-template-columns: minmax(0, 1fr); text-align: center; padding-inline: .11em; }
+/* The first row supplies a baseline at the fraction bar, not at its numerator. */
+${scope} .eq-axis { grid-area: 1 / 1; align-self: end; justify-self: start; visibility: hidden; inline-size: 0; line-height: 0; }
+${scope} .eq-numerator { grid-area: 1 / 1; padding: 0 .25em .12em; border-block-end: 2px solid var(--va-ink); }
+${scope} .eq-denominator { grid-area: 2 / 1; padding: .19em .25em 0; }
 ${scope} .eq-root { display: inline-grid; grid-template-columns: .66em minmax(0, 1fr); align-items: stretch; vertical-align: middle; }
 ${scope} .eq-root svg { inline-size: 100%; block-size: 100%; min-block-size: 1em; color: var(--va-ink); }
 ${scope} .eq-radicand { border-block-start: 2px solid var(--va-ink); padding-inline: .11em .2em; }
@@ -57,8 +61,10 @@ ${scope} .eq-key { display: flex; flex-wrap: wrap; gap: .35rem .55rem; padding: 
 ${scope} .eq-key summary { cursor: pointer; padding: .16rem .55rem; border: 1px solid var(--va-rule); line-height: 1.45; }
 ${scope} .eq-key strong { font: 650 .9rem ui-monospace, monospace; }
 ${scope} .eq-key p { margin: .3rem .2rem; font-size: .86rem; max-inline-size: 24em; }
+${scope} .eq-inspect p { display: none; margin: .45rem 0 0; font-size: .86rem; }
 ${Array.from({ length: termLimit }, (_, i) => `${scope}:has(.eq-term[data-eq-term="${i}"]:is(:hover, :focus-visible)) .eq-key [data-eq-term="${i}"] summary,
-${scope}:has(.eq-key [data-eq-term="${i}"] summary:is(:hover, :focus-visible)) .eq-term[data-eq-term="${i}"] { background: var(--va-hue-tint); text-decoration: underline; text-underline-offset: .16em; }`).join('\n')}
+${scope}:has(.eq-key [data-eq-term="${i}"] summary:is(:hover, :focus-visible)) .eq-term[data-eq-term="${i}"] { background: var(--va-hue-tint); text-decoration: underline; text-underline-offset: .16em; }
+${scope}:has(.eq-term[data-eq-term="${i}"]:is(:hover, :focus-visible)) .eq-inspect [data-eq-term="${i}"] { display: block; }`).join('\n')}
 @media (forced-colors: active) {
   ${scope} :is(.eq-term, .eq-formula, .eq-numerator, .eq-radicand, .eq-key summary) { border-color: currentColor; }
 }`;

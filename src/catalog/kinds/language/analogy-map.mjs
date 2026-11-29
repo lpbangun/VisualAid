@@ -59,7 +59,7 @@ ${scope} .analogy-head :is(strong, small) { display: block; }
 ${scope} .analogy-head small { color: var(--va-hue-ink); font-weight: 650; letter-spacing: .04em; }
 ${scope} .analogy-head strong { font-size: 1.05rem; }
 ${scope} .analogy-pairs { padding: 0; margin: .2rem 0 .45rem; list-style: none; }
-${scope} .analogy-pairs summary { align-items: center; cursor: pointer; padding: .13rem 0; }
+${scope} .analogy-pairs summary { inline-size: 100%; align-items: center; cursor: pointer; padding: .13rem 0; }
 ${scope} .analogy-pairs summary::-webkit-details-marker { display: none; }
 ${scope} .analogy-pairs bdi { position: relative; display: block; min-inline-size: 0; text-align: center; background: var(--va-paper-2); padding: .38rem 1.02rem; font-size: .92rem; }
 ${scope} .analogy-to::after { content: ''; position: absolute; inset: .8em .45em auto auto; inline-size: .42em; block-size: .42em; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(45deg); }

@@ -8,11 +8,12 @@ export const schema = sequenceSchema;
 export function compile(fields, ctx) {
   const { spec: { steps, edges } } = bindSequence(fields, ctx, ['flow', 'above']);
   const rows = steps.map(({ label, description }, i) => {
-    const parts = label.split('=');
-    const equality = parts.length === 2 && parts.every(p => p.trim()) ? parts.map(p => p.trim()) : null;
+    const firstEquals = label.indexOf('=');
+    const parts = [label.slice(0, firstEquals).trim(), label.slice(firstEquals + 1).trim()];
+    const equality = firstEquals > 0 && parts.every(Boolean) ? parts : null;
     return { label, description, reason: edges[i - 1] ?? null, equality };
   });
-  return { spec: { rows }, alt: [items(rows.map(({ label, description, reason }) => `${label} — ${description}${reason ? ` ${reason}` : ''}`))], diagnostics: [] };
+  return { spec: { rows }, alt: [items(rows.map(({ label, description, reason }) => `${label} — ${reason ? `${reason} ` : ''}${description}`))], diagnostics: [] };
 }
 export const fallback = fields => fields;
 

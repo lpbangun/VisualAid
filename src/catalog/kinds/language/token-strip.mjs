@@ -56,13 +56,13 @@ export function render({ pieces, types }, { hue }) {
   const strip = pieces.map(({ display, start, end, type }, i) => {
     const h = hues[type];
     const note = `${types[type].label}; positions ${start}–${end}`;
-    return `<li data-token-type="${type}" data-va-hue="${h.id}"><div class="token-piece" role="group" tabindex="0" title="${escape(note)}" aria-label="Piece ${i + 1}: ${escape(display)}. ${escape(note)}.">
+    return `<li data-token-type="${type}" data-va-hue="${h.id}"><div class="token-piece" data-token-piece="${i}" role="group" tabindex="0" aria-label="Piece ${i + 1}: ${escape(display)}. ${escape(note)}.">
       <svg class="token-rule" width="100%" height="4" aria-hidden="true" focusable="false"><path d="M0 2H1200" fill="none" stroke="var(--va-hue-mark)" stroke-width="2" stroke-dasharray="${lineStyle(h)}"/></svg>
       <span class="token-id" aria-hidden="true">${String(i + 1).padStart(2, '0')}${marker(h, { size: 13 })}</span><bdi aria-hidden="true">${escape(display)}</bdi>
     </div></li>`;
   }).join('');
   return `<ol class="token-strip" role="list" aria-label="String pieces in order">${strip}</ol><ul class="token-key" role="list" aria-label="Segment type key">${key}</ul>
-    ${pieces.some(p => p.display.includes('␠') || p.display.includes('\\u{')) ? '<p class="token-notation">␠ space · \\u{…} Unicode code point</p>' : ''}`;
+    ${pieces.some(p => p.display.includes('␠')) ? '<p class="token-notation">␠ marks a space.</p>' : ''}${pieces.some(p => p.display.includes('\\u{')) ? '<p class="token-notation">\\u{…} marks a Unicode code point.</p>' : ''}<div class="token-inspect" aria-hidden="true">${pieces.map(({ start, end, type }, i) => `<p data-token-note="${i}">Piece ${i + 1} · ${escape(types[type].label)} · positions ${start}–${end}</p>`).join('')}</div>`;
 }
 
 const scope = '[data-va-kind="token-strip"]';
@@ -79,7 +79,9 @@ ${scope} .token-key > li { flex: 0 1 auto; max-inline-size: 100%; }
 ${scope} .token-key summary { cursor: pointer; padding: .15rem .25rem; font-size: .85rem; }
 ${scope} .token-key summary svg { vertical-align: -.18em; margin-inline: .12em .33em; }
 ${scope} .token-key p { font-size: .85rem; margin: .2rem .25rem .35rem; }
-${scope} .token-notation { color: var(--va-ink-3); font-size: .8rem; margin-block-end: 0; }
+${scope} :is(.token-notation, .token-inspect p) { color: var(--va-ink-3); font-size: .8rem; margin-block-end: 0; }
+${scope} .token-inspect p { display: none; }
+${Array.from({ length: 16 }, (_, i) => `${scope}:has(.token-piece[data-token-piece="${i}"]:is(:hover, :focus-visible)) .token-inspect [data-token-note="${i}"] { display: block; }`).join('\n')}
 ${Array.from({ length: 4 }, (_, i) => `${scope}:has(.token-strip [data-token-type="${i}"] .token-piece:is(:hover, :focus-visible)) .token-key [data-token-type="${i}"] summary,
 ${scope}:has(.token-key [data-token-type="${i}"] summary:is(:hover, :focus-visible)) .token-strip [data-token-type="${i}"] bdi { text-decoration: underline; text-underline-offset: .18em; }`).join('\n')}
 @media (forced-colors: active) {

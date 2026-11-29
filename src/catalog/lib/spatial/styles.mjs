@@ -1,0 +1,75 @@
+export const spatialStyles = id => `
+[data-va-kind="${id}"] .spatial {
+  font-size: .86rem;
+  line-height: 1.4;
+}
+[data-va-kind="${id}"] .sp-layout {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: .75rem;
+}
+[data-va-kind="${id}"] .sp-canvas-column { flex: 4 1 23rem; min-inline-size: 0; }
+[data-va-kind="${id}"] .sp-stage {
+  position: relative; inline-size: 100%; aspect-ratio: 7 / 5;
+  isolation: isolate; border-radius: .45rem; background: var(--va-paper-2);
+  border: 1px solid var(--va-grid);
+}
+[data-va-kind="${id}"] :is(.sp-static, .sp-canvas, .sp-labels) {
+  display: block; inline-size: 100%; block-size: 100%; position: absolute; inset: 0; border-radius: inherit;
+}
+[data-va-kind="${id}"] .sp-canvas { touch-action: none; cursor: grab; }
+[data-va-kind="${id}"] .sp-canvas:active { cursor: grabbing; }
+[data-va-kind="${id}"] .sp-labels { pointer-events: none; overflow: hidden; }
+[data-va-kind="${id}"] .sp-overlay {
+  position: absolute; font-size: .72rem; line-height: 1.1rem; min-inline-size: 1rem;
+  text-align: center; white-space: nowrap; color: var(--va-ink); background: var(--va-paper-2);
+}
+[data-va-kind="${id}"] .sp-key-label { border: 1px solid var(--va-rule); border-radius: 1em; }
+[data-va-kind="${id}"] .sp-highlight { outline: 2px solid var(--va-hue-ink); font-weight: 750; }
+[data-va-kind="${id}"] .sp-axis-label { font-weight: 750; }
+[data-va-kind="${id}"] .sp-axis-text {
+  font-size: 14px; fill: var(--va-ink); stroke: var(--va-paper-2); stroke-width: 2px; paint-order: stroke;
+}
+[data-va-kind="${id}"] .sp-key-text { font-size: 12px; font-weight: 700; fill: var(--va-ink); }
+[data-va-kind="${id}"] :is(.sp-axis, .sp-route, .sp-contour, .sp-leader, .sp-badge) { vector-effect: non-scaling-stroke; }
+[data-va-kind="${id}"] .sp-key { flex: 1 1 8.5rem; min-inline-size: 0; }
+[data-va-kind="${id}"] .sp-kicker {
+  color: var(--va-ink-3); font-size: .72rem; font-weight: 750; text-transform: uppercase; letter-spacing: .08em;
+  margin: 0 0 .35rem;
+}
+[data-va-kind="${id}"] .sp-index {
+  list-style: none; display: flex; flex-wrap: wrap; gap: .28rem; margin: 0; padding: 0;
+}
+[data-va-kind="${id}"] .sp-index li { flex: 1 1 8rem; min-inline-size: 0; }
+[data-va-kind="${id}"] .sp-index :is(button,.sp-passive) {
+  inline-size: 100%; display: flex; align-items: center; gap: .35rem;
+  text-align: start; padding: .28rem .4rem; border-radius: .25rem;
+}
+[data-va-kind="${id}"] .sp-index .sp-passive { background: var(--va-paper-2); }
+[data-va-kind="${id}"] .sp-ordinal {
+  flex: none; min-inline-size: 1.3em; text-align: center; font-variant-numeric: tabular-nums;
+  font-weight: 750; color: var(--va-hue-ink);
+}
+[data-va-kind="${id}"] .sp-index svg { flex: none; }
+[data-va-kind="${id}"] :is(.sp-controls,.sp-state-buttons,.sp-route-key,.sp-axes-key,.sp-group-key) {
+  display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center;
+}
+[data-va-kind="${id}"] .sp-controls { margin-block-start: .55rem; color: var(--va-ink-3); }
+[data-va-kind="${id}"] .sp-controls span { flex: 1 1 12rem; font-size: .78rem; }
+[data-va-kind="${id}"] .sp-states { margin-block-end: .8rem; border-block-end: 1px solid var(--va-grid); }
+[data-va-kind="${id}"] :is(.sp-state-buttons,.sp-index) button[aria-pressed="true"] {
+  border-color: var(--va-hue-ink); background: var(--va-hue-tint);
+}
+[data-va-kind="${id}"] :is(.sp-axes-key,.sp-group-key,.sp-route-key) { font-size: .78rem; color: var(--va-ink-3); }
+[data-va-kind="${id}"] .sp-axes-key b { margin-inline-end: .2rem; }
+[data-va-kind="${id}"] .sp-group-key span { display: inline-flex; gap: .24rem; align-items: center; }
+[data-va-kind="${id}"] .sp-formula {
+  margin: 0 0 .5rem; padding: .32rem .55rem; border-inline-start: 3px solid var(--va-hue-mark);
+  background: var(--va-hue-tint); color: var(--va-ink);
+}
+@media (forced-colors: active) {
+  [data-va-kind="${id}"] :is(.sp-face,.sp-shade) { fill: none; stroke: currentColor; stroke-width: .65; }
+  [data-va-kind="${id}"] .sp-face:not(.sp-surface) { fill: var(--va-paper); }
+  [data-va-kind="${id}"] :is(.sp-axis,.sp-route,.sp-contour,.sp-leader,.sp-badge) { stroke: currentColor; }
+  [data-va-kind="${id}"] :is(.sp-glyph,.sp-axis-text,.sp-key-text) { fill: currentColor; }
+  [data-va-kind="${id}"] .sp-grid { visibility: hidden; }
+}
+`;

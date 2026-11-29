@@ -49,11 +49,11 @@ function wrap(label, max) {
  * are straight from the part to a label outside the raster. On each gutter,
  * part projections and label positions follow the same order. Dense inputs
  * that cannot be routed safely have an explicit unlocated-in-drawing entry. */
-export function gutterLayout(marks, width, ratio, heightLimit = Infinity, widthLimit = Infinity) {
+export function gutterLayout(marks, width, ratio, heightLimit = Infinity, widthLimit = Infinity, reader = false) {
   const shallow = ratio < .62;
   const outer = width < 370 ? 4 : 8;
-  const gutter = width < 370 ? 72 : width < 550 ? 91 : 127;
-  const side = width >= 365 || marks.length >= 6;
+  const gutter = reader === 'keyed' ? 37 : width < 370 ? 72 : width < 550 ? 91 : 127;
+  const side = reader === 'keyed' || width >= 365 || marks.length >= 6;
   const sideWidth = side ? gutter : 0;
   const w = Math.min(width - 2*(sideWidth+outer), heightLimit/ratio, widthLimit);
   const h = w*ratio, dense = marks.length > 5 && width < 690;
@@ -63,16 +63,20 @@ export function gutterLayout(marks, width, ratio, heightLimit = Infinity, widthL
   const fullHeight = y1+band;
   const split = Array.from({length:marks.length},()=>[]);
   const sides = ['left','right','top','bottom'];
+  const pixel = ([u,v]) => [lerp(x0,x1,u), lerp(y0,y1,v)];
+  const regions = marks.map(({geometry:g}) => g?.type === 'polygon' ? g.points.map(pixel) : g?.type === 'box' ?
+    [[g.x,g.y],[g.x+g.width,g.y],[g.x+g.width,g.y+g.height],[g.x,g.y+g.height]].map(pixel) : null);
+  const obstacles = regions.map(p=>p && Math.abs(p.reduce((sum,[x,y],i)=>{
+    const [u,v]=p[(i+1)%p.length]; return sum+x*v-y*u;
+  },0))/2 < w*h*.24 ? p : null);
   for (const [i,m] of marks.entries()) {
-    const pixel = ([u,v]) => [lerp(x0,x1,u), lerp(y0,y1,v)];
-    const anchor = pixel(m.at), g = m.geometry;
-    const polygon = g?.type === 'polygon' ? g.points.map(pixel) : g?.type === 'box' ?
-      [[g.x,g.y],[g.x+g.width,g.y],[g.x+g.width,g.y+g.height],[g.x,g.y+g.height]].map(pixel) : null;
+    const anchor = pixel(m.at), polygon = regions[i];
     for (const edge of sides) {
       const vertical = edge === 'left' || edge === 'right', start = edge === 'left' || edge === 'top';
       if (vertical && !side) continue;
       const maxW = vertical ? sideWidth-13 : Math.min(164, width < 370 ? 102 : 150);
-      const lines = wrap(m.label,maxW), bw = Math.ceil(Math.max(...lines.map(measure))) + 8, bh = lines.length * 17 + 8;
+      const lines = reader === 'keyed' ? [String(m.number)] : wrap(m.label,maxW-(reader?8:0));
+      const bw = reader === 'keyed' ? 23 : Math.ceil(Math.max(...lines.map(measure))) + (reader ? 16 : 8), bh = lines.length * 17 + 8;
       if ((!vertical && bh > band-8) || bw > width - 2*outer || bh > fullHeight - 2*outer) continue;
       const projected = anchor[vertical ? 1 : 0], size = vertical ? bh : bw;
       const low = outer+size/2, high = (vertical ? fullHeight : width)-outer-size/2;
@@ -80,21 +84,26 @@ export function gutterLayout(marks, width, ratio, heightLimit = Infinity, widthL
       // projection so local crowding doesn't force an opposite-edge label.
       const values = [...new Set([0, .55, -.55, 1, -1, 1.55,-1.55,2.2,-2.2,3,-3].map(d=>clamp(projected+d*(size+5),low,high)))];
       for (const pos of values) for (const track of dense && !vertical ? [0,1] : [0]) {
-        const x = vertical ? start ? x0-11-bw : x1+11 : pos-bw/2;
+        const gutterGap = reader === 'keyed' ? 7 : 11;
+        const x = vertical ? start ? x0-gutterGap-bw : x1+gutterGap : pos-bw/2;
         const y = vertical ? pos-bh/2 : start ? y0-10-bh-track*(bh+6) : y1+10+track*(bh+6);
         if (x < 0 || y < 0 || x+bw > width || y+bh > fullHeight) continue;
         const box = {x,y,w:bw,h:bh};
         const end = vertical ? [start ? x+bw+4 : x-4,pos] : [pos,start ? y+bh+4 : y-4];
-        const penalty = vertical && shallow ? 8 : 0;
         const startAt = polygon ? nearestEdge(end, polygon) : anchor;
-        split[i].push({...m,edge,box,lines,projected,pos,index:i,segment:[startAt,end],cost:Math.hypot(startAt[0]-end[0],startAt[1]-end[1])+penalty});
+        const segment = [startAt,end];
+        const throughPart = reader && obstacles.some((other,j)=>i!==j && other?.some((p,k)=>segmentsIntersect(segment,[p,other[(k+1)%other.length]])));
+        const fartherSide = reader && m.preferred && edge !== m.preferred;
+        const penalty = (vertical && shallow ? 8 : 0) + (throughPart ? width * 1.5 : 0) + (fartherSide ? width : 0);
+        split[i].push({...m,edge,box,lines,projected,pos,index:i,segment,cost:Math.hypot(startAt[0]-end[0],startAt[1]-end[1])+penalty});
       }
     }
     split[i].sort((a,b)=>a.cost-b.cost);
   }
   const consistent = (a,b) => !(a.edge === b.edge && (a.pos-b.pos)*(a.projected-b.projected)<0) &&
     !boxesOverlap({x:a.box.x-3,y:a.box.y-2,w:a.box.w+6,h:a.box.h+4},b.box) && !segmentsIntersect(a.segment,b.segment) &&
-    !segmentHitsBox(a.segment,b.box) && !segmentHitsBox(b.segment,a.box);
+    !segmentHitsBox(a.segment,b.box) && !segmentHitsBox(b.segment,a.box) && (!reader ||
+      Math.hypot(a.segment[0][0]-b.segment[0][0],a.segment[0][1]-b.segment[0][1]) >= 8);
   // A small bounded beam provides deterministic global trade-offs while keeping
   // rendering predictable (including pathological coincident points).
   const ordered = split.map((choices,index)=>({choices,index})).sort((a,b)=>a.choices.length-b.choices.length ||

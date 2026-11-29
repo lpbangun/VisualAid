@@ -16,6 +16,17 @@ const source = (example, media) => {
 const approve = (m, lesson) => ({...m,input:{evaluated:m.evaluated,...(lesson && {lesson:true})}});
 const basisOf = ({sha256,width,height}) => ({sha256,width,height});
 const geom = g => g.type === 'point' ? {at:g.at} : g.type === 'polygon' ? {polygon:g.points} : {box:[g.x,g.y,g.width,g.height]};
+// Checked against the existing pixels. Leave room beside the printed
+// characters, and put the guard-cell pin in the cell, not at the pore rim.
+const photoGeometry = {
+  stoma: { guard: { at:[.564,.324] } },
+  'meter-anatomy': {
+    register: { box:[.389,.178,.26,.085] },
+    brand: { box:[.126,.273,.176,.04] },
+    unit: { box:[.611,.268,.112,.049] },
+    plate: { box:[.207,.474,.457,.145] },
+  },
+};
 
 function photo(kind, level, options) {
   return (async () => {
@@ -34,7 +45,7 @@ function photo(kind, level, options) {
     if (marked && generated) fields.annotations = parts.map(p => ({entity:p.id,type:'callout'}));
     if (marked && !generated) {
       fields.basis = basisOf(m.record);
-      fields.annotations = m.record.annotations.filter(a=>!generatedPixels || a.geometry.type !== 'point').map(a => ({entity:a.entity.id,type:kind === 'hotspot-photo' ? 'hotspot' : 'callout',...(!generatedPixels && {geometry:geom(a.geometry)})}));
+      fields.annotations = m.record.annotations.filter(a=>!generatedPixels || a.geometry.type !== 'point').map(a => ({entity:a.entity.id,type:kind === 'hotspot-photo' ? 'hotspot' : 'callout',...(!generatedPixels && {geometry:photoGeometry[slug]?.[a.entity.id] ?? geom(a.geometry)})}));
     }
     const prompt = marked ? 'Locate the features described in the passage.' : 'Show what the passage describes without labels on the image.';
     const example = specimen(kind,level,{caption,claims,entities,fields,prompt,passage:[description, ...Object.values(notes).map(([label,note])=>`${label}: ${note}`)].join(' '),
@@ -85,7 +96,7 @@ for (const [kind, topics] of Object.entries(photoTopics)) routes[kind] = level =
 
 const aral = [['aral-2000','2000','Water fills much of the broad eastern basin.'],['aral-2014','2014','The eastern basin is largely exposed lakebed.']];
 const kilauea = [['kilauea-2008','2008','Before the 2018 summit collapse, the older crater is comparatively small.'],['kilauea-2018','2018','After the summit collapse, a much broader depression occupies the central view.']];
-const beans = [['germination-seed','Seed coat splits','A short pale root tip emerges.'],['germination-root','Root lengthens','The root extends down and an early shoot begins to rise.'],['bean-seedling','Seed leaves open','The leaves are spread above a branching root.']];
+const beans = [['germination-seed','Root tip emerges','A short pale root tip emerges.'],['germination-root','Root lengthens','The root extends down and an early shoot begins to rise.'],['bean-seedling','Seed leaves open','The leaves are spread above a branching root.']];
 async function frames(kind,level,caption,data,note,transitions = []) {
   const order = kind === 'image-sequence', claims = {}, relationships = [];
   const media = await Promise.all(data.map(async ([slug]) => approve(await load(slug),true)));

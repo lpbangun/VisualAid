@@ -1,6 +1,5 @@
 import { compileEvaluated, evaluatedSchema } from '../../lib/image/evaluated.mjs';
-import { renderPhoto } from '../../lib/image/media.mjs';
-import { imageStyles } from '../../lib/image/styles.mjs';
+import { imageStyles, renderPhoto } from '../../images/figure.mjs';
 import { imageExamples } from '../../lib/image/examples.mjs';
 
 export const id = 'sourced-photo';
@@ -10,3 +9,5 @@ export const render = renderPhoto;
 export const fallback = fields => fields;
 export const styles = imageStyles(id);
 export const examples = imageExamples(id);
+
+export { mount } from '../../lib/inspect.mjs';

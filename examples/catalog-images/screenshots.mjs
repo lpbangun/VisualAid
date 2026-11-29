@@ -19,13 +19,15 @@ try {
     const page = await context.newPage();
     await page.goto(new URL(path, import.meta.url).href);
     await mkdir(join(output, name), {recursive:true});
-    for (const id of ids) for (let i = 0; i < count; i++) {
+    for (const id of ids) for (let i = 0; i < Math.max(count,await page.locator(selector(id)).count()); i++) {
+      if (name === 'atlas' && i === 1) await page.locator(selector(id)).nth(i).waitFor();
       const figure = page.locator(selector(id)).nth(i);
       await figure.waitFor({timeout:15_000});
       if (id === 'hotspot-photo') {
         const summary = figure.locator('summary').first();
         await summary.focus(); await page.keyboard.press('Enter');
-        if (!await figure.locator('details[data-hotspot-note]').first().evaluate(el=>el.open)) throw new Error('Hotspot did not open by keyboard');
+        await figure.locator('details[data-hotspot-note][open]').first().waitFor();
+        await figure.locator('[data-va-detail]').waitFor({timeout:5_000});
       }
       if (id === 'before-after') {
         const slider = figure.getByRole('slider');

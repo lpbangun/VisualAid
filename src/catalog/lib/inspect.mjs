@@ -30,7 +30,11 @@ export function mount(root) {
     for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
     return el;
   };
-  const amount = ([, value, unit], space = ' ') => `${value}${!unit || unit === '1' ? '' : unit === '%' ? '%' : `${space}${unit}`}`;
+  const amount = ([label, value, unit], space = ' ') => {
+    const text = String(value).replace(/(^|[[(,]\s*)-(?=\d)/g,'$1−');
+    if (!unit || unit === '1' || unit.toLowerCase() === label?.toLowerCase()) return text;
+    return unit === '%' ? `${text}%` : unit.endsWith('$') ? `$${text}${unit === '$' ? '' : space + unit.slice(0,-1).trimEnd()}` : `${text}${space}${unit}`;
+  };
   const reading = r => [r.name, ...r.rows.map(row => row[0] ? `${row[0]}: ${amount(row)}` : amount(row))].filter(Boolean).join(' · ');
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const overlaps = (a, b, pad = 0) => a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
@@ -58,11 +62,11 @@ export function mount(root) {
     const dom = [...host.querySelectorAll('[data-va-part-datum]')].filter(owns).map(record);
     if (dom.length) plots.push({ surface: host, records: dom, order: dom });
     if (!plots.some(p => p.records.length)) continue;
-    const isVisible = el => !el.hasAttribute('hidden') && el.getClientRects().length && getComputedStyle(el).visibility === 'visible';
+    const isVisible = el => !el.hasAttribute('hidden') && el.getClientRects().length && win.getComputedStyle(el).visibility === 'visible';
     const visible = () => plots.find(p => isVisible(p.surface) && p.order.some(r => isVisible(r.el)));
     const suppliedLane = host.querySelector(':scope > [data-va-tip-lane]');
-    const fallbackLane = !suppliedLane && (dedicated || parts) ? make('div', 'va-inspect-spare') : null;
-    if (fallbackLane) { fallbackLane.dataset.vaTipLane = ''; fallbackLane.setAttribute('aria-hidden', 'true'); host.append(fallbackLane); }
+    const fallbackLane = suppliedLane ? null : make('div', 'va-inspect-spare');
+    if (fallbackLane) { fallbackLane.dataset.vaTipLane = ''; host.append(fallbackLane); }
     const lane = suppliedLane ?? fallbackLane;
     const listen = (node, type, fn) => {
       node.addEventListener(type, fn);
@@ -79,7 +83,8 @@ export function mount(root) {
     stage.setAttribute('aria-hidden', 'true');
     const readout = make('div', 'va-inspect-readout');
     readout.append(stage, status);
-    host.append(readout, tip);
+    (fallbackLane ?? host).append(readout);
+    host.append(tip);
     const prior = new Map(['tabindex', 'role', 'aria-label', 'aria-description'].map(k => [k, host.getAttribute(k)]));
     host.tabIndex = 0;
     host.setAttribute('role', 'group');
@@ -91,13 +96,18 @@ export function mount(root) {
       el.toggleAttribute(el.hasAttribute('data-va-inspect-key') ? 'data-va-key-focused' : 'data-va-linked', !!r && linked(el, r));
     });
     const traceCache = new WeakMap();
-    const obstacleSelector = `.va-axis text, .q-axis-title, [data-va-axis-label], .va-legend li, .q-part-key li${parts || dedicated || direct ? ', svg text:not(.va-inspect-axis-value)' : ''}, ${keys}`;
+    const obstacleSelector = `svg text:not(.va-inspect-axis-value), foreignObject, .va-legend, .q-part-key, ${keys}, button, summary, input, output, canvas, img`;
+    const padBox = (b, n) => ({ left:b.left-n, right:b.right+n, top:b.top-n, bottom:b.bottom+n });
+    const hasArea = b => b.width > 0 && b.height > 0;
+    const contains = (a,b) => a.left <= b.left && a.right >= b.right && a.top <= b.top && a.bottom >= b.bottom;
     function clear() {
       if (active) active.el.removeAttribute('data-va-focused');
       active = undefined;
       selectKeys();
       overlay?.remove(); overlay = undefined;
       tip.hidden = true;
+      tip.removeAttribute('data-va-docked');
+      readout.removeAttribute('data-va-tip-shown');
       status.textContent = '';
       stage.hidden = false;
       host.removeAttribute('data-va-pinned');
@@ -109,96 +119,84 @@ export function mount(root) {
       overlay.append(el);
       return el;
     }
-    // A rectangle's collision count only changes at the edges of the
-    // forbidden intervals for its top-left corner. Sweep those intervals so
-    // the fallback counts overlap, rather than guessing from eight samples.
-    function sweep(items, bounds, w, h, anchor, limit) {
-      const [left,right,top,bottom] = bounds;
-      const xs = new Map([[left,[]],[right+1,[]]]), yy = new Set([top,bottom+1]);
-      for (const [b, weight] of items) {
-        const x0=Math.max(left,Math.floor(b.left-w)+1), x1=Math.min(right+1,Math.ceil(b.right));
-        const y0=Math.max(top,Math.floor(b.top-h)+1), y1=Math.min(bottom+1,Math.ceil(b.bottom));
-        if (x0>=x1 || y0>=y1) continue;
-        for (const [x,k] of [[x0,weight],[x1,-weight]]) {
-          if (!xs.has(x)) xs.set(x,[]);
-          xs.get(x).push([y0,y1,k]);
-        }
-        yy.add(y0); yy.add(y1);
+    // Lines and polylines leave real empty space inside their bounding boxes.
+    // Clip their segments against the candidate instead of blocking that space.
+    const crosses = (a, b, box) => {
+      let lo = 0, hi = 1;
+      for (const [start, delta, min, max] of [[a.x,b.x-a.x,box.left,box.right],[a.y,b.y-a.y,box.top,box.bottom]]) {
+        if (!delta) { if (start < min || start > max) return false; continue; }
+        const u = (min-start)/delta, v = (max-start)/delta;
+        lo = Math.max(lo, Math.min(u,v)); hi = Math.min(hi, Math.max(u,v));
+        if (lo > hi) return false;
       }
-      const xx=[...xs.keys()].sort((a,b)=>a-b), ys=[...yy].sort((a,b)=>a-b);
-      const idx = new Map(ys.map((y,i)=>[y,i]));
-      const weights = new Int32Array(ys.length);
-      let best = null, score = limit, d = Infinity;
-      for (let i=0;i<xx.length-1;i++) {
-        for (const [y0,y1,k] of xs.get(xx[i])) { weights[idx.get(y0)]+=k; weights[idx.get(y1)]-=k; }
-        const x=clamp(Math.round(anchor.x-w/2),xx[i],xx[i+1]-1);
-        let total=0;
-        for (let j=0;j<ys.length-1;j++) {
-          total+=weights[j];
-          if (total>score) continue;
-          const y=clamp(Math.round(anchor.y-h/2),ys[j],ys[j+1]-1);
-          const distance=Math.hypot(x+w/2-anchor.x,y+h/2-anchor.y);
-          if (total<score || distance<d) { score=total; d=distance; best=[x,y,score]; }
-        }
+      return true;
+    };
+    function place(r, p, anchor, avoid, marks) {
+      const origin = host.getBoundingClientRect(), reserve = lane.getBoundingClientRect();
+      const plotRect = (p.svg ?? p.surface).getBoundingClientRect();
+      const bounds = { left:Math.max(origin.left,plotRect.left)+2, right:Math.min(origin.right,plotRect.right)-2,
+        top:Math.max(origin.top,plotRect.top)+2, bottom:Math.min(reserve.top,plotRect.bottom)-2 };
+      const mark = markBounds(p,r);
+      const cursorBox = cursor && padBox({left:cursor.x,right:cursor.x,top:cursor.y,bottom:cursor.y},7);
+      const occupied = [...avoid, ...marks, mark, ...(cursorBox ? [cursorBox] : [])];
+      const segments = [];
+      for (const el of p.svg?.querySelectorAll('polyline.q-trace, line[data-va-inspect-obstacle], polyline[data-va-inspect-obstacle]') ?? []) {
+        if (!isVisible(el)) continue;
+        const m = el.getScreenCTM();
+        if (!m) continue;
+        const points = el.points ? Array.from(el.points, q => point(m,q.x,q.y)) :
+          [point(m,el.x1.baseVal.value,el.y1.baseVal.value),point(m,el.x2.baseVal.value,el.y2.baseVal.value)];
+        for (let i = 1; i < points.length; i++) segments.push([points[i-1],points[i]]);
       }
-      return best;
-    }
-    function place(r, p, anchor, avoid) {
-      tip.style.maxInlineSize = '';
-      const origin = host.getBoundingClientRect();
-      const mark = markBounds(p, r);
-      const reserve = lane?.getBoundingClientRect();
-      const expanded = cursor ? { left: cursor.x - 9, right: cursor.x + 9, top: cursor.y - 9, bottom: cursor.y + 9 } : null;
-      const near = p.records.filter(q=>q!==r && isVisible(q.el)).map(q=>[q, q.el.getBoundingClientRect()]);
-      for(const el of host.querySelectorAll('[data-va-inspect-obstacle]')) near.push([el,el.getBoundingClientRect()]);
-      const neighbours = new Set(near.slice().sort(([,a],[,b])=>
-        Math.hypot(a.x+a.width/2-anchor.x,a.y+a.height/2-anchor.y) - Math.hypot(b.x+b.width/2-anchor.x,b.y+b.height/2-anchor.y)).slice(0,2).map(([q])=>q));
-      const hard = 2_000_000;
-      const padded = (b,n)=>({left:b.left-n,right:b.right+n,top:b.top-n,bottom:b.bottom+n});
-      const controls = [...host.querySelectorAll('button,summary,input,output')].map(el=>el.getBoundingClientRect()).filter(b=>b.width&&b.height);
-      const hardBoxes = [padded(mark,6),readout.getBoundingClientRect(), ...avoid, ...controls, ...(expanded ? [expanded] : [])];
-      const marks = [...near.map(([q,b])=>[b, 16 + 3*Number(neighbours.has(q))]),
-        ...[...(p.svg ?? host).querySelectorAll('.q-value, .q-heat-number')].map(el=>[el.getBoundingClientRect(), 2])];
-      const occupied = [...hardBoxes.map(b=>[b,hard]), ...marks];
-      function find(bounds, limit) {
-        const { width: w, height: h } = tip.getBoundingClientRect();
-        const left = Math.ceil(bounds.left + 2), right = Math.floor(bounds.right - w - 2), top = Math.ceil(bounds.top + 2), bottom = Math.floor(bounds.bottom - h - 2);
-        if (left > right || top > bottom) return null;
-        const cx = clamp(anchor.x - w / 2, left, right), cy = clamp(anchor.y - h / 2, top, bottom);
-        const gap = 7;
-        const above = mark.top - h - gap, below = mark.bottom + gap, west = mark.left - w - gap, east = mark.right + gap;
-        const options = [[cx, above], [cx, below], [west, cy], [east, cy], [west, anchor.y - h - gap], [east, anchor.y - h - gap],
-          [left, above], [right, above], [left, below], [right, below], [west, top], [east, top], [west, bottom], [east, bottom],
-          [left, top], [right, top], [left, bottom], [right, bottom]];
-        options.sort(([x,y],[a,b]) => Math.hypot(x+w/2-anchor.x,y+h/2-anchor.y) - Math.hypot(a+w/2-anchor.x,b+h/2-anchor.y));
-        const preferred = options.find(([x,y])=>x>=left && x<=right && y>=top && y<=bottom &&
-          !occupied.some(([b])=>overlaps({left:x,right:x+w,top:y,bottom:y+h},b)));
-        return preferred ? [...preferred,0] : sweep(occupied,[left,right,top,bottom],w,h,anchor,limit);
-      }
-      let slot, bestWidth;
-      for (const width of ['', '220px', '185px', '155px']) {
+      const clearOfInk = box => !occupied.some(b => overlaps(box,b,4)) && !segments.some(([a,b]) => crosses(a,b,padBox(box,4)));
+      tip.removeAttribute('data-va-docked');
+      tip.removeAttribute('data-va-caret');
+      const distance = box => Math.hypot(Math.max(box.left-anchor.x,0,anchor.x-box.right),Math.max(box.top-anchor.y,0,anchor.y-box.bottom));
+      let slot;
+      // Eight local anchors; clamp only the cross-axis for cardinal positions.
+      // A candidate with any overlap is ineligible, not merely penalized.
+      if (!suppliedLane && !p.surface.matches('canvas')) for (const width of ['', '205px']) {
         tip.style.inlineSize = width;
-        // Photograph lanes intentionally keep every pixel unobscured. Other
-        // figures seek local space first, narrowing before moving to a lane.
-        const bounds = suppliedLane ? reserve : fallbackLane ? { ...origin.toJSON(), bottom: reserve.top } : origin;
-        const next = find(bounds, slot ? slot[2]-1 : hard-1);
-        if (next) { slot=next; bestWidth=width; }
-        if (slot?.[2]===0) break;
+        const {width:w,height:h} = tip.getBoundingClientRect();
+        if (w > bounds.right-bounds.left || h > bounds.bottom-bounds.top) continue;
+        const gap = 10, N = mark.top-h-gap, S = mark.bottom+gap, W = mark.left-w-gap, E = mark.right+gap;
+        const cx = clamp(anchor.x-w/2,bounds.left,bounds.right-w), cy = clamp(anchor.y-h/2,bounds.top,bounds.bottom-h);
+        const options = [[cx,N,'bottom'],[cx,S,'top'],[W,cy,'right'],[E,cy,'left'],[W,N,'right'],[E,N,'left'],[W,S,'right'],[E,S,'left']];
+        for (const [left,top,side] of options) {
+          const box = {left,top,right:left+w,bottom:top+h};
+          const d = distance(box);
+          if (d > 120 || (slot && d >= slot.distance) || !contains(bounds,box) || !clearOfInk(box)) continue;
+          const horizontal = side === 'top' || side === 'bottom';
+          const offset = horizontal ? clamp(anchor.x-left,10,w-10) : clamp(anchor.y-top,10,h-10);
+          const caretX = horizontal ? left+offset : box[side], caretY = horizontal ? box[side] : top+offset;
+          const caret = padBox({left:caretX,right:caretX,top:caretY,bottom:caretY},5);
+          if (occupied.some(b => overlaps(caret,b,1)) || segments.some(([a,b]) => crosses(a,b,caret))) continue;
+          slot = {box,side,offset,distance:d,width};
+        }
       }
-      if (!slot && reserve) {
-        bestWidth = `${Math.min(460, reserve.width - 4)}px`;
-        tip.style.inlineSize = bestWidth;
-        tip.style.maxInlineSize = bestWidth;
-        const { width, height } = tip.getBoundingClientRect();
-        const left = clamp(anchor.x - width / 2, reserve.left + 2, reserve.right - width - 2);
-        const box = { left, right: left + width, top: reserve.top + 1, bottom: reserve.top + 1 + height };
-        if (box.bottom <= reserve.bottom && !overlaps(box, mark, 2) && !(expanded && overlaps(box, expanded))) slot = [left, box.top];
+      if (slot) {
+        tip.style.inlineSize = slot.width;
+        tip.dataset.vaCaret = slot.side;
+        tip.style.setProperty('--va-caret-at',`${slot.offset}px`);
+      } else {
+        tip.dataset.vaDocked = '';
+        tip.style.inlineSize = `${Math.min(496,reserve.width-4)}px`;
+        const {width,height} = tip.getBoundingClientRect();
+        const left = reserve.left+2, right = left+width;
+        // Absolutely-positioned controls can protrude into the start of a
+        // lane. Keep the dock inside it, clear of that protruding ink too.
+        const tops = [reserve.top+2, ...occupied.filter(b=>b.left<right && b.right>left && b.bottom>reserve.top).map(b=>b.bottom+4)].sort((a,b)=>a-b);
+        for (const top of tops) {
+          const box = {left,right,top,bottom:top+height};
+          if (contains(reserve,box) && !occupied.some(b=>overlaps(box,b))) { slot={box}; break; }
+        }
       }
-      if (!slot) { tip.hidden = true; host.setAttribute('data-va-status-only',''); return; }
-      host.removeAttribute('data-va-status-only');
-      tip.style.inlineSize = bestWidth;
-      tip.style.left = `${slot[0] - origin.left - host.clientLeft}px`;
-      tip.style.top = `${slot[1] - origin.top - host.clientTop}px`;
+      tip.hidden = !slot;
+      host.toggleAttribute('data-va-status-only',!slot);
+      readout.toggleAttribute('data-va-tip-shown',!!slot);
+      if (!slot) return;
+      tip.style.left = `${slot.box.left-origin.left-host.clientLeft}px`;
+      tip.style.top = `${slot.box.top-origin.top-host.clientTop}px`;
     }
     function markBounds(p, r) {
       const box = r.el.dataset.vaOutline?.split(' ').map(Number);
@@ -208,6 +206,20 @@ export function mount(root) {
       const corners = [point(m,x,y),point(m,x+w,y),point(m,x+w,y+h),point(m,x,y+h)];
       return { left: Math.min(...corners.map(q=>q.x)), top: Math.min(...corners.map(q=>q.y)),
         right: Math.max(...corners.map(q=>q.x)), bottom: Math.max(...corners.map(q=>q.y)) };
+    }
+    const markCache = new WeakMap();
+    function plotMarks(p) {
+      if (!p.svg?.classList.contains('q-chart')) return p.records.filter(r=>isVisible(r.el)).flatMap(r=>[r.el.getBoundingClientRect(),markBounds(p,r)]);
+      const {x,y,width,height} = p.svg.getBoundingClientRect();
+      let cache = markCache.get(p);
+      if (cache?.width!==width || cache?.height!==height) {
+        cache = {width,height,boxes:p.records.map(r=>{
+          const b=r.el.getBoundingClientRect();
+          return {left:b.left-x,right:b.right-x,top:b.top-y,bottom:b.bottom-y};
+        })};
+        markCache.set(p,cache);
+      }
+      return cache.boxes.map(b=>({left:b.left+x,right:b.right+x,top:b.top+y,bottom:b.bottom+y}));
     }
     function show(p, r) {
       if (!isVisible(r.el)) return;
@@ -226,28 +238,38 @@ export function mount(root) {
         overlay = shape('g', { class: 'va-inspect-overlay', 'aria-hidden': 'true' });
         p.svg.append(overlay);
       }
-      const avoid = [...host.querySelectorAll(obstacleSelector)]
-        .map(el => (el.matches('[data-va-inspect-key]') ? el : el.querySelector('bdi') ?? el).getBoundingClientRect()).filter(b=>b.width && b.height);
+      const avoid = [...host.querySelectorAll(`${obstacleSelector}, [data-va-inspect-obstacle]:not(line,polyline)`)]
+        .filter(isVisible).map(el => el.getBoundingClientRect()).filter(hasArea);
+      // HTML titles, labels and notes need their actual ink boxes, not the
+      // full width of their block. Ignore the inspector's own live region.
+      const walker = doc.createTreeWalker(host, win.NodeFilter.SHOW_TEXT);
+      for (let node; (node = walker.nextNode());) {
+        const el = node.parentElement;
+        if (!node.textContent.trim() || el.closest('svg, .va-inspect-tip, .va-inspect-readout, script, style, option') || !isVisible(el)) continue;
+        const range = doc.createRange(); range.selectNodeContents(node);
+        avoid.push(...[...range.getClientRects()].filter(hasArea));
+      }
+      const marks = plots.filter(q=>isVisible(q.surface)).flatMap(plotMarks);
       if (p.crosshair) {
         const [left, bottom, top = r.y] = p.crosshair;
         overlay.append(shape('path', { class: 'va-inspect-guide', d: `M ${left} ${r.y} H ${r.x} M ${r.x} ${top} V ${bottom}` }));
-        // Put guide values just inside the plot so they don't replace static
-        // scale labels or move between touch and pointer inspection.
-        const box = p.svg.viewBox.baseVal;
-        const mark = r.el.getBoundingClientRect();
-        const addValue = (row, slots) => {
+        const box = p.svg.getBoundingClientRect();
+        const corner = point(ctm,left,bottom);
+        const scale = Math.hypot(ctm.c,ctm.d), px = 1/scale;
+        const addValue = (row, x, y, align, side) => {
           if (!row) return;
-          for (const [x,y,a] of slots) {
-            const node = label(amount(row),x,y,a);
-            const b = node.getBoundingClientRect();
-            if (!overlaps(b,mark,5) && !avoid.some(other=>overlaps(b,other,4))) { avoid.push(b); return; }
-            node.remove();
-          }
+          const bounds = side === 'x' ? {left:box.left, right:box.right, top:corner.y+3, bottom:box.bottom} :
+            {left:box.left, right:corner.x-3, top:box.top, bottom:corner.y};
+          const node = label(String(row[1]),x,y,align);
+          node.style.fontSize = `${14*px}px`;
+          const screen = padBox(node.getBoundingClientRect(),2);
+          if (!contains(bounds,screen) || [...avoid,...marks].some(other => overlaps(screen,other,2))) { node.remove(); return; }
+          const b = node.getBBox();
+          overlay.insertBefore(shape('rect', {x:b.x-2*px,y:b.y-2*px,width:b.width+4*px,height:b.height+4*px,rx:3*px,class:'va-inspect-axis-chip'}),node);
+          avoid.push(screen);
         };
-        const x = clamp(r.x, left + 18, box.width - 30);
-        addValue(r.rows[0], [[x,bottom-8,'middle'],[x+13,bottom-8,'start'],[x-13,bottom-8,'end'],[x,bottom-26,'middle']]);
-        const y = clamp(r.y+5, 22, bottom-9);
-        addValue(r.rows[1], [[left+9,y,'start'],[left+9,y-16,'start'],[left+9,y+17,'start']]);
+        addValue(r.rows[0],r.x,bottom+21*px,'middle','x');
+        addValue(r.rows[1],left-7*px,r.y+5*px,'end','y');
       }
       if (r.traceAt) {
         const { x, y } = r.traceAt;
@@ -263,12 +285,17 @@ export function mount(root) {
           if (!transform) continue;
           const matrix = ctm.inverse().multiply(transform);
           const attrs = Object.fromEntries([...el.attributes].filter(a => /^(d|points|cx|cy|r|rx|ry|x|y|width|height|x1|x2|y1|y2)$/.test(a.name)).map(a => [a.name, a.value]));
-          overlay.append(shape(el.localName, { ...attrs, class: cls, transform: `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e} ${matrix.f})` }));
+          const arrow = el.getAttribute('marker-end');
+          overlay.append(shape(el.localName, { ...attrs, ...(arrow && cls === 'va-inspect-ring' ? {'marker-end':arrow} : {}), class: cls, transform: `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e} ${matrix.f})` }));
         }
+      }
+      if (overlay && r.spotlight) {
+        overlay.append(shape('circle',{cx:r.x,cy:r.y,r:4,class:'va-inspect-spotlight'}));
       }
       const head = make('div', 'va-inspect-heading');
       const swatch = make('span', 'va-inspect-swatch');
       if (r.hue) swatch.dataset.vaHue = r.hue;
+      swatch.dataset.vaGlyph = r.glyph ?? 'square';
       head.append(swatch, make('bdi', '', r.name));
       const peers = p.together ? p.records.filter(q => q.x === r.x && q.series !== r.series) : [];
       const compare = peers.length && peers.length < 4 ? peers : [];
@@ -281,12 +308,16 @@ export function mount(root) {
         return node;
       };
       const rows = (r.traceAt?.rows ?? r.rows).filter(v => String(v[1]) !== r.name || v[2]);
-      tip.replaceChildren(head, ...rows.map(v => row(v[0], amount(v, '\u00a0'))), ...compare.map(q => row(q.name, amount(q.rows[1], '\u00a0'))));
+      const values = make('div','va-inspect-values');
+      values.append(...rows.map(v => row(v[0], amount(v, '\u00a0'))));
+      const comparisons = make('div','va-inspect-peers');
+      comparisons.append(...compare.map(q => row(q.name, amount(q.rows[1], '\u00a0'))));
+      tip.replaceChildren(head, values, ...(compare.length ? [comparisons] : []));
       const exact = [reading({ ...r, rows }), ...compare.map(q => `${q.name}: ${amount(q.rows[1])}`)].join(' · ');
       if (status.textContent !== exact) status.textContent = exact;
       stage.hidden = true;
       tip.hidden = false;
-      place(r, p, anchor, avoid);
+      place(r, p, anchor, avoid, marks);
     }
     // Interpolate on the rendered segment, never between disconnected paths.
     function tracePoint(r, local) {
@@ -415,6 +446,13 @@ export function mount(root) {
         .flatMap(p => p.order.filter(r => isVisible(r.el)).map(r => ({ p, r })));
       const order = entries.map(({ r }) => r);
       if (!order.length) return;
+      if (active?.cell && /^Arrow(Left|Right|Up|Down)$/.test(e.key)) {
+        const [col,row] = active.cell;
+        const dx = Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft');
+        const dy = Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp');
+        const next = order.find(r=>r.cell?.[0]===col+dx && r.cell?.[1]===row+dy);
+        e.preventDefault(); cursor=undefined; if (next) show(plot,next); return;
+      }
       if (parts && active?.traceAt && e.shiftKey && ['ArrowLeft','ArrowRight'].includes(e.key)) {
         const data=traceCache.get(active);
         const samples=data.segments.flat();

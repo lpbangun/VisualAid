@@ -1,0 +1,66 @@
+import { identifier, object, paragraph, requireAt, table } from '../../contracts.mjs';
+import { axisName, formatValue } from '../../drawing.mjs';
+import { dataExample } from '../../reference/examples.mjs';
+import { arrow, common, keyLabel, observation, scoped, svg, text } from '../../lib/structure/presentation.mjs';
+
+export const id = 'lookup';
+export const schema = object({
+  dataset: { ...identifier, description: 'Checked table: category or numeric x gives the exact key; y gives the output.' },
+  row: { type: 'integer', minimum: 1, maximum: 16, description: 'One-based index of the row to demonstrate. The key and result come from the dataset.' },
+});
+export function compile({ dataset, row }, ctx) {
+  const data = ctx.dataset(dataset, '/fields/dataset');
+  requireAt(row <= data.rows.length, '/fields/row', 'Choose a row that exists in the bound table.', { code: 'lookup-row' });
+  const rows = data.rows.map(({ object, x, y }) => ({ key: data.kind === 'category' ? object.label : formatValue(x, data.x.unit),
+    output: formatValue(y, data.y.unit), detail: object ? `${data.kind === 'numeric' ? `${object.label}: ` : ''}${object.description}` : null }));
+  const input = axisName(data.x), output = axisName(data.y), selection = rows[row - 1];
+  const alt = [paragraph(`${data.title}. Exact key ${selection.key} selects row ${row}. Output: ${selection.output} (${output}).`),
+    table(['Row', input, output, 'Detail'], rows.map(({ key, output, detail }, i) => [String(i + 1), key, output, detail ?? '—']))];
+  return { spec: { title: data.title, input, output, selected: row - 1, rows }, alt, diagnostics: [] };
+}
+
+const pointer = () => svg(28, 26, '<path class="st-lookup-line" d="M 3 13 H 25"/>' + arrow(25, 13, 1, 0), 'st-lookup-arrow');
+export function render({ title, input, output, selected, rows }) {
+  const current = rows[selected];
+  return `<div class="st-lookup-layout"><div class="st-lookup-trace" aria-label="Lookup trace">
+    <div class="st-endpoint"><span>Key</span><strong>${text(current.key)}</strong></div>${pointer()}
+    <div class="st-endpoint st-endpoint-selected"><span>Match</span><strong>Row ${selected + 1}</strong></div>${pointer()}
+    <div class="st-endpoint"><span>Output</span><strong>${text(current.output)}</strong></div>
+    </div><table class="st-lookup-table"><caption>${text(title)}</caption><thead><tr><th scope="col">Row</th><th scope="col">${text(input)}</th><th scope="col">${text(output)}</th></tr></thead><tbody>${rows.map(({ key, output, detail }, i) => {
+    const active = i === selected;
+    return `<tr${active ? ' class="st-match"' : ''}><td>${i + 1}${active ? svg(16, 16, keyLabel(8, 8, '✓'), 'st-match-mark') : ''}</td>
+      <th scope="row">${observation(key, detail, { className: 'st-key-cell' })}</th><td>${text(output)}</td></tr>`;
+  }).join('')}</tbody></table></div>`;
+}
+export const fallback = ({ dataset }) => ({ datasets: [dataset] });
+export const styles = common(id) + scoped(id, `
+$ .st-lookup-layout { display: grid; gap: .85rem; max-inline-size: 33rem; margin-inline: auto; }
+$ .st-lookup-trace { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) min(1.35rem, 5%) minmax(0, 1fr) min(1.35rem, 5%) minmax(0, 1fr); gap: .25rem; text-align: center; }
+$ .st-endpoint { background: var(--va-paper-2); border-block: 1px solid var(--va-rule); border-radius: .15rem; padding: .3rem .15rem; font-size: .9rem; }
+$ .st-endpoint span { display: block; font-size: .73rem; color: var(--va-ink-3); }
+$ .st-endpoint-selected { background: var(--va-hue-tint); border: 2px solid var(--va-hue-mark); }
+$ .st-lookup-line { fill: none; stroke: currentColor; stroke-width: 1.7; }
+$ .st-lookup-table { inline-size: 100%; table-layout: fixed; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+$ .st-lookup-table caption { text-align: start; font-weight: 700; margin-block-end: .2rem; }
+$ .st-lookup-table th, $ .st-lookup-table td { text-align: start; vertical-align: top; padding: .3rem .4rem; border-block-end: 1px solid var(--va-grid); }
+$ .st-lookup-table thead th { color: var(--va-ink-3); }
+$ .st-lookup-table thead th:first-child { inline-size: 3.1rem; }
+$ .st-lookup-table thead th:nth-child(2) { inline-size: 34%; }
+$ .st-lookup-table td:first-child { border-inline-start: 3px solid transparent; }
+$ .st-lookup-table .st-match { background: var(--va-hue-tint); font-weight: 700; }
+$ .st-match td:first-child { border-inline-start-color: var(--va-hue-mark); }
+$ .st-match-mark { display: inline-block; inline-size: .9rem; vertical-align: -.12em; margin-inline-start: .2rem; }
+$ .st-key-cell { padding: 0 .2rem; font-weight: 500; }
+$ .st-key-cell .st-note { font-weight: 400; }
+@media (forced-colors: active) {
+  $ .st-endpoint-selected, $ .st-match td:first-child { border-color: currentColor; }
+}
+`);
+
+export const examples = [
+  dataExample(id, 'introductory', { caption: 'How many points is the tile worth?', prompt: 'Primary arithmetic: find B in the game’s tile table and read its score. Make the exact match easy to follow.',
+    category: 'Tile', labels: ['A', 'B', 'C', 'D'], unit: 'points', measure: 'Score', series: [['tiles', 'Class word game', [1, 3, 3, 2]]], fields: { dataset: 'tiles', row: 2 } }),
+  dataExample(id, 'advanced', { caption: 'A sample index into a calibration table', prompt: 'Undergraduate chemistry lab: use sample index 128 exactly as the key for this calibration buffer. Do not interpolate among the measured rows.',
+    category: 'Sample index', x: [64, 80, 96, 112, 128, 144, 160, 176], xUnit: '1', measure: 'Concentration', unit: 'µmol/L',
+    series: [['calibration', 'Calibration reference buffer', [0.3125, 0.49, 0.61, 0.785, 1.03125, 1.212, 1.563, 1.729]]], fields: { dataset: 'calibration', row: 5 } }),
+];

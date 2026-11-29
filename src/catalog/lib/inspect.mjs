@@ -261,6 +261,8 @@ export function mount(root) {
       for (let node; (node = walker.nextNode());) {
         const el = node.parentElement;
         if (!node.textContent.trim() || el.closest('svg, .va-inspect-tip, .va-inspect-readout, script, style, option') || !isVisible(el)) continue;
+        const box = el.getBoundingClientRect();
+        if (box.width <= 1 && box.height <= 1 && win.getComputedStyle(el).overflow === 'hidden') continue;
         const range = doc.createRange(); range.selectNodeContents(node);
         avoid.push(...[...range.getClientRects()].filter(hasArea));
       }

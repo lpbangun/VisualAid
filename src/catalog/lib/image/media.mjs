@@ -97,6 +97,8 @@ export function compilePhoto(fields, ctx, annotated = false, allowIllustration =
   return finish({ media, description, annotations }, [paragraph(description), items([...byId.values()].map(entityLine), false)]);
 }
 
+import { tickStrip } from '../presentation.mjs';
+
 const overlayTokens = new Map([
   [tokens.ink.ink, '--va-ink'], [tokens.surfaces.paper, '--va-paper'],
   ...['mark', 'ink', 'tint'].map(step => [hueById.amber[step], `--va-hue-${step}`]),
@@ -105,7 +107,7 @@ export function renderPhoto({ media, description, annotations }, { raster }, int
   const ratio = media.height / media.width;
   const widths = [280, 345, 420, 500, 585, 690, 815, 975, 1100];
   const key = annotations?.length ? numberedTextKey(annotations).map(k => `<li data-va-part="${k.entity}" data-va-note>` +
-    (interactive ? `<details data-hotspot-note="${k.number}"><summary>${escape(k.label)}</summary><p>${escape(k.description)}</p></details>` :
+    (interactive ? `<details data-hotspot-note="${k.number}"><summary class="va-button">${escape(k.label)}</summary><p>${escape(k.description)}</p></details>` :
       `<strong tabindex="0">${escape(k.label)}</strong><p>${escape(k.description)}</p>`) + '</li>').join('') : '';
   const art = rasterImage(media, raster);
   const overlays = annotations?.length ? widths.map((width, size) => {
@@ -115,7 +117,7 @@ export function renderPhoto({ media, description, annotations }, { raster }, int
     const groups = width < 365 && annotations.length >= 6 ? Array.from({length:Math.ceil(annotations.length/4)},(_,i)=>annotations.slice(i*4,(i+1)*4)) : [annotations];
     const panels = groups.map((group,index) => {
       const {svg, raster:r, fullHeight, missing} = renderMarginAnnotations(group, width, ratio * width,
-        {outlines:annotations.length >= 6, heightLimit:ratio>1.06 && width>420 ? 520 : Infinity, widthLimit:cap});
+        {outlines:true, heightLimit:ratio>1.06 && width>420 ? 520 : Infinity, widthLimit:cap});
       const percent = n => `${100*n/width}%`;
       const ink = svg.replace(/"(#[a-f\d]{6})"/gi, (raw, hex) => overlayTokens.has(hex) ? `"var(${overlayTokens.get(hex)})"` : raw);
       return `${groups.length > 1 ? `<p class="va-img-panel-label">Parts · view ${index+1} of ${groups.length}</p>` : ''}<div class="va-img-annotated" style="--va-img-offset:${percent(r.y)};--va-img-x:${percent(r.x)};--va-img-width:${percent(r.w)};--va-img-depth:${percent(fullHeight)}">${art}${ink}</div>${missing}`;
@@ -165,7 +167,7 @@ export function renderFrames(spec, { raster }, mode) {
     const [before, after] = spec.frames;
     interactive = `<div data-img-compare hidden><div class="va-img-split-labels"><bdi>${escape(before.label)}</bdi><bdi>${escape(after.label)}</bdi></div>
       <div class="va-img-split" dir="ltr" style="--va-img-limit:${Math.min(displayWidth(before.media),displayWidth(after.media))}px">${rasterImage(after.media, raster)}<div class="va-img-reveal">${rasterImage(before.media, raster)}</div><div class="va-img-divider" aria-hidden="true"></div></div>
-      <label class="va-img-slider"><span>Image divider</span><input type="range" min="0" max="100" value="50" step="1" dir="ltr"><output aria-hidden="true">50%</output></label>
+      <label class="va-img-slider va-slider"><span>Image divider <output aria-hidden="true">50%</output></span><input type="range" min="0" max="100" value="50" step="1" dir="ltr" aria-label="Image divider">${tickStrip(['0%', '50%', '100%'])}</label>
       <div class="va-img-split-credits">${spec.frames.map(f => `<div>${creditLine(f.media)}<p>${escape(f.description)}</p></div>`).join('')}</div></div>`;
   }
   return `${staticView}${interactive}${spec.comparison ? `<p class="va-img-description">${escape(spec.comparison)}</p>` : ''}`;

@@ -87,7 +87,7 @@ export function render({ placed, orientation, distance, notes }) {
   });
   const labels = placed.length > 8 ? {extra:0, markup:records.map(({at,anchor},i)=>line(...anchor,...at)+badge(i,...at)).join('')} :
     callouts(records,width,height+18,[{x:mapWidth-12,y:12,w:28,h:54},{x:mapWidth-120,y:height-21,w:120,h:28},
-      ...placed.filter(p=>p.at).map(p=>{const [x,y]=xy(p.at);return {x:x-8,y:y-8,w:16,h:16};})]);
+      ...placed.filter(p=>p.at).map(p=>{const [x,y]=xy(p.at);return {x:x-8,y:y-8,w:16,h:16};})], {size:18});
   const tag = { building: 'Building', area: 'Area', water: 'Water', road: 'Road', river: 'River', contour: 'Contour', tree: 'Tree', path: 'Path', point: 'Site' };
   return composition(svg(width,height+18+labels.extra,map + features.map(f=>f.body).join('') + labels.markup + compass + scale), placed.length > 8 ? key(placed,{ format:p=>({tag:tag[p.kind],description:p.description}) }) : sceneDescriptions(placed,{heading:'Feature notes'}), [...(orientation ? [orientation] : []), ...notes]);
 }
@@ -95,6 +95,7 @@ export function render({ placed, orientation, distance, notes }) {
 export const fallback = relationsFallback;
 export const styles = symbolStyles(id) + sceneStyles(id, `
 [data-va-kind="${id}"] .scene-svg { max-inline-size: 760px; border: 1px solid var(--va-grid); background: var(--va-paper-2); border-radius: 8px; }
+[data-va-kind="${id}"] .s2-name { font: ${titleFace(18)}; }
 [data-va-kind="${id}"] .scene-key summary { font: ${titleFace(17)}; border: 1px solid var(--va-grid); border-radius: 4px; }
 [data-va-kind="${id}"] .scene-key small, [data-va-kind="${id}"] .scene-badge text { font: ${labelFace()}; }
 [data-va-kind="${id}"] :is(.scene-note,.scene-key p) { font: ${readingFace(15)}; }
@@ -128,7 +129,7 @@ export const examples = [
   mapExample('advanced', 'Access routes around a salt-marsh survey', 'For an undergraduate field methods notebook, distinguish the public road from the survey path and locate both sampling stations relative to the tidal creek.', [
     ['marsh', 'Salt marsh', 'The survey zone occupies most of the low ground west of the creek.'], ['creek', 'Tidal creek', 'The creek runs along the eastern edge of the survey.'], ['road', 'Coast road', 'The public road skirts the marsh on its western side.'], ['footpath', 'Survey path', 'The field team follows the path east from the coast road, then turns south.'], ['station-a', 'Station A', 'The northern stop lies at the turn in the survey path.'], ['station-b', 'Station B', 'The southern stop looks across the creek.'], ['hut', 'Field hut', 'Field equipment is stored west of the road.'],
   ], [['road-path', 'linked', 'road', 'footpath', 'The survey path leaves the coast road.'], ['path-a', 'linked', 'footpath', 'station-a', 'Station A is at the turn in the survey path.'], ['path-b', 'linked', 'footpath', 'station-b', 'Station B is at the southeast end of the survey path.'], ['a-in', 'inside', 'station-a', 'marsh', 'Station A is in the marsh.'], ['b-in', 'inside', 'station-b', 'marsh', 'Station B is on the marsh edge.']], [
-    { ...region('marsh', 'area', 5, 1, 9, 8), badge: p(7, 2) }, routeMark('creek', 'river', [[15,0],[15,2],[14,4],[15,6],[14,8],[15,10]], [15,0]), routeMark('road', 'road', [[4, 0], [4, 3], [3, 7], [3, 10]], [1, 2]),
+    { ...region('marsh', 'area', 5, 1, 9, 8), badge: p(7, 2) }, routeMark('creek', 'river', [[15,0],[15,2],[14,4],[15,6],[14,8],[15,10]], [12,0]), routeMark('road', 'road', [[4, 0], [4, 3], [3, 7], [3, 10]], [1, 2]),
     routeMark('footpath', 'path', [[4, 3], [8, 4], [11, 4], [11, 7], [14, 8]], [8, 6]), { entity: 'station-a', kind: 'point', at: p(11, 4), badge: p(12, 2) }, { entity: 'station-b', kind: 'point', at: p(14, 8), badge: p(11, 9) }, {...region('hut', 'building', 0, 5, 2, 2),badge:p(1,8)},
   ], '40 m'),
 ];

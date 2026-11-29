@@ -86,43 +86,46 @@ export function render({ parts, relations, stages }, { hue }) {
     const baseline = contains ? p.y + 11 * labels.length : p.shape === 'channel' ? y + 3 : y;
     return `<g data-scene-part="${p.id}"${first.focus.includes(p.id) ? ' class="p-active"' : ''}>${title(describe(p))}${shape(p)}${labels.map((label, i) => text(x, baseline + (i - (labels.length - 1) / 2) * 14, label, 'p-direct')).join('')}</g>`;
   }).join('');
-  return `<div class="p-stage-deck"><label class="p-control" data-scene-control hidden>Stage <select>${stages.map(({ label }, i) => `<option value="${i}">${i + 1}. ${escape(label)}</option>`).join('')}</select></label><div class="p-step-buttons" data-scene-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>` +
+  return `<div class="p-stage-deck"><form data-scene-control hidden>${segments('Stage', stages.map(({ label }, i) => [i, `${i + 1}. ${label}`]))}</form><div class="p-step-buttons va-segmented" data-scene-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>` +
     svg(480, 260, drawings + connectors) +
     `<ol class="p-scene-static" data-scene-static>${stages.map(s => `<li><strong>${bdi(s.label)}</strong> — ${bdi(s.description)} <span>${bdi(s.focus.length ? `Emphasis: ${s.focusLabels.join(', ')}.` : 'Overview of all parts.')}</span></li>`).join('')}</ol>` +
     `<div class="p-scene-note" data-scene-note aria-live="polite" hidden><strong></strong><p></p><small></small></div>` + key(numbered(parts), 'Scene parts');
 }
+import { segments } from '../../lib/presentation.mjs';
+
 export function mount(root, spec) {
-  const control = root.querySelector('[data-scene-control]'), select = control?.querySelector('select');
+  const control = root.querySelector('[data-scene-control]'), choices = [...control.querySelectorAll('input')];
+  const selected = () => Number(control.querySelector('input:checked').value);
   const note = root.querySelector('[data-scene-note]'), summary = root.querySelector('[data-scene-static]');
   const navigation = root.querySelector('[data-scene-navigation]');
   const [previous, next] = navigation.querySelectorAll('button');
   const parts = Array.from(root.querySelectorAll('[data-scene-part]'));
-  if (!select || !note || !summary || parts.length !== spec.parts.length) throw new TypeError('Missing staged scene markup or data.');
+  if (!choices.length || !note || !summary || parts.length !== spec.parts.length) throw new TypeError('Missing staged scene markup or data.');
   const [label, description, emphasis] = note.children;
   function show() {
-    const stage = spec.stages[select.selectedIndex];
+    const i = selected(), stage = spec.stages[i];
     if (!stage) return;
     parts.forEach(part => part.classList.toggle('p-active', stage.focus.includes(part.dataset.scenePart)));
-    previous.disabled = select.selectedIndex === 0;
-    next.disabled = select.selectedIndex === spec.stages.length - 1;
-    label.textContent = `${select.selectedIndex + 1} / ${spec.stages.length} · ${stage.label}`;
+    previous.disabled = i === 0;
+    next.disabled = i === spec.stages.length - 1;
+    label.textContent = `${i + 1} / ${spec.stages.length} · ${stage.label}`;
     description.textContent = stage.description;
     emphasis.textContent = stage.focus.length ? `Emphasis: ${stage.focusLabels.join(', ')}.` : 'Overview of all parts.';
   }
   const move = delta => {
-    select.selectedIndex = Math.max(0, Math.min(spec.stages.length - 1, select.selectedIndex + delta));
+    const choice = choices[Math.max(0, Math.min(spec.stages.length - 1, selected() + delta))];
+    choice.checked = true;
     show();
-    // Preserve keyboard navigation when the activated button reaches a boundary.
-    if ((delta < 0 ? previous : next).disabled) select.focus();
+    if ((delta < 0 ? previous : next).disabled) choice.focus();
   };
   const back = () => move(-1), advance = () => move(1);
-  select.selectedIndex = 0;
+  choices[0].checked = true;
   show(); summary.hidden = true; control.hidden = false; note.hidden = false; navigation.hidden = false;
-  select.addEventListener('change', show);
+  control.addEventListener('change', show);
   previous.addEventListener('click', back); next.addEventListener('click', advance);
   return () => {
-    select.removeEventListener('change', show);
-    select.selectedIndex = 0; show();
+    control.removeEventListener('change', show);
+    choices[0].checked = true; show();
     previous.removeEventListener('click', back); next.removeEventListener('click', advance);
     control.hidden = true; summary.hidden = false; note.hidden = true; navigation.hidden = true;
     previous.disabled = next.disabled = false;

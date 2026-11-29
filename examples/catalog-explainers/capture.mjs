@@ -10,7 +10,7 @@ const browser = await chromium.launch({ args: ['--no-sandbox'] });
 const slugs = ['how-a-language-model-reads', 'slopes-and-surfaces', 'reactions-and-rates'];
 try {
   for (const width of [1200, 390]) for (const slug of slugs) {
-    const page = await browser.newPage({ viewport: { width, height: width === 390 ? 1550 : 1000 }, deviceScaleFactor: 2 });
+    const page = await browser.newPage({ viewport: { width, height: width === 390 ? 2500 : 1800 }, deviceScaleFactor: 2 });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
@@ -23,7 +23,7 @@ try {
     const scopes = page.locator('#gx-app .gx-step');
     const act = (stage, key) => page.locator(`[data-stage=${stage}] [data-action="${key}"]`).press('Enter');
     for (let i = 0; i < await scopes.count(); i++) {
-      if (slug === slugs[0] && i === 3) await scopes.nth(i).locator('select').selectOption('3');
+      if (slug === slugs[0] && i === 3) await act('attention', 'head:3');
       if (slug === slugs[0] && i === 5) { for (let j = 0; j < 3; j++) await act('sampling', 'draw'); }
       if (slug === slugs[0] && i === 6) await act('replay', 'prev');
       if (slug === slugs[1] && i === 3) await act('surface', 'right');

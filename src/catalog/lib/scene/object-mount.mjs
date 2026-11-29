@@ -401,6 +401,7 @@ export function mount(root, spec, runtime) {
       const ys=[box.min[1]-14-bh,box.max[1]+14, y-bh*.5,y-bh-16,y+16,8,h-bh-8];
       const xs=[x-bw*.5,box.min[0]-15-bw,box.max[0]+15,x-bw-28,x+28,8,w-bw-8];
       let best=Infinity, chosen;
+      const candidates = [];
       for(const y0 of ys) for(const x0 of xs) {
         const q=[clamp(x0,6,Math.max(6,w-bw-6)),clamp(y0,6,Math.max(6,h-bh-6)),bw,bh];
         const center=[q[0]+bw*.5,q[1]+bh*.5];
@@ -408,24 +409,29 @@ export function mount(root, spec, runtime) {
         const gap=Math.hypot(x-b[0],y-b[1]);
         const score=gap*1.4 + Math.hypot(x-center[0],y-center[1])*.20 + (gap<10 ? 100:0) +
           .82*blobs.reduce((cost,{box},j)=>cost+overlap(q,[box.min[0],box.min[1],box.max[0]-box.min[0],box.max[1]-box.min[1]],4)*(i===j?1:.42),0) +
-          blobs.reduce((cost,o,j)=>cost+(i!==j && obscures([o.box.min[0]+4,o.box.min[1]+4,o.box.max[0]-o.box.min[0]-8,o.box.max[1]-o.box.min[1]-8],a,b) ? 33:0),0) +
           .66*exposedRoutes.reduce((cost,route)=>cost+overlap(q,route,4),0) +
           5000*boxes.reduce((cost,r)=>cost+overlap(q,r,4),0) +
           100*leaders.reduce((cost,[c,d])=>cost+(crosses(a,b,c,d)?1:0)+(obscures(q,c,d)?2:0),0)+
           210*boxes.filter(q=>obscures(q,a,b)).length + (small ? Math.abs(b[1]-y)*.02 : 0);
-        if(score<best) { best=score; chosen={q,b}; }
+        candidates.push({q,b,score});
       }
-      const {q,b}=chosen;
-      const toward=unit([b[0]-x,b[1]-y]);
-      const aim=[x+toward[0]*(box.max[0]-box.min[0])*.23,y+toward[1]*(box.max[1]-box.min[1])*.23];
-      let target, distance=Infinity;
-      for(const candidate of p) {
-        const [u,v,z]=candidate;
-        const d=Math.hypot(u-aim[0],v-aim[1])+(box.max[2]-z)*cam.k*.12;
-        if(d<distance && u>=2 && v>=2 && u<=w-2 && v<=h-2) { target=candidate;distance=d; }
+      for (const {q,b,score} of candidates.sort((a,b)=>a.score-b.score)) {
+        if (score >= best) break;
+        const toward=unit([b[0]-x,b[1]-y]);
+        const aim=[x+toward[0]*(box.max[0]-box.min[0])*.43,y+toward[1]*(box.max[1]-box.min[1])*.43];
+        let target, distance=Infinity;
+        for(const candidate of p) {
+          const [u,v,z]=candidate;
+          const d=Math.hypot(u-aim[0],v-aim[1])+(box.max[2]-z)*cam.k*.12;
+          if(d<distance && u>=2 && v>=2 && u<=w-2 && v<=h-2 && !mask.crossesPart(i,candidate,b)) { target=candidate;distance=d; }
+        }
+        if (!target) continue;
+        const cost = score + distance * .4;
+        if (cost < best) { best=cost; chosen={q,b,target}; }
       }
-      if(!target) continue;
-      boxes.push(q); leaders.push([target,b]); result[i]={q,b,target};
+      // Occluded parts remain addressable from the picker and static key.
+      if (!chosen) continue;
+      boxes.push(chosen.q); leaders.push([chosen.target,chosen.b]); result[i]=chosen;
     }
     return result;
   }
@@ -487,7 +493,18 @@ export function mount(root, spec, runtime) {
       if(depth[j]>z+tolerance && owner[j]!==i) return false;
       return [0,-1,1,w,-w].some(a=>owner[j+a]===i && depth[j+a]<z+3*tolerance);
     };
-    faceVisibility={cam,t,visible}; return faceVisibility;
+    function crossesPart(i,a,b) {
+      const steps=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])*scale);
+      // Start just outside the attachment's antialiased edge.
+      for (let k=2; k<=steps; k++) {
+        const x=Math.floor((a[0]+(b[0]-a[0])*k/steps)*scale), y=Math.floor((a[1]+(b[1]-a[1])*k/steps)*scale);
+        if(x<0||y<0||x>=w||y>=h) continue;
+        const part=owner[y*w+x];
+        if(part>=0 && part!==i) return true;
+      }
+      return false;
+    }
+    faceVisibility={cam,t,visible,crossesPart}; return faceVisibility;
   }
   function arrows(cam, live, highlight=[]) {
     const result=[];
@@ -757,7 +774,16 @@ export function mount(root, spec, runtime) {
   const html=doc.createElement('div'); html.className='va3-labels';
   const controls=panel.querySelector('[data-va3-controls]'), reset=panel.querySelector('[data-va3-reset]');
   const detail=panel.querySelector('[data-sp-detail]'), status=panel.querySelector('[data-va3-status]');
-  const dropdown=panel.querySelector('[data-va3-parts]'), slider=panel.querySelector('[data-va3-slider]');
+  const picker=panel.querySelector('[data-va3-parts]'), slider=panel.querySelector('[data-va3-slider]');
+  const partChoices=[...picker.querySelectorAll('[data-part-choice]')], pickerSummary=picker.querySelector('summary');
+  const setPicker=i=>{
+    picker.querySelector('[data-part-current]').textContent=i===null?'All parts':spec.solids[i].label;
+    partChoices.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===(i===null?0:i+1))));
+  };
+  const sliderLabel=()=>{
+    slider.setAttribute('aria-valuetext',`${slider.value}% separated`);
+    slider.parentElement.querySelector('output').textContent=`${slider.value}%`;
+  };
   const note=panel.querySelector('[data-sp-state-note]'), keys=[...panel.querySelectorAll('[data-va3-state]')];
   const pause=panel.querySelector('[data-va3-pause]'), motionNote=panel.querySelector('[data-va3-motion-note]');
   const still=panel.querySelector('.sp-static');
@@ -823,7 +849,7 @@ export function mount(root, spec, runtime) {
   }
   function select(i) {
     selected=i;
-    dropdown.value=i===null?'':String(i);
+    setPicker(i);
     buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
     describe(i); refresh(true);
   }
@@ -929,7 +955,7 @@ export function mount(root, spec, runtime) {
     else return;
     e.preventDefault(); inertia=[0,0,0,0,0]; refresh(true);
   });
-  on(canvas,'wheel',e=>{ e.preventDefault(); apply(0,0,0,0,clamp(-e.deltaY*(e.deltaMode ? .016 : .0018),-.30,.30)); refresh(); },{passive:false});
+  on(stage,'wheel',e=>{ if (!isLive() || canvas.hidden) return; e.preventDefault(); apply(0,0,0,0,clamp(-e.deltaY*(e.deltaMode ? .016 : .0018),-.30,.30)); refresh(reduce()); },{passive:false});
   const pointers=new Map(); let velocity=[0,0,0,0,0];
   on(canvas,'pointerdown',e=>{
     if(e.button!==0 && e.button!==1 && e.button!==2) return;
@@ -955,8 +981,9 @@ export function mount(root, spec, runtime) {
   on(canvas,'webglcontextrestored',()=>{engine.dispose();engine=gpu(ctx);lost=!engine;sync();});
   keys.forEach((b,i)=>on(b,'click',()=>setState(i)));
   on(reset,'click',resetView);
-  on(dropdown,'change',()=>select(dropdown.value==='' ? null : +dropdown.value));
-  on(slider,'input',()=>{ slide=+slider.value/100; slider.setAttribute('aria-valuetext',`${slider.value}% separated`); refresh(true); });
+  for (const [j,button] of partChoices.entries()) on(button,'click',()=>{ select(j===0?null:j-1); picker.open=false; pickerSummary.focus({preventScroll:true}); });
+  on(picker,'keydown',e=>{ if(e.key==='Escape' && picker.open) { e.preventDefault(); picker.open=false; pickerSummary.focus(); } });
+  on(slider,'input',()=>{ slide=+slider.value/100; sliderLabel(); refresh(true); });
   on(pause,'click',()=>{paused=!paused;updateMotion();});
   on(forced,'change',sync); on(reduction,'change',updateMotion);
   const resize=new view.ResizeObserver(()=>{
@@ -974,8 +1001,8 @@ export function mount(root, spec, runtime) {
   return () => {
     dead=true; abort.abort(); resize.disconnect(); visibility.disconnect(); view.cancelAnimationFrame(raf);
     engine?.dispose(); canvas.remove(); svg.remove(); html.remove(); sync();
-    if(slider) { slider.value=slider.defaultValue; slider.setAttribute('aria-valuetext',`${slider.value}% separated`); }
-    dropdown.value=''; describe(null);
+    if(slider) { slider.value=slider.defaultValue; sliderLabel(); }
+    picker.open=false; setPicker(null); describe(null);
     if(states.length) setState(0,false);
   };
 }

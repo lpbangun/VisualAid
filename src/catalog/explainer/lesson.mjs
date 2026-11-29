@@ -27,7 +27,7 @@ export function renderLesson(spec, { staticView = false, child } = {}) {
   const prefix = `${spec.id}-step-`;
   const count = spec.steps.length;
   const nav = spec.steps.map((s, i) => `<a href="#${e(prefix + s.id)}" aria-label="Step ${i + 1}: ${e(s.title)}" data-nav-title="${e(s.title)}"${!i ? ' aria-current="step"' : ''}>${number(i + 1)}</a>`).join('');
-  return `<article class="gx-lesson${staticView ? ' gx-static' : ''}" data-guided-lesson="${e(spec.id)}">
+  return `<article class="gx-lesson va-controls${staticView ? ' gx-static' : ''}" data-guided-lesson="${e(spec.id)}">
     <header class="gx-hero"><p class="gx-kicker"><span></span> VisualAid / Interactive notebook</p><h1>${e(spec.title)}</h1><p>${e(spec.objective)}</p></header>
     <nav class="gx-progress" aria-label="Lesson steps"><div><span class="gx-position">Step <b>01</b> / ${number(count)}</span><span class="gx-progress-title">${e(spec.steps[0].title)}</span></div><div class="gx-index">${nav}<span class="gx-nav-tip" aria-hidden="true" hidden></span></div></nav>
     ${spec.steps.map((step, i) => {

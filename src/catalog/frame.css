@@ -1,3 +1,8 @@
+:root {
+  --va-serif: 'Source Serif 4', Georgia, serif;
+  --va-sans: 'Inter Tight', system-ui, sans-serif;
+  --va-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
 .va-frame {
   box-sizing: border-box;
   inline-size: 100%; min-inline-size: 0;
@@ -12,28 +17,48 @@
 .va-frame :is(button, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--va-ink); outline-offset: 2px;
 }
-.va-frame :is(button, summary) { min-block-size: 24px; min-inline-size: 24px; }
-.va-frame button {
-  font: 500 .875rem/1.4 'Inter Tight', system-ui, sans-serif; color: var(--va-ink); background: var(--va-paper);
+:is(.va-frame, .va-controls) :is(button, summary) { min-block-size: 24px; min-inline-size: 24px; }
+:is(.va-frame, .va-controls) :is(button, .va-picker > summary, .va-option, summary.va-button) {
+  font: 500 .875rem/1.4 var(--va-sans); color: var(--va-ink); background: var(--va-paper);
   border: 1px solid var(--va-rule); border-radius: .35rem; padding: .48rem .8rem;
   min-block-size: 36px; cursor: pointer;
   transition: background-color 180ms ease, border-color 180ms ease;
 }
-.va-frame button:not(:disabled):hover, .va-frame button[aria-pressed="true"] {
+:is(.va-frame, .va-controls) :is(button:not(:disabled):hover, button[aria-pressed="true"], .va-picker > summary:hover, .va-option:hover, .va-option:has(:checked), summary.va-button:hover) {
   background: var(--va-hue-tint); border-color: var(--va-hue-mark);
 }
 .va-frame button:disabled { cursor: default; }
 @media (prefers-reduced-motion: reduce) { .va-frame button { transition: none; } }
-.va-frame button[aria-pressed="true"] { font-weight: 650; text-decoration: underline; text-underline-offset: .22em; }
-.va-frame .va-segmented { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .25rem; inline-size: fit-content; padding: .25rem; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: .6rem; }
+:is(.va-frame, .va-controls) :is(button[aria-pressed="true"], .va-option:has(:checked)) { font-weight: 650; text-decoration: underline; text-underline-offset: .22em; }
+:is(.va-frame, .va-controls) .va-segmented { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .25rem; inline-size: fit-content; padding: .25rem; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: .6rem; }
 .va-frame .va-segmented button { min-block-size: 36px; }
-.va-frame button.va-primary { background: var(--va-hue-ink); color: var(--va-paper); border-color: var(--va-hue-ink); }
+:is(.va-frame, .va-controls) button.va-primary { background: var(--va-hue-ink); color: var(--va-paper); border-color: var(--va-hue-ink); }
 .va-frame button.va-primary:not(:disabled):hover { background: var(--va-ink); color: var(--va-paper); }
 .va-frame button:disabled, .va-frame button[aria-disabled="true"] { color: var(--va-muted); background: var(--va-paper-3); cursor: default; }
 .va-frame .va-control-panel { padding: .85rem 1rem; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: .65rem; }
-.va-frame :is(textarea,input[type="text"],input[type="number"]) { box-sizing: border-box; max-inline-size: 100%; min-block-size: 36px; font: inherit; color: var(--va-ink); background: var(--va-paper); border: 1px solid var(--va-rule); border-radius: .35rem; padding: .45rem .6rem; }
+:is(.va-frame, .va-controls) :is(textarea,input[type="text"],input[type="number"],input[type="search"])  { box-sizing: border-box; max-inline-size: 100%; min-block-size: 36px; font: inherit; color: var(--va-ink); background: var(--va-paper); border: 1px solid var(--va-rule); border-radius: .35rem; padding: .45rem .6rem; }
 .va-frame :is(textarea,input):focus-visible { outline: 2px solid var(--va-ink); outline-offset: 2px; }
 .va-frame .va-control-enter { animation: va-control-enter 240ms ease-out both; }
+.va-option { position: relative; display: inline-flex; align-items: center; }
+.va-option input { position: absolute; opacity: 0; inset: 0; margin: 0; inline-size: 100%; block-size: 100%; cursor: pointer; }
+.va-option:has(:focus-visible), .va-picker > summary:focus-visible { outline: 2px solid var(--va-ink); outline-offset: 2px; }
+.va-picker { min-inline-size: 0; }
+.va-picker > summary { width: fit-content; max-inline-size: 100%; }
+.va-picker > div { display: flex; flex-wrap: wrap; gap: .25rem; margin-block-start: .35rem; }
+.va-slider { display: grid; gap: .15rem; min-inline-size: 0; font: 600 .875rem/1.4 var(--va-sans); }
+.va-slider > span:first-child { display: flex; justify-content: space-between; gap: .3rem; flex-wrap: wrap; }
+.va-slider output { color: var(--va-hue-ink); background: var(--va-hue-tint); padding: .1rem .35rem; border-radius: .25rem; font: 500 .8rem/1.4 var(--va-mono); }
+.va-ticks { display: flex; justify-content: space-between; gap: .2rem; padding-inline: .55rem; color: var(--va-muted); font: 500 .7rem/1.4 var(--va-mono); }
+.va-ticks > span { border-block-start: 1px solid var(--va-rule); }
+:is(.va-frame,.va-controls) .va-slider input[type="range"] { appearance: none; background: transparent; cursor: pointer; min-block-size: 32px; inline-size: 100%; min-inline-size: 0; margin: 0; }
+.va-slider input[type="range"]::-webkit-slider-runnable-track { background: var(--va-hue-tint); border: 1px solid var(--va-rule); border-radius: 20px; height: 6px; }
+.va-slider input[type="range"]::-webkit-slider-thumb { appearance: none; background: var(--va-hue-ink); border: 2px solid var(--va-paper); border-radius: 50%; height: 20px; width: 20px; margin-block-start: -8px; }
+.va-slider input[type="range"]::-moz-range-track { background: var(--va-hue-tint); border: 1px solid var(--va-rule); border-radius: 20px; height: 4px; }
+.va-slider input[type="range"]::-moz-range-thumb { background: var(--va-hue-ink); border: 2px solid var(--va-paper); border-radius: 50%; height: 16px; width: 16px; }
+@media (forced-colors: active) {
+  :is(.va-frame,.va-controls) .va-slider input[type="range"] { appearance: auto; }
+  .va-option:has(:checked), .va-frame button[aria-pressed="true"] { outline: 2px solid currentColor; }
+}
 @keyframes va-control-enter { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .va-frame .va-control-enter { animation: none; } }
 .va-family {

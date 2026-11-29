@@ -28,7 +28,7 @@ function colorsInCss(css) {
     if (/^(?:outline|border(?:-(?:block|inline|top|right|left|bottom|start|end))*|box-shadow|text-shadow)$/.test(name)) {
       assert.equal(withoutTokens(value).replace(/\b(?:thin|medium|thick|solid|double|dotted|dashed|hidden|inset|outset|groove|ridge)\b|[+-]?(?:\d*\.)?\d+(?:px|rem|em|%)?/g, '').trim(), '', `Non-token colour in ${name}: ${value}`);
     }
-    if (name.startsWith('--')) assert.doesNotMatch(value.replace(/var\(--va-[\w-]+\)/g, ''), /[a-z]{3,}/i, `Untested custom property ${name}: ${value}`);
+    if (name.startsWith('--') && !['--va-serif', '--va-sans', '--va-mono'].includes(name)) assert.doesNotMatch(value.replace(/var\(--va-[\w-]+\)/g, ''), /[a-z]{3,}/i, `Untested custom property ${name}: ${value}`);
   }
 }
 function colorsInMarkup(html) {

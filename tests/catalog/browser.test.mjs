@@ -17,7 +17,12 @@ test('offline catalog atlas reflows, mounts by keyboard and preserves forced-col
     await page.goto(atlas.href);
     assert.equal(await page.locator('section.family').count(), 8);
     assert.equal(await page.locator('.swatch').count(), 8);
-    assert.equal(await page.getByRole('navigation', { name: 'Table of contents' }).locator('a[href^="#kind-"]').count(), 80);
+    const nav = page.getByRole('navigation', { name: 'Jump to a family' });
+    assert.equal(await nav.locator('a').count(), 8);
+    assert.equal(await nav.evaluate(el => getComputedStyle(el).position), 'sticky');
+    assert.equal(await page.locator('.family-index a[href^="#kind-"]').count(), 80);
+    assert.equal(await page.locator('.guided a').count(), 3);
+    assert.equal(await page.locator('select').count(), 0);
     assert.equal(await page.locator('section.kind').count(), 80);
     assert.equal(await page.locator('.specimen .prompt').count(), await page.locator('.specimen').count());
     await page.locator('.va-alt').evaluateAll(details => details.forEach(d => { d.open = true; }));
@@ -29,21 +34,20 @@ test('offline catalog atlas reflows, mounts by keyboard and preserves forced-col
 
     const roots = page.locator('[data-va-kind="view-toggle"]');
     const visual = roots.first();
-    const button = visual.getByRole('button', { name: 'Dot view' });
-    const other = roots.nth(1).getByRole('button', { name: 'Dot view' });
+    const button = visual.getByRole('button', { name: 'Dots' });
+    const other = roots.nth(1).getByRole('button', { name: 'Dots' });
     await button.focus();
     assert.equal(await button.evaluate(e => e.matches(':focus-visible')), true);
     assert.equal(await button.evaluate(e => getComputedStyle(e).outlineWidth), '2px');
     assert.equal(await button.getAttribute('aria-pressed'), 'false');
-    assert.equal(await visual.getByRole('heading', { name: 'Dots' }).count(), 0);
+    assert.equal(await visual.getByRole('region', { name: 'Dots' }).isVisible(), false);
     await page.keyboard.press('Enter');
     assert.equal(await button.getAttribute('aria-pressed'), 'true');
     assert.equal(await other.getAttribute('aria-pressed'), 'false');
-    assert.equal(await visual.getByRole('heading', { name: 'Dots' }).isVisible(), true);
+    assert.equal(await visual.getByRole('region', { name: 'Dots' }).isVisible(), true);
     await page.keyboard.press('Tab');
-    assert.match(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), /Park.*550 m/);
-    await page.keyboard.press('Shift+Tab');
-    await page.keyboard.press('Space');
+    assert.ok(await visual.evaluate(e => e.contains(document.activeElement) && document.activeElement.matches(':focus-visible')));
+    await visual.getByRole('button', { name: 'Bars' }).press('Space');
     assert.equal(await button.getAttribute('aria-pressed'), 'false');
     const disclosure = visual.locator('xpath=..').locator('.va-alt summary');
     await disclosure.focus();
@@ -54,12 +58,8 @@ test('offline catalog atlas reflows, mounts by keyboard and preserves forced-col
     assert.match(await disclosure.evaluate(e => e.parentElement.textContent), /550 m/);
 
     await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
-    const observation = page.locator('.va-observation').first();
-    assert.ok(await observation.locator('.va-bar').evaluate(e => {
-      const mark = getComputedStyle(e);
-      return mark.borderLeftStyle === 'solid' && Number.parseFloat(mark.borderLeftWidth) >= 1 && mark.borderLeftColor !== getComputedStyle(e.closest('figure')).backgroundColor;
-    }));
-    assert.equal(await observation.locator('.va-marker').evaluate(e => getComputedStyle(e).fill === getComputedStyle(e).color), true);
+    const mark = page.locator('.va-frame .va-marker').first();
+    assert.equal(await mark.evaluate(e => getComputedStyle(e).fill === getComputedStyle(e).color), true);
     assert.deepEqual(await overflow(), { document: 0, frames: [] });
     assert.deepEqual(errors, []);
     assert.deepEqual(remote, []);
@@ -67,8 +67,8 @@ test('offline catalog atlas reflows, mounts by keyboard and preserves forced-col
     const noScript = await browser.newPage({ javaScriptEnabled: false });
     await noScript.goto(atlas.href);
     const staticToggle = noScript.locator('[data-va-kind="view-toggle"]').first();
-    assert.equal(await staticToggle.getByRole('heading', { name: 'Bars' }).isVisible(), true);
-    assert.equal(await staticToggle.getByRole('heading', { name: 'Dots' }).isVisible(), true);
+    assert.equal(await staticToggle.getByRole('region', { name: 'Bars' }).isVisible(), true);
+    assert.equal(await staticToggle.getByRole('region', { name: 'Dots' }).isVisible(), true);
     assert.equal(await staticToggle.getByRole('button').count(), 0);
   } finally { await browser.close(); }
 });

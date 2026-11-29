@@ -16,8 +16,11 @@ ${[0,345,420,500,585,690,815,975,1100].map((w,i,a) => `@container (width >= ${w}
 ${s}[data-va-parts-mounted] .va-img-gutter-label { pointer-events: all; cursor: pointer; }
 ${s} .va-img-gutter-label[data-va-active] rect { fill: var(--va-hue-tint); stroke: var(--va-hue-ink); stroke-width: 1.5; }
 ${s} .va-img-mark[data-va-active] circle { stroke-width: 3.5; r: 5px; }
-${s} .va-img-mark[data-va-active] .va-img-outline > :first-child { stroke-width: 6; }
-${s} .va-img-mark[data-va-active] .va-img-outline > :last-child { stroke-width: 2.2; }
+${s} .va-img-outline { visibility: hidden; }
+${s} .va-img-mark[data-va-outline] .va-img-outline { visibility: visible; }
+${s} .va-img-outline > :first-child { stroke-width: 6; }
+${s} .va-img-outline > :last-child { stroke-width: 2.2; }
+${s} .va-img-gutter-label text { font-family: var(--va-sans); }
 ${s} [data-va-note][data-va-active] { background: var(--va-hue-tint); }
 ${s} .va-img-key ul { list-style:none; margin:0; padding: .65rem 0 0; border-block-start:1px solid var(--va-grid); display:grid; gap:.5rem .75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
 ${s} .va-img-key [data-va-note] { padding:.25rem .45rem; }
@@ -57,10 +60,7 @@ ${s} .va-img-split-labels { font-weight: 700; margin-block-end: .3rem; }
 ${s} .va-img-split-labels > :last-child { text-align: end; }
 ${s} .va-img-reveal { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--va-img-position,50%)) 0 0); }
 ${s} .va-img-divider { position: absolute; inset-block: 0; left: clamp(2px, var(--va-img-position,50%), calc(100% - 2px)); width: 4px; transform: translateX(-50%); background: var(--va-paper); border-inline: 1px solid var(--va-ink); }
-${s} .va-img-slider { display: grid; grid-template-columns: auto minmax(0,1fr) 5ch; align-items: center; gap: .5rem; font-size: .82rem; padding-block: .3rem; }
-${s} .va-img-slider input { margin: 0; width: 100%; min-width: 24px; min-height: 28px; accent-color: var(--va-hue-ink); }
-${s} .va-img-slider input:focus-visible { ${focusRing} }
-${s} .va-img-slider output { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+${s} .va-img-slider { max-inline-size: 34rem; margin: .65rem auto; }
 ${s} .va-img-grid-head { display: flex; align-items: baseline; gap: .6rem; padding-block-end: .35rem; }
 ${s} .va-img-grid-head strong { font-size: 1.05rem; color: var(--va-hue-ink); }
 ${s} .va-img-grid-head span { color: var(--va-ink-2); }

@@ -61,12 +61,12 @@ test('offline notebook mounts every registry kind in the official client and sup
   await page.keyboard.press('Enter');
   assert.match(await drawing.locator('.va-alt[open]').textContent(), /25 min/);
   const toggle = page.locator('[data-slot="view-toggle"]');
-  const button = toggle.getByRole('button', { name: 'Dot view' });
+  const button = toggle.getByRole('button', { name: 'Dots' });
   await button.focus();
   await page.keyboard.press('Space');
   assert.equal(await button.getAttribute('aria-pressed'), 'true');
-  const select = page.getByLabel('Inspect slot');
-  await select.selectOption('view-toggle');
+  await page.locator('#inspect-slot > summary').press('Enter');
+  await page.locator('[data-inspect="view-toggle"]').press('Enter');
   const wire = page.getByLabel('A2UI JSON');
   const batch = JSON.parse(await wire.textContent());
   assert.equal(batch[1].updateComponents.components[0].component, 'VaViewToggle');

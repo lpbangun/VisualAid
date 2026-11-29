@@ -81,7 +81,7 @@ function registration({ name, tagName }) {
         root.setAttribute('aria-label', spec.caption);
         if (session.interactive) {
           const runtime = createMountRuntime({ entries: session.renderEntries, capabilities: [...requires, ...(spec.capabilities ?? [])],
-            computeLive: session.computeLive, raster });
+            computeLive: session.computeLive, reducedMotion: session.reducedMotion, raster });
           this.cleanup = runtime.mountKind(kind, root, spec.data);
         }
         this.identity = identity;
@@ -140,7 +140,7 @@ export function createClient({ catalogs, families, renderers, advertisedCatalogs
     advertisedCatalogs: ids,
     // There is intentionally no raw processor or message ingress. approvedSeal
     // must come from the trusted host, independent of the batch being checked.
-    async mount(target, batch, approvedSeal, { raster = () => null, interactive = true, computeLive, onError = () => {} } = {}) {
+    async mount(target, batch, approvedSeal, { raster = () => null, interactive = true, computeLive, reducedMotion, onError = () => {} } = {}) {
       const serialized = wireJSON(batch);
       if (!revisionPattern.test(approvedSeal) || await sha256(serialized) !== approvedSeal) throw new TypeError('A2UI batch does not match the approved host revision.');
       // Snapshot before awaiting verification; the caller cannot mutate the input
@@ -159,7 +159,7 @@ export function createClient({ catalogs, families, renderers, advertisedCatalogs
       const processor = new MessageProcessor(official, undefined, { version: messages[0].version,
         validationConfig: { allowedMessages: ['createSurface', 'updateComponents', 'deleteSurface'] },
       });
-      sessions.set(element, { expected, entries, families, renderers, renderEntries, raster, interactive, computeLive, onError });
+      sessions.set(element, { expected, entries, families, renderers, renderEntries, raster, interactive, computeLive, reducedMotion, onError });
       try {
         processor.onSurfaceCreated(surface => { element.surface = surface; });
         processor.processMessages(messages);

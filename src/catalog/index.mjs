@@ -169,7 +169,7 @@ function compileBound(data, raw, capabilities, forceFallback, skipImages = false
       media: entry ? selected.rasterRefs : [] };
     const compiled = freeze({ ...result, revision: hash(result), diagnostics });
     produced.set(compiled, { rasters: entry ? selected.rasterMedia : new Map(), capabilities: [...capabilities],
-      required: entry ? [...selected.requirements.keys()] : [] });
+      required: entry ? [...selected.requirements.keys()] : [], reducedMotion: data.reducedMotion });
     return compiled;
   } catch (e) {
     if (!(e instanceof Diagnostic || e instanceof KindDiagnostic)) throw e;
@@ -182,6 +182,7 @@ export function createCatalogHost(brief, options) {
   data.media = readCatalogAssets(options?.assets ?? []);
   data.evidence = readEvidence(options?.evidence, data);
   const capabilities = effective(options, data.b.policy);
+  data.reducedMotion = options?.reducedMotion === true;
   return Object.freeze({ discover: () => discovery(capabilities, allowVisuals(data)),
     compile: proposal => compileBound(data, proposal, capabilities, false),
     compileFallback: proposal => compileBound(data, proposal, capabilities, true),
@@ -228,7 +229,7 @@ export function mount(root, result, { capabilities, computeLive, reducedMotion }
   const declared = mountPolicy(result).capabilities;
   const limited = capabilities ? new Set(capabilities) : new Set(declared);
   const runtime = createMountRuntime({ entries: definitions, capabilities: declared.filter(id => limited.has(id)),
-    raster: id => rasterSource(result, id), computeLive, reducedMotion });
+    raster: id => rasterSource(result, id), computeLive, reducedMotion: produced.get(result)?.reducedMotion || reducedMotion === true });
   return runtime.mountKind(result.kind, root, result.spec);
 }
 

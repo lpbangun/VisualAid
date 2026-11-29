@@ -107,7 +107,8 @@ test('state motion, reduced-motion directions, and exploded slider change real p
     await slider.press('Home');
     assert.notEqual(await hash(exploded),initial);
     assert.equal(await slider.getAttribute('aria-valuetext'),'0% separated');
-    await page.getByRole('combobox',{name:'Part'}).selectOption({label:'Rear lens'});
+    await page.locator('[data-va3-parts] > summary').press('Enter');
+    await page.getByRole('group',{name:'Choose a part'}).getByRole('button',{name:'Rear lens'}).press('Enter');
     assert.match(await page.locator('[data-sp-detail]').textContent(),/lower support/);
     await page.emulateMedia({forcedColors:'active'});
     await page.locator('.ev-sheet').waitFor();

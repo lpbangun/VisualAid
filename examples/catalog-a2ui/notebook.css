@@ -1,5 +1,5 @@
 :root { color-scheme: light; background: var(--va-paper-3); color: var(--va-ink); }
-body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; }
+body { margin: 0; font: 1rem/1.6 var(--va-sans); }
 .notebook {
   box-sizing: border-box;
   max-width: 680px; margin-inline: auto; padding: clamp(12px, 3vw, 24px);
@@ -7,9 +7,9 @@ body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; }
 .masthead { border-block-start: .35rem solid var(--va-blue-mark); padding-block: 1.3rem; }
 .eyebrow {
   margin: 0; color: var(--va-ink-3); text-transform: uppercase;
-  font-size: .75rem; font-weight: 700; letter-spacing: .11em;
+  font: 650 .75rem/1.4 var(--va-mono); letter-spacing: .11em;
 }
-h1, h2 { font-family: Georgia, serif; line-height: 1.15; }
+h1, h2 { font-family: var(--va-serif); line-height: 1.15; }
 h1 { margin-block: .35rem .5rem; font-size: clamp(2rem, 6vw, 3.1rem); }
 h2 { margin-block: .45rem; font-size: 1.65rem; }
 h3 { margin: 0; font-size: 1.05rem; }
@@ -23,12 +23,9 @@ h3 { margin: 0; font-size: 1.05rem; }
 .writer-prompt p { white-space: pre-wrap; }
 .slot[data-failed] { font-weight: 650; }
 .notebook :focus-visible { outline: 2px solid var(--va-ink); outline-offset: 2px; }
-.inspector :is(select, button) {
-  box-sizing: border-box; max-width: 100%; min-height: 32px;
-  border: 1px solid var(--va-rule); border-radius: .2rem; margin: .25rem .4rem .25rem 0;
-  padding-inline: .4rem; font: inherit; color: var(--va-ink); background: var(--va-paper);
-}
-.inspector button:disabled { color: var(--va-muted); }
+.inspector .va-picker { margin-block: .65rem; }
+.inspector .va-picker > div { max-block-size: 16rem; overflow: auto; padding: .3rem; }
+.inspector .va-picker button { max-inline-size: 100%; }
 #wire {
   max-height: 26rem; overflow: auto; margin-block: .65rem 0; padding: 1rem;
   border: 1px solid var(--va-rule); border-radius: .4rem;

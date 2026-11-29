@@ -4,7 +4,10 @@ import { computeExampleLive } from '../../src/catalog/lib/probe/example-live.mjs
 export async function run(registry) {
   const client = createClient(registry);
   const data = JSON.parse(document.getElementById('notebook-data').textContent);
-  const select = document.getElementById('inspect-slot');
+  const picker = document.getElementById('inspect-slot');
+  const summary = picker.querySelector('summary');
+  const choices = [...picker.querySelectorAll('[data-inspect]')];
+  let selection = choices[0];
   const toggle = document.getElementById('toggle-slot');
   const wire = document.getElementById('wire');
   const handles = new Map();
@@ -27,16 +30,26 @@ export async function run(registry) {
     closed.delete(id);
   }
   function inspect() {
-    const id = select.value;
+    const id = selection.dataset.inspect;
+    summary.querySelector('span').textContent = selection.textContent;
+    choices.forEach(b => b.setAttribute('aria-pressed', String(b === selection)));
     const { messages, deletion } = data[id].batch;
     const isClosed = closed.has(id);
     wire.textContent = JSON.stringify(isClosed ? [...messages, deletion] : messages, null, 2);
     toggle.textContent = isClosed ? 'Reopen selected slot' : 'Close selected slot';
     toggle.disabled = !isClosed && !handles.has(id);
   }
-  select.addEventListener('change', inspect);
+  for (const choice of choices) choice.addEventListener('click', () => {
+    selection = choice;
+    inspect();
+    picker.open = false;
+    summary.focus();
+  });
+  picker.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && picker.open) { picker.open = false; summary.focus(); }
+  });
   toggle.addEventListener('click', async () => {
-    const id = select.value;
+    const id = selection.dataset.inspect;
     if (closed.has(id)) {
       toggle.disabled = true;
       try { await open(id); }

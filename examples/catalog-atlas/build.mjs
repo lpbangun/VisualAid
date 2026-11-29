@@ -21,7 +21,14 @@ const mounts = kinds.filter(k => k.built).map(k => {
   return `[${scriptJSON(k.id)}, { family: ${scriptJSON(catalog.families.find(f => f.id === k.family))}, requires: ${scriptJSON(k.requires)}, module: ${module} }]`;
 });
 const palette = tokens.hues.map(hue => `<li class="swatch" data-va-hue="${hue.id}">${marker(hue)} <span>${escape(hue.id)}</span><svg aria-hidden="true" width="48" height="12" viewBox="0 0 48 12"><path d="M 1 6 H 47" stroke="var(--va-hue-mark)" stroke-width="2" stroke-dasharray="${lineStyle(hue)}"/></svg></li>`).join('');
-const familyNav = catalog.families.map(f => `<li><a href="#${f.id}">${escape(f.name)}</a><ul>${kinds.filter(k => k.family === f.id).map(k => `<li><a href="#kind-${k.id}">${escape(k.name)}</a></li>`).join('')}</ul></li>`).join('');
+const familyNav = catalog.families.map(f => `<li data-va-hue="${f.hue}"><a href="#${f.id}">${marker(hueFor(f))}${escape(f.name)}</a></li>`).join('');
+function hueFor(f) { return tokens.hues.find(h => h.id === f.hue); }
+const lessons = [
+  ['how-a-language-model-reads', 'How a language model reads', 'Tokenize text, trace attention and sample the next token.', 'violet'],
+  ['slopes-and-surfaces', 'Slopes and surfaces', 'Move a secant, inspect contours and take a downhill step.', 'teal'],
+  ['reactions-and-rates', 'Reactions and rates', 'Track collisions, energy barriers and changes in rate.', 'green'],
+];
+const guided = lessons.map(([id, title, description, hue]) => `<a href="../catalog-explainers/${id}/index.html" data-va-hue="${hue}"><strong>${escape(title)} →</strong><span>${escape(description)}</span></a>`).join('');
 let failureCount = 0;
 const families = catalog.families.map((family, i) => {
   const entries = kinds.filter(k => k.family === family.id);
@@ -51,7 +58,7 @@ const families = catalog.families.map((family, i) => {
           if (!fallback.ok || fallback.kind !== (textFirst ? 'schematic-scene' : k.fallback)) note(`Fallback: ${fallback.diagnostics.map(d => d.message).join(' ')}`);
           else render(fallback);
         } catch (error) { note(`Fallback: ${error.message}`); }
-        return `<article class="specimen"${index !== null ? ` data-specimen="${index}"` : ''}>
+        return `<article class="specimen" data-level="${escape(example.level)}"${index !== null ? ` data-specimen="${index}"` : ''}>
           <p class="eyebrow">${escape(example.level)}</p>${example.imageFixture ? '<p>Offline stand-in · simulated image adapter and verdict</p>' : ''}${html}
           <details class="prompt"><summary>Writer prompt</summary><p>${escape(example.writerPrompt)}</p></details>
         </article>`;
@@ -63,6 +70,7 @@ const families = catalog.families.map((family, i) => {
   return `<section class="family" id="${family.id}" data-va-hue="${family.hue}">
     <header><p class="eyebrow">${String(i + 1).padStart(2, '0')} · Family</p><h2>${escape(family.name)}</h2><p>${escape(family.question)}</p></header>
     ${failures.length ? `<details class="unbuilt" open><summary>${failures.length} not built or failing checks</summary><ul>${failures.map(([name, why]) => `<li>${escape(name)}: <span>${escape(why)}</span></li>`).join('')}</ul></details>` : ''}
+    <details class="family-index"><summary>Kinds in this family</summary><ul>${entries.map(k => `<li><a href="#kind-${k.id}">${escape(k.name)}</a></li>`).join('')}</ul></details>
     ${cards}
   </section>`;
 }).join('');
@@ -77,15 +85,13 @@ ${readFileSync(new URL(assets.tokens), 'utf8')}
 ${readFileSync(new URL(assets.frame), 'utf8')}
 ${kindStyles()}
 ${readFileSync(new URL('./atlas.css', import.meta.url), 'utf8')}
-@media (min-width: 830px) {
-  #image { inline-size: min(72rem, calc(100vw - 4rem)); margin-inline: calc((100% - min(72rem, calc(100vw - 4rem))) / 2); }
-}
 </style>
 </head>
 <body>
 <main id="atlas">
   <header class="masthead"><p class="eyebrow">VisualAid · Catalog v${catalog.version}</p><h1>Catalog atlas</h1><p class="lead">Eight families, each for a different learner question.</p></header>
-  <nav aria-label="Table of contents"><h2>Contents by family</h2><ul>${familyNav}</ul></nav>
+  <nav class="family-nav" aria-label="Jump to a family"><ul>${familyNav}</ul></nav>
+  <section class="guided" aria-labelledby="guided-title"><p class="eyebrow">Interactive lessons</p><h2 id="guided-title">Guided explainers</h2><div>${guided}</div></section>
   <section class="palette" aria-labelledby="palette-title"><h2 id="palette-title">Palette</h2><ul>${palette}</ul></section>
   ${families}
 </main>
@@ -101,6 +107,7 @@ ${readFileSync(new URL('./atlas.css', import.meta.url), 'utf8')}
     const { kind, spec, capabilities } = specimens[Number(article.dataset.specimen)];
     createMountRuntime({ entries, capabilities, computeLive: computeExampleLive }).mountKind(kind, article.querySelector('.va-visual'), spec);
   }
+  document.getElementById('atlas').dataset.ready = '';
 </script>
 </body>
 </html>

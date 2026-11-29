@@ -30,7 +30,7 @@ test('process atlas: responsive SVG, native controls, static content and forced 
         const examples = page.locator(`#process .specimen > figure:has(> .va-visual[data-va-kind="${kind}"])`);
         assert.equal(await examples.count(), 2);
         for (const [i, frame] of (await examples.all()).entries()) {
-          assert.equal(Math.round((await frame.boundingBox()).width), Math.min(width, 800));
+          assert.equal(Math.round((await frame.boundingBox()).width), Math.min(width, 1152));
           if (['pipeline', 'state-machine'].includes(kind)) {
             assert.equal(await frame.locator('.dg-sheet:visible').count(), 1);
             assert.equal(await frame.locator('.dg-compact').isVisible(), width !== 1200);
@@ -57,13 +57,13 @@ test('process atlas: responsive SVG, native controls, static content and forced 
       }
     }
     for (const [kind, prefix] of [['staged-scene', 'scene'], ['sequence-strip', 'strip']]) {
-      const root = page.locator(`[data-va-kind="${kind}"]`).first(), control = root.locator('select');
-      const other = page.locator(`[data-va-kind="${kind}"]`).nth(1).locator('select');
+      const root = page.locator(`[data-va-kind="${kind}"]`).first(), control = root.getByRole('radio').first();
+      const other = page.locator(`[data-va-kind="${kind}"]`).nth(1).locator('input:checked');
       await control.focus();
-      assert.equal(await control.evaluate(el => getComputedStyle(el).outlineWidth), '2px');
+      assert.equal(await control.evaluate(el => getComputedStyle(el.parentElement).outlineWidth), '2px');
       assert.ok((await control.boundingBox()).height >= 24);
-      await control.press('ArrowDown');
-      assert.equal(await control.inputValue(), '1');
+      await page.keyboard.press('ArrowDown');
+      assert.equal(await root.locator('input:checked').inputValue(), '1');
       assert.equal(await other.inputValue(), '0');
       if (prefix === 'scene') {
         assert.deepEqual(await root.locator('g.p-active').evaluateAll(el => el.map(g => g.dataset.scenePart)), ['lock']);
@@ -79,7 +79,7 @@ test('process atlas: responsive SVG, native controls, static content and forced 
         const clone = element.cloneNode(true), mount = (0, eval)(mountSource);
         const unmount = mount(clone, spec);
         unmount();
-        return { hidden: clone.querySelector('label').hidden, visible: clone.querySelectorAll('[data-strip-frame]:not([hidden]), [data-scene-static]:not([hidden])').length,
+        return { hidden: clone.querySelector('form').hidden, visible: clone.querySelectorAll('[data-strip-frame]:not([hidden]), [data-scene-static]:not([hidden])').length,
           expected: kind === 'staged-scene' ? 1 : spec.frames.length };
       }, { kind, mountSource: browserMountSource(kind) });
       assert.equal(restored.hidden, true);
@@ -121,7 +121,7 @@ test('process atlas: responsive SVG, native controls, static content and forced 
     const noJs = await browser.newPage({ javaScriptEnabled: false, offline: true });
     await noJs.goto(atlas.href);
     const scene = noJs.locator('[data-va-kind="staged-scene"]').first(), strip = noJs.locator('[data-va-kind="sequence-strip"]').first();
-    assert.equal(await scene.locator('select').isVisible(), false);
+    assert.equal(await scene.locator('form').isVisible(), false);
     assert.equal(await scene.locator('[data-scene-static] > li:visible').count(), 3);
     assert.equal(await strip.locator('[data-strip-frame]:visible').count(), 3);
   } finally { await browser.close(); }

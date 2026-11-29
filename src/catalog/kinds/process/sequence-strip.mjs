@@ -32,36 +32,40 @@ function rowFigure({ row, width }, { start }, hue) {
     return `<g>${title(`${e.label} — ${e.description}${inside ? ' (in window)' : ''}`)}${text(x + spacing / 2, 12, i + 1, 'p-cell-index')}${block(x + 4, 28, spacing - 8, 31, inside ? 'p-node' : 'p-paper', 3)}${text(x + spacing / 2, 43, label, 'p-cell-value')}</g>`;
   }).join(''));
 }
+import { segments } from '../../lib/presentation.mjs';
+
 export function render(spec, { hue }) {
-  return `<div class="p-window-deck"><label class="p-control" data-strip-control hidden>Window step <select>${spec.frames.map(({ label }, i) => `<option value="${i}">${i + 1}. ${escape(label)}</option>`).join('')}</select></label><div data-strip-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>
+  return `<div class="p-window-deck"><form data-strip-control hidden>${segments('Window step', spec.frames.map(({ label }, i) => [i, `${i + 1}. ${label}`]))}</form><div class="va-segmented" data-strip-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>
   <div class="p-frames" aria-live="polite">${spec.frames.map((f, i) => `<section data-strip-frame><p class="p-step-title"><strong>${i + 1}. ${bdi(f.label)}</strong> <span>Items ${f.first}–${f.last}</span></p>${rowFigure(spec, f, hue)}<p class="p-step-note">${bdi(f.description)}</p></section>`).join('')}</div>` +
     key(numbered(spec.row), 'Sequence items');
 }
 export function mount(root, spec) {
-  const control = root.querySelector('[data-strip-control]'), select = control?.querySelector('select');
+  const control = root.querySelector('[data-strip-control]'), choices = [...control.querySelectorAll('input')];
+  const selected = () => Number(control.elements.choice.value);
   const frames = Array.from(root.querySelectorAll('[data-strip-frame]'));
   const navigation = root.querySelector('[data-strip-navigation]');
   const [previous, next] = navigation.querySelectorAll('button');
-  if (!select || frames.length !== spec.frames.length) throw new TypeError('Missing sequence strip markup or data.');
+  if (!choices.length || frames.length !== spec.frames.length) throw new TypeError('Missing sequence strip markup or data.');
   function show() {
-    frames.forEach((frame, i) => { frame.hidden = i !== select.selectedIndex; });
-    previous.disabled = select.selectedIndex === 0;
-    next.disabled = select.selectedIndex === frames.length - 1;
+    frames.forEach((frame, i) => { frame.hidden = i !== selected(); });
+    previous.disabled = selected() === 0;
+    next.disabled = selected() === frames.length - 1;
   }
   function move(delta) {
-    select.selectedIndex = Math.max(0, Math.min(frames.length - 1, select.selectedIndex + delta));
+    const choice = choices[Math.max(0, Math.min(frames.length - 1, selected() + delta))];
+    choice.checked = true;
     show();
-    if ((delta < 0 ? previous : next).disabled) select.focus();
+    if ((delta < 0 ? previous : next).disabled) choice.focus();
   }
   const back = () => move(-1), advance = () => move(1);
-  select.selectedIndex = 0;
+  choices[0].checked = true;
   show(); control.hidden = false; navigation.hidden = false;
-  select.addEventListener('change', show);
+  control.addEventListener('change', show);
   previous.addEventListener('click', back); next.addEventListener('click', advance);
   return () => {
-    select.removeEventListener('change', show);
+    control.removeEventListener('change', show);
     previous.removeEventListener('click', back); next.removeEventListener('click', advance);
-    control.hidden = true; navigation.hidden = true; select.selectedIndex = 0;
+    control.hidden = true; navigation.hidden = true; choices[0].checked = true;
     previous.disabled = next.disabled = false;
     frames.forEach(frame => { frame.hidden = false; });
   };

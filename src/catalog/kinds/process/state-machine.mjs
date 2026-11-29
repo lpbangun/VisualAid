@@ -19,41 +19,47 @@ export function compile(fields, ctx) {
   return { spec, alt, diagnostics: [] };
 }
 export const fallback = ({ dataset }) => dataset ? { datasets: [dataset] } : null;
+import { segments } from '../../lib/presentation.mjs';
+
 export function render(spec) {
-  return `<div class="sm-desk" data-sm-desk hidden><div class="sm-controls"><label>Inspect a state<select data-sm-state>${spec.nodes.map(({ id, label }) => `<option value="${escape(id)}">${escape(label)}</option>`).join('')}</select></label><label>Available transition<select data-sm-route></select></label><button type="button">Follow transition →</button></div><p data-sm-status aria-live="polite"></p></div>` + layeredDiagram({ ...spec, label: 'Rank' });
+  return `<div class="sm-desk" data-sm-desk hidden><div class="sm-controls"><form data-sm-state>${segments('Inspect a state', spec.nodes.map(({id,label}) => [id,label]))}</form><form data-sm-route><div class="va-segmented" role="group" aria-label="Available transition"></div></form><button type="button" class="va-primary">Follow transition →</button></div><p data-sm-status aria-live="polite"></p></div>` + layeredDiagram({ ...spec, label: 'Rank' });
 }
 export function mount(root, spec) {
   const desk = root.querySelector('[data-sm-desk]');
   const state = desk.querySelector('[data-sm-state]'), route = desk.querySelector('[data-sm-route]');
   const next = desk.querySelector('button'), status = desk.querySelector('[data-sm-status]');
   const names = new Map(spec.nodes.map(n => [n.id, n.label]));
+  const chosen = () => state.querySelector(':checked').value;
+  const selectedRoute = () => Number(route.querySelector(':checked')?.value);
+  const routeGroup = route.firstElementChild;
   const show = (prefix = '') => {
-    const current = spec.nodes.find(n => n.id === state.value);
-    const edges = spec.edges.filter(e => e.from === state.value);
-    route.replaceChildren(...edges.map((edge, i) => {
-      const option = desk.ownerDocument.createElement('option');
-      option.textContent = edge.label ? `${edge.label} → ${names.get(edge.to)}` : names.get(edge.to);
-      option.value = i;
-      return option;
+    const current = spec.nodes.find(n => n.id === chosen());
+    const edges = spec.edges.filter(e => e.from === current.id);
+    routeGroup.replaceChildren(...edges.map((edge, i) => {
+      const label = desk.ownerDocument.createElement('label'), option = desk.ownerDocument.createElement('input');
+      label.className = 'va-option'; option.type = 'radio'; option.name = 'route'; option.value = i; option.checked = i === 0;
+      label.append(option, edge.label ? `${edge.label} → ${names.get(edge.to)}` : names.get(edge.to));
+      return label;
     }));
-    next.disabled = route.disabled = edges.length === 0;
-    root.querySelectorAll('[data-dg-node]').forEach(node => node.classList.toggle('dg-current', node.dataset.dgNode === state.value));
-    status.textContent = `${prefix}Current state: ${current.label}. ${current.description}${edges.length ? ` Trigger: ${edges[route.selectedIndex].text}` : ' No listed outgoing transition.'}`;
+    next.disabled = route.hidden = edges.length === 0;
+    root.querySelectorAll('[data-dg-node]').forEach(node => node.classList.toggle('dg-current', node.dataset.dgNode === current.id));
+    status.textContent = `${prefix}Current state: ${current.label}. ${current.description}${edges.length ? ` Trigger: ${edges[0].text}` : ' No listed outgoing transition.'}`;
   };
   const change = () => show();
   const trigger = () => {
-    const current = spec.nodes.find(n => n.id === state.value);
-    const edge = spec.edges.filter(e => e.from === state.value)[route.selectedIndex];
+    const current = spec.nodes.find(n => n.id === chosen());
+    const edge = spec.edges.filter(e => e.from === current.id)[selectedRoute()];
     if (edge) status.textContent = `Current state: ${current.label}. ${current.description} Trigger: ${edge.text}`;
   };
   const advance = () => {
-    const e = spec.edges.filter(e => e.from === state.value)[route.selectedIndex];
+    const e = spec.edges.filter(e => e.from === chosen())[selectedRoute()];
     if (!e) return;
-    state.value = e.to;
+    const choice = [...state.querySelectorAll('input')].find(input => input.value === e.to);
+    choice.checked = true;
     show(`${e.text} `);
-    state.focus();
+    choice.focus();
   };
-  state.selectedIndex = 0; show(); desk.hidden = false;
+  state.reset(); show(); desk.hidden = false;
   state.addEventListener('change', change);
   route.addEventListener('change', trigger);
   next.addEventListener('click', advance);
@@ -61,7 +67,7 @@ export function mount(root, spec) {
     state.removeEventListener('change', change);
     route.removeEventListener('change', trigger);
     next.removeEventListener('click', advance);
-    desk.hidden = true; state.selectedIndex = 0; route.replaceChildren(); status.textContent = '';
+    desk.hidden = true; state.reset(); routeGroup.replaceChildren(); status.textContent = '';
     root.querySelectorAll('.dg-current').forEach(node => node.classList.remove('dg-current'));
   };
 }

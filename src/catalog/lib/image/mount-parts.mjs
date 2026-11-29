@@ -29,7 +29,10 @@ export function mount(root) {
     detail.style.top = `${Math.max(0,Math.min(b.height-h,y))}px`;
   }
   function paint() {
-    for (const item of [...marks,...notes]) item.toggleAttribute('data-va-active',[hover,focus,selected].includes(item.dataset.vaPart));
+    for (const item of [...marks,...notes]) {
+      item.toggleAttribute('data-va-active',[hover,focus,selected].includes(item.dataset.vaPart));
+      item.toggleAttribute('data-va-outline',[hover,focus].includes(item.dataset.vaPart));
+    }
     if (!detail) return;
     const note = byId.get(selected), name = note?.querySelector('summary')?.textContent, text = note?.querySelector('p')?.textContent;
     detail.hidden = !name || !text;
@@ -52,13 +55,14 @@ export function mount(root) {
   }
   for (const item of [...marks,...notes]) {
     const id = item.dataset.vaPart;
-    listen(item,'pointerenter',()=>{ hover=id; paint(); });
-    listen(item,'pointerleave',()=>{ if (hover===id) hover=null; paint(); });
-    if (item.hasAttribute('data-va-note')) {
-      listen(item,'focusin',()=>{ focus=id; paint(); });
-      listen(item,'focusout',()=>{ if (focus===id) focus=null; paint(); });
-      continue;
+    const label = item.hasAttribute('data-va-note') ? item.querySelector('summary,strong') : item.matches('.va-img-gutter-label') ? item : null;
+    if (label) {
+      listen(label,'pointerenter',()=>{ hover=id; paint(); });
+      listen(label,'pointerleave',()=>{ if (hover===id) hover=null; paint(); });
+      listen(label,'focus',()=>{ focus=id; paint(); });
+      listen(label,'blur',()=>{ if (focus===id) focus=null; paint(); });
     }
+    if (item.hasAttribute('data-va-note')) continue;
     if (!item.matches('.va-img-gutter-label,[data-hotspot]')) continue;
     item.style.pointerEvents='all'; item.style.cursor='pointer';
     dispose.push(()=>{ item.style.removeProperty('pointer-events'); item.style.removeProperty('cursor'); });
@@ -76,7 +80,7 @@ export function mount(root) {
   const observer = new ResizeObserver(position); observer.observe(stage);
   return () => {
     observer.disconnect(); dispose.forEach(fn=>fn()); root.removeAttribute('data-va-parts-mounted');
-    for (const item of [...marks,...notes]) item.removeAttribute('data-va-active');
+    for (const item of [...marks,...notes]) { item.removeAttribute('data-va-active'); item.removeAttribute('data-va-outline'); }
     for (const note of details) note.removeAttribute('name');
     details.forEach((note,i)=>{
       if (original[i].name !== null) note.setAttribute('name',original[i].name);

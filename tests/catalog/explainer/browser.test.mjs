@@ -87,7 +87,7 @@ test('offline A2UI explainer controls, correspondence, shared state and reflow',
   await press(attention, `query:${qCount - 1}`); await settle(a);
   assert.equal(await attention.locator('.gx-att-arc').count(),qCount);
   const arc = await attention.locator('.gx-att-arc').first().getAttribute('stroke-width');
-  for (const i of ['1','2','3']) await control(attention, 'head').selectOption(i);
+  for (const i of ['1','2','3']) await attention.locator(`[data-action="head:${i}"]`).press('Enter');
   await settle(a);
   assert.notEqual(await attention.locator('.gx-att-arc').first().getAttribute('stroke-width'),arc);
   assert.match(await readout(attention), /layer 2, head 2/);

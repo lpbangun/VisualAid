@@ -67,14 +67,24 @@ test('offline image preview: each example at 680 and 320, keyboard, no script an
     await page.keyboard.press('Space');
     assert.equal(await hotspot.locator('details[data-hotspot-note][open]').count(), 1);
     assert.equal(await summaries.nth(1).evaluate(e => e.parentElement.open), true);
-    await hotspot.locator('svg:visible g[data-hotspot]').first().click();
-    assert.equal(await summaries.first().evaluate(e => e.parentElement.open && document.activeElement === e), true);
+    const label = hotspot.locator('svg:visible g[data-hotspot]').first();
+    const part = await label.getAttribute('data-va-part');
+    const corresponding = hotspot.locator(`[data-va-note][data-va-part="${part}"] summary`);
+    if (await corresponding.evaluate(e => e.parentElement.open)) await corresponding.press('Enter');
+    await label.click();
+    assert.equal(await corresponding.evaluate(e => e.parentElement.open && document.activeElement === e), true);
+    const outline = hotspot.locator(`svg:visible .va-img-mark[data-va-part="${part}"] .va-img-outline`);
+    if (await outline.count()) {
+      assert.equal(await outline.evaluate(e => getComputedStyle(e).visibility), 'visible');
+      await corresponding.evaluate(e => e.blur());
+      await page.mouse.move(0,0);
+      assert.equal(await outline.evaluate(e => getComputedStyle(e).visibility), 'hidden');
+    }
     assert.equal(await page.locator('#hotspot-photo-introductory details[data-hotspot-note][open]').count(), 0);
     const before = page.locator('#before-after-advanced');
     const slider = before.getByRole('slider', { name: 'Image divider' });
-    await slider.focus();
+    await slider.press('End');
     assert.equal(await slider.evaluate(e => e.matches(':focus-visible')), true);
-    await page.keyboard.press('End');
     assert.equal(await slider.getAttribute('aria-valuetext'), '100% Before cutoff, 0% After cutoff');
     await page.keyboard.press('Home');
     assert.equal(await slider.getAttribute('aria-valuetext'), '0% Before cutoff, 100% After cutoff');

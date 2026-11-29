@@ -35,15 +35,17 @@ function attentionFigure(m,s) {
   const status = ts.length ? `Query: ${i+1} · ${ts[i].raw} · layer ${1+Math.floor(s.head/2)}, head ${1+s.head%2}` : 'No query';
   if (!ts.length) return [banner('No tokens to attend to','Enter a sentence in step 02'),status,[describe('No keys or query.')]];
   const count = ts.length, cell = 62, width = Math.max(420,count*cell+28), xx = j => (width-count*cell)/2+cell*(j+.5);
-  const maxSpan = Math.max(1,i), y = 123;
+  const maxSpan = Math.max(1,i), y = 147;
   const arc = (j,w) => {
-    const x = xx(j), q = xx(i), size = f(1.1+w*9), top = f(71-(i-j)*60/maxSpan);
-    const d = j === i ? `M${x-11} ${y}C${x-27} 74 ${x+27} 74 ${x+11} ${y}` : `M${q} ${y}Q${(x+q)/2} ${top} ${x} ${y}`;
+    const x = xx(j), q = xx(i), distance = i-j;
+    const size = f(1.2+w*5.5), top = f(116-distance*103/maxSpan);
+    const start = q-26+23*(distance-1)/maxSpan;
+    const d = j === i ? `M${x+24} ${y}C${x+24} 109 ${x+8} 109 ${x+8} ${y}` : `M${start} ${y}C${start} ${top} ${x} ${top} ${x} ${y}`;
     return `<path class="gx-att-arc" data-link="weights" d="${d}" pathLength="1" stroke-width="${size}"/><circle cx="${x}" cy="${y}" r="3" class="gx-att-end"/>`;
   };
-  const percent = weights.map((w,j) => text(xx(j),196,j > i ? 'Masked' : pct(w),'att-value','text-anchor="middle"')).join('');
-  const staticNames = ts.map((t,j) => text(xx(j),158,[...t.raw].length>7?[...t.raw].slice(0,6).join('')+'…':t.raw,'att-name','text-anchor="middle"')).join('');
-  const svg = `<svg class="gx-plot" viewBox="0 0 ${width} 209" aria-hidden="true">${line(9,128,width-9,128,'grid')}${weights.map((w,j) => j <= i ? arc(j,w) : '').join('')}${percent}${staticNames}</svg>`;
+  const percent = weights.map((w,j) => text(xx(j),224,j > i ? 'Masked' : pct(w),'att-value','text-anchor="middle"')).join('');
+  const staticNames = ts.map((t,j) => text(xx(j),180,[...t.raw].length>7?[...t.raw].slice(0,6).join('')+'…':t.raw,'att-name','text-anchor="middle"')).join('');
+  const svg = `<svg class="gx-plot" viewBox="0 0 ${width} 236" aria-hidden="true">${line(9,153,width-9,153,'grid')}${weights.map((w,j) => j <= i ? arc(j,w) : '').join('')}${percent}${staticNames}</svg>`;
   const qs = ts.map((t,j) => button(`<bdi>${e(t.raw)}</bdi>`,`query:${j}`,`aria-label="Token ${j+1}: ${e(t.raw)}" aria-pressed="${j===i}" ${j>i ? 'data-masked' : ''}`)).join('');
   return [banner('From query to keys','Thicker arc = more weight')+`<div class="gx-att-scroll" ${count>6?'tabindex="0" role="region" aria-label="Attention diagram; scroll across tokens"':''}><div class="gx-att-canvas" style="min-width:${count>6?count*51+10:0}px">${svg}<div class="gx-att-tokens" style="--count:${count};--share:${100*count*cell/width}%">${qs}</div></div></div>`,status,
     [describe(`${status}. Arcs run from the selected query to allowed keys. Later positions have no connection.`),values(['Key token','Weight'],ts.map((t,j) => [`${j+1} · ${t.raw}`,j>i?'Masked (0%)':pct(weights[j])]))]];
@@ -52,14 +54,15 @@ export const attentionStage = {
   ...base,hue:'violet',family:'Structure',glyph:'◆',params:['sentence','query','head'],targets:['weights'],
   render(m,s) {
     const [chart,status,alt] = attentionFigure(m,s);
-    return panel(`<label class="gx-field">Layer and head <select data-input="head">${m.decoder.heads.map((_,i) => `<option value="${i}" ${i===s.head?'selected':''}>Layer ${1+Math.floor(i/2)} · Head ${1+i%2}</option>`).join('')}</select></label>`,chart,status,alt,
+    return panel(`<div class="gx-control-label">Layer and head</div>${chips('Layer and head', m.decoder.heads.map((_,i) => button(`Layer ${1+Math.floor(i/2)} · Head ${1+i%2}`, `head:${i}`, `aria-pressed="${i===s.head}"`)).join(''))}`,chart,status,alt,
       `<div class="gx-keys">${link('weights','◆ Attention arcs')}<span>No arc to later tokens</span></div>`);
   },
   mount(root,m,ctx) {
     return wire(root,ctx,() => {
       const [chart,status,alt] = attentionFigure(m,ctx.state);
-      update(root,'chart',chart);readout(root,'status',status);update(root,'alt',alt);sync(root,'head',ctx.state.head);
-    },{actions:{query:i => ctx.set({query:+i})},change:{head:v => ctx.set({head:+v})}});
+      update(root,'chart',chart);readout(root,'status',status);update(root,'alt',alt);
+      root.querySelectorAll('[data-action^="head:"]').forEach((b,i)=>b.setAttribute('aria-pressed', String(i===ctx.state.head)));
+    },{actions:{query:i => ctx.set({query:+i}),head:i => ctx.set({head:+i})}});
   },
 };
 const contextSentence = s => [s.sentence.trim(),...s.trail.map(t => t.word)].filter(Boolean).join(' ');

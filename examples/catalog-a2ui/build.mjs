@@ -107,12 +107,11 @@ const html = `<!doctype html>
       <div data-slot="${e.kind}" class="slot"></div><details class="writer-prompt"><summary>Writer prompt</summary><p>${escape(example.writerPrompt)}</p></details></section>`;
     }).join('')}</div>
   </section>
-  <aside class="inspector" aria-labelledby="messages-title">
+  <aside class="inspector va-controls" data-va-hue="blue" aria-labelledby="messages-title">
     <p class="eyebrow">On the wire / A2UI ${catalog.a2ui.protocol}</p>
     <h2 id="messages-title">Slot messages</h2>
     <p>Choose a slot to inspect its host-authored messages. Close a slot to see its deletion message, or reopen it to replay the visual.</p>
-    <label for="inspect-slot">Inspect slot</label>
-    <select id="inspect-slot">${Array.from(slots.keys(), id => `<option value="${id}">${escape(slotTitles.get(id))}</option>`).join('')}</select>
+    <details class="va-picker" id="inspect-slot"><summary>Inspect slot: <span></span></summary><div role="group" aria-label="Available slots">${Array.from(slots.keys(), id => `<button type="button" data-inspect="${id}" aria-pressed="false">${escape(slotTitles.get(id))}</button>`).join('')}</div></details>
     <button id="toggle-slot" type="button">Close selected slot</button>
     <pre id="wire" tabindex="0" aria-label="A2UI JSON"></pre>
   </aside>

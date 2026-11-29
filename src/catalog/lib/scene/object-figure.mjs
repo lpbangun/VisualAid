@@ -20,6 +20,8 @@ function poster(spec) {
   return `<svg class="sp-static" viewBox="0 0 ${w} ${h}" aria-hidden="true">${paint}<path class="va3-arrow-halo" d="${bars}"/><path class="va3-direction" d="${bars}"/>${tags}</svg>`;
 }
 
+import { tickStrip } from '../presentation.mjs';
+
 export function renderObject(spec,{tokens}) {
   const palette={...tokens.ink,...tokens.surfaces};
   const glyphs={};
@@ -28,8 +30,8 @@ export function renderObject(spec,{tokens}) {
     glyphs[h.id]=h.glyph;
   }
   const {solids,states,assembly}=spec, esc=escape;
-  const statesHTML=!states.length ? '' : `<div class="va3-states"><div role="group" aria-label="Operating state" class="va3-switch" hidden>${states.map((s,i)=>`<button type="button" data-va3-state aria-pressed="${i===0}">${esc(s.label)}</button>`).join('')}</div><p data-sp-state-note aria-live="polite">${esc(states[0].note)}</p><p class="va3-sr" data-va3-status aria-live="polite">${esc(states[0].summary)}</p></div>`;
-  const options=solids.map((p,i)=>`<option value="${i}">${solids.length>8 ? `${i+1}. ` : ''}${esc(p.label)}</option>`).join('');
+  const statesHTML=!states.length ? '' : `<div class="va3-states"><div role="group" aria-label="Operating state" class="va3-switch va-segmented" hidden>${states.map((s,i)=>`<button type="button" data-va3-state aria-pressed="${i===0}">${esc(s.label)}</button>`).join('')}</div><p data-sp-state-note aria-live="polite">${esc(states[0].note)}</p><p class="va3-sr" data-va3-status aria-live="polite">${esc(states[0].summary)}</p></div>`;
+  const options=solids.map((p,i)=>`<button type="button" data-part-choice="${i}" aria-pressed="false">${solids.length>8 ? `${i+1}. ` : ''}${esc(p.label)}</button>`).join('');
   const primary=assembly ? '' : `${poster(spec)}`;
   const staticParts=assembly ? '' : `<div data-va3-static><ul>${solids.map((p,i)=>`<li>${solids.length>8 ? `${i+1}. ` : ''}<strong>${esc(p.label)}</strong> — ${esc(p.description)}</li>`).join('')}</ul></div>`;
   return `<div class="va3"${assembly?' hidden':''} data-palette="${esc(JSON.stringify(palette))}" data-glyphs="${esc(JSON.stringify(glyphs))}">
@@ -37,8 +39,8 @@ export function renderObject(spec,{tokens}) {
     <div class="sp-stage">${primary}</div>
     <div class="va3-tools" data-va3-controls hidden>
       <div class="va3-toolbar"><button type="button" data-va3-reset>Reset view</button>${states.length ? '<button type="button" data-va3-pause aria-pressed="false">Pause motion</button>' : ''}
-        ${assembly ? '<label class="va3-range">Separate parts <input type="range" min="0" max="100" value="76" aria-valuetext="76% separated" data-va3-slider></label>' : ''}
-        <label class="va3-select">Part <select data-va3-parts><option value="">All parts</option>${options}</select></label></div>
+        <details class="va-picker" data-va3-parts><summary>Part: <span data-part-current>All parts</span></summary><div role="group" aria-label="Choose a part"><button type="button" data-part-choice="" aria-pressed="true">All parts</button>${options}</div></details></div>
+      ${assembly ? `<label class="va-slider va3-range"><span>Separate parts <output>76%</output></span><input type="range" min="0" max="100" value="76" aria-label="Separate parts" aria-valuetext="76% separated" data-va3-slider>${tickStrip(['0%', '50%', '100%'])}</label>` : ''}
       ${states.length ? '<p class="va3-legend" data-va3-motion-note></p>' : ''}
       <p class="va3-detail" data-sp-detail aria-live="polite">Select a label to isolate its part.</p>
       <p class="va3-help">Drag or use arrows to rotate · Shift + drag / arrows to pan · Scroll, pinch or + / − to zoom</p>
@@ -80,18 +82,11 @@ ${s} .va3-symbol.va3-teal { color:var(--va-teal-ink); }
 ${s} .va3-symbol.va3-red { color:var(--va-red-ink); }
 ${s} .va3-states { margin-block-end:.6rem; }
 ${s} .va3-switch, ${s} .va3-toolbar { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; }
-${s} .va3-switch button { min-height:34px; padding:.25rem .8rem; border-radius:.32rem; background:var(--va-paper); overflow-wrap:anywhere; }
-${s} .va3-switch button[aria-pressed="true"] { background:var(--va-ink-2); border-color:var(--va-ink-2); color:var(--va-paper); text-decoration:underline; text-underline-offset:.17em; }
 ${s} .va3-states p { margin:.45rem 0 0; color:var(--va-ink-2); }
 ${s} .va3-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 ${s} .va3-tools { margin-block-start:.7rem; }
-${s} .va3-toolbar button, ${s} .va3-toolbar select { font:inherit; font-weight:600; color:var(--va-ink); background:var(--va-paper); border:1px solid var(--va-rule); border-radius:.3rem; padding:.3rem .5rem; min-height:32px; }
-${s} .va3-toolbar button:hover { border-color:var(--va-ink); }
-${s} .va3-select { margin-inline-start:auto; display:flex; gap:.4rem; align-items:center; }
-${s} .va3-toolbar select { max-width:min(42cqw,230px); }
-${s} .va3-range { display:flex; align-items:center; gap:.4rem; flex:1 1 220px; }
-${s} .va3-range input { flex:1 1 7rem; min-width:0; max-width:16rem; min-height:28px; accent-color:var(--va-ink-2); }
-${s} .va3-range input:focus-visible, ${s} .va3-toolbar select:focus-visible { outline:2px solid var(--va-ink); outline-offset:2px; }
+${s} .va3-toolbar { align-items:start; }
+${s} .va3-range { max-inline-size:24rem; margin-block-start:.6rem; }
 ${s} .va3-detail { margin:.55rem 0 0; padding:.55rem .65rem; border-inline-start:3px solid var(--va-rule); background:var(--va-paper-2); min-height:1.3em; }
 ${s} .va3-help { margin:.45rem 0 0; color:var(--va-ink-3); font-size:.76rem; }
 ${s} .va3-legend { font-size:.79rem; color:var(--va-ink-3); margin:.38rem 0 0; }

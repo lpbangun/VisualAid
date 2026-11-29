@@ -32,7 +32,7 @@ export function createMountRuntime({ entries, capabilities = [], computeLive, re
     if (!caps.has('render.interact') || !root || !canUse(entry)) return undefined;
     if (entry.requires.includes('compute.live') && !computeLive) return undefined;
     if (!entry.module.mount) return undefined;
-    const runtime = { mountKind, recompile };
+    const runtime = { mountKind, recompile, reducedMotion: reducedMotion === true };
     if (kind === 'parameter-probe') {
       // The parameter control passes the exact child spec from its compiled
       // grid. Only replay the corresponding sealed recipe, never a new field.

@@ -13,6 +13,20 @@ export function segmentHitsBox(segment, {x,y,w,h}) {
   return segment.some(([a,b])=>within(x,x+w,a) && within(y,y+h,b)) || p.some((a,i)=>segmentsIntersect(segment,[a,p[(i+1)%4]]));
 }
 
+// The closest boundary point to an outside label is visible from that label:
+// entering the region earlier would imply a closer boundary point.
+export function nearestEdge(point, polygon) {
+  let best, distance = Infinity;
+  for (const [i, a] of polygon.entries()) {
+    const b = polygon[(i + 1) % polygon.length], dx = b[0] - a[0], dy = b[1] - a[1];
+    const t = clamp(((point[0] - a[0]) * dx + (point[1] - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+    const hit = [a[0] + t * dx, a[1] + t * dy];
+    const d = Math.hypot(hit[0] - point[0], hit[1] - point[1]);
+    if (d < distance) [best, distance] = [hit, d];
+  }
+  return best;
+}
+
 // The label is set in 14px system UI. These conservative per-character widths
 // leave room for typical proportional glyphs and both directions of text.
 const measure = text => Array.from(text).reduce((w,c) => w + (/^[ilI1.,'’: ]$/.test(c) ? 5 : /^[MW@%]$/.test(c) ? 14 : /^[A-Z]$/.test(c) ? 11 : /^[a-z0-9-]$/.test(c) ? 9 : 14),0);
@@ -50,7 +64,10 @@ export function gutterLayout(marks, width, ratio, heightLimit = Infinity, widthL
   const split = Array.from({length:marks.length},()=>[]);
   const sides = ['left','right','top','bottom'];
   for (const [i,m] of marks.entries()) {
-    const [u,v] = m.at, anchor = [lerp(x0,x1,u), lerp(y0,y1,v)];
+    const pixel = ([u,v]) => [lerp(x0,x1,u), lerp(y0,y1,v)];
+    const anchor = pixel(m.at), g = m.geometry;
+    const polygon = g?.type === 'polygon' ? g.points.map(pixel) : g?.type === 'box' ?
+      [[g.x,g.y],[g.x+g.width,g.y],[g.x+g.width,g.y+g.height],[g.x,g.y+g.height]].map(pixel) : null;
     for (const edge of sides) {
       const vertical = edge === 'left' || edge === 'right', start = edge === 'left' || edge === 'top';
       if (vertical && !side) continue;
@@ -69,7 +86,8 @@ export function gutterLayout(marks, width, ratio, heightLimit = Infinity, widthL
         const box = {x,y,w:bw,h:bh};
         const end = vertical ? [start ? x+bw+4 : x-4,pos] : [pos,start ? y+bh+4 : y-4];
         const penalty = vertical && shallow ? 8 : 0;
-        split[i].push({...m,edge,box,lines,projected,pos,index:i,segment:[anchor,end],cost:Math.hypot(anchor[0]-end[0],anchor[1]-end[1])+penalty});
+        const startAt = polygon ? nearestEdge(end, polygon) : anchor;
+        split[i].push({...m,edge,box,lines,projected,pos,index:i,segment:[startAt,end],cost:Math.hypot(startAt[0]-end[0],startAt[1]-end[1])+penalty});
       }
     }
     split[i].sort((a,b)=>a.cost-b.cost);

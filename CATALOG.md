@@ -206,7 +206,7 @@ Images come from three lanes. The lane is always visible to the learner.
 
 Rules for sourced photos:
 
-- The search adapter returns bytes, creator, licence, source URL and a content hash. VisualAid keeps the existing licence allowlist and refuses anything outside it.
+- The search adapter returns bytes, creator, licence, source URL and a content hash. The catalog admits `PD-USGov-NASA`, `Public-Domain`, `CC0-1.0`, and CC BY / CC BY-SA versions 2.0, 2.5, 3.0 and 4.0. It refuses NC, ND and anything outside this list. New entries require the canonical licence URL; legacy NASA, CC0 and CC BY 4.0 attestations remain compatible. The v2 source lane is unchanged.
 - Bytes are fetched by the host, checked and stored. The learner's browser never loads a third-party URL.
 - Attribution is rendered by the component and cannot be omitted.
 - Search once. When no candidate can be admitted, or the candidate fails its evaluation, use the generated-illustration fallback if its capabilities are available.
@@ -221,7 +221,7 @@ Rules for generated images:
 
 ### Image evaluator
 
-Every generated image, and every photo returned by `image.search`, passes a small automatic evaluator before a learner sees it. The evaluator is the `image.evaluate` capability: deterministic checks in VisualAid plus one call to a vision model supplied by the host.
+Every generated image, and every photo returned by `image.search`, passes a small automatic evaluator before a learner sees it. The evaluator is the `image.evaluate` capability: deterministic checks in VisualAid plus a vision-model subject check supplied by the host. For annotated acquisitions, a host can also supply `verifyOverlay` to judge the composited raster and the renderer's marks.
 
 | Check | How | Applies to |
 |---|---|---|
@@ -236,6 +236,7 @@ Every generated image, and every photo returned by `image.search`, passes a smal
 - The evaluator returns pass or fail with a one-line reason per check. The verdict is stored with the image hash.
 - Only the generated lane can retry: on failure regenerate once with the failed checks added to the prompt. If the retry fails, use the schematic fallback. A sourced failure never triggers a second search.
 - Annotation positions come from the evaluator's located parts, never from the image generator. A part that cannot be located drops that annotation; if fewer than half remain, the image fails.
+- The optional overlay judge checks each named mark against the actual composite. It can propose a corrected location once. If any mark moves, a second overlay pass rechecks all retained marks, with no further corrections. Failed marks are dropped and the same half-retained threshold applies. The review composite shows outlines; reader figures reveal them only on label hover or focus. Readers can always see the labels and leaders, which terminate at the nearest region edge.
 - The evaluator judges whether an image is fit to show. It does not make the image evidence.
 
 Annotation (`annotated-photo`, `hotspot-photo`, `annotated-illustration`) extends today's point pins with three marks: an outlined region (polygon or box in image fractions), a callout (a label joined to a point or region by a leader line), and a hotspot (a region that opens a short note). Each annotation binds to an entity, appears in the numbered text key, and is limited to twelve per image.
@@ -350,6 +351,14 @@ Use `drawing.mjs` for `linearScale`, `zeroDomain`, `axis`, `directLabels`, `lege
 
 Run `node --test tests/catalog/*.test.mjs` (also run your family's tests) and `node scripts/catalog-check.mjs`. The shared conformance test covers schema validity, deterministic compilation/rendering, nonempty text alternatives, token use and the first declared fallback from the same example. Use `compileFallback(brief, proposal, options)` to force that first edge in tests, even for static kinds. Coordinate dependencies with the target builder if its entrypoint or compatible fields are not present yet; a words result does not count as a passing conformance check for a named target. Generate the standalone page with `node examples/catalog-atlas/build.mjs`, then open `examples/catalog-atlas/index.html` offline.
 
+## Scene vocabularies
+
+The model and system schema accepts named primitives (`box`, `cylinder`, `extrusion`, `sphere`, `cone`, `bevelled-block`), built-in parts (`tank`, `pump`, `valve`, `pipe-run`, `wire`, `motor`, `gear`, `shaft`, `piston`, `coil`, `board`, `chip`, `battery`, `lens`, `cell`, `membrane`, `breaker`, `terminal`, `socket`, `leaf-tissue`, `palisade`), and the profiled forms `lathe` (`ring`, `cup`, `spool`, `flange`) and `extrude` (`chamfer`, `bracket`, `hex`, `plate`). Shapes bind to lesson entities. Conduit routes choose `pipe` or `wire` and bind a relation. No mesh, markup or executable state is authored.
+
+Schematic symbol profiles cover convex and concave lenses, mirror, prism, tube, light ray, eye, sensor, tank, pipe, valve, wire, cell, lamp, resistor, building, road, river, tree and contour. Network schematics have a separate terminal-aware vocabulary: cell, resistor, lamp, switch, fuse, breaker, earth and junction.
+
+Exploded view remains a capability-free axial diagram. With `render.interact` it can optionally mount the assembly navigator and separation slider; this enhancement does not require `render.webgl`. The static diagram and notes are complete without it. Host reduced-motion settings suppress movement effects in scene mounts without removing manual controls.
+
 ## Guided explainers
 
 `@visualaid/core/catalog/explainer` composes two to nine source-bound steps under one v2 brief. Call `createExplainerHost(brief, options).discover()` for the closed proposal schema, existing kinds, and trusted stage IDs. A proposal contains `version`, `task`, `steps`, shared `parameters`, and `models` (a map from required model roles to checked claim IDs). Each step supplies an ID, title and prompt claim IDs, a list of prose claim IDs, and `{ claim, target }` links. A linked term must occur literally once in that step’s prose. Each step chooses **one** of `{ kind, caption, fields }` (compiled through `createCatalogHost`) and `{ stage, parameters }` (a trusted built-in stage with known data, controls and addressable parts). Writers never provide formulas, executable hooks, markup, or A2UI. Model claims are bounded JSON literals for trusted, fixed algorithms; normal source checking applies. The composition must satisfy the brief’s keep obligations across its steps.
@@ -404,5 +413,5 @@ Planned notebooks, eight visuals each, at an introductory and an advanced level:
 
 ## Open decisions
 
-- **3D library and expression evaluator.** Not chosen. Both must be vendored and work offline.
+- **3D renderer and expression evaluator.** The current implementations are local closed-geometry and closed-expression renderers; no network dependency is needed.
 - **Dark theme.** Out of scope until the host product has one.

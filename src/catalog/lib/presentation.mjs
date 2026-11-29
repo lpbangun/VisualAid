@@ -1,3 +1,11 @@
+import { escape } from '../drawing.mjs';
+
+export function segments(label, options) {
+  return `<div class="va-segmented" role="group" aria-label="${escape(label)}">${options.map(([value, text], i) => `<label class="va-option"><input type="radio" name="choice" value="${escape(value)}"${i === 0 ? ' checked' : ''}><span>${escape(text)}</span></label>`).join('')}</div>`;
+}
+
+export const tickStrip = labels => `<span class="va-ticks" aria-hidden="true">${labels.map(value => `<span>${escape(value)}</span>`).join('')}</span>`;
+
 // Catalog families share neutral readouts and the frame's sizes. Figures may
 // position their targets differently, but details should never obscure marks.
 export const keyRadius = '.2rem';

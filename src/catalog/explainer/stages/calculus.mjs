@@ -106,15 +106,20 @@ function contourFigure(m, s, stepping) {
   const grid = [-3, -2, -1, 0, 1, 2, 3].map(v => line(...p(v, -2.7), ...p(v, 2.7), v ? 'grid' : 'axis') +
     text(p(v, 0)[0], 257, v, 'tick', 'text-anchor="middle"')).join('') +
     [-2, -1, 0, 1, 2].map(v => line(...p(-3.7, v), ...p(3.7, v), v ? 'grid' : 'axis') + text(52, p(0, v)[1] + 5, v, 'tick', 'text-anchor="end"')).join('');
+  const radii = h => [Math.sqrt(h / m.a), Math.sqrt(h / m.b)];
   const rings = [...levels].reverse().map(h => {
-    const rx = Math.sqrt(h / m.a), ry = Math.sqrt(h / m.b);
-    return path(samples(80, t => p(rx * Math.cos(t * 2 * Math.PI), ry * Math.sin(t * 2 * Math.PI))), `ring ring-${h===4?'outer':h===.25?'inner':'middle'}`, true) +
-      text(...p(-rx * .87, ry * Math.sqrt(1 - .87 ** 2) - .06), h, 'ring-label', 'text-anchor="middle"');
+    const [rx, ry] = radii(h);
+    return path(samples(80, t => p(rx * Math.cos(t * 2 * Math.PI), ry * Math.sin(t * 2 * Math.PI))), `ring ring-${h===4?'outer':h===.25?'inner':'middle'}`, true);
+  }).join('');
+  const labels = levels.map((h, i) => {
+    const [rx, ry] = radii(h), angle = [2.9, 3.9, 2.5, 3.45][i];
+    const [u,v] = p(rx * Math.cos(angle), ry * Math.sin(angle));
+    return text(u,v+5,h,'ring-label','text-anchor="middle"');
   }).join('');
   const factor = Math.min(.85, n / 2) / (n || 1);
   const route = stepping ? part('path', path(trail.map(xy => p(...xy)), 'route') + trail.slice(0, -1).map(xy => circle(...p(...xy), 4, 'waypoint')).join('') + circle(...p(x, y), 6, 'point')) :
     part('contours', arrow(...p(x, y), ...p(x + grad[0] * factor, y + grad[1] * factor), 'gradient-arrow') + circle(...p(x, y), 6, 'point'));
-  const chart = plot(grid + part('contours', rings) + route + text(17,23,stepping?'On the contour map':'Height looking down','gx-direct') + text(366, 138, 'x') + text(216, 24, 'y'), 270);
+  const chart = plot(grid + part('contours', rings + labels) + route + text(17,23,stepping?'On the contour map':'Height looking down','gx-direct') + text(366, 138, 'x') + text(216, 24, 'y'), 270);
   let status = `At ${coords(xy)} · height ${fmt(z, 4)}`;
   if (stepping) status = `Step ${trail.length - 1} · ${coords(xy)} · height ${fmt(z, 4)}`;
   const candidate = descend(m, xy, s.rate), blocked = candidate.some((v, i) => Math.abs(v) > (i ? 2.65 : 3.65));

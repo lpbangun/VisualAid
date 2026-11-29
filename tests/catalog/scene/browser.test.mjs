@@ -31,14 +31,9 @@ test('all scene specimens fit at 680 and 320, with keyboard keys and forced-colo
           assert.ok(await figure.locator('.ev-copy > bdi').first().isVisible());
           assert.equal(await figure.locator('.ev-copy').count(), await figure.locator('.ev-terminal').count());
         } else {
-          const part = figure.locator('.scene-key summary, .s2-notes summary').first();
+          const part = figure.locator('.scene-plate-key li:visible').first();
           assert.ok(await part.evaluate(e => e.getBoundingClientRect().width >= 24 && e.getBoundingClientRect().height >= 24));
-          await part.focus();
-          assert.equal(await part.evaluate(e => getComputedStyle(e).outlineWidth), '2px');
-          await page.keyboard.press('Enter');
-          assert.equal(await part.evaluate(e => e.parentElement.open), true);
-          await page.keyboard.press('Space');
-          assert.equal(await part.evaluate(e => e.parentElement.open), false);
+          assert.ok(await part.textContent());
         }
         await figure.locator('.va-alt summary').focus();
         await page.keyboard.press('Enter');
@@ -53,7 +48,7 @@ test('all scene specimens fit at 680 and 320, with keyboard keys and forced-colo
       const terminal = f.locator('.ev-terminal').first();
       if (await terminal.count()) assert.ok(await terminal.evaluate(e => getComputedStyle(e).fill === getComputedStyle(e).color));
       else {
-        const mark = f.locator('.scene-badge-edge, .s2-edge, .cut-bracket, .scene-bound').first();
+        const mark = f.locator('.pa-scene-leader:visible, .scene-edge:visible').first();
         assert.ok(await mark.evaluate(e => getComputedStyle(e).stroke !== getComputedStyle(e).fill));
       }
     }

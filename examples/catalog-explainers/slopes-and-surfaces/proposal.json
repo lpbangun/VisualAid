@@ -17,14 +17,13 @@
       "id": "route",
       "title": "route-title",
       "prose": [
-        "route-p1",
-        "route-p2"
+        "route-p1"
       ],
       "prompt": "route-prompt",
       "links": [
         {
           "claim": "route-term1",
-          "target": "figure"
+          "target": "phase-2"
         }
       ],
       "kind": "flow",
@@ -45,8 +44,7 @@
       "id": "local",
       "title": "local-title",
       "prose": [
-        "local-p1",
-        "local-p2"
+        "local-p1"
       ],
       "prompt": "local-prompt",
       "links": [
@@ -64,8 +62,7 @@
       "id": "limit",
       "title": "limit-title",
       "prose": [
-        "limit-p1",
-        "limit-p2"
+        "limit-p1"
       ],
       "prompt": "limit-prompt",
       "links": [
@@ -84,8 +81,7 @@
       "id": "bowl",
       "title": "bowl-title",
       "prose": [
-        "bowl-p1",
-        "bowl-p2"
+        "bowl-p1"
       ],
       "prompt": "bowl-prompt",
       "links": [
@@ -105,8 +101,7 @@
       "id": "map",
       "title": "map-title",
       "prose": [
-        "map-p1",
-        "map-p2"
+        "map-p1"
       ],
       "prompt": "map-prompt",
       "links": [
@@ -125,8 +120,7 @@
       "id": "descent",
       "title": "descent-title",
       "prose": [
-        "descent-p1",
-        "descent-p2"
+        "descent-p1"
       ],
       "prompt": "descent-prompt",
       "links": [
@@ -141,6 +135,28 @@
         "y",
         "rate",
         "walk"
+      ]
+    },
+    {
+      "id": "sync",
+      "title": "sync-title",
+      "prose": [
+        "sync-p1"
+      ],
+      "prompt": "sync-prompt",
+      "links": [
+        {
+          "claim": "sync-term1",
+          "target": "path"
+        }
+      ],
+      "stage": "twin-descent",
+      "parameters": [
+        "x",
+        "y",
+        "rate",
+        "walk",
+        "orbit"
       ]
     }
   ]

@@ -4,7 +4,8 @@
   "parameters": [
     "temperature",
     "concentration",
-    "catalyst"
+    "catalyst",
+    "time"
   ],
   "models": {
     "kinetics": "model-kinetics"
@@ -14,8 +15,7 @@
       "id": "route",
       "title": "route-title",
       "prose": [
-        "route-p1",
-        "route-p2"
+        "route-p1"
       ],
       "prompt": "route-prompt",
       "links": [
@@ -42,8 +42,7 @@
       "id": "motion",
       "title": "motion-title",
       "prose": [
-        "motion-p1",
-        "motion-p2"
+        "motion-p1"
       ],
       "prompt": "motion-prompt",
       "links": [
@@ -55,15 +54,15 @@
       "stage": "particles",
       "parameters": [
         "temperature",
-        "concentration"
+        "concentration",
+        "catalyst"
       ]
     },
     {
       "id": "contacts",
       "title": "contacts-title",
       "prose": [
-        "contacts-p1",
-        "contacts-p2"
+        "contacts-p1"
       ],
       "prompt": "contacts-prompt",
       "links": [
@@ -75,15 +74,15 @@
       "stage": "collisions",
       "parameters": [
         "temperature",
-        "concentration"
+        "concentration",
+        "catalyst"
       ]
     },
     {
       "id": "energy",
       "title": "energy-title",
       "prose": [
-        "energy-p1",
-        "energy-p2"
+        "energy-p1"
       ],
       "prompt": "energy-prompt",
       "links": [
@@ -94,15 +93,15 @@
       ],
       "stage": "barrier",
       "parameters": [
-        "catalyst"
+        "catalyst",
+        "temperature"
       ]
     },
     {
       "id": "time",
       "title": "time-title",
       "prose": [
-        "time-p1",
-        "time-p2"
+        "time-p1"
       ],
       "prompt": "time-prompt",
       "links": [
@@ -115,15 +114,15 @@
       "parameters": [
         "temperature",
         "concentration",
-        "catalyst"
+        "catalyst",
+        "time"
       ]
     },
     {
       "id": "compare",
       "title": "compare-title",
       "prose": [
-        "compare-p1",
-        "compare-p2"
+        "compare-p1"
       ],
       "prompt": "compare-prompt",
       "links": [
@@ -133,6 +132,27 @@
         }
       ],
       "stage": "rate-compare",
+      "parameters": [
+        "temperature",
+        "concentration",
+        "catalyst",
+        "time"
+      ]
+    },
+    {
+      "id": "trial",
+      "title": "trial-title",
+      "prose": [
+        "trial-p1"
+      ],
+      "prompt": "trial-prompt",
+      "links": [
+        {
+          "claim": "trial-term1",
+          "target": "products"
+        }
+      ],
+      "stage": "trial",
       "parameters": [
         "temperature",
         "concentration",

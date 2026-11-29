@@ -16,27 +16,21 @@
             {
               "id": "root",
               "component": "VaGuidedExplainer",
-              "revision": "d235815470db99da2c61849a894a84bc422b853d421875c001c348b5f1bbdf80",
+              "revision": "469aa55082fb23633397c634cb7320f55be4ee75e89293969cb53ebfb0a195fe",
               "spec": {
                 "caption": "How a language model reads",
                 "data": {
                   "id": "how-a-language-model-reads",
                   "title": "How a language model reads",
-                  "objective": "Follow one sentence from the pieces a model can read to the next token it can generate.",
+                  "objective": "Follow one sentence from its first piece of text to the next word the model draws.",
                   "steps": [
                     {
                       "id": "route",
-                      "title": "From a sentence to a guess",
-                      "prompt": "Start with “the cat sat under the oak.” Which two words would you expect to land near each other?",
+                      "title": "What comes next?",
+                      "prompt": "Think of two ways the sentence could continue. Follow the same sentence through the three boxes.",
                       "prose": [
                         {
-                          "text": "A language model does not begin with a sentence as a single object. It has to split the text into pieces, give them numbers, and use earlier pieces to form a distribution for the next one.",
-                          "sources": [
-                            "lesson"
-                          ]
-                        },
-                        {
-                          "text": "The figures use a tiny deterministic decoder, not a trained model. Keep a sentence in mind and follow it through every panel.",
+                          "text": "Say “the cat sat…” aloud. You probably have a few ideas for the next word. Our tiny model makes a guess too: it will split the sentence, look back, and draw one word from several possibilities.",
                           "sources": [
                             "lesson"
                           ]
@@ -45,9 +39,9 @@
                       "links": [
                         {
                           "target": "phase-1",
-                          "term": "split the text",
+                          "term": "split the sentence",
                           "row": 0,
-                          "start": 78
+                          "start": 117
                         }
                       ],
                       "kind": "flow",
@@ -55,15 +49,15 @@
                         {
                           "type": "list",
                           "items": [
-                            "Split the text — Assign an ID to every piece. Look up each word ID.",
-                            "Read the context — Compare vectors and weight earlier keys. Use the context to score candidates.",
-                            "Draw the next token — Choose from a filtered distribution."
+                            "Split the sentence — Each piece gets a number. Use each number to find a word on the map.",
+                            "Look back — Attention links a word to earlier pieces. Use those links to weigh possible next words.",
+                            "Draw one word — Add it to the sentence, then start again."
                           ],
                           "ordered": true
                         }
                       ],
-                      "caption": "The route through the lesson",
-                      "revision": "2fdf62d3102fdfcd738e56cabb8e3f654e8229a7b34db1355bcde380b45aa3a3",
+                      "caption": "From a sentence to one new word",
+                      "revision": "d9ac8857dbb96961888307984bac8f24dedec6f4a74c9c2d88e9dde8aa741882",
                       "parts": [
                         "phase-1",
                         "phase-2",
@@ -73,16 +67,10 @@
                     {
                       "id": "pieces",
                       "title": "Find the token boundaries",
-                      "prompt": "Type a capital letter, a space and an unfamiliar word. Which changes the pieces and which changes the ID?",
+                      "prompt": "Try “the dog ran!” Watch what happens to “ran” and the exclamation mark.",
                       "prose": [
                         {
-                          "text": "The token pieces here are runs of letters or digits, runs of whitespace, or single symbols. Words in the vocabulary get their own IDs; unknown words and symbols share ID 0. The ␣ mark makes otherwise invisible spaces visible.",
-                          "sources": [
-                            "lesson"
-                          ]
-                        },
-                        {
-                          "text": "Real tokenizers often use subword pieces. Here spaces have their own ID, and the later stages ignore them to keep the context readable.",
+                          "text": "A model cuts the sentence into token pieces before numbering them. Look for “the” twice: both copies get the same number. Spaces have their own number here. A real tokenizer can also split a word into smaller parts.",
                           "sources": [
                             "lesson"
                           ]
@@ -93,24 +81,18 @@
                           "target": "pieces",
                           "term": "token pieces",
                           "row": 0,
-                          "start": 4
+                          "start": 31
                         }
                       ],
                       "stage": "tokens"
                     },
                     {
                       "id": "vectors",
-                      "title": "Put each word on a map",
-                      "prompt": "Choose “cat,” then “oak.” Notice how the nearest words change while the map stays still.",
+                      "title": "Find a word’s neighbours",
+                      "prompt": "Find “fern”, then drag the ring toward the animals. Watch the three nearest words and their distances change.",
                       "prose": [
                         {
-                          "text": "A vector is a list of coordinates. Our word IDs look up two coordinates exactly; the three nearest words are found by Euclidean distance. The links measure distance, not grammar.",
-                          "sources": [
-                            "lesson"
-                          ]
-                        },
-                        {
-                          "text": "This map is hand-built. A trained model learns many more coordinates, and proximity is not a dictionary definition.",
+                          "text": "On this 36-word map, “cat” sits near other animals. A word is a dot with two coordinates, and shorter links mean closer neighbours. We arranged these groups by hand; real models learn more than two coordinates.",
                           "sources": [
                             "lesson"
                           ]
@@ -119,9 +101,9 @@
                       "links": [
                         {
                           "target": "neighbors",
-                          "term": "three nearest words",
+                          "term": "shorter links",
                           "row": 0,
-                          "start": 85
+                          "start": 94
                         }
                       ],
                       "stage": "embedding"
@@ -129,16 +111,10 @@
                     {
                       "id": "context",
                       "title": "Aim attention at a token",
-                      "prompt": "Choose the first token, then the last. Compare Layer 1 / Head 1 with Layer 2 / Head 2.",
+                      "prompt": "Pick the first word, then the last. Switch from Layer 1 / Head 1 to Layer 2 / Head 2. Which arcs get thicker?",
                       "prose": [
                         {
-                          "text": "Pick a query. The attention weights distribute one unit of weight across that token and the tokens to its left. Later keys are masked. Each of the four toy heads changes the balance between vector similarity and distance in the sentence.",
-                          "sources": [
-                            "lesson"
-                          ]
-                        },
-                        {
-                          "text": "For readability the toy has two heads per layer, all using the same input vectors. This isolates weighting; it does not model the full layer-to-layer update of a trained transformer.",
+                          "text": "Tap a word and watch the arcs bend back to earlier words. A thick arc means more attention. Words to the right get no arc: when predicting text, the model can’t look ahead. Each head is a different way of spreading the same amount of attention.",
                           "sources": [
                             "lesson"
                           ]
@@ -147,26 +123,20 @@
                       "links": [
                         {
                           "target": "weights",
-                          "term": "attention weights",
+                          "term": "thick arc",
                           "row": 0,
-                          "start": 18
+                          "start": 60
                         }
                       ],
                       "stage": "attention"
                     },
                     {
                       "id": "odds",
-                      "title": "Reshape the next-token odds",
-                      "prompt": "Set k to 2 and move temperature from low to high. Do the dropped words come back?",
+                      "title": "Change the next-word odds",
+                      "prompt": "Set top-k to 2. Can you bring the excluded choices back just by raising temperature?",
                       "prose": [
                         {
-                          "text": "The decoder averages the last query’s four weighted context vectors. Candidate scores are biases plus scaled dot products with that context; the retained scores become probabilities through softmax.",
-                          "sources": [
-                            "lesson"
-                          ]
-                        },
-                        {
-                          "text": "The top-k cutoff drops all but the k highest scores. Temperature changes how sharply the surviving odds favor the leaders without changing their rank.",
+                          "text": "The model scores possible next words. Raise the temperature and watch the longest bars lose some of their lead. Top-k draws a harder line: if you keep two, all but the two highest scores are out.",
                           "sources": [
                             "lesson"
                           ]
@@ -175,32 +145,26 @@
                       "links": [
                         {
                           "target": "probability",
-                          "term": "probabilities",
+                          "term": "longest bars",
                           "row": 0,
-                          "start": 168
+                          "start": 74
                         },
                         {
                           "target": "cutoff",
-                          "term": "top-k cutoff",
-                          "row": 1,
-                          "start": 4
+                          "term": "Top-k",
+                          "row": 0,
+                          "start": 112
                         }
                       ],
                       "stage": "probabilities"
                     },
                     {
                       "id": "continue",
-                      "title": "Draw, append, repeat",
-                      "prompt": "Draw three tokens. Reset, set k to 1 in the previous panel, then draw again. What changes?",
+                      "title": "Draw one word at a time",
+                      "prompt": "Draw three words. Compare the bars and the star on each draw. Reset to see whether the same settings replay the same words.",
                       "prose": [
                         {
-                          "text": "One draw selects a word in proportion to its retained probability. Appending it changes the context and therefore the next distribution. The temperature and top-k settings above carry into this panel.",
-                          "sources": [
-                            "lesson"
-                          ]
-                        },
-                        {
-                          "text": "The draw comes from a seeded generator. Resetting with the same input and controls repeats the same sequence. The model uses up to the last sixteen non-space pieces.",
+                          "text": "Press Draw and a word joins the sentence. The star marks the word that came out; the longest bar doesn’t always win. Now the model has a longer sentence, so it works out new odds for the next draw.",
                           "sources": [
                             "lesson"
                           ]
@@ -209,12 +173,34 @@
                       "links": [
                         {
                           "target": "probability",
-                          "term": "retained probability",
+                          "term": "longest bar",
                           "row": 0,
-                          "start": 45
+                          "start": 85
                         }
                       ],
                       "stage": "sampling"
+                    },
+                    {
+                      "id": "replay",
+                      "title": "See where the draw landed",
+                      "prompt": "Use Earlier draw and Later draw to compare your samples. Look for a pointer that missed the biggest slice.",
+                      "prose": [
+                        {
+                          "text": "Imagine placing all the odds end to end on a strip. A word with a bigger chance takes up a bigger slice. The model drops a pointer onto the strip and picks whichever slice it hits.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "segment",
+                          "term": "bigger slice",
+                          "row": 0,
+                          "start": 91
+                        }
+                      ],
+                      "stage": "replay"
                     }
                   ],
                   "models": {
@@ -268,6 +254,136 @@
                         "w": "runs",
                         "x": 0.85,
                         "y": -0.75
+                      },
+                      {
+                        "w": "fern",
+                        "x": -2.8,
+                        "y": -1.8
+                      },
+                      {
+                        "w": "moss",
+                        "x": -2.14,
+                        "y": -2.45
+                      },
+                      {
+                        "w": "ivy",
+                        "x": -1.5,
+                        "y": -1.85
+                      },
+                      {
+                        "w": "rose",
+                        "x": -1.45,
+                        "y": -0.6
+                      },
+                      {
+                        "w": "maple",
+                        "x": -2.13,
+                        "y": 2.52
+                      },
+                      {
+                        "w": "cedar",
+                        "x": -1.48,
+                        "y": 1.73
+                      },
+                      {
+                        "w": "birch",
+                        "x": -2.86,
+                        "y": 2.68
+                      },
+                      {
+                        "w": "sage",
+                        "x": -2.92,
+                        "y": 0.38
+                      },
+                      {
+                        "w": "reed",
+                        "x": -1.8,
+                        "y": -1.17
+                      },
+                      {
+                        "w": "wolf",
+                        "x": 2.82,
+                        "y": -1.13
+                      },
+                      {
+                        "w": "deer",
+                        "x": 1.78,
+                        "y": 2.64
+                      },
+                      {
+                        "w": "hare",
+                        "x": 2.87,
+                        "y": 2.75
+                      },
+                      {
+                        "w": "goat",
+                        "x": 1.46,
+                        "y": 1.64
+                      },
+                      {
+                        "w": "bear",
+                        "x": 2.89,
+                        "y": 0.68
+                      },
+                      {
+                        "w": "otter",
+                        "x": 1.66,
+                        "y": -0.26
+                      },
+                      {
+                        "w": "owl",
+                        "x": 1.63,
+                        "y": -1.39
+                      },
+                      {
+                        "w": "robin",
+                        "x": 2.24,
+                        "y": -2.66
+                      },
+                      {
+                        "w": "lynx",
+                        "x": 2.86,
+                        "y": -2.18
+                      },
+                      {
+                        "w": "a",
+                        "x": -0.82,
+                        "y": 2.72
+                      },
+                      {
+                        "w": "near",
+                        "x": 0.9,
+                        "y": 2.45
+                      },
+                      {
+                        "w": "on",
+                        "x": 0.56,
+                        "y": -2.77
+                      },
+                      {
+                        "w": "beside",
+                        "x": -0.59,
+                        "y": 0.72
+                      },
+                      {
+                        "w": "slowly",
+                        "x": -0.9,
+                        "y": -0.42
+                      },
+                      {
+                        "w": "and",
+                        "x": -0.65,
+                        "y": -2.64
+                      },
+                      {
+                        "w": "walks",
+                        "x": 0.77,
+                        "y": -1.7
+                      },
+                      {
+                        "w": "sleeps",
+                        "x": 0.09,
+                        "y": -0.92
                       }
                     ],
                     "decoder": {
@@ -318,33 +434,37 @@
                   "parameters": [
                     "sentence",
                     "neighbor",
+                    "probe",
                     "query",
                     "head",
                     "temperature",
                     "top-k",
-                    "trail"
+                    "trail",
+                    "replay"
                   ],
                   "defaults": {
                     "sentence": "the cat sat under the oak",
                     "neighbor": "",
+                    "probe": null,
                     "query": -1,
                     "head": 0,
                     "temperature": 0.85,
                     "topK": 4,
-                    "trail": []
+                    "trail": [],
+                    "replay": -1
                   },
                   "refs": [
                     {
                       "id": "lesson",
-                      "label": "VisualAid original teaching notes",
+                      "label": "VisualAid original lesson notes",
                       "locator": "How a language model reads · lesson passage",
-                      "revision": "1.0"
+                      "revision": "2.0"
                     },
                     {
                       "id": "model",
                       "label": "VisualAid toy-model specification",
-                      "locator": "Brief model claims and closed deterministic equations",
-                      "revision": "1.0"
+                      "locator": "Model records in this brief and fixed stage equations",
+                      "revision": "2.0"
                     }
                   ],
                   "visual": true,
@@ -359,28 +479,24 @@
               "alt": [
                 {
                   "type": "paragraph",
-                  "text": "From a sentence to a guess"
+                  "text": "What comes next?"
                 },
                 {
                   "type": "paragraph",
-                  "text": "A language model does not begin with a sentence as a single object. It has to split the text into pieces, give them numbers, and use earlier pieces to form a distribution for the next one."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "The figures use a tiny deterministic decoder, not a trained model. Keep a sentence in mind and follow it through every panel."
+                  "text": "Say “the cat sat…” aloud. You probably have a few ideas for the next word. Our tiny model makes a guess too: it will split the sentence, look back, and draw one word from several possibilities."
                 },
                 {
                   "type": "list",
                   "items": [
-                    "Split the text — Assign an ID to every piece. Look up each word ID.",
-                    "Read the context — Compare vectors and weight earlier keys. Use the context to score candidates.",
-                    "Draw the next token — Choose from a filtered distribution."
+                    "Split the sentence — Each piece gets a number. Use each number to find a word on the map.",
+                    "Look back — Attention links a word to earlier pieces. Use those links to weigh possible next words.",
+                    "Draw one word — Add it to the sentence, then start again."
                   ],
                   "ordered": true
                 },
                 {
                   "type": "paragraph",
-                  "text": "Start with “the cat sat under the oak.” Which two words would you expect to land near each other?"
+                  "text": "Think of two ways the sentence could continue. Follow the same sentence through the three boxes."
                 },
                 {
                   "type": "paragraph",
@@ -388,15 +504,11 @@
                 },
                 {
                   "type": "paragraph",
-                  "text": "The token pieces here are runs of letters or digits, runs of whitespace, or single symbols. Words in the vocabulary get their own IDs; unknown words and symbols share ID 0. The ␣ mark makes otherwise invisible spaces visible."
+                  "text": "A model cuts the sentence into token pieces before numbering them. Look for “the” twice: both copies get the same number. Spaces have their own number here. A real tokenizer can also split a word into smaller parts."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Real tokenizers often use subword pieces. Here spaces have their own ID, and the later stages ignore them to keep the context readable."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "11 tokens. Spaces are shown as ␣."
+                  "text": "11 tokens. Space runs are shown as ␣."
                 },
                 {
                   "type": "table",
@@ -417,7 +529,7 @@
                       "2",
                       "␣",
                       "space",
-                      "11"
+                      "37"
                     ],
                     [
                       "3",
@@ -429,7 +541,7 @@
                       "4",
                       "␣",
                       "space",
-                      "11"
+                      "37"
                     ],
                     [
                       "5",
@@ -441,7 +553,7 @@
                       "6",
                       "␣",
                       "space",
-                      "11"
+                      "37"
                     ],
                     [
                       "7",
@@ -453,7 +565,7 @@
                       "8",
                       "␣",
                       "space",
-                      "11"
+                      "37"
                     ],
                     [
                       "9",
@@ -465,7 +577,7 @@
                       "10",
                       "␣",
                       "space",
-                      "11"
+                      "37"
                     ],
                     [
                       "11",
@@ -477,23 +589,19 @@
                 },
                 {
                   "type": "paragraph",
-                  "text": "Type a capital letter, a space and an unfamiliar word. Which changes the pieces and which changes the ID?"
+                  "text": "Try “the dog ran!” Watch what happens to “ran” and the exclamation mark."
                 },
                 {
                   "type": "paragraph",
-                  "text": "Put each word on a map"
+                  "text": "Find a word’s neighbours"
                 },
                 {
                   "type": "paragraph",
-                  "text": "A vector is a list of coordinates. Our word IDs look up two coordinates exactly; the three nearest words are found by Euclidean distance. The links measure distance, not grammar."
+                  "text": "On this 36-word map, “cat” sits near other animals. A word is a dot with two coordinates, and shorter links mean closer neighbours. We arranged these groups by hand; real models learn more than two coordinates."
                 },
                 {
                   "type": "paragraph",
-                  "text": "This map is hand-built. A trained model learns many more coordinates, and proximity is not a dictionary definition."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "Euclidean distances from cat. The three nearest are dog, fox, sat."
+                  "text": "cat = (2.4, 1.8) · 36 words · distances in map units. Nearest: dog 0.949, goat 0.954, deer 1.044. Enclosures show word groups; clusters are hand-built."
                 },
                 {
                   "type": "table",
@@ -507,79 +615,261 @@
                   "rows": [
                     [
                       "the",
-                      "other",
+                      "Context words",
                       "0",
                       "-2",
                       "4.4944"
                     ],
                     [
                       "cat",
-                      "animal",
+                      "Animals",
                       "2.4",
                       "1.8",
                       "0"
                     ],
                     [
                       "sat",
-                      "other",
+                      "Context words",
                       "0.5",
                       "0.5",
                       "2.3022"
                     ],
                     [
                       "dog",
-                      "animal",
+                      "Animals",
                       "2.1",
                       "0.9",
                       "0.9487"
                     ],
                     [
                       "fox",
-                      "animal",
+                      "Animals",
                       "2.5",
                       "-0.2",
                       "2.0025"
                     ],
                     [
                       "oak",
-                      "plant",
+                      "Plants",
                       "-2.6",
                       "1.5",
                       "5.009"
                     ],
                     [
                       "pine",
-                      "plant",
+                      "Plants",
                       "-2.2",
                       "0.55",
                       "4.7668"
                     ],
                     [
                       "leaf",
-                      "plant",
+                      "Plants",
                       "-2.55",
                       "-0.65",
                       "5.5231"
                     ],
                     [
                       "under",
-                      "other",
+                      "Context words",
                       "0",
                       "1.75",
                       "2.4005"
                     ],
                     [
                       "runs",
-                      "other",
+                      "Context words",
                       "0.85",
                       "-0.75",
                       "2.9841"
+                    ],
+                    [
+                      "fern",
+                      "Plants",
+                      "-2.8",
+                      "-1.8",
+                      "6.3246"
+                    ],
+                    [
+                      "moss",
+                      "Plants",
+                      "-2.14",
+                      "-2.45",
+                      "6.2189"
+                    ],
+                    [
+                      "ivy",
+                      "Plants",
+                      "-1.5",
+                      "-1.85",
+                      "5.3416"
+                    ],
+                    [
+                      "rose",
+                      "Plants",
+                      "-1.45",
+                      "-0.6",
+                      "4.5368"
+                    ],
+                    [
+                      "maple",
+                      "Plants",
+                      "-2.13",
+                      "2.52",
+                      "4.5869"
+                    ],
+                    [
+                      "cedar",
+                      "Plants",
+                      "-1.48",
+                      "1.73",
+                      "3.8806"
+                    ],
+                    [
+                      "birch",
+                      "Plants",
+                      "-2.86",
+                      "2.68",
+                      "5.3331"
+                    ],
+                    [
+                      "sage",
+                      "Plants",
+                      "-2.92",
+                      "0.38",
+                      "5.5063"
+                    ],
+                    [
+                      "reed",
+                      "Plants",
+                      "-1.8",
+                      "-1.17",
+                      "5.144"
+                    ],
+                    [
+                      "wolf",
+                      "Animals",
+                      "2.82",
+                      "-1.13",
+                      "2.9599"
+                    ],
+                    [
+                      "deer",
+                      "Animals",
+                      "1.78",
+                      "2.64",
+                      "1.044"
+                    ],
+                    [
+                      "hare",
+                      "Animals",
+                      "2.87",
+                      "2.75",
+                      "1.0599"
+                    ],
+                    [
+                      "goat",
+                      "Animals",
+                      "1.46",
+                      "1.64",
+                      "0.9535"
+                    ],
+                    [
+                      "bear",
+                      "Animals",
+                      "2.89",
+                      "0.68",
+                      "1.2225"
+                    ],
+                    [
+                      "otter",
+                      "Animals",
+                      "1.66",
+                      "-0.26",
+                      "2.1889"
+                    ],
+                    [
+                      "owl",
+                      "Animals",
+                      "1.63",
+                      "-1.39",
+                      "3.2816"
+                    ],
+                    [
+                      "robin",
+                      "Animals",
+                      "2.24",
+                      "-2.66",
+                      "4.4629"
+                    ],
+                    [
+                      "lynx",
+                      "Animals",
+                      "2.86",
+                      "-2.18",
+                      "4.0065"
+                    ],
+                    [
+                      "a",
+                      "Context words",
+                      "-0.82",
+                      "2.72",
+                      "3.3489"
+                    ],
+                    [
+                      "near",
+                      "Context words",
+                      "0.9",
+                      "2.45",
+                      "1.6348"
+                    ],
+                    [
+                      "on",
+                      "Context words",
+                      "0.56",
+                      "-2.77",
+                      "4.9265"
+                    ],
+                    [
+                      "beside",
+                      "Context words",
+                      "-0.59",
+                      "0.72",
+                      "3.1791"
+                    ],
+                    [
+                      "slowly",
+                      "Context words",
+                      "-0.9",
+                      "-0.42",
+                      "3.9772"
+                    ],
+                    [
+                      "and",
+                      "Context words",
+                      "-0.65",
+                      "-2.64",
+                      "5.3867"
+                    ],
+                    [
+                      "walks",
+                      "Context words",
+                      "0.77",
+                      "-1.7",
+                      "3.8609"
+                    ],
+                    [
+                      "sleeps",
+                      "Context words",
+                      "0.09",
+                      "-0.92",
+                      "3.5685"
                     ]
                   ]
                 },
                 {
                   "type": "paragraph",
-                  "text": "Choose “cat,” then “oak.” Notice how the nearest words change while the map stays still."
+                  "text": "Find “fern”, then drag the ring toward the animals. Watch the three nearest words and their distances change."
                 },
                 {
                   "type": "paragraph",
@@ -587,21 +877,17 @@
                 },
                 {
                   "type": "paragraph",
-                  "text": "Pick a query. The attention weights distribute one unit of weight across that token and the tokens to its left. Later keys are masked. Each of the four toy heads changes the balance between vector similarity and distance in the sentence."
+                  "text": "Tap a word and watch the arcs bend back to earlier words. A thick arc means more attention. Words to the right get no arc: when predicting text, the model can’t look ahead. Each head is a different way of spreading the same amount of attention."
                 },
                 {
                   "type": "paragraph",
-                  "text": "For readability the toy has two heads per layer, all using the same input vectors. This isolates weighting; it does not model the full layer-to-layer update of a trained transformer."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "Query: 6 · oak · layer 1, head 1"
+                  "text": "Query: 6 · oak · layer 1, head 1. Arcs run from the selected query to allowed keys. Later positions have no connection."
                 },
                 {
                   "type": "table",
                   "headers": [
                     "Key token",
-                    "Attention"
+                    "Weight"
                   ],
                   "rows": [
                     [
@@ -632,29 +918,25 @@
                 },
                 {
                   "type": "paragraph",
-                  "text": "Choose the first token, then the last. Compare Layer 1 / Head 1 with Layer 2 / Head 2."
+                  "text": "Pick the first word, then the last. Switch from Layer 1 / Head 1 to Layer 2 / Head 2. Which arcs get thicker?"
                 },
                 {
                   "type": "paragraph",
-                  "text": "Reshape the next-token odds"
+                  "text": "Change the next-word odds"
                 },
                 {
                   "type": "paragraph",
-                  "text": "The decoder averages the last query’s four weighted context vectors. Candidate scores are biases plus scaled dot products with that context; the retained scores become probabilities through softmax."
+                  "text": "The model scores possible next words. Raise the temperature and watch the longest bars lose some of their lead. Top-k draws a harder line: if you keep two, all but the two highest scores are out."
                 },
                 {
                   "type": "paragraph",
-                  "text": "The top-k cutoff drops all but the k highest scores. Temperature changes how sharply the surviving odds favor the leaders without changing their rank."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "Temperature 0.85; top-k 4."
+                  "text": "4 of 6 candidates retained · T = 0.85"
                 },
                 {
                   "type": "table",
                   "headers": [
                     "Token",
-                    "Logit",
+                    "Score",
                     "Probability"
                   ],
                   "rows": [
@@ -692,29 +974,25 @@
                 },
                 {
                   "type": "paragraph",
-                  "text": "Set k to 2 and move temperature from low to high. Do the dropped words come back?"
+                  "text": "Set top-k to 2. Can you bring the excluded choices back just by raising temperature?"
                 },
                 {
                   "type": "paragraph",
-                  "text": "Draw, append, repeat"
+                  "text": "Draw one word at a time"
                 },
                 {
                   "type": "paragraph",
-                  "text": "One draw selects a word in proportion to its retained probability. Appending it changes the context and therefore the next distribution. The temperature and top-k settings above carry into this panel."
+                  "text": "Press Draw and a word joins the sentence. The star marks the word that came out; the longest bar doesn’t always win. Now the model has a longer sentence, so it works out new odds for the next draw."
                 },
                 {
                   "type": "paragraph",
-                  "text": "The draw comes from a seeded generator. Resetting with the same input and controls repeats the same sequence. The model uses up to the last sixteen non-space pieces."
-                },
-                {
-                  "type": "paragraph",
-                  "text": "Temperature 0.85; top-k 4. Current context: the cat sat under the oak."
+                  "text": "4 of 6 candidates retained · T = 0.85 Context: the cat sat under the oak."
                 },
                 {
                   "type": "table",
                   "headers": [
                     "Token",
-                    "Logit",
+                    "Score",
                     "Probability"
                   ],
                   "rows": [
@@ -752,7 +1030,63 @@
                 },
                 {
                   "type": "paragraph",
-                  "text": "Draw three tokens. Reset, set k to 1 in the previous panel, then draw again. What changes?"
+                  "text": "Draw three words. Compare the bars and the star on each draw. Reset to see whether the same settings replay the same words."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "See where the draw landed"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Imagine placing all the odds end to end on a strip. A word with a bigger chance takes up a bigger slice. The model drops a pointer onto the strip and picks whichever slice it hits."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Seeded preview. Draw point 0.703 landed in dog’s 22.4% slice. Slices are ordered from highest to lowest score."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Token",
+                    "Score",
+                    "Probability"
+                  ],
+                  "rows": [
+                    [
+                      "cat",
+                      "1.22895",
+                      "31.6%"
+                    ],
+                    [
+                      "oak",
+                      "1.11145",
+                      "27.5%"
+                    ],
+                    [
+                      "dog",
+                      "0.93804",
+                      "22.4%"
+                    ],
+                    [
+                      "pine",
+                      "0.77741",
+                      "18.6%"
+                    ],
+                    [
+                      "fox",
+                      "0.62293",
+                      "Excluded (0%)"
+                    ],
+                    [
+                      "runs",
+                      "0.22249",
+                      "Excluded (0%)"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Use Earlier draw and Later draw to compare your samples. Look for a pointer that missed the biggest slice."
                 }
               ]
             }
@@ -767,10 +1101,10 @@
       }
     }
   },
-  "seal": "10c34982e7eb3e5e38356ef7ed2620e11dfbf3757f38152628d2e698928b9e91",
+  "seal": "32797ac79e3f529a2080c26da7b5d4fdf2ca60928d6cd34cbeef3484e327d635",
   "slots": {
     "route": {
-      "seal": "273e0f2b1211f38b433b352faf614e5e5f5e3d353176cfe1fb240e699c8609af",
+      "seal": "7b586e2b9ffe0fd7247541f63e4e332931e4f609c3a8e1ba62c01c25b7d546dc",
       "batch": {
         "messages": [
           {
@@ -788,38 +1122,38 @@
                 {
                   "id": "root",
                   "component": "VaFlow",
-                  "revision": "2fdf62d3102fdfcd738e56cabb8e3f654e8229a7b34db1355bcde380b45aa3a3",
+                  "revision": "d9ac8857dbb96961888307984bac8f24dedec6f4a74c9c2d88e9dde8aa741882",
                   "spec": {
-                    "caption": "The route through the lesson",
+                    "caption": "From a sentence to one new word",
                     "data": {
                       "steps": [
                         {
                           "id": "phase-1",
-                          "label": "Split the text",
-                          "description": "Assign an ID to every piece."
+                          "label": "Split the sentence",
+                          "description": "Each piece gets a number."
                         },
                         {
                           "id": "phase-2",
-                          "label": "Read the context",
-                          "description": "Compare vectors and weight earlier keys."
+                          "label": "Look back",
+                          "description": "Attention links a word to earlier pieces."
                         },
                         {
                           "id": "phase-3",
-                          "label": "Draw the next token",
-                          "description": "Choose from a filtered distribution."
+                          "label": "Draw one word",
+                          "description": "Add it to the sentence, then start again."
                         }
                       ],
                       "edges": [
-                        "Look up each word ID.",
-                        "Use the context to score candidates."
+                        "Use each number to find a word on the map.",
+                        "Use those links to weigh possible next words."
                       ],
                       "alt": [
                         {
                           "type": "list",
                           "items": [
-                            "Split the text — Assign an ID to every piece. Look up each word ID.",
-                            "Read the context — Compare vectors and weight earlier keys. Use the context to score candidates.",
-                            "Draw the next token — Choose from a filtered distribution."
+                            "Split the sentence — Each piece gets a number. Use each number to find a word on the map.",
+                            "Look back — Attention links a word to earlier pieces. Use those links to weigh possible next words.",
+                            "Draw one word — Add it to the sentence, then start again."
                           ],
                           "ordered": true
                         }
@@ -834,9 +1168,9 @@
                     {
                       "type": "list",
                       "items": [
-                        "Split the text — Assign an ID to every piece. Look up each word ID.",
-                        "Read the context — Compare vectors and weight earlier keys. Use the context to score candidates.",
-                        "Draw the next token — Choose from a filtered distribution."
+                        "Split the sentence — Each piece gets a number. Use each number to find a word on the map.",
+                        "Look back — Attention links a word to earlier pieces. Use those links to weigh possible next words.",
+                        "Draw one word — Add it to the sentence, then start again."
                       ],
                       "ordered": true
                     }

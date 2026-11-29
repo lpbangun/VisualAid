@@ -2,11 +2,11 @@
   "version": 2,
   "id": "reactions-and-rates",
   "title": "Reactions and rates",
-  "objective": "Distinguish meeting, overcoming an energy barrier, and the rate at which a reactant disappears.",
+  "objective": "See particles meet, see which meetings make a product, then watch the starting material run down.",
   "task": {
     "id": "reactions-and-rates",
     "need": "process",
-    "prompt": "Distinguish meeting, overcoming an energy barrier, and the rate at which a reactant disappears.",
+    "prompt": "See particles meet, see which meetings make a product, then watch the starting material run down.",
     "keep": {
       "entities": [
         "phase-1",
@@ -23,7 +23,8 @@
         "contacts-p1",
         "energy-p1",
         "time-p1",
-        "compare-p1"
+        "compare-p1",
+        "trial-p1"
       ]
     }
   },
@@ -46,7 +47,7 @@
     },
     {
       "id": "phase-1-label",
-      "text": "Meet",
+      "text": "Meet in the box",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -55,7 +56,7 @@
     },
     {
       "id": "phase-1-note",
-      "text": "Moving particles can encounter one another.",
+      "text": "Moving particles bump into one another.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -63,8 +64,8 @@
       "modelInput": "allow"
     },
     {
-      "id": "connection-1",
-      "text": "An encounter is not automatically a reaction.",
+      "id": "edge-1-label",
+      "text": "Not every bump makes a product.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -73,7 +74,7 @@
     },
     {
       "id": "phase-2-label",
-      "text": "Cross a barrier",
+      "text": "Get over the barrier",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -82,7 +83,7 @@
     },
     {
       "id": "phase-2-note",
-      "text": "A reaction can require activation energy.",
+      "text": "A catalyst gives the reaction a lower barrier.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -90,8 +91,8 @@
       "modelInput": "allow"
     },
     {
-      "id": "connection-2",
-      "text": "A catalyst can provide a lower barrier.",
+      "id": "edge-2-label",
+      "text": "More successful meetings can use reactant faster.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -100,7 +101,7 @@
     },
     {
       "id": "phase-3-label",
-      "text": "Watch concentration",
+      "text": "Watch what is left",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -109,7 +110,7 @@
     },
     {
       "id": "phase-3-note",
-      "text": "Faster reactions can use reactant sooner.",
+      "text": "Read the amount remaining at any time.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -127,16 +128,7 @@
     },
     {
       "id": "route-p1",
-      "text": "Even in a crowded mixture, an encounter is not automatically a reaction. One picture can show meetings, another the barrier to reaction, and a third the concentration that remains over time.",
-      "scope": "source-backed",
-      "sources": [
-        "lesson"
-      ],
-      "modelInput": "allow"
-    },
-    {
-      "id": "route-p2",
-      "text": "The numbers are relative units for a toy reaction, not measurements or instructions for a lab. The particle box and rate law are separate models with shared controls.",
+      "text": "Think of two particles meeting: they might pass, or they might make something new. The box shows meetings. The hill shows how hard it is to react. The graph shows how much reactant is left. These are small teaching models, not lab measurements.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -145,7 +137,7 @@
     },
     {
       "id": "route-prompt",
-      "text": "Before changing a control, predict one way to make meetings more frequent and one way to make a meeting more effective.",
+      "text": "Predict what will change first when you warm the box: how often particles meet, or how much reactant remains?",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -154,7 +146,7 @@
     },
     {
       "id": "route-term1",
-      "text": "the barrier to reaction",
+      "text": "how hard it is to react",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -163,7 +155,7 @@
     },
     {
       "id": "route-caption",
-      "text": "The route through the lesson",
+      "text": "Three ways to watch a reaction",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -172,7 +164,7 @@
     },
     {
       "id": "motion-title",
-      "text": "Change what is in the box",
+      "text": "Warm the box",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -181,16 +173,7 @@
     },
     {
       "id": "motion-p1",
-      "text": "The particle positions are seeded in a fixed box. Raising relative temperature increases every speed by a square-root factor. Raising starting concentration puts more particles in the same volume.",
-      "scope": "source-backed",
-      "sources": [
-        "lesson"
-      ],
-      "modelInput": "allow"
-    },
-    {
-      "id": "motion-p2",
-      "text": "Walls reflect the disks. The particles do not change direction on meeting; the simulation will use those overlaps as an encounter signal.",
+      "text": "Circles and squares are two kinds of reactant. A triangle is a product. Warmer particles move faster. Their trails get longer, and the speed bars shift to the right.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -199,7 +182,7 @@
     },
     {
       "id": "motion-prompt",
-      "text": "Advance one second without playing, then try playing and pausing. Reset to compare from the same starting arrangement.",
+      "text": "Raise temperature by two ticks, then play or advance. Compare the longest trails before and after.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -208,7 +191,7 @@
     },
     {
       "id": "motion-term1",
-      "text": "particle positions",
+      "text": "trails get longer",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -217,7 +200,7 @@
     },
     {
       "id": "contacts-title",
-      "text": "Count new encounters",
+      "text": "Count meetings, not reactions",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -226,16 +209,7 @@
     },
     {
       "id": "contacts-p1",
-      "text": "Pair contacts are counted when two disks begin to overlap, not at every frame they stay together. The counter has no notion of energy or chemical conversion.",
-      "scope": "source-backed",
-      "sources": [
-        "lesson"
-      ],
-      "modelInput": "allow"
-    },
-    {
-      "id": "contacts-p2",
-      "text": "More particles or faster motion can increase encounters over time; a single short run can be noisy. Changing either setting restarts the count.",
+      "text": "Every new overlap adds one to all encounters. Only meetings between a circle and a square can make a triangle. When one succeeds, a cross marks the meeting and the product tally goes up.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -244,7 +218,7 @@
     },
     {
       "id": "contacts-prompt",
-      "text": "Compare several one-second advances at two concentrations. Keep temperature fixed to make it a fair comparison.",
+      "text": "Run for several seconds, then reset. Add more particles while keeping temperature fixed and compare the encounters per second.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -253,7 +227,7 @@
     },
     {
       "id": "contacts-term1",
-      "text": "Pair contacts",
+      "text": "all encounters",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -271,16 +245,7 @@
     },
     {
       "id": "energy-p1",
-      "text": "The activation barrier is the difference between reactant energy and the peak. The catalyzed route peaks lower but starts and ends at the same levels.",
-      "scope": "source-backed",
-      "sources": [
-        "lesson"
-      ],
-      "modelInput": "allow"
-    },
-    {
-      "id": "energy-p2",
-      "text": "The curves describe energy along a reaction coordinate, not time. Lowering the barrier does not change the number of particles in the box.",
+      "text": "Picture a hill between the starting particles and the product. A catalyst gives them a lower hill to cross. The endpoints stay where they were, but more circle–square meetings can make a product.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -289,7 +254,7 @@
     },
     {
       "id": "energy-prompt",
-      "text": "Switch the catalyst on and off. Check the peak and then check both endpoints.",
+      "text": "Drag the peak down, or use the Catalyst slider. Watch the chance below the hill climb as the peak falls.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -298,7 +263,7 @@
     },
     {
       "id": "energy-term1",
-      "text": "activation barrier",
+      "text": "lower hill",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -307,7 +272,7 @@
     },
     {
       "id": "time-title",
-      "text": "Follow the reactant over time",
+      "text": "Look at what’s left",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -316,16 +281,7 @@
     },
     {
       "id": "time-p1",
-      "text": "The concentration curve uses a toy second-order law: C(t) = C₀/(1 + C₀kt). Temperature and the activation barrier set k through an exponential factor; the initial concentration sets the starting height.",
-      "scope": "source-backed",
-      "sources": [
-        "lesson"
-      ],
-      "modelInput": "allow"
-    },
-    {
-      "id": "time-p2",
-      "text": "The half-life is the time to reach half the starting concentration. For slow settings that time can lie beyond this 40-second window.",
+      "text": "The reactant drops quickly at first. Later the curve flattens: less reactant is left to meet. Half-life is the time it takes to get down to half the starting amount. This smooth curve is a separate model from the box.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -334,7 +290,7 @@
     },
     {
       "id": "time-prompt",
-      "text": "Lower the temperature. Then turn on the catalyst without changing the starting concentration. How does half-life respond?",
+      "text": "Move the time marker. Find when the curve hits half the starting amount, then raise the temperature and try again.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -343,7 +299,7 @@
     },
     {
       "id": "time-term1",
-      "text": "concentration curve",
+      "text": "the curve flattens",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -352,7 +308,7 @@
     },
     {
       "id": "compare-title",
-      "text": "Change one thing at a time",
+      "text": "Compare the same reaction twice",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -361,16 +317,7 @@
     },
     {
       "id": "compare-p1",
-      "text": "The solid curve uses the selected catalyst setting; the dashed curve uses the opposite setting at exactly the same temperature and concentration. This comparison isolates the barrier.",
-      "scope": "source-backed",
-      "sources": [
-        "lesson"
-      ],
-      "modelInput": "allow"
-    },
-    {
-      "id": "compare-p2",
-      "text": "Keep both curves in view as you adjust the shared controls. Identical starts do not imply identical rates.",
+      "text": "Both curves start with the same amount and use the same temperature. The dashed curve never uses a catalyst. The solid curve does when you raise the Catalyst slider. Read both at the same time to see which has more left.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -379,7 +326,7 @@
     },
     {
       "id": "compare-prompt",
-      "text": "Set the temperature and concentration, then flip the catalyst. The curves swap roles. Which reaches half first?",
+      "text": "Set Catalyst to zero. Do the curves separate? Then raise it and compare the two readings at 8 seconds.",
       "scope": "source-backed",
       "sources": [
         "lesson"
@@ -394,22 +341,58 @@
         "lesson"
       ],
       "modelInput": "allow"
+    },
+    {
+      "id": "trial-title",
+      "text": "Test it back in the box",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "trial-p1",
+      "text": "The chance from the hill carries into this box. Raise the catalyst and the box says how much more likely a circle–square meeting is to succeed. A short run may not match that chance exactly.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "trial-prompt",
+      "text": "Run five seconds with the catalyst low. Reset, raise only the catalyst, and run five more. Compare how many triangles were made.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "trial-term1",
+      "text": "how much more likely",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
     }
   ],
   "sources": [
     {
       "id": "lesson",
       "status": "checked",
-      "label": "VisualAid original teaching notes",
+      "label": "VisualAid original lesson notes",
       "locator": "Reactions and rates · lesson passage",
-      "revision": "1.0"
+      "revision": "2.0"
     },
     {
       "id": "model",
       "status": "checked",
       "label": "VisualAid toy-model specification",
-      "locator": "Brief model claims and closed deterministic equations",
-      "revision": "1.0"
+      "locator": "Model records in this brief and fixed stage equations",
+      "revision": "2.0"
     }
   ],
   "entities": [
@@ -433,14 +416,14 @@
     {
       "id": "edge-1",
       "kind": "flow",
-      "claim": "connection-1",
+      "claim": "edge-1-label",
       "from": "phase-1",
       "to": "phase-2"
     },
     {
       "id": "edge-2",
       "kind": "flow",
-      "claim": "connection-2",
+      "claim": "edge-2-label",
       "from": "phase-2",
       "to": "phase-3"
     }

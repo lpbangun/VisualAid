@@ -4,14 +4,17 @@
   "parameters": [
     "sentence",
     "neighbor",
+    "probe",
     "query",
     "head",
     "temperature",
     "top-k",
-    "trail"
+    "trail",
+    "replay"
   ],
   "models": {
     "lexicon": "model-lexicon",
+    "lexiconExtra": "model-lexiconextra",
     "decoder": "model-decoder"
   },
   "steps": [
@@ -19,8 +22,7 @@
       "id": "route",
       "title": "route-title",
       "prose": [
-        "route-p1",
-        "route-p2"
+        "route-p1"
       ],
       "prompt": "route-prompt",
       "links": [
@@ -47,8 +49,7 @@
       "id": "pieces",
       "title": "pieces-title",
       "prose": [
-        "pieces-p1",
-        "pieces-p2"
+        "pieces-p1"
       ],
       "prompt": "pieces-prompt",
       "links": [
@@ -66,8 +67,7 @@
       "id": "vectors",
       "title": "vectors-title",
       "prose": [
-        "vectors-p1",
-        "vectors-p2"
+        "vectors-p1"
       ],
       "prompt": "vectors-prompt",
       "links": [
@@ -79,15 +79,15 @@
       "stage": "embedding",
       "parameters": [
         "sentence",
-        "neighbor"
+        "neighbor",
+        "probe"
       ]
     },
     {
       "id": "context",
       "title": "context-title",
       "prose": [
-        "context-p1",
-        "context-p2"
+        "context-p1"
       ],
       "prompt": "context-prompt",
       "links": [
@@ -107,8 +107,7 @@
       "id": "odds",
       "title": "odds-title",
       "prose": [
-        "odds-p1",
-        "odds-p2"
+        "odds-p1"
       ],
       "prompt": "odds-prompt",
       "links": [
@@ -132,8 +131,7 @@
       "id": "continue",
       "title": "continue-title",
       "prose": [
-        "continue-p1",
-        "continue-p2"
+        "continue-p1"
       ],
       "prompt": "continue-prompt",
       "links": [
@@ -148,6 +146,28 @@
         "temperature",
         "top-k",
         "trail"
+      ]
+    },
+    {
+      "id": "replay",
+      "title": "replay-title",
+      "prose": [
+        "replay-p1"
+      ],
+      "prompt": "replay-prompt",
+      "links": [
+        {
+          "claim": "replay-term1",
+          "target": "segment"
+        }
+      ],
+      "stage": "replay",
+      "parameters": [
+        "sentence",
+        "temperature",
+        "top-k",
+        "trail",
+        "replay"
       ]
     }
   ]

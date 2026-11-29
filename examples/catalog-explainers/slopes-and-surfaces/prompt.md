@@ -2,32 +2,36 @@
 
 **Level:** Introductory. No specialist software or external sources.
 
-**Objective:** Move from the slope of a curve to the direction of steepest change on a surface, then trace a descent by hand.
+**Objective:** Find out what changes when “how steep?” becomes “how steep, and in which direction?”
 
-Use the attached brief as the evidence. Propose six guided steps using the discovered composition schema. Begin with the catalog flow. Use the named stages for the live steps and list their shared parameter IDs. Refer to checked claim IDs for prose, question prompts, labels and linked terms. Target only documented figure parts. Use model claim IDs; do not copy data or supply a formula, markup, code, A2UI or a learner record.
+Use the attached brief as evidence. Propose seven steps. Start with the catalog flow, then choose the named live stages. Each step teaches one idea in everyday language, says what to look at, and invites one concrete change. Supply only checked claim IDs, documented figure targets, and shared parameter IDs; reference the model data by its claim IDs. Do not supply code, markup, A2UI, or learner records.
 
 ## Source passage
 
-**One question at three scales.** How steep is the curve here? How steep is the surface here, and in which direction? Both questions have to do with local change, but the surface needs two coordinates. These figures share the same starting point. Its x coordinate comes from the curve slice; the later views add y and show the whole bowl.
+**Start with a hill.** If you walk across a bowl, “steep” depends on where you stand and which way you face. We’ll start with a slice through the bowl. Then we’ll find the steepest way up and turn around.
 
-Learner action: Trace the route first. What extra information would you need to give someone directions down a bowl?
+Try: Follow the arrows. What extra instruction would you give someone standing on a bowl instead of a line?
 
-**Read a local slope.** On the slice f(x) = ½x², the tangent line just touches the curve and has slope x at that location. To the left of zero it falls as x increases; to the right it rises. The dot follows the curve, not the line. Its coordinates and the line are calculated from the same x.
+**Read a local slope.** Imagine a ruler resting against the curve at one point. The tangent line is the direction the ruler would point. Move it left or right: uphill gives a positive slope, downhill gives a negative one.
 
-Learner action: Drag the point through zero, or use the Point x slider. Where does the tangent become horizontal?
+Try: Drag the marked point or use Point x. Find the one place where the ruler lies flat.
 
-**Bring two points together.** A secant line connects two distinct points. On this quadratic its rise divided by run simplifies to x + Δx/2, even for very small gaps. At Δx = 0 the figure draws the tangent, not a division by zero. Keep the first point still to isolate the effect of shrinking the gap.
+**Bring two points together.** The secant line joins two points. Its slope is rise divided by run. Move the second dot toward the first: the line settles into the tangent direction, even though the gap goes to zero.
 
-Learner action: Take Δx from 0.7 to 0. Use the arrow keys to close the gap in small increments.
+Try: Close the gap a few ticks at a time. What happens to the rise? What happens to the slope?
 
-**Give slope a direction.** The surface z = ½x² + y² curves more sharply in y than in x. At each point, the uphill gradient is (x, 2y). It tells you both the direction of fastest increase on the floor and the rate of change per unit distance in that direction. The solid arrow lifts that direction into the tangent plane; the dashed one shows it on the floor. Orbit the camera to separate shape from viewpoint.
+**Give slope a direction.** Now put a point on the bowl. The uphill arrow points where the surface rises fastest. The dashed arrow shows the same direction on the floor, as if you were looking down.
 
-Learner action: Move x or y to zero. Orbit left, orbit right, and reset the view.
+Try: Move x or y toward zero. Orbit the bowl to see which part of the arrow changes with the viewpoint.
 
-**Read the same bowl from above.** Equal-height contours are slices of the surface at fixed z. The red arrow points uphill across them, perpendicular to the local contour, not along the ring. The closer adjacent heights are in space for the same height gap, the steeper the surface. Here the rings are labelled at 0.25, 1, 2 and 4.
+**Read the bowl from above.** Every ring is a place where the bowl has one height. The point can move along a ring without rising at all. To climb fastest, follow the arrow across it.
 
-Learner action: Move near the center, then near an outer ring. Compare the displayed height and arrow direction.
+Try: Move the point from near the middle to an outer ring. Watch the height change.
 
-**Take a downhill step.** Gradient descent subtracts the gradient multiplied by the learning rate η. The traced path connects the exact iterates of that update, not a smoothed streamline. On this bowl, a large step can cross the valley even while lowering the height. A smaller step can stay on the same side as it closes in.
+**Take a downhill step.** To go downhill, turn the uphill arrow around and take a step. The learning rate sets how far you go. A long step can take you across the bottom, so the next step may point back the other way.
 
-Learner action: Take several steps with η = 0.25. Reset the path and repeat with η near its maximum. Which path zigzags?
+Try: Try four short steps. Reset and try four with a rate near 0.9. Which route crosses the valley?
+
+**Follow one path in two views.** The red path is the same walk in both views. Looking down shows where each step goes. Looking from the side shows how far the point has fallen.
+
+Try: Take a step here, then orbit the bowl. Which parts of the path changed, and which stayed put?

@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>VisualAid · Notebook atlas</title>
+<style>
+/* AL views-v2 chosen: native fallback fonts only; no imported styles or resources. */
+:root{
+ --ink:#12151a; --ink-2:#2b303a; --ink-3:#4a5262; --muted:#5a6373;
+ --paper:#fff; --paper-2:#f7f8fa; --paper-3:#eef1f5;
+ --line:#dfe3e9; --line-strong:#7a8394;
+ --accent:#1d4ed8; --accent-ink:#1e3a8a; --accent-bg:#eef4ff; --accent-line:#b7c9f5; --focus:#1d4ed8;
+ --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+ --sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
+ --r:6px; --r-lg:12px;
+ --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4rem;
+ --shadow-1:0 1px 2px rgb(18 21 26 / 6%),0 1px 1px rgb(18 21 26 / 4%);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{margin:0;color:var(--ink);background:var(--paper);font:400 1.0625rem/1.55 var(--sans)}
+[hidden]{display:none!important}
+.sr-only,.skip:not(:focus){position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:absolute;top:8px;left:8px;z-index:3;background:var(--paper);padding:var(--s2) var(--s4)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 2px var(--paper);border-radius:var(--r)}
+a{color:var(--accent);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+p,h1,h2,h3,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:2.25rem;line-height:1.15}
+h2{font-size:1.75rem;line-height:1.2}
+h3{font-size:1.375rem;line-height:1.3}
+.small{font-size:.875rem;color:var(--ink-3)}
+svg{display:block;max-width:100%}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mast{border-bottom:1px solid var(--line)}
+.mast-inner{max-width:1120px;padding:var(--s2) var(--s6);min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin:auto}
+.brand,.index-link{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;text-decoration:none}
+.brand{font:1.0625rem/1.2 var(--serif);color:var(--ink)}
+.brand .icon{color:var(--accent)}
+.index-link{font-size:.9375rem;font-weight:600}
+.index-link[aria-current]{text-decoration:underline}
+.shell{max-width:1120px;margin:auto;padding:var(--s7) var(--s6) var(--s8);display:grid;grid-template-columns:minmax(0,680px);justify-content:center;gap:var(--s6)}
+.sheet,.lesson,.passage,.fig,.rail{min-width:0}
+.rail{display:none}
+@media(min-width:1024px){
+ .shell{grid-template-columns:144px minmax(0,680px) minmax(0,144px)}
+ .rail{display:block;padding-block-start:var(--s2);font-size:.875rem;color:var(--ink-3);grid-column:1;grid-row:1}
+ .rail strong{color:var(--ink);font-weight:600}
+ .rail p+p{margin-top:var(--s3)}
+ .rail-rule{width:32px;border:0;border-block-start:2px solid var(--accent);margin:var(--s4) 0}
+ .sheet{grid-column:2;grid-row:1}
+}
+.entry-head{margin-bottom:var(--s5)}
+.eyebrow{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--s1) var(--s2);font-size:.875rem;font-weight:500;color:var(--ink-3);margin-bottom:var(--s2)}
+.eyebrow .num{color:var(--accent-ink);font-weight:600;font-variant-numeric:tabular-nums}
+.passage p,.lead{font:400 1.1875rem/1.65 var(--serif);color:var(--ink-2);max-width:38em}
+.passage p+p{margin-top:var(--s3)}
+.lesson{display:grid;gap:var(--s5)}
+.fig{max-width:680px}
+.fig .canvas{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper-2);padding:var(--s4);min-width:0}
+.fig figcaption{margin-top:var(--s3);font:.875rem/1.55 var(--sans);color:var(--ink-3)}
+.fig figcaption b{color:var(--ink);font-weight:600}
+.fig-meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-bottom:var(--s2);font-size:.875rem;color:var(--ink-3)}
+.pill{display:inline-block;border:1px solid var(--line-strong);border-radius:99px;padding:2px 10px;background:var(--paper);font-size:.875rem;line-height:1.5}
+details{font-size:.875rem;color:var(--ink-3)}
+summary{width:fit-content;max-width:100%;cursor:pointer;align-content:center;color:var(--accent);min-height:44px}
+summary:hover{text-decoration:underline;text-underline-offset:3px}
+.detail-body{border-inline-start:2px solid var(--line);padding:0 var(--s3) var(--s2);max-width:40em}
+.detail-body p+p{margin-top:var(--s2)}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:start}
+th,td{padding:var(--s1) var(--s4) var(--s1) 0;border-bottom:1px solid var(--line);text-align:start}
+.fig details{margin-top:var(--s1)}
+.nextprev{display:flex;justify-content:space-between;gap:var(--s4);border-top:1px solid var(--line);margin-top:var(--s6);padding-top:var(--s3);font-size:.9375rem}
+.nextprev a{display:inline-flex;gap:var(--s2);align-items:center;min-height:44px}
+.nextprev a:last-child{margin-inline-start:auto;text-align:end}
+.entry + .entry,#index:not([hidden]){margin-block-start:var(--s6)}
+.js #index,.js .entry{margin-block-start:0}
+
+/* Chart: the actual, zero-based bars are the controls, not a second set of buttons. */
+.chart-head{font-weight:600;font-size:.9375rem;margin-bottom:var(--s3)}
+.bar-chart{display:grid;grid-template-columns:2ch minmax(0,1fr);gap:0 var(--s2);font-variant-numeric:tabular-nums}
+.ticks,.plot{height:clamp(144px,32vw,218px);position:relative}
+.ticks{color:var(--ink-3);font-size:.875rem}
+.ticks span{position:absolute;right:0;top:var(--tick);transform:translateY(-50%);line-height:1}
+.plot{display:grid;grid-template-columns:1fr 1fr;align-items:end;border-bottom:2px solid var(--ink-2)}
+.gridline{position:absolute;inset-inline:0;top:var(--tick);height:1px;background:var(--line);pointer-events:none}
+.bar{justify-self:center;position:relative;display:flex;align-items:flex-start;justify-content:center;width:clamp(68px,68%,148px);height:var(--height);padding:var(--s3) var(--s1);border:2px solid var(--edge);border-radius:6px 6px 0 0;background:var(--fill);color:var(--fg);font-weight:650;font-size:clamp(.9375rem,3vw,1.1875rem);white-space:nowrap}
+.bar[data-reading]{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 2px var(--paper)}
+.bar:focus-visible{outline-style:double;outline-width:5px}
+.bar[data-min="20"]{--height:66.6667%;--edge:var(--accent);--fill:var(--accent-bg);--fg:var(--accent-ink)}
+.bar[data-min="25"]{--height:83.3333%;--edge:var(--accent-ink);--fill:var(--accent-ink);--fg:var(--paper)}
+.bar-labels{grid-column:2;display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:.875rem;font-weight:600;padding-top:var(--s2);gap:var(--s1)}
+.readout{border-left:2px solid var(--line-strong);margin-top:var(--s3);padding-left:var(--s2);min-height:2.9em;display:flex;align-items:center;font-size:.875rem;color:var(--ink-3)}
+.placement{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin-top:var(--s2);align-items:center;font-size:.875rem;color:var(--ink-3)}
+.placement a{min-height:44px;display:inline-flex;align-items:center}
+.placement [aria-current]{font-weight:650;color:var(--ink);text-decoration-thickness:2px}
+.worked{background:var(--paper-3);border-radius:var(--r-lg);padding:var(--s4) var(--s5)}
+.worked h2{font:650 .9375rem/1.4 var(--sans);letter-spacing:0}
+.worked .equation{font:400 1.75rem/1.2 var(--serif);font-variant-numeric:lining-nums tabular-nums;margin:var(--s2) 0}
+.worked p:last-child{font:400 1.0625rem/1.6 var(--serif);color:var(--ink-2)}
+.stage-tag,.margin-tag,.stage-steps{display:none}
+[data-placement=worked] .lesson{border:1px solid var(--line-strong);border-radius:var(--r-lg);box-shadow:var(--shadow-1);padding:var(--s4)}
+[data-placement=worked] .stage-tag,[data-placement=margin] .margin-tag{display:block;color:var(--accent-ink);font-weight:650;margin:0 0 var(--s2)}
+[data-placement=worked] .stage-steps{display:block;padding-inline-start:1.4em;margin:var(--s3) 0 0;font-size:.9375rem}
+@media(min-width:1024px){
+ [data-placement=margin] .lesson{width:calc(100% + 120px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6);align-items:start}
+ [data-placement=margin] .fig{padding-left:var(--s4);border-left:1px solid var(--line)}
+ [data-placement=margin] .worked{grid-column:1 / -1;max-width:680px}
+}
+
+/* Shared SVG vocabulary; every specimen has its own geometry. */
+.plate{width:100%;height:auto}
+.plot-plate{max-width:540px;margin-inline:auto}
+.plate text{font-family:var(--sans);font-size:21px;fill:var(--ink-2);font-weight:500}
+.plate .strong{font-weight:650;fill:var(--ink)}
+.plate .blue-text{fill:var(--accent-ink);font-weight:650}
+.plate .axis,.plate .guide,.plate .outline,.plate .leader,.plate .accent-stroke{fill:none;stroke:var(--ink-2);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.plate .guide{stroke:var(--line)}
+.plate .outline{stroke:var(--line-strong)}
+.plate .accent-stroke{stroke:var(--accent);stroke-width:2.5}
+.plate .leader{stroke:var(--accent-ink)}
+.plate .paper{fill:var(--paper)}
+.plate .tint{fill:var(--paper-3)}
+.plate .blue-tint{fill:var(--accent-bg)}
+.plate .blue{fill:var(--accent-ink)}
+.plate .ink{fill:var(--ink-2)}
+.plate .edge{stroke:var(--ink-2);stroke-width:1.5;stroke-linejoin:round}
+.plate .dash{stroke-dasharray:5 4}
+.note{font-size:.875rem;color:var(--ink-3);margin-top:var(--s2)}
+.canvas .note{border-top:1px solid var(--line);padding-top:var(--s2)}
+.callout-phrase{padding:0 .15em;text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:.19em;text-decoration-style:dotted;text-decoration-color:var(--line-strong);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.callout-phrase[data-active]{background:var(--accent-bg);color:var(--accent-ink);text-decoration-style:solid;text-decoration-color:var(--accent);font-weight:650}
+.scene-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin-top:var(--s2)}
+.scene-switch button{border:1px solid var(--line-strong);border-radius:var(--r);background:var(--paper);min-height:44px;padding:4px;font-size:.875rem;line-height:1.25}
+.scene-switch button[aria-pressed=true]{border:2px solid var(--accent-ink);padding:3px;background:var(--accent-bg);color:var(--accent-ink);font-weight:650}
+.scene-switch button:hover:not([aria-pressed=true]){background:var(--paper-3)}
+.scene-switch .selected:not([hidden]){display:block;font-size:.875rem}
+.no-js{margin-top:var(--s3)}
+.syntax-sentence{font:400 clamp(1.1875rem,3.5vw,1.75rem)/1.4 var(--serif);display:grid;grid-template-columns:3fr 2fr;column-gap:var(--s2);text-align:center}
+.syntax-sentence>span{display:grid;grid-template-rows:1fr auto;align-items:end;min-width:0}
+.syntax-sentence b{margin-top:var(--s2);display:block;border-top:2px solid var(--accent-ink);text-align:center;background:var(--accent-bg);padding:var(--s2) var(--s1);font:600 .875rem/1.3 var(--sans);color:var(--accent-ink)}
+.syntax-sentence .verb{border-color:var(--ink-2);background:var(--paper-3);color:var(--ink-2)}
+.syntax-inner{display:block;padding:0 0 var(--s1);border-bottom:1px dashed var(--ink-3);text-align:center}
+.syntax-note{text-align:center;margin-bottom:var(--s4);font-size:.875rem;color:var(--ink-3)}
+.rhythm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s1);align-items:stretch;text-align:center;font-size:.875rem}
+.rhythm .beat{padding-block:var(--s2);border-bottom:1px solid var(--line-strong);font-weight:650}
+.sound{border:1px solid var(--line-strong);background:var(--paper);border-radius:var(--r);display:grid;place-content:center;gap:var(--s1);min-height:75px;font-weight:600}
+.sound b{font-size:1.125rem;line-height:1.1}
+.sound.hold{grid-column:span 2;background:var(--accent-bg);border-color:var(--accent-ink);color:var(--accent-ink)}
+.sound.rest{border-style:dashed}
+
+/* Plate index: flat, visual links; not a second notebook shell. */
+.index-intro{margin-top:var(--s3)}
+.index-group{border-top:1px solid var(--line);padding-top:var(--s4);margin-top:var(--s5)}
+.index-group h2{font-size:1.375rem;margin-bottom:var(--s3)}
+.index-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);list-style:none;padding:0;margin:0}
+.index-list a{display:grid;grid-template-rows:auto auto auto;gap:var(--s1);color:var(--ink);font-size:.9375rem;line-height:1.3;text-decoration:none;min-height:44px}
+.index-list a:hover .index-name{text-decoration:underline;text-underline-offset:3px;color:var(--accent-ink)}
+.tile{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-lg);height:auto;aspect-ratio:3/2;width:100%;color:var(--accent-ink)}
+.index-name{font-weight:650}
+.tile-meta{font-size:.875rem;color:var(--ink-3)}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+@media(max-width:600px){
+ .mast-inner{padding-inline:var(--s4);min-height:56px}
+ .shell{padding:var(--s6) var(--s4) var(--s7)}
+ h1{font-size:2rem}
+ .index-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fig .canvas{padding:var(--s3)}
+ .worked{padding:var(--s4)}
+}
+@media(forced-colors:active){
+ .bar,.scene-switch button[aria-pressed=true],.callout-phrase[data-active]{border-color:ButtonText}
+ .bar[data-reading],.scene-switch button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:1px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#notebook">Skip to notebook</a>
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+<defs>
+ <symbol id="book-icon" viewBox="0 0 24 24"><path d="M4 4h6l2 2 2-2h6v15h-6l-2 1-2-1H4zM12 6v14M7 9h2m6 0h2m-10 4h2m6 0h2"/></symbol>
+ <symbol id="grid-icon" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+ <!-- All three scene frames share this background and the exact same object drawing. -->
+ <symbol id="garden" viewBox="0 0 420 230">
+  <path d="M0 0H420V230H0Z" fill="var(--paper)"/>
+  <path d="M0 93l420-17v154H0z" fill="var(--paper-3)"/>
+  <path d="M0 94l420-17M0 205l420-51M36 230l120-92m21 92 76-89m56 89 45-91" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <path d="M10 56h53m22-21h80m84 19h44m-74-21h32m127 20h36" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <!-- A garden bench; the front leg leaves the underside open. -->
+  <g stroke="var(--ink-2)" stroke-width="2" stroke-linejoin="round">
+   <path d="M36 79l-8 54h7l10-56m85-7-7 56h7l9-58" fill="var(--ink-3)"/>
+   <path d="M33 82l98-9 1 11-99 10zM31 100l99-8 1 11-101 10z" fill="var(--paper-3)"/>
+   <path d="M32 123l104-8 15 11-105 10z" fill="var(--paper)"/>
+   <path d="M46 136l105-10v7l-105 10-14-11v-9z" fill="var(--line)"/>
+   <path d="M46 143l-4 35 7 1 7-37m85-8-5 31 7-1 7-31" fill="var(--ink-3)"/>
+  </g>
+  <!-- Tapered planter, with stems and leaves instead of a label box. -->
+  <path d="M201 114l9 42q17 10 43-3l8-42z" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="2"/>
+  <ellipse cx="231" cy="110" rx="31" ry="8" fill="var(--line)" stroke="var(--ink-2)" stroke-width="2"/>
+  <path d="M232 110q-12-32-31-52m34 49q12-38 26-55m-26 52 1-59m-8 50q-17-9-22-22" fill="none" stroke="var(--ink-2)" stroke-width="2"/>
+  <path d="M210 69q-19 3-18-18 14 1 18 18m26-14q-16-2-8-24 13 11 8 24m15 12q-2-15 18-18 0 12-18 18m-32 21q-23 2-23-15 13 0 23 15" fill="var(--line-strong)" stroke="var(--ink-2)" stroke-width="1.5"/>
+  <!-- The low step meets a door drawn in perspective. -->
+  <path d="M331 95V23l67-8v74z" fill="var(--paper-3)" stroke="var(--ink-2)" stroke-width="2"/>
+  <path d="M340 86V32l50-6v54z" fill="none" stroke="var(--line-strong)" stroke-width="2"/>
+  <circle cx="380" cy="57" r="3" fill="var(--ink-2)"/>
+  <path d="M331 95l67-6 17 32-93 11-12-13zM322 132l93-11v14l-93 13-12-13v-16" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M322 132v16m-7-25 95-10" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+ </symbol>
+ <symbol id="blue-spool" viewBox="0 0 36 37">
+  <ellipse cx="18" cy="33" rx="17" ry="4" fill="var(--accent-line)"/>
+  <path d="M7 9h22v19H7z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.5"/>
+  <path d="M8 14q10 5 20 0M8 18q10 5 20 0M8 22q10 5 20 0" fill="none" stroke="var(--paper)" stroke-width="1.5"/>
+  <path d="M3 26q15 7 30 0v5q-15 8-30 0z" fill="var(--accent-ink)" stroke="var(--accent-ink)" stroke-width="1.5"/>
+  <ellipse cx="18" cy="8" rx="15" ry="6" fill="var(--accent-ink)" stroke="var(--paper)" stroke-width="1.5"/>
+  <path d="M13 8l5-3 5 3-5 3z" fill="var(--paper)"/>
+ </symbol>
+</defs>
+</svg>
+<header class="mast"><div class="mast-inner">
+ <a class="brand" href="#minutes"><svg class="icon" aria-hidden="true"><use href="#book-icon"/></svg>VisualAid notebook</a>
+ <nav aria-label="Atlas"><a class="index-link" href="#index"><svg class="icon" aria-hidden="true"><use href="#grid-icon"/></svg>Visual index</a></nav>
+</div></header>
+<div class="shell">
+ <aside class="rail" aria-label="About the atlas"><p><strong>Notebook atlas</strong></p><hr class="rail-rule"><p>Twelve ways a figure can help you read.</p><p>Original exercises<br>and invented data.</p></aside>
+ <main id="notebook" class="sheet" tabindex="-1">
+ <article id="minutes" class="entry" data-placement="inline" aria-labelledby="minutes-title">
+  <header class="entry-head"><p class="eyebrow"><span class="num">01</span><span>· Mathematics · Upper primary</span></p><h1 id="minutes-title" tabindex="-1">Drawing before lunch</h1>
+  <nav class="placement" aria-label="Figure placement"><span>Figure placement:</span><a href="#minutes" aria-current="true">Inline</a><a href="#minutes-margin">Margin</a><a href="#minutes-worked">Worked example</a></nav></header>
+  <div class="lesson">
+   <div class="passage"><div class="stage-tag small">Worked example · Read, compare, explain</div><p>Mira has <strong>20 minutes</strong> to draw before lunch. Sol has <strong>25 minutes</strong>. How much longer can Sol draw?</p></div>
+   <figure class="fig" aria-labelledby="minutes-cap">
+    <div class="margin-tag small">In the margin · Beside the question</div>
+    <div class="fig-meta"><span class="pill">Original fixture</span></div>
+    <div class="canvas">
+     <div class="chart-head">Drawing time (minutes)</div>
+     <div class="bar-chart">
+      <div class="ticks" aria-hidden="true"><span style="--tick:0%">30</span><span style="--tick:33.3333%">20</span><span style="--tick:66.6667%">10</span><span style="--tick:100%">0</span></div>
+      <div class="plot" role="group" aria-label="Drawing time, zero-based bars">
+       <i class="gridline" style="--tick:0%"></i><i class="gridline" style="--tick:33.3333%"></i><i class="gridline" style="--tick:66.6667%"></i>
+       <button class="bar" type="button" data-name="Mira" data-min="20" aria-label="Mira: 20 minutes" aria-pressed="false"><span>20 min</span></button>
+       <button class="bar" type="button" data-name="Sol" data-min="25" aria-label="Sol: 25 minutes" aria-pressed="false"><span>25 min</span></button>
+      </div>
+      <div class="bar-labels" aria-hidden="true"><span>Mira</span><span>Sol</span></div>
+     </div>
+     <p id="bar-reading" class="readout" role="status">Inspect either bar to read its time.</p>
+    </div>
+    <figcaption id="minutes-cap"><b>Drawing time.</b> Both bars start at zero.</figcaption>
+    <details><summary>Long description</summary><div class="detail-body"><table><caption class="sr-only">Drawing time</caption><thead><tr><th scope="col">Learner</th><th scope="col">Minutes</th></tr></thead><tbody><tr><th scope="row">Mira</th><td>20</td></tr><tr><th scope="row">Sol</th><td>25</td></tr></tbody></table></div></details>
+   </figure>
+   <section class="worked" aria-labelledby="worked-title"><h2 id="worked-title">Worked example · Find the gap</h2><p class="equation">25 − 20 = 5 min</p><p>Sol can draw for 5 minutes longer.</p><ol class="stage-steps"><li>Read the two times from the bars.</li><li>Subtract Mira’s time from Sol’s to find just the extra time.</li></ol></section>
+  </div>
+ </article>
+ <article id="ramp" class="entry" aria-labelledby="ramp-title">
+  <header class="entry-head"><p class="eyebrow"><span class="num">02</span><span>· Physical science · Middle school</span></p><h1 id="ramp-title" tabindex="-1">Up the ramp, then still</h1></header>
+  <div class="lesson"><div class="passage"><p>In this model, a toy cart starts at a height of 0 cm. It climbs steadily to 20 cm in 4 s and stays there until 8 s. Where does the climb end?</p></div>
+   <figure class="fig" aria-labelledby="ramp-cap">
+    <div class="fig-meta"><span class="pill">Original fixture</span></div><div class="canvas">
+    <svg class="plate plot-plate" role="img" aria-labelledby="ramp-svg" viewBox="0 0 420 261"><title id="ramp-svg">Connected model of cart height over eight seconds</title>
+     <path class="guide" d="M70 147H386M70 99H386M70 51H386M228 195V51"/><path class="axis" d="M70 48V195H386"/>
+     <path class="accent-stroke" d="M70 195L228 99H386"/>
+     <circle class="blue" cx="228" cy="99" r="5"/><circle class="blue" cx="386" cy="99" r="5"/>
+     <text x="11" y="28" class="strong">Height (cm)</text><g text-anchor="end"><text x="58" y="59">30</text><text x="58" y="107">20</text><text x="58" y="155">10</text><text x="58" y="203">0</text></g>
+     <g text-anchor="middle"><text x="70" y="224">0</text><text x="228" y="224">4</text><text x="386" y="224">8</text></g>
+     <text x="242" y="85" class="blue-text">Level</text><text x="228" y="250" text-anchor="middle" class="strong">Time (s)</text>
+    </svg><p class="note">Continuous model, not sampled measurements.</p></div>
+    <figcaption id="ramp-cap"><b>Height over time.</b> A rising segment meets a flat one.</figcaption>
+    <details><summary>Long description</summary><div class="detail-body"><p>A straight line climbs from (0 s, 0 cm) to (4 s, 20 cm). It then runs level from 4 to 8 s at a height of 20 cm.</p></div></details>
+   </figure></div>
+ </article>
+ <article id="readings" class="entry" aria-labelledby="readings-title">
+  <header class="entry-head"><p class="eyebrow"><span class="num">03</span><span>· Data literacy · Middle school</span></p><h1 id="readings-title" tabindex="-1">Three checks, not a trend</h1></header>
+  <div class="lesson"><div class="passage"><p>Ren checks the water in a model pond: 14 °C at 8 am, 17 °C at 9 am, and 19 °C at noon. Can we read the temperature at 10 am from these checks?</p></div>
+   <figure class="fig" aria-labelledby="readings-cap">
+    <div class="fig-meta"><span class="pill">Original fixture</span></div><div class="canvas">
+    <svg class="plate plot-plate" role="img" aria-labelledby="readings-svg" viewBox="0 0 420 243"><title id="readings-svg">Three unconnected temperature readings with uneven time gaps</title>
+     <path class="guide" d="M70 49H382M70 116H382M70 183H382"/><path class="axis" d="M70 49V183H382m-274 0v5m68-5v5m68-5v5m68-5v5m68-5v5"/>
+     <path class="outline dash" d="M108 183v-45m68 45v-78m204 78v-101"/>
+     <circle class="blue" cx="108" cy="138" r="6"/><circle class="blue" cx="176" cy="105" r="6"/><circle class="blue" cx="380" cy="82" r="6"/>
+     <text x="11" y="28" class="strong">Water (°C)</text><g text-anchor="end"><text x="57" y="57">22</text><text x="57" y="124">16</text><text x="57" y="191">10</text></g>
+     <g text-anchor="middle"><text x="108" y="212">8 am</text><text x="176" y="212">9 am</text><text x="244" y="212">10 am</text><text x="382" y="212">Noon</text></g>
+     <g class="blue-text"><text x="119" y="132">14°</text><text x="188" y="102">17°</text><text x="340" y="71">19°</text></g>
+    </svg><p class="note">Dots mark checks only. The gaps are unknown.</p></div>
+    <figcaption id="readings-cap"><b>Sampled temperatures.</b> Noon is three hours after the second check.</figcaption>
+    <details><summary>Long description</summary><div class="detail-body"><table><caption class="sr-only">Pond temperature checks</caption><thead><tr><th scope="col">Time</th><th scope="col">Temperature</th></tr></thead><tbody><tr><th scope="row">8 am</th><td>14 °C</td></tr><tr><th scope="row">9 am</th><td>17 °C</td></tr><tr><th scope="row">Noon</th><td>19 °C</td></tr></tbody></table><p style="margin-top:8px">No measurement was made at 10 am.</p></div></details>
+   </figure></div>
+ </article>
+ <article id="fraction" class="entry" aria-labelledby="fraction-title">
+  <header class="entry-head"><p class="eyebrow"><span class="num">04</span><span>· Mathematics · Primary</span></p><h1 id="fraction-title" tabindex="-1">Same cloth, different cuts</h1></header>
+  <div class="lesson"><div class="passage"><p>Ada dyes one of two equal parts of a cloth strip. Ben dyes two of four equal parts of another strip the same size. Who dyed more cloth?</p></div>
+   <figure class="fig" aria-labelledby="fraction-cap">
+    <div class="fig-meta"><span class="pill">Original fixture</span></div><div class="canvas">
+    <svg class="plate" role="img" aria-labelledby="fraction-svg" viewBox="0 0 420 204"><title id="fraction-svg">One half and two quarters of equal-size strips</title>
+     <defs><pattern id="dye" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="9" height="9" fill="var(--accent-bg)"/><path d="M0 0V9" stroke="var(--accent)" stroke-width="2"/></pattern></defs>
+     <path class="outline dash" d="M269 48V157"/>
+     <rect class="paper edge" x="123" y="43" width="292" height="42"/><rect x="123" y="43" width="146" height="42" fill="url(#dye)" class="edge"/>
+     <rect class="paper edge" x="123" y="111" width="292" height="42"/><rect x="123" y="111" width="146" height="42" fill="url(#dye)" class="edge"/>
+     <path class="axis" d="M196 111v42m146-42v42M123 163v7h292v-7"/>
+     <text x="7" y="71" class="strong">Ada · ½</text><text x="7" y="139" class="strong">Ben · ²⁄₄</text><text x="269" y="194" text-anchor="middle" class="blue-text">Same whole length</text>
+    </svg></div>
+    <figcaption id="fraction-cap"><b>How much is dyed?</b> The striped portions end at the same place.</figcaption>
+    <details><summary>Long description</summary><div class="detail-body"><p>The top strip has two equal parts; its left part is striped. The bottom strip has the same total length and four equal parts; its two left parts are striped. The striped lengths are equal.</p></div></details>
+   </figure></div>
+ </article>
+ <article id="roller" class="entry" aria-labelledby="roller-title">
+  <header class="entry-head"><p class="eyebrow"><span class="num">05</span><span>· Design and technology · Middle school</span></p><h1 id="roller-title" tabindex="-1">Look closely at the pattern roller</h1></header>
+  <div class="lesson"><div class="passage"><p>In Ivo’s sketch, the grip sits in the palm. A fork holds the drum at both ends so it can turn. Which part leaves the pattern on the paper?</p></div>
+   <figure class="fig" aria-labelledby="roller-cap">
+    <div class="fig-meta"><span class="pill">Original fixture</span><span>Drawn detail</span></div><div class="canvas">
+    <svg class="plate" role="img" aria-labelledby="roller-svg" viewBox="0 0 420 296"><title id="roller-svg">A drawn roller with leaders to the grip, fork, and patterned drum</title>
+     <defs>
+      <linearGradient id="grip-shade" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="var(--paper)"/><stop offset=".54" stop-color="var(--paper-3)"/><stop offset="1" stop-color="var(--line-strong)"/></linearGradient>
+      <pattern id="roller-paper" width="18" height="13" patternUnits="userSpaceOnUse" patternTransform="skewX(-22)"><path d="M1 3l5 3-5 3m7-6 5 3-5 3" fill="none" stroke="var(--accent)" stroke-width="1.25"/></pattern>
+      <clipPath id="drum-clip"><path d="M201 153L323 171Q346 181 332 216Q326 231 309 231L187 213Q163 204 177 170Q186 149 201 153Z"/></clipPath>
+     </defs>
+     <path d="M60 242l224-31 88 39-235 35z" class="paper edge"/><path d="M68 246l70 36 225-33M101 254l209-30m-193 39 207-31" class="guide"/>
+     <path d="M159 239l124-17 45 21-125 18z" fill="url(#roller-paper)" opacity=".65"/>
+     <path d="M192 226Q254 213 332 229L349 234 270 250 206 241Z" fill="var(--line)"/>
+     <!-- Far arm, then drum, then the near arm and its axle. -->
+     <path d="M199 117q14-3 26 9l40 24 59 11q13 2 13 16l-5 18-10-2 3-14q1-6-5-7l-63-11-38-22-26-7z" class="tint edge"/>
+     <path d="M324 172l1 13m-100-52 37 22 62 11" class="outline"/>
+     <path d="M201 153L323 171Q346 181 332 216Q326 231 309 231L187 213Q163 204 177 170Q186 149 201 153Z" class="blue edge"/>
+     <g clip-path="url(#drum-clip)" fill="none" stroke="var(--accent-line)" stroke-width="2.5">
+      <path d="M196 151q18 14-13 62m30-62q17 15-14 67m30-67q17 16-14 69m30-65q17 17-14 69m30-66q17 19-14 69m30-66q17 19-14 68m30-65q17 18-14 68m30-65q17 18-14 66m30-65q17 19-14 69"/>
+      <path d="M205 169l7 6-10 3m19-6 7 6-10 3m19-7 7 6-10 3m19-7 7 6-10 3m19-7 7 6-10 3m19-7 7 6-10 3m19-7 7 6-10 3m19-7 7 6-10 3M203 186l7 6-10 3m19-7 7 6-10 3m19-7 7 6-10 3m19-7 7 6-10 3m19-7 7 6-10 3m19-7 7 6-10 3m19-7 7 6-10 3"/>
+      <path d="M174 203l154 22" stroke-dasharray="3 4"/>
+     </g>
+     <ellipse cx="195" cy="183" rx="23" ry="31" transform="rotate(16 195 183)" class="blue-tint edge"/>
+     <ellipse cx="195" cy="183" rx="15" ry="23" transform="rotate(16 195 183)" class="outline"/>
+     <path d="M163 110q17-5 29 8l22 17q8 8 5 18l-14 27q-3 10-11 8-8-2-5-12l13-25q2-6-4-10l-30-19z" fill="url(#grip-shade)" class="edge"/>
+     <circle cx="195" cy="182" r="5" class="ink"/><path d="M199 136q14 7 12 15l-13 22" class="outline"/>
+     <path d="M72 82q6-12 18-11l78 24q15 4 15 17-1 14-17 14L86 107Q66 102 72 82Z" fill="url(#grip-shade)" class="edge"/>
+     <path d="M83 81q8-6 16-2l62 20m-80-8q-1 7 10 11l69 17m-54-38q-12 9-5 23m16-20q-12 9-5 23m16-20q-12 9-5 23m16-20q-12 9-5 23m16-20q-12 9-5 23m16-20q-12 9-5 23" class="outline"/>
+     <g><path class="leader" d="M72 50h35l20 43M319 115h-38l-39 27M353 189h-31l-42 16"/>
+      <g fill="var(--paper)" stroke="var(--accent-ink)" stroke-width="2"><circle cx="127" cy="93" r="3.5"/><circle cx="242" cy="142" r="3.5"/><circle cx="280" cy="205" r="3.5"/></g>
+      <text x="16" y="56" class="strong">Grip</text><text x="325" y="121" class="strong">Fork</text><text x="337" y="176" class="strong">Drum</text></g>
+    </svg></div>
+    <figcaption id="roller-cap"><b>A hand roller.</b> The design on the drum repeats on the paper.</figcaption>
+    <details><summary>Long description</summary><div class="detail-body"><p>The grooved grip extends up and left. The fork splits into two arms, one at each end of the tilted cylinder. Its near arm ends at the round axle. The drum has a dark patterned surface; a patch of that pattern is printed on the paper below.</p></div></details>
+   </figure></div>
+ </article>
+ <article id="courtyard" class="entry" aria-labelledby="courtyard-title">
+  <header class="entry-head"><p class="eyebrow"><span class="num">06</span><span>· Geography · Upper primary</span></p><h1 id="courtyard-title" tabindex="-1">Across the courtyard</h1></header>
+  <div class="lesson"><div class="passage"><p>Lea leaves the gate, turns by the fountain, then heads to the reading room. What lies west of the fountain, even though she doesn’t stop there?</p></div>
+   <figure class="fig" aria-labelledby="courtyard-cap">
+    <div class="fig-meta"><span class="pill">Original fixture</span></div><div class="canvas">
+    <svg class="plate" role="img" aria-labelledby="courtyard-svg" viewBox="0 0 420 270"><title id="courtyard-svg">Courtyard plan. A dashed route passes through three numbered stops.</title>
+     <rect class="paper" x="21" y="31" width="373" height="203"/><path class="axis" d="M21 179V31H394V234H21v-19"/>
+     <path class="tint edge" d="M34 85h100v63H34z"/><path class="outline" d="M42 92h84v49H42zM53 94v45m16-45v45m16-45v45m16-45v45m16-45v45"/>
+     <path class="tint edge" d="M253 55h122v64H253z"/><path class="outline" d="M259 63h110M259 70h110M259 104h110m-42 0v14"/>
+     <path class="guide" d="M40 177h125m-125 7h125m83-7h128m-128 7h128m-77-53v26m55-26v26"/>
+     <circle cx="204" cy="132" r="18" class="blue-tint edge"/><circle cx="204" cy="132" r="9" class="outline"/><circle cx="204" cy="132" r="2.5" class="blue"/>
+     <path class="accent-stroke dash" d="M24 196h194q13 0 13-13v-36q0-17 17-17h78v-12"/>
+     <path class="accent-stroke" d="M133 190l8 6-8 6m147-78 8 6-8 6"/>
+     <path class="axis" d="M14 186h7m-7 23h7M363 221v-42m-6 9 6-9 6 9"/><text x="363" y="173" text-anchor="middle" class="strong">N</text>
+     <g class="strong"><text x="84" y="123" text-anchor="middle">Garden</text><text x="314" y="78" text-anchor="middle">Reading</text><text x="314" y="106" text-anchor="middle">room</text><text x="204" y="103" text-anchor="middle">Fountain</text><text x="53" y="225">Gate</text></g>
+     <g fill="var(--accent-ink)"><circle cx="31" cy="196" r="13"/><circle cx="231" cy="174" r="13"/><circle cx="326" cy="130" r="13"/></g>
+     <g text-anchor="middle" style="fill:var(--paper);font-size:18px;font-weight:650"><text x="31" y="203" style="fill:inherit;font-size:inherit">1</text><text x="231" y="181" style="fill:inherit;font-size:inherit">2</text><text x="326" y="137" style="fill:inherit;font-size:inherit">3</text></g>
+    </svg><p class="note">Plan not to scale. Route: 1 Gate → 2 Fountain → 3 Reading room.</p></div>
+    <figcaption id="courtyard-cap"><b>Place is not order.</b> The dashed walk does not visit every place on the plan.</figcaption>
+    <details><summary>Long description</summary><div class="detail-body"><p>North is up. The garden is left (west) of the fountain. The gate is at the southwest entrance and the reading room is northeast of the fountain. The route goes from the gate, turns beside the fountain and ends at the reading room.</p></div></details>
+   </figure></div>
+ </article>
+ <article id="spool" class="entry" aria-labelledby="spool-title">
+  <header class="entry-head"><p class="eyebrow"><span class="num">07</span><span>· Reading · Early primary</span></p><h1 id="spool-title" tabindex="-1">Follow the blue spool</h1></header>
+  <div class="lesson"><div class="passage"><p>Noor finds a blue spool <span class="callout-phrase" data-phrase="1" data-active>under the bench</span>. She sets it <span class="callout-phrase" data-phrase="2">beside the planter</span> to free her hands. At the door, she puts it <span class="callout-phrase" data-phrase="3">on the step</span>.</p></div>
+   <figure class="fig" aria-labelledby="spool-cap">
+    <div class="fig-meta"><span class="pill">Original fixture</span><span>Drawn sequence</span></div>
+    <div class="canvas">
+     <svg data-frame="1" class="plate" role="img" aria-labelledby="spool-one" viewBox="0 0 420 230"><title id="spool-one">The blue spool under the bench</title><use href="#garden" width="420" height="230"/><use href="#blue-spool" x="80" y="132" width="36" height="37"/></svg>
+     <svg data-frame="2" class="plate" role="img" aria-labelledby="spool-two" viewBox="0 0 420 230" hidden><title id="spool-two">The same blue spool beside the planter</title><use href="#garden" width="420" height="230"/><use href="#blue-spool" x="264" y="129" width="36" height="37"/></svg>
+     <svg data-frame="3" class="plate" role="img" aria-labelledby="spool-three" viewBox="0 0 420 230" hidden><title id="spool-three">The same blue spool on top of the step</title><use href="#garden" width="420" height="230"/><use href="#blue-spool" x="351" y="84" width="36" height="37"/></svg>
+     <div class="scene-switch" role="group" aria-label="Story steps">
+      <button type="button" data-step="1" aria-pressed="true">Step 1<span class="selected" aria-hidden="true">Selected</span></button>
+      <button type="button" data-step="2" aria-pressed="false">Step 2<span class="selected" aria-hidden="true" hidden>Selected</span></button>
+      <button type="button" data-step="3" aria-pressed="false">Step 3<span class="selected" aria-hidden="true" hidden>Selected</span></button>
+     </div>
+     <p id="scene-status" class="sr-only" role="status"></p>
+     <noscript><p class="note no-js">The picture shows step 1. The long description lists all three steps.</p></noscript>
+    </div>
+    <figcaption id="spool-cap"><b>One spool, three places.</b> Choose a step to match the picture to the words.</figcaption>
+    <details><summary>Long description</summary><div class="detail-body"><ol><li>The blue spool with a diamond on top sits on the paving between the bench’s legs.</li><li>The same spool sits on the paving just to the right of the planter.</li><li>The spool sits on the top surface of the step in front of the door.</li></ol></div></details>
+   </figure></div>
+ </article>
+ <article id="badge" class="entry" aria-labelledby="badge-title">
+  <header class="entry-head"><p class="eyebrow"><span class="num">08</span><span>· Materials · Middle school</span></p><h1 id="badge-title" tabindex="-1">Inside a cloth badge</h1></header>
+  <div class="lesson"><div class="passage"><p>In Tavi’s badge, a cloth face covers a quilted pad. A backing sits beneath the pad. What would you touch first if you peeled back the face?</p></div>
+   <figure class="fig" aria-labelledby="badge-cap">
+    <div class="fig-meta"><span class="pill">Original fixture</span></div><div class="canvas">
+    <svg class="plate" role="img" aria-labelledby="badge-svg" viewBox="0 0 420 238"><title id="badge-svg">A cutaway showing a cloth face above a pad and backing</title>
+     <defs><pattern id="weave" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="var(--accent-bg)"/><path d="M1 3h5m2 0h3M3 7v4m6-4v4" stroke="var(--accent-ink)" stroke-width="1.2"/></pattern></defs>
+     <path class="ink edge" d="M59 157l102-31 99 22v16l-102 33-99-23z"/>
+     <path class="paper edge" d="M59 109l102-31 99 22v48l-102 32-99-23z"/>
+     <path d="M60 110l101-31 98 22-101 31z" fill="var(--paper-3)" stroke="var(--ink-2)" stroke-width="1.5"/>
+     <path class="outline" d="M158 132v48m-93-52q12-6 24 7t23 6 23 7 23 3m-93-8q12-6 24 7t23 5 23 8 23 3m0-12q14-16 25-9t23-8 25-7 28-9m-101 45q14-14 25-8t23-7 25-7 28-8"/>
+     <path d="M57 104l102-32q33-28 15-42l95 24q20 9-2 35l-6 10-103 34-101-24z" fill="url(#weave)" class="edge"/>
+     <path class="axis" d="M158 133l101-34m-101 81 102-32m-102 32v17"/>
+     <g><path class="leader" d="M253 67h23m-22 65h22m-22 28 20 23h2"/><circle class="blue" cx="253" cy="67" r="3"/><circle class="blue" cx="254" cy="132" r="3"/><circle class="blue" cx="254" cy="160" r="3"/>
+      <text x="285" y="74" class="strong">Cloth face</text><text x="285" y="140" class="strong">Pad</text><text x="285" y="190" class="strong">Backing</text></g>
+    </svg><p class="note">Cutaway, not to scale.</p></div>
+    <figcaption id="badge-cap"><b>Three layers in contact.</b> The drawing peels back a corner of the face.</figcaption>
+    <details><summary>Long description</summary><div class="detail-body"><p>A woven face lies on top. Its lifted corner exposes the thicker, wavy pad. A thin, solid backing is directly under the pad.</p></div></details>
+   </figure></div>
+ </article>
+ <article id="turn" class="entry" aria-labelledby="turn-title">
+  <header class="entry-head"><p class="eyebrow"><span class="num">09</span><span>· Geometry · Middle school</span></p><h1 id="turn-title" tabindex="-1">A quarter turn around O</h1></header>
+  <div class="lesson"><div class="passage"><p>Jay turns an L-shaped tile a quarter turn clockwise around O. Follow the marked corner. What changes, and what stays the same?</p></div>
+   <figure class="fig" aria-labelledby="turn-cap">
+    <div class="fig-meta"><span class="pill">Original fixture</span></div><div class="canvas">
+    <svg class="plate" role="img" aria-labelledby="turn-svg" viewBox="0 0 420 267"><title id="turn-svg">An L tile rotated ninety degrees clockwise around O</title>
+     <defs><pattern id="tile-grid" width="23" height="23" x="11" y="7" patternUnits="userSpaceOnUse"><path d="M0 0H23M0 0V23" stroke="var(--line)" stroke-width="1.5"/></pattern></defs>
+     <rect x="11" y="7" width="230" height="253" fill="url(#tile-grid)" class="outline"/>
+     <path class="outline dash" d="M98 165L195 145l-20-97"/>
+     <path d="M98 165H168V188H125V228H98Z" class="paper edge dash"/>
+     <path d="M98 165H168V188H125V228H98Z" transform="rotate(90 195 145)" class="blue-tint edge"/>
+     <path class="accent-stroke" d="M56 169A141 141 0 0 1 123 24m-13 1 13-1-6 12"/>
+     <circle cx="195" cy="145" r="5" class="ink"/><circle cx="98" cy="165" r="5" class="blue"/><circle cx="175" cy="48" r="5" class="blue"/>
+     <text x="205" y="153" class="strong">O</text><text x="257" y="51" class="blue-text">After turn</text><text x="257" y="224" class="strong">Start</text>
+     <path class="outline" d="M183 64h64m-112 150h112"/>
+     <text x="257" y="116" class="strong">90° clockwise</text>
+    </svg></div>
+    <figcaption id="turn-cap"><b>One rigid turn.</b> The tile keeps its size and shape; the corner moves around O.</figcaption>
+    <details><summary>Long description</summary><div class="detail-body"><p>The starting tile is dashed and lies below and left of O. The tile after a clockwise quarter turn is solid and above and left of O. A dot marks the same corner in both tiles. Its two guide lines from O are equal in length and at right angles.</p></div></details>
+   </figure></div>
+ </article>
+ <article id="phrase" class="entry" aria-labelledby="phrase-title">
+  <header class="entry-head"><p class="eyebrow"><span class="num">10</span><span>· Language · Upper primary</span></p><h1 id="phrase-title" tabindex="-1">What exactly rattled?</h1></header>
+  <div class="lesson"><div class="passage"><p>In “The jars on the shelf rattled,” which words tell us what rattled? Try keeping “the jars” and removing “on the shelf.”</p></div>
+   <figure class="fig" aria-labelledby="phrase-cap">
+    <div class="fig-meta"><span class="pill">Original fixture</span></div><div class="canvas">
+     <div class="syntax-sentence" aria-hidden="true"><span><span>The jars <span class="syntax-inner">on the shelf</span></span><b>Subject</b></span><span>rattled.<b class="verb">Verb</b></span></div>
+     <p class="note">“On the shelf” describes the jars. It stays inside the subject.</p>
+    </div>
+    <figcaption id="phrase-cap"><b>Words that work together.</b> The subject includes more than just the noun.</figcaption>
+    <details><summary>Long description</summary><div class="detail-body"><p>Sentence: “The jars on the shelf rattled.” Subject: “The jars on the shelf.” The smaller phrase “on the shelf” modifies “jars.” Verb: “rattled.”</p></div></details>
+   </figure></div>
+ </article>
+ <article id="rhythm" class="entry" aria-labelledby="rhythm-title">
+  <header class="entry-head"><p class="eyebrow"><span class="num">11</span><span>· Music · Primary</span></p><h1 id="rhythm-title" tabindex="-1">Tap, hold, leave a space</h1></header>
+  <div class="lesson"><div class="passage"><p>On beat one, tap the desk. Start a hum on beat two and keep it going through beat three. On beat four, make no sound. How many beats does the hum last?</p></div>
+   <figure class="fig" aria-labelledby="rhythm-cap">
+    <div class="fig-meta"><span class="pill">Original fixture</span></div><div class="canvas">
+     <div class="rhythm" aria-hidden="true">
+      <span class="beat">Beat 1</span><span class="beat">Beat 2</span><span class="beat">Beat 3</span><span class="beat">Beat 4</span>
+      <span class="sound"><b>●</b>Tap</span><span class="sound hold"><b>●━━━━</b>Hum · hold</span><span class="sound rest"><b>–</b>Rest</span>
+     </div><p class="note">Each beat takes the same amount of time.</p>
+    </div>
+    <figcaption id="rhythm-cap"><b>A four-beat bar.</b> The hum crosses a beat without starting again.</figcaption>
+    <details><summary>Long description</summary><div class="detail-body"><p>Beat 1: tap once. Beats 2 and 3: one continuous hum. Beat 4: rest for one beat.</p></div></details>
+   </figure></div>
+ </article>
+ <article id="archive" class="entry" aria-labelledby="archive-title">
+  <header class="entry-head"><p class="eyebrow"><span class="num">12</span><span>· Local history · Middle school</span></p><h1 id="archive-title" tabindex="-1">Three dates in the hall’s log</h1></header>
+  <div class="lesson"><div class="passage"><p>The log for the imaginary Alder Hall records a closure on 1 May, a repair on 4 May and a reopening on 10 May. Which gap was longer: closure to repair, or repair to reopening?</p></div>
+   <figure class="fig" aria-labelledby="archive-cap">
+    <div class="fig-meta"><span class="pill">Original fixture</span></div><div class="canvas">
+    <svg class="plate" role="img" aria-labelledby="archive-svg" viewBox="0 0 420 210"><title id="archive-svg">Timeline with an interval of three days followed by six days</title>
+     <path class="outline" d="M53 88V67H155V88m0 0V67H359V88"/>
+     <text x="104" y="52" text-anchor="middle" class="blue-text">3 days</text><text x="257" y="52" text-anchor="middle" class="blue-text">6 days</text>
+     <path class="axis" d="M41 110H388m-8-6 8 6-8 6M87 104v12m34-12v12m68-12v12m34-12v12m34-12v12m34-12v12m34-12v12"/>
+     <g fill="var(--accent-ink)"><circle cx="53" cy="110" r="6"/><circle cx="155" cy="110" r="6"/><circle cx="359" cy="110" r="6"/></g>
+     <g text-anchor="middle"><text x="53" y="145" class="strong">1 May</text><text x="155" y="145" class="strong">4 May</text><text x="359" y="145" class="strong">10 May</text><text x="53" y="174">Closed</text><text x="155" y="174">Repaired</text><text x="359" y="174">Reopened</text></g>
+    </svg><p class="note">One tick per day. Only recorded events are marked with dots.</p></div>
+    <figcaption id="archive-cap"><b>An invented logbook.</b> Spacing shows elapsed time, not just event order.</figcaption>
+    <details><summary>Long description</summary><div class="detail-body"><p>The first two entries are 3 days apart. The next two entries are 6 days apart. The interval between repair and reopening is twice as long.</p></div></details>
+   </figure></div>
+ </article>
+ <section id="index" aria-labelledby="index-title">
+  <header class="entry-head"><p class="eyebrow">Notebook atlas · 12 specimens</p><h1 id="index-title" tabindex="-1">Visual index</h1><p class="lead index-intro">Find a figure by what it helps you see.</p></header>
+  <div class="index-group"><h2>Measure and compare</h2><ul class="index-list">
+   <li><a href="#minutes"><svg class="tile" viewBox="0 0 120 80" aria-hidden="true"><path d="M19 62H103" stroke="currentColor" fill="none" stroke-width="2"/><rect x="32" y="31" width="22" height="30" rx="2" fill="var(--accent-bg)" stroke="currentColor" stroke-width="2"/><rect x="68" y="22" width="22" height="39" rx="2" fill="currentColor"/></svg><span class="index-name">Drawing before lunch</span><span class="tile-meta">01 · Compare bars</span></a></li>
+   <li><a href="#ramp"><svg class="tile" viewBox="0 0 120 80" aria-hidden="true"><path d="M22 17v44h80M22 61l39-29h40" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="61" cy="32" r="3" fill="currentColor"/></svg><span class="index-name">Up the ramp, then still</span><span class="tile-meta">02 · Read a line</span></a></li>
+   <li><a href="#readings"><svg class="tile" viewBox="0 0 120 80" aria-hidden="true"><path d="M22 17v44h80m-68 0V48m19 13V35m45 26V23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/><path d="M22 17v44h80" fill="none" stroke="currentColor" stroke-width="1.5"/><g fill="currentColor"><circle cx="34" cy="48" r="4"/><circle cx="53" cy="35" r="4"/><circle cx="98" cy="23" r="4"/></g></svg><span class="index-name">Three checks, not a trend</span><span class="tile-meta">03 · Read only the dots</span></a></li>
+   <li><a href="#fraction"><svg class="tile" viewBox="0 0 120 80" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><path d="M21 23h78v13H21zm0 22h78v13H21z" fill="var(--paper)"/><path d="M21 23h39v13H21zm0 22h39v13H21z" fill="var(--accent-line)"/><path d="M40.5 45v13m39-13v13"/></g></svg><span class="index-name">Same cloth, different cuts</span><span class="tile-meta">04 · Compare fractions</span></a></li>
+  </ul></div>
+  <div class="index-group"><h2>Locate and follow</h2><ul class="index-list">
+   <li><a href="#roller"><svg class="tile" viewBox="0 0 120 80" aria-hidden="true"><path d="M26 20l26 11-4 9-26-10Z" fill="var(--paper)" stroke="currentColor" stroke-width="2"/><path d="M48 39l14 6-4 12m0-15 28 4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M60 49l31 6c10 1 6 15-2 13l-32-7c-8-1-6-15 3-12Z" fill="var(--accent-line)" stroke="currentColor" stroke-width="2"/><path d="M32 15h16l16 17m26 4h12l-15 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="index-name">Look closely at the pattern roller</span><span class="tile-meta">05 · Find a part</span></a></li>
+   <li><a href="#courtyard"><svg class="tile" viewBox="0 0 120 80" aria-hidden="true"><path d="M20 17h80v46H20zM26 30h22v17H26zm50-6h16v17H76z" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/><circle cx="62" cy="37" r="6" fill="var(--accent-line)" stroke="currentColor"/><path d="M22 56h48V45h14v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></svg><span class="index-name">Across the courtyard</span><span class="tile-meta">06 · Separate map from route</span></a></li>
+   <li><a href="#spool"><svg class="tile" viewBox="0 0 120 80" aria-hidden="true"><use href="#garden" x="5" y="9" width="110" height="61"/><use href="#blue-spool" x="26" y="44" width="10" height="10"/></svg><span class="index-name">Follow the blue spool</span><span class="tile-meta">07 · Match words to a scene</span></a></li>
+   <li><a href="#badge"><svg class="tile" viewBox="0 0 120 80" aria-hidden="true"><path d="M25 45l35-11 34 12v8L60 66 25 56Z" fill="currentColor"/><path d="M25 33l35-12 34 11v11L60 55 25 45Z" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/><path d="M25 33l35-12q8-6 4-12l33 11q5 8-3 12L60 44Z" fill="var(--accent-line)" stroke="currentColor" stroke-width="1.5"/></svg><span class="index-name">Inside a cloth badge</span><span class="tile-meta">08 · Read layers</span></a></li>
+  </ul></div>
+  <div class="index-group"><h2>Read structure and change</h2><ul class="index-list">
+   <li><a href="#turn"><svg class="tile" viewBox="0 0 120 80" aria-hidden="true"><path d="M38 44h26v9H48v14H38Z" fill="var(--paper)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M68 17v26h-9V27H45V17Z" fill="var(--accent-line)" stroke="currentColor" stroke-width="1.5"/><path d="M25 49q-7-18 12-27m-7 0h7l-2 7" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="77" cy="49" r="3" fill="currentColor"/></svg><span class="index-name">A quarter turn around O</span><span class="tile-meta">09 · Track a corner</span></a></li>
+   <li><a href="#phrase"><svg class="tile" viewBox="0 0 120 80" aria-hidden="true"><path d="M17 50v6h60v-6m7 0v6h19v-6m-62-11v5h36v-5M17 29h16m8 0h12m6 0h18m7 0h19" stroke="currentColor" fill="none" stroke-width="2"/></svg><span class="index-name">What exactly rattled?</span><span class="tile-meta">10 · Group words</span></a></li>
+   <li><a href="#rhythm"><svg class="tile" viewBox="0 0 120 80" aria-hidden="true"><path d="M17 27h86m-86-3v6m22-6v6m21-6v6m22-6v6m21-6v6" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="25" cy="49" r="4" fill="currentColor"/><path d="M46 49h34m11 0h9" stroke="currentColor" fill="none" stroke-width="2"/><circle cx="46" cy="49" r="4" fill="currentColor"/></svg><span class="index-name">Tap, hold, leave a space</span><span class="tile-meta">11 · Count beats</span></a></li>
+   <li><a href="#archive"><svg class="tile" viewBox="0 0 120 80" aria-hidden="true"><path d="M19 49h83m-72-4v8m9-8v8m18-8v8m9-8v8m9-8v8m9-8v8m9-8v8M21 38v-8h27v8m0 0v-8h54v8" stroke="currentColor" fill="none" stroke-width="1.5"/><g fill="currentColor"><circle cx="21" cy="49" r="3.5"/><circle cx="48" cy="49" r="3.5"/><circle cx="102" cy="49" r="3.5"/></g></svg><span class="index-name">Three dates in the hall’s log</span><span class="tile-meta">12 · Compare time gaps</span></a></li>
+  </ul></div>
+  <div class="index-group"><details><summary>About these fixtures</summary><div class="detail-body"><p>All passages, observations, names and scenes are invented for this atlas. The illustrations and diagrams were drawn for these exercises; they do not document real objects or events.</p><p>This standalone design study uses Absolute Learning’s chosen views-v2 tokens and local font fallbacks. It does not save learner work or connect to Absolute Learning.</p></div></details></div>
+ </section>
+ <nav class="nextprev" id="leaf-links" aria-label="Turn the notebook page" hidden></nav>
+ </main>
+</div>
+<script>
+(() => {
+ 'use strict';
+ const sheet = document.querySelector('.sheet');
+ const entries = [...sheet.querySelectorAll('article')];
+ const index = document.getElementById('index');
+ const atlasLink = document.querySelector('.index-link');
+ const pager = document.getElementById('leaf-links');
+ const comparison = entries[0];
+ const placements = new Map([['minutes','inline'], ['minutes-margin','margin'], ['minutes-worked','worked']]);
+ const placeLinks = [...comparison.querySelectorAll('.placement a')];
+ const frames = [...document.querySelectorAll('[data-frame]')];
+ const stepButtons = [...document.querySelectorAll('[data-step]')];
+ const phrases = [...document.querySelectorAll('[data-phrase]')];
+ const sceneStatus = document.getElementById('scene-status');
+
+ function selectScene(step, announce = false) {
+   frames.forEach(frame => { frame.toggleAttribute('hidden', frame.dataset.frame !== step); });
+   phrases.forEach(phrase => { phrase.toggleAttribute('data-active', phrase.dataset.phrase === step); });
+   stepButtons.forEach(button => {
+     const selected = button.dataset.step === step;
+     button.setAttribute('aria-pressed', String(selected));
+     button.querySelector('.selected').hidden = !selected;
+   });
+   if (announce) {
+     const phrase = phrases.find(item => item.dataset.phrase === step);
+     sceneStatus.textContent = `Step ${step}: ${phrase.textContent}.`;
+   }
+ }
+ stepButtons.forEach(button => button.addEventListener('click', () => {
+   const step = button.dataset.step;
+   selectScene(step, true);
+   // Make this view shareable and reloadable, without adding a Back entry for each step.
+   history.replaceState(null, '', `#spool-${step}`);
+ }));
+
+ function turnLink(entry, direction) {
+   const link = document.createElement('a');
+   link.href = `#${entry?.id ?? 'index'}`;
+   const title = entry?.querySelector('h1').textContent ?? 'Visual index';
+   link.textContent = direction === 'left' ? `← ${title}` : `${title} →`;
+   return link;
+ }
+ function showRoute(moveFocus) {
+   const route = location.hash.slice(1);
+   const placement = placements.get(route) ?? 'inline';
+   const scene = /^spool-([123])$/.exec(route);
+   const active = route === 'index' ? index : scene ? document.getElementById('spool') :
+     entries.find(entry => entry.id === route) ?? comparison;
+   for (const page of [...entries, index]) page.hidden = page !== active;
+   atlasLink.toggleAttribute('aria-current', active === index);
+   if (active === index) atlasLink.setAttribute('aria-current', 'page');
+   comparison.dataset.placement = placement;
+   for (const link of placeLinks) {
+     if (placements.get(link.hash.slice(1)) === placement) link.setAttribute('aria-current', 'true');
+     else link.removeAttribute('aria-current');
+   }
+   selectScene(scene?.[1] ?? '1');
+   sceneStatus.textContent = '';
+   pager.hidden = active === index;
+   if (active !== index) {
+     const i = entries.indexOf(active);
+     pager.replaceChildren(turnLink(entries[i - 1], 'left'), turnLink(entries[i + 1], 'right'));
+   }
+   const title = active.querySelector('h1');
+   document.title = `${title.textContent} · VisualAid notebook`;
+   if (moveFocus) {
+     window.scrollTo(0, 0);
+     title.focus({preventScroll: true});
+   }
+ }
+ document.querySelector('.skip').addEventListener('click', event => {
+   event.preventDefault();
+   sheet.querySelector(':is(article,#index):not([hidden]) h1').focus();
+ });
+ showRoute(false);
+ document.documentElement.classList.add('js');
+ addEventListener('hashchange', () => showRoute(true));
+
+ const bars = [...document.querySelectorAll('.bar')];
+ const readout = document.getElementById('bar-reading');
+ let hovered = null;
+ let focused = null;
+ let pinned = null;
+ function inspect() {
+   const active = hovered ?? focused ?? pinned;
+   for (const bar of bars) {
+     bar.toggleAttribute('data-reading', bar === active);
+     bar.setAttribute('aria-pressed', String(bar === pinned));
+   }
+   const next = active ? `${active.dataset.name} · ${active.dataset.min} minutes` : 'Inspect either bar to read its time.';
+   if (readout.textContent !== next) readout.textContent = next;
+ }
+ bars.forEach(bar => {
+   bar.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') { hovered = bar; inspect(); } });
+   bar.addEventListener('pointerleave', () => { if (hovered === bar) { hovered = null; inspect(); } });
+   bar.addEventListener('focus', () => { focused = bar; hovered = null; inspect(); });
+   bar.addEventListener('blur', () => { if (focused === bar) { focused = null; inspect(); } });
+   bar.addEventListener('click', () => { pinned = pinned === bar ? null : bar; hovered = null; inspect(); });
+ });
+})();
+</script>
+</body>
+</html>

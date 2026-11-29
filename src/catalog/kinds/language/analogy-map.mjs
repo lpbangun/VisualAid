@@ -4,6 +4,8 @@ import { specimen } from '../../reference/examples.mjs';
 import { checkedIndex, checkedTextRows, exampleIndex, indexFallback, orderedIndex } from '../../lib/language/evidence.mjs';
 import { withTextTable } from '../../lib/table-evidence.mjs';
 
+import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
+
 export const id = 'analogy-map';
 const matchingIndex = pairs => orderedIndex(pairs.map(({ from, to }) => `${from.label} ↔ ${to.label}`));
 export const schema = object({
@@ -45,8 +47,8 @@ export function render({ left, right, pairs, limit }, { hue }) {
   </svg>`;
   const rows = pairs.map(({ from, to, explanation }) => `<li><details>
     <summary><bdi class="analogy-from">${escape(from.label)}</bdi>${wire}<bdi class="analogy-to">${escape(to.label)}</bdi></summary>
-    <div class="analogy-note"><p><strong>Match:</strong> ${escape(explanation)}</p><p>${escape(from.description)} ${escape(to.description)}</p></div>
-  </details></li>`).join('');
+    <div class="analogy-note"><p>${escape(from.description)}</p><p>${escape(to.description)}</p></div>
+  </details><p class="analogy-match">${escape(explanation)}</p></li>`).join('');
   return `<div class="analogy-head"><div><small>Familiar</small><strong><bdi>${escape(left)}</bdi></strong></div><div><small>New idea</small><strong><bdi>${escape(right)}</bdi></strong></div></div>
     <ul class="analogy-pairs" role="list" aria-label="Correspondences">${rows}</ul>
     ${limit ? `<details class="analogy-limit"><summary>Where the analogy stops</summary><p>${escape(limit)}</p></details>` : ''}`;
@@ -59,17 +61,20 @@ ${scope} .analogy-head, ${scope} .analogy-pairs summary { display: grid; grid-te
 ${scope} .analogy-head > div { text-align: center; padding: .24rem .38rem .42rem; border-block-end: 2px solid var(--va-hue-mark); }
 ${scope} .analogy-head > div:last-child { grid-column: 3; }
 ${scope} .analogy-head :is(strong, small) { display: block; }
-${scope} .analogy-head small { color: var(--va-hue-ink); font-weight: 650; letter-spacing: .04em; }
-${scope} .analogy-head strong { font-size: 1.05rem; }
+${scope} .analogy-head small { color: var(--va-hue-ink); font: ${labelFace()}; }
+${scope} .analogy-head strong { font: ${titleFace()}; }
 ${scope} .analogy-pairs { padding: 0; margin: .2rem 0 .45rem; list-style: none; }
 ${scope} .analogy-pairs summary { inline-size: 100%; align-items: center; cursor: pointer; padding: .13rem 0; }
 ${scope} .analogy-pairs summary::-webkit-details-marker { display: none; }
-${scope} .analogy-pairs bdi { position: relative; display: block; min-inline-size: 0; text-align: center; background: var(--va-paper-2); padding: .38rem 1.02rem; font-size: .92rem; }
+${scope} .analogy-pairs bdi { position: relative; display: block; min-inline-size: 0; text-align: center; background: var(--va-paper-2); padding: .42rem 1.02rem; border: 1px solid var(--va-rule); border-radius: 4px; font: ${titleFace(16)}; }
 ${scope} .analogy-to::after { content: ''; position: absolute; inset: .8em .45em auto auto; inline-size: .42em; block-size: .42em; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(45deg); }
 ${scope} details[open] .analogy-to::after { transform: rotate(225deg); inset-block-start: 1.05em; }
 ${scope} .analogy-pairs details[open] bdi, ${scope} .analogy-pairs summary:is(:hover,:focus-visible) bdi { text-decoration: underline; background: var(--va-hue-tint); }
-${scope} .analogy-note { margin: .14rem 0 .32rem; padding-inline: .65rem; border-inline-start: 2px solid var(--va-hue-mark); font-size: .87rem; }
-${scope} .analogy-note p { margin-block: .24rem; }
+${scope} .analogy-note { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font: ${readingFace(14)}; }
+${scope} .analogy-note p { margin: 4px 0; padding: 6px; background: var(--va-paper-2); }
+${scope} .analogy-pairs li { padding: 6px 0; border-block-end: 1px solid var(--va-grid); }
+${scope} .analogy-match { font: ${readingFace()}; text-align: center; }
+${scope} .analogy-limit p { font: ${readingFace()}; }
 ${scope} .analogy-limit { margin-block-start: .4rem; font-size: .87rem; }
 ${scope} .analogy-limit summary { cursor: pointer; }
 @media (forced-colors: active) {

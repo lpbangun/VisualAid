@@ -1,5 +1,6 @@
 import { escape } from '../../drawing.mjs';
 import { inspection, keyRadius } from '../presentation.mjs';
+import { labelFace, readingFace, titleFace } from '../process/figure-type.mjs';
 
 export const text = value => `<bdi>${escape(value)}</bdi>`;
 export const svg = (width, height, body, className = '') =>
@@ -22,13 +23,14 @@ export function arrow(x, y, dx, dy, size = 7) {
 export const scoped = (id, css) => css.replaceAll('$', `[data-va-kind="${id}"]`);
 export const common = id => scoped(id, `
 $ .st-svg { display: block; inline-size: 100%; block-size: auto; margin-inline: auto; color: var(--va-ink); }
-$ .st-svg-label { fill: currentColor; font: 700 14px system-ui, sans-serif; }
+$ .st-svg-label { fill: currentColor; font: ${labelFace(15)}; }
 $ .st-arrow { fill: currentColor; }
 $ .st-observation { min-block-size: 24px; padding: .25rem .35rem; border-radius: ${keyRadius}; }
 $ .st-observation[tabindex]:is(:hover, :focus-visible) { background: var(--va-paper-2); }
-$ .st-observation-title { display: flex; gap: .45rem; align-items: baseline; }
+$ .st-observation-title { display: flex; gap: .45rem; align-items: baseline; font: ${titleFace(16)}; }
 ${inspection('$', '.st-observation', '.st-note')}
-$ .st-badge { display: inline-grid; flex: none; place-items: center; min-inline-size: 1.55rem; min-block-size: 1.55rem; padding-inline: .15rem; border: 1px solid var(--va-hue-mark); border-radius: ${keyRadius}; background: var(--va-hue-tint); color: var(--va-hue-ink); font: 700 .76rem/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+$ .st-note { font: ${readingFace(14)}; }
+$ .st-badge { display: inline-grid; flex: none; place-items: center; min-inline-size: 1.55rem; min-block-size: 1.55rem; padding-inline: .15rem; border: 1px solid var(--va-hue-mark); border-radius: ${keyRadius}; background: var(--va-hue-tint); color: var(--va-hue-ink); font: ${labelFace()}; font-variant-numeric: tabular-nums; }
 @media (forced-colors: active) {
   $ .st-badge { border-color: currentColor; }
 }

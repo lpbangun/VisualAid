@@ -24,7 +24,7 @@ test('all ten process modules render both lesson levels; first fallbacks keep th
       assert.equal(primary.kind, id);
       assert.equal(alternate.kind, fallback);
       for (const key of ['alt', 'bindings', 'refs']) assert.deepEqual(alternate[key], primary[key]);
-      assert.match(render(primary), ['flow','ordered-list'].includes(id) ? /<ol/ : /<svg class="p-figure"/);
+      assert.match(render(primary), ['flow','ordered-list'].includes(id) ? /<ol/ : /<svg class="(?:p-figure|dg-sheet)\b/);
     }
   }
 });
@@ -43,6 +43,21 @@ test('cycle checks directed closing edge and identifies restart in text', () => 
   assert.match(visual(e).alt[0].items.at(-1), /Back to Surface water/);
   e.proposal.fields.restart = e.proposal.fields.links[0];
   rejects(e, '/fields/restart', 'cycle-open');
+});
+
+test('cycles with three to eight phases use a closed ring', () => {
+  const html = render(visual(example('cycle', 1)));
+  assert.equal((html.match(/class="ring-arc"/g) ?? []).length, 6);
+  assert.equal((html.match(/class="ring-label"/g) ?? []).length, 6);
+  assert.doesNotMatch(html, /Stage 01|Phase 01|dg-sheet/);
+});
+
+test('routing binds one quantitative score to each destination', () => {
+  const e = example('routing',1), r = visual(e);
+  assert.deepEqual(r.spec.choices.map(c=>c.score),[.06,.32,.12,.03,.4,.07]);
+  assert.equal((render(r).match(/class="weighted-route"/g) ?? []).length,2);
+  e.brief.datasets[0].rows[0].y=1.01;
+  rejects(e,'/fields/scores');
 });
 
 test('timeline keeps proportional timestamps and rejects unbound or nonordinal samples', () => {

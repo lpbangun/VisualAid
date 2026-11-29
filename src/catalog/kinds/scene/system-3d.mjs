@@ -3,7 +3,7 @@ import { sequenceSchema } from '../../reference/sequence.mjs';
 import { checkSequence } from '../../lib/process/evidence.mjs';
 import { keyedParts } from '../../lib/process/staged-fallback.mjs';
 import { box, cylinder, compileObject, connectionsSchema, objectExample, partsSchema, renderObject, statesSchema } from '../../lib/spatial/models.mjs';
-import { spatialStyles } from '../../lib/spatial/styles.mjs';
+import { objectStyles } from '../../lib/scene/object-styles.mjs';
 export { mount } from '../../lib/spatial/mount.mjs';
 
 export const id = 'system-3d';
@@ -20,7 +20,7 @@ export function compile(fields, ctx) {
   return result;
 }
 export const render = renderObject;
-export const styles = spatialStyles(id);
+export const styles = objectStyles(id);
 
 // Emphasis is shown by part, not by live wires. The unchanged source
 // alternative contains exactly which routes are live or inactive per state.

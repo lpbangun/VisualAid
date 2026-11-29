@@ -1,5 +1,6 @@
 import { identifier, items, object, paragraph, requireAt, table } from '../../contracts.mjs';
-import { axisName, formatValue } from '../../drawing.mjs';
+import { axisName, escape, formatValue } from '../../drawing.mjs';
+import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { badge, common, keyLabel, observation, scoped, svg, text } from '../../lib/structure/presentation.mjs';
 
@@ -27,29 +28,35 @@ export function compile({ dataset }, ctx) {
 }
 
 export function render({ title, unit, total, portions }) {
-  const width = 460, base = 10, top = 21, bottom = 76, lift = 12;
+  const width = 908, base = 14, top = 42, bottom = 165, lift = 24;
   const segments = portions.map(({ start, end }, i) => {
     const x = base + start * width, u = base + end * width;
     const face = `<path class="st-slice${i % 2 ? ' st-slice-alt' : ''}" d="M ${x} ${top} H ${u} V ${bottom} H ${x} Z M ${x} ${top} l ${lift} -${lift} H ${u + lift} L ${u} ${top} Z"/>`;
     const cut = i ? `<path class="st-cut" d="M ${x + lift} ${top - lift} l -${lift} ${lift} V ${bottom}"/>` : '';
-    return `${face}${cut}${u - x >= 24 ? keyLabel((x + u) / 2, (top + bottom) / 2, i + 1) : ''}`;
+    const mid = (x + u) / 2;
+    const written = u - x > portions[i].label.length * 17 + 27;
+    const label = written ? `<text class="st-slice-name" x="${mid}" y="${(top + bottom) / 2 - 9}" text-anchor="middle">${escape(portions[i].label)}</text>${keyLabel(mid, (top + bottom) / 2 + 21, formatValue(portions[i].value, unit))}` : keyLabel(mid, (top + bottom) / 2, i + 1);
+    return `${face}${cut}${u - x >= 43 ? label : ''}`;
   }).join('');
-  const narrow = portions.flatMap(({ start, end }, i) => (end - start) * width < 24 ? [{ x: base + (start + end) / 2 * width, number: i + 1 }] : []);
+  const narrow = portions.flatMap(({ start, end }, i) => (end - start) * width < 43 ? [{ x: base + (start + end) / 2 * width, number: i + 1 }] : []);
   const detail = narrow.length === 1 ? narrow[0] : null;
-  const leader = detail ? `<path class="st-cut" d="M ${detail.x} ${bottom} V 92"/>${keyLabel(detail.x, 105, detail.number)}` : '';
-  const end = base + width, drawing = svg(493, detail ? 119 : 87, `<path class="st-end" d="M ${end} ${top} l ${lift} -${lift} V ${bottom - lift} L ${end} ${bottom} Z"/>${segments}
+  const leader = detail ? `<path class="st-cut" d="M ${detail.x} ${bottom} V 191"/>${keyLabel(Math.min(detail.x, 924), 212, detail.number)}` : '';
+  const end = base + width, drawing = svg(960, detail ? 238 : 177, `<path class="st-end" d="M ${end} ${top} l ${lift} -${lift} V ${bottom - lift} L ${end} ${bottom} Z"/>${segments}
     <path class="st-outline" d="M ${base} ${top} l ${lift} -${lift} H ${end + lift} V ${bottom - lift} L ${end} ${bottom} H ${base} Z M ${base} ${top} H ${end} l ${lift} -${lift} M ${end} ${top} V ${bottom}"/>${leader}`);
-  return `<div class="st-split-title">${text(title)}<span>Total · ${text(total)}</span></div>${drawing}
+  return `<div class="st-split-sheet"><div class="st-split-title">${text(title)}<span>Total · ${text(total)}</span></div>${drawing}</div>
     ${narrow.length > 1 ? '<p class="st-slice-note">Narrow slices are keyed below, in left-to-right order.</p>' : ''}
     <ol class="st-split-key" aria-label="Slices left to right">${portions.map(({ label, note, value }, i) =>
     `<li>${observation(`${label} · ${formatValue(value, unit)}`, note, { prefix: badge(i + 1) })}</li>`).join('')}</ol>`;
 }
 export const fallback = ({ dataset }) => ({ datasets: [dataset] });
 export const styles = common(id) + scoped(id, `
-$ .st-svg { max-inline-size: 38rem; }
-$ .st-svg-label { font-size: 20px; }
-$ .st-split-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem 1rem; margin-block-end: .35rem; font-weight: 650; }
-$ .st-split-title span { font-size: .9rem; font-variant-numeric: tabular-nums; }
+$ .st-split-sheet { padding: 9px; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; }
+$ .st-svg-label { font: ${labelFace(38)}; }
+$ .st-slice-name { fill: currentColor; font: ${titleFace(36)}; }
+$ .st-split-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem 1rem; margin-block-end: .35rem; font: ${titleFace()}; }
+$ .st-split-title span { font: ${labelFace()}; }
+$ .st-split-key .st-observation { border-block-start: 1px solid var(--va-grid); }
+$ .st-split-key .st-note { font: ${readingFace(14)}; }
 $ .st-slice { fill: var(--va-hue-tint); }
 $ .st-slice-alt { fill: var(--va-paper-2); }
 $ .st-end { fill: var(--va-paper-3); }

@@ -3,6 +3,7 @@ import { escape, lineStyle, marker, seriesHues } from '../../drawing.mjs';
 import { specimen } from '../../reference/examples.mjs';
 import { checkedIndex, checkedTextRows, exampleIndex, indexFallback } from '../../lib/language/evidence.mjs';
 import { withTextTable } from '../../lib/table-evidence.mjs';
+import { labelFace, readingFace } from '../../lib/process/figure-type.mjs';
 
 export const id = 'token-strip';
 export const schema = object({
@@ -61,7 +62,7 @@ export function render({ pieces, types }, { hue }) {
     const note = `${types[type].label}; positions ${start}–${end}`;
     return `<li data-token-type="${type}" data-va-hue="${h.id}"><div class="token-piece" data-token-piece="${i}" role="group" tabindex="0" aria-label="Piece ${i + 1}: ${escape(display)}. ${escape(note)}.">
       <svg class="token-rule" width="100%" height="4" aria-hidden="true" focusable="false"><path d="M0 2H1200" fill="none" stroke="var(--va-hue-mark)" stroke-width="2" stroke-dasharray="${lineStyle(h)}"/></svg>
-      <span class="token-id" aria-hidden="true">${String(i + 1).padStart(2, '0')}${marker(h, { size: 13 })}</span><bdi aria-hidden="true">${escape(display)}</bdi>
+      <span class="token-id" aria-hidden="true">${String(i + 1).padStart(2, '0')}${marker(h, { size: 13 })}</span><bdi aria-hidden="true">${escape(display)}</bdi><span class="token-offset" aria-hidden="true">${start}–${end}</span>
     </div></li>`;
   }).join('');
   return `<ol class="token-strip" role="list" aria-label="String pieces in order">${strip}</ol><ul class="token-key" role="list" aria-label="Segment type key">${key}</ul>
@@ -71,17 +72,19 @@ export function render({ pieces, types }, { hue }) {
 const scope = '[data-va-kind="token-strip"]';
 export const styles = `
 ${scope} :is(.token-strip, .token-key) { padding: 0; margin: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; }
+${scope} .token-strip { background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; padding: 10px; gap: 5px; }
 ${scope} .token-strip > li { min-inline-size: 0; max-inline-size: 100%; }
-${scope} .token-piece { position: relative; display: grid; gap: .14rem; min-inline-size: 2.6rem; padding: .42rem .52rem .3rem; border: 1px solid var(--va-hue-mark); background: var(--va-hue-tint); }
+${scope} .token-offset { font: ${labelFace()}; border-block-start: 1px solid var(--va-rule); color: var(--va-ink-3); }
+${scope} .token-piece { position: relative; display: grid; gap: .14rem; min-inline-size: 5.8ch; padding: .42rem .52rem .3rem; border: 1px solid var(--va-hue-mark); background: var(--va-hue-tint); }
 ${scope} .token-rule { position: absolute; inset: 0 0 auto; pointer-events: none; }
 ${scope} .token-rule path { stroke: var(--va-hue-mark); }
-${scope} .token-piece > bdi { font: 600 1.07rem/1.3 ui-monospace, monospace; }
-${scope} .token-id { display: flex; gap: .3rem; justify-content: space-between; align-items: center; font: .72rem/1.1 ui-monospace, monospace; color: var(--va-ink-3); }
+${scope} .token-piece > bdi { font: ${labelFace(17)}; }
+${scope} .token-id { display: flex; gap: .3rem; justify-content: space-between; align-items: center; font: ${labelFace()}; color: var(--va-ink-3); }
 ${scope} .token-key { margin-block-start: .8rem; gap: .25rem .75rem; }
 ${scope} .token-key > li { flex: 0 1 auto; max-inline-size: 100%; }
 ${scope} .token-key summary { cursor: pointer; padding: .15rem .25rem; font-size: .85rem; }
 ${scope} .token-key summary svg { vertical-align: -.18em; margin-inline: .12em .33em; }
-${scope} .token-key p { font-size: .85rem; margin: .2rem .25rem .35rem; }
+${scope} .token-key p { font: ${readingFace(14)}; margin: .2rem .25rem .35rem; }
 ${scope} :is(.token-notation, .token-inspect p) { color: var(--va-ink-3); font-size: .8rem; margin-block-end: 0; }
 ${scope} .token-inspect p { display: none; }
 ${Array.from({ length: 16 }, (_, i) => `${scope}:has(.token-piece[data-token-piece="${i}"]:is(:hover, :focus-visible)) .token-inspect [data-token-note="${i}"] { display: block; }`).join('\n')}

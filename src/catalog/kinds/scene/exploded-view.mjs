@@ -1,5 +1,6 @@
 import { identifier, items, list, object, paragraph } from '../../contracts.mjs';
-import { badge, bindNotes, bindParts, bindRelations, choice, composition, key, line, LIMIT, notesField, path, relationAlt, relationsField, sceneExample, sceneStyles, shapeGroup, svg } from '../../lib/scene/core.mjs';
+import { escape } from '../../drawing.mjs';
+import { bindNotes, bindParts, bindRelations, choice, line, LIMIT, notesField, notesHtml, path, relationAlt, relationsField, sceneExample, sceneStyles, shapeGroup, svg } from '../../lib/scene/core.mjs';
 import { checkStack, stackFallback } from '../../lib/scene/stack.mjs';
 
 export const id = 'exploded-view';
@@ -36,18 +37,33 @@ function silhouette(profile, rx) {
 }
 
 export function render({ pieces, notes }) {
-  const x = 135, start = 31, spacing = 56, height = start + pieces.length * spacing;
-  const axis = line(x, 7, x, height - 8, 'scene-guide') + path(`M ${x - 5} ${height - 16} l 5 8 5 -8`, 'scene-leader');
-  const marks = pieces.map((p, i) => {
-    const y = start + i * spacing, rx = { small: 43, medium: 55, wide: 68 }[p.span];
+  const x = 120, y = 49;
+  const rows = pieces.map((p, i) => {
+    const rx = { small: 39, medium: 57, wide: 75 }[p.span];
     const edge = x + (p.profile === 'shaft' ? Math.round(rx * .29) : rx);
-    return shapeGroup(i, p, `<g transform="translate(${x} ${y})">${silhouette(p.profile, rx)}</g>`) + line(edge + 4, y + 2, 256, y + 2) + badge(i, 271, y + 2);
+    const drawing = shapeGroup(i, p, `<g transform="translate(${x} ${y - 3})">${silhouette(p.profile, rx)}</g>`) +
+      line(edge, y, 234, y) + `<circle class="ev-terminal" cx="234" cy="${y}" r="2.5"/>`;
+    return `<li><div class="ev-drawing">${svg(480, 196, `<g transform="scale(2)">${drawing}</g>`)}</div><div class="ev-copy"><bdi>${escape(p.label)}</bdi><span><bdi>${escape(p.description)}</bdi></span></div></li>`;
   }).join('');
-  return composition(svg(300, height, axis + marks), key(pieces, { label: 'Parts along the assembly axis' }), [orientation, ...notes]);
+  return `<div class="ev-sheet"><div class="ev-head"><span>Axial projection</span><span>Assembly order</span></div><ol class="ev-grid" aria-label="Assembly order">${rows}</ol></div>${notesHtml([orientation, ...notes])}`;
 }
 
 export const fallback = stackFallback;
-export const styles = sceneStyles(id, `[data-va-kind="${id}"] .scene-svg { max-inline-size: 17rem; }`, { side: true });
+export const styles = sceneStyles(id, `
+[data-va-kind="${id}"] .ev-sheet { max-inline-size: 960px; margin-inline: auto; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; padding: 12px; }
+[data-va-kind="${id}"] :is(.ev-grid > li,.ev-head) { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
+[data-va-kind="${id}"] .ev-head { color: var(--va-hue-ink); font: 500 12px/1.3 'JetBrains Mono', monospace; border-block-end: 1px solid var(--va-grid); padding-block-end: 7px; }
+[data-va-kind="${id}"] .ev-grid .scene-leader { vector-effect: non-scaling-stroke; }
+[data-va-kind="${id}"] .ev-terminal { fill: var(--va-hue-ink); }
+[data-va-kind="${id}"] .ev-grid { margin: 0; padding: 0; list-style: none; }
+[data-va-kind="${id}"] .ev-grid li { min-block-size: 86px; }
+[data-va-kind="${id}"] .ev-drawing { display: grid; align-items: center; position: relative; }
+[data-va-kind="${id}"] .ev-drawing::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 50%; border-inline-start: 1px dashed var(--va-muted); }
+[data-va-kind="${id}"] .ev-drawing svg { position: relative; }
+[data-va-kind="${id}"] .ev-copy { display: flex; flex-direction: column; justify-content: center; padding: 8px 0 8px 3px; border-block-end: 1px solid var(--va-grid); font: 500 17px/1.2 'Source Serif 4', Georgia, serif; }
+[data-va-kind="${id}"] .ev-copy > span { margin-block-start: 4px; font: 13px/1.35 'Inter Tight', system-ui, sans-serif; color: var(--va-ink-3); }
+@media (forced-colors: active) { [data-va-kind="${id}"] .ev-terminal { fill: currentColor; } }
+`);
 
 function assembly(level, caption, prompt, records, joining) {
   const links = records.slice(1).map(([to], i) => [`fit-${i}`, 'linked', records[i][0], to, joining[i]]);

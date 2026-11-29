@@ -117,6 +117,40 @@ export function parseFormula(source) {
   return { nodes, sides, labels: [...terms.keys()] };
 }
 
+// Use native MathML for solved lines where the checked text fits the notation
+// grammar. The caller retains the exact original in the textual alternative.
+export function typesetStep(source) {
+  // Parse each side independently so chained equalities keep every equals sign.
+  try {
+    return source.split('=').map(side => {
+      const { nodes, sides } = parseFormula(`z = ${side.replaceAll('÷', '/')}`);
+      const wrap = (tag, body) => `<${tag}>${body}</${tag}>`;
+      const operator = value => wrap('mo', escape(value));
+      const row = body => wrap('mrow', body);
+      function draw(i) {
+        const n = nodes[i];
+        const value = key => draw(n[key]);
+        switch (n.type) {
+          case 'literal': return wrap(/^\d/.test(n.text) ? 'mn' : 'mi', escape(n.text));
+          case 'term': return value('body');
+          case 'sum': return row(value('first') + n.rest.map(({ op, body }) => operator(op) + draw(body)).join(''));
+          case 'unary': return row(operator(n.op) + value('body'));
+          case 'product': return row(value('left') + operator(n.op) + value('right'));
+          case 'group': return row(operator('(') + value('body') + operator(')'));
+          case 'sub': case 'sup': return wrap(n.type === 'sub' ? 'msub' : 'msup', value('base') + value('script'));
+          case 'frac': return wrap('mfrac', value('numerator') + value('denominator'));
+          case 'root': return wrap('msqrt', value('body'));
+          default: throw new TypeError('Unknown math layout node.');
+        }
+      }
+      return `<math display="inline">${draw(sides[1])}</math>`;
+    }).join('<span class="solution-inline-equals"> = </span>');
+  } catch (error) {
+    if (error.code !== 'formula-notation' && error.issue?.code !== 'formula-notation') throw error;
+    return `<bdi>${escape(source)}</bdi>`;
+  }
+}
+
 export function drawFormula({ nodes, sides, terms }) {
   const box = (name, body) => `<span class="eq-${name}">${body}</span>`;
   const op = symbol => box('operator', symbol);

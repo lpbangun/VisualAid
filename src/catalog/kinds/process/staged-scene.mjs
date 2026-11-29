@@ -2,7 +2,7 @@ import { identifier, items, list, object, requireAt } from '../../contracts.mjs'
 import { escape } from '../../drawing.mjs';
 import { sequenceSchema } from '../../reference/sequence.mjs';
 import { checkSequence, describe, distinctNames, edgeText, lesson, orderedLesson, sequenceOf } from '../../lib/process/evidence.mjs';
-import { arrow, bdi, block, dash, key, labelLines, line, numbered, path, svg, text, title, visualStyles } from '../../lib/process/visual.mjs';
+import { arrow, bdi, block, dash, key, labelLines, numbered, path, svg, text, title, visualStyles } from '../../lib/process/visual.mjs';
 
 export const id = 'staged-scene';
 const integer = (minimum, maximum) => ({ type: 'integer', minimum, maximum });
@@ -71,8 +71,12 @@ export function render({ parts, relations, stages }, { hue }) {
   const first = stages[0], get = new Map(parts.map(p => [p.id, p]));
   const connectors = relations.filter(r => ['flow', 'linked'].includes(r.kind)).map(r => {
     const a = get.get(r.from), b = get.get(r.to), [x, y] = center(a), [tx, ty] = center(b), dx = tx - x, dy = ty - y;
-    const [sx, sy] = endpoint(a, dx, dy), [ex, ey] = endpoint(b, -dx, -dy);
-    return `<g>${title(edgeText(r))}<g ${r.kind === 'linked' ? dash(hue) : ''}>${line(sx, sy, ex, ey, 'p-quiet')}</g>${r.kind === 'flow' ? arrow(ex, ey, dx, dy) : ''}</g>`;
+    const horizontal = a.x + a.width < b.x || b.x + b.width < a.x;
+    const port = horizontal ? [Math.sign(dx), 0] : [0, Math.sign(dy)];
+    const [sx, sy] = endpoint(a, ...port), [ex, ey] = endpoint(b, -port[0], -port[1]);
+    const middle = horizontal ? (sx + ex) / 2 : (sy + ey) / 2;
+    const elbows = horizontal ? `H ${middle} V ${ey} H ${ex}` : `V ${middle} H ${ex} V ${ey}`;
+    return `<g>${title(edgeText(r))}<g ${r.kind === 'linked' ? dash(hue) : ''}>${path(`M ${sx} ${sy} ${elbows}`, 'p-quiet')}</g>${r.kind === 'flow' ? arrow(ex, ey, ...port) : ''}</g>`;
   }).join('');
   // Larger components are painted first so inset parts remain visible regardless of proposal order.
   const drawings = [...parts].sort((a, b) => b.width * b.height - a.width * a.height).map(p => {
@@ -82,7 +86,7 @@ export function render({ parts, relations, stages }, { hue }) {
     const baseline = contains ? p.y + 11 * labels.length : p.shape === 'channel' ? y + 3 : y;
     return `<g data-scene-part="${p.id}"${first.focus.includes(p.id) ? ' class="p-active"' : ''}>${title(describe(p))}${shape(p)}${labels.map((label, i) => text(x, baseline + (i - (labels.length - 1) / 2) * 14, label, 'p-direct')).join('')}</g>`;
   }).join('');
-  return `<label class="p-control" data-scene-control hidden>Stage <select>${stages.map(({ label }, i) => `<option value="${i}">${i + 1}. ${escape(label)}</option>`).join('')}</select></label>` +
+  return `<div class="p-stage-deck"><label class="p-control" data-scene-control hidden>Stage <select>${stages.map(({ label }, i) => `<option value="${i}">${i + 1}. ${escape(label)}</option>`).join('')}</select></label><div class="p-step-buttons" data-scene-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>` +
     svg(480, 260, drawings + connectors) +
     `<ol class="p-scene-static" data-scene-static>${stages.map(s => `<li><strong>${bdi(s.label)}</strong> — ${bdi(s.description)} <span>${bdi(s.focus.length ? `Emphasis: ${s.focusLabels.join(', ')}.` : 'Overview of all parts.')}</span></li>`).join('')}</ol>` +
     `<div class="p-scene-note" data-scene-note aria-live="polite" hidden><strong></strong><p></p><small></small></div>` + key(numbered(parts), 'Scene parts');
@@ -90,6 +94,8 @@ export function render({ parts, relations, stages }, { hue }) {
 export function mount(root, spec) {
   const control = root.querySelector('[data-scene-control]'), select = control?.querySelector('select');
   const note = root.querySelector('[data-scene-note]'), summary = root.querySelector('[data-scene-static]');
+  const navigation = root.querySelector('[data-scene-navigation]');
+  const [previous, next] = navigation.querySelectorAll('button');
   const parts = Array.from(root.querySelectorAll('[data-scene-part]'));
   if (!select || !note || !summary || parts.length !== spec.parts.length) throw new TypeError('Missing staged scene markup or data.');
   const [label, description, emphasis] = note.children;
@@ -97,25 +103,44 @@ export function mount(root, spec) {
     const stage = spec.stages[select.selectedIndex];
     if (!stage) return;
     parts.forEach(part => part.classList.toggle('p-active', stage.focus.includes(part.dataset.scenePart)));
-    label.textContent = stage.label;
+    previous.disabled = select.selectedIndex === 0;
+    next.disabled = select.selectedIndex === spec.stages.length - 1;
+    label.textContent = `${select.selectedIndex + 1} / ${spec.stages.length} · ${stage.label}`;
     description.textContent = stage.description;
     emphasis.textContent = stage.focus.length ? `Emphasis: ${stage.focusLabels.join(', ')}.` : 'Overview of all parts.';
   }
+  const move = delta => {
+    select.selectedIndex = Math.max(0, Math.min(spec.stages.length - 1, select.selectedIndex + delta));
+    show();
+    // Preserve keyboard navigation when the activated button reaches a boundary.
+    if ((delta < 0 ? previous : next).disabled) select.focus();
+  };
+  const back = () => move(-1), advance = () => move(1);
   select.selectedIndex = 0;
-  show(); summary.hidden = true; control.hidden = false; note.hidden = false;
+  show(); summary.hidden = true; control.hidden = false; note.hidden = false; navigation.hidden = false;
   select.addEventListener('change', show);
+  previous.addEventListener('click', back); next.addEventListener('click', advance);
   return () => {
     select.removeEventListener('change', show);
     select.selectedIndex = 0; show();
-    control.hidden = true; summary.hidden = false; note.hidden = true;
+    previous.removeEventListener('click', back); next.removeEventListener('click', advance);
+    control.hidden = true; summary.hidden = false; note.hidden = true; navigation.hidden = true;
+    previous.disabled = next.disabled = false;
     for (const child of note.children) child.textContent = '';
   };
 }
 export const styles = visualStyles(id, `
-& .p-figure { max-inline-size: 31rem; }
-& .p-part { fill: var(--va-paper-2); stroke: var(--va-rule); stroke-width: 1.7; stroke-linejoin: round; }
+& .p-figure { max-inline-size: 960px; }
+& .p-figure .p-direct { font: 500 19px 'Source Serif 4', Georgia, serif; }
+& .p-stage-deck:has([data-scene-control]:not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; border: 1px solid var(--va-grid); background: var(--va-paper-2); padding: 10px; border-radius: 8px; }
+& .p-stage-deck label { margin: 0; min-inline-size: 0; font: 500 12px/1.45 'JetBrains Mono', monospace; }
+& .p-stage-deck :is(button, select) { min-block-size: 36px; font: 14px/1.35 'Inter Tight', system-ui, sans-serif; }
+& .p-step-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+& .p-part { fill: var(--va-paper-2); stroke: var(--va-rule); stroke-width: 1.7; stroke-linejoin: round; transition: fill 180ms ease; }
+@media (prefers-reduced-motion: reduce) { & .p-part { transition: none; } }
 & .p-active .p-part { fill: var(--va-hue-tint); stroke: var(--va-hue-mark); stroke-width: 3.2; stroke-dasharray: 9 5; }
-& .p-scene-note { border-inline-start: 3px solid var(--va-hue-mark); padding-inline-start: .7rem; margin-block: .45rem 1rem; font-size: .9rem; }
+& .p-scene-note { border-inline-start: 3px solid var(--va-hue-mark); padding: 8px 10px; margin-block: .45rem 1rem; font: 16px/1.4 'Source Serif 4', Georgia, serif; background: var(--va-paper-2); }
+& .p-scene-note strong { font: 500 13px/1.4 'JetBrains Mono', monospace; color: var(--va-hue-ink); }
 & .p-scene-note > p { margin-block: .15rem; }
 @media (forced-colors: active) {
   & .p-part, & .p-active .p-part { fill: var(--va-paper); stroke: currentColor; }
@@ -141,7 +166,7 @@ export const examples = [
   example('advanced', 'A feedback loop holds a tank near its setpoint', 'Use the same layout in every stage to distinguish the water path from the measurement and control loop.', {
     reservoir: ['Process tank', 'The tank level is the controlled quantity.', 'rect', 316, 36, 145, 108], inlet: ['Inlet valve', 'Opening the valve increases inflow.', 'diamond', 140, 46, 112, 88],
     sensor: ['Level sensor', 'The transmitter measures the tank level.', 'ellipse', 327, 174, 126, 65], controller: ['Controller', 'The controller compares measured level with the setpoint.', 'rect', 130, 176, 131, 61],
-    supply: ['Supply', 'Feed is available upstream of the valve.', 'rect', 10, 67, 72, 46],
+    supply: ['Supply', 'Feed is available upstream of the valve.', 'rect', 10, 67, 101, 46],
   }, [['supply-valve','supply','inlet','Feed reaches the inlet valve.'], ['water-path','inlet','reservoir','Water entering through the valve raises the level.'],
     ['measure','reservoir','sensor','The current level is transmitted by the sensor.'], ['report','sensor','controller','The transmitter sends the level reading to the controller.'],
     ['command','controller','inlet','The controller commands a change in valve opening.']], {

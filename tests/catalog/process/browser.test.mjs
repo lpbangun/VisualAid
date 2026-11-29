@@ -24,14 +24,18 @@ test('process atlas: responsive SVG, native controls, static content and forced 
     await page.goto(atlas.href);
     // Match an exact-width notebook column, without the outer atlas margins.
     await page.addStyleTag({ content: 'main { padding-inline: 0; }' });
-    for (const width of [680, 320]) {
+    for (const width of [1200, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       for (const kind of kinds) {
         const examples = page.locator(`#process .specimen > figure:has(> .va-visual[data-va-kind="${kind}"])`);
         assert.equal(await examples.count(), 2);
         for (const [i, frame] of (await examples.all()).entries()) {
-          assert.equal(Math.round((await frame.boundingBox()).width), width);
-          assert.ok(await frame.locator('svg.p-figure').first().isVisible());
+          assert.equal(Math.round((await frame.boundingBox()).width), Math.min(width, 800));
+          if (['pipeline', 'state-machine'].includes(kind)) {
+            assert.equal(await frame.locator('.dg-sheet:visible').count(), 1);
+            assert.equal(await frame.locator('.dg-compact').isVisible(), width !== 1200);
+            assert.ok(await frame.locator('.dg-sheet:visible .dg-wire').count());
+          } else assert.ok(await frame.locator('svg.p-figure').first().isVisible());
           const detail = frame.locator('.p-key-item:has(.p-detail)').first();
           if (await detail.count()) {
             await detail.focus();
@@ -81,8 +85,30 @@ test('process atlas: responsive SVG, native controls, static content and forced 
       assert.equal(restored.hidden, true);
       assert.equal(restored.visible, restored.expected);
     }
+    const machine = page.locator('[data-va-kind="state-machine"]').first();
+    await machine.getByRole('button', { name: 'Follow transition' }).press('Enter');
+    assert.match(await machine.locator('[data-sm-status]').innerText(), /Current state: On loan/);
+    assert.equal(await machine.locator('.dg-sheet:visible .dg-current .dg-copy > bdi').textContent(), 'On loan');
+    const timeline = page.locator('[data-va-kind="timeline"]').last();
+    const wind = timeline.getByRole('button', { name: /Wind shifts/ });
+    await wind.press('Space');
+    assert.equal(await wind.getAttribute('aria-pressed'), 'true');
+    assert.match(await timeline.locator('[data-tm-detail]').innerText(), /direction abruptly/);
+    assert.equal(await timeline.locator('[data-tm-plot="3"]').evaluate(g => g.classList.contains('tm-active')), true);
+    const list = page.locator('[data-va-kind="ordered-list"]').first();
+    await list.getByRole('button',{name:'Next',exact:true}).press('Enter');
+    assert.equal(await list.locator('[aria-current="step"] h3').innerText(),'Scan');
+    await list.getByRole('button',{name:'Previous',exact:true}).press('Space');
+    assert.equal(await list.locator('[aria-current="step"] h3').innerText(),'Choose');
+    const attention = page.locator('[data-va-kind="block-diagram"]').last();
+    for (const width of [390, 1200]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.equal(await attention.locator('.dg-sheet:visible .dg-trunk').count(), 1);
+      assert.equal(await attention.locator('.dg-sheet:visible .dg-edge-label').filter({ hasText: 'X · 16 × 512' }).count(), 1);
+      assert.equal(await attention.locator('.dg-sheet:visible .dg-block').count(), 7);
+    }
     await page.emulateMedia({ forcedColors: 'active' });
-    for (const selector of ['[data-va-kind="routing"] .p-line', '.p-active .p-part', '[data-strip-frame]:visible .p-window']) {
+    for (const selector of ['[data-va-kind="routing"] .p-quiet', '.p-active .p-part', '[data-strip-frame]:visible .p-window']) {
       const mark = page.locator(selector).first();
       assert.ok(await mark.evaluate(el => {
         const s = getComputedStyle(el);

@@ -1,7 +1,8 @@
 import { identifier, items, list, object, requireAt } from '../../contracts.mjs';
 import { sequenceSchema } from '../../reference/sequence.mjs';
 import { bindEntities, checkSequence, describe, directed, edgeText, lesson, orderedLesson, sequenceOf } from '../../lib/process/evidence.mjs';
-import { arrow, bdi, block, dash, dot, key, line, svg, text, title, visualStyles } from '../../lib/process/visual.mjs';
+import { arrow, bdi, dot, line, svg, visualStyles } from '../../lib/process/visual.mjs';
+import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
 
 export const id = 'exchange';
 export const schema = object({ actors: list(identifier, 2, 4), messages: list(identifier, 2, 12),
@@ -16,25 +17,34 @@ export function compile({ actors, messages, order }, ctx) {
     sequence.spec.steps.forEach((step, i) => requireAt(step.description === exchanges[i].text, `/fields/order/sequence/${i}`,
       'Bind the fallback step to the same text as its message, in the same order.', { code: 'exchange-order' }));
   }
-  return { spec: { people, exchanges }, alt: [items(people.map(describe), false), items(exchanges.map(edgeText)), ...(sequence?.alt ?? [])], diagnostics: [] };
+  return { spec: { people, exchanges: exchanges.map((edge, i) => ({ ...edge, message: sequence?.spec.steps[i].label ?? null })) }, alt: [items(people.map(describe), false), items(exchanges.map(edgeText)), ...(sequence?.alt ?? [])], diagnostics: [] };
 }
 export const fallback = ({ order }) => order ?? null;
-export function render({ people, exchanges }, { hue }) {
-  const width = 390, h = 40 + 29 * exchanges.length, step = width / people.length;
+export function render({ people, exchanges }) {
+  const width = 960, step = width / people.length;
   const x = new Map(people.map((p, i) => [p.id, step * (i + .5)]));
-  const lifelines = people.map(p => `<g ${dash(hue)}>${line(x.get(p.id), 2, x.get(p.id), h - 8, 'p-quiet')}</g>`).join('');
-  const arrows = exchanges.map((m, i) => {
-    const start = x.get(m.from), end = x.get(m.to), y = 20 + i * 29, direction = Math.sign(end - start), mid = (start + end) / 2;
-    return `<g>${title(edgeText(m))}${line(start, y, end, y)}${dot(start, y, 3, 'p-tip')}${arrow(end, y, direction, 0)}${block(mid - 12, y - 10, 24, 20, 'p-paper', 4)}${text(mid, y, i + 1, 'p-ordinal')}</g>`;
-  }).join('');
-  return `<div class="p-sequence"><div class="p-actors">${people.map(p => `<div class="p-key-item" tabindex="0"><strong>${bdi(p.label)}</strong><span class="p-detail">${bdi(p.description)}</span></div>`).join('')}</div>${svg(width, h, lifelines + arrows)}</div>` +
-    key(exchanges.map((m, i) => ({ tag: i + 1, label: `${m.fromEntity.label} → ${m.toEntity.label}`, note: m.text })), 'Messages in order');
+  const lifelines = people.map(p => line(x.get(p.id), 0, x.get(p.id), 40, 'ex-life')).join('');
+  return `<div class="ex-sequence"><div class="ex-actors">${people.map(p => `<div><h3>${bdi(p.label)}</h3><p>${bdi(p.description)}</p></div>`).join('')}</div><ol aria-label="Messages in order">${exchanges.map((m, i) => {
+    const start = x.get(m.from), end = x.get(m.to), direction = Math.sign(end - start);
+    return `<li>${svg(width, 40, lifelines + line(start, 22, end, 22) + dot(start, 22, 4, 'p-tip') + `<g transform="translate(${end} 22) scale(2.2) translate(${-end} -22)">${arrow(end, 22, direction, 0)}</g>`, true)}<div class="ex-message"><span>${String(i + 1).padStart(2, '0')} · ${bdi(m.fromEntity.label)} → ${bdi(m.toEntity.label)}</span><p>${m.message ? `<strong>${bdi(m.message)}.</strong> ` : ''}${bdi(m.text)}</p></div></li>`;
+  }).join('')}</ol></div>`;
 }
 export const styles = visualStyles(id, `
-& .p-sequence { max-inline-size: 27rem; margin-inline: auto; }
-& .p-actors { display: flex; border-block-end: 1px solid var(--va-rule); }
-& .p-actors .p-key-item { display: block; flex: 1 1 0; min-inline-size: 0; text-align: center; align-content: end; padding: 0 .2rem .2rem; }
-& .p-key { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+& .ex-sequence { max-inline-size: 960px; margin-inline: auto; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; }
+& .ex-actors { display: flex; text-align: center; }
+& .ex-actors > div { flex: 1 1 0; border-block-end: 1px solid var(--va-rule); padding: 8px; min-inline-size: 0; }
+& .ex-actors > div + div { border-inline-start: 1px solid var(--va-grid); }
+& .ex-actors h3 { margin: 0; font: ${titleFace(17)}; }
+& .ex-actors p { margin: 4px 0; font: ${readingFace(14)}; }
+& .ex-sequence ol { list-style: none; padding: 0; margin: 0; }
+& .ex-message { margin: 0 8px; padding: 5px 10px; background: var(--va-paper); border: 1px solid var(--va-grid); border-radius: 4px; }
+& .ex-message > span { color: var(--va-hue-ink); font: ${labelFace()}; }
+& .ex-message p { margin: 2px 0; font: ${readingFace()}; }
+& .ex-sequence li:last-child { padding-block-end: 8px; }
+& .p-figure { max-inline-size: none; block-size: 29px; }
+& .ex-life { stroke: var(--va-rule); stroke-dasharray: 3 4; fill: none; vector-effect: non-scaling-stroke; }
+& .ex-sequence .p-line { vector-effect: non-scaling-stroke; }
+@media (forced-colors: active) { & .ex-life { stroke: currentColor; } }
 `);
 
 function example(level, caption, prompt, actors, messages) {

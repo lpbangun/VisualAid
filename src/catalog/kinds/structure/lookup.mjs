@@ -3,6 +3,8 @@ import { axisName, formatValue } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { arrow, common, keyLabel, observation, scoped, svg, text } from '../../lib/structure/presentation.mjs';
 
+import { labelFace, titleFace } from '../../lib/process/figure-type.mjs';
+
 export const id = 'lookup';
 export const schema = object({
   dataset: { ...identifier, description: 'Checked table: category or numeric x gives the exact key; y gives the output.' },
@@ -34,14 +36,16 @@ export function render({ title, input, output, selected, rows }) {
 }
 export const fallback = ({ dataset }) => ({ datasets: [dataset] });
 export const styles = common(id) + scoped(id, `
-$ .st-lookup-layout { display: grid; gap: .85rem; max-inline-size: 33rem; margin-inline: auto; }
+$ .st-lookup-layout { display: grid; gap: .85rem; max-inline-size: 960px; margin-inline: auto; }
 $ .st-lookup-trace { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) min(1.35rem, 5%) minmax(0, 1fr) min(1.35rem, 5%) minmax(0, 1fr); gap: .25rem; text-align: center; }
-$ .st-endpoint { background: var(--va-paper-2); border-block: 1px solid var(--va-rule); border-radius: .15rem; padding: .3rem .15rem; font-size: .9rem; }
-$ .st-endpoint span { display: block; font-size: .73rem; color: var(--va-ink-3); }
+$ .st-endpoint { background: var(--va-paper-2); border: 1px solid var(--va-rule); border-radius: 5px; padding: 9px 4px; font: ${titleFace(16)}; }
+$ .st-endpoint span { display: block; font: ${labelFace()}; color: var(--va-hue-ink); }
 $ .st-endpoint-selected { background: var(--va-hue-tint); border: 2px solid var(--va-hue-mark); }
 $ .st-lookup-line { fill: none; stroke: currentColor; stroke-width: 1.7; }
 $ .st-lookup-table { inline-size: 100%; table-layout: fixed; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
-$ .st-lookup-table caption { text-align: start; font-weight: 700; margin-block-end: .2rem; }
+$ .st-lookup-table caption { text-align: start; font: ${titleFace()}; margin-block-end: 6px; }
+$ .st-lookup-table :is(thead th,td) { font: ${labelFace(13)}; }
+$ .st-lookup-table thead { background: var(--va-paper-2); border-block-start: 1px solid var(--va-rule); }
 $ .st-lookup-table th, $ .st-lookup-table td { text-align: start; vertical-align: top; padding: .3rem .4rem; border-block-end: 1px solid var(--va-grid); }
 $ .st-lookup-table thead th { color: var(--va-ink-3); }
 $ .st-lookup-table thead th:first-child { inline-size: 3.1rem; }

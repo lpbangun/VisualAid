@@ -7,7 +7,8 @@ import { escape } from '../../../src/catalog/drawing.mjs';
 
 const args = process.argv.slice(2);
 const families = ['process', 'structure', 'language', 'scene'];
-const scopes = catalog.kinds.filter(k => families.includes(k.family) && (!args.length || args.includes(k.id)));
+const handedOff = new Set(['system-3d', 'model-3d', 'exploded-view']);
+const scopes = catalog.kinds.filter(k => families.includes(k.family) && !handedOff.has(k.id) && (!args.length || args.includes(k.id)));
 const examples = new Map(registeredKinds.map(module => [module.id, module.examples]));
 const capabilities = catalog.capabilities.map(c => c.id);
 const css = [readFileSync(new URL(assets.tokens), 'utf8'), readFileSync(new URL(assets.frame), 'utf8'), kindStyles()].join('\n');
@@ -35,14 +36,6 @@ try {
       </style><main><p class="proof-label">${escape(k.name)} · ${escape(example.level)}</p>${render(result)}</main>${bootstrap}</html>`, { waitUntil: 'load' });
       const height = Math.ceil(await page.locator('main').evaluate(el => el.getBoundingClientRect().height));
       await page.setViewportSize({ width, height });
-      if (k.id === 'model-3d' || k.id === 'system-3d') {
-        await page.waitForFunction(() => {
-          const canvas = document.querySelector('canvas.sp-canvas:not([hidden])');
-          if (!canvas) return false;
-          const stage = canvas.parentElement;
-          return canvas.width === stage.clientWidth * 2 && canvas.height === stage.clientHeight * 2;
-        });
-      }
       await page.screenshot({ path: new URL(`${k.id}-${example.level}-${width}.png`, directory).pathname, fullPage: true, animations: 'disabled' });
       if (errors.length) throw errors[0];
       console.log(`${k.id} ${example.level} @ ${width}`);

@@ -64,10 +64,11 @@ export function mount(root) {
     host.tabIndex = 0;
     host.setAttribute('role', 'group');
     host.setAttribute('aria-label', plots[0].svg.getAttribute('aria-label') || 'Inspect values');
-    host.setAttribute('aria-description', 'Arrow keys read values. Home and End jump to the first and last value. Enter pins; Escape releases.');
+    host.setAttribute('aria-description', parts ? 'Arrow keys inspect parts. Shift and left or right traces a selected curve. Enter pins; Escape releases.' : 'Arrow keys read values. Home and End jump to the first and last value. Enter pins; Escape releases.');
     let plot, active, overlay, pinned = false, cursor;
     const selectKeys = r => keyNodes.forEach(el => el.toggleAttribute('data-va-key-focused', !!r && el.dataset.vaInspectKey === keyOf(r)));
     const traceCache = new WeakMap();
+    const obstacleSelector = `.va-axis text, .q-axis-title, [data-va-axis-label], .va-legend li, .q-part-key li${parts ? ', [data-va-inspect-key], svg text:not(.va-inspect-axis-value)' : ''}`;
     function clear() {
       if (active) active.el.removeAttribute('data-va-focused');
       active = undefined;
@@ -124,7 +125,8 @@ export function mount(root) {
       const bounds = host.getBoundingClientRect();
       const mark = (r.traceDot ?? r.el).getBoundingClientRect();
       const expanded = cursor ? { left: cursor.x - 9, right: cursor.x + 9, top: cursor.y - 9, bottom: cursor.y + 9 } : null;
-      const near = p.records.filter(q=>q!==r).map(q=>[q, q.el.getBoundingClientRect()]);
+      const near = p.records.filter(q=>q!==r && !q.el.hasAttribute('hidden')).map(q=>[q, q.el.getBoundingClientRect()]);
+      if(parts) for(const el of host.querySelectorAll('[data-va-inspect-obstacle]')) near.push([el,el.getBoundingClientRect()]);
       const neighbours = new Set(near.slice().sort(([,a],[,b])=>
         Math.hypot(a.x+a.width/2-anchor.x,a.y+a.height/2-anchor.y) - Math.hypot(b.x+b.width/2-anchor.x,b.y+b.height/2-anchor.y)).slice(0,2).map(([q])=>q));
       const hard = 2_000_000;
@@ -183,7 +185,7 @@ export function mount(root) {
       overlay?.remove();
       overlay = shape('g', { class: 'va-inspect-overlay', 'aria-hidden': 'true' });
       p.svg.append(overlay);
-      const avoid = [...host.querySelectorAll(`.va-axis text, .q-axis-title, [data-va-axis-label], .va-legend li, .q-part-key li${parts ? ', [data-va-inspect-key], svg text:not(.va-inspect-axis-value)' : ''}`)]
+      const avoid = [...host.querySelectorAll(obstacleSelector)]
         .map(el => (el.querySelector('bdi') ?? el).getBoundingClientRect()).filter(b=>b.width && b.height);
       if (p.crosshair) {
         const [left, bottom, top = r.y] = p.crosshair;
@@ -260,6 +262,7 @@ export function mount(root) {
       const m = p.svg.getScreenCTM();
       if (!m) return;
       const local = point(m.inverse(), e.clientX, e.clientY);
+      const hinted = parts && p.surface.dataset.vaHit;
       let nearest, best = Infinity;
       for (const r of p.records) {
         if (parts && r.el.hasAttribute('hidden')) continue;
@@ -281,10 +284,11 @@ export function mount(root) {
           });
         }
         const limit = parts ? (at || r.geometry ? 12 : 24) : 40;
-        if (!hit && !geometryHit && distance > limit) continue;
+        const matches = hinted !== undefined && hinted !== false && keyOf(r) === hinted;
+        if (!hit && !geometryHit && !matches && distance > limit) continue;
         const score = (hit ? -1000 : geometryHit ? 12 : at ? 8 : 0) + (geometryHit ? Math.min(6, distance/30) : Math.hypot(dx * (p.axis === 'y' ? .01 : 1), dy * (p.axis === 'x' ? .01 : 1)));
         // A mark's exact anchor wins over an enclosing region or tracer.
-        const priority = parts && distance < 3 && !at && !hit ? distance - 20 : score;
+        const priority = parts && distance < 2 && !at && !hit ? distance - 20 : matches ? -12 : score;
         if (priority < best) { best = priority; nearest = r; if (at) r.traceAt = at; }
       }
       return nearest;

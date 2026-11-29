@@ -48,7 +48,7 @@ test('all scene specimens fit at 680 and 320, with keyboard keys and forced-colo
       const terminal = f.locator('.ev-terminal').first();
       if (await terminal.count()) assert.ok(await terminal.evaluate(e => getComputedStyle(e).fill === getComputedStyle(e).color));
       else {
-        const mark = f.locator('.pa-scene-leader:visible, .scene-edge:visible').first();
+        const mark = f.locator('.pa-plot:visible [data-va-datum] :is(path,rect,circle), .pa-plot:visible :is(path,rect,circle)[data-va-datum]').first();
         assert.ok(await mark.evaluate(e => getComputedStyle(e).stroke !== getComputedStyle(e).fill));
       }
     }

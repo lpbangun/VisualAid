@@ -131,10 +131,10 @@ export function render({formula,labels,grid,axes,levels,low,high,flat},ctx) {
   }
   const accessory = `<p class="sp-formula">${mathExpression(compileExpression(formula,{variables:['x','y']}).program,'z')}</p>`;
   const steps = Array.from({length:25},(_,i) => {
-    const f=i/24, rect = (fill,opacity=1) => `<rect x="${i*4}" width="4" height="8" fill="var(--va-hue-${fill})" opacity="${opacity.toFixed(3)}"/>`;
+    const f=i/24, rect = (fill,opacity=1) => `<rect x="${i*4}" width="4" height="8" fill="var(--va-blue-${fill})" opacity="${opacity.toFixed(3)}"/>`;
     return rect('tint')+rect('mark',Math.min(1,.42+f*1.18))+rect('ink',Math.max(0,2*f-1)*.80);
   }).join('');
-  const legend = axisKey(labels) + (flat ? `<p>Sampled height · ${displayNumber(low)}</p>` : `<div class="sp-height"><span>${escape(labels[2])} · Height scale</span><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">${steps}</svg><div class="sp-height-ticks">${[low,...levels.filter(z => (z-low)/(high-low)>.20 && (high-z)/(high-low)>.20),high].map(z => `<span style="left:${100*(z-low)/(high-low)}%">${displayNumber(+z.toPrecision(3))}</span>`).join('')}</div></div>`);
+  const legend = axisKey(labels) + (flat ? `<p>Sampled height · ${displayNumber(low)}</p>` : `<div class="sp-height"><span>${escape(labels[2])} scale</span><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">${steps}</svg><div class="sp-height-ticks">${[low,...levels.filter(z => (z-low)/(high-low)>.20 && (high-z)/(high-low)>.20),high].map(z => `<span style="left:${100*(z-low)/(high-low)}%">${displayNumber(+z.toPrecision(3))}</span>`).join('')}</div></div>`);
   return spatialFigure(scene,{...ctx,hue:ctx.tokens.hues[0]},{title:'Surface above its contour floor',accessory,legend});
 }
 

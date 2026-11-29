@@ -36,7 +36,7 @@ export function partsFigure(draw, { title, before='' }={}) {
 }
 
 export function chart(w, xd, yd, { xTitle='', yTitle='', h=w<400?246:w<600?325:410, equal=false, grid=true, xTicks, yTicks }={}) {
-  let l=46,r=w-16,t=yTitle?40:16,b=h-(xTitle?51:33);
+  let l=46,r=w-16,t=yTitle?44:16,b=h-(xTitle?51:33);
   if (equal) {
     const dx=xd[1]-xd[0],dy=yd[1]-yd[0], s=Math.min((r-l)/dx,(b-t)/dy);
     const cx=(l+r)/2,cy=(t+b)/2;
@@ -47,7 +47,7 @@ export function chart(w, xd, yd, { xTitle='', yTitle='', h=w<400?246:w<600?325:4
   const tx=xTicks??ticks(xd,w<400?4:7).filter(v=>x(v)>14&&x(v)<w-14),ty=(yTicks??ticks(yd,w<400?4:6)).filter((v,i,a)=>!i||Math.abs(y(v)-y(a[i-1]))>=20);
   const frame = (grid ? `<path class="pa-grid" d="${ty.map(k=>`M${l} ${y(k)}H${r}`).join(' ')}"/>` : '') +
     `<g transform="translate(${l} ${b})">${axis(k=>x(k)-l, tx, {length:r-l,format:num})}</g><g transform="translate(${l} ${t})">${axis(k=>y(k)-t,ty,{length:b-t,orientation:'left',format:num})}</g>` +
-    (yTitle ? text(Math.max(8,l),13,yTitle,'start',undefined,'pa-axis-title') : '') + (xTitle ? text((l+r)/2,h-7,xTitle,'middle',undefined,'pa-axis-title') : '');
+    (yTitle ? text(Math.max(8,l),19,yTitle,'start',undefined,'pa-axis-title') : '') + (xTitle ? text((l+r)/2,h-7,xTitle,'middle',undefined,'pa-axis-title') : '');
   return {x,y,pos,frame,l,r,t,b,h,w,xd,yd};
 }
 
@@ -106,9 +106,11 @@ export const curveRecord = (key, color, name, axes, segments, dash='none') => {
 export function labelledPoints(p, points, { hues=[], groups=[], obstacles=[], values=true, numbered=false }={}) {
   const ps=points.map(o=>p.pos(o.x,o.y));
   const entries=points.map((o,i)=>({key:i,xy:ps[i],name:o.label??`Point ${i+1}`,value:coord(o.x,o.y)}));
-  const named = numbered ? { body:'', missed:entries } : placeLabels(p.w,p.h,entries.map(e=>({...e,name:values?`${e.name} ${e.value}`:e.name})),{obstacles:[...obstacles,...ps.map(a=>boxAt(a))],limits:[4,30,p.w-4,p.b-4]});
+  const axisGutter={left:0,right:p.l+2,top:p.t-9,bottom:p.b+4};
+  const avoid=[...obstacles,...ps.map(a=>boxAt(a)),axisGutter];
+  const named = numbered ? { body:'', missed:entries } : placeLabels(p.w,p.h,entries.map(e=>({...e,name:values?`${e.name} ${e.value}`:e.name})),{obstacles:avoid,limits:[4,27,p.w-4,p.b-4]});
   const misses = new Set(named.missed.map(o=>o.key));
-  const badges = placeLabels(p.w,p.h,entries.filter(e=>misses.has(e.key)).map(e=>({...e,name:String(e.key+1),cls:'pa-ordinal'})),{obstacles:[...obstacles,...ps.map(a=>boxAt(a)),...(named.boxes??[])],limits:[4,23,p.w-4,p.b-3]});
+  const badges = placeLabels(p.w,p.h,entries.filter(e=>misses.has(e.key)).map(e=>({...e,name:String(e.key+1),cls:'pa-ordinal'})),{obstacles:[...avoid,...(named.boxes??[])],limits:[4,23,p.w-4,p.b-3]});
   return {body:entries.map(({key,xy,name,value})=>{
     const h=hues[key]??'blue', g=groups[key];
     return d(g?glyph(...xy,h,g.i):point(...xy,h),key,xy,name,[['Position',value],...(g?[['Group',g.name]]:[]),...info(points[key].note??points[key].description)],{hue:h,series:g?.i});
@@ -143,7 +145,7 @@ ${s} .pa-value {font-weight:600;color:var(--va-ink);}
 ${s} .pa-index {display:grid;place-items:center;flex:none;width:22px;height:22px;border:1px solid var(--va-rule);border-radius:6px;font-variant-numeric:tabular-nums;}
 ${s} .pa-host [data-va-key-focused] {text-decoration:underline;text-underline-offset:3px;}
 ${s} .pa-host .va-inspect-status {height:92px;margin-block-end:0;}
-${s} .pa-host .va-inspect-stage {top:auto;bottom:56px;}
+${s} .pa-host .va-inspect-stage {top:auto;bottom:50px;}
 ${s} .pa-host .va-inspect-docked {box-sizing:border-box;max-width:100%;max-height:92px;overflow:hidden;}
 ${s} .pa-formulas {display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;margin:0 auto 8px;max-width:840px;font-size:17px;}
 ${s} .pa-formulas > span {display:inline-flex;gap:8px;align-items:center;}

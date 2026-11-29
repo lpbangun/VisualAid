@@ -174,7 +174,7 @@ export function mount(root, spec, runtime) {
     const c = Math.cos(drawnYaw), s = Math.sin(drawnYaw), p = Math.sin(drawnPitch), q = Math.cos(drawnPitch);
     const right = [-s,c,0], up = [-c*p,-s*p,q], eye = [c*q,s*q,p];
     const initial = data.radius*5, dist = initial/drawnZoom;
-    const focal = data.zoom * 1.10 * initial;
+    const focal = data.zoom * .93 * initial;
     const sx = focal*2/data.width, sy = focal*2/data.height;
     for (const [name,values] of Object.entries({right,up,eye})) gl.uniform3fv(u[name],values);
     gl.uniform2f(u.scale,sx,sy);
@@ -248,7 +248,7 @@ export function mount(root, spec, runtime) {
       const [x,y] = point, tw = Math.max(16,text.length*8.5), th = 21;
       const slots = kind === 'key' || kind === 'point' ? [[10,-th-6],[-tw-10,-th-6],[10,8],[-tw-10,8],[-tw/2,-th-11],[11,-th/2],[-tw-11,-th/2],[-tw/2,11]] :
         [[-tw/2,2],[5,-th/2],[-tw-5,-th/2],[-tw/2,-th-3]];
-      if (kind === 'point') slots.push([14,-th-10],[-tw-14,-th-10]);
+      if (kind === 'point') slots.push([14,-th-10],[-tw-14,-th-10],[20,8],[-tw-20,8],[18,-th/2],[-tw-18,-th/2],[-tw/2,22],[-tw/2,-th-21]);
       const slot = slots.map(([dx,dy]) => [x+dx,y+dy]).find(([a,b]) => a >= 0 && a+tw <= w && b >= 0 && b+th <= h &&
         !used.some(([px,py,pw,ph]) => a < px+pw+3 && a+tw+3 > px && b < py+ph+3 && b+th+3 > py));
       if (!slot) continue;
@@ -278,7 +278,7 @@ export function mount(root, spec, runtime) {
     stateNote.textContent = `${active.label} · ${active.note}`;
   }
   function queue() { if (!animation) animation = win.requestAnimationFrame(draw); }
-  function changeZoom(factor) { zoom = Math.max(.56,Math.min(2.55,zoom*factor)); }
+  function changeZoom(factor) { zoom = Math.max(.56,Math.min(1.75,zoom*factor)); }
   function orbit(dx,dy) {
     yaw += dx;
     pitch = Math.max(-1.45,Math.min(1.45,pitch+dy));

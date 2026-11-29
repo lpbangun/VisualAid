@@ -24,8 +24,11 @@ export function compile({ panels, datasets }, ctx) {
 }
 
 export function render({ panels }, ctx) {
+  const y=panels[0].spec.y;
+  const shared=panels.every(p=>p.kind==='bar' && p.spec.y.label===y?.label && p.spec.y.unit===y.unit);
+  const values=shared ? panels.flatMap(p=>p.spec.rows.flatMap(r=>r.values)) : [];
   return `<div class="va-multiples" data-va-panel-count="${panels.length}">${panels.map(panel => `<section class="va-multiple">
-    <h3>${marker(ctx.hue)} <bdi>${escape(panel.label)}</bdi></h3>${renderView(panel, ctx)}</section>`).join('')}</div>`;
+    <h3>${marker(ctx.hue)} <bdi>${escape(panel.label)}</bdi></h3>${renderView(shared ? {...panel,spec:{...panel.spec,domainValues:values}} : panel, ctx)}</section>`).join('')}</div>`;
 }
 export const fallback = ({ datasets }) => datasets ? { datasets } : null;
 const scope = '[data-va-kind="small-multiples"]';

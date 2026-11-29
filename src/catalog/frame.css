@@ -24,7 +24,18 @@
 }
 .va-frame button:disabled { cursor: default; }
 @media (prefers-reduced-motion: reduce) { .va-frame button { transition: none; } }
-.va-frame button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+.va-frame button[aria-pressed="true"] { font-weight: 650; text-decoration: underline; text-underline-offset: .22em; }
+.va-frame .va-segmented { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .25rem; inline-size: fit-content; padding: .25rem; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: .6rem; }
+.va-frame .va-segmented button { min-block-size: 36px; }
+.va-frame button.va-primary { background: var(--va-hue-ink); color: var(--va-paper); border-color: var(--va-hue-ink); }
+.va-frame button.va-primary:not(:disabled):hover { background: var(--va-ink); color: var(--va-paper); }
+.va-frame button:disabled, .va-frame button[aria-disabled="true"] { color: var(--va-muted); background: var(--va-paper-3); cursor: default; }
+.va-frame .va-control-panel { padding: .85rem 1rem; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: .65rem; }
+.va-frame :is(textarea,input[type="text"],input[type="number"]) { box-sizing: border-box; max-inline-size: 100%; min-block-size: 36px; font: inherit; color: var(--va-ink); background: var(--va-paper); border: 1px solid var(--va-rule); border-radius: .35rem; padding: .45rem .6rem; }
+.va-frame :is(textarea,input):focus-visible { outline: 2px solid var(--va-ink); outline-offset: 2px; }
+.va-frame .va-control-enter { animation: va-control-enter 240ms ease-out both; }
+@keyframes va-control-enter { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .va-frame .va-control-enter { animation: none; } }
 .va-family {
   display: inline-flex; gap: .4em; align-items: center;
   font: 500 .75rem/1.5 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .065em;

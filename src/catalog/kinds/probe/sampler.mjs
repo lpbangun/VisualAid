@@ -1,5 +1,7 @@
 import { identifier, items, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
+import { bars, barStyles } from '../../lib/quantity/bars.mjs';
+import { hueById } from '../../tokens.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 
 export const id = 'sampler';
@@ -41,26 +43,16 @@ export function compile({ dataset, cutoff, seed, cutoffSource }, ctx) {
 export const fallback = ({ dataset, cutoffSource }, spec) => spec.cutoffBacked ? { dataset, cutoff: cutoffSource } : null;
 
 export function render({ rows, cutoff, seed, example, title }) {
-  const left = 3, span = 226, x = left + cutoff * span / 100;
+  const chart = bars({x:{label:'Outcome'}, y:{label:'Probability',unit:'%'}, series:[title], cutoff, cutoffUnit:'%',
+    rows: rows.map(({label,value}) => ({label,values:[value]}))}, {hue:hueById.blue});
   return `<div class="va-sampler" role="group" aria-label="${escape(title)}">
-    <div class="va-sample-chart">${rows.map(({ label, value }) => {
-      const side = value < cutoff ? 'Below' : value > cutoff ? 'Above' : 'At';
-      return `<div class="va-sample-row" tabindex="0" title="${escape(`${label}: ${value}% · ${side} cutoff`)}">
-      <span class="va-outcome"><bdi>${escape(label)}</bdi> <bdi>${value}%</bdi></span>
-      <svg aria-hidden="true" viewBox="0 0 232 22" preserveAspectRatio="none" width="232" height="22">
-        <path d="M${left} 11h${span}" fill="none" stroke="var(--va-grid)"/>
-        ${value === 0 ? `<path class="va-prob-zero" d="M${left} 7v8" stroke="var(--va-hue-mark)" stroke-width="2"/>` :
-          `<rect x="${left}" y="7" width="${span * value / 100}" height="8" fill="var(--va-hue-mark)"/>`}
-        <path class="va-cut-halo" d="M${x} 1v20" stroke="var(--va-paper)" stroke-width="3.5" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>
-        <path class="va-prob-cut" d="M${x} 1v20" stroke="var(--va-ink)" stroke-width="1.5" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>
-      </svg><span class="va-cut-relation" aria-label="${side} cutoff">${side}</span></div>`;
-    }).join('')}
-    <div class="va-sample-axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
-    <p class="va-sample-legend"><span aria-hidden="true"></span> ${cutoff}% cutoff · Draws with replacement</p>
-    <section class="va-draw-bench"><div data-va-sample-controls hidden>
-      <button type="button" data-va-draw>Draw</button><button type="button" data-va-replay>Restart seed</button></div>
+    <div class="va-sample-chart" data-va-hue="blue">${chart}</div>
+    <p class="va-sample-legend">Draws are with replacement. The cutoff is a reference, not a filter.</p>
+    <section class="va-control-panel"><div data-va-sample-controls hidden>
+      <button type="button" data-va-draw class="va-primary">Draw</button><button type="button" data-va-replay>Restart seed</button></div>
       <p data-va-draw-status role="status" aria-atomic="true">Seed ${seed} · First ${example.length} draws</p>
-      <ol data-va-trail>${example.map(i => `<li><bdi>${escape(rows[i].label)}</bdi></li>`).join('')}</ol></section></div>`;
+      <dl class="va-tally" aria-label="Running tally" data-va-tally hidden>${rows.map(({label}) => `<div><dt>${escape(label)}</dt><dd>0</dd></div>`).join('')}</dl>
+      <h3>Draw history</h3><ol data-va-trail>${example.map(i => `<li><bdi>${escape(rows[i].label)}</bdi></li>`).join('')}</ol></section></div>`;
 }
 
 export function mount(root, { rows, seed }) {
@@ -70,61 +62,52 @@ export function mount(root, { rows, seed }) {
   const trail = root.querySelector('[data-va-trail]');
   const initial = [...trail.childNodes], label = status.textContent;
   let state = seed, count = 0;
+  const tally = root.querySelector('[data-va-tally]'), totals = [...tally.querySelectorAll('dd')], numbers = rows.map(() => 0);
+  const highlights = [...root.querySelectorAll('[data-q-datum]')];
   function restart() {
     state = seed; count = 0;
     trail.replaceChildren(); trail.start = 1;
+    numbers.fill(0); totals.forEach(t => { t.textContent = '0'; });
+    highlights.forEach(mark => mark.classList.remove('q-changed'));
     status.textContent = `Seed ${seed} · Ready to draw`;
   }
   function sample() {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
     const row = rows.find(row => state / 2 ** 32 < row.until);
     count++;
+    const at = rows.indexOf(row);
+    totals[at].textContent = String(++numbers[at]);
+    highlights.forEach(mark => { mark.classList.toggle('q-changed',mark.dataset.qDatum === `${at}:0`); });
     const entry = root.ownerDocument.createElement('li');
     const text = root.ownerDocument.createElement('bdi');
     text.textContent = row.label;
-    entry.append(text); trail.append(entry);
+    entry.className = 'va-control-enter'; entry.append(text); trail.append(entry);
     if (trail.children.length > 8) trail.firstElementChild.remove();
     trail.start = Math.max(1, count - 7);
     status.textContent = `Draw ${count}: ${row.label} (${row.value}%)`;
   }
-  controls.hidden = false;
+  controls.hidden = tally.hidden = false;
   restart();
   draw.addEventListener('click', sample);
   replay.addEventListener('click', restart);
   return () => {
     draw.removeEventListener('click', sample);
     replay.removeEventListener('click', restart);
-    controls.hidden = true; trail.removeAttribute('start');
+    restart(); controls.hidden = tally.hidden = true; trail.removeAttribute('start');
     trail.replaceChildren(...initial); status.textContent = label;
   };
 }
 
 const scope = '[data-va-kind="sampler"]';
-export const styles = `
-${scope} .va-sampler { container-type: inline-size; }
-${scope} .va-sample-chart { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr) auto; gap: .12rem .6rem; }
-${scope} .va-sample-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; min-block-size: 26px; }
-${scope} .va-sample-row:is(:hover,:focus-visible) { background: var(--va-paper-2); }
-${scope} .va-outcome { display: flex; justify-content: space-between; gap: .2em; min-inline-size: 0; font-size: .9rem; }
-${scope} .va-outcome bdi:last-child, ${scope} [data-va-draw-status] { font-variant-numeric: tabular-nums; font-weight: 650; }
-${scope} svg { display: block; inline-size: 100%; }
-${scope} .va-sample-axis { grid-column: 2; border-block-start: 1px solid var(--va-rule); display: flex; justify-content: space-between; }
-${scope} :is(.va-sample-axis,.va-cut-relation,.va-sample-legend) { color: var(--va-ink-3); font-size: .78rem; }
-${scope} .va-sample-legend span { display: inline-block; inline-size: 1em; border-block-start: 2px dashed var(--va-ink); vertical-align: middle; }
-${scope} .va-draw-bench { border-block-start: 2px solid var(--va-hue-mark); background: var(--va-paper-2); padding: .65rem .75rem; }
-${scope} [data-va-sample-controls] { display: flex; flex-wrap: wrap; gap: .45rem; }
-${scope} [data-va-trail] { display: flex; flex-wrap: wrap; gap: .3rem 1.7rem; padding-inline-start: 1.45rem; margin: .45rem 0; font-size: .88rem; }
-${scope} [data-va-trail] li::marker { color: var(--va-hue-ink); font-weight: 650; }
-@container (max-width: 395px) {
-  ${scope} .va-sample-chart { grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) auto; gap: .12rem .45rem; }
-  ${scope} .va-sample-axis span:nth-child(even) { display: none; }
-  ${scope} .va-outcome { flex-wrap: wrap; }
-}
-@media (forced-colors: active) {
-  ${scope} svg rect { fill: currentColor; }
-  ${scope} svg :is(.va-prob-cut,.va-prob-zero) { stroke: currentColor; }
-  ${scope} svg .va-cut-halo { stroke-width: 0; }
-}
+export const styles = barStyles(id) + `
+${scope} .va-sample-legend { color: var(--va-ink-3); font-size: .875rem; }
+${scope} [data-va-sample-controls] { display: flex; flex-wrap: wrap; gap: .5rem; }
+${scope} .va-tally { display: grid; grid-template-columns: repeat(auto-fit,minmax(3rem,1fr)); gap: .35rem; margin-block: .75rem; }
+${scope} .va-tally div { display: grid; justify-items: center; padding: .35rem; background: var(--va-paper); border-block-end: 2px solid var(--va-blue-mark); }
+${scope} .va-tally dd { margin: 0; font: 500 1.15rem ui-monospace,monospace; }
+${scope} .va-tally dt, ${scope} h3 { font-size: .85rem; margin: .2rem 0; }
+${scope} [data-va-trail] { display: flex; flex-wrap: wrap; gap: .25rem 1.65rem; margin: .35rem 0; }
+${scope} [data-va-trail] li { padding-inline-end: .2rem; }
 `;
 
 function example(level, caption, prompt, labels, values, seed, cutoff) {

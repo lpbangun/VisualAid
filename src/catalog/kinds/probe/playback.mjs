@@ -33,13 +33,18 @@ function ruler(count) {
   }).join('')}</svg>`;
 }
 export function render({ panels }, ctx) {
-  return `<div data-va-player hidden class="va-player">
-    <div class="va-player-buttons"><button type="button" data-va-play>Play</button><button type="button" data-va-pause>Pause</button><button type="button" data-va-step>Step</button></div>
+  const compatible = panels.every(p => p.kind === 'bar' && p.spec.y.label === panels[0].spec.y.label && p.spec.y.unit === panels[0].spec.y.unit &&
+    p.spec.rows.map(r => r.label).join('\u0000') === panels[0].spec.rows.map(r => r.label).join('\u0000'));
+  const values = compatible ? panels.flatMap(p => p.spec.rows.flatMap(r => r.values)) : [];
+  const frame = (panel, previous) => renderView(compatible ? {...panel,spec:{...panel.spec,domainValues:values,...(previous && {ghost:previous.spec.rows.map(r => r.values)})}} : panel,ctx);
+  return `<div data-va-player hidden class="va-player va-control-panel">
+    <div class="va-player-buttons va-segmented" role="group" aria-label="Transport"><button type="button" data-va-play><span aria-hidden="true">▶ </span>Play</button><button type="button" data-va-pause><span aria-hidden="true">Ⅱ </span>Pause</button><button type="button" data-va-step><span aria-hidden="true">↦ </span>Step</button></div>
     <label><span>Position</span><input type="range" min="1" max="${panels.length}" step="1" value="1"></label>
     ${ruler(panels.length)}
+    <div class="va-stops" aria-label="Jump to a snapshot">${panels.map((p,i) => `<button type="button" data-va-stop="${i}" aria-pressed="${i===0}">${escape(p.label)}</button>`).join('')}</div>
     <p role="status" aria-atomic="true" data-va-player-status>Step 1 of ${panels.length}: ${escape(panels[0].label)}</p>
     </div><ol class="va-player-frames" data-va-frames>${panels.map((panel, i) => `<li>
-    <h3><span aria-hidden="true">${i + 1}</span><bdi>${escape(panel.label)}</bdi></h3>${renderView(panel, ctx)}</li>`).join('')}</ol>`;
+    <h3><span aria-hidden="true">${i + 1}</span><bdi>${escape(panel.label)}</bdi></h3>${frame(panel)}${compatible ? panels.map((previous,j) => i!==j ? `<template data-va-ghost="${j}">${frame(panel,previous)}</template>` : '').join('') : ''}</li>`).join('')}</ol><p data-va-ghost-note hidden></p>`;
 }
 
 export function mount(root, spec, runtime) {
@@ -52,9 +57,19 @@ export function mount(root, spec, runtime) {
   const win = root.ownerDocument.defaultView;
   const media = win.matchMedia('(prefers-reduced-motion: reduce)');
   const last = frames.length - 1;
-  let i = 0, timer = null, dispose, mounted = -1;
+  const stops = [...controls.querySelectorAll('[data-va-stop]')];
+  const note = root.querySelector('[data-va-ghost-note]');
+  const originals = frames.map(f => f.querySelector('.va-probe-inner'));
+  let i = 0, timer = null, dispose, mounted = -1, previous = null;
+  function go(next) { if (i !== next) { previous = i; i = next; } }
   function show() {
-    if (media.matches || mounted !== i) { dispose?.(); dispose = undefined; mounted = -1; }
+    if (media.matches || mounted !== i) {
+      dispose?.(); dispose = undefined;
+      if (mounted >= 0) frames[mounted].querySelector('.va-probe-inner').replaceWith(originals[mounted]);
+      mounted = -1;
+    }
+    note.hidden = true;
+    stops.forEach((button,j) => button.setAttribute('aria-pressed',String(i===j)));
     if (media.matches && [play, pause].includes(root.ownerDocument.activeElement)) position.focus();
     play.hidden = pause.hidden = media.matches;
     play.setAttribute('aria-disabled', String(timer !== null));
@@ -70,8 +85,13 @@ export function mount(root, spec, runtime) {
     if (!media.matches && mounted !== i) {
       mounted = i;
       const child = spec.panels[i];
+      const ghost = frames[i].querySelector(`template[data-va-ghost="${previous}"]`);
+      if (ghost) originals[i].replaceWith(ghost.content.cloneNode(true));
+      frames[i].classList.remove('va-control-enter');
+      if (previous !== null) frames[i].classList.add('va-control-enter');
       dispose = runtime?.mountKind?.(child.kind, frames[i].querySelector('.va-probe-inner'), child.spec);
     }
+    if (!media.matches && frames[i].querySelector('.q-ghost') && previous !== null) { note.hidden = false; note.textContent = `Dashed outline: ${spec.panels[previous].label}`; }
     position.value = String(i + 1);
     const description = `Step ${i + 1} of ${frames.length}: ${spec.panels[i].label}`;
     position.setAttribute('aria-valuetext', description);
@@ -80,16 +100,17 @@ export function mount(root, spec, runtime) {
   function stop() { if (timer !== null) win.clearInterval(timer); timer = null; }
   function start() {
     if (media.matches || timer !== null) return;
-    if (i === last) i = 0;
-    timer = win.setInterval(() => { i = Math.min(i + 1, last); if (i === last) stop(); show(); }, spec.intervalMs);
+    if (i === last) go(0);
+    timer = win.setInterval(() => { go(Math.min(i + 1, last)); if (i === last) stop(); show(); }, spec.intervalMs);
     show();
   }
   function halt() { stop(); show(); }
-  function advance() { stop(); i = (i + 1) % frames.length; show(); }
-  function seek() { stop(); i = position.valueAsNumber - 1; show(); }
+  function advance() { stop(); go((i + 1) % frames.length); show(); }
+  function seek() { stop(); go(position.valueAsNumber - 1); show(); }
+  function jump(event) { stop(); go(Number(event.currentTarget.dataset.vaStop)); show(); }
   controls.hidden = false;
   show();
-  const handlers = [[play, 'click', start], [pause, 'click', halt], [step, 'click', advance], [position, 'input', seek], [media, 'change', halt]];
+  const handlers = [[play, 'click', start], [pause, 'click', halt], [step, 'click', advance], [position, 'input', seek], [media, 'change', halt], ...stops.map(b => [b,'click',jump])];
   handlers.forEach(([el, event, handler]) => el.addEventListener(event, handler));
   return () => {
     stop(); dispose?.();
@@ -98,17 +119,22 @@ export function mount(root, spec, runtime) {
     play.removeAttribute('aria-disabled'); pause.removeAttribute('aria-disabled');
     position.value = '1'; position.removeAttribute('aria-valuetext');
     status.textContent = `Step 1 of ${frames.length}: ${spec.panels[0].label}`;
-    frames.forEach((frame, j) => { frame.hidden = false; frame.removeAttribute('aria-current'); markers[j].setAttribute('hidden', ''); });
+    note.hidden = true;
+    frames.forEach((frame, j) => { frame.hidden = false; frame.removeAttribute('aria-current'); frame.classList.remove('va-control-enter'); frame.querySelector('.va-probe-inner').replaceWith(originals[j]); markers[j].setAttribute('hidden', ''); });
+    stops.forEach((b,j) => b.setAttribute('aria-pressed',String(j===0)));
   };
 }
 
 const scope = '[data-va-kind="playback"]';
 export const styles = rangeStyles(scope) + compactPlots(scope) + `
-${scope} .va-player { display: grid; grid-template-columns: minmax(0,1fr); justify-items: start; gap: .45rem; border-block-start: 2px solid var(--va-hue-mark); padding: .65rem .75rem; background: var(--va-paper-2); }
+${scope} .va-player { display: grid; grid-template-columns: minmax(0,1fr); justify-items: start; gap: .45rem; }
+${scope} .va-stops { display:flex; gap:.35rem; flex-wrap:wrap; }
+${scope} .va-stops button { font-size:.8rem; }
+${scope} [data-va-ghost-note] { color:var(--va-ink-3); font-size:.84rem; }
 ${scope} .va-player-buttons { display: flex; gap: .4rem; flex-wrap: wrap; }
 ${scope} button[aria-disabled="true"] { color: var(--va-ink-3); background: var(--va-paper); text-decoration: line-through; }
-${scope} label { inline-size: min(100%,280px); display: grid; font-size: .88rem; font-weight: 650; }
-${scope} .va-player-ruler { inline-size: min(100%,280px); block-size: auto; }
+${scope} label { inline-size: 100%; display: grid; font-size: .88rem; font-weight: 650; }
+${scope} .va-player-ruler { display:none; }
 ${scope} [data-va-player-status] { margin: 0; font-size: .88rem; }
 ${scope} .va-player-frames { list-style: none; padding: 0; display: grid; gap: .85rem; }
 ${scope} .va-player-frames > li { border-inline-start: 2px solid var(--va-rule); padding-inline-start: .65rem; min-inline-size: 0; }

@@ -59,7 +59,8 @@ export function bindView(recipe, ctx, at) {
 export function renderView({ kind, spec }, ctx) {
   if (ctx.renderKind) return ctx.renderKind(kind, spec);
   const { family, module } = entries.get(kind);
-  return `<div class="va-probe-inner" data-va-kind="${escape(kind)}" data-va-hue="${family.hue}">${module.render(spec, { ...ctx, family, hue: hueById[family.hue] })}</div>`;
+  const paint = ['quantity','space'].includes(family.id) ? 'blue' : family.hue;
+  return `<div class="va-probe-inner" data-va-kind="${escape(kind)}" data-va-hue="${paint}">${module.render(spec, { ...ctx, family, hue: hueById[paint] })}</div>`;
 }
 
 export function bindPanels(panels, ctx, at, heading) {

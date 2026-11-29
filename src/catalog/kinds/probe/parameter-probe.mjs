@@ -8,7 +8,7 @@ export const id = 'parameter-probe';
 const number = { type: 'number', minimum: -1e6, maximum: 1e6 };
 const parameter = object({ label: identifier, pointer: { type: 'string', minLength: 2, maxLength: 180, pattern: '^(?:/(?:[^~/]|~[01])+)+$',
   description: 'JSON Pointer to an existing scalar in the inner kind’s fields.' }, min: number, max: number, step: number, initial: number,
-  choices: list(identifier, 2, 7) }, ['label', 'pointer', 'min', 'max', 'step', 'initial']);
+  unit: identifier, tickLabels: list(identifier,2,7), choices: list(identifier, 2, 7) }, ['label', 'pointer', 'min', 'max', 'step', 'initial']);
 export const schema = object({ view: viewSchema, parameters: list(parameter, 1, 3), datasets: datasetList }, ['view', 'parameters']);
 
 function grid(parameters) {
@@ -65,6 +65,12 @@ export function compile({ view: base, parameters, datasets }, ctx) {
   const fields = decodeView(base, '/fields/view');
   const labels = knobs.map(({ label }, i) => ctx.claim(label, `/fields/parameters/${i}/label`));
   requireAt(new Set(labels).size === labels.length, '/fields/parameters', 'Use distinct visible parameter labels.');
+  const display = knobs.map((k,i) => {
+    const {unit,tickLabels} = parameters[i], at = `/fields/parameters/${i}`;
+    const suffix = unit ? ctx.claim(unit,`${at}/unit`) : '';
+    requireAt(!tickLabels || tickLabels.length === k.ticks.length,`${at}/tickLabels`,'Bind one label per setting.');
+    return k.ticks.map((n,j) => tickLabels ? ctx.claim(tickLabels[j],`${at}/tickLabels/${j}`) : `${n}${suffix ? ` ${suffix}` : ''}`);
+  });
   const alt = [], diagnostics = [], fallbackUsed = new Set();
   const samples = new Set(sampleIndices(positions.length, initial));
   const panels = positions.map((position, i) => {
@@ -77,7 +83,9 @@ export function compile({ view: base, parameters, datasets }, ctx) {
     return { label, values, ...child.inner };
   });
   datasets?.forEach((id, i) => requireAt(fallbackUsed.has(id), `/fields/datasets/${i}`, 'Use a dataset shown in the sampled fallback panels.'));
-  return { spec: { initial, panels, knobs: knobs.map(({ min, max, step, initial }, i) => ({ label: labels[i], min, max, step, initial })) }, alt, diagnostics };
+  const charts = panels.every(p => ['bar','grouped-bar','threshold-bars'].includes(p.kind) && p.kind === panels[0].kind);
+  const domainValues = charts ? panels.flatMap(p => p.spec.rows.flatMap(r => r.values)).concat(panels.flatMap(p => p.spec.cutoff === undefined ? [] : [p.spec.cutoff])) : [];
+  return { spec: { initial, panels, domainValues, knobs: knobs.map(({ min, max, step, initial,ticks }, i) => ({ label: labels[i], min, max, step, initial,ticks,display:display[i] })) }, alt, diagnostics };
 }
 
 export function fallback({ view: base, parameters, datasets }) {
@@ -89,16 +97,17 @@ export function fallback({ view: base, parameters, datasets }) {
   })), ...(datasets ? { datasets } : {}) };
 }
 
-export function render({ knobs, panels, initial }, ctx) {
+export function render({ knobs, panels, initial, domainValues = [] }, ctx) {
+  const child = panel => renderView(domainValues.length ? {...panel,spec:{...panel.spec,domainValues}} : panel,ctx);
   // Pre-render the bound grid for static hosts. On interactive hosts the
   // mount dispatcher recompiles expression children from each panel's replay.
-  return `<div class="va-knobs" data-va-knobs hidden>${knobs.map(({ label, min, max, step, initial }) => `<label>
-    <span><bdi>${escape(label)}</bdi><output aria-hidden="true">${initial}</output></span>
+  return `<div class="va-knobs" data-va-knobs hidden>${knobs.map(({ label, min, max, step, initial,ticks,display }) => `<label>
+    <span><bdi>${escape(label)}</bdi><output aria-hidden="true">${escape(display[ticks.indexOf(initial)])}</output></span>
     <input type="range" aria-label="${escape(label)}" min="${min}" max="${max}" step="${step}" value="${initial}">
-    <span class="va-ends" aria-hidden="true"><bdi>${min}</bdi><bdi>${max}</bdi></span></label>`).join('')}</div>
+    <span class="va-ends" aria-hidden="true">${ticks.map((n,i) => `<span class="va-tick"><bdi>${escape(display[i])}</bdi>${n===initial ? '<small>Default</small>' : ''}</span>`).join('')}</span></label>`).join('')}</div>
     <p class="va-setting" data-va-setting role="status" aria-atomic="true">${escape(panels[initial].label)}</p>
-    <div data-va-current>${renderView(panels[initial], ctx)}</div>
-    ${panels.map(panel => `<template data-va-setting-view>${renderView(panel, ctx)}</template>`).join('')}`;
+    <div data-va-current>${child(panels[initial])}</div><p data-va-change hidden></p>
+    ${panels.map(panel => `<template data-va-setting-view>${child(panel)}</template>`).join('')}`;
 }
 
 export function mount(root, spec, runtime) {
@@ -110,6 +119,13 @@ export function mount(root, spec, runtime) {
   const templates = [...root.querySelectorAll('[data-va-setting-view]')];
   const original = [...panel.childNodes];
   let at = spec.initial, dispose;
+  const changeNote = root.querySelector('[data-va-change]');
+  function outputsFor(values) {
+    values.forEach((value,i) => {
+      const k=spec.knobs[i]; outputs[i].value=k.display[k.ticks.indexOf(value)];
+      inputs[i].setAttribute('aria-valuetext',`${outputs[i].value}${value===k.initial ? ', default' : ''}`);
+    });
+  }
   function mountInner() {
     const child = spec.panels[at];
     dispose = runtime?.mountKind?.(child.kind, panel.firstElementChild, child.spec);
@@ -118,6 +134,7 @@ export function mount(root, spec, runtime) {
     const values = inputs.map(input => input.valueAsNumber);
     const next = spec.panels.findIndex(p => p.values.every((value, i) => value === values[i]));
     if (next < 0 || next === at) return;
+    const previous = spec.panels[at].spec;
     dispose?.();
     at = next;
     panel.replaceChildren(templates[at].content.cloneNode(true));
@@ -125,10 +142,19 @@ export function mount(root, spec, runtime) {
     if (!root.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       panel.animate?.([{ opacity: .55 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
     }
-    values.forEach((value, i) => { outputs[i].value = String(value); });
+    const current = spec.panels[at].spec;
+    const old = new Map(previous.rows?.map(r => [r.label,r.values]) ?? []);
+    const changed = current.rows?.flatMap(({label,values},i) => Array.isArray(values) ? values.flatMap((v,j) => old.get(label)?.[j] !== v ? [`${i}:${j}`] : []) : []) ?? [];
+    panel.querySelectorAll('[data-q-datum]').forEach(node => { if (changed.includes(node.dataset.qDatum)) node.classList.add('q-changed'); });
+    const cutoffChanged = Number.isFinite(current.cutoff) && previous.cutoff !== current.cutoff;
+    if (cutoffChanged) panel.querySelectorAll('.q-limit').forEach(node => node.classList.add('q-limit-changed'));
+    changeNote.hidden = false;
+    changeNote.textContent = changed.length ? `${changed.length} changed ${changed.length === 1 ? 'bar' : 'bars'} · outlined on the chart` :
+      cutoffChanged ? `Cutoff moved from ${previous.cutoff} to ${current.cutoff}` : 'Chart updated';
+    outputsFor(values);
     status.textContent = spec.panels[at].label;
   }
-  mountInner();
+  mountInner(); outputsFor(spec.knobs.map(k => k.initial));
   controls.hidden = false;
   controls.addEventListener('input', change);
   return () => {
@@ -137,7 +163,9 @@ export function mount(root, spec, runtime) {
     controls.hidden = true;
     panel.replaceChildren(...original);
     status.textContent = spec.panels[spec.initial].label;
-    inputs.forEach((input, i) => { outputs[i].value = input.value = String(spec.knobs[i].initial); });
+    changeNote.hidden = true; changeNote.textContent = '';
+    outputsFor(spec.knobs.map(k => k.initial));
+    inputs.forEach((input, i) => { input.value = String(spec.knobs[i].initial); input.removeAttribute('aria-valuetext'); });
   };
 }
 
@@ -147,6 +175,11 @@ ${scope} .va-knobs { display: grid; grid-template-columns: repeat(auto-fit,minma
 ${scope} label { display: grid; min-inline-size: 0; gap: .1rem; }
 ${scope} label span { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; font-size: .88rem; font-weight: 500; }
 ${scope} output { color: var(--va-hue-ink); font: 500 1.25rem/1.1 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+${scope} .va-ends .va-tick { display: grid; justify-items: center; gap: .05rem; font-size: .76rem; }
+${scope} .va-tick::before { content: ''; display:block; block-size:.35rem; border-inline-start:1px solid var(--va-rule); }
+${scope} .va-tick:has(small) { color:var(--va-hue-ink); font-weight:650; }
+${scope} [data-va-change] { font-size:.85rem; color:var(--va-ink-3); }
+${scope} .q-chart .q-limit.q-limit-changed { stroke-width:3; }
 ${scope} .va-ends, ${scope} .va-setting { color: var(--va-ink-3); font-size: .84rem; }
 ${scope} .va-knobs:not([hidden]) + .va-setting { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; }
 ${scope} .va-knobs:not([hidden]) ~ [data-va-current] { margin-block-start: .7rem; }
@@ -167,9 +200,9 @@ function configure(example, fields, labels, note) {
 }
 export const examples = [
   configure(intro, { view: view('bar', { dataset: 'middle' }), datasets: ['low', 'middle', 'high'],
-    parameters: [{ label: 'angle', pointer: '/dataset', min: 5, max: 15, step: 5, initial: 10, choices: ['low', 'middle', 'high'] }] },
-  { angle: 'Ramp angle (°)' }, 'The three ramp settings were 5°, 10° and 15°, with separate measured datasets.'),
+    parameters: [{ label: 'angle', pointer: '/dataset', min: 5, max: 15, step: 5, initial: 10, unit:'degrees', choices: ['low', 'middle', 'high'] }] },
+  { angle: 'Ramp angle (°)', degrees:'°' }, 'The three ramp settings were 5°, 10° and 15°, with separate measured datasets.'),
   configure(advanced, { view: view('grouped-bar', { datasets: ['a0', 'b0', 'c0'] }),
-    parameters: ['a', 'b', 'c'].map((letter, i) => ({ label: `office-${letter}`, pointer: `/datasets/${i}`, min: 0, max: 1, step: 1, initial: 0, choices: [`${letter}0`, `${letter}1`] })) },
-  { 'office-a': 'North schedule', 'office-b': 'Central schedule', 'office-c': 'South schedule' }, 'For each office, setting 0 is Base and 1 is Revised.'),
+    parameters: ['a', 'b', 'c'].map((letter, i) => ({ label: `office-${letter}`, pointer: `/datasets/${i}`, min: 0, max: 1, step: 1, initial: 0, tickLabels:['base','revised'], choices: [`${letter}0`, `${letter}1`] })) },
+  { base:'Base', revised:'Revised', 'office-a': 'North schedule', 'office-b': 'Central schedule', 'office-c': 'South schedule' }, 'For each office, setting 0 is Base and 1 is Revised.'),
 ];

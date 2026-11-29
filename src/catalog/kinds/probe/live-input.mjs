@@ -78,12 +78,13 @@ export const fallback = ({ passage, types }, spec) => types && spec.tokens.lengt
 } : null;
 
 export function render({ text, tokens, maxLength, rule }) {
-  return `<div class="va-live-editor" data-va-live-editor hidden><label>Try your own text<textarea rows="2" maxlength="${maxLength}" spellcheck="false">${escape(text)}</textarea></label>
+  return `<div class="va-live-editor va-control-panel" data-va-live-editor hidden><label>Try your own text<textarea rows="2" maxlength="${maxLength}" spellcheck="false">${escape(text)}</textarea></label>
     <button type="button" data-va-live-reset>Reset text</button></div>
     <p class="va-live-rule">${escape(rule)}</p><p class="va-live-count" role="status" aria-atomic="true">${countLabel(tokens.length)}</p>
+    <dl class="va-token-tally" aria-label="Segments by category">${classes.map(({code,name}) => `<div data-type="${code}"><dt>${name}</dt><dd>${tokens.filter(t=>t.code===code).length}</dd></div>`).join('')}</dl>
     <ol class="va-live-strip" aria-label="Segments in order">${tokens.map(({ display, code, name }) => `<li data-type="${code}" tabindex="0" title="${name}">
-      <span aria-hidden="true" class="va-live-type">${code}</span><span class="va-live-sr">${name}: </span><bdi>${escape(display)}</bdi></li>`).join('')}</ol>
-    <p class="va-live-legend">W Word · N Number · S Space · P Symbol</p>`;
+      <span class="va-live-type">${name}</span><bdi>${escape(display)}</bdi></li>`).join('')}</ol>
+    `;
 }
 
 export function mount(root, spec, runtime) {
@@ -93,6 +94,10 @@ export function mount(root, spec, runtime) {
   const count = root.querySelector('.va-live-count');
   const strip = root.querySelector('.va-live-strip');
   const initial = [...strip.childNodes], initialCount = count.textContent;
+  const totals = [...root.querySelectorAll('.va-token-tally dd')];
+  function tally(tokens = []) {
+    totals.forEach((node,i) => { node.textContent = String(tokens.filter(t=>t.code===spec.classes[i].code).length); });
+  }
   const hostCompute = runtime?.computeLive;
   const segmenter = hostCompute ? null : new Intl.Segmenter('en', { granularity: 'grapheme' });
   const pieces = text => {
@@ -127,13 +132,12 @@ export function mount(root, spec, runtime) {
       const li = root.ownerDocument.createElement('li');
       li.dataset.type = code; li.tabIndex = 0; li.title = name;
       const badge = root.ownerDocument.createElement('span');
-      badge.className = 'va-live-type'; badge.setAttribute('aria-hidden', 'true'); badge.textContent = code;
-      const sr = root.ownerDocument.createElement('span'); sr.className = 'va-live-sr'; sr.textContent = `${name}: `;
+      badge.className = 'va-live-type'; badge.textContent = name;
       const value = root.ownerDocument.createElement('bdi'); value.textContent = display;
-      li.append(badge, sr, value);
+      li.append(badge, value);
       return li;
     });
-    strip.replaceChildren(...nodes);
+    strip.replaceChildren(...nodes); tally(tokens);
     count.textContent = tokens.length ? `${tokens.length} ${tokens.length === 1 ? 'segment' : 'segments'}` : 'No segments';
   }
   let version = 0;
@@ -142,7 +146,7 @@ export function mount(root, spec, runtime) {
     const text = input.value.slice(0, spec.maxLength);
     const fail = () => {
       if (changed !== version) return;
-      strip.replaceChildren();
+      strip.replaceChildren(); tally();
       count.textContent = 'Could not segment this text. Edit it or reset to the example.';
     };
     const receive = tokens => {
@@ -160,7 +164,7 @@ export function mount(root, spec, runtime) {
   function restore() {
     version++;
     input.value = spec.text;
-    strip.replaceChildren(...initial); count.textContent = initialCount;
+    strip.replaceChildren(...initial); count.textContent = initialCount; tally(spec.tokens);
   }
   input.addEventListener('input', show);
   reset.addEventListener('click', restore);
@@ -174,20 +178,26 @@ export function mount(root, spec, runtime) {
 
 const scope = '[data-va-kind="live-input"]';
 export const styles = `
-${scope} .va-live-editor { display: flex; align-items: end; flex-wrap: wrap; gap: .55rem; background: var(--va-paper-2); padding: .65rem .75rem; border-block-start: 2px solid var(--va-hue-mark); }
+${scope} .va-live-editor { display:flex; align-items:end; flex-wrap:wrap; gap:.6rem; }
 ${scope} label { display: grid; gap: .25rem; flex: 1 1 13rem; min-inline-size: 0; font-size: .9rem; font-weight: 650; }
-${scope} textarea { inline-size: 100%; resize: vertical; padding: .35rem; font: 1rem/1.4 system-ui,sans-serif; background: var(--va-paper); color: var(--va-ink); border: 1px solid var(--va-rule); }
-${scope} textarea:focus-visible { outline: 2px solid var(--va-ink); outline-offset: 2px; }
+${scope} textarea { inline-size: 100%; resize: vertical; }
+${scope} .va-token-tally { display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin-block:.4rem 1rem; }
+${scope} .va-token-tally div { display:flex; gap:.4rem; }
+${scope} .va-token-tally dd { margin:0; font-variant-numeric:tabular-nums; font-weight:600; }
+${scope} [data-type="W"] .va-live-type { color:var(--va-blue-ink); }
+${scope} [data-type="N"] .va-live-type { color:var(--va-green-ink); }
+${scope} [data-type="S"] .va-live-type { color:var(--va-violet-ink); }
+${scope} [data-type="P"] .va-live-type { color:var(--va-amber-ink); }
 ${scope} .va-live-rule, ${scope} .va-live-legend { font-size: .85rem; color: var(--va-ink-3); }
 ${scope} .va-live-count { font-size: .86rem; font-weight: 700; }
 ${scope} .va-live-strip { display: flex; flex-wrap: wrap; padding: 0; list-style: none; gap: .35rem; }
-${scope} .va-live-strip li { display: grid; min-block-size: 40px; min-inline-size: 27px; max-inline-size: 100%; padding: .15rem .32rem; background: var(--va-hue-tint); border-block-end: 2px solid var(--va-hue-mark); }
+${scope} .va-live-strip li { display:grid; grid-template-rows: auto 1fr; align-items:center; justify-items:start; min-block-size:59px; min-inline-size:68px; max-inline-size:100%; padding:.28rem .45rem; background:var(--va-blue-tint); border:1px solid var(--va-blue-mark); border-radius:.35rem; }
 ${scope} .va-live-strip li:is(:hover,:focus-visible) { outline: 2px solid var(--va-ink); }
-${scope} .va-live-strip li[data-type="N"] { border-block-end-style: double; border-block-end-width: 4px; }
-${scope} .va-live-strip li[data-type="S"] { border-block-end-style: dotted; background: var(--va-paper); }
-${scope} .va-live-strip li[data-type="P"] { border-block-end-style: dashed; background: var(--va-paper-2); }
-${scope} .va-live-type { color: var(--va-hue-ink); font: 700 .72rem/1.1 system-ui,sans-serif; }
-${scope} .va-live-strip bdi { font: .92rem/1.4 ui-monospace,monospace; overflow-wrap: anywhere; }
+${scope} .va-live-strip li[data-type="N"] { background:var(--va-green-tint); border-color:var(--va-green-mark); border-radius:1rem; }
+${scope} .va-live-strip li[data-type="S"] { background:var(--va-paper); border-color:var(--va-violet-mark); border-style:dashed; }
+${scope} .va-live-strip li[data-type="P"] { background:var(--va-amber-tint); border-color:var(--va-amber-mark); border-style:double; border-width:3px; }
+${scope} .va-live-type { font:500 .75rem/1.2 system-ui,sans-serif; }
+${scope} .va-live-strip bdi { font:1rem/1.4 ui-monospace,monospace; overflow-wrap:anywhere; }
 ${scope} .va-live-sr { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; }
 `;
 

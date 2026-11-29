@@ -59,6 +59,8 @@ test('probe atlas: keyboard, replay, motion changes, reflow, forced colours and 
     await slider.press('ArrowRight');
     assert.equal(await root(page, 'parameter-probe').getByRole('status').textContent(), 'Ramp angle (°): 15');
     assert.match(await root(page, 'parameter-probe').locator('[data-va-current]').textContent(), /30 cm/);
+    assert.equal(await slider.getAttribute('aria-valuetext'),'15 °');
+    assert.equal(await root(page, 'parameter-probe').locator('.q-changed:visible').count(),2);
     assert.match(await root(page, 'parameter-probe', 1).getByRole('status').textContent(), /North schedule: 0/);
     const second = root(page, 'parameter-probe', 1).getByRole('slider', { name: 'Central schedule' });
     await press(second, 'ArrowRight');
@@ -72,6 +74,7 @@ test('probe atlas: keyboard, replay, motion changes, reflow, forced colours and 
     const trail = sampler.locator('[data-va-trail] li');
     const first = await trail.allTextContents();
     assert.deepEqual(first, ['A', 'A', 'B', 'A', 'A', 'A', 'B', 'A']);
+    assert.deepEqual(await sampler.locator('[data-va-tally] dd').allTextContents(),['6','2','0','0']);
     await drawCount(2);
     assert.equal(await trail.count(), 8);
     assert.equal(await sampler.locator('[data-va-trail]').getAttribute('start'), '3');
@@ -81,10 +84,12 @@ test('probe atlas: keyboard, replay, motion changes, reflow, forced colours and 
 
     const prediction = root(page, 'predict-reveal');
     assert.equal(await prediction.getByRole('heading', { name: 'Answer' }).isVisible(), false);
-    await press(prediction.getByRole('combobox'), 'ArrowDown');
+    assert.equal(await prediction.getByRole('button', { name:'Reveal answer' }).isDisabled(),true);
+    await press(prediction.getByRole('button', { name:'Flat sheet' }));
     await press(prediction.getByRole('button', { name: 'Reveal answer' }));
     assert.equal(await prediction.getByRole('heading', { name: 'Answer' }).isVisible(), true);
-    assert.match(await prediction.getByRole('status').textContent(), /Your prediction: Flat sheet.*210 g/);
+    assert.match(await prediction.getByRole('status').textContent(), /Your prediction: Flat sheet.*210 g.*Difference: 190 g/);
+    assert.equal(await prediction.locator('.va-predict-track [data-va-measured]:visible').count(),3);
     await press(prediction.getByRole('button', { name: 'Hide answer' }));
     assert.equal(await prediction.getByRole('heading', { name: 'Answer' }).isVisible(), false);
 
@@ -105,6 +110,7 @@ test('probe atlas: keyboard, replay, motion changes, reflow, forced colours and 
     const pause = player.getByRole('button', { name: 'Pause' });
     await press(player.getByRole('button', { name: 'Step' }));
     assert.match(await status.textContent(), /Step 2 of 3/);
+    assert.ok(await player.locator('.q-ghost:visible').count() >= 1);
     await press(position, 'Home');
     assert.match(await position.getAttribute('aria-valuetext'), /Step 1/);
     await press(play);
@@ -120,7 +126,7 @@ test('probe atlas: keyboard, replay, motion changes, reflow, forced colours and 
     await press(position, 'End');
     assert.match(await status.textContent(), /Step 3 of 3/);
     assert.equal(await player.locator('[data-va-frames] > li:visible').count(), 3);
-    assert.ok(await sampler.locator('.va-sample-chart rect').first().evaluate(e => getComputedStyle(e).fill === getComputedStyle(e).color));
+    assert.ok(await sampler.locator('.va-sample-chart .q-bar:visible').first().evaluate(e => getComputedStyle(e).stroke !== 'none' && getComputedStyle(e).fill === 'none'));
     await page.locator('#probe .va-alt').evaluateAll(details => details.forEach(d => { d.open = true; }));
     await reflow(page);
     assert.deepEqual(errors, []);
@@ -155,10 +161,10 @@ test('probe mounts clean up and delegate leaf mounting when a trusted host suppl
     await page.addScriptTag({ content: `window.dispose = ${browserMountSource(result.kind)}(document.querySelector('.va-visual'), ${scriptJSON(result.spec)}, {
       mountKind(kind, root, spec) { if (kind === 'view-toggle') return ${browserMountSource('view-toggle')}(root, spec); }
     });` });
-    await press(visual.getByRole('button', { name: 'Dot view' }));
-    assert.equal(await visual.getByRole('heading', { name: 'Dots' }).isVisible(), true);
+    await press(visual.getByRole('button', { name: 'Dots' }));
+    assert.equal(await visual.getByRole('button', { name: 'Dots' }).getAttribute('aria-pressed'), 'true');
     await press(visual.getByRole('slider'), 'ArrowRight');
-    assert.equal(await visual.getByRole('button', { name: 'Dot view' }).getAttribute('aria-pressed'), 'false');
+    assert.equal(await visual.getByRole('button', { name: 'Dots' }).getAttribute('aria-pressed'), 'false');
     await page.evaluate(() => window.dispose());
     assert.equal(await visual.innerHTML(), before);
   } finally { await browser.close(); }

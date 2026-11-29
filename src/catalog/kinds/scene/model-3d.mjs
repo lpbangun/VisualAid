@@ -1,13 +1,13 @@
 import { object } from '../../contracts.mjs';
 import { box, cylinder, extrusion, compileObject, connectionsSchema, objectExample, partsSchema, renderObject } from '../../lib/spatial/models.mjs';
-import { spatialStyles } from '../../lib/spatial/styles.mjs';
+import { objectStyles } from '../../lib/scene/object-styles.mjs';
 export { mount } from '../../lib/spatial/mount.mjs';
 
 export const id = 'model-3d';
 export const schema = object({ parts: partsSchema, connections: connectionsSchema }, ['parts']);
 export const compile = compileObject;
 export const render = renderObject;
-export const styles = spatialStyles(id);
+export const styles = objectStyles(id);
 
 export function fallback({ parts, connections = [] }, spec) {
   if (parts.length < 2) return null;

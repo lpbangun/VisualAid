@@ -1,0 +1,19 @@
+import { identifier, list, object } from '../../contracts.mjs';
+import { dataExample } from '../../reference/examples.mjs';
+import { bindQuantity, plot } from '../../reference/quantity.mjs';
+
+export const id = 'grouped-bar';
+export const schema = object({ datasets: list(identifier, 2, 4) });
+export const compile = ({ datasets }, ctx) => bindQuantity(datasets, ctx, true);
+export const render = plot;
+export const fallback = ({ datasets }) => ({ datasets });
+
+export const examples = [
+  dataExample(id, 'introductory', { caption: 'Library visits on two days', prompt: 'Compare Monday and Tuesday within each branch.',
+    category: 'Branch', labels: ['West', 'East'], unit: 'visits', measure: 'Visits',
+    series: [['mon', 'Monday', [24, 12]], ['tue', 'Tuesday', [18, 20]]], fields: { datasets: ['mon', 'tue'] } }),
+  dataExample(id, 'advanced', { caption: 'Transit access by district and year', prompt: 'Compare the four years separately within each district.',
+    category: 'District', labels: ['Central', 'Harbor', 'Hills'], unit: '%', measure: 'Households within walking distance',
+    series: [['y1', '2021', [71, 34, 47]], ['y2', '2022', [72, 37, 51.5]], ['y3', '2023', [78, 40, 50]], ['y4', '2024', [81, 46, 57]]],
+    fields: { datasets: ['y1', 'y2', 'y3', 'y4'] } }),
+];

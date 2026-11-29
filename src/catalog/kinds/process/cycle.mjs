@@ -2,6 +2,7 @@ import { identifier, items, object, requireAt } from '../../contracts.mjs';
 import { sequenceSchema } from '../../reference/sequence.mjs';
 import { checkSequence, directed, lesson, orderedLesson, sequenceOf } from '../../lib/process/evidence.mjs';
 import { layeredDiagram, layeredStyles } from '../../lib/process/layered.mjs';
+import { ringDiagram, ringStyles } from '../../lib/process/ring.mjs';
 
 export const id = 'cycle';
 export const schema = object({ ...sequenceSchema.properties, restart: identifier });
@@ -15,11 +16,12 @@ export function compile({ sequence, links, restart }, ctx) {
 }
 export const fallback = ({ sequence, links }) => ({ sequence, links });
 export function render({ steps, edges }) {
+  if (steps.length <= 8) return ringDiagram(steps, edges.map((text,i)=>i===steps.length-1 ? 'Repeat the cycle' : text));
   return layeredDiagram({ nodes: steps, spine: steps.map(step => step.id), label: 'Phase', edges: edges.map((text, i) => ({
     from: steps[i].id, to: steps[(i + 1) % steps.length].id, text, kind: 'flow', ...(i === steps.length - 1 ? { label: 'Repeat the cycle' } : {}),
   })) });
 }
-export const styles = layeredStyles(id);
+export const styles = layeredStyles(id) + ringStyles(id);
 
 function example(level, caption, prompt, parts, notes, restart) {
   const ids = Object.keys(parts), links = orderedLesson(ids, notes);

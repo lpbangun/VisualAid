@@ -1,11 +1,11 @@
-import { items, object, requireAt } from '../../contracts.mjs';
+import { identifier, items, list, object, paragraph, requireAt } from '../../contracts.mjs';
 import { sequenceSchema } from '../../reference/sequence.mjs';
 import { checkSequence, describe, edgeText, lesson, sequenceOf } from '../../lib/process/evidence.mjs';
 import { bindNetwork, network, nodes, routes } from '../../lib/process/network.mjs';
-import { layeredStyles } from '../../lib/process/layered.mjs';
+import { layeredStyles, rankGraph } from '../../lib/process/layered.mjs';
 
 export const id = 'pipeline';
-export const schema = object({ nodes, routes, spine: sequenceSchema });
+export const schema = object({ nodes, routes, spine: sequenceSchema, stageNames: { ...list(identifier, 1, 10), description:'Optional checked names, one for each computed rank in flow order.' } }, ['nodes','routes','spine']);
 export function compile(fields, ctx) {
   const spec = bindNetwork(fields.nodes, fields.routes, ctx);
   const { sequence, links } = fields.spine;
@@ -15,7 +15,11 @@ export function compile(fields, ctx) {
   for (let i = 0; i < spec.nodes.length; i++) for (const e of spec.edges) if (reached.has(e.from)) reached.add(e.to);
   requireAt(reached.size === spec.nodes.length, '/fields/nodes', 'Every pipeline node needs a path from the first spine step.');
   requireAt(spec.groups.length > links.length, '/fields/routes', 'Use a branch, merge or feedback edge in addition to the main path.');
-  return { spec: { ...spec, spine: sequence }, alt: [items(spec.nodes.map(describe), false), items(spec.edges.map(e => `${e.label ? `${e.label} — ` : ''}${edgeText(e)}`), false)], diagnostics: [] };
+  const names = (fields.stageNames ?? []).map((id,i)=>ctx.claim(id,`/fields/stageNames/${i}`));
+  const { ranks } = rankGraph(spec.nodes,spec.groups,undefined,sequence);
+  requireAt(!fields.stageNames || names.length===ranks.length && names.every(n=>[...n].length<=30),'/fields/stageNames','Supply one name of up to 30 characters per computed stage.');
+  const labels = new Map(spec.nodes.map(n=>[n.id,n.label]));
+  return { spec: { ...spec, spine: sequence, stageNames:names }, alt: [...names.map((name,i)=>paragraph(`${name}: ${ranks[i].map(id=>labels.get(id)).join(', ')}.`)), items(spec.nodes.map(describe), false), items(spec.edges.map(e => `${e.label ? `${e.label} — ` : ''}${edgeText(e)}`), false)], diagnostics: [] };
 }
 export const fallback = ({ spine }) => spine;
 export const render = spec => network(spec, 'Stage');

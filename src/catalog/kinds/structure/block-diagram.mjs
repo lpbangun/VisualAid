@@ -1,11 +1,12 @@
-import { identifier, list, object, requireAt } from '../../contracts.mjs';
+import { identifier, list, object, paragraph, requireAt } from '../../contracts.mjs';
 import { bindRelations, relationAlt, relationExample, relationships } from '../../lib/structure/relations.mjs';
 import { layeredDiagram, layeredStyles } from '../../lib/process/layered.mjs';
 
 export const id = 'block-diagram';
 export const schema = object({ relationships: { ...relationships, maxItems: 12, description: 'Checked flow IDs between adjacent stages.' },
-  stages: { ...list(list(identifier, 1, 3), 2, 4), description: 'Entity IDs grouped into consecutive stages; order within a stage positions the components.' } });
-export function compile({ stages, relationships }, ctx) {
+  stages: { ...list(list(identifier, 1, 3), 2, 4), description: 'Entity IDs grouped into consecutive stages; order within a stage positions the components.' },
+  stageNames: { ...list(identifier, 2, 4), description: 'Optional checked claims naming every stage, in stage order.' } }, ['relationships','stages']);
+export function compile({ stages, relationships, stageNames }, ctx) {
   const entities = stages.flat();
   const slot = new Map();
   stages.forEach((stage, i) => stage.forEach((entity, j) => {
@@ -24,7 +25,12 @@ export function compile({ stages, relationships }, ctx) {
     joined.add(from).add(to);
   });
   requireAt(entities.every(entity => joined.has(entity)), '/fields/stages', 'Each component must participate in a transfer.', { code: 'block-disconnected' });
-  return { spec: { ...graph, stages }, alt: relationAlt(graph, true), diagnostics: [] };
+  requireAt(!stageNames || stageNames.length === stages.length, '/fields/stageNames', 'Supply one name for each stage.');
+  const names = (stageNames ?? []).map((id,i)=>ctx.claim(id,`/fields/stageNames/${i}`));
+  requireAt(names.every(name=>[...name].length <= 30), '/fields/stageNames', 'Use stage names with at most 30 characters.');
+  const labels = new Map(graph.nodes.map(n=>[n.id,n.label]));
+  const alt = [...names.map((name,i)=>paragraph(`${name}: ${stages[i].map(e=>labels.get(e)).join(', ')}.`)), ...relationAlt(graph,true)];
+  return { spec: { ...graph, stages, stageNames:names }, alt, diagnostics: [] };
 }
 
 export const render = spec => layeredDiagram({ ...spec, label: 'Stage' });

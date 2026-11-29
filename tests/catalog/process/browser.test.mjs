@@ -31,7 +31,7 @@ test('process atlas: responsive SVG, native controls, static content and forced 
         assert.equal(await examples.count(), 2);
         for (const [i, frame] of (await examples.all()).entries()) {
           assert.equal(Math.round((await frame.boundingBox()).width), Math.min(width, 800));
-          if (['cycle', 'pipeline', 'state-machine'].includes(kind)) {
+          if (['pipeline', 'state-machine'].includes(kind)) {
             assert.equal(await frame.locator('.dg-sheet:visible').count(), 1);
             assert.equal(await frame.locator('.dg-compact').isVisible(), width !== 1200);
             assert.ok(await frame.locator('.dg-sheet:visible .dg-wire').count());
@@ -95,6 +95,11 @@ test('process atlas: responsive SVG, native controls, static content and forced 
     assert.equal(await wind.getAttribute('aria-pressed'), 'true');
     assert.match(await timeline.locator('[data-tm-detail]').innerText(), /direction abruptly/);
     assert.equal(await timeline.locator('[data-tm-plot="3"]').evaluate(g => g.classList.contains('tm-active')), true);
+    const list = page.locator('[data-va-kind="ordered-list"]').first();
+    await list.getByRole('button',{name:'Next',exact:true}).press('Enter');
+    assert.equal(await list.locator('[aria-current="step"] h3').innerText(),'Scan');
+    await list.getByRole('button',{name:'Previous',exact:true}).press('Space');
+    assert.equal(await list.locator('[aria-current="step"] h3').innerText(),'Choose');
     const attention = page.locator('[data-va-kind="block-diagram"]').last();
     for (const width of [390, 1200]) {
       await page.setViewportSize({ width, height: 900 });

@@ -2,7 +2,6 @@ import { escape } from '../../drawing.mjs';
 import { interfaceFace, labelFace, readingFace, titleFace } from './figure-type.mjs';
 
 const WIDTH = 960;
-const ordinal = i => String(i + 1).padStart(2, '0');
 const round = n => Math.round(n * 100) / 100;
 const key = (from, to) => `${from}/${to}`;
 const noteFits = (node, width) => !!node.description && (width >= 125 || node.description.length <= 66);
@@ -179,7 +178,7 @@ function edgeCaption(text) {
 }
 const transfer = (e, names) => `<span class="dg-destination">${e.kind === 'flow' ? '→' : '—'} <bdi>${escape(names.get(e.to))}</bdi></span><span class="dg-meaning"><bdi>${escape(e.label ? `${e.label} · ${e.text}` : e.text)}</bdi></span>`;
 
-export function layeredDiagram({ nodes, edges, stages, spine, label = 'Stage', directed = true }) {
+export function layeredDiagram({ nodes, edges, stages, spine, stageNames = [], directed = true, overview = false }) {
   const grouped = new Map();
   for (const edge of edges) {
     const id = key(edge.from, edge.to);
@@ -191,7 +190,7 @@ export function layeredDiagram({ nodes, edges, stages, spine, label = 'Stage', d
   const sheet = compact => {
     const { ranks, placed, bands, connections, fans, height, sheetWidth } = layoutGraph(nodes, [...grouped.values()], stages, spine, compact);
     const inset = compact ? 1 : 14, top = compact ? 22 : 36, pad = compact ? 7 : 12;
-    const groups = bands.map(({ y, h, rank }, i) => `<rect class="dg-band" x="${inset}" y="${y - top}" width="${sheetWidth - 2 * inset}" height="${h + top + 10}" rx="6"/>${rank === bands[i - 1]?.rank ? '' : `<text class="dg-meta" x="${inset + 8}" y="${y - (compact ? 7 : 13)}">${compact ? ordinal(rank) : `${escape(label)} ${ordinal(rank)}`}</text>`}`).join('');
+    const groups = bands.map(({ y, h, rank }, i) => `<rect class="dg-band" x="${inset}" y="${y - top}" width="${sheetWidth - 2 * inset}" height="${h + top + 10}" rx="6"/>${!stageNames[rank] || rank === bands[i - 1]?.rank ? '' : `<text class="dg-meta" x="${inset + 8}" y="${y - (compact ? 7 : 13)}">${escape(stageNames[rank])}</text>`}`).join('');
     const segments = [...fans.flatMap(f => [f.points, f.bus]), ...connections.map(c => c.points)];
     const wire = (points, dashed, cls = '') => `<path class="dg-wire${dashed ? ' dg-dashed' : ''}${cls}" d="${points.map((p, i) => `${i ? 'L' : 'M'} ${p.join(' ')}`).join(' ')}"/>`;
     const undirected = e => e.kind !== 'flow';
@@ -206,10 +205,11 @@ export function layeredDiagram({ nodes, edges, stages, spine, label = 'Stage', d
     }).join('');
     // A label candidate is aligned to a particular segment, not to an edge's bounding box.
     // If other routes are too close, report the full relationship next to the sheet instead.
-    const obstacles = [...placed.values(), ...bands.map(({ y }) => ({ x: inset + 6, y: y - top + 2, w: compact ? 20 : 112, h: compact ? 17 : 24 }))];
+    const obstacles = [...placed.values(), ...bands.filter(({rank})=>stageNames[rank]).map(({ y, rank }) => ({ x: inset + 6, y: y - top + 2, w: stageNames[rank].length * (compact ? 8 : 10), h: compact ? 17 : 24 }))];
     const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
     const occupied = [], annotated = new Set();
     const words = [...fans, ...connections.filter(c => !c.fan)].map(c => {
+      if (overview) return '';
       const caption = edgeCaption(captionOf(c.edge));
       if (!caption) return '';
       const size = compact ? 13 : 15, w = Math.min(compact ? 120 : 286, Math.max(42, [...caption].length * size * .63 + 13));
@@ -240,9 +240,10 @@ export function layeredDiagram({ nodes, edges, stages, spine, label = 'Stage', d
       for (const e of c.peers ?? [c.edge]) annotated.add(key(e.from, e.to));
       return `<foreignObject x="${spot.x}" y="${spot.y}" width="${round(w)}" height="${h}"><div class="dg-edge-label"><bdi>${escape(caption)}</bdi></div></foreignObject>`;
     }).join('');
-    const remaining = edges.filter(e => !annotated.has(key(e.from, e.to)));
-    return `<div class="dg-variant dg-${compact ? 'compact' : 'wide'}">${compact ? `<p class="dg-sheet-key">${escape(label)} order</p>` : ''}<svg class="dg-sheet" viewBox="0 0 ${sheetWidth} ${height}" width="${sheetWidth}" height="${height}" aria-hidden="true" focusable="false">${groups}${trunk}${links}${blocks}${words}</svg>${remaining.length ? `<ul class="dg-edge-notes" aria-label="Additional connections">${remaining.map(e => `<li><bdi>${escape(names.get(e.from))}</bdi> ${transfer(e, names)}</li>`).join('')}</ul>` : ''}</div>`;
+    const remaining = overview ? [] : edges.filter(e => !annotated.has(key(e.from, e.to)));
+    return `<div class="dg-variant dg-${compact ? 'compact' : 'wide'}"><svg class="dg-sheet" viewBox="0 0 ${sheetWidth} ${height}" width="${sheetWidth}" height="${height}" aria-hidden="true" focusable="false">${groups}${trunk}${links}${blocks}${words}</svg>${remaining.length ? `<ul class="dg-edge-notes" aria-label="Additional connections">${remaining.map(e => `<li><bdi>${escape(names.get(e.from))}</bdi> ${transfer(e, names)}</li>`).join('')}</ul>` : ''}</div>`;
   };
+  if (overview) return `<div class="dg-shell">${sheet(true)}</div>`;
   const maxColumns = Math.max(...rankGraph(nodes, [...grouped.values()], stages, spine).ranks.map(r => r.length));
   return `<div class="dg-shell${maxColumns <= 5 ? ' dg-has-wide' : ''}">${sheet(true)}${maxColumns <= 5 ? sheet(false) : ''}</div>`;
 }
@@ -254,7 +255,6 @@ ${s} .dg-shell { container-type: inline-size; max-inline-size: 960px; margin-inl
 ${s} .dg-sheet { display: block; inline-size: 100%; block-size: auto; direction: ltr; }
 ${s} .dg-compact { max-inline-size: 490px; margin-inline: auto; }
 ${s} .dg-wide { display: none; }
-${s} .dg-sheet-key { margin: 0 0 2px; font: ${labelFace()}; color: var(--va-hue-ink); }
 ${s} .dg-band { fill: var(--va-paper-2); stroke: var(--va-grid); }
 ${s} .dg-meta { fill: var(--va-muted); font: 15px 'JetBrains Mono', monospace; }
 ${s} .dg-wire { fill: none; stroke: var(--va-hue-ink); stroke-width: 2; stroke-linejoin: round; }

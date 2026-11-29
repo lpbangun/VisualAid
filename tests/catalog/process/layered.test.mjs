@@ -56,6 +56,22 @@ test('wide and compact graphs keep every target and share one labelled trunk', (
   }
 });
 
+test('container headings only render when backed by a stage-name claim', () => {
+  const module = registeredKinds.find(k=>k.id==='block-diagram');
+  const {brief,proposal} = structuredClone(module.examples[0]);
+  assert.doesNotMatch(render(compile(brief,proposal)), /<text class="dg-meta"/);
+  const names = ['Capture','Boost','Play'];
+  proposal.fields.stageNames = names.map((name,i)=> {
+    const id=`heading-${i}`;
+    brief.claims.push({...brief.claims[0],id,text:name});
+    return id;
+  });
+  const result = compile(brief,proposal);
+  assert.ok(result.ok, JSON.stringify(result.diagnostics));
+  assert.match(render(result), /class="dg-meta"[^>]*>Capture</);
+  assert.match(JSON.stringify(result.alt), /Capture: Microphone/);
+});
+
 test('direct route labels are bound claims, not free writer text', () => {
   const pipeline = registeredKinds.find(k => k.id === 'pipeline');
   const example = structuredClone(pipeline.examples[0]);

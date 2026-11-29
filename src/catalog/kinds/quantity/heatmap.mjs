@@ -3,10 +3,9 @@ import { identifier, object, paragraph, requireAt } from '../../contracts.mjs';
 import { hueById } from '../../tokens.mjs';
 import { axisName, formatValue } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
-import { renderBlock } from '../../frame.mjs';
 import { align, bindSeries, result, seriesIds } from '../../lib/quantity/data.mjs';
 import { axisTitle, chartStyles, e, fits, key, note, rect, record, responsive, size, svg, text, widthOf } from '../../lib/quantity/chart.mjs';
-import { matrixAlt } from './value-table.mjs';
+import { matrixAlt, measurementTable } from './value-table.mjs';
 import { exactSource, matrixAltBlocks } from '../../lib/table-evidence.mjs';
 
 export const id = 'heatmap';
@@ -64,7 +63,7 @@ export function render(spec) {
   const bins = v => min === max ? 2 : Math.min(4, Math.floor((v - min) / (max - min) * 5));
 
   const view = responsive((w, narrow) => {
-    const left = Math.min(narrow?82:128, Math.max(49,...vertical.map(s=>widthOf(s)+12))), right = w - 12, top = 39;
+    const left = Math.min(narrow?82:128, Math.max(49,...vertical.map(s=>widthOf(s)+12))), right = w - 12, top = narrow && horizontal.length <= 6 && vertical.length <= 6 ? 79 : 39;
     const cellW = (right - left) / horizontal.length;
     const cellH = Math.min(narrow ? 34 : 38, Math.max(3.2, (narrow ? 180 : 246) / vertical.length));
     const bottom = top + vertical.length * cellH;
@@ -96,7 +95,7 @@ export function render(spec) {
   const marks = min === max ? [min] : [min, min/2+max/2, max];
   const legend = `<div class="q-heat-key"><svg width="240" height="12" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true">${steps.map((v,i) => rect(i*240/steps.length,0,240/steps.length,12,'q-heat-tint') + rect(i*240/steps.length,0,240/steps.length,12,`q-heat-level q-heat-${v}`)).join('')}</svg><div class="q-heat-scale" aria-label="Colour scale for ${e(y.label)}">${marks.map(n => `<bdi>${e(formatValue(+n.toPrecision(6), y.unit))}</bdi>`).join('')}</div></div>`;
   const dense = horizontal.length > 8 || vertical.length > 6;
-  const inspect = dense ? `<details class="q-heat-inspect"><summary>Inspect exact cells</summary><div role="region" aria-label="Exact cells; scroll across columns" tabindex="0">${renderBlock((exact ?? matrixAlt(spec, false, seriesAxis))[1])}</div></details>` : '';
+  const inspect = dense ? `<details class="q-heat-inspect"><summary>Inspect exact cells</summary><div role="region" aria-label="Exact cells; scroll across columns" tabindex="0">${measurementTable({headers:[yLabel,...horizontal],rows:vertical.map((label,i)=>[label,...horizontal.map((_,j)=>formatValue(cellValue(i,j),y.unit))])},{value:y.unit})}</div></details>` : '';
   return `<div class="q-heat-meta"><strong>${e(axisName(y))}</strong>${legend}</div>` + view + inspect;
 }
 export const styles = chartStyles(id, `
@@ -112,13 +111,17 @@ export const styles = chartStyles(id, `
 & .q-heat-dot { fill: var(--va-ink); }
 & :is(.q-dot-3, .q-dot-4) { fill: var(--va-paper); }
 & .q-heat-meta { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .35rem 1rem; align-items: start; font-size: 14px; }
-& .q-heat-meta { max-width:750px; margin:0 auto 14px; }
+& .q-heat-meta { max-width:320px; margin:0 auto 14px 0; grid-template-columns: 1fr; }
 & .q-heat-meta strong { font-weight: 650; }
 & .q-heat-key svg { display: block; inline-size: 100%; }
 & .q-heat-scale { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; margin-top: .25rem; }
 & .q-dot-dense { display: none; }
 @container (width < 825px) { & :is(.q-wide,.q-full) .q-dot-auto { display: none; } }
 & + .va-alt > table, & .q-heat-inspect > div { display: block; max-width: 100%; overflow: auto; }
+& .q-heat-inspect table { width: max-content; min-width:100%; table-layout:auto; }
+& .q-heat-inspect .q-decimal, & .q-heat-inspect .q-col-number { text-align:end; }
+& .q-heat-inspect .q-shared-unit { text-align:start; }
+& .q-heat-inspect .q-decimal span { visibility:hidden; }
 & + .va-alt :is(th, td), & .q-heat-inspect :is(th, td) { white-space: nowrap; font-size: 14px; }
 & .q-heat-inspect { font-size: 14px; }
 & .q-heat-inspect > div { max-height: 19rem; }

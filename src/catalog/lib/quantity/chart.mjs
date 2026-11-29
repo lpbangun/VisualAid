@@ -13,13 +13,16 @@ export const seriesKey = (hues, labels) => legend(hues.map((hue, i) => ({ hue, l
 export const dotKey = (hues, labels) => `<ul class="va-legend" aria-label="Series key">${labels.map((label,i)=>
   `<li><svg class="q-chart q-key-dot" width="16" height="16" viewBox="0 0 16 16" data-va-hue="${hues[i].id}" aria-hidden="true">${dot(8,8,i)}</svg><bdi>${e(label)}</bdi></li>`).join('')}</ul>`;
 export const note = string => `<p class="q-note">${e(string)}</p>`;
-export const widthOf = (str, font = 14) => Array.from(String(str)).reduce((a, c) => a + (/[ .,:il1|]/.test(c) ? .38 : /[MW@%]|[^\x20-\x7e]/.test(c) ? .98 : .66), 0) * font;
+// Conservative 650-weight Inter Tight advances, in hundredths of an em.
+// Give every digit the largest advance for tabular figures; allow for fallback.
+const advances = [23,32,53,63,64,84,65,32,36,36,54,66,33,45,31,37,66,66,66,66,66,66,66,66,66,66,31,32,66,66,66,54,100,72,64,73,71,59,57,74,73,26,55,67,55,90,72,76,63,76,64,64,65,72,72,101,69,70,64,36,37,36,47,46,44,57,61,57,61,58,37,61,61,25,25,56,25,89,60,60,61,61,39,54,37,60,57,83,55,57,55,45,35,45,66];
+export const widthOf = (str, font = 14) => Array.from(String(str)).reduce((a,c)=>a+(advances[c.charCodeAt(0)-32] ?? 105),0) * font / 100;
 export const fits = (str, space, font) => widthOf(str, font) <= space;
 export const svg = (w, h, label, body, inspect = {}) => `<svg class="q-chart" role="img" aria-label="${e(label)}" width="${w}" height="${size(h)}" viewBox="0 0 ${w} ${size(h)}" ${inspectionPlot(inspect)}>${body}</svg>`;
 export const responsive = draw => `<div class="q-responsive" data-va-inspection><div class="q-narrow">${draw(320, true)}</div><div class="q-wide">${draw(560, false)}</div><div class="q-full">${draw(700, false)}</div></div>`;
 export const key = labels => `<ol class="q-key" aria-label="Keyed labels">${labels.map(s => `<li><bdi>${e(s)}</bdi></li>`).join('')}</ol>`;
 export function titleLines(measure, max = Infinity) {
-  const title = axisName(measure), lines = [];
+  const title = measure.label.toLowerCase() === measure.unit?.toLowerCase() ? measure.label : axisName(measure), lines = [];
   let row = '';
   for (const word of title.split(/\s+/)) {
     if (row && !fits(`${row} ${word}`, max, 15)) { lines.push(row); row = word; }
@@ -60,14 +63,20 @@ export function nice(values, { zero = false, divisions = 5, integer = false } = 
   return { domain: [ticks[0], ticks.at(-1)], ticks };
 }
 
-export function horizontalAxis(values, left, right, top, bottom, { grid = true, domain: explicit, ticks: choose, ...opts } = {}) {
-  const { domain, ticks } = explicit ? { domain: explicit, ticks: choose } : nice(values, opts);
+export function tightAxis(values, opts = {}) {
+  const rounded = nice(values, opts);
+  const domain = opts.zero ? zeroDomain(values) : [Math.min(...values), Math.max(...values)];
+  if (domain[0] === domain[1]) return rounded;
+  return { domain, ticks: rounded.ticks.filter(t=>t>=domain[0] && t<=domain[1]) };
+}
+export function horizontalAxis(values, left, right, top, bottom, { grid = true, tight = false, domain: explicit, ticks: choose, ...opts } = {}) {
+  const { domain, ticks } = explicit ? { domain: explicit, ticks: choose } : (tight ? tightAxis : nice)(values, opts);
   const scale = linearScale(domain, [left, right]);
   return { scale, ticks, markup: (grid ? ticks.map(t => line(scale(t), top, scale(t), bottom, opts.zero && t === 0 ? 'q-base' : 'q-grid')).join('') : '') +
     `<g transform="translate(${left} ${bottom})">${axis(t => scale(t) - left, ticks, { length: right - left })}</g>` };
 }
 export function verticalAxis(values, left, right, top, bottom, opts = {}) {
-  const { domain, ticks } = nice(values, opts);
+  const { domain, ticks } = (opts.tight ? tightAxis : nice)(values, opts);
   const scale = linearScale(domain, [bottom, top]);
   return { scale, ticks, markup: ticks.map(t => line(left, scale(t), right, scale(t), opts.zero && t === 0 ? 'q-base' : 'q-grid')).join('') +
     `<g transform="translate(${left} ${top})">${axis(t => scale(t) - top, ticks, { orientation: 'left', length: bottom - top })}</g>` };

@@ -41,7 +41,7 @@ export function compile(fields, ctx) {
 }
 
 const suffix = unit => !unit || unit === '1' ? '' : unit === '%' ? '%' : ` ${unit}`;
-function measurementTable({headers,rows}, meta) {
+export function measurementTable({headers,rows}, meta) {
   const column = i => i===0 ? meta.x : !meta.last || i===headers.length-1 ? meta.value : undefined;
   const numeric = (s,i) => {
     const unit = suffix(column(i));
@@ -54,7 +54,7 @@ function measurementTable({headers,rows}, meta) {
     const unit=column(i);
     return (shared && i > 0) || !suffix(unit) || label.endsWith(`(${unit})`) ? label : `${label} (${unit})`;
   });
-  return `<table class="va-table"><thead>${shared ? `<tr><td></td><th scope="colgroup" colspan="${headers.length-1}">${escape(meta.value)}</th></tr>` : ''}<tr>${header.map(s=>`<th scope="col"><bdi>${escape(s)}</bdi></th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((s,i)=>{
+  return `<table class="va-table"><thead>${shared ? `<tr><td></td><th class="q-shared-unit" scope="colgroup" colspan="${headers.length-1}">${escape(meta.value)}</th></tr>` : ''}<tr>${header.map((s,i)=>`<th scope="col"${digits[i] || rows.some(r=>numeric(r[i],i)!==null) ? ' class="q-col-number"' : ''}><bdi>${escape(s)}</bdi></th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((s,i)=>{
     const tag=i?'td':'th', n=numeric(s,i);
     if (n===null) return `<${tag}${i?'':' scope="row"'}><bdi>${escape(s)}</bdi></${tag}>`;
     const [whole,frac='']=n.split('.');
@@ -74,7 +74,8 @@ export function render({ blocks, text, units = [] }) {
   }).join('');
 }
 export const styles = chartStyles(id, `
-& .q-sheet { max-inline-size: 100%; overflow-x: auto; }
+& .q-sheet { max-inline-size: 620px; overflow-x: auto; }
+& .q-sheet:not(:has(.q-col-number:first-child)) { max-inline-size: 460px; }
 & > p { font-weight: 650; font-size: 15px; }
 & .q-sheet .va-table { font-size: 14px; border-block-start: 2px solid var(--va-hue-ink); }
 & .q-sheet .va-table thead { background: var(--va-hue-tint); }
@@ -83,8 +84,9 @@ export const styles = chartStyles(id, `
 & .q-sheet:not(.q-sheet-text) .va-table :is(th, td):not(:first-child) { text-align: end; }
 & .q-sheet .va-table :is(th, td) { padding: .5rem .55rem; }
 & .q-decimal bdi { white-space:nowrap; font-variant-numeric:tabular-nums; }
-& .q-decimal:first-child { text-align:end; }
-& .q-decimal span { visibility:hidden; }
+& .q-sheet .va-table :is(.q-decimal,.q-col-number) { text-align:end; }
+& .q-sheet .va-table th.q-shared-unit { text-align:center; }
+& .q-decimal span { color:var(--va-ink-3); }
 & .q-sheet[tabindex] :is(th, td) { white-space: nowrap; }
 `);
 export const examples = [

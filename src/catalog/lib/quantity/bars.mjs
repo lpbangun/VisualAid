@@ -1,12 +1,13 @@
 import { axisName, formatValue, seriesHues } from '../../drawing.mjs';
 import { hueById } from '../../tokens.mjs';
 import { round } from './data.mjs';
-import { atMarker, axisTitle, chartStyles, horizontalAxis, hueGroup, line, record, reading, rect, responsive, seriesKey, svg, text, textBox, titleLines, verticalAxis, widthOf } from './chart.mjs';
+import { atMarker, axisTitle, chartStyles, e, horizontalAxis, hueGroup, line, record, reading, rect, responsive, seriesKey, svg, text, textBox, titleLines, verticalAxis, widthOf } from './chart.mjs';
 export { bars } from './legacy-bars.mjs';
 import { barStyles as probeStyles } from './legacy-bars.mjs';
 
 export const barStyles = id => ['view-toggle', 'sampler'].includes(id) ? probeStyles(id) : chartStyles(id, `
 & .q-chart .q-limit { stroke: var(--va-ink); stroke-width: 1.5; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+& .q-rect-key { inline-size: 12px; block-size: 9px; background: var(--va-hue-mark); border: 1px solid var(--va-hue-ink); }
 & .q-chart .q-value-paper { fill: var(--va-paper); }
 & .q-chart .q-baseline-mark { stroke: var(--va-hue-ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
 @media (forced-colors: active) { & .q-chart :is(.q-limit,.q-baseline-mark) { stroke: currentColor; } & .q-chart .q-value-paper { fill: currentColor; } }
@@ -42,18 +43,19 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
     const gutter = Math.min(narrow ? 94 : 174, Math.max(48, ...rows.map(r => widthOf(r.label)+17)));
     const headroom = Math.max(33, ...values.map(v=>widthOf(formatValue(v))+11));
     const titleOffset = (titleLines(y,w-5).length-1)*18;
-    const left = gutter + (negative ? Math.min(66, headroom) : 0), right = w - Math.min(76, headroom), top = (threshold ? 53 : 38)+titleOffset;
-    const extraTail = narrow && rows.length < 5 ? (threshold ? 109 : stack ? 94 : 80) : 0;
-    const rowSize = rows.map(r => Math.max(group ? series.length * 24 + 9 : 39, Math.ceil(widthOf(r.label)/(gutter-10))*16+8));
+    const left = gutter + (negative ? Math.min(66, headroom) : 0), right = w - Math.min(76, headroom);
+    const tipRoom = narrow ? (negative || threshold ? 79 : stack || group ? (rows.length > 4 ? 68 : 0) : rows.length < 5 ? 45 : 0) : 0;
+    const top = (threshold ? 53 : 38)+titleOffset+tipRoom;
+    const ledger = stack && (narrow || rows.length>5);
+    const rowSize = rows.map(r => Math.max(group ? series.length * 24 + 9 : ledger ? 56 : 39, Math.ceil(widthOf(r.label)/(gutter-10))*16+8));
     let bottom = top;
     const starts = rowSize.map((step,i) => { if (bands?.some(b=>b.start===i)) bottom += 29; const result=bottom; bottom+=step; return result; });
-    const a = horizontalAxis(values,left,right,top,bottom,{zero:true,divisions:narrow ? 3 : 5});
-    const zero = a.scale(0);
+    const a = horizontalAxis(values,left,right,top,bottom,{zero:true,tight:narrow,divisions:narrow ? 4 : 5});
     const limitX = threshold ? a.scale(cutoff) : 0;
-    const limit = threshold ? line(limitX,top-7,limitX,bottom,'q-limit') + text(limitX,35+titleOffset,`Cutoff ${formatValue(cutoff, cutoffUnit)}`,limitX > w*.58 ? 'end' : 'middle','q-strong','data-va-axis-label=""') : '';
+    const limit = threshold ? line(limitX,top-7,limitX,bottom,'q-limit') + text(Math.max(7,limitX),35+titleOffset,`Cutoff ${formatValue(cutoff, cutoffUnit)}`,limitX > w*.58 ? 'end' : limitX < 85 ? 'start' : 'middle','q-strong','data-va-axis-label=""') : '';
     const headings = (bands ?? []).map((b,i) => hueGroup(bandHues[i],text(0,starts[b.start]-8,b.label,'start','q-strong q-ink','data-va-axis-label=""'))).join('');
     const marks = rows.map((row,i)=> {
-      const cy = starts[i]+rowSize[i]/2;
+      const cy = starts[i]+(ledger ? 15 : rowSize[i]/2);
       let total=0;
       const parts = row.values.map((v,j) => {
         const h = paint(v,i,j), p=a.scale(total), q=a.scale(stack ? total=round(total+v) : v);
@@ -69,6 +71,9 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
           const crosses = threshold && v >= 0 && q+5 <= limitX+3 && q+7+widthOf(exact) > limitX-2;
           const inside = crosses && span > widthOf(exact)+12;
           label = text(inside ? q-6 : crosses ? limitX+7 : q+(v<0?-7:7),yy+5,exact,inside || v<0?'end':'start',inside?'q-value q-value-paper':'q-value');
+        } else if (ledger) {
+          const cx = left + j * (right-left)/series.length;
+          label = rect(cx,yy+21,9,8,'q-bar')+text(cx+13,yy+30,exact,'start','q-value');
         } else if (span > widthOf(exact)+9 && ['blue','magenta'].includes(h.id)) {
           label = text((p+q)/2,yy+5,exact,'middle','q-value q-value-paper');
         } else if (span > widthOf(exact)+9) {
@@ -76,9 +81,9 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
         }
         return hueGroup(h,data+glyph+label);
       }).join('');
-      return textBox(0,starts[i],gutter-(group ? 16 : 9),rowSize[i],row.label,'end')+parts+(stack ? text(a.scale(totals[i])+7,cy+5,formatValue(totals[i]),'start','q-value'):'');
+      return textBox(0,starts[i],gutter-(group ? 16 : 9),ledger ? 30 : rowSize[i],row.label,'end')+parts+(stack ? text(a.scale(totals[i])+7,cy+5,formatValue(totals[i]),'start','q-value'):'');
     }).join('');
-    const key = group || stack ? seriesKey(hues,series) : '';
-    return key + svg(w,bottom+33+extraTail,measure,axisTitle(0,16,y,'start',w-5)+a.markup+limit+headings+marks,{axis:stack?'xy':'y'});
+    const key = group ? seriesKey(hues,series) : stack ? `<ul class="va-legend" aria-label="Stack key">${series.map((s,j)=>`<li data-va-hue="${hues[j].id}"><span class="q-rect-key" aria-hidden="true"></span>${e(s)}</li>`).join('')}</ul>` : '';
+    return key + svg(w,bottom+32,measure,axisTitle(0,16,y,'start',w-5)+a.markup+headings+marks+limit,{axis:stack?'xy':'y'});
   });
 }

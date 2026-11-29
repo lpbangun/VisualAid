@@ -27,7 +27,7 @@ export function mount(root) {
     for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
     return el;
   };
-  const amount = ([, value, unit]) => `${value}${!unit || unit === '1' ? '' : unit === '%' ? '%' : ` ${unit}`}`;
+  const amount = ([, value, unit], space = ' ') => `${value}${!unit || unit === '1' ? '' : unit === '%' ? '%' : `${space}${unit}`}`;
   const reading = (r, includeName = true) => [includeName ? r.name : null, ...r.rows.map(row => `${row[0]}: ${amount(row)}`)].filter(Boolean).join(' · ');
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const overlaps = (a, b, pad = 0) => a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
@@ -53,8 +53,8 @@ export function mount(root) {
     status.setAttribute('role', 'status');
     status.setAttribute('aria-atomic', 'true');
     const stage = make('div', 'va-inspect-stage');
-    stage.textContent = 'Use arrow keys to read individual values.';
-    stage.hidden = true;
+    stage.textContent = 'Point at or tab to the chart to read values.';
+    stage.setAttribute('aria-hidden', 'true');
     host.append(stage, status, tip);
     const prior = new Map(['tabindex', 'role', 'aria-label', 'aria-description'].map(k => [k, host.getAttribute(k)]));
     host.tabIndex = 0;
@@ -68,8 +68,9 @@ export function mount(root) {
       overlay?.remove(); overlay = undefined;
       tip.hidden = true;
       status.textContent = '';
-      stage.hidden = true;
+      stage.hidden = false;
       host.removeAttribute('data-va-pinned');
+      host.removeAttribute('data-va-status-only');
     }
     function label(text, x, y, anchor) {
       const el = shape('text', { x, y, 'text-anchor': anchor, class: 'va-inspect-axis-value' });
@@ -77,44 +78,77 @@ export function mount(root) {
       overlay.append(el);
       return el;
     }
+    // A rectangle's collision count only changes at the edges of the
+    // forbidden intervals for its top-left corner. Sweep those intervals so
+    // the fallback counts overlap, rather than guessing from eight samples.
+    function sweep(items, bounds, w, h, anchor, limit) {
+      const [left,right,top,bottom] = bounds;
+      const xs = new Map([[left,[]],[right+1,[]]]), yy = new Set([top,bottom+1]);
+      for (const [b, weight] of items) {
+        const x0=Math.max(left,Math.floor(b.left-w)+1), x1=Math.min(right+1,Math.ceil(b.right));
+        const y0=Math.max(top,Math.floor(b.top-h)+1), y1=Math.min(bottom+1,Math.ceil(b.bottom));
+        if (x0>=x1 || y0>=y1) continue;
+        for (const [x,k] of [[x0,weight],[x1,-weight]]) {
+          if (!xs.has(x)) xs.set(x,[]);
+          xs.get(x).push([y0,y1,k]);
+        }
+        yy.add(y0); yy.add(y1);
+      }
+      const xx=[...xs.keys()].sort((a,b)=>a-b), ys=[...yy].sort((a,b)=>a-b);
+      const idx = new Map(ys.map((y,i)=>[y,i]));
+      const weights = new Int32Array(ys.length);
+      let best = null, score = limit, d = Infinity;
+      for (let i=0;i<xx.length-1;i++) {
+        for (const [y0,y1,k] of xs.get(xx[i])) { weights[idx.get(y0)]+=k; weights[idx.get(y1)]-=k; }
+        const x=clamp(Math.round(anchor.x-w/2),xx[i],xx[i+1]-1);
+        let total=0;
+        for (let j=0;j<ys.length-1;j++) {
+          total+=weights[j];
+          if (total>score) continue;
+          const y=clamp(Math.round(anchor.y-h/2),ys[j],ys[j+1]-1);
+          const distance=Math.hypot(x+w/2-anchor.x,y+h/2-anchor.y);
+          if (total<score || distance<d) { score=total; d=distance; best=[x,y,score]; }
+        }
+      }
+      return best;
+    }
     function place(r, p, anchor, avoid) {
       const bounds = host.getBoundingClientRect();
       const mark = r.el.getBoundingClientRect();
       const expanded = cursor ? { left: cursor.x - 9, right: cursor.x + 9, top: cursor.y - 9, bottom: cursor.y + 9 } : null;
-      const occupied = [status.getBoundingClientRect(), ...avoid, ...(expanded ? [expanded] : [])];
-      function find() {
+      const near = p.records.filter(q=>q!==r).map(q=>[q, q.el.getBoundingClientRect()]);
+      const neighbours = new Set(near.slice().sort(([,a],[,b])=>
+        Math.hypot(a.x+a.width/2-anchor.x,a.y+a.height/2-anchor.y) - Math.hypot(b.x+b.width/2-anchor.x,b.y+b.height/2-anchor.y)).slice(0,2).map(([q])=>q));
+      const hard = 2_000_000;
+      const padded = (b,n)=>({left:b.left-n,right:b.right+n,top:b.top-n,bottom:b.bottom+n});
+      const hardBoxes = [padded(mark,6),status.getBoundingClientRect(), ...avoid, ...(expanded ? [expanded] : [])];
+      const marks = [...near.map(([q,b])=>[b, 16 + 3*Number(neighbours.has(q))]),
+        ...[...p.svg.querySelectorAll('.q-value, .q-heat-number')].map(el=>[el.getBoundingClientRect(), 2])];
+      const occupied = [...hardBoxes.map(b=>[b,hard]), ...marks];
+      function find(limit) {
         const { width: w, height: h } = tip.getBoundingClientRect();
-        const left = bounds.left + 2, right = bounds.right - w - 2, top = bounds.top + 2, bottom = bounds.bottom - h - 2;
+        const left = Math.ceil(bounds.left + 2), right = Math.floor(bounds.right - w - 2), top = Math.ceil(bounds.top + 2), bottom = Math.floor(bounds.bottom - h - 2);
+        if (left > right || top > bottom) return null;
         const cx = clamp(anchor.x - w / 2, left, right), cy = clamp(anchor.y - h / 2, top, bottom);
         const gap = 7;
         const above = mark.top - h - gap, below = mark.bottom + gap, west = mark.left - w - gap, east = mark.right + gap;
         const options = [[cx, above], [cx, below], [west, cy], [east, cy], [west, anchor.y - h - gap], [east, anchor.y - h - gap],
           [left, above], [right, above], [left, below], [right, below], [west, top], [east, top], [west, bottom], [east, bottom],
           [left, top], [right, top], [left, bottom], [right, bottom]];
-        const valid = ([x, y]) => {
-          if (x < left || x > right || y < top || y > bottom) return false;
-          const box = { left:x, top:y, right:x+w, bottom:y+h };
-          return !overlaps(box, mark, gap - .5) && !occupied.some(b => overlaps(box, b, 2));
-        };
-        const preferred = options.find(valid);
-        if (preferred) return preferred;
-        const xs = [left, cx, right, west, east, ...occupied.flatMap(b => [b.left - w - 3, b.right + 3])];
-        const ys = [top, cy, bottom, above, below, ...occupied.flatMap(b => [b.top - h - 3, b.bottom + 3])];
-        let d = Infinity, slot;
-        for (const x of xs) for (const y of ys) {
-          const distance = Math.hypot(x + w / 2 - anchor.x, y + h / 2 - anchor.y);
-          if (distance < d && valid([x, y])) { slot = [x, y]; d = distance; }
-        }
-        return slot;
+        const preferred = options.find(([x,y])=>x>=left && x<=right && y>=top && y<=bottom &&
+          !occupied.some(([b])=>overlaps({left:x,right:x+w,top:y,bottom:y+h},b)));
+        return preferred ? [...preferred,0] : sweep(occupied,[left,right,top,bottom],w,h,anchor,limit);
       }
-      tip.style.inlineSize = '';
-      let slot = find();
-      if (!slot) for (const width of [220,185,155,126]) {
-        if (width + 4 > bounds.width) continue;
-        tip.style.inlineSize = `${width}px`;
-        if ((slot = find())) break;
+      let slot, bestWidth;
+      for (const width of ['', '220px', '185px', '155px']) {
+        tip.style.inlineSize = width;
+        const next = find(slot ? slot[2]-1 : hard-1);
+        if (next) { slot=next; bestWidth=width; }
+        if (slot?.[2]===0) break;
       }
-      if (!slot) { tip.hidden = true; return; }
+      if (!slot) { tip.hidden = true; host.setAttribute('data-va-status-only',''); return; }
+      host.removeAttribute('data-va-status-only');
+      tip.style.inlineSize = bestWidth;
       tip.style.left = `${slot[0] - bounds.left}px`;
       tip.style.top = `${slot[1] - bounds.top}px`;
     }
@@ -129,7 +163,8 @@ export function mount(root) {
       overlay?.remove();
       overlay = shape('g', { class: 'va-inspect-overlay', 'aria-hidden': 'true' });
       p.svg.append(overlay);
-      const avoid = [...p.svg.querySelectorAll('.va-axis text, .q-axis-title, [data-va-axis-label]')].map(el => (el.querySelector('bdi') ?? el).getBoundingClientRect());
+      const avoid = [...host.querySelectorAll('.va-axis text, .q-axis-title, [data-va-axis-label], .va-legend li, .q-part-key li')]
+        .map(el => (el.querySelector('bdi') ?? el).getBoundingClientRect()).filter(b=>b.width && b.height);
       if (p.crosshair) {
         const [left, bottom, top = r.y] = p.crosshair;
         overlay.append(shape('path', { class: 'va-inspect-guide', d: `M ${left} ${r.y} H ${r.x} M ${r.x} ${top} V ${bottom}` }));
@@ -164,10 +199,10 @@ export function mount(root) {
       const compare = peers.length && peers.length < 4 ? peers : [];
       const row = (key, value) => {
         const node = make('div', 'va-inspect-row');
-        node.append(make('bdi', '', key), make('bdi', '', value));
+        node.append(make('bdi', '', key), make('bdi', /^[+−-]?\d|^\[/.test(value) ? 'va-inspect-number' : '', value));
         return node;
       };
-      tip.replaceChildren(head, ...r.rows.map(v => row(v[0], amount(v))), ...compare.map(q => row(q.name, amount(q.rows[1]))));
+      tip.replaceChildren(head, ...r.rows.map(v => row(v[0], amount(v, '\u00a0'))), ...compare.map(q => row(q.name, amount(q.rows[1], '\u00a0'))));
       const exact = [reading(r), ...compare.map(q => `${q.name}: ${amount(q.rows[1])}`)].join(' · ');
       if (status.textContent !== exact) status.textContent = exact;
       stage.hidden = true;

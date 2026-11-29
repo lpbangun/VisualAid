@@ -38,7 +38,7 @@ export const styles = chartStyles(id);
 export function render({ name, measurement, buckets }) {
   const hue=hueById.blue, count={label:'Count'};
   return responsive((w,narrow)=>{
-    const left=42,right=w-22,top=52,bottom=top+(narrow?183:219);
+    const left=42,right=w-22,top=narrow ? 96 : 52,bottom=top+(narrow?183:219);
     const y=verticalAxis(buckets.map(b=>b.count),left,right,top,bottom,{integer:true,zero:true,divisions:4});
     const domain=[buckets[0].from,buckets.at(-1).to];
     const ticks=[...buckets.filter((_,i)=>!narrow || buckets.length<=5 || i%2===0).map(b=>b.from),domain[1]];
@@ -57,5 +57,5 @@ export const examples = [
   dataExample(id, 'introductory', { caption: 'How long were the class jumps?', prompt: 'Group the jump distances into intervals and find the most common interval.', category: 'Trial', x: [1, 2, 3, 4, 5, 6, 7, 8, 9], xUnit: '1',
     unit: 'cm', measure: 'Jump distance', series: [['jumps', 'Standing jumps', [95, 128, 105, 153, 124, 115, 120, 137, 109]]], fields: { dataset: 'jumps', bins: 4 } }),
   dataExample(id, 'advanced', { caption: 'Arrival delays on the airport shuttle', prompt: 'Keep empty intervals visible so the long right tail is not mistaken for a second peak.', category: 'Trip', x: Array.from({ length: 16 }, (_, i) => i + 1), xUnit: '1',
-    unit: 'min', measure: 'Arrival delay', series: [['trips', 'Weekday shuttle', [-2, 0.5, 2, 4, 0, 1, 2.5, 3, 2, 7, 4, 3, 3.5, 17, 1, 2]]], fields: { dataset: 'trips', bins: 7 } }),
+    unit: 'min', measure: 'Arrival delay', series: [['trips', 'Weekday shuttle', [-2, 0.5, 2, 4, 0, 1, 2.5, 3, 2, 7, 4, 3, 3.5, 17, 1, 2]]], fields: { dataset: 'trips', bins: 5 } }),
 ];

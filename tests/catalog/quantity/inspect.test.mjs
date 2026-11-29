@@ -3,16 +3,18 @@ import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
+import { inlineFrame } from '../../../src/catalog/fonts/inline.mjs';
 import { assets, browserMountSource, compile, kindStyles, registeredKinds, render } from '@visualaid/core/catalog';
 
 const path = process.env.PLAYWRIGHT_MODULE || `${homedir()}/projects/Absolute Learning/node_modules/playwright/index.mjs`;
 const playwright = existsSync(path) && await import(pathToFileURL(path));
 const kinds = ['scatter','dot-strip','line','multi-line','area','bar','grouped-bar','stacked-bar','histogram','heatmap','box','slope','threshold-bars','banded-bars','part-whole'];
-const css = ['tokens','frame'].map(k => readFileSync(new URL(assets[k]),'utf8')).join('\n') + kindStyles();
+const css = readFileSync(new URL(assets.tokens),'utf8') + inlineFrame(new URL(assets.frame)) + kindStyles();
 const renderExample = (kind, example) => render(compile(example.brief, example.proposal, { evidence: example.evidence, capabilities: ['render.interact'] }));
 
 async function show(page, kind, example, active = true) {
   await page.setContent(`<style>${css}body{margin:10px}figure.va-frame{max-width:786px}</style>${renderExample(kind,example)}`);
+  await page.evaluate(async()=>{ await document.fonts.load('650 14px "Inter Tight"'); await document.fonts.ready; });
   if (active) await page.addScriptTag({content:`window.dispose = ${browserMountSource(kind)}(document.querySelector('.va-visual'));`});
 }
 
@@ -38,6 +40,10 @@ test('datum inspection follows real marks at notebook and phone widths', { skip:
             const labels = [...svg.querySelectorAll('.va-axis text, .q-axis-title, [data-va-axis-label]')].map(l=>(l.querySelector('bdi')??l).getBoundingClientRect());
             const tip = figure.querySelector('.va-inspect-tip');
             const status = figure.querySelector('[role="status"]');
+            const host = svg.closest('[data-va-inspection]');
+            const bounds=host.getBoundingClientRect();
+            const values=[...svg.querySelectorAll('.q-value,.q-heat-number')].map(el=>el.getBoundingClientRect());
+            const keys=[...host.querySelectorAll('.va-legend li,.q-part-key li')].map(el=>(el.querySelector('bdi')??el).getBoundingClientRect()).filter(b=>b.width&&b.height);
             const hits=(a,b)=>a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
             const problems=[];
             for (const [i,{x,y,box}] of data.entries()) {
@@ -52,6 +58,33 @@ test('datum inspection follows real marks at notebook and phone widths', { skip:
               else if (!ring || Math.abs(ring.x+ring.width/2-x)>1.5 || Math.abs(ring.y+ring.height/2-y)>1.5) problems.push([i,'ring']);
               else if (tip.hidden || hits(ti,box) || ti.left < frame.left || ti.right>frame.right || ti.top<frame.top || ti.bottom>frame.bottom || hits(ti,{left:x-1,right:x+1,top:y-1,bottom:y+1})) problems.push([i,'tooltip']);
               else if (hits(ti,readout)||labels.some(l=>hits(l,ti)||hits(l,readout))) problems.push([i,'label overlap']);
+              else if (data.some((q,j)=>j!==i && hits(ti,q.box)) || values.some(v=>hits(ti,v))) {
+                // Independent exhaustive witness for the fallback. At a given
+                // width a free box must fit into an interval between forbidden
+                // x ranges at one of these y edges. Test all supported widths.
+                const pad=(b,n)=>({left:b.left-n,right:b.right+n,top:b.top-n,bottom:b.bottom+n});
+                const all=[...data.map((q,j)=>i===j?pad(q.box,6):q.box),...values,...labels,...keys,readout,
+                  {left:x-9,right:x+9,top:y-9,bottom:y+9},...Array.from(svg.querySelectorAll('.va-inspect-axis-value'),e=>e.getBoundingClientRect())];
+                const previous=tip.style.inlineSize;
+                const free=['','220px','185px','155px'].some(width=>{
+                  tip.style.inlineSize=width;
+                  const {width:w,height:h}=tip.getBoundingClientRect();
+                  const l=Math.ceil(bounds.left+2), r=Math.floor(bounds.right-w-2), t=Math.ceil(bounds.top+2), b=Math.floor(bounds.bottom-h-2);
+                  const ys=[t,...new Set(all.map(r=>Math.ceil(r.bottom)))].filter(y=>y>=t && y<=b);
+                  for (const y of ys) {
+                    const blocked=all.filter(q=>q.top<y+h && q.bottom>y).sort((a,b)=>(a.left-w)-(b.left-w));
+                    let x=l;
+                    for (const q of blocked) {
+                      if (x+w<=q.left) break;
+                      if (x<q.right) x=Math.ceil(q.right);
+                    }
+                    if (x<=r) return true;
+                  }
+                  return false;
+                });
+                tip.style.inlineSize=previous;
+                if (free) problems.push([i,'avoidable data overlap']);
+              }
             }
             return problems;
           },data);

@@ -2,6 +2,7 @@ import { items } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
 import { sequenceExample } from '../../reference/examples.mjs';
 import { bindSequence, sequenceSchema } from '../../reference/sequence.mjs';
+import { typesetStep } from '../../lib/language/math-layout.mjs';
 
 export const id = 'worked-solution';
 export const schema = sequenceSchema;
@@ -20,27 +21,29 @@ export const fallback = fields => fields;
 export function render({ rows }) {
   return `<ol class="solution-ledger" role="list" aria-label="Worked solution">${rows.map(({ label, description, reason, equality }, i) =>
     `<li><span class="solution-number" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-      ${equality ? `<bdi class="solution-left">${escape(equality[0])}</bdi><span class="solution-equals">=</span><bdi class="solution-right">${escape(equality[1])}</bdi>` : `<bdi class="solution-expression">${escape(label)}</bdi>`}
+      ${equality ? `<span class="solution-left">${typesetStep(equality[0])}</span><span class="solution-equals">=</span><span class="solution-right">${typesetStep(equality[1])}</span>` : `<span class="solution-expression">${typesetStep(label)}</span>`}
       <details><summary aria-label="${i ? 'Why step' : 'About step'} ${i + 1}">${i ? 'Why' : 'Start'}</summary><p>${reason ? `${escape(reason)} ` : ''}${escape(description)}</p></details>
     </li>`).join('')}</ol>`;
 }
 
 const scope = '[data-va-kind="worked-solution"]';
 export const styles = `
-${scope} .solution-ledger { display: grid; grid-template-columns: 2rem minmax(0, max-content) 1rem minmax(0, 1fr) auto; max-inline-size: 32rem; margin: 0 auto; padding: 0; list-style: none; }
-${scope} li { min-inline-size: 0; grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; column-gap: .3rem; padding: .36rem .4rem; border-block-end: 1px solid var(--va-grid); }
+${scope} .solution-ledger { display: grid; grid-template-columns: 2rem minmax(0, max-content) 1rem minmax(0, 1fr) auto; max-inline-size: 960px; margin: 0 auto; padding: 0; list-style: none; }
+${scope} li { min-inline-size: 0; grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; column-gap: .4rem; padding: .6rem .5rem; background: var(--va-paper-2); border-block-end: 1px solid var(--va-grid); }
 ${scope} li:first-child { border-block-start: 1px solid var(--va-rule); }
 ${scope} li:last-child { border-block-end: 1px solid var(--va-rule); }
 ${scope} li:is(:hover, :focus-within) { background: var(--va-paper-2); }
-${scope} .solution-number { grid-column: 1; grid-row: 1; font: .72rem/1.4 ui-monospace, monospace; color: var(--va-hue-ink); border-inline-start: 2px solid var(--va-hue-mark); padding-inline-start: .32em; }
-${scope} :is(.solution-left, .solution-right, .solution-equals, .solution-expression) { grid-row: 1; font: 1.13rem/1.45 Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
+${scope} .solution-number { grid-column: 1; grid-row: 1; font: .75rem/1.4 'JetBrains Mono', monospace; color: var(--va-hue-ink); border-inline-start: 2px solid var(--va-hue-mark); padding-inline-start: .32em; }
+${scope} :is(.solution-left, .solution-right, .solution-equals, .solution-expression) { grid-row: 1; font: 1.2rem/1.45 'Source Serif 4', Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
 ${scope} .solution-left { grid-column: 2; text-align: end; }
 ${scope} .solution-equals { grid-column: 3; text-align: center; }
 ${scope} .solution-right { grid-column: 4; }
 ${scope} .solution-expression { grid-column: 2 / 5; }
 ${scope} details { display: contents; }
 ${scope} summary { grid-column: 5; grid-row: 1; cursor: pointer; padding: .15rem .3rem; font-size: .82rem; color: var(--va-ink-2); }
-${scope} details > p { grid-column: 2 / -1; margin: .18rem 0 .4rem; font-size: .88rem; }
+${scope} details > p { grid-column: 2 / -1; margin: .25rem 0 .4rem; font: 1rem/1.45 'Source Serif 4', Georgia, serif; }
+${scope} math { font-size: inherit; }
+${scope} .solution-inline-equals { white-space: pre; }
 @media (forced-colors: active) { ${scope} .solution-number { border-color: currentColor; } }`;
 
 export const examples = [

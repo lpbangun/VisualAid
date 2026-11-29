@@ -3,7 +3,7 @@ import { escape } from '../../drawing.mjs';
 import { specimen } from '../../reference/examples.mjs';
 import { checkedIndex, checkedTextRows, exampleIndex, indexFallback, orderedIndex } from '../../lib/language/evidence.mjs';
 import { withTextTable } from '../../lib/table-evidence.mjs';
-import { drawFormula, notation, parseFormula, termLimit } from '../../lib/language/math-layout.mjs';
+import { drawFormula, notation, parseFormula, termLimit, typesetStep } from '../../lib/language/math-layout.mjs';
 
 export const id = 'equation-breakdown';
 export const schema = object({
@@ -36,14 +36,14 @@ export const fallback = indexFallback;
 export function render(spec) {
   return `<div class="eq-formula" dir="ltr" role="group" aria-label="Equation: ${escape(spec.source)}">${drawFormula(spec)}</div>
     <ul class="eq-key" role="list" aria-label="Term annotations">${spec.terms.map(({ label, description }, i) =>
-    `<li data-eq-term="${i}"><details><summary><strong><bdi>${escape(label)}</bdi></strong></summary><p>${escape(description)}</p></details></li>`).join('')}</ul>
+    `<li data-eq-term="${i}"><details><summary aria-label="${escape(label)}"><span>${typesetStep(label)}</span></summary><p>${escape(description)}</p></details></li>`).join('')}</ul>
     <div class="eq-inspect" aria-hidden="true">${spec.terms.map(({ label, description }, i) =>
     `<p data-eq-term="${i}"><bdi>${escape(label)}</bdi> — ${escape(description)}</p>`).join('')}</div>`;
 }
 
 const scope = '[data-va-kind="equation-breakdown"]';
 export const styles = `
-${scope} .eq-formula { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .3em; padding: .8em .25em; border-block: 1px solid var(--va-rule); background: var(--va-paper-2); font: clamp(1.3rem, 4vw, 2rem)/1.35 Georgia, serif; }
+${scope} .eq-formula { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .3em; padding: .8em .25em; border: 1px solid var(--va-rule); border-radius: 8px; background: var(--va-paper-2); font: clamp(1.4rem, 4vw, 2.35rem)/1.35 'Source Serif 4', Georgia, serif; }
 ${scope} .eq-formula span { min-inline-size: 0; max-inline-size: 100%; }
 ${scope} :is(.eq-formula, .eq-key) [data-eq-term] { border-radius: .15rem; }
 ${scope} .eq-term { display: inline-block; min-block-size: 24px; min-inline-size: 24px !important; text-align: center; border-block-end: 1px dashed var(--va-hue-mark); }
@@ -62,12 +62,14 @@ ${scope} .eq-root { display: inline-grid; grid-template-columns: .66em minmax(0,
 ${scope} .eq-root svg { inline-size: 100%; block-size: 100%; min-block-size: 1em; color: var(--va-ink); }
 ${scope} .eq-radicand { border-block-start: 2px solid var(--va-ink); padding-inline: .11em .2em; }
 ${scope} .eq-key { display: flex; flex-wrap: wrap; gap: .35rem .55rem; padding: 0; list-style: none; margin-block: .65rem 0; }
-${scope} .eq-key summary { cursor: pointer; padding: .16rem .55rem; border: 1px solid var(--va-rule); line-height: 1.45; }
-${scope} .eq-key strong { font: 650 .9rem ui-monospace, monospace; }
-${scope} .eq-key p { margin: .3rem .2rem; font-size: .86rem; max-inline-size: 24em; }
+${scope} .eq-key summary { cursor: pointer; min-block-size: 32px; padding: .23rem .55rem; border: 1px solid var(--va-rule); border-radius: 4px; line-height: 1.45; }
+${scope} .eq-key summary span { font: 500 16px/1.4 'Source Serif 4', Georgia, serif; }
+${scope} .eq-key math { font-size: inherit; }
+${scope} .eq-key details[open] summary { background: var(--va-hue-tint); border-color: var(--va-hue-ink); }
+${scope} .eq-key p { margin: .3rem .2rem; font: 15px/1.45 'Source Serif 4', Georgia, serif; max-inline-size: 24em; }
 ${scope} .eq-inspect p { display: none; margin: .45rem 0 0; font-size: .86rem; }
 ${Array.from({ length: termLimit }, (_, i) => `${scope}:has(.eq-term[data-eq-term="${i}"]:is(:hover, :focus-visible)) .eq-key [data-eq-term="${i}"] summary,
-${scope}:has(.eq-key [data-eq-term="${i}"] summary:is(:hover, :focus-visible)) .eq-term[data-eq-term="${i}"] { background: var(--va-hue-tint); text-decoration: underline; text-underline-offset: .16em; }
+${scope}:has(.eq-key [data-eq-term="${i}"] :is(summary:hover, summary:focus-visible, details[open])) .eq-term[data-eq-term="${i}"] { background: var(--va-hue-tint); text-decoration: underline; text-underline-offset: .16em; }
 ${scope}:has(.eq-term[data-eq-term="${i}"]:is(:hover, :focus-visible)) .eq-inspect [data-eq-term="${i}"] { display: block; }`).join('\n')}
 @media (forced-colors: active) {
   ${scope} :is(.eq-term, .eq-formula, .eq-numerator, .eq-radicand, .eq-key summary) { border-color: currentColor; }

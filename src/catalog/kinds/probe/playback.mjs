@@ -63,7 +63,7 @@ export function mount(root, spec, runtime) {
   const note = root.querySelector('[data-va-ghost-note]');
   const originals = frames.map(f => f.querySelector('.va-probe-inner'));
   let i = 0, timer = null, dispose, mounted = -1, previous = null;
-  function go(next) { if (i !== next) { previous = i; i = next; } }
+  function go(next) { if (i !== next) { previous = next === 0 ? null : i; i = next; } }
   function show() {
     if (media.matches || mounted !== i) {
       dispose?.(); dispose = undefined;

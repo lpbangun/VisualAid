@@ -38,7 +38,7 @@ export function render({ prompt, options, answer, view, plot }, ctx) {
     <ul data-va-static-choices>${options.map(option => `<li><bdi>${escape(option)}</bdi></li>`).join('')}</ul>
     <div class="va-predict-controls" data-va-predict-controls hidden>
       ${measurement ? `<p class="va-predict-axis">${escape(plot.title)}</p>` : ''}
-      ${plate('Inspect observed outcomes',`<div role="group" aria-label="Prediction candidates" class="va-predict-plot${measurement ? ' va-predict-bars' : ''}">${options.map((option,i) => `<button type="button" data-va-choice="${i}" aria-pressed="false"><bdi>${escape(option)}</bdi>${measurement ? `<span aria-hidden="true" class="va-predict-track"><span hidden data-va-measured ${reading(`observation-${i}`,option,[[plot.title,formatValue(plot.values[i],plot.unit)]])} style="inline-size:${100*plot.values[i]/measurement}%"></span></span><span hidden data-va-measured>${escape(formatValue(plot.values[i],plot.unit))}</span>` : '<span aria-hidden="true" class="va-predict-symbol">◇</span>'}<small data-va-result></small></button>`).join('')}</div>`)}
+      ${plate('Inspect observed outcomes',`<div role="group" aria-label="Prediction candidates" class="va-predict-plot${measurement ? ' va-predict-bars' : ''}">${options.map((option,i) => `<button type="button" data-va-choice="${i}" aria-pressed="false"><bdi>${escape(option)}</bdi>${measurement ? `<span aria-hidden="true" class="va-predict-track"><span hidden data-va-measured ${reading(`observation-${i}`,option,[[plot.title,formatValue(plot.values[i],plot.unit)]])} data-va-hue="${ctx.tokens.hues[i % ctx.tokens.hues.length].id}" style="inline-size:${100*plot.values[i]/measurement}%"></span></span><span hidden data-va-measured>${escape(formatValue(plot.values[i],plot.unit))}</span>` : '<span aria-hidden="true" class="va-predict-symbol">◇</span>'}<small data-va-result></small></button>`).join('')}</div>`)}
       <div><button type="button" data-va-reveal class="va-primary" disabled>Reveal answer</button></div>
       <p data-va-predict-status role="status" aria-atomic="true" class="va-probe-sr"></p>
     </div></section>
@@ -120,10 +120,9 @@ ${scope} .va-predict-track { grid-column:2; inline-size:100%; min-block-size:18p
 ${scope} .va-predict-bars [data-va-result] { grid-column:2 / -1; }
 ${scope} [data-va-result] { font-size:14px; text-decoration:none; }
 ${scope} [data-va-result]:empty { display:none; }
-${scope} .va-predict-track span { display:block; min-block-size:1rem; background:var(--va-blue-mark); border-radius:0 .25rem .25rem 0; }
+${scope} .va-predict-track span { display:block; min-block-size:1.125rem; background:var(--va-hue-mark); }
 ${scope} .va-predict-bars button[aria-pressed="true"] .va-predict-track { border-style:solid; }
 ${scope} [aria-disabled="true"] [data-va-measured] { color:var(--va-ink); }
-${scope} .va-predict-track [data-va-focused] { background:var(--va-blue-mark); outline:2px solid var(--va-ink); outline-offset:2px; }
 ${scope} .va-prediction:has(.va-predict-controls:not([hidden])) + [data-va-plotted] .va-probe-inner { display:none; }
 @media (max-width:540px) { ${scope} .va-predict-bars button { grid-template-columns:minmax(0,1fr) 4rem; } ${scope} .va-predict-track { grid-column:1; grid-row:2; } ${scope} .va-predict-bars [data-va-result] { grid-column:1 / -1; } }
 ${scope} .va-prediction > strong { color: var(--va-hue-ink); }

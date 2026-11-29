@@ -18,7 +18,7 @@ export function compile({ dataset, links }, ctx) {
 export const fallback = ({ links }, { events }) => ({ sequence: events.map(e => e.id), links });
 
 export function render({ events, axis: clock }) {
-  const row=64, top=27, width=332, height=top+row*(events.length-1)+30;
+  const row=80, top=40, width=332, height=top+row*(events.length-1)+40;
   const lo=events[0].time, hi=events.at(-1).time, span=hi-lo;
   const y=v=>top+row*(events.length-1)*(v-lo)/span;
   const raw=span/Math.min(8,events.length), base=10**Math.floor(Math.log10(raw));
@@ -32,8 +32,8 @@ export function render({ events, axis: clock }) {
   const leaders=events.map((e,i)=>`<path class="tm-leader" ${link(i)} d="M71 ${y(e.time)} H84 L126 ${top+row*i} H135"/>`).join('');
   const marks=events.map((e,i)=>{
     const at=y(e.time), target=top+row*i, label=escape(formatValue(e.time,clock.unit));
-    return part(`<circle class="tm-event" cx="71" cy="${at}" r="5"/>`,i,e.label,[[clock.label,e.time,clock.unit],['Description',e.description],['Next',e.note]],{x:71,y:at,order:i})+
-      `<foreignObject x="135" y="${target-26}" width="193" height="52"><div class="tm-card" ${link(i)}><strong><bdi>${escape(e.label)}</bdi></strong><span>${label}</span></div></foreignObject>`;
+    return part(`<circle class="tm-event" cx="71" cy="${at}" r="4"/>`,i,e.label,[[clock.label,e.time,clock.unit],['Description',e.description],['Next',e.note]],{x:71,y:at,order:i})+
+      `<foreignObject x="135" y="${target-34}" width="193" height="68"><div class="tm-card" ${link(i)}><strong><bdi>${escape(e.label)}</bdi></strong><span>${label}</span></div></foreignObject>`;
   }).join('');
   return diagram(`<div class="tm-title" data-va-axis-label>${escape(axisName(clock))}</div><svg ${svgPlot} data-va-proximity class="p-figure" viewBox="0 0 ${width} ${height}" aria-hidden="true"><path class="tm-axis" d="M71 ${top-6}V${height-18}"/>${ticks.map(tick).join('')}${leaders}${marks}</svg>`, 'Inspect events on the time axis','tm-figure');
 }

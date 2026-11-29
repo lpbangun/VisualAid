@@ -25,18 +25,18 @@ export function graphFigure(layoutGraph, { nodes, edges, stages, spine, stageNam
     }).join('');
     // Use unique positions for full labels and for numbered fallbacks; a label
     // is never drawn across the wire it describes, nor across a foreign wire.
-    function badge(points, label, key, color) {
-      const w = Math.max(22, Math.min(26, 9 + String(label).length * 9)), h = 22;
+    function badge(points, label, key, color, named = false) {
+      const w = named ? Math.min(sheetWidth-20,Math.max(48,12+String(label).length*8)) : 24, h = named ? 26 : 22;
       const ss = segments(points).slice().sort((a,b)=>distance(b)-distance(a));
       const positions = ss.flatMap(seg => {
         const [[x,y],[u,v]] = seg, horizontal = y === v;
         return [.5, .33, .67, .2, .8].flatMap(t => {
           const [cx,cy] = pointAt(seg,t);
-          return [1,-1].map(s => ({ x:cx-w/2+(horizontal?0:s*(w/2+7)), y:cy-h/2+(horizontal?s*(h/2+7):0), w,h }));
+          return [0,1,-1].map(s => ({ x:cx-w/2+(horizontal?0:s*(w/2+7)), y:cy-h/2+(horizontal?s*(h/2+7):0), w,h, seg }));
         });
       });
       const match = positions.find(b=>b.x>=margin && b.y>=0 && b.x+w<=sheetWidth-margin && b.y+h<=height &&
-        !occupied.some(a=>boxOverlap(a,b,5)) && !routeBoxes.some(a=>boxOverlap(a,b,5)));
+        !occupied.some(a=>boxOverlap(a,b,5)) && !routes.some((seg,j)=> !(seg[0]===b.seg[0] && seg[1]===b.seg[1]) && boxOverlap(routeBoxes[j],b,3)));
       if (!match) return '';
       occupied.push(match);
       return `<foreignObject x="${match.x}" y="${match.y}" width="${w}" height="${h}"><div class="dg-badge" data-va-hue="${color.id}" ${link(key)}>${escape(label)}</div></foreignObject>`;
@@ -61,9 +61,9 @@ export function graphFigure(layoutGraph, { nodes, edges, stages, spine, stageNam
       const color = paint(edge.from), key = edgeId(edge.i), [x,y] = anchor(points);
       const dash = feedback ? '7 5' : tree ? 'none' : edge.kind !== 'flow' && color.id === 'blue' ? '3 5' : lineStyle(color);
       const description = `${byId.get(edge.from).label} ${edge.kind === 'flow' ? '→' : '—'} ${byId.get(edge.to).label}`;
-      labels.push(badge(points, edge.i+1, key, color));
+      labels.push((edge.label && badge(points,`${edge.i+1} · ${edge.label}`,key,color,true)) || badge(points,edge.i+1,key,color));
       const d = strokePath(points);
-      return `<path class="dg-halo" d="${d}"/>` + part(`<path class="dg-wire${feedback ? ' dg-feedback' : ''}" data-dg-edge="${escape(edge.id ?? `${edge.from}-${edge.to}`)}" data-va-hue="${color.id}" stroke-dasharray="${dash}" d="${d}"/>`, key, edge.label || description, [[edge.label ? 'Transition' : 'Relation', edge.label ? description : edge.text], ['Note', edge.label ? edge.text : '']], { x,y,route:points,order:nodes.length+edge.i,hue:color.id }) +
+      return `<path class="dg-halo" d="${d}"/>` + part(`<path class="dg-wire${feedback ? ' dg-feedback' : ''}" data-dg-edge="${escape(edge.id ?? `${edge.from}-${edge.to}`)}" data-va-hue="${color.id}" stroke-dasharray="${dash}" d="${d}"/>`, key, edge.label || description, [[edge.label ? 'Transition' : 'Relation', edge.label ? description : edge.text], ['Note', edge.label ? edge.text : '']], { x,y,route:points,order:nodes.length+edge.i,hue:color.id,readoutOnly:true }) +
         (edge.kind === 'flow' && !tree ? arrow(points,key,color) : '');
     }).join('');
     const trunk = fans.map(({edge, points, bus, peers}, i) => {
@@ -82,7 +82,7 @@ export function graphFigure(layoutGraph, { nodes, edges, stages, spine, stageNam
     return `<div class="dg-variant dg-${compact ? 'compact' : 'wide'}"><svg ${svgPlot} class="dg-sheet" viewBox="0 0 ${sheetWidth} ${height}" width="${sheetWidth}" height="${height}" aria-hidden="true" focusable="false">${meta}${wires}${trunk}${blocks}${labels.join('')}</svg></div>`;
   }
   const key = indexed.map(e => `<li class="diagram-key-row" ${link(edgeId(e.i))}>${chip(paint(e.from),e.i+1)}<div><strong><bdi>${escape(e.label ?? `${byId.get(e.from).label} ${e.kind==='flow'?'→':'—'} ${byId.get(e.to).label}`)}</bdi></strong>${e.label ? ` <span class="dg-key-text"><bdi>${escape(`${byId.get(e.from).label} → ${byId.get(e.to).label}`)}</bdi></span>` : ''}<div class="dg-key-text"><bdi>${escape(e.text)}</bdi></div></div></li>`).join('');
-  return diagram(`<div class="dg-shell">${variant(true)}${variant(false)}${key ? `<ul class="diagram-key" aria-label="Connections">${key}</ul>`:''}</div>`, tree ? 'Inspect the hierarchy' : 'Inspect the connected parts');
+  return diagram(`<div class="dg-shell">${variant(true)}${variant(false)}<div data-va-tip-lane></div>${key ? `<ul class="diagram-key" aria-label="Connections">${key}</ul>`:''}</div>`, tree ? 'Inspect the hierarchy' : 'Inspect the connected parts');
 }
 
 export function graphStyles(id) {

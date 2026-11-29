@@ -80,13 +80,14 @@ export const fallback = ({ passage, types }, spec) => types && spec.tokens.lengt
 } : null;
 
 const paintHue = { W:'blue', N:'green', S:'violet', P:'amber' };
+const displayType = (name,mode) => mode==='characters' && name==='Word' ? 'Letter' : name;
 export function render({ text, tokens, maxLength, rule, mode }) {
   return `<div class="va-live-editor va-control-panel" data-va-live-editor hidden><label>Try your own text<textarea rows="2" maxlength="${maxLength}" spellcheck="false">${escape(text)}</textarea></label>
     <button type="button" data-va-live-reset>Reset text</button></div>
     <p class="va-live-rule">${escape(rule)}${mode==='characters' ? ' Bytes shown in hexadecimal.' : ''}</p><p class="va-live-count" role="status" aria-atomic="true">${countLabel(tokens.length)}</p>
-    ${plate('Inspect segments', `<dl class="va-token-tally" aria-label="Segments by category">${classes.map(({code,name}) => `<div data-type="${code}" data-va-link="type-${code}"><dt>${name}</dt><dd>${tokens.filter(t=>t.code===code).length}</dd></div>`).join('')}</dl>
-    <ol class="va-live-strip" aria-label="Segments in order">${tokens.map(({ display, code, name, bytes },i) => `<li data-type="${code}" ${reading(`token-${i}`,`Segment ${i+1}`,[['Type',name],['Text',display.replaceAll('␠','⎵')],...(mode==='characters' ? [['UTF-8',bytes]] : [])],paintHue[code],`type-${code}`)}>
-      <span class="va-live-type">${mode==='characters' && name==='Word' ? 'Letter' : name}</span><bdi>${escape(display.replaceAll('␠','⎵'))}</bdi>${mode==='characters' ? `<span class="va-live-bytes">${escape(bytes)}</span>` : ''}</li>`).join('')}</ol>`)}
+    ${plate('Inspect segments', `<dl class="va-token-tally" aria-label="Segments by category">${classes.map(({code,name}) => `<div data-type="${code}" data-va-link="type-${code}"><dt>${displayType(name,mode)}</dt><dd>${tokens.filter(t=>t.code===code).length}</dd></div>`).join('')}</dl>
+    <ol class="va-live-strip" aria-label="Segments in order" tabindex="0">${tokens.map(({ display, code, name, bytes },i) => `<li data-type="${code}" ${reading(`token-${i}`,`Segment ${i+1}`,[['Type',displayType(name,mode)],['Text',display.replaceAll('␠','⎵')],...(mode==='characters' ? [['UTF-8',bytes]] : [])],paintHue[code],`type-${code}`)}>
+      <span class="va-live-type">${displayType(name,mode)}</span><bdi>${escape(display.replaceAll('␠','⎵'))}</bdi>${mode==='characters' ? `<span class="va-live-bytes">${escape(bytes)}</span>` : ''}</li>`).join('')}</ol>`)}
     `;
 }
 
@@ -142,9 +143,10 @@ export function mount(root, spec, runtime) {
       const li = root.ownerDocument.createElement('li');
       li.dataset.type = code;
       const label = display.replaceAll('␠','⎵');
-      li.dataset.vaPartDatum = JSON.stringify({key:`token-${i}`, name:`Segment ${i+1}`, group:`type-${code}`, hue:hues[code], rows:[['Type',name],['Text',label],...(spec.mode==='characters' && bytes ? [['UTF-8',bytes]] : [])]});
+      const type = spec.mode==='characters' && name==='Word' ? 'Letter' : name;
+      li.dataset.vaPartDatum = JSON.stringify({key:`token-${i}`, name:`Segment ${i+1}`, group:`type-${code}`, hue:hues[code], readoutOnly:true, rows:[['Type',type],['Text',label],...(spec.mode==='characters' && bytes ? [['UTF-8',bytes]] : [])]});
       const badge = root.ownerDocument.createElement('span');
-      badge.className = 'va-live-type'; badge.textContent = spec.mode==='characters' && name==='Word' ? 'Letter' : name;
+      badge.className = 'va-live-type'; badge.textContent = type;
       const value = root.ownerDocument.createElement('bdi'); value.textContent = label;
       li.append(badge, value);
       if (spec.mode==='characters' && bytes) {
@@ -207,12 +209,14 @@ ${scope} [data-type="S"] .va-live-type { color:var(--va-violet-ink); }
 ${scope} [data-type="P"] .va-live-type { color:var(--va-amber-ink); }
 ${scope} .va-live-rule, ${scope} .va-live-legend { font-size: .85rem; color: var(--va-ink-3); }
 ${scope} .va-live-count { font-size: .86rem; font-weight: 700; }
-${scope} .va-live-strip { display: flex; flex-wrap: wrap; padding: 0; list-style: none; gap: .35rem; }
+${scope} .va-live-strip { display:flex; flex-wrap:wrap; align-content:start; padding:2px; list-style:none; gap:.35rem; }
+${scope}:has(.va-live-editor:not([hidden])) .va-live-strip { block-size:160px; overflow:auto; scrollbar-width:thin; }
+${scope}:has(.va-live-editor:not([hidden])) [data-va-tip-lane]:empty { display:block; block-size:26px; }
+@media(max-width:450px) { ${scope}:has(.va-live-editor:not([hidden])) [data-va-tip-lane]:empty { block-size:62px; } }
 ${scope} .va-live-strip li { display:grid; grid-template-rows: auto 1fr; align-items:center; justify-items:start; min-block-size:59px; min-inline-size:68px; max-inline-size:100%; padding:.28rem .45rem; background:var(--va-blue-tint); border:1px solid var(--va-blue-mark); border-radius:.35rem; }
-${scope} .va-live-strip li:is(:hover,:focus-visible) { outline: 2px solid var(--va-ink); }
-${scope} .va-live-strip li[data-type="N"] { background:var(--va-green-tint); border-color:var(--va-green-mark); border-radius:1rem; }
+${scope} .va-live-strip li[data-type="N"] { background:var(--va-green-tint); border-color:var(--va-green-mark); }
 ${scope} .va-live-strip li[data-type="S"] { background:var(--va-paper); border-color:var(--va-violet-mark); border-style:dashed; }
-${scope} .va-live-strip li[data-type="P"] { background:var(--va-amber-tint); border-color:var(--va-amber-mark); border-style:solid; border-radius:0; }
+${scope} .va-live-strip li[data-type="P"] { background:var(--va-amber-tint); border-color:var(--va-amber-mark); border-style:solid; }
 ${scope} .va-live-type, ${scope} .va-live-bytes { font:500 14px/1.3 var(--va-sans); }
 ${scope} .va-live-strip bdi { font:650 19px/1.45 var(--va-sans); overflow-wrap:anywhere; }
 ${scope} .va-live-strip li[data-type="S"] { min-inline-size:47px; }

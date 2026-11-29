@@ -16,8 +16,7 @@ export const stylesFor = id => {
   return `
 ${s} { margin-inline: auto; font: 15px/1.4 var(--va-sans); font-variant-numeric: lining-nums tabular-nums; }
 ${s} [data-va-link] { cursor: default; }
-${s} [data-va-linked] { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
-${s} [data-va-linked].diagram-key-row { outline: 2px solid var(--va-blue-mark); outline-offset: -2px; background: var(--va-blue-tint); }
+${s} [data-va-linked].diagram-key-row { background: var(--va-blue-tint); }
 ${s} .diagram-key { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; grid-template-columns: repeat(auto-fit,minmax(min(100%, 16rem),1fr)); }
 ${s} .diagram-key-row { display: flex; align-items: baseline; gap: 8px; padding: 5px 7px; min-block-size: 28px; border-radius: 6px; overflow-wrap: anywhere; }
 ${s} .diagram-key-row bdi { min-inline-size: 0; }

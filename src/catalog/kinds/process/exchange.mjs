@@ -33,15 +33,19 @@ export function render({ people, exchanges }) {
   const arrows=exchanges.map((m,i)=>{
     const {x:start,hue}=get.get(m.from), end=get.get(m.to).x, y=82+48*i, key=`msg-${i}`, x=(start+end)/2;
     const route=[[start,y],[end,y]], title=m.message||`Message ${i+1}`;
-    return `<g data-va-hue="${hue.id}">${part(`<path class="ex-line" stroke-dasharray="${lineStyle(hue)}" d="M${start} ${y}H${end}"/>`,key,title,[['From',m.fromEntity.label],['To',m.toEntity.label],['Message',m.text]],{x,y,route,order:people.length+i,hue:hue.id})}<g ${link(key)}>${arrow(end,y,Math.sign(end-start),0,'ex-tip')}</g><circle class="ex-tip" ${link(key)} cx="${start}" cy="${y}" r="3"/>
-      <foreignObject x="${x-11}" y="${y+5}" width="22" height="22"><div class="ex-number" ${link(key)}>${i+1}</div></foreignObject></g>`;
+    const label=`${i+1} · ${title}`, labelWidth=Math.min(width-8,Math.max(48,label.length*7.3));
+    const labelX=Math.max(4,Math.min(width-labelWidth-4,x-labelWidth/2));
+    return `<g data-va-hue="${hue.id}">${part(`<path class="ex-line" stroke-dasharray="${lineStyle(hue)}" d="M${start} ${y}H${end}"/>`,key,title,[['From',m.fromEntity.label],['To',m.toEntity.label],['Message',m.text]],{x,y,route,order:people.length+i,hue:hue.id,readoutOnly:true})}<g ${link(key)}>${arrow(end,y,Math.sign(end-start),0,'ex-tip')}</g><circle class="ex-tip" ${link(key)} cx="${start}" cy="${y}" r="3"/>
+      <foreignObject x="${labelX}" y="${y-11}" width="${labelWidth}" height="22"><div class="ex-number" ${link(key)}>${bdi(label)}</div></foreignObject></g>`;
   }).join('');
   const key=exchanges.map((m,i)=>`<li class="diagram-key-row" ${link(`msg-${i}`)}>${chip(get.get(m.from).hue,i+1)}<div><strong>${bdi(m.message || `${m.fromEntity.label} → ${m.toEntity.label}`)}</strong><div>${bdi(m.text)}</div></div></li>`).join('');
-  return diagram(`<div class="ex-sequence"><svg ${svgPlot} class="p-figure" viewBox="0 0 ${width} ${height}" aria-hidden="true">${actors}${arrows}</svg><ol class="diagram-key" aria-label="Messages in order">${key}</ol></div>`, 'Inspect actors and messages');
+  return diagram(`<div class="ex-sequence"><svg ${svgPlot} class="p-figure" viewBox="0 0 ${width} ${height}" aria-hidden="true">${actors}${arrows}</svg><div data-va-tip-lane></div><ol class="diagram-key" aria-label="Messages in order">${key}</ol></div>`, 'Inspect actors and messages');
 }
 export const styles = stylesFor(id)+`
 [data-va-kind="exchange"] .diagram-inspection { max-inline-size:760px; }
 [data-va-kind="exchange"] .ex-sequence { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:12px; align-items:start; }
+[data-va-kind="exchange"] .ex-sequence > [data-va-tip-lane] { grid-column:1 / -1; grid-row:2; }
+@media(max-width:675px) { [data-va-kind="exchange"] .ex-sequence > [data-va-tip-lane] { grid-row: auto; } }
 [data-va-kind="exchange"] .ex-sequence > svg { width:100%; height:auto; max-inline-size:410px; margin-inline:auto; }
 [data-va-kind="exchange"] .ex-sequence ol { grid-template-columns:1fr; margin:0; }
 [data-va-kind="exchange"] .ex-life { fill:none; stroke:var(--va-rule); stroke-width:1; stroke-dasharray:5 4; }

@@ -74,7 +74,7 @@ $ .st-grid-drawing { inline-size: 100%; margin-inline: auto; }
 $ .st-coordinate { fill: var(--va-ink-3); font: 550 15px var(--va-sans); }
 $ .st-bed { fill: var(--va-paper-3); }
 $ .st-cell { fill: var(--va-paper); stroke: var(--va-rule); stroke-width: 1.2; }
-$ .st-on { fill: var(--va-blue-tint); stroke: var(--va-blue-mark); stroke-width: 1.55; }
+$ .st-on { fill: var(--va-blue-mark); stroke: var(--va-blue-ink); stroke-width: 1.2; }
 $ circle.st-on { fill: var(--va-blue-mark); }
 $ .st-slash { fill: none; stroke: var(--va-blue-ink); stroke-width: 1.5; stroke-linecap: round; pointer-events:none; }
 $ .st-grid-key ul { display: flex; flex-wrap: wrap; justify-content:center; gap: 8px 18px; list-style: none; padding: 0; margin: 2px 0 10px; }

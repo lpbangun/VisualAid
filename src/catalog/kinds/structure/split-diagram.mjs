@@ -37,7 +37,7 @@ export function render({ title, unit, total, portions }) {
   const tracks = fractions.map((f,i) => `${100*(narrow[i]?minimum:f/remainder*(1-minimum*promoted))}%`).join(' ');
   const slices = portions.map(({label, note, value}, i) => {
     const hue = palette(i,portions.length), n=i+1;
-    const rect = part(`<div class="st-slice" data-va-hue="${hue.id}">${narrow[i]?'':`<span>${n}</span>`}</div>`, n,label,[['Size',value,unit],['Description',note]], {order:i,hue:hue.id});
+    const rect = part(`<div class="st-slice" data-va-hue="${hue.id}">${narrow[i]?'':`<span class="st-slice-number">${n}</span><span class="st-slice-direct">${n} · ${text(label)}<br>${escape(formatValue(value,unit))}</span>`}</div>`, n,label,[['Size',value,unit],['Description',note?.endsWith('is one category in the source.') ? null : note]], {order:i,hue:hue.id,readoutOnly:true});
     return `<div class="st-slice-column">${rect}${narrow[i]?`<span ${link(n)} class="st-leader" data-va-hue="${hue.id}">${n}</span>`:''}</div>`;
   }).join('');
   return diagram(`<div class="st-split-title" data-va-axis-label>${text(title)}<strong>${text(total)} total</strong></div><div class="st-slice-track" ${domPlot} style="grid-template-columns:${tracks}">${slices}</div>
@@ -49,7 +49,9 @@ export const styles = stylesFor(id) + scoped(id, `
 $ .st-split-sheet { max-inline-size:46rem; }
 $ .st-split-title { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; margin-block-end:9px; }
 $ .st-slice-track { display:grid; }
-$ .st-slice-column { text-align:center; min-inline-size:0; }
+$ .st-slice-column { text-align:center; min-inline-size:0; container-type:inline-size; }
+$ .st-slice-direct { display:none; }
+@container (min-width:135px) { $ .st-slice-direct { display:block; padding:4px; } $ .st-slice-number { display:none; } }
 $ .st-slice { display:grid; place-items:center; min-block-size:52px; border:1px solid var(--va-hue-mark); border-block-start:4px solid var(--va-hue-mark); background:var(--va-hue-tint); font-weight:650; }
 $ .st-leader { display:block; position:relative; padding-block-start:14px; font-weight:650; color:var(--va-hue-ink); }
 $ .st-leader::before { content:''; position:absolute; inset-block-start:0; inset-inline-start:50%; height:11px; border-inline-start:1px solid currentColor; }

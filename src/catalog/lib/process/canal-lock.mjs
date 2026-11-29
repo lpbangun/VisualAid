@@ -16,7 +16,7 @@ export function canalLock(lock, parts, stage) {
   const boat=part(`<path class="lock-boat" transform="translate(${bx} ${by})" d="M-24 -9 H24 L15 3 H-15 Z M-10 -9 L-6 -21 H8 L13 -9 Z"/>`,lock.boat.id,lock.boat.label,[['Position',regions[stage].label],['Description',lock.boat.description]],{x:bx,y:by-4,order:6});
   const gates=[lock.lowerGate,lock.upperGate].map((gate,i)=>{
     const x=i===0?113:223, isOpen=i===0?stage===0:stage===2, y=isOpen?53:92;
-    return `<path class="lock-guide" d="M${x} 50V135"/>`+part(`<rect class="${isOpen?'lock-gate lock-open':'lock-gate'}" x="${x-3}" y="${y-16}" width="6" height="32" rx="1"/>`,gate.id,gate.label,[['Position',isOpen?'Open':'Closed'],['Description',gate.description]],{x,y,order:2*i+1,hue:'violet'})+text(x,isOpen?27:53,isOpen?'Open':'Closed',gate.id);
+    return `<path class="lock-guide" d="M${x} 50V135"/>`+part(`<rect class="${isOpen?'lock-gate lock-open':'lock-gate'}" x="${x-3}" y="${y-16}" width="6" height="32" rx="1"/>`,gate.id,gate.label,[['Position',isOpen?'Open':'Closed'],['Description',gate.description]],{x,y,order:2*i+1,hue:'violet'})+text(x,isOpen?27:43,isOpen?'Open':'Closed',gate.id);
   }).join('');
   const terrain='<path class="lock-floor" d="M8 136H224V111H326 M8 136v7h224v-25h94"/>';
   return `<svg ${svgPlot} class="p-figure canal-lock" viewBox="0 0 334 187" aria-hidden="true">${waters}${terrain}${gates}${boat}</svg>`;

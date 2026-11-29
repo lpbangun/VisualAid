@@ -38,12 +38,12 @@ export function render({ source, choices }) {
   const score=choices[0].score!==undefined, spacing=score?76:58, start=77, last=start+spacing*(choices.length-1), w=334,h=last+spacing/2;
   const status=c=>c.selected?'Selected':'Not selected';
   const rows=choices.map((c,i)=>{
-    const y=start+i*spacing, hue=palette(c.selected?0:1), key=`branch-${i}`, d=`M24 ${y}H81`;
+    const y=start+i*spacing, hue=palette(0,1), key=`branch-${i}`, d=`M24 ${y}H81`;
     const stroke=part(`<path class="${score&&c.selected?'weighted-route':'branch-route'}${!c.selected?' branch-idle':''}" d="${d}"${score&&c.selected?` stroke-width="${2+10*c.score}"`:''}/>`,key,`${source.label} → ${c.label}`,[['Route',status(c)],['Gate score',score?exactScore(c.score):null],['Description',c.note]],{x:51,y,route:[[24,y],[81,y]],order:1+3*i,hue:hue.id});
-    const card=part(`<rect class="rt-card" x="81" y="${y-spacing/2+5}" width="247" height="${spacing-10}" rx="6"/>`,`destination-${i}`,c.label,[['Route',status(c)],['Description',c.description]],{x:119,y:y-5,order:2+3*i,hue:hue.id});
-    const meter=score?`<path class="rt-track" d="M93 ${y+17}H${93+192}"/>${part(`<rect class="rt-bar" x="93" y="${y+12}" width="${Math.max(2,c.score*192)}" height="10" rx="1"/>`,`score-${i}`,`${c.label} · gate score`,[['Score',exactScore(c.score)],['Scale','0 to 1']],{x:93+Math.max(2,c.score*192)/2,y:y+17,order:3+3*i,hue:hue.id})}<text x="318" y="${y+17}" class="rt-value" dominant-baseline="central" text-anchor="end" ${link(`score-${i}`)}>${exactScore(c.score)}</text>`:'';
-    return `<g data-va-hue="${hue.id}">${stroke}${c.selected?`<g ${link(key)}>${arrow(80,y,1,0,'rt-arrow')}</g>`:`<circle class="rt-open" ${link(key)} cx="77" cy="${y}" r="4"/>`}${card}
-      <foreignObject x="91" y="${y+(score?-27:-17)}" width="227" height="${score?31:34}"><div class="rt-label" ${link(`destination-${i}`)}><strong>${bdi(c.label)}</strong><span>${glyph(hue)}${status(c)}</span></div></foreignObject>${meter}</g>`;
+    const card=part(`<rect class="rt-card" x="81" y="${y-spacing/2+5}" width="247" height="${spacing-10}" rx="6"/>`,`destination-${i}`,c.label,[['Route',status(c)],['Gate score',score?exactScore(c.score):null],['Description',c.description]],{x:119,y:y-5,order:2+3*i,hue:hue.id});
+    const meter=score?`<path class="rt-track" d="M93 ${y+17}H${93+173}"/>${part(`<rect class="rt-bar" x="93" y="${y+12}" width="${Math.max(2,c.score*173)}" height="10" rx="1"/>`,`score-${i}`,`${c.label} · gate score`,[['Score',exactScore(c.score)],['Scale','0 to 1']],{x:93+Math.max(2,c.score*173)/2,y:y+17,order:3+3*i,hue:hue.id})}<text x="318" y="${y+17}" class="rt-value" dominant-baseline="central" text-anchor="end" ${link(`score-${i}`)}>${exactScore(c.score)}</text>`:'';
+    return `<g data-va-hue="${hue.id}"${c.selected?'':' class="rt-idle"'}>${stroke}${c.selected?`<g ${link(key)}>${arrow(80,y,1,0,'rt-arrow')}</g>`:`<circle class="rt-open" ${link(key)} cx="77" cy="${y}" r="4"/>`}${card}
+      <foreignObject x="91" y="${y+(score?-27:-17)}" width="227" height="${score?31:34}"><div class="rt-label" ${link(`destination-${i}`)}><strong>${bdi(c.label)}</strong><span>${c.selected?glyph(hue):''}${status(c)}</span></div></foreignObject>${meter}</g>`;
   }).join('');
   const input=part('<rect class="rt-input" x="5" y="3" width="323" height="33" rx="6"/>','source',source.label,[['Role','Input'],['Description',source.description]],{x:160,y:20,order:0});
   const trunk=part(`<path class="rt-trunk" d="M24 36V${last}"/>`,'trunk','Input distribution',[['Source',source.label],['Options',choices.length]],{x:24,y:56,route:[[24,36],[24,last]],order:1});
@@ -65,6 +65,8 @@ export const styles = stylesFor(id)+`
 [data-va-kind="routing"] .rt-label { display:flex; justify-content:space-between; align-items:center; gap:5px; height:100%; font:550 15px/1.1 var(--va-sans); overflow-wrap:anywhere; }
 [data-va-kind="routing"] .rt-label span { flex:none; }
 [data-va-kind="routing"] .rt-label svg { margin-inline-end:3px; }
+[data-va-kind="routing"] .rt-idle :is(.branch-route,.rt-open,.rt-card) { stroke:var(--va-rule); }
+[data-va-kind="routing"] .rt-idle .rt-bar { fill:var(--va-rule); }
 [data-va-kind="routing"] .rt-value { font:650 15px var(--va-sans); fill:var(--va-ink); }
 @media (forced-colors:active) { [data-va-kind="routing"] :is(.rt-card,.rt-open,.rt-input,.branch-route,.weighted-route,.rt-trunk,.rt-track) { stroke:currentColor; } [data-va-kind="routing"] :is(.rt-bar,.rt-arrow,.rt-value) { fill:currentColor; } }
 `;

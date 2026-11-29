@@ -90,7 +90,7 @@ export function render({ parts, relations, stages, lock }) {
     const [x,y]=center(p),i=parts.indexOf(p),contains=relations.some(r=>r.kind==='inside'&&r.to===p.id);
     const labels=contains ? [i+1] : labelLines(p.label,p.width*(p.shape==='diamond'?.72:.92)-8,19) || [i+1];
     const lines = labels.length>1 && p.height<58 ? [i+1]:labels;
-    return `<g data-scene-part="${p.id}"${stages[0].focus.includes(p.id)?' class="p-active"':''}>${part(shape(p),p.id,p.label,[['Description',p.description]],{x,y,order:i})}<g ${link(p.id)}>${lines.map((label,j)=>text(x,(contains?p.y+13:y)+(j-(lines.length-1)/2)*27,label,'p-direct')).join('')}</g></g>`;
+    return `<g data-scene-part="${p.id}"${stages[0].focus.includes(p.id)?' class="p-active"':''}>${part(shape(p),p.id,p.label,[['Description',p.description]],{x,y,order:i})}<g ${link(p.id)}>${lines.map((label,j)=>text(x,(contains?p.y+13:y)+(j-(lines.length-1)/2)*27,typeof label==='number'?String(label):j===0?`${i+1} · ${label}`:label,'p-direct')).join('')}</g></g>`;
   }).join('');
   const renderScene=`<svg ${svgPlot} class="p-figure" viewBox="0 0 480 250" aria-hidden="true">${drawings}${connectors}</svg>`;
   const controls=`<div class="p-stage-deck"><form data-scene-control hidden>${segments('Stage', stages.map(({label},i)=>[i,label]))}</form><div class="va-segmented" data-scene-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>`;

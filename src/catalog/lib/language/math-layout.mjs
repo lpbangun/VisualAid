@@ -124,7 +124,7 @@ export function typesetStep(source) {
   try {
     return source.split('=').map(side => {
       const { nodes, sides } = parseFormula(`z = ${side.replaceAll('÷', '/')}`);
-      const wrap = (tag, body) => `<${tag}>${body}</${tag}>`;
+      const wrap = (tag, body) => `<${tag}${tag==='mi'?' mathvariant="normal"':''}>${body}</${tag}>`;
       const operator = value => wrap('mo', escape(value));
       const row = body => wrap('mrow', body);
       function draw(i) {

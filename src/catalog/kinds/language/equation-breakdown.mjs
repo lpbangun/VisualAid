@@ -40,7 +40,7 @@ export const fallback = indexFallback;
 function draw(nodes, index, terms, marked = true) {
   const n = nodes[index];
   const get = k => draw(nodes,n[k],terms,marked);
-  const wrap = (tag, body) => `<${tag}>${body}</${tag}>`;
+  const wrap = (tag, body) => `<${tag}${tag==='mi'?' mathvariant="normal"':''}>${body}</${tag}>`;
   const op = text => wrap('mo',escape(text));
   switch (n.type) {
     case 'literal': return wrap(/^\d/.test(n.text) ? 'mn' : 'mi', escape(n.text));

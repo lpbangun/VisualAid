@@ -10,7 +10,7 @@ function credit(media) {
   if (lane === 'generated') return '<p class="im-credit"><strong>Generated illustration</strong> · Not evidence</p>';
   const title = lane === 'sourced' ? 'Found for this passage' : 'Source image';
   const licence = licenceName(c.licence);
-  return `<p class="im-credit"><strong>${title}</strong><span> <bdi>${escape(c.creator)}</bdi> · ${c.licenceUrl ? `<a href="${escape(c.licenceUrl)}">${escape(licence)}</a>` : escape(licence)}</span> <a href="${escape(c.source)}">Source</a></p>`;
+  return `<p class="im-credit"><strong>${title}</strong><span><bdi>${escape(c.creator)}</bdi> · <span class="im-credit-terms">${c.licenceUrl ? `<a href="${escape(c.licenceUrl)}">${escape(licence)}</a>` : escape(licence)} · <a href="${escape(c.source)}">Source</a></span></span></p>`;
 }
 const aral = media => media.id === 'aral-2000' && media.credit?.creator.includes('NASA');
 const rasterImage = (m, raster) => `<img src="${escape(raster(m.id))}" width="${m.width}" height="${m.height}" alt="" decoding="async"${aral(m) ? ' class="im-crop-start"' : ''}>`;
@@ -18,7 +18,7 @@ const lane = '<div class="im-inspection-lane" data-va-tip-lane></div>';
 const part = (key, name, text) => ({ key, name, hue: 'blue', rows: [['', text]] });
 const picture = (m, raster, record, overlay = '') => `<div class="im-picture"${record ? ` ${inspectPart(record)}` : ''}>${rasterImage(m, raster)}${overlay}</div>`;
 const notes = key => `<ol class="im-key" aria-label="Image key">${key.map(k => `<li data-va-link="${escape(k.entity)}"><strong><span class="im-badge">${k.number}</span> <bdi>${escape(k.label)}</bdi></strong><p>${escape(k.description)}</p></li>`).join('')}</ol>`;
-const host = (title, body, max = 880) => `<div class="im-figure" data-va-inspection data-va-direct aria-label="${escape(title)}" style="--im-limit:${max}px">${body}${lane}</div>`;
+const host = (title, body, max = 880) => `<div class="im-figure" data-va-inspection data-va-direct aria-label="${escape(title)}" style="--im-limit:${max}px">${body}</div>`;
 
 export function renderPhoto({ media, description, annotations }, { raster }) {
   const stoma = media.id === 'stoma' && media.credit?.creator === 'Sydney Macek' && annotations?.length;
@@ -28,12 +28,12 @@ export function renderPhoto({ media, description, annotations }, { raster }) {
   const canCrop = crop && annotations.every(({geometry:g})=>g.type==='point' && remap(g.at).every(n=>n>=0 && n<=1));
   const marks = canCrop ? annotations.map(a=>({...a,geometry:{type:'point',at:remap(a.geometry.at)}})) : annotations;
   const ratio = media.height / media.width * (canCrop ? crop.h/crop.w : 1);
-  if (!annotations?.length) return host('Inspect image', picture(media, raster, part('image', media.lane === 'generated' ? 'Illustration' : 'Image', description)) + credit(media) + `<p>${escape(description)}</p>`, Math.min(limit(media), ratio > 1.06 ? 510 : Infinity));
+  if (!annotations?.length) return `<div class="im-figure" style="--im-limit:${Math.min(limit(media),ratio>1.06 ? 510 : Infinity)}px">${picture(media,raster)}<p>${escape(description)}</p>${credit(media)}</div>`;
   const widths = [310, 345, 395, 455, 520, 590, 680, 780, 880, 990];
   const overlays = widths.map((width, size) => {
     const cap = limit(media) * width / (widths[size+1] ?? 1120);
     const keyed = width < 395 && marks.length > 4;
-    const n = keyed && marks.length > 8 ? 6 : marks.length;
+    const n = marks.length;
     const groups = Array.from({length:Math.ceil(marks.length/n)}, (_,i) => marks.slice(i*n,(i+1)*n));
     const preferred = canCrop ? {pore: width<395 ? 'bottom' : 'left',guard:width<395?'top':'right'} :
       media.id==='leaf-anatomy' ? {sheath:'top',xylem:'left',phloem:'bottom',guard:'bottom',stoma:'bottom'} : null;
@@ -44,7 +44,7 @@ export function renderPhoto({ media, description, annotations }, { raster }) {
       return `<div class="im-annotated" style="--im-offset:${pct(r.y)};--im-left:${pct(r.x)};--im-width:${pct(r.w)};--im-depth:${pct(fullHeight)}"><div class="im-picture${canCrop ? ' im-crop-stoma' : ''}"${canCrop ? ` style="--im-aspect:${1/ratio}"` : ''}>${rasterImage(media,raster)}</div>${svg}</div>${missing}`;
     }).join('')}</div>`;
   }).join('');
-  return host('Inspect image features', `<div class="im-annotation-stage">${overlays}</div>${credit(media)}<p>${escape(description)}</p>${notes(numberedTextKey(annotations))}`, 1110);
+  return host('Inspect image features', `<div class="im-annotation-stage">${overlays}</div>${lane}<p>${escape(description)}</p>${credit(media)}${notes(numberedTextKey(annotations))}`, 1110);
 }
 
 export function renderFrames(spec, { raster }, mode) {
@@ -52,8 +52,8 @@ export function renderFrames(spec, { raster }, mode) {
   const compare = mode === 'compare';
   const [first, second] = spec.frames;
   const sameCredit = second && JSON.stringify(first.media.credit) === JSON.stringify(second.media.credit) && first.media.lane === second.media.lane;
-  const cards = spec.frames.map((f,i) => `<li><strong>${escape(f.label)}</strong>${picture(f.media, raster, part(`frame-${i}`,f.label,f.description))}${credit(f.media)}<p>${escape(f.description)}</p>${sequence && spec.transitions[i] ? `<p class="im-transition" ${inspectPart(part(`transition-${i}`,'Next frame',spec.transitions[i]))}>→ ${escape(spec.transitions[i])}</p>` : ''}</li>`).join('');
-  const strip = host(sequence ? 'Inspect image sequence' : 'Inspect image pair', `<ol class="im-strip${sequence ? ' im-sequence' : ''}" data-img-strip>${cards}</ol>`, 1050);
+  const cards = spec.frames.map((f,i) => `<li><strong>${sequence?`<span class="im-badge">${i+1}</span> `:''}${escape(f.label)}</strong>${picture(f.media, raster, {...part(`frame-${i}`,sequence ? `Step ${i+1} · ${f.label}` : f.label,f.description),readoutOnly:true})}${credit(f.media)}<p>${escape(f.description)}</p>${sequence && spec.transitions[i] ? `<p class="im-transition" ${inspectPart(part(`transition-${i}`,'Next frame',spec.transitions[i]))}>→ ${escape(spec.transitions[i])}</p>` : ''}</li>`).join('');
+  const strip = host(sequence ? 'Inspect image sequence' : 'Inspect image pair', `<ol class="im-strip${sequence ? ' im-sequence' : ''}" data-img-strip>${cards}</ol>${lane}`, 1050);
   if (!compare) return strip + (spec.comparison ? `<p>${escape(spec.comparison)}</p>` : '');
   return `<div data-img-static>${strip}</div><div data-img-compare hidden style="--im-limit:${Math.min(limit(first.media),limit(second.media))}px">
     <div class="im-split-labels"><bdi>${escape(first.label)}</bdi><bdi>${escape(second.label)}</bdi></div>
@@ -70,12 +70,12 @@ export function renderGrid({ media, description, rows, columns, key }, { raster 
   for (let row=0; row<rows; row++) for (let col=0; col<columns; col++) {
     const number = row*columns+col+1, entity = named.get(number), x=col*cw, y=row*ch;
     const record = { ...part(`tile-${number}`, `Tile ${number}${entity ? ` · ${entity.label}` : ''}`, entity?.description ?? `Row ${row+1}, column ${col+1}.`),
-      series:0, order:number, x:x+cw/2, y:y+ch/2 };
+      series:0, order:number, x:x+cw/2, y:y+ch/2, cell:[col,row] };
     rects.push(datum(`<rect class="im-tile" x="${x}" y="${y}" width="${cw}" height="${ch}"/>`, record));
     badges.push(`<span class="im-badge" style="grid-area:${row+1}/${col+1}">${number}</span>`);
   }
   const grid = `<svg class="im-grid" ${inspectionPlot()} aria-hidden="true" viewBox="0 0 ${width} ${height}">${rects.join('')}</svg><div class="im-grid-badges" aria-hidden="true" style="grid-template-columns:repeat(${columns},1fr);grid-template-rows:repeat(${rows},1fr)">${badges.join('')}</div>`;
-  return host('Inspect image tiles', `<p class="im-grid-title"><strong>${rows} × ${columns}</strong> · ${rows*columns} equal tiles</p>${picture(media,raster,null,grid)}${credit(media)}<p>${escape(description)}</p>` + notes(key.map(c => ({...c.entity,entity:`tile-${c.index}`,number:c.index}))),limit(media));
+  return host('Inspect image tiles', `<p class="im-grid-title"><strong>${rows} × ${columns}</strong> · ${rows*columns} equal tiles</p>${picture(media,raster,null,grid)}${lane}<p>${escape(description)}</p>${credit(media)}` + notes(key.map(c => ({...c.entity,entity:`tile-${c.index}`,number:c.index}))),limit(media));
 }
 
 export function imageStyles(id) {
@@ -86,6 +86,7 @@ ${s} .im-picture { position:relative; min-width:0; }
 ${s} .im-picture > img, ${s} .im-reveal > img { display:block; width:100%; height:auto; border-radius:8px; }
 ${s} .im-picture::after { content:''; position:absolute; inset:0; border:1px solid var(--va-rule); border-radius:8px; pointer-events:none; }
 ${s} .im-credit { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.5rem; margin:8px 0 0; color:var(--va-ink-3); font:14px/1.45 var(--va-sans); }
+${s} .im-credit-terms { display:inline-block; }
 ${s} .im-credit strong { color:var(--va-ink); font-weight:650; }
 ${s} .im-credit a { color:var(--va-blue-ink); display:inline-flex; align-items:center; min-height:24px; text-underline-offset:.2em; }
 ${s} .im-annotation-stage { container-type:inline-size; }
@@ -101,6 +102,8 @@ ${s} .im-leader-hit { fill:none; stroke:transparent; stroke-width:14; vector-eff
 ${s} .im-region-hit { fill:transparent; stroke:none; pointer-events:fill; }
 ${s} .im-region-hit[data-va-linked] { stroke:var(--va-hue-ink); stroke-width:2; vector-effect:non-scaling-stroke; stroke-dasharray:5 4; paint-order:stroke; }
 ${s} .im-pin { fill:var(--va-paper); stroke:var(--va-ink); stroke-width:1.5; vector-effect:non-scaling-stroke; pointer-events:all; }
+${s} .im-pin-number { pointer-events:none; }
+${s} .im-pin-number text { font:650 14px var(--va-sans); fill:var(--va-ink); }
 ${s} .im-label { pointer-events:all; }
 ${s} .im-label rect { fill:var(--va-paper-2); }
 @container(max-width:394px) { ${s} .im-label[data-va-numbered] rect { fill:var(--va-paper); stroke:var(--va-hue-ink); vector-effect:non-scaling-stroke; } }
@@ -134,7 +137,7 @@ ${s} .im-slider { margin:12px 0; }
 ${s} .im-slider output { font:600 14px var(--va-sans); }
 ${s} .im-grid, ${s} .im-grid-badges { position:absolute; inset:0; width:100%; height:100%; }
 ${s} .im-grid-badges { display:grid; place-items:start; padding:0; pointer-events:none; }
-${s} .im-grid-badges span { margin:4px; }
+${s} .im-grid-badges span { margin:3px; min-width:18px; min-height:18px; padding:0 2px; }
 ${s} .im-tile { fill:transparent; stroke:var(--va-paper); stroke-width:1.5; paint-order:stroke; vector-effect:non-scaling-stroke; filter:drop-shadow(0 0 1px var(--va-ink)); }
 @media(max-width:620px) { ${s} .im-strip, ${s} .im-split-credits { grid-template-columns:1fr; } }
 `;

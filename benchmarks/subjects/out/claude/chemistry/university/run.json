@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "cell": "chemistry/university",
+  "fingerprint": "ae2b744f60edb58cfb0be5022648442c7cedd734b0ce545bd8b316f098c3b6a2",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"function-plot\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"concentration\",\n      \"curves\": [\n        {\n          \"formula\": \"formula\",\n          \"name\": \"concentration-title\"\n        }\n      ],\n      \"domain\": [0, 8],\n      \"yDomain\": [0, 8]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"logarithm\",\n      \"band\": {\n        \"label\": \"log\",\n        \"from\": 0,\n        \"through\": 4\n      }\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"playback\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"frames\": [\n        {\n          \"label\": \"concentration-title\",\n          \"view\": {\n            \"kind\": \"line\",\n            \"fieldsJson\": \"{\\\"dataset\\\":\\\"concentration\\\",\\\"band\\\":{\\\"label\\\":\\\"delta\\\",\\\"from\\\":0,\\\"through\\\":4}}\"\n          }\n        },\n        {\n          \"label\": \"logarithm-title\",\n          \"view\": {\n            \"kind\": \"line\",\n            \"fieldsJson\": \"{\\\"dataset\\\":\\\"logarithm\\\",\\\"band\\\":{\\\"label\\\":\\\"log\\\",\\\"from\\\":0,\\\"through\\\":4}}\"\n          }\n        }\n      ],\n      \"intervalMs\": 2400\n    }\n  }\n]\n```",
+      "elapsedMs": 18300
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "concentration",
+            "curves": [
+              {
+                "formula": "formula",
+                "name": "concentration-title"
+              }
+            ],
+            "domain": [
+              0,
+              8
+            ],
+            "yDomain": [
+              0,
+              8
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "6d8eb994db2d83c9bc5ac8d7f99ffa10ae6a6678583b006a5b69879b65df70f1",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "logarithm",
+            "band": {
+              "label": "log",
+              "from": 0,
+              "through": 4
+            }
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "8ab9ad9dbe5669d1113424c6ed560ff9098a5065a7dd9ae4dafbdf54251d1c5a",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "playback",
+          "caption": "caption",
+          "fields": {
+            "frames": [
+              {
+                "label": "concentration-title",
+                "view": {
+                  "kind": "line",
+                  "fieldsJson": "{\"dataset\":\"concentration\",\"band\":{\"label\":\"delta\",\"from\":0,\"through\":4}}"
+                }
+              },
+              {
+                "label": "logarithm-title",
+                "view": {
+                  "kind": "line",
+                  "fieldsJson": "{\"dataset\":\"logarithm\",\"band\":{\"label\":\"log\",\"from\":0,\"through\":4}}"
+                }
+              }
+            ],
+            "intervalMs": 2400
+          }
+        },
+        "ok": true,
+        "requestedKind": "playback",
+        "kind": "playback",
+        "revision": "da7afbe2cfc015dcc109112772a451a58d0b717eecd13c6930ccf971e232b26d",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

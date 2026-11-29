@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "cell": "chemistry/secondary",
+  "fingerprint": "4bbb799d310f0a36f15d0d7ee4affbf2ac876117e577e03dfa60cf8be561e9f0",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"grouped-bar\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"before\", \"after\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"slope\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"before\", \"after\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"comparison-matrix\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"before\", \"after\"]\n    }\n  }\n]\n```",
+      "elapsedMs": 13125
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "grouped-bar",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "before",
+              "after"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "grouped-bar",
+        "kind": "grouped-bar",
+        "revision": "061b8134b0ed63d7c3656cb10b7bb7ead15becf60163e989a0f042fd1bf39624",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "slope",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "before",
+              "after"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "slope",
+        "kind": "slope",
+        "revision": "91c97a489b897c9c723d58e8a645a67cff6a797f646a2f03809bce15041ba28e",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "comparison-matrix",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "before",
+              "after"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "comparison-matrix",
+        "kind": "comparison-matrix",
+        "revision": "4f3e09982988d2a7042216ba8daaf54d80d986a2b6df5317a5927576a5e73fb8",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

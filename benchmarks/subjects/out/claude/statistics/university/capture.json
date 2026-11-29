@@ -1,0 +1,66 @@
+{
+  "signature": "44ddf1c60cfc60b4c942f23d783098e689b1643b76fe8769ffc0bda57aa4a12f",
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 13,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 14,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    },
+    "2": {
+      "390": {
+        "textBoxes": 14,
+        "minFontPx": 11.73,
+        "belowFontFloor": true,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 14,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    },
+    "3": {
+      "390": {
+        "textBoxes": 16,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 18,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

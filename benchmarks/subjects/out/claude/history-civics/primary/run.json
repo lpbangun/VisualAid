@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "cell": "history-civics/primary",
+  "fingerprint": "06d6ecb307e33286ebb419e0296eede78de549667a2ed82949ac96fc3836f2aa",
+  "turns": [
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"idea\",\"draft\",\"hear\",\"vote\",\"sign\"],\"links\":[\"a\",\"b\",\"c\",\"d\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"idea\",\"shape\":\"ellipse\",\"x\":8,\"y\":90,\"width\":80,\"height\":60},{\"entity\":\"draft\",\"shape\":\"rect\",\"x\":100,\"y\":90,\"width\":80,\"height\":60},{\"entity\":\"hear\",\"shape\":\"rect\",\"x\":192,\"y\":90,\"width\":80,\"height\":60},{\"entity\":\"vote\",\"shape\":\"diamond\",\"x\":284,\"y\":90,\"width\":80,\"height\":60},{\"entity\":\"sign\",\"shape\":\"rect\",\"x\":376,\"y\":90,\"width\":80,\"height\":60}],\"relations\":[\"a\",\"b\",\"c\",\"d\"],\"order\":{\"sequence\":[\"idea\",\"draft\",\"hear\",\"vote\",\"sign\"],\"links\":[\"a\",\"b\",\"c\",\"d\"]},\"focus\":[[\"idea\"],[\"idea\",\"draft\"],[\"draft\",\"hear\"],[\"hear\",\"vote\"],[\"vote\",\"sign\"]]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\",\"c\",\"d\"],\"entities\":[\"idea\",\"draft\",\"hear\",\"vote\",\"sign\"]}}]",
+      "elapsedMs": 11610
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "idea",
+              "draft",
+              "hear",
+              "vote",
+              "sign"
+            ],
+            "links": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "flow",
+        "kind": "flow",
+        "revision": "8f05beee132db9618da9e850ad635d9fe8d7e22961a76f0fbce9b8da9e52a80d",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "idea",
+                "shape": "ellipse",
+                "x": 8,
+                "y": 90,
+                "width": 80,
+                "height": 60
+              },
+              {
+                "entity": "draft",
+                "shape": "rect",
+                "x": 100,
+                "y": 90,
+                "width": 80,
+                "height": 60
+              },
+              {
+                "entity": "hear",
+                "shape": "rect",
+                "x": 192,
+                "y": 90,
+                "width": 80,
+                "height": 60
+              },
+              {
+                "entity": "vote",
+                "shape": "diamond",
+                "x": 284,
+                "y": 90,
+                "width": 80,
+                "height": 60
+              },
+              {
+                "entity": "sign",
+                "shape": "rect",
+                "x": 376,
+                "y": 90,
+                "width": 80,
+                "height": 60
+              }
+            ],
+            "relations": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "order": {
+              "sequence": [
+                "idea",
+                "draft",
+                "hear",
+                "vote",
+                "sign"
+              ],
+              "links": [
+                "a",
+                "b",
+                "c",
+                "d"
+              ]
+            },
+            "focus": [
+              [
+                "idea"
+              ],
+              [
+                "idea",
+                "draft"
+              ],
+              [
+                "draft",
+                "hear"
+              ],
+              [
+                "hear",
+                "vote"
+              ],
+              [
+                "vote",
+                "sign"
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "staged-scene",
+        "kind": "staged-scene",
+        "revision": "7df1dcae599ce3694ab238c42330f6263098bc27cb5888e96874a540a9e8be19",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "entities": [
+              "idea",
+              "draft",
+              "hear",
+              "vote",
+              "sign"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "92eb6d0f210478a99e8199db3ea7fa6a9bf43d49c734e7d82af5e59262eb6b79",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

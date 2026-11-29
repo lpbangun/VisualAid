@@ -1,0 +1,163 @@
+{
+  "format": 1,
+  "cell": "arithmetic/university",
+  "fingerprint": "074c3e230753b09db8648bd79673e6d6d3b998dd4b643400a92ca9af3c2afd19",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"grouped-bar\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"even\", \"higher\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"dot-strip\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"even\", \"higher\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"playback\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"frames\": [\n        {\n          \"label\": \"even-title\",\n          \"view\": {\n            \"kind\": \"bar\",\n            \"fieldsJson\": \"{\\\"dataset\\\":\\\"even\\\"}\"\n          }\n        },\n        {\n          \"label\": \"higher-title\",\n          \"view\": {\n            \"kind\": \"bar\",\n            \"fieldsJson\": \"{\\\"dataset\\\":\\\"higher\\\"}\"\n          }\n        }\n      ],\n      \"intervalMs\": 2500\n    }\n  }\n]\n```",
+      "elapsedMs": 12624
+    },
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"scatter\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"even\", \"higher\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"playback\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"frames\": [\n        {\n          \"label\": \"even-title\",\n          \"view\": {\n            \"kind\": \"line\",\n            \"fieldsJson\": \"{\\\"dataset\\\":\\\"even\\\"}\"\n          }\n        },\n        {\n          \"label\": \"higher-title\",\n          \"view\": {\n            \"kind\": \"line\",\n            \"fieldsJson\": \"{\\\"dataset\\\":\\\"higher\\\"}\"\n          }\n        }\n      ],\n      \"intervalMs\": 2500\n    }\n  }\n]\n```",
+      "elapsedMs": 11768
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "grouped-bar",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "even",
+              "higher"
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "grouped-bar",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "encoding-mismatch",
+            "path": "/fields/datasets/0",
+            "message": "Choose a categorical dataset.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "scatter",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "even",
+              "higher"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "scatter",
+        "kind": "scatter",
+        "revision": "08d0ce9b580af3c39df357d0579f19fd624e599c4ffb6dabe9ddcfcf2f3fbaa7",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "dot-strip",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "even",
+              "higher"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "dot-strip",
+        "kind": "dot-strip",
+        "revision": "1b178adf82772078d02ba1c9f39b3b0d86c063bc4e36f50cee9a52fbb77577db",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "playback",
+          "caption": "caption",
+          "fields": {
+            "frames": [
+              {
+                "label": "even-title",
+                "view": {
+                  "kind": "bar",
+                  "fieldsJson": "{\"dataset\":\"even\"}"
+                }
+              },
+              {
+                "label": "higher-title",
+                "view": {
+                  "kind": "bar",
+                  "fieldsJson": "{\"dataset\":\"higher\"}"
+                }
+              }
+            ],
+            "intervalMs": 2500
+          }
+        },
+        "ok": false,
+        "requestedKind": "playback",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "encoding-mismatch",
+            "path": "/fields/frames/0/view/fieldsJson/dataset",
+            "message": "Choose a categorical dataset.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "playback",
+          "caption": "caption",
+          "fields": {
+            "frames": [
+              {
+                "label": "even-title",
+                "view": {
+                  "kind": "line",
+                  "fieldsJson": "{\"dataset\":\"even\"}"
+                }
+              },
+              {
+                "label": "higher-title",
+                "view": {
+                  "kind": "line",
+                  "fieldsJson": "{\"dataset\":\"higher\"}"
+                }
+              }
+            ],
+            "intervalMs": 2500
+          }
+        },
+        "ok": true,
+        "requestedKind": "playback",
+        "kind": "playback",
+        "revision": "eee23efbe609d51d21e74ad66472397a84563bdf53c37dbf56246029ee8d7aa4",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

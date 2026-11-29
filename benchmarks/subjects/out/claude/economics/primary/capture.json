@@ -1,0 +1,56 @@
+{
+  "signature": "64a221127a18cd2279efb253f890c98b66a1b31c382be84cbabc8e7b74139549",
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 17,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "Two more rides use the tickets for three snacks.",
+            "6"
+          ]
+        ],
+        "clips": [
+          {
+            "item": "Two more rides use the tickets for three snacks.",
+            "at": "figure"
+          }
+        ],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 17,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    },
+    "2": {
+      "390": {
+        "textBoxes": 16,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 20,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

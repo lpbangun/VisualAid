@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "cell": "arithmetic/primary",
+  "fingerprint": "aab2c61cc0250000f2ac7fd4179fd7784ae430918e2140b12280cd9271cd489d",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"part-whole\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"shares\",\n      \"mode\": \"bar\"\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"split-diagram\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"shares\"\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"bar\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"shares\"\n    }\n  }\n]\n```",
+      "elapsedMs": 12702
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "caption",
+          "fields": {
+            "dataset": "shares",
+            "mode": "bar"
+          }
+        },
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "73f0c8b0047bd922d91e0db20aa8e14f75f7babe22e2a7081b5c0aedbc35e960",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "split-diagram",
+          "caption": "caption",
+          "fields": {
+            "dataset": "shares"
+          }
+        },
+        "ok": true,
+        "requestedKind": "split-diagram",
+        "kind": "split-diagram",
+        "revision": "1f1cabfec467bcc1ed93bed34ce3f494cc32a238b43696df6d6a1b390db1d4b6",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "bar",
+          "caption": "caption",
+          "fields": {
+            "dataset": "shares"
+          }
+        },
+        "ok": true,
+        "requestedKind": "bar",
+        "kind": "bar",
+        "revision": "7c6a847237d7749285d8e60f227a77cab26bea5807d6770cff03c1ad119f9959",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

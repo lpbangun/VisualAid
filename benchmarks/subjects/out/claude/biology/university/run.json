@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "cell": "biology/university",
+  "fingerprint": "8d040e45b28030337097f3e41af9072d6b3617e76225f1fcb30f550c5c20a5fe",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"function-plot\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"rates\",\n      \"curves\": [\n        {\n          \"formula\": \"expr\",\n          \"name\": \"rates-title\"\n        }\n      ],\n      \"domain\": [0, 22],\n      \"yDomain\": [0, 12]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"rates\",\n      \"events\": [\n        {\n          \"label\": \"km\",\n          \"row\": 2\n        }\n      ],\n      \"band\": {\n        \"label\": \"limit\",\n        \"from\": 4,\n        \"through\": 6\n      }\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"threshold-bars\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"rates\",\n      \"cutoff\": {\n        \"dataset\": \"rates\",\n        \"row\": 2\n      }\n    }\n  }\n]\n```",
+      "elapsedMs": 15717
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"scatter\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"rates\"]}}]",
+      "elapsedMs": 7549
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "rates",
+            "curves": [
+              {
+                "formula": "expr",
+                "name": "rates-title"
+              }
+            ],
+            "domain": [
+              0,
+              22
+            ],
+            "yDomain": [
+              0,
+              12
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "76cd8951d8646fbea59a334e3e18538dd871ee017661ec8992bdb9a881fda79a",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "rates",
+            "events": [
+              {
+                "label": "km",
+                "row": 2
+              }
+            ],
+            "band": {
+              "label": "limit",
+              "from": 4,
+              "through": 6
+            }
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "cc2cb2253084d2e419e4716d5b38903c347664fdd46ea78290b0fdb84bcef6ef",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "threshold-bars",
+          "caption": "caption",
+          "fields": {
+            "dataset": "rates",
+            "cutoff": {
+              "dataset": "rates",
+              "row": 2
+            }
+          }
+        },
+        "ok": false,
+        "requestedKind": "threshold-bars",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "encoding-mismatch",
+            "path": "/fields/dataset",
+            "message": "Choose a categorical dataset.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "scatter",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "rates"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "scatter",
+        "kind": "scatter",
+        "revision": "fa550a6baff955964a84c409e08733dfff4a7c0edff124fc8ff442bed40eb3ee",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

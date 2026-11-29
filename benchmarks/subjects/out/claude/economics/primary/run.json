@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "cell": "economics/primary",
+  "fingerprint": "6c694b2b4609acca00d5998e7587fc10e37a808907e1f679fcd9c9a346769710",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"bundles\",\n      \"band\": {\n        \"label\": \"trade\",\n        \"from\": 1,\n        \"through\": 2\n      }\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"coordinate-plane\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"bundles\"\n    }\n  }\n]\n```",
+      "elapsedMs": 11008
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "bundles",
+            "band": {
+              "label": "trade",
+              "from": 1,
+              "through": 2
+            }
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "54206de732a27e27f1c872769632cc8a42231eb6bf510e45ed7ccded705ccd53",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "coordinate-plane",
+          "caption": "caption",
+          "fields": {
+            "dataset": "bundles"
+          }
+        },
+        "ok": true,
+        "requestedKind": "coordinate-plane",
+        "kind": "coordinate-plane",
+        "revision": "27c686a4a2e9153be7ea6169e6c52ef5e3eb284900978f062f71ba1c3ab15e95",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

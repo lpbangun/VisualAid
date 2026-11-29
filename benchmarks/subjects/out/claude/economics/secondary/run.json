@@ -1,0 +1,135 @@
+{
+  "format": 1,
+  "cell": "economics/secondary",
+  "fingerprint": "7d629d73b0b4cb4b57fc2a4755921e8092e333b2a40d7d73de885ccfcbc6a589",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"multi-line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"simple\", \"compound\"],\n      \"events\": [\n        { \"label\": \"base\", \"row\": 1, \"series\": 1 },\n        { \"label\": \"split\", \"row\": 2, \"series\": 1 }\n      ]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"playback\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"frames\": [\n        {\n          \"label\": \"base\",\n          \"view\": {\n            \"kind\": \"multi-line\",\n            \"fieldsJson\": \"{\\\"datasets\\\":[\\\"simple\\\",\\\"compound\\\"],\\\"events\\\":[{\\\"label\\\":\\\"base\\\",\\\"row\\\":1,\\\"series\\\":1}]}\"\n          }\n        },\n        {\n          \"label\": \"split\",\n          \"view\": {\n            \"kind\": \"multi-line\",\n            \"fieldsJson\": \"{\\\"datasets\\\":[\\\"simple\\\",\\\"compound\\\"],\\\"events\\\":[{\\\"label\\\":\\\"split\\\",\\\"row\\\":2,\\\"series\\\":1}]}\"\n          }\n        }\n      ],\n      \"intervalMs\": 2500\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"grouped-bar\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"simple\", \"compound\"]\n    }\n  }\n]\n```",
+      "elapsedMs": 15099
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"scatter\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"simple\",\"compound\"]}}]\n```",
+      "elapsedMs": 13502
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "multi-line",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "simple",
+              "compound"
+            ],
+            "events": [
+              {
+                "label": "base",
+                "row": 1,
+                "series": 1
+              },
+              {
+                "label": "split",
+                "row": 2,
+                "series": 1
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "multi-line",
+        "kind": "multi-line",
+        "revision": "0f0e4f9c2c32a3c79d78d3cf42fb3fc237cf631dac46e268cc66b07477bd89b9",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "playback",
+          "caption": "caption",
+          "fields": {
+            "frames": [
+              {
+                "label": "base",
+                "view": {
+                  "kind": "multi-line",
+                  "fieldsJson": "{\"datasets\":[\"simple\",\"compound\"],\"events\":[{\"label\":\"base\",\"row\":1,\"series\":1}]}"
+                }
+              },
+              {
+                "label": "split",
+                "view": {
+                  "kind": "multi-line",
+                  "fieldsJson": "{\"datasets\":[\"simple\",\"compound\"],\"events\":[{\"label\":\"split\",\"row\":2,\"series\":1}]}"
+                }
+              }
+            ],
+            "intervalMs": 2500
+          }
+        },
+        "ok": true,
+        "requestedKind": "playback",
+        "kind": "playback",
+        "revision": "e871da6f5af09c57c65a840d403461df8f96f22b8044bd0578d004fb56cbc708",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "grouped-bar",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "simple",
+              "compound"
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "grouped-bar",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "encoding-mismatch",
+            "path": "/fields/datasets/0",
+            "message": "Choose a categorical dataset.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "scatter",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "simple",
+              "compound"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "scatter",
+        "kind": "scatter",
+        "revision": "39cd95007d61805009999ee20ab903a87ebea6580baadd095c41234d889696ca",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

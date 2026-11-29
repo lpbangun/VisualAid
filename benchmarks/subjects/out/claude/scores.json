@@ -1,0 +1,2842 @@
+{
+  "format": 1,
+  "writer": "claude",
+  "totals": {
+    "cells": 36,
+    "completeCells": 29,
+    "matrixCells": 36,
+    "writerBlockedCells": 7,
+    "attempted": 85,
+    "submissions": 99,
+    "compiledFirstTry": 72,
+    "compiledAfterRepair": 12,
+    "fellBack": 0,
+    "failed": 1,
+    "screenshots": 168,
+    "layoutFlags": 20,
+    "compileRate": 0.9882352941176471
+  },
+  "cells": {
+    "algebra/primary": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "line",
+        "lookup",
+        "parameter-probe"
+      ],
+      "kinds": [
+        "line",
+        "lookup",
+        "parameter-probe"
+      ],
+      "families": [
+        "probe",
+        "quantity",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 22,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 29,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 29,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 52,
+            "minFontPx": 10.13,
+            "belowFontFloor": true,
+            "overlaps": [
+              [
+                "Growing garden: 1",
+                "Growing garden"
+              ],
+              [
+                "Growing garden: 1",
+                "Growing garden"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 52,
+            "minFontPx": 10.13,
+            "belowFontFloor": true,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "algebra/secondary": {
+      "attempted": 2,
+      "submissions": 2,
+      "writerTurns": 1,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "multi-line",
+        "function-plot"
+      ],
+      "kinds": [
+        "multi-line",
+        "function-plot"
+      ],
+      "families": [
+        "quantity",
+        "space"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 23,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 24,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 22,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 24,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "algebra/university": {
+      "attempted": 2,
+      "submissions": 2,
+      "writerTurns": 1,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "function-plot",
+        "scatter"
+      ],
+      "kinds": [
+        "function-plot",
+        "scatter"
+      ],
+      "families": [
+        "quantity",
+        "space"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 17,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 19,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 13,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 15,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "arithmetic/primary": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "part-whole",
+        "split-diagram",
+        "bar"
+      ],
+      "kinds": [
+        "part-whole",
+        "split-diagram",
+        "bar"
+      ],
+      "families": [
+        "quantity",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 19,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 19,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 18,
+            "minFontPx": 11.73,
+            "belowFontFloor": true,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 14,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 17,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "arithmetic/secondary": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "bar",
+        "number-line",
+        "stat"
+      ],
+      "kinds": [
+        "bar",
+        "number-line",
+        "stat"
+      ],
+      "families": [
+        "quantity",
+        "space"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 19,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "After first 20%",
+                "After second 20%"
+              ],
+              [
+                "After second 20%",
+                "After single 40%"
+              ]
+            ],
+            "clips": [
+              {
+                "item": "After second 20%",
+                "at": "foreignObject"
+              },
+              {
+                "item": "After second 20%",
+                "at": "foreignObject"
+              }
+            ],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 12,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 14,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 10,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 10,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "arithmetic/university": {
+      "attempted": 3,
+      "submissions": 5,
+      "writerTurns": 2,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 2,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "scatter",
+        "dot-strip",
+        "playback"
+      ],
+      "kinds": [
+        "scatter",
+        "dot-strip",
+        "playback"
+      ],
+      "families": [
+        "probe",
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 17,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 21,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 10,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 13,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 36,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 41,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "biology/primary": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "staged-scene",
+        "schematic-scene",
+        "flow"
+      ],
+      "kinds": [
+        "staged-scene",
+        "schematic-scene",
+        "flow"
+      ],
+      "families": [
+        "process",
+        "scene"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 25,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "Swollen",
+                "seed"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 25,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "Swollen",
+                "seed"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 27,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 27,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 21,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "biology/secondary": {
+      "attempted": 3,
+      "submissions": 4,
+      "writerTurns": 2,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "annotated-photo",
+        "hotspot-photo",
+        "concept-graph"
+      ],
+      "kinds": [
+        "annotated-photo",
+        "hotspot-photo",
+        "concept-graph"
+      ],
+      "families": [
+        "image",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 16,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 15,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 14,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 22,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 16,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "biology/university": {
+      "attempted": 3,
+      "submissions": 4,
+      "writerTurns": 2,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "function-plot",
+        "line",
+        "scatter"
+      ],
+      "kinds": [
+        "function-plot",
+        "line",
+        "scatter"
+      ],
+      "families": [
+        "quantity",
+        "space"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 15,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 21,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 20,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "The rate tends to 12 µmol/min.",
+                "15"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 22,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 13,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 17,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "chemistry/primary": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "staged-scene",
+        "schematic-scene",
+        "concept-graph"
+      ],
+      "kinds": [
+        "staged-scene",
+        "schematic-scene",
+        "concept-graph"
+      ],
+      "families": [
+        "process",
+        "scene",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 22,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "Solid",
+                "grains"
+              ],
+              [
+                "Salt",
+                "solution"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 22,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "Solid",
+                "grains"
+              ],
+              [
+                "Salt",
+                "solution"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 23,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 21,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 22,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 15,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "chemistry/secondary": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "grouped-bar",
+        "slope",
+        "comparison-matrix"
+      ],
+      "kinds": [
+        "grouped-bar",
+        "slope",
+        "comparison-matrix"
+      ],
+      "families": [
+        "quantity",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 20,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 20,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 23,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 21,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 16,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 16,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "chemistry/university": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "function-plot",
+        "line",
+        "playback"
+      ],
+      "kinds": [
+        "function-plot",
+        "line",
+        "playback"
+      ],
+      "families": [
+        "probe",
+        "quantity",
+        "space"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 19,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 19,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "The log₂ ratio falls by 1 every 2 min.",
+                "3"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 36,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "Every 2 min halves the concentration, but the absolute loss shrinks.",
+                "8"
+              ],
+              [
+                "The log₂ ratio falls by 1 every 2 min.",
+                "3"
+              ]
+            ],
+            "clips": [
+              {
+                "item": "Every 2 min halves the concentration, but the absolute loss shrinks.",
+                "at": "figure"
+              }
+            ],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 37,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "computer-science/primary": {
+      "attempted": 3,
+      "submissions": 5,
+      "writerTurns": 2,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 2,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "line",
+        "value-table",
+        "lookup"
+      ],
+      "kinds": [
+        "line",
+        "value-table",
+        "lookup"
+      ],
+      "families": [
+        "quantity",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 21,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "Only positions 5, 6, and 7 remain.",
+                "15"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 25,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 20,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 20,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 35,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 35,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "computer-science/secondary": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "staged-scene",
+        "flow",
+        "concept-graph"
+      ],
+      "kinds": [
+        "staged-scene",
+        "flow",
+        "concept-graph"
+      ],
+      "families": [
+        "process",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 24,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 24,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 26,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 14,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "computer-science/university": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "grouped-bar",
+        "concept-graph",
+        "slope"
+      ],
+      "kinds": [
+        "grouped-bar",
+        "concept-graph",
+        "slope"
+      ],
+      "families": [
+        "quantity",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 29,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 31,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 39,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 23,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 33,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 33,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "earth-science/primary": {
+      "attempted": 3,
+      "submissions": 5,
+      "writerTurns": 3,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "plan-map",
+        "staged-scene",
+        "block-diagram"
+      ],
+      "kinds": [
+        "plan-map",
+        "staged-scene",
+        "block-diagram"
+      ],
+      "families": [
+        "process",
+        "scene",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 17,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 17,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 27,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 27,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 36,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 24,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "earth-science/secondary": {
+      "attempted": 3,
+      "submissions": 4,
+      "writerTurns": 2,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "line",
+        "coordinate-plane",
+        "scatter"
+      ],
+      "kinds": [
+        "line",
+        "coordinate-plane",
+        "scatter"
+      ],
+      "families": [
+        "quantity",
+        "space"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 19,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "Early gradient = 10/20 = 1/2.",
+                "140"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 20,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "Early gradient = 10/20 = 1/2.",
+                "140"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 17,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 20,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 13,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 15,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "earth-science/university": {
+      "attempted": 2,
+      "submissions": 2,
+      "writerTurns": 1,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "cross-section",
+        "concept-graph"
+      ],
+      "kinds": [
+        "cross-section",
+        "concept-graph"
+      ],
+      "families": [
+        "scene",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 17,
+            "minFontPx": 10.41,
+            "belowFontFloor": true,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 14,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 30,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 22,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "economics/primary": {
+      "attempted": 2,
+      "submissions": 2,
+      "writerTurns": 1,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "line",
+        "coordinate-plane"
+      ],
+      "kinds": [
+        "line",
+        "coordinate-plane"
+      ],
+      "families": [
+        "quantity",
+        "space"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 17,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "Two more rides use the tickets for three snacks.",
+                "6"
+              ]
+            ],
+            "clips": [
+              {
+                "item": "Two more rides use the tickets for three snacks.",
+                "at": "figure"
+              }
+            ],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 17,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 16,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 20,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "economics/secondary": {
+      "attempted": 3,
+      "submissions": 4,
+      "writerTurns": 2,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "multi-line",
+        "playback",
+        "scatter"
+      ],
+      "kinds": [
+        "multi-line",
+        "playback",
+        "scatter"
+      ],
+      "families": [
+        "probe",
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 21,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 23,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 43,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 46,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 14,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "economics/university": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "function-plot",
+        "grouped-bar",
+        "multi-line"
+      ],
+      "kinds": [
+        "function-plot",
+        "grouped-bar",
+        "multi-line"
+      ],
+      "families": [
+        "quantity",
+        "space"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 23,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 31,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 26,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 26,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "geometry/primary": {
+      "attempted": 2,
+      "submissions": 3,
+      "writerTurns": 2,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "side-by-side",
+        "bar"
+      ],
+      "kinds": [
+        "side-by-side",
+        "bar"
+      ],
+      "families": [
+        "quantity",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 23,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 23,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 12,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 13,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "geometry/secondary": {
+      "attempted": 3,
+      "submissions": 4,
+      "writerTurns": 2,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "relation-list",
+        "schematic-scene",
+        "concept-graph"
+      ],
+      "kinds": [
+        "relation-list",
+        "schematic-scene",
+        "concept-graph"
+      ],
+      "families": [
+        "scene",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 22,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 22,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 41,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 41,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 36,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 28,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "geometry/university": {
+      "attempted": 3,
+      "submissions": 5,
+      "writerTurns": 3,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "schematic-scene",
+        "concept-graph",
+        "relation-list"
+      ],
+      "kinds": [
+        "schematic-scene",
+        "concept-graph",
+        "relation-list"
+      ],
+      "families": [
+        "scene",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 36,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 36,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 30,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 23,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 22,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "history-civics/primary": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "flow",
+        "staged-scene",
+        "concept-graph"
+      ],
+      "kinds": [
+        "flow",
+        "staged-scene",
+        "concept-graph"
+      ],
+      "families": [
+        "process",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 24,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 22,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 28,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 28,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 34,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 19,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "history-civics/secondary": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 1,
+      "requestedKinds": [
+        "block-diagram",
+        "staged-scene"
+      ],
+      "kinds": [
+        "block-diagram",
+        "staged-scene"
+      ],
+      "families": [
+        "process",
+        "structure"
+      ],
+      "writerIssue": {
+        "code": "writer-rate-limited",
+        "message": "Claude subscription usage limit reached (HTTP 429)."
+      },
+      "layout": {
+        "2": {
+          "390": {
+            "textBoxes": 40,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 30,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 30,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 28,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "history-civics/university": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "flow",
+        "staged-scene",
+        "concept-graph"
+      ],
+      "kinds": [
+        "flow",
+        "staged-scene",
+        "concept-graph"
+      ],
+      "families": [
+        "process",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 14,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 22,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "Tennessee",
+                "ratifies"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 21,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "Tennessee",
+                "ratifies"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 23,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 16,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "language-literature/primary": {
+      "attempted": 0,
+      "submissions": 0,
+      "writerTurns": 0,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [],
+      "kinds": [],
+      "families": [],
+      "writerIssue": {
+        "code": "writer-rate-limited",
+        "message": "Claude subscription usage limit reached (HTTP 429)."
+      },
+      "layout": {},
+      "browserDiagnostics": []
+    },
+    "language-literature/secondary": {
+      "attempted": 0,
+      "submissions": 0,
+      "writerTurns": 0,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [],
+      "kinds": [],
+      "families": [],
+      "writerIssue": {
+        "code": "writer-rate-limited",
+        "message": "Claude subscription usage limit reached (HTTP 429)."
+      },
+      "layout": {},
+      "browserDiagnostics": []
+    },
+    "language-literature/university": {
+      "attempted": 0,
+      "submissions": 0,
+      "writerTurns": 0,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [],
+      "kinds": [],
+      "families": [],
+      "writerIssue": {
+        "code": "writer-rate-limited",
+        "message": "Claude subscription usage limit reached (HTTP 429)."
+      },
+      "layout": {},
+      "browserDiagnostics": []
+    },
+    "physics/primary": {
+      "attempted": 0,
+      "submissions": 0,
+      "writerTurns": 0,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [],
+      "kinds": [],
+      "families": [],
+      "writerIssue": {
+        "code": "writer-rate-limited",
+        "message": "Claude subscription usage limit reached (HTTP 429)."
+      },
+      "layout": {},
+      "browserDiagnostics": []
+    },
+    "physics/secondary": {
+      "attempted": 0,
+      "submissions": 0,
+      "writerTurns": 0,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [],
+      "kinds": [],
+      "families": [],
+      "writerIssue": {
+        "code": "writer-rate-limited",
+        "message": "Claude subscription usage limit reached (HTTP 429)."
+      },
+      "layout": {},
+      "browserDiagnostics": []
+    },
+    "physics/university": {
+      "attempted": 0,
+      "submissions": 0,
+      "writerTurns": 0,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [],
+      "kinds": [],
+      "families": [],
+      "writerIssue": {
+        "code": "writer-rate-limited",
+        "message": "Claude subscription usage limit reached (HTTP 429)."
+      },
+      "layout": {},
+      "browserDiagnostics": []
+    },
+    "statistics/primary": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "part-whole",
+        "split-diagram",
+        "bar"
+      ],
+      "kinds": [
+        "part-whole",
+        "split-diagram",
+        "bar"
+      ],
+      "families": [
+        "quantity",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 17,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 19,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 17,
+            "minFontPx": 11.73,
+            "belowFontFloor": true,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 17,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 13,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 15,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "statistics/secondary": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "box",
+        "dot-strip",
+        "predict-reveal"
+      ],
+      "kinds": [
+        "box",
+        "dot-strip",
+        "predict-reveal"
+      ],
+      "families": [
+        "probe",
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 14,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 15,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 10,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 13,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 12,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 11,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "statistics/university": {
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "requestedKinds": [
+        "part-whole",
+        "split-diagram",
+        "bar"
+      ],
+      "kinds": [
+        "part-whole",
+        "split-diagram",
+        "bar"
+      ],
+      "families": [
+        "quantity",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 13,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 14,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 14,
+            "minFontPx": 11.73,
+            "belowFontFloor": true,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 14,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 16,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    }
+  },
+  "familyCoverage": {
+    "algebra": [
+      "probe",
+      "quantity",
+      "space",
+      "structure"
+    ],
+    "arithmetic": [
+      "probe",
+      "quantity",
+      "space",
+      "structure"
+    ],
+    "biology": [
+      "image",
+      "process",
+      "quantity",
+      "scene",
+      "space",
+      "structure"
+    ],
+    "chemistry": [
+      "probe",
+      "process",
+      "quantity",
+      "scene",
+      "space",
+      "structure"
+    ],
+    "computer-science": [
+      "process",
+      "quantity",
+      "structure"
+    ],
+    "earth-science": [
+      "process",
+      "quantity",
+      "scene",
+      "space",
+      "structure"
+    ],
+    "economics": [
+      "probe",
+      "quantity",
+      "space"
+    ],
+    "geometry": [
+      "quantity",
+      "scene",
+      "structure"
+    ],
+    "history-civics": [
+      "process",
+      "structure"
+    ],
+    "language-literature": [],
+    "physics": [],
+    "statistics": [
+      "probe",
+      "quantity",
+      "structure"
+    ]
+  },
+  "unusedKinds": [
+    "stacked-bar",
+    "area",
+    "histogram",
+    "heatmap",
+    "threshold-bars",
+    "banded-bars",
+    "pipeline",
+    "cycle",
+    "timeline",
+    "sequence-strip",
+    "state-machine",
+    "exchange",
+    "routing",
+    "ordered-list",
+    "tree",
+    "layer-stack",
+    "set-diagram",
+    "cell-grid",
+    "source-photo",
+    "sourced-photo",
+    "generated-illustration",
+    "annotated-illustration",
+    "before-after",
+    "image-pair",
+    "image-grid",
+    "image-sequence",
+    "annotated-text",
+    "token-strip",
+    "equation-breakdown",
+    "worked-solution",
+    "code-trace",
+    "analogy-map",
+    "definition-card",
+    "exploded-view",
+    "network-schematic",
+    "model-3d",
+    "system-3d",
+    "geometry-figure",
+    "parametric-curve",
+    "vector-diagram",
+    "vector-field",
+    "embedding-plot",
+    "contour",
+    "surface-3d",
+    "scatter-3d",
+    "sampler",
+    "view-toggle",
+    "live-input",
+    "small-multiples"
+  ]
+}

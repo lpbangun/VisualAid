@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "cell": "earth-science/university",
+  "fingerprint": "5a89b75ee3df6cf00284556f5d99e166994284b57e35e334cc236a3d1bc29290",
+  "turns": [
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"cross-section\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"mantle\",\"texture\":\"rock\"},{\"entity\":\"core\",\"texture\":\"dots\"}],\"relations\":[\"mc\"],\"notes\":[\"core-detail\",\"sc-fact\",\"pc-fact\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"sc\",\"pc\",\"mc\"],\"entities\":[\"s\",\"p\",\"core\",\"mantle\"]}}]",
+      "elapsedMs": 14205
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "cross-section",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "mantle",
+                "texture": "rock"
+              },
+              {
+                "entity": "core",
+                "texture": "dots"
+              }
+            ],
+            "relations": [
+              "mc"
+            ],
+            "notes": [
+              "core-detail",
+              "sc-fact",
+              "pc-fact"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "cross-section",
+        "kind": "cross-section",
+        "revision": "1088df68b943cf66f99970317f01c09a3dd9cfdccd7aeff48f0848d8cd9f9142",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "sc",
+              "pc",
+              "mc"
+            ],
+            "entities": [
+              "s",
+              "p",
+              "core",
+              "mantle"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "d3566c35e7bc351185eb00fa379361ee1c19e126f0edebed5d29e2e937ff4fef",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "cell": "algebra/university",
+  "fingerprint": "ac8c959aafc7ae5e1a2ff4232c3e78d5feaf49f35421638b11cb33d02e65488b",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"function-plot\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"curve\",\n      \"curves\": [\n        {\n          \"formula\": \"formula\",\n          \"name\": \"curve-title\"\n        }\n      ],\n      \"domain\": [-2, 2]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"scatter\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"secants\"]\n    }\n  }\n]\n```",
+      "elapsedMs": 11123
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "curve",
+            "curves": [
+              {
+                "formula": "formula",
+                "name": "curve-title"
+              }
+            ],
+            "domain": [
+              -2,
+              2
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "dc4cddab8cf98e79c44e13ce7776e76beda0ee5767c49814f22aa648898be9d9",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "scatter",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "secants"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "scatter",
+        "kind": "scatter",
+        "revision": "7b96e70a35ad8b7400b8a40bc3fd0a470e043c6efb18004852d24e3e154f396d",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

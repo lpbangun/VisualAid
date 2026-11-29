@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "cell": "statistics/university",
+  "fingerprint": "95d85514ee8ea29683f01e20ef2a73e4b0591daed353714f89e2c4583764e752",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"part-whole\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"flags\",\n      \"mode\": \"bar\"\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"split-diagram\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"flags\"\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"bar\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"all\"\n    }\n  }\n]\n```",
+      "elapsedMs": 15409
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "caption",
+          "fields": {
+            "dataset": "flags",
+            "mode": "bar"
+          }
+        },
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "a8830614414ceb6a984386d1171381e3c92f33390d85ca0f2bdd3ad0cbb5a358",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "split-diagram",
+          "caption": "caption",
+          "fields": {
+            "dataset": "flags"
+          }
+        },
+        "ok": true,
+        "requestedKind": "split-diagram",
+        "kind": "split-diagram",
+        "revision": "d5b1d4e359cac6d200f8600cfd3387422421ab877ca487e7b4298c302fa13d7e",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "bar",
+          "caption": "caption",
+          "fields": {
+            "dataset": "all"
+          }
+        },
+        "ok": true,
+        "requestedKind": "bar",
+        "kind": "bar",
+        "revision": "3d65ae4c781e3bb3e55e617ad8dcd69b23f9753c74a379d715f194efeaff426c",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

@@ -1,0 +1,65 @@
+import { identifier, items, list, object, paragraph } from '../../contracts.mjs';
+import { badge, bindNotes, bindParts, bindRelations, choice, composition, key, line, LIMIT, notesField, path, relationAlt, relationsField, sceneExample, sceneStyles, shapeGroup, svg } from '../../lib/scene/core.mjs';
+import { checkStack, stackFallback } from '../../lib/scene/stack.mjs';
+
+export const id = 'exploded-view';
+// An axial assembly, drawn in oblique projection. Profiles are selections, not free geometry.
+const part = object({ entity: identifier, profile: choice('disc', 'ring', 'shaft', 'block', 'plate', 'cup', 'lens'), span: choice('small', 'medium', 'wide') }, ['entity']);
+export const schema = object({ parts: list(part, 2, LIMIT), relations: relationsField, notes: notesField }, ['parts']);
+
+export function compile({ parts, relations = [], notes }, ctx) {
+  const pieces = bindParts(parts, ctx).map(p => ({ ...p, profile: p.profile ?? 'block', span: p.span ?? 'medium' }));
+  const links = bindRelations(relations, pieces, ctx);
+  checkStack(links, pieces);
+  const boundNotes = bindNotes(ctx, notes);
+  return { spec: { pieces, links, notes: boundNotes }, alt: [paragraph(orientation), items(pieces.map(p => `${p.label} (${p.span} ${p.profile} silhouette): ${p.description}`)), ...relationAlt(links), ...boundNotes.map(paragraph)], diagnostics: [] };
+}
+
+const orientation = 'Assembly axis, top to bottom. Gaps are exaggerated; parts are not to scale.';
+const ellipse = (x, y, rx, ry, cls) => `<ellipse class="${cls}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+function silhouette(profile, rx) {
+  if (profile === 'shaft') rx = Math.round(rx * .29);
+  const ry = Math.max(5, Math.round(rx * .24));
+  const h = { disc: 8, ring: 5, shaft: 31, block: 17, plate: 5, cup: 24, lens: 9 }[profile];
+  if (profile === 'block' || profile === 'plate') {
+    const left = -rx, mid = rx - 21, skew = 12;
+    return path(`M ${left} 0 H ${mid} V ${h} H ${left} Z`, 'scene-face') + path(`M ${mid} 0 l 21 -${skew} v ${h} l -21 ${skew} Z`, 'scene-shade') + path(`M ${left} 0 l 21 -${skew} H ${rx} L ${mid} 0 Z`, 'scene-paper');
+  }
+  const wall = path(`M ${-rx} 0 v ${h} a ${rx} ${ry} 0 0 0 ${rx * 2} 0 V 0 Z`, 'scene-face');
+  const upper = ellipse(0, 0, rx, ry, profile === 'lens' ? 'scene-face' : 'scene-paper');
+  if (profile === 'ring' || profile === 'cup') {
+    const hole = rx - (profile === 'ring' ? 9 : 6), innerY = ry - 2;
+    return wall + upper + ellipse(0, 0, hole, innerY, profile === 'ring' ? 'scene-paper' : 'scene-shade') + path(`M ${-hole + 3} ${Math.floor(innerY / 2)} Q 0 ${-innerY - 1} ${hole - 3} ${Math.floor(innerY / 2)}`, 'scene-leader');
+  }
+  if (profile === 'lens') return wall + upper + path(`M ${-Math.round(rx * .7)} 0 Q 0 ${-ry - 4} ${Math.round(rx * .7)} 0`, 'scene-leader');
+  return wall + upper;
+}
+
+export function render({ pieces, notes }) {
+  const x = 135, start = 31, spacing = 56, height = start + pieces.length * spacing;
+  const axis = line(x, 7, x, height - 8, 'scene-guide') + path(`M ${x - 5} ${height - 16} l 5 8 5 -8`, 'scene-leader');
+  const marks = pieces.map((p, i) => {
+    const y = start + i * spacing, rx = { small: 43, medium: 55, wide: 68 }[p.span];
+    const edge = x + (p.profile === 'shaft' ? Math.round(rx * .29) : rx);
+    return shapeGroup(i, p, `<g transform="translate(${x} ${y})">${silhouette(p.profile, rx)}</g>`) + line(edge + 4, y + 2, 256, y + 2) + badge(i, 271, y + 2);
+  }).join('');
+  return composition(svg(300, height, axis + marks), key(pieces, { label: 'Parts along the assembly axis' }), [orientation, ...notes]);
+}
+
+export const fallback = stackFallback;
+export const styles = sceneStyles(id, `[data-va-kind="${id}"] .scene-svg { max-inline-size: 17rem; }`, { side: true });
+
+function assembly(level, caption, prompt, records, joining) {
+  const links = records.slice(1).map(([to], i) => [`fit-${i}`, 'linked', records[i][0], to, joining[i]]);
+  return sceneExample(id, level, { caption, prompt, parts: records.map(r => r.slice(0, 3)), links,
+    fields: { parts: records.map(([entity, , , profile, span]) => ({ entity, profile, span })), relations: links.map(r => r[0]) } });
+}
+
+export const examples = [
+  assembly('introductory', 'A plant pot that can drain', 'For a school horticulture notebook, show which pieces the water passes through and how the pot sits over the saucer.', [
+    ['pot', 'Nursery pot', 'The pot holds the plant. The floor has a drainage opening.', 'cup', 'medium'], ['screen', 'Drain screen', 'The round screen catches loose growing medium while letting water pass.', 'disc', 'small'], ['saucer', 'Saucer', 'The saucer catches water below the pot.', 'cup', 'wide'],
+  ], ['In the assembled pot the screen seats under the drainage opening.', 'The saucer sits below the screen.']),
+  assembly('advanced', 'How a two-element lens seats in its barrel', 'For a university optical fabrication notebook, trace the parts along the optical axis and locate the spacer that fixes the lens separation.', [
+    ['retainer', 'Threaded retaining ring', 'The ring screws into the barrel and retains the stack.', 'ring', 'medium'], ['front', 'Front lens', 'The front lens seats against the spacer.', 'lens', 'medium'], ['spacer', 'Precision spacer', 'The spacer fixes the separation of the lens elements.', 'ring', 'medium'], ['rear', 'Rear lens', 'The rear lens seats on the lower support.', 'lens', 'medium'], ['washer', 'Spring washer', 'The spring washer supports the stack against the barrel shoulder.', 'ring', 'medium'], ['barrel', 'Lens barrel', 'The barrel holds the stack on the optical axis.', 'cup', 'wide'],
+  ], ['The retaining ring bears on the front element’s rim.', 'The front lens contacts the upper edge of the spacer.', 'The rear lens seats against the lower edge of the spacer.', 'The rear lens rests on the spring washer.', 'The washer sits on the barrel shoulder.']),
+];

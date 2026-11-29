@@ -1,0 +1,87 @@
+import { identifier, items, list, object, paragraph } from '../../contracts.mjs';
+import { escape } from '../../drawing.mjs';
+import { badge, bindNotes, bindParts, bindRelations, box, choice, composition, geometry, key, line, LIMIT, n, notesField, path, relationAlt, relationsFallback, relationsField, sceneExample, sceneStyles, shapeGroup, svg } from '../../lib/scene/core.mjs';
+
+export const id = 'schematic-scene';
+// Boxes are scene coordinates, not measurements. Omit all boxes for a simple keyed arrangement.
+const partSchema = object({ entity: identifier, box: box(24, 24), shape: choice('rect', 'ellipse') }, ['entity']);
+export const schema = object({ parts: list(partSchema, 1, LIMIT), relations: relationsField, notes: notesField }, ['parts']);
+
+const right = a => a.x + a.width;
+const bottom = a => a.y + a.height;
+const separate = (a, b) => right(a) < b.x || right(b) < a.x || bottom(a) < b.y || bottom(b) < a.y;
+const inside = (a, b) => a.x >= b.x && a.y >= b.y && right(a) <= right(b) && bottom(a) <= bottom(b) && (a.width < b.width || a.height < b.height);
+function defaultBox(i, count) {
+  const columns = Math.min(count, count > 8 ? 3 : 2), w = 24 / columns, h = count === 1 ? 12 : 5;
+  return { x: (i % columns) * w + 1, y: Math.floor(i / columns) * 6 + 1, width: w - 2, height: h - 1 };
+}
+
+export function compile({ parts, relations = [], notes }, ctx) {
+  const placed = bindParts(parts, ctx).map((p, i) => {
+    const at = `/fields/parts/${i}/box`;
+    geometry(!!p.box === !!parts[0].box, at, 'Place all parts or let the renderer place all of them.', 'Provide a box for every part, or omit every box.');
+    const b = p.box ?? defaultBox(i, parts.length);
+    geometry(right(b) <= 24 && bottom(b) <= 24, at, 'The box leaves the scene grid.', 'Keep the right and lower edges within 24 units.');
+    return { ...p, box: b, shape: p.shape ?? 'rect' };
+  });
+  const links = bindRelations(relations, placed, ctx).map((r, i) => {
+    const a = r.a.box, b = r.b.box;
+    const valid = r.kind === 'inside' ? r.b.shape === 'rect' && inside(a, b) : r.kind === 'above' ? bottom(a) <= b.y : separate(a, b);
+    geometry(valid, `/fields/relations/${i}`, 'The drawn arrangement contradicts or obscures the bound relationship.', 'Use complete placement boxes. Fit inner parts within a rectangle; leave a gap for separated parts or connectors.');
+    return { id: r.id, kind: r.kind, from: r.from, to: r.to, text: r.text, fromEntity: r.fromEntity, toEntity: r.toEntity };
+  });
+  const boundNotes = bindNotes(ctx, notes);
+  return { spec: { parts: placed, links, notes: boundNotes }, alt: [items(placed.map(p => `${p.label}: ${p.description}`)), ...relationAlt(links), ...boundNotes.map(paragraph)], diagnostics: [] };
+}
+
+const STEP = 13, PAD = 12;
+const center = b => [(b.x + b.width / 2) * STEP + PAD, (b.y + b.height / 2) * STEP + PAD];
+function terminal(a, b) {
+  const [x, y] = center(a.box), [otherX, otherY] = center(b.box);
+  const dx = otherX - x, dy = otherY - y, rx = a.box.width * STEP / 2, ry = a.box.height * STEP / 2;
+  const t = 1 / (a.shape === 'ellipse' ? Math.hypot(dx / rx, dy / ry) : Math.max(Math.abs(dx / rx), Math.abs(dy / ry)));
+  return [x + dx * t, y + dy * t];
+}
+
+export function render(spec) {
+  const { parts, links, notes } = spec, byId = new Map(parts.map(p => [p.id, p]));
+  const height = PAD * 2 + STEP * Math.max(...parts.map(p => bottom(p.box)));
+  // Larger enclosures are painted first; keyed labels sit on a free part of their upper edge.
+  const nested = parts.map((p, i) => ({ p, i })).sort((a, b) => b.p.box.width * b.p.box.height - a.p.box.width * a.p.box.height);
+  const marks = nested.map(({ p, i }) => {
+    const { x, y, width, height } = p.box, [cx, cy] = center(p.box);
+    const enclosure = links.some(r => r.kind === 'inside' && r.to === p.id);
+    const body = p.shape === 'ellipse' ? `<ellipse class="scene-face" cx="${cx}" cy="${cy}" rx="${width * STEP / 2}" ry="${height * STEP / 2}"/>` :
+      `<rect class="${enclosure ? 'scene-paper' : 'scene-face'}" x="${PAD + x * STEP}" y="${PAD + y * STEP}" width="${width * STEP}" height="${height * STEP}" rx="${enclosure ? 1 : 4}"/>`;
+    return shapeGroup(i, p, body);
+  }).join('');
+  const connections = links.filter(r => r.kind === 'linked' || r.kind === 'flow').map(r => {
+    const a = byId.get(r.from), b = byId.get(r.to), [sx, sy] = terminal(a, b), [ex, ey] = terminal(b, a);
+    const angle = Math.atan2(ey - sy, ex - sx) * 180 / Math.PI;
+    return `<g><title>${escape(r.text)}</title>${line(sx, sy, ex, ey, 'scene-edge')}${r.kind === 'flow' ? `<g transform="translate(${n(ex)} ${n(ey)}) rotate(${n(angle)})">${path('M -8 -4 L 0 0 -8 4')}</g>` : ''}</g>`;
+  }).join('');
+  const badges = parts.map((p, i) => {
+    const enclosure = links.some(r => r.kind === 'inside' && r.to === p.id);
+    const [x, y] = center(p.box);
+    return enclosure ? badge(i, PAD + p.box.x * STEP + 14, PAD + p.box.y * STEP) : badge(i, x, y);
+  }).join('');
+  return composition(svg(336, height, marks + connections + badges), key(parts), notes);
+}
+
+export const fallback = relationsFallback;
+export const styles = sceneStyles(id, `[data-va-kind="${id}"] .scene-svg { max-inline-size: 29rem; }`);
+
+export const examples = [
+  sceneExample(id, 'introductory', {
+    caption: 'Where a beaver pond backs up', prompt: 'For a middle-school geography notebook, show how the dam holds a pond and where the downstream channel starts.',
+    parts: [['pond', 'Pond', 'Water pools on the upstream side of the dam.'], ['dam', 'Dam', 'The dam slows the stream and holds water back.'], ['channel', 'Downstream channel', 'Water that passes the dam flows into this channel.']],
+    links: [['pond-dam', 'linked', 'pond', 'dam', 'The dam holds the pond on its upstream side.'], ['dam-channel', 'flow', 'dam', 'channel', 'Water that passes the dam goes down the channel.']],
+    fields: { parts: [{ entity: 'pond', box: { x: 1, y: 1, width: 9, height: 7 }, shape: 'ellipse' }, { entity: 'dam', box: { x: 12, y: 1, width: 2, height: 7 } }, { entity: 'channel', box: { x: 17, y: 3, width: 6, height: 3 } }], relations: ['pond-dam', 'dam-channel'] },
+  }),
+  sceneExample(id, 'advanced', {
+    caption: 'A refracting telescope and its guide scope', prompt: 'For an undergraduate observing lab, distinguish the main optical path inside the tube from the separate guiding instrument.',
+    parts: [['tube', 'Main tube', 'The tube holds the objective and the focuser on a common axis.'], ['objective', 'Objective', 'The objective bends incoming light toward the focus.'], ['focuser', 'Focuser', 'The focuser positions the camera at the image plane.'], ['camera', 'Science camera', 'The camera records the focused image.'], ['guide', 'Guide scope', 'A separate small telescope tracks a guide star.']],
+    links: [['objective-in', 'inside', 'objective', 'tube', 'The objective sits at the entrance of the main tube.'], ['focuser-in', 'inside', 'focuser', 'tube', 'The focuser sits at the rear of the main tube.'], ['focus-light', 'flow', 'objective', 'focuser', 'Light travels from objective to focuser.'], ['record-light', 'flow', 'focuser', 'camera', 'The camera receives light from the focuser.'], ['guide-above', 'above', 'guide', 'tube', 'The guide scope is mounted above the main tube.']],
+    fields: { parts: [{ entity: 'tube', box: { x: 1, y: 6, width: 17, height: 8 } }, { entity: 'objective', shape: 'ellipse', box: { x: 3, y: 7, width: 2, height: 6 } }, { entity: 'focuser', box: { x: 13, y: 8, width: 4, height: 4 } }, { entity: 'camera', box: { x: 20, y: 7, width: 4, height: 6 } }, { entity: 'guide', box: { x: 6, y: 1, width: 8, height: 3 } }], relations: ['objective-in', 'focuser-in', 'focus-light', 'record-light', 'guide-above'] },
+  }),
+];

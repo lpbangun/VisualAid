@@ -2,10 +2,13 @@ import { identifier, items, list, object, paragraph } from '../../contracts.mjs'
 import { escape } from '../../drawing.mjs';
 import { bindNotes, bindParts, bindRelations, choice, line, LIMIT, notesField, notesHtml, path, relationAlt, relationsField, sceneExample, sceneStyles, shapeGroup, svg } from '../../lib/scene/core.mjs';
 import { checkStack, stackFallback } from '../../lib/scene/stack.mjs';
+import { axialModel } from '../../lib/scene/models.mjs';
+import { objectStyles, renderObject } from '../../lib/scene/object-figure.mjs';
+export { mount } from '../../lib/scene/object-mount.mjs';
 
 export const id = 'exploded-view';
 // An axial assembly, drawn in oblique projection. Profiles are selections, not free geometry.
-const part = object({ entity: identifier, profile: choice('disc', 'ring', 'shaft', 'block', 'plate', 'cup', 'lens'), span: choice('small', 'medium', 'wide') }, ['entity']);
+const part = object({ entity: identifier, profile: choice('disc', 'ring', 'shaft', 'block', 'plate', 'cup', 'lens', 'drain-pot', 'screen', 'saucer'), span: choice('small', 'medium', 'wide') }, ['entity']);
 export const schema = object({ parts: list(part, 2, LIMIT), relations: relationsField, notes: notesField }, ['parts']);
 
 export function compile({ parts, relations = [], notes }, ctx) {
@@ -13,12 +16,13 @@ export function compile({ parts, relations = [], notes }, ctx) {
   const links = bindRelations(relations, pieces, ctx);
   checkStack(links, pieces);
   const boundNotes = bindNotes(ctx, notes);
-  return { spec: { pieces, links, notes: boundNotes }, alt: [paragraph(orientation), items(pieces.map(p => `${p.label} (${p.span} ${p.profile} silhouette): ${p.description}`)), ...relationAlt(links), ...boundNotes.map(paragraph)], diagnostics: [] };
+  return { spec: { pieces, ...axialModel(pieces), assemblyLinks: links, notes: boundNotes }, alt: [paragraph(orientation), items(pieces.map(p => `${p.label} (${p.span} ${p.profile} silhouette): ${p.description}`)), ...relationAlt(links), ...boundNotes.map(paragraph)], diagnostics: [] };
 }
 
 const orientation = 'Assembly axis, top to bottom. Gaps are exaggerated; parts are not to scale.';
 const ellipse = (x, y, rx, ry, cls) => `<ellipse class="${cls}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
 function silhouette(profile, rx) {
+  profile = ({'drain-pot':'cup', screen:'disc', saucer:'ring'})[profile] ?? profile;
   if (profile === 'shaft') rx = Math.round(rx * .29);
   const ry = Math.max(5, Math.round(rx * .24));
   const h = { disc: 8, ring: 5, shaft: 31, block: 17, plate: 5, cup: 24, lens: 9 }[profile];
@@ -36,7 +40,8 @@ function silhouette(profile, rx) {
   return wall + upper;
 }
 
-export function render({ pieces, notes }) {
+export function render(spec, ctx) {
+  const {pieces,notes}=spec;
   const x = 120, y = 49;
   const rows = pieces.map((p, i) => {
     const rx = { small: 39, medium: 57, wide: 75 }[p.span];
@@ -45,11 +50,11 @@ export function render({ pieces, notes }) {
       line(edge, y, 234, y) + `<circle class="ev-terminal" cx="234" cy="${y}" r="2.5"/>`;
     return `<li><div class="ev-drawing">${svg(480, 196, `<g transform="scale(2)">${drawing}</g>`)}</div><div class="ev-copy"><bdi>${escape(p.label)}</bdi><span><bdi>${escape(p.description)}</bdi></span></div></li>`;
   }).join('');
-  return `<div class="ev-sheet"><div class="ev-head"><span>Axial projection</span><span>Assembly order</span></div><ol class="ev-grid" aria-label="Assembly order">${rows}</ol></div>${notesHtml([orientation, ...notes])}`;
+  return `${renderObject(spec,ctx)}<div class="ev-sheet"><div class="ev-head"><span>Axial projection</span><span>Assembly order</span></div><ol class="ev-grid" aria-label="Assembly order">${rows}</ol></div>${notesHtml([orientation, ...notes])}`;
 }
 
-export const fallback = stackFallback;
-export const styles = sceneStyles(id, `
+export const fallback = (fields, spec) => stackFallback(fields, { links: spec.assemblyLinks });
+export const styles = objectStyles(id) + sceneStyles(id, `
 [data-va-kind="${id}"] .ev-sheet { max-inline-size: 960px; margin-inline: auto; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; padding: 12px; }
 [data-va-kind="${id}"] :is(.ev-grid > li,.ev-head) { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
 [data-va-kind="${id}"] .ev-head { color: var(--va-hue-ink); font: 500 12px/1.3 'JetBrains Mono', monospace; border-block-end: 1px solid var(--va-grid); padding-block-end: 7px; }
@@ -73,9 +78,9 @@ function assembly(level, caption, prompt, records, joining) {
 
 export const examples = [
   assembly('introductory', 'A plant pot that can drain', 'For a school horticulture notebook, show which pieces the water passes through and how the pot sits over the saucer.', [
-    ['pot', 'Nursery pot', 'The pot holds the plant. The floor has a drainage opening.', 'cup', 'medium'], ['screen', 'Drain screen', 'The round screen catches loose growing medium while letting water pass.', 'disc', 'small'], ['saucer', 'Saucer', 'The saucer catches water below the pot.', 'cup', 'wide'],
+    ['pot', 'Nursery pot', 'The pot holds the plant. The floor has a drainage opening.', 'drain-pot', 'medium'], ['screen', 'Drain screen', 'The round screen catches loose growing medium while letting water pass.', 'screen', 'small'], ['saucer', 'Saucer', 'The saucer catches water below the pot.', 'saucer', 'wide'],
   ], ['In the assembled pot the screen seats under the drainage opening.', 'The saucer sits below the screen.']),
   assembly('advanced', 'How a two-element lens seats in its barrel', 'For a university optical fabrication notebook, trace the parts along the optical axis and locate the spacer that fixes the lens separation.', [
-    ['retainer', 'Threaded retaining ring', 'The ring screws into the barrel and retains the stack.', 'ring', 'medium'], ['front', 'Front lens', 'The front lens seats against the spacer.', 'lens', 'medium'], ['spacer', 'Precision spacer', 'The spacer fixes the separation of the lens elements.', 'ring', 'medium'], ['rear', 'Rear lens', 'The rear lens seats on the lower support.', 'lens', 'medium'], ['washer', 'Spring washer', 'The spring washer supports the stack against the barrel shoulder.', 'ring', 'medium'], ['barrel', 'Lens barrel', 'The barrel holds the stack on the optical axis.', 'cup', 'wide'],
+    ['retainer', 'Retaining ring', 'The ring screws into the barrel and retains the stack.', 'ring', 'medium'], ['front', 'Front lens', 'The front lens seats against the spacer.', 'lens', 'medium'], ['spacer', 'Precision spacer', 'The spacer fixes the separation of the lens elements.', 'ring', 'medium'], ['rear', 'Rear lens', 'The rear lens seats on the lower support.', 'lens', 'medium'], ['washer', 'Spring washer', 'The spring washer supports the stack against the barrel shoulder.', 'ring', 'medium'], ['barrel', 'Lens barrel', 'The barrel holds the stack on the optical axis.', 'cup', 'wide'],
   ], ['The retaining ring bears on the front element’s rim.', 'The front lens contacts the upper edge of the spacer.', 'The rear lens seats against the lower edge of the spacer.', 'The rear lens rests on the spring washer.', 'The washer sits on the barrel shoulder.']),
 ];

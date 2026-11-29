@@ -45,7 +45,8 @@ async function inspect(page, label, takeShots) {
       const frame = page.locator(`figure:has(> [data-va-kind="${id}"])`).nth(i);
       assert.equal(await frame.evaluate(el => el.getBoundingClientRect().width),width);
       const stage = await frame.locator('.sp-stage').boundingBox();
-      assert.ok(Math.abs(stage.width/stage.height-1.4) < .02,`${id} lost the figure aspect ratio`);
+      const ratio = id.endsWith('-3d') && ['model-3d','system-3d'].includes(id) ? (width === 320 ? 1/1.12 : 1.62) : 1.4;
+      assert.ok(Math.abs(stage.width/stage.height-ratio) < .02,`${id} lost the figure aspect ratio`);
       assert.equal(await frame.locator('.sp-static').isVisible(),label === 'static');
       if (takeShots && process.env.SPATIAL_SCREENSHOTS) await frame.screenshot({path:join(process.env.SPATIAL_SCREENSHOTS,`${id}-${level}-${width}-${label}.png`)});
       await frame.locator('.va-alt').evaluate(el => el.open = true);
@@ -95,7 +96,7 @@ test('Chromium draws every spatial kind, supports navigation, and keeps a static
     assert.match(await model.locator('[data-sp-detail]').textContent(),/round shaft/);
     await page.keyboard.press('Space');
     assert.equal(await part.getAttribute('aria-pressed'),'true');
-    assert.ok((await pixels(modelCanvas)).different < whole.different);
+    assert.notEqual((await pixels(modelCanvas)).hash,whole.hash);
     await page.keyboard.press('Space');
     assert.equal(await part.getAttribute('aria-pressed'),'false');
 

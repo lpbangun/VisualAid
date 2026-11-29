@@ -24,7 +24,8 @@ export function render({ events, axis: clock }) {
   const raw=span/Math.min(8,events.length), base=10**Math.floor(Math.log10(raw));
   const step=base*([1,2,2.5,5,10].find(n=>n>=raw/base)??10);
   const first=Math.ceil(lo/step), last=Math.floor(hi/step);
-  const ticks=Array.from({length:last-first+1},(_,i)=>Number(((first+i)*step).toPrecision(10)));
+  const separated=events.every((event,i)=>i===0||y(event.time)-y(events[i-1].time)>=26);
+  const ticks=separated ? events.map(event=>event.time) : Array.from({length:last-first+1},(_,i)=>Number(((first+i)*step).toPrecision(10)));
   if (y(ticks[0])-top>23) ticks.unshift(lo);
   if (y(hi)-y(ticks.at(-1))>23) ticks.push(hi);
   const tick=v=>`<path class="tm-axis" d="M64 ${y(v)}h7"/><text class="tm-tick" data-va-axis-label x="57" y="${y(v)}" text-anchor="end" dominant-baseline="central">${escape(formatValue(v))}</text>`;

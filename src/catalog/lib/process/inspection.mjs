@@ -21,11 +21,12 @@ ${s} [data-va-linked] { text-decoration: underline; text-underline-offset: .2em;
 ${s} [data-va-linked].diagram-key-row { outline: 2px solid var(--va-blue-mark); outline-offset: -2px; background: var(--va-blue-tint); }
 ${s} [data-va-plot="dom"] [data-va-focused] { outline: 2px solid var(--va-blue-mark); outline-offset: -2px; }
 ${s} .va-inspect-ring { stroke: var(--va-blue-mark); }
-${s} { --diagram-lane: 124px; }
-${s} .va-inspect-tip { max-inline-size: min(24rem, calc(100% - 6px)); overflow-wrap: anywhere; }
+${s} { --diagram-lane: 144px; }
+${s} .va-inspect-tip { inline-size: min(23rem, calc(100% - 6px)); max-inline-size: none; overflow-wrap: anywhere; }
 ${s} .va-inspect-row { align-items: baseline; }
-${s} .va-inspect-row > :first-child { flex: none; max-inline-size: 32%; }
-${s} .va-inspect-row > :last-child { min-inline-size: 0; }
+${s} .va-inspect-row > :first-child { flex: none; max-inline-size: 34%; overflow-wrap: break-word; }
+${s} .va-inspect-row > :last-child { min-inline-size: 0; text-align: start; }
+${s} .va-inspect-row > .va-inspect-number { text-align: end; }
 ${s} .va-inspect-status { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; margin: 0; padding: 0; overflow: hidden; }
 ${s} .va-inspect-lane { block-size: var(--diagram-lane); }
 ${s} .va-inspect-stage { bottom: calc(var(--diagram-lane) - 38px); padding-inline: 0; color: var(--va-ink-3); }
@@ -37,7 +38,7 @@ ${s} .diagram-glyph { display: inline-block; height: 16px; width: 16px; flex: no
 ${s} .diagram-chip { display: inline-grid; place-items: center; min-inline-size: 24px; block-size: 24px; padding-inline: 3px; flex: none; border: 1px solid var(--va-hue-mark); border-radius: 6px; color: var(--va-hue-ink); background: var(--va-hue-tint); font-size: 14px; font-weight: 650; }
 @media (max-width:450px) {
   ${s} { font-size: 14px; }
-  ${s} { --diagram-lane: 146px; }
+  ${s} { --diagram-lane: 156px; }
 }
 @media (forced-colors:active) {
   ${s} .va-inspect-ring { stroke: currentColor; }

@@ -77,7 +77,7 @@ export function graphFigure(layoutGraph, { nodes, edges, stages, spine, stageNam
       const {x,y,w,h,center} = b;
       return `<g data-dg-node="${escape(id)}" data-va-hue="${color.id}">`+
         part(`<rect class="dg-block" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`,key,node.label,[['Description',node.description]], {x:center,y:y+h/2,order:node.i,hue:color.id})+
-        `<foreignObject class="dg-copy-box" x="${x+7}" y="${y+4}" width="${w-14}" height="${h-8}"><div class="dg-copy" ${link(key)}>${states && !compact ? `<svg viewBox="0 0 16 16" aria-hidden="true">${marker(color,{x:2,y:2,size:12})}</svg>` : ''}<bdi>${escape(node.label)}</bdi></div></foreignObject></g>`;
+        `<foreignObject class="dg-copy-box" x="${x+7}" y="${y+4}" width="${w-14}" height="${h-8}"><div class="dg-copy" ${link(key)}>${states ? `<svg viewBox="0 0 16 16" aria-hidden="true">${marker(color,{x:2,y:2,size:12})}</svg>` : ''}<bdi>${escape(node.label)}</bdi></div></foreignObject></g>`;
     }).join('');
     return `<div class="dg-variant dg-${compact ? 'compact' : 'wide'}"><svg ${svgPlot} class="dg-sheet" viewBox="0 0 ${sheetWidth} ${height}" width="${sheetWidth}" height="${height}" aria-hidden="true" focusable="false">${meta}${wires}${trunk}${blocks}${labels.join('')}</svg></div>`;
   }

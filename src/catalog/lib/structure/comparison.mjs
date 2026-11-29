@@ -52,9 +52,9 @@ $ .cmp-panels section { min-width:0; border-block-start:1px solid var(--va-rule)
 $ .cmp-panels h3 { margin:7px 0 10px; display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 8px; font:650 17px/1.25 var(--va-sans); }
 $ .cmp-panels h3 span { font-size:14px; color:var(--va-ink-3); }
 $ .cmp-legend { display:flex; flex-wrap:wrap; gap:5px 12px; }
-$ .cmp-axis, $ .cmp-measure { display:grid; grid-template-columns:minmax(0,1fr) minmax(4.9em,max-content); }
-$ .cmp-axis { display:block; position:relative; height:24px; margin-inline-end:5em; }
-$ .cmp-axis span { position:absolute; translate:-50% 0; font-size:14px; color:var(--va-ink-3); }
+$ .cmp-measure { display:grid; grid-template-columns:minmax(0,1fr) 5.75em; }
+$ .cmp-axis { position:relative; height:24px; margin-inline-end:5.75em; }
+$ .cmp-axis span { position:absolute; translate:-50% 0; font-size:14px; white-space:nowrap; color:var(--va-ink-3); }
 $ .cmp-group { padding:7px 0; border-block-start:1px solid var(--va-grid); }
 $ .cmp-measure { align-items:center; gap:0; min-block-size:26px; }
 $ .cmp-track { position:relative; height:24px; }
@@ -62,6 +62,7 @@ $ .cmp-track i { position:absolute; inset-block:0; border-inline-start:1.5px sol
 $ .cmp-mark { position:absolute; top:50%; translate:0 -50%; block-size:14px; background:var(--va-hue-mark); }
 $ .cmp-bar { min-inline-size:2px; }
 $ .cmp-dot { inline-size:12px; block-size:12px; border-radius:50%; translate:-50% -50%; }
-$ .cmp-printed { justify-self:end; padding-inline-start:3px; white-space:nowrap; font-weight:600; }
+$ .cmp-printed { justify-self:end; padding-inline-start:3px; text-align:end; overflow-wrap:anywhere; font-weight:600; }
+$ [data-va-plot="dom"] .cmp-mark[data-va-focused] { outline:2px solid var(--va-ink); outline-offset:2px; box-shadow:0 0 0 2px var(--va-paper); }
 @media (forced-colors:active) { $ :is(.cmp-mark,.cmp-meter i) { background:currentColor; } }
 `);

@@ -69,7 +69,10 @@ test('split covers the block exactly and preserves decimal and very small sizes'
   assert.equal(portions[0].start, 0);
   assert.equal(portions.at(-1).end, 1);
   assert.equal(portions.at(-1).end - portions.at(-1).start, 0.5 / 128);
-  assert.match(render(exampleSplit), /Status registers · 0\.5 KiB/);
+  const html = render(exampleSplit);
+  assert.match(html, /class="st-leader"[^>]*>5/);
+  assert.match(html, /Status registers<\/bdi><\/strong> · <span class="st-amount">0\.5 KiB/);
+  assert.match(html, /slice widened for visibility/);
   const precise = example('split-diagram');
   [0.1, 0.2, 0.000001].forEach((value, i) => { precise.brief.datasets[0].rows[i].y = value; });
   assert.equal(ok(precise).spec.total, '0.300001 cm');

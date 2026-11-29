@@ -32,5 +32,7 @@ export function mathExpression(program, left = '') {
     } else result = row(`<mi mathvariant="normal">${escape(n.op)}</mi>`,op('('),...n.args.flatMap((arg,i) => [...(i ? [op(',')] : []),render(arg)]),op(')'));
     return (precedence[n.op] ?? 6) < minimum ? parens(result) : result;
   }
-  return `<math aria-label="${escape(left ? `${left} = ${source}` : source)}">${row(...(left ? [`<mi>${escape(left)}</mi>`,op('=')] : []),render(tree))}</math>`;
+  const name = /^([a-z]+)\(([a-z]+)\)$/.exec(left);
+  const lhs = name ? row(`<mi>${name[1]}</mi>`,op('('),`<mi>${name[2]}</mi>`,op(')')) : `<mi>${escape(left)}</mi>`;
+  return `<math aria-label="${escape(left ? `${left} = ${source}` : source)}">${row(...(left ? [lhs,op('=')] : []),render(tree))}</math>`;
 }

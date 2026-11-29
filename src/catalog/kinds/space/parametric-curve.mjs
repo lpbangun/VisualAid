@@ -3,6 +3,7 @@ import { axisName } from '../../drawing.mjs';
 import { compileExpression, evaluateExpression, sampleParametric } from '../../expr/index.mjs';
 import { axesAlt, closeTo, componentPair, domainField, orderedDomain, pairedPlane, pointsAlt } from '../../lib/space/data.mjs';
 import { curveBudget, curvePaths, directionOn, formula, gapAlt, gapKey, packSegments, samplesAlt, take } from '../../lib/space/curves.mjs';
+import { mathExpression } from '../../lib/space/math.mjs';
 import { adaptiveTrace } from '../../lib/space/adaptive.mjs';
 import { arrow, detailKeys, dot, figure, labelMarks, padded, plane, stylesFor, tickObstacle } from '../../lib/space/figure.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
@@ -56,9 +57,9 @@ export function render({ x, y, points, checkpoints, domain, segments, breaks, fo
     const path = curvePaths(p, trace);
     return { h: p.h, key: labels.key, body: p.frame + p.clip(path + directionOn(trace, p.pos).map(([a, b]) => arrow(a, b, 'var(--va-hue-ink)', 'none', 2, 7)).join('')) +
       checkpoints.map(o => dot(...p.pos(o.x, o.y), 3.8, 'var(--va-hue-mark)', 'var(--va-paper)')).join('') + labels.body };
-  }, { after: detailKeys([
-    { label: 'Increasing t →', detail: `x(t) = ${formulas[0]}; y(t) = ${formulas[1]}. Arrows show direction, not speed.` },
-    ...points.map((p, i) => ({ label: p.label, detail: `t = ${checkpoints[i].t}; (${p.x}, ${p.y}). ${p.note}` })), ...gapKey(breaks, 't'),
+  }, { before: `<p class="space-meta">${mathExpression(programs[0],'x(t)')} ${mathExpression(programs[1],'y(t)')}</p>`, after: detailKeys([
+    { label: 'Increasing t →', detail: 'Arrows show direction, not speed.' },
+    ...points.map((p, i) => ({ label: p.label, detail: `t = ${+checkpoints[i].t.toPrecision(5)}; (${p.x}, ${p.y}). ${p.note}` })), ...gapKey(breaks, 't'),
   ]) });
 }
 

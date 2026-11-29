@@ -6,6 +6,7 @@ import { interval } from '../../expr/interval.mjs';
 import { closeTo, domainField, inside, numeric, orderedDomain } from '../../lib/space/data.mjs';
 import { chunks, formula, take } from '../../lib/space/curves.mjs';
 import { detailKeys, figure, labelMarks, paint, plane, stylesFor, tickObstacle } from '../../lib/space/figure.mjs';
+import { mathExpression } from '../../lib/space/math.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
 export const id = 'contour';
@@ -81,8 +82,8 @@ export function render({ x, y, z, xDomain, yDomain, title, formula, lines, holeC
     }).join('');
     const labels = labelMarks(marks, w, p.h, { obstacles: tickObstacle(p), gap: 8, underlineLeader: true });
     return { h: p.h, key: labels.key, body: p.frame + p.clip(art) + labels.body };
-  }, { after: detailKeys([
-    { label: 'Approximate isolines', detail: `${title}. Each line traces one level. For the same change in level, closer lines indicate more rapid change.${holeCount ? ` ${holeCount} undefined grid samples; neighboring cells are skipped.` : ''}` },
+  }, { before: program ? `<p class="space-meta">${mathExpression(program,'z')}</p>` : '', after: detailKeys([
+    { label: 'Approximate isolines', detail: `${program ? '' : `${title}. `}Each line traces one level. For the same change in level, closer lines indicate more rapid change.${holeCount ? ` ${holeCount} undefined grid samples; neighboring cells are skipped.` : ''}` },
     ...lines.filter(c => !c.parts.length).map(c => ({ label: `${formatValue(c.level, z.unit)} not traced`, detail: 'No unique line at this level was found on the sampled grid.' })),
   ]) });
 }

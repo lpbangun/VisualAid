@@ -57,7 +57,11 @@ export function bars(spec, { hue }, mode = 'single') {
       return name + marks + (mode === 'stack' ? text(Math.min(w-2,a.scale(value)+5),cy+4,formatValue(value),'start','q-value') : '');
     }).join('');
     const limit = cutoff === undefined ? '' : `<g>${line(a.scale(cutoff), top, a.scale(cutoff), bottom, 'q-limit')}${text(a.scale(cutoff), 15, `Cutoff ${formatValue(cutoff)}`, a.scale(cutoff) > w / 2 ? 'end' : 'start', 'q-small q-strong')}</g>`;
-    return svg(w, bottom + 51, label, a.markup + body + limit + text((left+right)/2, bottom+42, axisName(y), 'middle', 'q-axis-title') + rows.map((_, i) => target({ x: 1, y: starts[i], w: w - 2, h: steps[i] }, read(i), w, 0)).join(''));
+    const measure = axisName(y);
+    const titleW = Math.min(w - 8, Math.max(110, widthOf(measure)+14));
+    const titleX = Math.max(4,Math.min(w-titleW-4,(left+right-titleW)/2));
+    const titleH = Math.max(18, Math.ceil(widthOf(measure) / titleW) * 18);
+    return svg(w, bottom + 32 + titleH, label, a.markup + body + limit + textBox(titleX, bottom+30, titleW, titleH, measure, 'middle') + rows.map((_, i) => target({ x: 1, y: starts[i], w: w - 2, h: steps[i] }, read(i), w, 0)).join(''));
   }
   function vertical(w, narrow) {
     const left = narrow ? 39 : 60, right = w - 12, measureName = axisName(y);

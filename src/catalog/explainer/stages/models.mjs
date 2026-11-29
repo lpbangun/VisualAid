@@ -6,6 +6,7 @@ const sentence = { type: 'string', minLength: 1, maxLength: 96 };
 const word = { type: 'string', pattern: '^[a-z]{1,12}$' };
 export const modelSchemas = {
   lexicon: list(object({ w: word, x: num(-3, 3), y: num(-3, 3) }), 4, 12),
+  lexiconExtra: list({ type: 'string', pattern: '^[a-z]{1,12}:-?[0-3](\\.[0-9]{1,2})?:-?[0-3](\\.[0-9]{1,2})?$' }, 1, 28),
   decoder: object({ samples: list(sentence, 2, 4), heads: list(list(num(-4, 4), 2, 2, false), 4, 4, false),
     outputs: list(word, 4, 6), bias: list(num(-4, 4), 4, 6, false), seed: int(1, 65535), temperature: num(.4, 2), topK: int(1, 6) }),
   calculus: object({ a: num(.3, .6), b: num(.8, 1.2), x: num(-2, 2), y: num(-2, 2), offset: num(0, 1), rate: num(.05, .95) }),
@@ -73,7 +74,8 @@ export function descend(m, [x, y], rate) {
   return [x - rate * gx, y - rate * gy];
 }
 
-export const activation = (m, catalyst) => catalyst ? m.lowered : m.barrier;
+export const activation = (m, catalyst) => m.barrier - Number(catalyst) * (m.barrier - m.lowered);
+export const successChance = (m, temperature, catalyst) => Math.exp(-activation(m, catalyst) / temperature);
 export const rateConstant = (m, temperature, catalyst) => m.coefficient * Math.exp(-activation(m, catalyst) / temperature);
 export const concentrationAt = (c, k, t) => c / (1 + c * k * t);
 // Cubic easing joins each side of the peak with zero derivative at the join.
@@ -89,11 +91,11 @@ export function particleBox(m, concentration, temperature) {
     // Jittered cells start apart while preserving repeatability across settings.
     const angle = roll() * 2 * Math.PI, speed = (28 + roll() * 16) * Math.sqrt(temperature);
     return { x: 18 + (i % 5) * 74 + roll() * 48, y: 13 + Math.floor(i / 5) * 44 + roll() * 25,
-      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed };
+      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, species: i === 0 ? 'P' : i % 2 ? 'A' : 'B', alive: true };
   });
-  return { particles, contacts: new Set(), hits: 0, ticks: 0 };
+  return { particles, contacts: new Set(), hits: 0, ticks: 0, mixed: 0, products: 0, seed, flash: null };
 }
-export function tickBox(box) {
+export function tickBox(box, chance = 0) {
   const radius = 7, diameter = radius * 2;
   box.ticks++;
   for (const p of box.particles) for (const [axis, velocity, bound] of [['x', 'vx', 380], ['y', 'vy', 190]]) {
@@ -107,10 +109,20 @@ export function tickBox(box) {
   const contacts = new Set();
   for (let i = 0; i < box.particles.length; i++) for (let j = i + 1; j < box.particles.length; j++) {
     const a = box.particles[i], b = box.particles[j];
-    if ((a.x - b.x) ** 2 + (a.y - b.y) ** 2 <= diameter ** 2) {
+    if (a.alive !== false && b.alive !== false && (a.x - b.x) ** 2 + (a.y - b.y) ** 2 <= diameter ** 2) {
       const id = i * box.particles.length + j;
       contacts.add(id);
-      if (!box.contacts.has(id)) box.hits++;
+      if (box.contacts.has(id)) continue;
+      box.hits++;
+      if ((a.species === 'A' && b.species === 'B') || (a.species === 'B' && b.species === 'A')) {
+        box.mixed++;
+        box.seed = nextRandom(box.seed);
+        if (uniform(box.seed) < chance) {
+          a.species = 'P'; b.alive = false;
+          box.products++;
+          box.flash = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, tick: box.ticks };
+        }
+      }
     }
   }
   box.contacts = contacts;

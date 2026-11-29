@@ -9,8 +9,10 @@ export const chips = (label, contents) => `<div class="gx-chips" role="group" ar
 export const link = (key, label) => `<button class="gx-key" type="button" data-link="${key}" aria-pressed="false">${label}</button>`;
 export const hueTag = (hue, label) => `<span class="gx-huetag">${marker(hueById[hue])}${label}</span>`;
 export const part = (key, contents, attrs = '') => `<g data-link="${key}" ${attrs}>${contents}</g>`;
-export const slider = (key, name, min, max, step, value, suffix = '') =>
-  `<label class="gx-slider" data-param="${key}"><span>${name} <output data-value="${key}">${value}${suffix}</output></span><input type="range" data-input="${key}" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${name}"></label>`;
+export const slider = (key, name, min, max, step, value, unit = 'unitless') => {
+  const ticks = Number.isInteger(step) && (max - min) / step <= 5 ? Array.from({length: (max - min) / step + 1}, (_, i) => min + i * step) : [min, (min + max) / 2, max];
+  return `<label class="gx-slider" data-param="${key}"><span>${name} <output data-value="${key}" data-unit="${e(unit)}">${value}</output></span><input type="range" data-input="${key}" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${name} (${unit})"><span class="gx-ticks" aria-hidden="true">${ticks.map(v => `<i>${f(v, 2)}</i>`).join('')}</span></label>`;
+};
 export const surface = contents => `<div class="gx-surface">${contents}</div>`;
 export const slot = (key, contents, extra = '') => `<div data-output="${key}" ${extra}>${contents}</div>`;
 export const live = (key, contents) => `<output class="gx-live" data-text="${key}">${e(contents)}</output>`;
@@ -34,8 +36,10 @@ export function update(root, key, html) {
   if (!node || node.gxMarkup === html) return;
   const active = node.contains(node.ownerDocument.activeElement) ? node.ownerDocument.activeElement : null;
   const action = active?.dataset.action;
+  const scroll = node.querySelector('.gx-att-scroll')?.scrollLeft;
   node.innerHTML = html;
   node.gxMarkup = html;
+  if (scroll) node.querySelector('.gx-att-scroll')?.scrollTo(scroll,0);
   if (action) [...node.querySelectorAll('[data-action]')].find(el => el.dataset.action === action)?.focus({ preventScroll: true });
 }
 export function readout(root, key, value) {
@@ -46,14 +50,15 @@ export function sync(root, key, value, formatted = value) {
   const input = root.querySelector(`[data-input="${key}"]`);
   if (input && input.value !== String(value)) input.value = value;
   const number = root.querySelector(`[data-value="${key}"]`);
-  if (number) number.textContent = formatted;
+  if (number && number.textContent !== String(formatted)) number.textContent = formatted;
+  if (number?.dataset.unit && input) input.setAttribute('aria-valuetext', `${formatted} ${number.dataset.unit}`);
 }
 export const panel = (controls, chart, status, alt, footer = '') => ({
   html: `<div class="gx-controls">${controls}</div>${surface(slot('chart', chart))}${live('status', status)}${footer}<details class="gx-alt"><summary>Figure data &amp; text alternative</summary>${slot('alt', renderAlt(alt))}</details>`,
   alt,
 });
 
-export function wire(root, ctx, draw, { actions = {}, input = {}, change = {}, drag } = {}) {
+export function wire(root, ctx, draw, { actions = {}, input = {}, change = {}, drag, dragFocus = 'x', keys } = {}) {
   const abort = new AbortController(), options = { signal: abort.signal };
   const redraw = () => { draw(); ctx.highlight(); };
   root.addEventListener('click', ev => {
@@ -63,11 +68,12 @@ export function wire(root, ctx, draw, { actions = {}, input = {}, change = {}, d
   for (const [event, handlers] of [['input', input], ['change', change]]) root.addEventListener(event, ev => {
     handlers[ev.target.dataset.input]?.(ev.target.value);
   }, options);
+  if (keys) root.addEventListener('keydown', keys, options);
   if (drag) {
     const chart = root.querySelector('[data-output="chart"]');
     let id = null;
     function move(ev) {
-      const svg = chart.querySelector('svg');
+      const svg = chart.querySelector('svg[data-drag-plot]') ?? chart.querySelector('svg');
       const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY;
       const pos = p.matrixTransform(svg.getScreenCTM().inverse());
       drag(pos.x, pos.y);
@@ -76,7 +82,7 @@ export function wire(root, ctx, draw, { actions = {}, input = {}, change = {}, d
       if (ev.button !== 0 || id !== null || !ev.target.closest('[data-drag]')) return;
       id = ev.pointerId;
       chart.setPointerCapture(id);
-      root.querySelector('[data-input="x"]').focus({ preventScroll: true });
+      if (dragFocus) root.querySelector(`[data-input="${dragFocus}"]`)?.focus({ preventScroll: true });
       move(ev);
     }, options);
     chart.addEventListener('pointermove', ev => { if (ev.pointerId === id) move(ev); }, options);

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { activation, attention, concentrationAt, descend, distribution, drawToken, energyAt, gradientAt, heightAt, particleBox, rateConstant, slopeAt, tickBox, tokenize } from '../../../src/catalog/explainer/stages/models.mjs';
+import { activation, attention, concentrationAt, descend, distribution, drawToken, energyAt, gradientAt, heightAt, particleBox, rateConstant, slopeAt, successChance, tickBox, tokenize } from '../../../src/catalog/explainer/stages/models.mjs';
 
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-12, `${actual} ≈ ${expected}`);
 const lexicon = [{ w: 'cat', x: 2, y: 0 }, { w: 'dog', x: 1, y: 0 }, { w: 'oak', x: -2, y: 0 }, { w: 'leaf', x: -1, y: 1 }];
@@ -56,6 +56,12 @@ test('particle encounters count once while overlapping and kinetic controls move
     const k = rateConstant(m, 3, catalyst), half = 1 / (3 * k);
     near(concentrationAt(3, k, half), 1.5);
   }
+  const weak = particleBox(m,4,5), strong = particleBox(m,4,5);
+  for (let i=0; i<300; i++) { tickBox(weak,successChance(m,5,0)); tickBox(strong,successChance(m,5,1)); }
+  assert.ok(strong.products>weak.products);
+  assert.equal(strong.particles.filter(p=>p.alive).length,strong.particles.length-strong.products);
+  assert.equal(strong.particles.filter(p=>p.alive&&p.species==='P').length,strong.products+1);
+  assert.ok(successChance(m,5,.5)>successChance(m,5,0));
   assert.ok(rateConstant(m, 3, true) > rateConstant(m, 3, false));
   assert.ok(rateConstant(m, 5, false) > rateConstant(m, 1, false));
 });

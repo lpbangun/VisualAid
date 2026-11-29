@@ -34,9 +34,20 @@ test('offline A2UI explainer controls, correspondence, shared state and reflow',
   const readout = loc => loc.locator('[data-text="status"]').textContent();
   const settle = page => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const jump = (page, i) => page.locator('.gx-index a').nth(i - 1).press('Enter');
+  async function drag(page, loc, dx, dy) {
+    const node = loc.locator('[data-drag]'); await node.scrollIntoViewIfNeeded();
+    const {x,y,width,height} = await node.boundingBox();
+    await page.mouse.move(x+width/2,y+height/2); await page.mouse.down();
+    await page.mouse.move(x+width/2+dx,y+height/2+dy,{steps:6}); await page.mouse.up(); await settle(page);
+  }
 
   const a = await pageFor(slugs[0]);
+  const nav = a.locator('.gx-index a').nth(1), tip = a.locator('.gx-nav-tip');
+  await nav.hover(); assert.equal(await tip.textContent(),'Find the token boundaries');
+  await a.mouse.move(0,0); await nav.focus(); assert.equal(await tip.isVisible(),true);
+  await nav.press('Escape'); assert.equal(await tip.isVisible(),false);
   await jump(a, 2); await settle(a);
+  assert.ok(await a.locator('[data-step=pieces] .gx-figure-column').evaluate(el=>el.getAnimations().length));
   assert.equal(await a.locator('[aria-current="step"]').textContent(), '02');
   assert.equal(await a.locator(':focus').textContent(), 'Find the token boundaries');
   assert.equal(await a.locator('[data-step=pieces] .gx-figure-column').evaluate(n => getComputedStyle(n).position), 'sticky');
@@ -59,11 +70,26 @@ test('offline A2UI explainer controls, correspondence, shared state and reflow',
   assert.ok(await map.locator('[data-action="pick:oak"]').count());
   await press(map, 'pick:oak'); await settle(a);
   assert.match(await readout(map), /^oak =/);
+  assert.equal(await map.locator('.em-marker').count(),36);
+  assert.equal(await map.locator('.em-ray').count(),3);
+  await control(map,'word').fill('fern'); await map.getByRole('button',{name:'Find',exact:true}).click(); await settle(a);
+  assert.match(await readout(map),/^fern =/);
+  await control(map,'word').fill('quokka'); await control(map,'word').press('Enter');
+  assert.match(await map.locator('[data-text=search]').textContent(),/No match/);
+  await press(map,'probe'); await press(map,'probe','ArrowRight'); await settle(a);
+  assert.match(await readout(map),/^Free probe/);
+  const pointBefore = await readout(map);
+  await drag(a,map,75,10); assert.notEqual(await readout(map),pointBefore);
   await press(attention, 'query:0'); await settle(a);
+  assert.equal(await attention.locator('.gx-att-arc').count(),1);
   assert.ok(await attention.getByText('Masked', { exact: true }).count() > 0);
   const qCount = await attention.locator('[data-action^="query:"]').count();
-  await press(attention, `query:${qCount - 1}`);
-  await control(attention, 'head').selectOption('3'); await settle(a);
+  await press(attention, `query:${qCount - 1}`); await settle(a);
+  assert.equal(await attention.locator('.gx-att-arc').count(),qCount);
+  const arc = await attention.locator('.gx-att-arc').first().getAttribute('stroke-width');
+  for (const i of ['1','2','3']) await control(attention, 'head').selectOption(i);
+  await settle(a);
+  assert.notEqual(await attention.locator('.gx-att-arc').first().getAttribute('stroke-width'),arc);
   assert.match(await readout(attention), /layer 2, head 2/);
   await control(probabilities, 'temperature').press('End');
   await control(probabilities, 'topK').press('Home'); await settle(a);
@@ -74,6 +100,11 @@ test('offline A2UI explainer controls, correspondence, shared state and reflow',
   assert.match(draw, /Draw 1:.*chance 100\.0%/);
   await press(sampling, 'draw'); await settle(a);
   assert.match(await readout(sampling), /Draw 2/);
+  assert.match(await sampling.locator('.gx-chart-cap').textContent(),/Odds used for draw 2/);
+  const replay = stage(a,'replay');
+  assert.match(await replay.locator('.gx-chart-cap').textContent(),/Draw 2 of 2/);
+  await press(replay,'prev'); await settle(a); assert.match(await replay.locator('.gx-chart-cap').textContent(),/Draw 1 of 2/);
+  await press(replay,'next'); await settle(a); assert.match(await replay.locator('.gx-chart-cap').textContent(),/Draw 2 of 2/);
   await press(sampling, 'reset'); await press(sampling, 'draw'); await settle(a);
   assert.equal(await readout(sampling), draw);
   await sampling.locator('summary').press('Enter');
@@ -104,12 +135,21 @@ test('offline A2UI explainer controls, correspondence, shared state and reflow',
   for (let i = 0; i < 3; i++) await press(descent, 'step');
   await settle(b); assert.match(await readout(descent), /Step 3/);
   assert.equal(await descent.locator('.waypoint').count(), 3);
-  await press(descent, 'reset'); await settle(b); assert.match(await readout(descent), /Step 0/);
+  const twin = stage(b,'twin-descent');
+  assert.equal(await twin.locator('.waypoint').count(),3);
+  assert.equal(await twin.locator('.gx-surface-waypoint').count(),3);
+  await press(twin,'right'); await settle(b); assert.match(await twin.locator('svg').first().textContent(),/View 49°/);
+  await press(twin,'view');
+  await control(twin,'rate').press('ArrowLeft'); await settle(b);
+  await press(twin,'step'); await settle(b); assert.match(await readout(descent),/Step 4/);
+  await press(twin,'reset'); await settle(b); assert.match(await readout(descent),/Step 0/);
+  await press(descent, 'reset');
 
   const c = await pageFor(slugs[2], { viewport: { width: 390, height: 920 } });
   const moving = stage(c, 'particles'), hits = stage(c, 'collisions'), barrier = stage(c, 'barrier');
-  const curve = stage(c, 'rate-curve'), compare = stage(c, 'rate-compare');
-  for (const loc of [moving, hits]) {
+  const curve = stage(c, 'rate-curve'), compare = stage(c, 'rate-compare'), trial = stage(c,'trial');
+  const beforeSpeeds = await moving.locator('[data-bin]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('height')));
+  for (const loc of [moving, hits, trial]) {
     await control(loc, 'temperature').press('End'); await control(loc, 'concentration').press('End');
     await press(loc, 'advance'); await settle(c);
     await press(loc, 'play'); assert.equal(await action(loc, 'play').getAttribute('aria-pressed'), 'true');
@@ -117,21 +157,47 @@ test('offline A2UI explainer controls, correspondence, shared state and reflow',
     await press(loc, 'play'); assert.equal(await action(loc, 'play').getAttribute('aria-pressed'), 'false');
     await press(loc, 'reset'); await settle(c);
   }
+  assert.notDeepEqual(await moving.locator('[data-bin]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('height'))),beforeSpeeds);
   assert.match(await readout(hits), /^0 new contacts/);
   await c.emulateMedia({ reducedMotion: 'reduce' });
   await action(hits, 'play').waitFor({ state: 'hidden' });
   await press(hits, 'advance'); assert.match(await readout(hits), /1\.0 s simulated/);
-  await control(barrier, 'catalyst').press('Space'); await settle(c);
-  assert.match(await readout(barrier), /2\.5 · with catalyst/);
-  assert.equal(await control(curve, 'catalyst').isChecked(), true);
-  assert.equal(await control(compare, 'temperature').inputValue(), '5');
-  for (const loc of [curve, compare]) {
-    const before = await readout(loc);
-    await control(loc, 'temperature').press('Home'); await control(loc, 'concentration').press('Home');
-    await control(loc, 'catalyst').press('Space'); await settle(c);
-    assert.notEqual(await readout(loc), before);
+  const chance = trial.locator('[data-rx-value="3"]'), coldChance = await chance.textContent();
+  await drag(c,barrier,0,66);
+  assert.ok(Number(await control(barrier,'catalyst').inputValue()) > .5);
+  assert.notEqual(await chance.textContent(),coldChance);
+  await control(barrier,'catalyst').press('End'); await settle(c);
+  assert.match(await readout(barrier), /2\.5 E · 60\.7% success/);
+  assert.equal(await chance.textContent(),'60.7%');
+  assert.equal(await control(curve,'catalyst').inputValue(),'1');
+  await control(curve,'temperature').press('ArrowLeft'); await control(curve,'concentration').press('ArrowLeft');
+  for (const loc of [curve,compare]) {
+    const before = await loc.locator('.rx-time').textContent();
+    await control(loc,'time').press('ArrowRight'); await settle(c);
+    assert.notEqual(await loc.locator('.rx-time').textContent(),before);
+    await control(loc,'catalyst').press('ArrowLeft'); await settle(c);
   }
-  assert.equal(await readout(curve), await readout(compare));
+  assert.equal(await control(curve,'time').inputValue(),await control(compare,'time').inputValue());
+  await control(trial,'catalyst').press('End');
+  await control(trial,'temperature').press('End'); await control(trial,'concentration').press('End'); await settle(c);
+  await press(trial,'reset');
+  for (let i=0;i<5;i++) await press(trial,'advance');
+  assert.ok(Number(await trial.locator('[data-rx-value="2"]').textContent())>0);
+  await jump(c,7); assert.equal(await c.locator('[data-step=trial] .gx-figure-column').evaluate(el=>el.getAnimations().length),0);
+  // Exercise the figure and prose link toggles and every disclosure, not just the
+  // model-specific controls. Scrolling is intentionally left to the browser.
+  for (const page of [a,b,c]) {
+    const links = await page.locator('#gx-app button[data-link]').all();
+    for (const link of links) {
+      await link.press('Enter'); assert.equal(await link.getAttribute('aria-pressed'),'true');
+      await link.press('Escape'); assert.equal(await link.getAttribute('aria-pressed'),'false');
+    }
+    for (const summary of await page.locator('#gx-app .gx-step summary:visible').all()) {
+      if (!await summary.evaluate(el=>el.parentElement.open)) await summary.press('Enter');
+      assert.equal(await summary.evaluate(el=>el.parentElement.open),true);
+      await summary.press('Enter');
+    }
+  }
   await c.emulateMedia({ forcedColors: 'active' });
   for (const p of [a, b, c]) {
     await p.setViewportSize({ width: 320, height: 900 }); await settle(p);

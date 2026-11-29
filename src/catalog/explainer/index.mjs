@@ -104,6 +104,15 @@ export function createExplainerHost(brief, options = {}) {
         rejectMarkup(data, at); validateFields(data, modelSchemas[key], at);
         return [key, data];
       }));
+      if (models.lexiconExtra) {
+        const extension = models.lexiconExtra.map(entry => {
+          const [w, x, y] = entry.split(':');
+          return { w, x: +x, y: +y };
+        });
+        requireAt(extension.every(({ x, y }) => Math.abs(x) <= 3 && Math.abs(y) <= 3), '/models/lexiconExtra', 'Coordinates must be between −3 and 3.');
+        models.lexicon = [...models.lexicon, ...extension];
+        delete models.lexiconExtra;
+      }
       if (models.decoder) {
         const { bias, outputs, topK } = models.decoder;
         requireAt(new Set(models.lexicon.map(t => t.w)).size === models.lexicon.length && bias.length === outputs.length && topK <= outputs.length &&

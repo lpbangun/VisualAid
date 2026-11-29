@@ -26,10 +26,10 @@ function stageFigure(spec, step, i) {
 export function renderLesson(spec, { staticView = false, child } = {}) {
   const prefix = `${spec.id}-step-`;
   const count = spec.steps.length;
-  const nav = spec.steps.map((s, i) => `<a href="#${e(prefix + s.id)}" aria-label="Step ${i + 1}: ${e(s.title)}" title="${e(s.title)}"${!i ? ' aria-current="step"' : ''}>${number(i + 1)}</a>`).join('');
+  const nav = spec.steps.map((s, i) => `<a href="#${e(prefix + s.id)}" aria-label="Step ${i + 1}: ${e(s.title)}" data-nav-title="${e(s.title)}"${!i ? ' aria-current="step"' : ''}>${number(i + 1)}</a>`).join('');
   return `<article class="gx-lesson${staticView ? ' gx-static' : ''}" data-guided-lesson="${e(spec.id)}">
     <header class="gx-hero"><p class="gx-kicker"><span></span> VisualAid / Interactive notebook</p><h1>${e(spec.title)}</h1><p>${e(spec.objective)}</p></header>
-    <nav class="gx-progress" aria-label="Lesson steps"><div><span class="gx-position">Step <b>01</b> / ${number(count)}</span><span class="gx-progress-title">${e(spec.steps[0].title)}</span></div><div class="gx-index">${nav}</div></nav>
+    <nav class="gx-progress" aria-label="Lesson steps"><div><span class="gx-position">Step <b>01</b> / ${number(count)}</span><span class="gx-progress-title">${e(spec.steps[0].title)}</span></div><div class="gx-index">${nav}<span class="gx-nav-tip" aria-hidden="true" hidden></span></div></nav>
     ${spec.steps.map((step, i) => {
       const stage = stages[step.stage];
       const figures = step.stage ? stageFigure(spec, step, i) : `<div class="gx-native" data-figure-link="figure" data-catalog-slot="${e(step.id)}">
@@ -127,13 +127,35 @@ export function mountLesson(root, spec, { mountChild, childError = console.error
     }
   });
   let active = -1;
-  const nav = root.querySelector('.gx-progress'), navLinks = [...nav.querySelectorAll('a')];
+  const nav = root.querySelector('.gx-progress'), navLinks = [...nav.querySelectorAll('a')], tip = nav.querySelector('.gx-nav-tip');
+  let hovered = null, focused = null;
+  function tooltip() {
+    const anchor = hovered ?? focused;
+    tip.hidden = !anchor;
+    if (anchor) tip.textContent = anchor.dataset.navTitle;
+  }
+  navLinks.forEach(anchor => {
+    anchor.addEventListener('pointerenter', () => { hovered = anchor; tooltip(); }, { signal });
+    anchor.addEventListener('pointerleave', () => { hovered = null; tooltip(); }, { signal });
+    anchor.addEventListener('focus', () => { focused = anchor; tooltip(); }, { signal });
+    anchor.addEventListener('blur', () => { focused = null; tooltip(); }, { signal });
+  });
+  nav.addEventListener('keydown', ev => { if (ev.key === 'Escape') { hovered = focused = null; tooltip(); } }, { signal });
+  let landed = null;
   function progress() {
     const boundary = nav.getBoundingClientRect().bottom + 96;
     let current = 0;
+    if (landed && Math.abs(window.scrollY - landed.offset) > 1) landed = null;
     sections.forEach((el, i) => { if (el.getBoundingClientRect().top <= boundary) current = i; });
+    if (landed) current = landed.index;
     if (current !== active) {
       navLinks[active]?.removeAttribute('aria-current'); navLinks[current].setAttribute('aria-current', 'step');
+      const column = sections[current].querySelector('.gx-figure-column');
+      if (active >= 0 && spec.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        column.getAnimations().forEach(anim => anim.cancel());
+        column.animate([{ opacity: .35, transform: `translateY(${current > active ? 14 : -14}px)` }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 285, easing: 'cubic-bezier(.2,.65,.3,1)' });
+      }
       active = current;
       nav.querySelector('b').textContent = number(current + 1);
       nav.querySelector('.gx-progress-title').textContent = spec.steps[current].title;
@@ -147,14 +169,17 @@ export function mountLesson(root, spec, { mountChild, childError = console.error
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     const section = sections[i];
+    hovered = focused = null; tooltip();
     if (location.hash !== el.hash) history.pushState(null, '', el.hash);
     section.scrollIntoView({ block: 'start' });
+    landed = { index: i, offset: window.scrollY };
     section.querySelector('h2').focus({ preventScroll: true });
     progress();
   }, { signal }));
   progress();
   return { ready: Promise.all(load), destroy() {
     abort.abort(); cancelAnimationFrame(scrollFrame); cancelAnimationFrame(scheduled);
+    root.querySelectorAll('.gx-figure-column').forEach(el => el.getAnimations().forEach(anim => anim.cancel()));
     cleanup.forEach(fn => fn()); children.forEach(h => h.destroy());
   } };
 }

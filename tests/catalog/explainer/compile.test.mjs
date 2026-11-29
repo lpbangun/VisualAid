@@ -19,12 +19,13 @@ for (const slug of slugs) test(`${slug}: evidence, deterministic compile, static
   assert.ok(host.discover().stages.length >= 15);
   const compiled = host.compile(proposal);
   assert.equal(compiled.ok, true, JSON.stringify(compiled.diagnostics));
-  assert.equal(compiled.spec.steps.length, 6);
+  assert.equal(compiled.spec.steps.length, 7);
+  if (slug === slugs[0]) assert.equal(compiled.spec.models.lexicon.length,36);
   assert.equal(compiled.bindings.relationships.length, 2);
   assert.deepEqual(compiled, host.compile(proposal));
   assert.ok(Object.isFrozen(compiled.spec.defaults));
   const markup = renderExplainer(compiled);
-  assert.equal((markup.match(/Text alternative|Figure data &amp; text alternative/g) ?? []).length, 6);
+  assert.equal((markup.match(/Text alternative|Figure data &amp; text alternative/g) ?? []).length, 7);
   assert.doesNotMatch(markup, /<script/);
   const surface = createExplainerSurface(compiled, { advertisedCatalogs: new Set([guidedCatalogId, catalogIds.core]) });
   assert.equal(surface.seal, seal(surface.batch));

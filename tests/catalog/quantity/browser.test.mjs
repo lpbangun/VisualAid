@@ -37,9 +37,9 @@ test('quantity atlas fits narrow and wide notebooks and exposes details without 
       assert.match(await chart.locator('[data-va-datum]').first().getAttribute('data-va-datum'), /Central.*71/);
       const threshold = page.locator('[data-va-kind="threshold-bars"] .q-chart:visible').last();
       const overlapsCutoff = await threshold.evaluate(svg => {
-        const x = svg.querySelector('.q-limit').getBoundingClientRect().left;
+        const segments = [...svg.querySelectorAll('.q-limit')].map(el => el.getBoundingClientRect());
         return [...svg.querySelectorAll('.q-value')].map(el => [el.textContent,el.getBoundingClientRect()])
-          .filter(([,box]) => box.left < x && box.right > x).map(([s]) => s);
+          .filter(([,box]) => segments.some(line => box.left < line.left && box.right > line.left && box.top < line.bottom && box.bottom > line.top)).map(([s]) => s);
       });
       assert.deepEqual(overlapsCutoff,[]);
       const table = page.locator('[data-va-kind="value-table"] .q-sheet .va-table').last();

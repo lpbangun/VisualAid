@@ -59,7 +59,7 @@ test('the built atlas shares inspection and legible labels across families', { s
               const r = rect(el);
               return (r.width || r.height) && visible(el) && el.closest('[data-va-inspection]')?.querySelector(':scope > .va-inspect-tip');
             });
-            const count = Math.min(parts.length, 12);
+            const count = parts.length;
             for (let i = 0; i < count; i++) {
               const el = parts[Math.floor(i * parts.length / count)];
               const host = el.closest('[data-va-inspection]');
@@ -91,7 +91,14 @@ test('the built atlas shares inspection and legible labels across families', { s
               const tip = host.querySelector(':scope > .va-inspect-tip');
               const css = getComputedStyle(tip);
               styles.add(JSON.stringify([css.fontFamily,css.fontSize,css.fontWeight,css.lineHeight,css.border,css.borderRadius,css.backgroundColor,css.boxShadow]));
-              if (!active || tip.hidden || intersects(rect(active),rect(tip))) issues.push(`${specimen}: ${name}: ${!active ? 'no hit' : tip.hidden ? 'no tooltip' : 'tooltip covers focus'}`);
+              if (!active || tip.hidden) issues.push(`${specimen}: ${name}: ${!active ? 'no hit' : 'no tooltip'}`);
+              else {
+                const b = rect(tip), a = rect(active), frame = rect(f);
+                const ink = [...host.querySelectorAll('svg text, [data-va-datum], [data-va-part-datum], .va-legend, [data-va-inspect-key]')];
+                if (ink.some(node => visible(node) && intersects(b,rect(node)))) issues.push(`${specimen}: ${name}: tooltip covers ink`);
+                if (b.left < frame.left-.1 || b.right > frame.right+.1 || b.top < frame.top-.1 || b.bottom > frame.bottom+.1) issues.push(`${specimen}: ${name}: tooltip outside frame`);
+                if (!tip.hasAttribute('data-va-docked') && Math.hypot(Math.max(b.left-a.right,a.left-b.right,0),Math.max(b.top-a.bottom,a.top-b.bottom,0))>120) issues.push(`${specimen}: ${name}: tooltip not local`);
+              }
               if (JSON.stringify(rect(f)) !== original) issues.push(`${specimen}: inspection changed figure bounds`);
             }
           }

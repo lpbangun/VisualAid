@@ -37,12 +37,10 @@ test('datum inspection follows real marks at notebook and phone widths', { skip:
             const figure = svg.closest('figure');
             const frame = figure.getBoundingClientRect();
             const els = [...svg.querySelectorAll('[data-va-datum]')];
-            const labels = [...svg.querySelectorAll('.va-axis text, .q-axis-title, [data-va-axis-label]')].map(l=>(l.querySelector('bdi')??l).getBoundingClientRect());
+            const labels = [...svg.querySelectorAll('text, foreignObject')].map(l=>l.getBoundingClientRect());
             const tip = figure.querySelector('.va-inspect-tip');
             const status = figure.querySelector('[role="status"]');
             const host = svg.closest('[data-va-inspection]');
-            const bounds=host.getBoundingClientRect();
-            const values=[...svg.querySelectorAll('.q-value,.q-heat-number')].map(el=>el.getBoundingClientRect());
             const keys=[...host.querySelectorAll('.va-legend li,.q-part-key li')].map(el=>(el.querySelector('bdi')??el).getBoundingClientRect()).filter(b=>b.width&&b.height);
             const hits=(a,b)=>a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
             const problems=[];
@@ -58,33 +56,10 @@ test('datum inspection follows real marks at notebook and phone widths', { skip:
               else if (!ring || Math.abs(ring.x+ring.width/2-x)>1.5 || Math.abs(ring.y+ring.height/2-y)>1.5) problems.push([i,'ring']);
               else if (tip.hidden || hits(ti,box) || ti.left < frame.left || ti.right>frame.right || ti.top<frame.top || ti.bottom>frame.bottom || hits(ti,{left:x-1,right:x+1,top:y-1,bottom:y+1})) problems.push([i,'tooltip']);
               else if (hits(ti,readout)||labels.some(l=>hits(l,ti)||hits(l,readout))) problems.push([i,'label overlap']);
-              else if (data.some((q,j)=>j!==i && hits(ti,q.box)) || values.some(v=>hits(ti,v))) {
-                // Independent exhaustive witness for the fallback. At a given
-                // width a free box must fit into an interval between forbidden
-                // x ranges at one of these y edges. Test all supported widths.
-                const pad=(b,n)=>({left:b.left-n,right:b.right+n,top:b.top-n,bottom:b.bottom+n});
-                const all=[...data.map((q,j)=>i===j?pad(q.box,6):q.box),...values,...labels,...keys,readout,
-                  {left:x-9,right:x+9,top:y-9,bottom:y+9},...Array.from(svg.querySelectorAll('.va-inspect-axis-value'),e=>e.getBoundingClientRect())];
-                const previous=tip.style.inlineSize;
-                const free=['','220px','185px','155px'].some(width=>{
-                  tip.style.inlineSize=width;
-                  const {width:w,height:h}=tip.getBoundingClientRect();
-                  const l=Math.ceil(bounds.left+2), r=Math.floor(bounds.right-w-2), t=Math.ceil(bounds.top+2), b=Math.floor(bounds.bottom-h-2);
-                  const ys=[t,...new Set(all.map(r=>Math.ceil(r.bottom)))].filter(y=>y>=t && y<=b);
-                  for (const y of ys) {
-                    const blocked=all.filter(q=>q.top<y+h && q.bottom>y).sort((a,b)=>(a.left-w)-(b.left-w));
-                    let x=l;
-                    for (const q of blocked) {
-                      if (x+w<=q.left) break;
-                      if (x<q.right) x=Math.ceil(q.right);
-                    }
-                    if (x<=r) return true;
-                  }
-                  return false;
-                });
-                tip.style.inlineSize=previous;
-                if (free) problems.push([i,'avoidable data overlap']);
-              }
+              else if (data.some(q=>hits(ti,q.box)) || keys.some(k=>hits(ti,k)) || [...svg.querySelectorAll('.va-inspect-axis-value')].some(el=>hits(ti,el.getBoundingClientRect()))) problems.push([i,'ink covered']);
+              else if (tip.hasAttribute('data-va-docked') && ti.top < host.querySelector('[data-va-tip-lane]').getBoundingClientRect().top) problems.push([i,'outside dock']);
+              else if (!tip.hasAttribute('data-va-docked') && Math.hypot(Math.max(ti.left-box.right,box.left-ti.right,0),Math.max(ti.top-box.bottom,box.top-ti.bottom,0))>120) problems.push([i,'not local']);
+              if (figure.getBoundingClientRect().height !== frame.height) problems.push([i,'layout shifted']);
             }
             return problems;
           },data);

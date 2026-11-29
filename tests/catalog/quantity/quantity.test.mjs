@@ -29,7 +29,7 @@ test('all quantity kinds compile using static capability and keep equivalent fal
 test('each signed comparison bar keeps its value, including the long negative bar on mobile', () => {
   const result = run(fixture('bar',1));
   const mobile = render(result).split('<div class="q-wide">')[0];
-  const values = [...mobile.matchAll(/class="q-value[^\"]*">([^<]+)</g)].map(m => Number(m[1]));
+  const values = [...mobile.matchAll(/class="q-value[^\"]*">([^<]+)</g)].map(m => Number(m[1].replace('−','-')));
   assert.deepEqual(values,result.spec.rows.map(r => r.values[0]));
   assert.match(mobile,/data-va-hue="magenta"[^>]*><rect[^>]*class="q-bar"/);
   assert.match(mobile,/data-va-hue="blue"[^>]*><rect[^>]*class="q-bar"/);

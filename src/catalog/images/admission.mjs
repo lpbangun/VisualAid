@@ -22,10 +22,10 @@ export function readCatalogAssets(entries) {
         ...(attribution && { identity:attribution.title, creator:attribution.creator, sourceUrl:attribution.sourceUrl,
           displayRights:{ label:attribution.licenceLabel, evidenceUrl:attribution.licenceUrl } }) } });
     if (lesson) {
-      if (lane !== 'sourced' || media.has(id)) throw new TypeError('Only a distinct sourced photo may be approved as lesson material.');
+      if (media.has(id)) throw new TypeError('Lesson material needs a distinct asset ID.');
       const original = media.get(key);
       media.set(id, { ...original, rights:{...original.rights, adaptation:{status:'allow'}},
-        provenance:{...original.provenance, lessonSource:true} });
+        provenance:{...original.provenance, lessonSource:lane === 'sourced'} });
     }
   }
   return media;

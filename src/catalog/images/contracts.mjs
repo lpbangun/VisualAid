@@ -33,7 +33,28 @@ const fraction = n => Number.isFinite(n) && n >= 0 && n <= 1;
 export const isPoint = p => Array.isArray(p) && p.length === 2 && fraction(p[0]) && fraction(p[1]);
 export const isBox = b => exact(b, ['type', 'x', 'y', 'width', 'height']) && b.type === 'box' &&
   [b.x, b.y, b.width, b.height].every(fraction) && b.width > 0 && b.height > 0 && b.x + b.width <= 1 && b.y + b.height <= 1;
-export const isLocation = p => (exact(p, ['type', 'at']) && p.type === 'point' && isPoint(p.at)) || isBox(p);
+const turn = (a,b,c) => (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]);
+const within = (n,a,b) => n >= Math.min(a,b) && n <= Math.max(a,b);
+const on = (a,b,p) => turn(a,b,p) === 0 && within(p[0],a[0],b[0]) && within(p[1],a[1],b[1]);
+function simplePolygon(p) {
+  if (!exact(p,['type','points']) || p.type !== 'polygon' || !Array.isArray(p.points) || p.points.length < 3 ||
+      p.points.length > 32 || !p.points.every(isPoint) || new Set(p.points.map(x=>x.join(','))).size !== p.points.length) return false;
+  const n = p.points.length, at = i => p.points[i%n];
+  let area = 0;
+  for (let i=0;i<n;i++) {
+    const a=at(i), b=at(i+1);
+    if (turn(a,b,at(i+2))===0) return false;
+    area += a[0]*b[1]-a[1]*b[0];
+    for (let j=i+2;j<n;j++) {
+      if (!i && j===n-1) continue;
+      const c=at(j),d=at(j+1);
+      if (on(a,b,c)||on(a,b,d)||on(c,d,a)||on(c,d,b)||(turn(a,b,c)*turn(a,b,d)<0 && turn(c,d,a)*turn(c,d,b)<0)) return false;
+    }
+  }
+  return Math.abs(area)>1e-10;
+}
+export { simplePolygon as isPolygon };
+export const isLocation = p => (exact(p, ['type', 'at']) && p.type === 'point' && isPoint(p.at)) || isBox(p) || simplePolygon(p);
 export const isImageSize = s => exact(s, ['width', 'height', 'aspect']) &&
   [s.width, s.height].every(n => integer(n, 1, MAX_DIMENSION)) && Array.isArray(s.aspect) && s.aspect.length === 2 &&
   [s.aspect[0], s.aspect[1]].every(n => integer(n, 1, MAX_DIMENSION)) && s.width * s.aspect[1] === s.height * s.aspect[0];

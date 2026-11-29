@@ -1,0 +1,101 @@
+const lerp = (a,b,t) => a + (b-a)*t;
+const clamp = (v,l,h) => Math.max(l, Math.min(h,v));
+const cross = (a,b,c) => (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]);
+const within = (a,b,x) => x >= Math.min(a,b)-1e-7 && x <= Math.max(a,b)+1e-7;
+const on = (a,b,c) => Math.abs(cross(a,b,c)) < 1e-7 && within(a[0],b[0],c[0]) && within(a[1],b[1],c[1]);
+export function segmentsIntersect([a,b],[c,d]) {
+  return on(a,b,c) || on(a,b,d) || on(c,d,a) || on(c,d,b) ||
+    (cross(a,b,c)*cross(a,b,d) < 0 && cross(c,d,a)*cross(c,d,b) < 0);
+}
+export const boxesOverlap = (a,b) => a.x < b.x+b.w && b.x < a.x+a.w && a.y < b.y+b.h && b.y < a.y+a.h;
+export function segmentHitsBox(segment, {x,y,w,h}) {
+  const p = [[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+  return segment.some(([a,b])=>within(x,x+w,a) && within(y,y+h,b)) || p.some((a,i)=>segmentsIntersect(segment,[a,p[(i+1)%4]]));
+}
+
+// The label is set in 14px system UI. These conservative per-character widths
+// leave room for typical proportional glyphs and both directions of text.
+const measure = text => Array.from(text).reduce((w,c) => w + (/^[ilI1.,'’: ]$/.test(c) ? 5 : /^[MW@%]$/.test(c) ? 14 : /^[A-Z]$/.test(c) ? 11 : /^[a-z0-9-]$/.test(c) ? 9 : 14),0);
+function wrap(label, max) {
+  const lines = [];
+  for (let word of label.split(/\s+/u)) {
+    if (measure(`${lines.at(-1) ?? ''} ${word}`) <= max && lines.length) { lines[lines.length-1] += ` ${word}`; continue; }
+    let letters = Array.from(word);
+    while (measure(letters.join('')) > max) {
+      let n = 1;
+      while (measure(letters.slice(0,n+1).join('')+'‐') <= max) n++;
+      lines.push(letters.splice(0,n).join('')+'‐');
+    }
+    lines.push(letters.join(''));
+  }
+  return lines;
+}
+
+/** A collision-free, source-coordinate-preserving drawing. Candidate leaders
+ * are straight from the part to a label outside the raster. On each gutter,
+ * part projections and label positions follow the same order. Dense inputs
+ * that cannot be routed safely have an explicit unlocated-in-drawing entry. */
+export function gutterLayout(marks, width, ratio, heightLimit = Infinity, widthLimit = Infinity) {
+  const shallow = ratio < .62;
+  const outer = width < 370 ? 4 : 8;
+  const gutter = width < 370 ? 72 : width < 550 ? 91 : 127;
+  const side = width >= 365 || marks.length >= 6;
+  const sideWidth = side ? gutter : 0;
+  const w = Math.min(width - 2*(sideWidth+outer), heightLimit/ratio, widthLimit);
+  const h = w*ratio, dense = marks.length > 5 && width < 690;
+  const band = dense ? 109 : 56;
+  const raster = { x:(width-w)/2, y:band, w, h };
+  const x0 = raster.x, x1 = x0+w, y0 = band, y1 = y0+h;
+  const fullHeight = y1+band;
+  const split = Array.from({length:marks.length},()=>[]);
+  const sides = ['left','right','top','bottom'];
+  for (const [i,m] of marks.entries()) {
+    const [u,v] = m.at, anchor = [lerp(x0,x1,u), lerp(y0,y1,v)];
+    for (const edge of sides) {
+      const vertical = edge === 'left' || edge === 'right', start = edge === 'left' || edge === 'top';
+      if (vertical && !side) continue;
+      const maxW = vertical ? sideWidth-13 : Math.min(164, width < 370 ? 102 : 150);
+      const lines = wrap(m.label,maxW), bw = Math.ceil(Math.max(...lines.map(measure))) + 8, bh = lines.length * 17 + 8;
+      if ((!vertical && bh > band-8) || bw > width - 2*outer || bh > fullHeight - 2*outer) continue;
+      const projected = anchor[vertical ? 1 : 0], size = vertical ? bh : bw;
+      const low = outer+size/2, high = (vertical ? fullHeight : width)-outer-size/2;
+      // Vary the label along its gutter. Consider both sides of the
+      // projection so local crowding doesn't force an opposite-edge label.
+      const values = [...new Set([0, .55, -.55, 1, -1, 1.55,-1.55,2.2,-2.2,3,-3].map(d=>clamp(projected+d*(size+5),low,high)))];
+      for (const pos of values) for (const track of dense && !vertical ? [0,1] : [0]) {
+        const x = vertical ? start ? x0-11-bw : x1+11 : pos-bw/2;
+        const y = vertical ? pos-bh/2 : start ? y0-10-bh-track*(bh+6) : y1+10+track*(bh+6);
+        if (x < 0 || y < 0 || x+bw > width || y+bh > fullHeight) continue;
+        const box = {x,y,w:bw,h:bh};
+        const end = vertical ? [start ? x+bw+4 : x-4,pos] : [pos,start ? y+bh+4 : y-4];
+        const penalty = vertical && shallow ? 8 : 0;
+        split[i].push({...m,edge,box,lines,projected,pos,index:i,segment:[anchor,end],cost:Math.hypot(anchor[0]-end[0],anchor[1]-end[1])+penalty});
+      }
+    }
+    split[i].sort((a,b)=>a.cost-b.cost);
+  }
+  const consistent = (a,b) => !(a.edge === b.edge && (a.pos-b.pos)*(a.projected-b.projected)<0) &&
+    !boxesOverlap({x:a.box.x-3,y:a.box.y-2,w:a.box.w+6,h:a.box.h+4},b.box) && !segmentsIntersect(a.segment,b.segment) &&
+    !segmentHitsBox(a.segment,b.box) && !segmentHitsBox(b.segment,a.box);
+  // A small bounded beam provides deterministic global trade-offs while keeping
+  // rendering predictable (including pathological coincident points).
+  const ordered = split.map((choices,index)=>({choices,index})).sort((a,b)=>a.choices.length-b.choices.length ||
+    (b.choices[0]?.cost ?? 0) - (a.choices[0]?.cost ?? 0));
+  let beam = [{placed:[], skipped:[], score:0}];
+  for (const {choices,index} of ordered) {
+    const states = [];
+    for (const state of beam) {
+      for (const next of choices) {
+        if (state.placed.every(p=>consistent(next,p))) states.push({placed:[...state.placed,next],skipped:state.skipped,score:state.score+next.cost});
+      }
+      states.push({...state, skipped:[...state.skipped,index]});
+    }
+    states.sort((a,b)=>a.skipped.length-b.skipped.length || a.score-b.score);
+    beam=states.slice(0,dense ? 72 : 24);
+  }
+  const best=beam[0];
+  const placed=best.placed.sort((a,b)=>a.index-b.index);
+  const cropTop=Math.min(y0,...placed.map(a=>a.box.y))-outer;
+  const cropBottom=Math.max(y1,...placed.map(a=>a.box.y+a.box.h))+outer;
+  return {raster, width, fullHeight, viewportY:cropTop, viewportHeight:cropBottom-cropTop, placed, skipped:best.skipped.map(i=>marks[i])};
+}

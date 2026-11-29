@@ -1,7 +1,8 @@
+import { gutterLayout } from './label-layout.mjs';
 import { createRequire } from 'node:module';
 import { exact, isId } from '../../spec.mjs';
 import { copyJSON, requireThat } from '../../library/schema.mjs';
-import { isBox, isLocation, isPoint, MAX_ANNOTATIONS, plainText } from './contracts.mjs';
+import { isLocation, MAX_ANNOTATIONS, plainText } from './contracts.mjs';
 
 /** @typedef {'pin'|'region'|'callout'|'hotspot'} MarkType */
 /** @typedef {{type:MarkType, entity:string}} AnnotationIntent Evaluated image; no writer-supplied positions. */
@@ -33,31 +34,7 @@ export const approvedAnnotationSchema = {type:'array', maxItems:MAX_ANNOTATIONS,
     {oneOf:(type === 'callout' ? ['point','box','polygon'] : ['box','polygon']).map(g => geometrySchemas[g])}},
 }))}};
 
-const cross = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-const between = (n, a, b) => n >= Math.min(a, b) && n <= Math.max(a, b);
-const onSegment = (a, b, p) => cross(a, b, p) === 0 && between(p[0], a[0], b[0]) && between(p[1], a[1], b[1]);
-function intersects(a, b, c, d) {
-  return onSegment(a, b, c) || onSegment(a, b, d) || onSegment(c, d, a) || onSegment(c, d, b) ||
-    (cross(a, b, c) * cross(a, b, d) < 0 && cross(c, d, a) * cross(c, d, b) < 0);
-}
-function isPolygon(p) {
-  if (!exact(p, ['type', 'points']) || p.type !== 'polygon' || !Array.isArray(p.points) ||
-      p.points.length < 3 || p.points.length > 32 || !p.points.every(isPoint) ||
-      new Set(p.points.map(x => x.join(','))).size !== p.points.length) return false;
-  const n = p.points.length, at = i => p.points[i % n];
-  let area = 0;
-  for (let i = 0; i < n; i++) {
-    if (cross(at(i), at(i + 1), at(i + 2)) === 0) return false; // no flat vertices or backtracking
-    area += at(i)[0] * at(i + 1)[1] - at(i + 1)[0] * at(i)[1];
-    for (let j = i + 2; j < n; j++) {
-      if (i === 0 && j === n - 1) continue;
-      if (intersects(at(i), at(i + 1), at(j), at(j + 1))) return false;
-    }
-  }
-  return Math.abs(area) > 1e-10;
-}
-const geometryFits = (type, g) => type === 'pin' ? isLocation(g) && g.type === 'point' :
-  type === 'callout' ? isLocation(g) || isPolygon(g) : isBox(g) || isPolygon(g);
+const geometryFits = (type, g) => isLocation(g) && (type === 'callout' || (type === 'pin' ? g.type === 'point' : g.type !== 'point'));
 
 function validateMarks(value, approved) {
   const a = copyJSON(value);
@@ -89,14 +66,14 @@ export function compileApprovedAnnotations(value, bindEntity) {
   return bindAnnotations(approved, bindEntity).map((m, i) => ({...m, geometry:approved[i].geometry}));
 }
 
-/** Model locations may supply boxes but not polygons or prose. A point does not
+/** Model locations may supply outlines but not prose. A point does not
  * justify inventing a region (or its hotspot). Keep original ordinals on loss. */
 export function locateAnnotations(bound, parts) {
   const byId = new Map(parts.map(p => [p.id, p.location]));
   const annotations = [], dropped = [];
   for (const m of bound) {
     let geometry = byId.get(m.entity.id);
-    if (geometry?.type === 'box' && m.type === 'pin') geometry = {type:'point', at:geometryAnchor(geometry)};
+    if (geometry && geometry.type !== 'point' && m.type === 'pin') geometry = {type:'point', at:geometryAnchor(geometry)};
     if (geometry && geometryFits(m.type, geometry)) annotations.push({...m, geometry});
     else dropped.push(m);
   }
@@ -187,72 +164,38 @@ export function renderAnnotationOverlay(input, width, height) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true" focusable="false" style="forced-color-adjust:none;pointer-events:none" stroke-linejoin="round" stroke-linecap="round">${shapes}${regions}${badges}</svg>`;
 }
 
-// The margin plate is shared by previews and the verification composite. The
-// dark/light double line is legible over both bright and dark image details.
-export function renderMarginAnnotations(input, width, height) {
-  if (input.length > 8) return {svg:renderAnnotationOverlay(input, width, height), fullHeight:height};
-  const a = readBound(input).map(m => ({...m, at:geometryAnchor(m.geometry)}));
-  if (!a.length) return {svg:'', fullHeight:height};
-  const columns = Math.min(a.length, width >= 580 ? 4 : 3), cell = width / columns;
-  const maxChars = Math.max(8, Math.floor((cell - 12) / 8.6));
-  function wrap(label) {
-    const lines = [''];
-    for (let word of label.split(/\s+/u)) {
-      while (word.length > maxChars) {
-        if (lines.at(-1)) lines.push('');
-        lines[lines.length - 1] = word.slice(0, maxChars - 1) + '‐';
-        lines.push(''); word = word.slice(maxChars - 1);
-      }
-      if ((lines.at(-1) + ' ' + word).length > maxChars) lines.push(word);
-      else lines[lines.length - 1] = `${lines.at(-1)} ${word}`.trim();
+// Both the library figure and the judge composite use this exact geometry.
+export function renderMarginAnnotations(input, width, height, options = {}) {
+  const a = readBound(input).map(m => ({...m, at:geometryAnchor(m.geometry), label:m.entity.label}));
+  const layout = gutterLayout(a, width, height/width, options.heightLimit, options.widthLimit);
+  const {raster:r, placed, skipped, viewportY:top, viewportHeight:fullHeight} = layout;
+  const inkStroke = (shape, dashed = false) => shape(`stroke="${dark}" stroke-width="4"`) + shape(`stroke="${paper}" stroke-width="2.5"`) +
+    shape(`stroke="${ink}" stroke-width="1.2"${dashed ? ` stroke-dasharray="${dash}"` : ''}`);
+  const layers = [], targets = [], labels = [];
+  for (const {type, entity, number, geometry:g, segment, box, lines} of placed) {
+    const [[ax,ay],[ex,ey]] = segment;
+    const shape = g.type === 'box' ? `<rect x="${r.x+g.x*r.w}" y="${r.y+g.y*r.h}" width="${g.width*r.w}" height="${g.height*r.h}"` :
+      g.type === 'polygon' ? `<polygon points="${g.points.map(([x,y])=>`${r.x+x*r.w},${r.y+y*r.h}`).join(' ')}"` : null;
+    const data = `data-va-part="${entity.id}"`;
+    const outline = shape && type !== 'pin' && g.type !== 'point' && (type !== 'callout' || options.outlines);
+    const stroke = inkStroke(extra => `<path d="M${ax} ${ay} L${ex} ${ey}" ${extra}/>`);
+    const region = outline ? `<g class="va-img-outline">${inkStroke(extra=>`${shape} ${extra}/>`, type !== 'hotspot')}</g>` : '';
+    layers.push(`<g ${data} class="va-img-mark">${region}${stroke}<circle data-va-anchor="${entity.id}" cx="${ax}" cy="${ay}" r="3.2" fill="${paper}" stroke="${dark}" stroke-width="1.5"/></g>`);
+    if (type === 'hotspot' && outline) {
+      const area = g.type === 'box' ? g.width*g.height : Math.abs(g.points.reduce((sum,[x,y],i)=>{
+        const [nx,ny] = g.points[(i+1)%g.points.length]; return sum+x*ny-y*nx;
+      },0)) / 2;
+      targets.push({area, svg:`${shape} ${data} data-hotspot="${number}" class="va-img-hotspot-target" opacity="0"/>`});
     }
-    return lines;
+    const x = box.x+box.w/2, y = box.y+box.h/2-17*(lines.length-1)/2;
+    labels.push(`<g data-entity="${entity.id}" ${data} class="va-img-gutter-label"${type === 'hotspot' ? ` data-hotspot="${number}"` : ''}>` +
+      `<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="3" fill="${paper}"/>` +
+      `<text x="${x}" y="${y}" fill="${dark}" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="14" font-weight="650">` +
+      lines.map((line,i)=>`<tspan x="${x}" dy="${i?17:0}">${escapeText(line)}</tspan>`).join('') + '</text></g>');
   }
-  // Put the nearest marks on the nearest edge for crowded plates so labels
-  // occupy at most two rows at either edge. Keep horizontal order on each row.
-  const sorted = [...a].sort((p,q) => p.at[1] - q.at[1]);
-  const upperCount = height > width ? sorted.filter(m => m.at[1] < .5).length : a.length <= columns ? 0 : Math.floor(a.length / 2);
-  const top = sorted.slice(0, upperCount), bottom = sorted.slice(upperCount);
-  const plan = group => {
-    const rows = [];
-    [...group].sort((p,q) => p.at[0] - q.at[0]).forEach((m,i) => {
-      const row = Math.floor(i / columns);
-      (rows[row] ??= []).push({...m, words:wrap(m.entity.label)});
-    });
-    return rows.map(items => ({items, depth:16 + 18 * Math.max(...items.map(m => m.words.length))}));
-  };
-  const t = plan(top), b = plan(bottom);
-  const margin = rows => rows.reduce((sum,r) => sum + r.depth, 0);
-  const offset = margin(t), fullHeight = offset + height + margin(b);
-  const inkStroke = (shape, dashed = false) => `${shape(`stroke="${dark}" stroke-width="5"`)}${shape(`stroke="${paper}" stroke-width="3"`)}${shape(`stroke="${ink}" stroke-width="1.25"${dashed ? ` stroke-dasharray="${dash}"` : ''}`)}`;
-  let leaders = '';
-  const labels = [];
-  for (const [rows, before] of [[t,true],[b,false]]) {
-    let y = before ? offset : offset + height;
-    for (const {items, depth} of rows) {
-      const edge = before ? offset : offset + height;
-      items.forEach(({at, geometry:g, words, entity, type, number}, i) => {
-        const lx = (i + .5) * width / items.length, ly = before ? y - 9 : y + 9;
-        const [ax, ay] = [at[0] * width, offset + at[1] * height];
-        const d = `M${ax},${ay} L${lx},${edge} V${ly}`;
-        leaders += inkStroke(stroke => `<path d="${d}" ${stroke}/>`);
-        if (type === 'region' || type === 'hotspot') {
-          const shape = g.type === 'box' ? `<rect x="${g.x * width}" y="${offset + g.y * height}" width="${g.width * width}" height="${g.height * height}"` :
-            `<polygon points="${g.points.map(([x,y]) => `${x * width},${offset + y * height}`).join(' ')}"`;
-          leaders += inkStroke(stroke => `${shape} ${stroke}/>`, type === 'region');
-          if (type === 'hotspot') leaders += `${shape} data-hotspot="${number}" class="va-img-hotspot-target"/>`;
-        }
-        leaders += `<circle data-va-anchor="${entity.id}" cx="${ax}" cy="${ay}" r="3.5" fill="${paper}" stroke="${dark}" stroke-width="1.5"/>`;
-        const lineY = before ? ly - 4 - 18 * (words.length - 1) : ly + 14;
-        labels[number] = `<g data-entity="${entity.id}"${type === 'hotspot' ? ` data-hotspot="${number}"` : ''}>` +
-          (type === 'hotspot' ? `<rect x="${lx-cell/2+2}" y="${lineY-19}" width="${cell-4}" height="${Math.max(26, 18 * words.length + 8)}" opacity="0"/>` : '') +
-          `<text x="${lx}" y="${lineY}" fill="${dark}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="650">` +
-          words.map((word,j) => `<tspan x="${lx}" dy="${j ? 18 : 0}">${escapeText(word)}</tspan>`).join('') + '</text></g>';
-      });
-      y += before ? -depth : depth;
-    }
-  }
-  return {offset, fullHeight, svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${fullHeight}" viewBox="0 0 ${width} ${fullHeight}" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">${leaders}${labels.join('')}</svg>`};
+  // Numbered groups keep their stable source order, independent of which gutter they use.
+  const missing = skipped.length ? `<ul class="va-img-unplotted">${skipped.map(m=>`<li>${escapeText(m.entity.label)} (see part notes)</li>`).join('')}</ul>` : '';
+  return {layout, raster:{...r,y:r.y-top}, missing, fullHeight, svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${fullHeight}" viewBox="0 ${top} ${width} ${fullHeight}" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">${layers.join('')}${targets.sort((a,b)=>b.area-a.area).map(t=>t.svg).join('')}${labels.join('')}</svg>`};
 }
 
 /** The native disclosure is the keyboard-operable counterpart to each hotspot.

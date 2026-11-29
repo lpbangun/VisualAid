@@ -7,19 +7,24 @@ export function imageStyles(id) {
 ${s} .va-img-plate { max-inline-size: min(100%, var(--va-img-limit, 47rem)); margin-inline: auto; }
 ${s} .va-img-canvas, ${s} .va-img-split { position: relative; isolation: isolate; background: var(--va-paper-2); }
 ${s} :is(.va-img-canvas,.va-img-split) { max-inline-size: var(--va-img-limit); margin-inline: auto; }
-${s} .va-img-annotation-stage { container-type: inline-size; }
+${s} .va-img-annotation-stage { container-type: inline-size; position: relative; }
 ${s} .va-img-annotated { position: relative; padding-top: var(--va-img-depth); }
-${s} .va-img-annotated > img { position: absolute; top: 0; margin-block-start: var(--va-img-offset); width: 100%; height: auto; }
+${s} .va-img-annotated > img { position: absolute; top: 0; left: var(--va-img-x); margin-block-start: var(--va-img-offset); width: var(--va-img-width); height: auto; }
 ${s} .va-img-annotated > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; forced-color-adjust: none; }
-${s} :is(.va-img-overlay-medium,.va-img-overlay-wide) { display: none; }
-@container (min-width: 360px) {
-  ${s} .va-img-overlay-medium { display: block; }
-  ${s} .va-img-overlay-compact { display: none; }
-}
-@container (min-width: 580px) {
-  ${s} .va-img-overlay-wide { display: block; }
-  ${s} .va-img-overlay-medium { display: none; }
-}
+${s} .va-img-annotation-stage > [class^="va-img-overlay-"] { display: none; }
+${[0,345,420,500,585,690,815,975,1100].map((w,i,a) => `@container (width >= ${w}px)${a[i+1] ? ` and (width < ${a[i+1]}px)` : ''} { ${s} .va-img-annotation-stage > .va-img-overlay-${i} { display:block; } }`).join('\n')}
+${s}[data-va-parts-mounted] .va-img-gutter-label { pointer-events: all; cursor: pointer; }
+${s} .va-img-gutter-label[data-va-active] rect { fill: var(--va-hue-tint); stroke: var(--va-hue-ink); stroke-width: 1.5; }
+${s} .va-img-mark[data-va-active] circle { stroke-width: 3.5; r: 5px; }
+${s} .va-img-mark[data-va-active] .va-img-outline > :first-child { stroke-width: 6; }
+${s} .va-img-mark[data-va-active] .va-img-outline > :last-child { stroke-width: 2.2; }
+${s} [data-va-note][data-va-active] { background: var(--va-hue-tint); }
+${s} .va-img-key ul { list-style:none; margin:0; padding: .65rem 0 0; border-block-start:1px solid var(--va-grid); display:grid; gap:.5rem .75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
+${s} .va-img-key [data-va-note] { padding:.25rem .45rem; }
+${s} .va-img-key strong { display:inline-flex; align-items:center; min-height:24px; }
+${s} .va-img-key strong:focus-visible { ${focusRing} }
+${s} .va-img-part-detail { position:absolute; z-index:1; pointer-events:none; box-sizing:border-box; max-width:min(17rem, 92%); border:1px solid var(--va-hue-ink); border-inline-start:3px solid var(--va-hue-mark); background:var(--va-paper); color:var(--va-ink); padding:.45rem .6rem; font-size:.875rem; }
+${s} .va-img-unplotted { margin:.25rem 0; color:var(--va-muted); font-size:.85rem; }
 ${s} .va-img-canvas::after, ${s} .va-img-split::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--va-rule); pointer-events: none; }
 ${s} .va-img-canvas > img, ${s} .va-img-split img { display: block; width: 100%; height: auto; }
 ${s} .va-img-canvas > svg, ${s} .va-img-tiles { position: absolute; inset: 0; width: 100%; height: 100%; }

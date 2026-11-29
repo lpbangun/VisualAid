@@ -1,0 +1,85 @@
+.va-frame {
+  box-sizing: border-box;
+  inline-size: 100%; min-inline-size: 0;
+  margin: 0; padding: clamp(.75rem, 3%, 1.5rem);
+  background: var(--va-paper); color: var(--va-ink);
+  border: 1px solid var(--va-grid); border-radius: .4rem;
+  font: 1rem/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.va-frame *, .va-frame *::before, .va-frame *::after { box-sizing: border-box; }
+.va-frame [hidden] { display: none !important; }
+.va-frame :is(button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--va-ink); outline-offset: 2px;
+}
+.va-frame :is(button, summary) { min-block-size: 24px; min-inline-size: 24px; }
+.va-frame button {
+  font: inherit; color: var(--va-ink); background: var(--va-paper-2);
+  border: 1px solid var(--va-rule); border-radius: .2rem; padding: .25em .65em;
+}
+.va-frame button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+.va-family {
+  display: inline-flex; gap: .4em; align-items: center;
+  font-size: .8rem; font-weight: 650; color: var(--va-hue-ink);
+}
+.va-caption { display: block; font-size: 1.15rem; margin-block: .4rem 0; }
+.va-visual { min-inline-size: 0; margin-block: 1.1rem; }
+.va-visual > svg { display: block; max-inline-size: 100%; block-size: auto; }
+.va-marker { flex: none; fill: var(--va-hue-mark); stroke: var(--va-hue-mark); }
+.va-alt { border-block-start: 1px solid var(--va-grid); padding-block-start: .65rem; }
+.va-alt > summary { color: var(--va-ink-2); cursor: pointer; width: fit-content; }
+.va-frame :is(ol, ul) { padding-inline-start: 1.5rem; }
+.va-frame p { margin-block: .6rem; }
+.va-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.va-table th, .va-table td { text-align: start; padding: .4em .35em; border-block-end: 1px solid var(--va-grid); vertical-align: top; }
+.va-table thead { background: var(--va-paper-2); }
+.va-axis path { fill: none; stroke: var(--va-rule); }
+.va-axis text { fill: var(--va-ink-2); font: .85rem system-ui, sans-serif; }
+.va-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; list-style: none; }
+.va-legend li { display: flex; gap: .25rem; align-items: center; }
+
+/* Reference plots use a percentage track; labels stay in reflowing HTML. */
+.va-plot { display: grid; gap: .75rem; direction: ltr; }
+.va-plot-group { display: grid; gap: .3rem; }
+.va-plot-label { font-weight: 650; }
+.va-observation { display: grid; gap: .12rem; min-block-size: 24px; border-radius: .15rem; }
+.va-observation:hover, .va-observation:focus-visible { background: var(--va-paper-2); }
+.va-observation-label { display: flex; align-items: center; gap: .4em; flex-wrap: wrap; font-size: .88rem; }
+.va-exact { font-variant-numeric: tabular-nums; }
+.va-track { display: block; block-size: 1.25rem; position: relative; margin-inline: .5rem; }
+.va-zero { position: absolute; block-size: 100%; border-inline-start: 1px solid var(--va-rule); }
+.va-bar { position: absolute; inset-block: .22rem; background: var(--va-hue-mark); }
+.va-zero-value { position: absolute; inset-block: .22rem; border-inline-start: 2px solid var(--va-hue-mark); }
+.va-dot { position: absolute; inset-block-start: 50%; transform: translate(-50%, -50%); line-height: 0; }
+.va-track-axis { display: flex; justify-content: space-between; border-block-start: 1px solid var(--va-rule); margin-inline: .5rem; font-size: .8rem; gap: .5rem; }
+.va-track-axis span:last-child { text-align: end; }
+.va-track-axis span:nth-child(2) { text-align: center; }
+.va-axis-label { text-align: center; font-size: .9rem; color: var(--va-ink-2); }
+.va-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.2rem; }
+.va-comparison section { min-inline-size: 0; }
+.va-comparison h3 { font: 650 1rem/1.4 system-ui, sans-serif; margin-block: .5rem .8rem; }
+.va-toggle-controls { margin-block-end: .8rem; }
+
+.va-frame :is(.va-flow, .va-stack) { list-style: none; display: grid; gap: .65rem; padding: 0; counter-reset: step; }
+.va-frame :is(.va-flow, .va-stack) > li { box-sizing: border-box; min-inline-size: 0; counter-increment: step; }
+.va-step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .55rem; padding: .5rem .75rem; background: var(--va-hue-tint); border: 1px solid var(--va-hue-mark); }
+.va-step-index { color: var(--va-hue-ink); font-weight: 650; }
+.va-stack { gap: 0 !important; }
+.va-stack > li + li .va-step { border-block-start: 0; }
+.va-stack .va-step { border-inline-start-width: .3rem; }
+.va-connector { display: flex; align-items: baseline; gap: .55em; padding-inline: 1em; color: var(--va-ink-2); }
+.va-connector-arrow { color: var(--va-hue-ink); font-weight: 700; }
+.va-passage { margin: 0; font: 1.12rem/1.9 Georgia, serif; }
+.va-passage mark { color: var(--va-ink); background: var(--va-hue-tint); border-block-end: 2px solid var(--va-hue-mark); }
+.va-passage sup { color: var(--va-hue-ink); margin-inline-start: .18em; font: 650 .75em system-ui, sans-serif; vertical-align: super; }
+.va-annotations { margin-block: .65rem 0; }
+
+@media (forced-colors: active) {
+  .va-frame, .va-alt, .va-table th, .va-table td { border-color: currentColor; }
+  .va-marker { fill: currentColor; stroke: currentColor; }
+  .va-axis path { stroke: currentColor; }
+  .va-axis text { fill: currentColor; }
+  .va-bar { border: 1px solid currentColor; }
+  .va-zero, .va-zero-value, .va-step, .va-passage mark { border-color: currentColor; }
+}
+EOF

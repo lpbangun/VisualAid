@@ -1,0 +1,184 @@
+import { readFileSync, statSync } from 'node:fs';
+import { readBrief } from '../explainer/v2/brief.mjs';
+import { Diagnostic, canonical, freeze, hash, readJSON } from '../explainer/v2/validate.mjs';
+import { bindingContext } from './bind.mjs';
+import { KindDiagnostic, identifier, requireAt } from './contracts.mjs';
+import { renderFrame } from './frame.mjs';
+import { assertSchema, rejectMarkup, validateFields } from './schema.mjs';
+import { hueById, tokens } from './tokens.mjs';
+
+export { tokens };
+export const catalog = freeze(JSON.parse(readFileSync(new URL('./catalog.v1.json', import.meta.url), 'utf8')));
+const kinds = new Map(catalog.kinds.map(kind => [kind.id, kind]));
+const families = new Map(catalog.families.map(family => [family.id, family]));
+const modules = new Map();
+for (const entry of catalog.kinds) {
+  const url = new URL(`./kinds/${entry.family}/${entry.id}.mjs`, import.meta.url);
+  // Only a missing entrypoint means "unbuilt". Broken imports must fail loudly.
+  try { statSync(url); } catch (e) { if (e.code === 'ENOENT') continue; throw e; }
+  const module = await import(url);
+  if (module.id !== entry.id || typeof module.compile !== 'function' || typeof module.render !== 'function' ||
+      (entry.requires.includes('render.interact') && typeof module.mount !== 'function') ||
+      (!catalog.terminalFallbacks.includes(entry.fallback) && typeof module.fallback !== 'function')) {
+    throw new TypeError(`Bad kind module: ${entry.id}`);
+  }
+  const schema = freeze(readJSON(module.schema));
+  assertSchema(schema);
+  modules.set(entry.id, { module, schema });
+}
+export const assets = freeze({ tokens: new URL('./tokens.css', import.meta.url).href, frame: new URL('./frame.css', import.meta.url).href });
+export const version = catalog.version;
+export const registeredKinds = Object.freeze([...modules.values()].map(({ module }) => module));
+
+const capabilityIds = new Set(catalog.capabilities.map(c => c.id));
+function effective({ capabilities = [], reducedMotion = false } = {}, policy) {
+  if ((!Array.isArray(capabilities) && !(capabilities instanceof Set)) || typeof reducedMotion !== 'boolean') throw new TypeError('Declare a capability array or Set and a boolean reducedMotion preference.');
+  const set = new Set(capabilities);
+  for (const id of set) if (!capabilityIds.has(id)) throw new TypeError(`Unknown host capability: ${id}`);
+  for (const { id, always } of catalog.capabilities) if (always) set.add(id);
+  if (reducedMotion) set.delete('render.motion');
+  if (policy?.interaction === false) { set.delete('render.interact'); set.delete('render.motion'); }
+  return set;
+}
+function discovery(capabilities, allowVisuals = true) {
+  return freeze({ version, capabilities: [...capabilities].sort(), kinds: catalog.kinds.map(entry => {
+    const built = modules.has(entry.id), missing = entry.requires.filter(id => !capabilities.has(id));
+    return { ...entry, built, available: built && !missing.length && allowVisuals,
+      reason: !built ? 'unbuilt' : !allowVisuals ? 'visual-policy' : missing.length ? 'missing-capability' : null,
+      missing, schema: modules.get(entry.id)?.schema ?? null };
+  }) });
+}
+export const discover = options => discovery(effective(options));
+
+const str = x => typeof x === 'string' && x.trim().length > 0;
+const keys = (x, names) => x && Object.keys(x).length === names.length && names.every(k => Object.hasOwn(x, k));
+function validAlt(block) {
+  if (block?.type === 'paragraph') return keys(block, ['type', 'text']) && str(block.text);
+  if (block?.type === 'list') return keys(block, ['type', 'items', 'ordered']) && typeof block.ordered === 'boolean' &&
+    Array.isArray(block.items) && block.items.length && block.items.every(str);
+  if (block?.type === 'table') return keys(block, ['type', 'headers', 'rows']) && Array.isArray(block.headers) && block.headers.length &&
+    block.headers.every(str) && Array.isArray(block.rows) && block.rows.length && block.rows.every(row => Array.isArray(row) && row.length === block.headers.length && row.every(str));
+  return false;
+}
+function prepare(entry, data, fields, captionId) {
+  const { module, schema } = modules.get(entry.id);
+  validateFields(fields, schema, '/fields');
+  const { ctx, checkKeep, bindings, refs } = bindingContext(data);
+  const caption = ctx.claim(captionId, '/caption');
+  const result = readJSON(module.compile(freeze(fields), ctx), '/$compiled');
+  if (!keys(result, ['spec', 'alt', 'diagnostics']) || !result.spec || Array.isArray(result.spec) || typeof result.spec !== 'object' ||
+    !Array.isArray(result.alt) || !result.alt.length || !result.alt.every(validAlt) || !Array.isArray(result.diagnostics) ||
+    !result.diagnostics.every(d => keys(d, ['code', 'path', 'severity', 'message', 'repair']) && ['warning', 'info'].includes(d.severity) &&
+      [d.code, d.message, d.repair].every(str) && typeof d.path === 'string' && (d.path === '' || d.path.startsWith('/')))) {
+    throw new TypeError(`Invalid compiled output from ${entry.id}`);
+  }
+  return { ...result, caption, bindings: bindings(), refs: refs(), checkKeep };
+}
+
+const produced = new WeakSet();
+const allowVisuals = data => data.b.policy.visuals && !data.b.policy.preferWords && data.b.task.need !== 'words';
+const issue = (code, path, severity, message, repair) => ({ code, path, severity, message, repair });
+const proposalSchema = {
+  type: 'object', additionalProperties: false, required: ['version', 'task', 'kind', 'caption', 'fields'],
+  properties: { version: { const: version }, task: identifier, kind: identifier, caption: identifier,
+    // The selected module validates the entire fields object.
+    fields: { type: 'object' } },
+};
+function compileBound(data, raw, capabilities, forceFallback) {
+  const diagnostics = [];
+  let requestedKind = null;
+  try {
+    const p = readJSON(raw);
+    rejectMarkup(p);
+    // Each module schema owns fields. Envelope validation is independent of kind availability.
+    const { fields: _, ...properties } = proposalSchema.properties;
+    validateFields(p, { ...proposalSchema, properties: { ...properties, fields: {} } }, '');
+    requireAt(p.fields && typeof p.fields === 'object' && !Array.isArray(p.fields), '/fields', 'Expected a fields object.', { code: 'invalid-proposal' });
+    requestedKind = p.kind;
+    requireAt(p.task === data.b.task.id, '/task', 'Proposal does not target this task.', { code: 'task-mismatch' });
+    const original = kinds.get(p.kind);
+    requireAt(original, '/kind', 'Unknown catalog kind.', { code: 'unknown-kind' });
+    requireAt(modules.has(p.kind), '/kind', `${p.kind} is not built in this registry.`, { code: 'unbuilt-kind' });
+    const primary = prepare(original, data, p.fields, p.caption);
+    primary.checkKeep();
+    diagnostics.push(...primary.diagnostics);
+    let entry = original, selected = primary, fields = p.fields;
+    const visited = new Set();
+    if (!allowVisuals(data)) {
+      diagnostics.push(issue('visual-policy', '/kind', 'warning', 'Host policy selected words instead of a visual.', 'Offer the source-bound text alternative.'));
+      entry = null;
+    }
+    while (entry && (forceFallback || entry.requires.some(id => !capabilities.has(id)) || !selected)) {
+      if (visited.has(entry.id)) throw new Error(`Fallback loop reached ${entry.id}`);
+      visited.add(entry.id);
+      const missing = entry.requires.filter(id => !capabilities.has(id));
+      diagnostics.push(issue('kind-fallback', '/kind', 'warning', `${entry.id} → ${entry.fallback}${missing.length ? ` (missing ${missing.join(', ')})` : ''}.`, 'Declare the optional capabilities only if the host provides them.'));
+      forceFallback = false;
+      const target = kinds.get(entry.fallback);
+      if (!target) { entry = null; break; }
+      if (!modules.has(target.id)) {
+        diagnostics.push(issue('unbuilt-fallback', '/kind', 'warning', `${target.id} is not built in this registry.`, 'Use a built kind or continue with the source-bound alternative.'));
+        selected = null;
+      } else if (selected) {
+        const mapped = modules.get(entry.id).module.fallback(fields, selected.spec, target.id);
+        if (mapped === null) {
+          diagnostics.push(issue('fallback-incompatible', '/fields', 'warning', `${target.id} cannot represent this input.`, 'Read the source-bound alternative.'));
+          selected = null;
+        } else {
+          fields = readJSON(mapped, '/fields');
+          rejectMarkup(fields, '/fields');
+          selected = prepare(target, data, fields, p.caption);
+          for (const [key, ids] of Object.entries(selected.bindings)) {
+            requireAt(ids.every(id => primary.bindings[key].includes(id)), '/fields', 'Fallback introduced a new source binding.', { code: 'fallback-evidence-mismatch' });
+          }
+          diagnostics.push(...selected.diagnostics);
+        }
+      } else {
+        diagnostics.push(issue('fallback-unmapped', '/fields', 'warning', `No bound fields are available for ${target.id}.`, 'Continue with the source-bound text alternative.'));
+      }
+      entry = target;
+    }
+    const result = { ok: true, version, audience: 'host-only', requestedKind, kind: entry?.id ?? 'words',
+      caption: primary.caption, spec: entry ? selected.spec : {}, alt: primary.alt, bindings: primary.bindings, refs: primary.refs };
+    const compiled = freeze({ ...result, revision: hash(result), diagnostics });
+    produced.add(compiled);
+    return compiled;
+  } catch (e) {
+    if (!(e instanceof Diagnostic || e instanceof KindDiagnostic)) throw e;
+    return freeze({ ok: false, version, audience: 'host-only', requestedKind, kind: null, spec: null, alt: null, diagnostics: [...diagnostics, e.issue] });
+  }
+}
+
+export function createCatalogHost(brief, options) {
+  const data = readBrief(brief);
+  const capabilities = effective(options, data.b.policy);
+  return Object.freeze({ discover: () => discovery(capabilities, allowVisuals(data)),
+    compile: proposal => compileBound(data, proposal, capabilities, false),
+    compileFallback: proposal => compileBound(data, proposal, capabilities, true) });
+}
+export const compile = (brief, proposal, options) => createCatalogHost(brief, options).compile(proposal);
+export const compileFallback = (brief, proposal, options) => createCatalogHost(brief, options).compileFallback(proposal);
+
+function checked(result) {
+  if (!produced.has(result)) throw new TypeError('Use a successful host-compiled catalog result from this registry.');
+}
+export function render(result) {
+  checked(result);
+  const plain = result.kind === 'words';
+  const family = families.get(kinds.get(plain ? result.requestedKind : result.kind).family);
+  const visual = plain ? '' : modules.get(result.kind).module.render(result.spec, freeze({ family, hue: hueById[family.hue], tokens }));
+  if (typeof visual !== 'string' || (!plain && !visual.trim())) throw new TypeError(`Invalid renderer output from ${result.kind}`);
+  return renderFrame({ family, caption: result.caption, visual, alt: result.alt, plain });
+}
+
+// For hosts emitting a trusted browser bundle, not for evaluating proposal strings.
+export function browserMountSource(kind) {
+  const mount = modules.get(kind)?.module.mount;
+  if (!mount) return null;
+  const source = Function.prototype.toString.call(mount);
+  if (!/^function mount\s*\(/.test(source) || /<\/script/i.test(source)) throw new TypeError(`Use a self-contained function mount for ${kind}.`);
+  return `(${source})`;
+}
+
+// Escape JSON embedded in a trusted host-created script element.
+export const scriptJSON = value => canonical(value).replaceAll('<', '\\u003c').replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029');

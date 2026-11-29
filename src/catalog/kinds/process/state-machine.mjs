@@ -1,13 +1,14 @@
 import { identifier, items, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { describe, edgeText, lesson } from '../../lib/process/evidence.mjs';
-import { bindNetwork, network, nodes, routeKey, routes } from '../../lib/process/network.mjs';
-import { key, numbered, visualStyles } from '../../lib/process/visual.mjs';
+import { escape } from '../../drawing.mjs';
+import { bindNetwork, nodes, routes } from '../../lib/process/network.mjs';
+import { layeredDiagram, layeredStyles } from '../../lib/process/layered.mjs';
 
 export const id = 'state-machine';
 export const schema = object({ nodes, routes, dataset: { ...identifier, description: 'Optional category dataset of outgoing transition counts, one per state, with unit 1.' } }, ['nodes', 'routes']);
 export function compile(fields, ctx) {
   const spec = bindNetwork(fields.nodes, fields.routes, ctx);
-  const alt = [items(spec.nodes.map(describe), false), items(spec.edges.map(edgeText), false)];
+  const alt = [items(spec.nodes.map(describe), false), items(spec.edges.map(e => `${e.label ? `${e.label} — ` : ''}${edgeText(e)}`), false)];
   if (fields.dataset !== undefined) {
     const at = '/fields/dataset', d = ctx.dataset(fields.dataset, at);
     requireAt(d.kind === 'category' && d.y.unit === '1' && d.rows.length === spec.nodes.length && d.rows.every(r =>
@@ -18,21 +19,73 @@ export function compile(fields, ctx) {
   return { spec, alt, diagnostics: [] };
 }
 export const fallback = ({ dataset }) => dataset ? { datasets: [dataset] } : null;
-export const render = (spec, { hue }) => network(spec, hue, 'state') + key(numbered(spec.nodes), 'States') + key(routeKey(spec), 'Transition triggers');
-export const styles = visualStyles(id, `& .p-figure { max-inline-size: 25rem; }`);
+export function render(spec) {
+  return `<div class="sm-desk" data-sm-desk hidden><div class="sm-controls"><label>Inspect a state<select data-sm-state>${spec.nodes.map(({ id, label }) => `<option value="${escape(id)}">${escape(label)}</option>`).join('')}</select></label><label>Available transition<select data-sm-route></select></label><button type="button">Follow transition →</button></div><p data-sm-status aria-live="polite"></p></div>` + layeredDiagram({ ...spec, label: 'Rank' });
+}
+export function mount(root, spec) {
+  const desk = root.querySelector('[data-sm-desk]');
+  const state = desk.querySelector('[data-sm-state]'), route = desk.querySelector('[data-sm-route]');
+  const next = desk.querySelector('button'), status = desk.querySelector('[data-sm-status]');
+  const names = new Map(spec.nodes.map(n => [n.id, n.label]));
+  const show = (prefix = '') => {
+    const current = spec.nodes.find(n => n.id === state.value);
+    const edges = spec.edges.filter(e => e.from === state.value);
+    route.replaceChildren(...edges.map((edge, i) => {
+      const option = desk.ownerDocument.createElement('option');
+      option.textContent = edge.label ? `${edge.label} → ${names.get(edge.to)}` : names.get(edge.to);
+      option.value = i;
+      return option;
+    }));
+    next.disabled = route.disabled = edges.length === 0;
+    root.querySelectorAll('[data-dg-node]').forEach(node => node.classList.toggle('dg-current', node.dataset.dgNode === state.value));
+    status.textContent = `${prefix}Current state: ${current.label}. ${current.description}${edges.length ? ` Trigger: ${edges[route.selectedIndex].text}` : ' No listed outgoing transition.'}`;
+  };
+  const change = () => show();
+  const trigger = () => {
+    const current = spec.nodes.find(n => n.id === state.value);
+    const edge = spec.edges.filter(e => e.from === state.value)[route.selectedIndex];
+    if (edge) status.textContent = `Current state: ${current.label}. ${current.description} Trigger: ${edge.text}`;
+  };
+  const advance = () => {
+    const e = spec.edges.filter(e => e.from === state.value)[route.selectedIndex];
+    if (!e) return;
+    state.value = e.to;
+    show(`${e.text} `);
+    state.focus();
+  };
+  state.selectedIndex = 0; show(); desk.hidden = false;
+  state.addEventListener('change', change);
+  route.addEventListener('change', trigger);
+  next.addEventListener('click', advance);
+  return () => {
+    state.removeEventListener('change', change);
+    route.removeEventListener('change', trigger);
+    next.removeEventListener('click', advance);
+    desk.hidden = true; state.selectedIndex = 0; route.replaceChildren(); status.textContent = '';
+    root.querySelectorAll('.dg-current').forEach(node => node.classList.remove('dg-current'));
+  };
+}
+export const styles = layeredStyles(id) + `
+[data-va-kind="state-machine"] .sm-desk { max-inline-size: 960px; margin: 0 auto 12px; padding: 12px; border: 1px solid var(--va-grid); border-inline-start: 3px solid var(--va-hue-mark); background: var(--va-paper-2); border-radius: 8px; }
+[data-va-kind="state-machine"] .sm-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 8px 12px; }
+[data-va-kind="state-machine"] .sm-controls label { min-inline-size: 0; display: grid; gap: 4px; font: 500 12px/1.4 'JetBrains Mono', monospace; }
+[data-va-kind="state-machine"] .sm-controls :is(select, button) { min-block-size: 40px; min-inline-size: 24px; max-inline-size: min(100%, 27rem); color: var(--va-ink); background: var(--va-paper); border: 1px solid var(--va-rule); border-radius: 4px; padding-inline: 8px; font: 14px/1.4 'Inter Tight', system-ui, sans-serif; }
+[data-va-kind="state-machine"] select:focus-visible { outline: 2px solid var(--va-ink); outline-offset: 2px; }
+[data-va-kind="state-machine"] [data-sm-status] { font: 16px/1.45 'Source Serif 4', Georgia, serif; margin: 8px 0 0; }`;
 
-function example(level, caption, prompt, parts, links, layout) {
-  return lesson(id, level, { caption, prompt, parts, links, extra: { tally: 'Number of distinct listed transitions out of each state' }, datasets: [
+function example(level, caption, prompt, parts, links, layout, labels) {
+  const names = Object.fromEntries(links.map(([relation], i) => [`${relation}-label`, labels[i]]));
+  return lesson(id, level, { caption, prompt, parts, links, extra: { tally: 'Number of distinct listed transitions out of each state', ...names }, datasets: [
     { id: 'counts', claim: 'tally', kind: 'category', x: { label: 'State' }, y: { label: 'Outgoing transitions', unit: '1' },
       rows: Object.keys(parts).map(entity => ({ entity, y: links.filter(([, from]) => from === entity).length })) },
   ], fields: { nodes: Object.keys(parts).map((entity, i) => ({ entity, column: layout[i][0], lane: layout[i][1] })),
-    routes: links.map(([relation]) => ({ relation })), dataset: 'counts' } });
+    routes: links.map(([relation]) => ({ relation, label: `${relation}-label` })), dataset: 'counts' } });
 }
 export const examples = [
   example('introductory', 'A library book changes state', 'Trace what moves a book from the shelf to a borrower and then back.', {
     shelf: ['On shelf', 'A copy is available for checkout.'], loan: ['On loan', 'A borrower has the copy.'], desk: ['At return desk', 'The library has received the copy but has not shelved it.'],
   }, [['checkout','shelf','loan','Checkout changes the copy to on loan.'], ['return','loan','desk','Returning the copy puts it at the return desk.'],
-    ['reshelve','desk','shelf','Reshelving makes the copy available again.']], [[0,0],[2,0],[1,1]]),
+    ['reshelve','desk','shelf','Reshelving makes the copy available again.']], [[0,0],[2,0],[1,1]], ['Checkout', 'Return the copy', 'Reshelve']),
   example('advanced', 'State control in a batch furnace', 'Distinguish normal phase changes from the interruption and recovery paths in this simplified controller.', {
     idle: ['Idle', 'The furnace waits with the heater off.'], ramp: ['Ramping', 'The controller increases temperature toward the setpoint.'],
     soak: ['Soaking', 'The controller holds the setpoint for a fixed dwell.'], cool: ['Cooling', 'The heater is off while the load cools.'],
@@ -40,5 +93,6 @@ export const examples = [
   }, [['start','idle','ramp','Start is accepted when the interlocks permit heating.'], ['setpoint','ramp','soak','Reaching the setpoint begins the dwell.'],
     ['dwell','soak','cool','The dwell timer ends the heating phase.'], ['safe','cool','idle','A safe unload temperature permits a return to idle.'],
     ['overtemp','soak','hold','An over-temperature alarm interrupts the soak.'], ['probe','ramp','hold','A missing probe signal interrupts the ramp.'],
-    ['reset','hold','cool','A cleared fault and manual reset release the load into cooling.']], [[0,0],[1,0],[2,0],[0,1],[2,1]]),
+    ['reset','hold','cool','A cleared fault and manual reset release the load into cooling.']], [[0,0],[1,0],[2,0],[0,1],[2,1]],
+  ['Start allowed', 'Setpoint reached', 'Dwell elapsed', 'Safe to unload', 'Over-temperature alarm', 'Probe signal lost', 'Manual reset']),
 ];

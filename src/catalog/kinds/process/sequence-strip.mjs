@@ -25,36 +25,57 @@ export function compile(fields, ctx) {
 export const fallback = ({ order }) => order;
 
 function rowFigure({ row, width }, { start }, hue) {
-  const spacing = row.length > 8 ? 32 : 45, w = 10 + spacing * row.length, height = 58;
-  return svg(w, height, `<g ${dash(hue)}>${block(5 + start * spacing, 5, spacing * width, 48, 'p-window')}</g>` + row.map((e, i) => {
+  const spacing = row.length > 8 ? 34 : 48, w = 10 + spacing * row.length, height = 70;
+  return svg(w, height, `<g ${dash(hue)}>${block(5 + start * spacing, 23, spacing * width, 41, 'p-window')}</g>` + row.map((e, i) => {
     const inside = i >= start && i < start + width;
     const x = 5 + i * spacing, label = fits(e.label, spacing - 10, 16) ? e.label : i + 1;
-    return `<g>${title(`${e.label} — ${e.description}${inside ? ' (in window)' : ''}`)}${block(x + 4, 12, spacing - 8, 34, inside ? 'p-node' : 'p-paper', 4)}${text(x + spacing / 2, 29, label)}</g>`;
+    return `<g>${title(`${e.label} — ${e.description}${inside ? ' (in window)' : ''}`)}${text(x + spacing / 2, 12, i + 1, 'p-cell-index')}${block(x + 4, 28, spacing - 8, 31, inside ? 'p-node' : 'p-paper', 3)}${text(x + spacing / 2, 43, label, 'p-cell-value')}</g>`;
   }).join(''));
 }
 export function render(spec, { hue }) {
-  return `<label class="p-control" data-strip-control hidden>Window step <select>${spec.frames.map(({ label }, i) => `<option value="${i}">${i + 1}. ${escape(label)}</option>`).join('')}</select></label>
+  return `<div class="p-window-deck"><label class="p-control" data-strip-control hidden>Window step <select>${spec.frames.map(({ label }, i) => `<option value="${i}">${i + 1}. ${escape(label)}</option>`).join('')}</select></label><div data-strip-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>
   <div class="p-frames" aria-live="polite">${spec.frames.map((f, i) => `<section data-strip-frame><p class="p-step-title"><strong>${i + 1}. ${bdi(f.label)}</strong> <span>Items ${f.first}–${f.last}</span></p>${rowFigure(spec, f, hue)}<p class="p-step-note">${bdi(f.description)}</p></section>`).join('')}</div>` +
     key(numbered(spec.row), 'Sequence items');
 }
 export function mount(root, spec) {
   const control = root.querySelector('[data-strip-control]'), select = control?.querySelector('select');
   const frames = Array.from(root.querySelectorAll('[data-strip-frame]'));
+  const navigation = root.querySelector('[data-strip-navigation]');
+  const [previous, next] = navigation.querySelectorAll('button');
   if (!select || frames.length !== spec.frames.length) throw new TypeError('Missing sequence strip markup or data.');
-  function show() { frames.forEach((frame, i) => { frame.hidden = i !== select.selectedIndex; }); }
+  function show() {
+    frames.forEach((frame, i) => { frame.hidden = i !== select.selectedIndex; });
+    previous.disabled = select.selectedIndex === 0;
+    next.disabled = select.selectedIndex === frames.length - 1;
+  }
+  function move(delta) {
+    select.selectedIndex = Math.max(0, Math.min(frames.length - 1, select.selectedIndex + delta));
+    show();
+    if ((delta < 0 ? previous : next).disabled) select.focus();
+  }
+  const back = () => move(-1), advance = () => move(1);
   select.selectedIndex = 0;
-  show(); control.hidden = false;
+  show(); control.hidden = false; navigation.hidden = false;
   select.addEventListener('change', show);
+  previous.addEventListener('click', back); next.addEventListener('click', advance);
   return () => {
     select.removeEventListener('change', show);
-    control.hidden = true; select.selectedIndex = 0;
+    previous.removeEventListener('click', back); next.removeEventListener('click', advance);
+    control.hidden = true; navigation.hidden = true; select.selectedIndex = 0;
+    previous.disabled = next.disabled = false;
     frames.forEach(frame => { frame.hidden = false; });
   };
 }
 export const styles = visualStyles(id, `
 & .p-frames { display: grid; gap: .5rem; }
 & .p-frames > section { border-block-start: 1px solid var(--va-grid); }
-& .p-figure { max-inline-size: 31rem; }
+& .p-figure { max-inline-size: 960px; }
+& .p-window-deck:has([data-strip-control]:not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; border: 1px solid var(--va-grid); background: var(--va-paper-2); padding: 10px; border-radius: 8px; }
+& .p-window-deck label { margin: 0; min-inline-size: 0; font: 500 12px/1.45 'JetBrains Mono', monospace; }
+& .p-window-deck :is(button, select) { min-block-size: 36px; font: 14px/1.35 'Inter Tight', system-ui, sans-serif; }
+& [data-strip-navigation] { display: flex; gap: 6px; }
+& .p-figure .p-cell-value { font: 500 18px 'JetBrains Mono', monospace; }
+& .p-figure .p-cell-index { font: 15px 'JetBrains Mono', monospace; }
 & .p-step-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .75rem; justify-content: space-between; font-size: .9rem; }
 & .p-step-title > span, & .p-step-note { font-size: .85rem; }
 & .p-window { fill: var(--va-hue-tint); stroke: var(--va-hue-mark); stroke-width: 2; }

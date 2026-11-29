@@ -24,7 +24,7 @@ test('all ten process modules render both lesson levels; first fallbacks keep th
       assert.equal(primary.kind, id);
       assert.equal(alternate.kind, fallback);
       for (const key of ['alt', 'bindings', 'refs']) assert.deepEqual(alternate[key], primary[key]);
-      assert.match(render(primary), ['flow','ordered-list'].includes(id) ? /<ol/ : /<svg class="p-figure"/);
+      assert.match(render(primary), ['flow','ordered-list'].includes(id) ? /<ol/ : /<svg class="(?:p-figure|dg-sheet)"/);
     }
   }
 });

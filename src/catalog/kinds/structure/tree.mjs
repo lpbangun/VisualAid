@@ -1,6 +1,6 @@
 import { object, requireAt } from '../../contracts.mjs';
 import { bindRelations, entities, relationAlt, relationExample, relationships } from '../../lib/structure/relations.mjs';
-import { common, observation, scoped } from '../../lib/structure/presentation.mjs';
+import { layeredDiagram, layeredStyles } from '../../lib/process/layered.mjs';
 
 export const id = 'tree';
 export const schema = object({ relationships: { ...relationships, description: 'Use inside edges (child to parent) or explicit descent links (parent to child) from the brief.' }, entities }, ['relationships']);
@@ -41,29 +41,16 @@ export function compile(fields, ctx) {
 }
 
 export function render({ layout }) {
-  let i = 0;
-  const connector = '<svg class="st-branch" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M 0 10 H 20"/></svg>';
-  const branch = () => {
-    const { label, description, incoming, children, depth } = layout[i++];
-    return `<li>${depth ? connector : ''}${observation(label, incoming ? `${description} ${incoming}` : description, { className: children ? 'st-tree-parent' : 'st-tree-leaf' })}${children ? `<ul>${Array.from({ length: children }, branch).join('')}</ul>` : ''}</li>`;
-  };
-  return `<ul class="st-tree" aria-label="Hierarchy">${branch()}</ul>`;
+  const ancestors = [], stages = [], edges = [];
+  for (const { id, depth, incoming } of layout) {
+    (stages[depth] ??= []).push(id);
+    if (depth) edges.push({ from: ancestors[depth - 1], to: id, text: incoming, kind: 'linked' });
+    ancestors[depth] = id;
+  }
+  return layeredDiagram({ nodes: layout, edges, stages, label: 'Level' });
 }
 export const fallback = fields => fields;
-export const styles = common(id) + scoped(id, `
-$ .st-tree, $ .st-tree ul { list-style: none; padding: 0; margin: 0; }
-$ .st-tree { max-inline-size: 33rem; margin-inline: auto; }
-$ .st-tree ul { margin-inline-start: .65rem; }
-$ .st-tree ul > li { position: relative; padding: .24rem 0 0 1.15rem; }
-$ .st-tree ul > li::before { content: ''; position: absolute; inset-inline-start: 0; inset-block: 0; border-inline-start: 1px solid var(--va-hue-mark); }
-$ .st-tree ul > li:last-child::before { inset-block-end: auto; block-size: 1.25rem; }
-$ .st-branch { position: absolute; inset-inline-start: 0; inset-block-start: .675rem; inline-size: 1.15rem; block-size: 1.15rem; }
-$ .st-branch path { fill: none; stroke: var(--va-hue-mark); vector-effect: non-scaling-stroke; }
-@media (forced-colors: active) { $ .st-branch path { stroke: currentColor; } }
-$ .st-tree-parent { background: var(--va-hue-tint); border-inline-start: .22rem solid var(--va-hue-mark); font-weight: 700; }
-$ .st-tree-leaf { border-inline-start: 1px solid var(--va-hue-mark); background: var(--va-paper-2); }
-$ .st-tree .st-note { font-weight: 400; }
-`);
+export const styles = layeredStyles(id);
 export const examples = [
   relationExample(id, 'introductory', { caption: 'A book on the library shelf', prompt: 'Library skills, primary school: show where the story is inside the library.',
     parts: [['library', 'Library', 'The library holds the book collection.'], ['fiction', 'Fiction shelves', 'The shelves hold stories.'], ['poetry', 'Poetry shelves', 'The shelves hold books of poems.'], ['tales', 'Fairy-tale book', 'One of the storybooks is a collection of fairy tales.']],

@@ -1,0 +1,11 @@
+import { gridSchema, compileGrid, renderGrid } from '../../lib/image/media.mjs';
+import { imageStyles } from '../../lib/image/styles.mjs';
+import { imageExamples } from '../../lib/image/examples.mjs';
+
+export const id = 'image-grid';
+export const schema = gridSchema;
+export const compile = compileGrid;
+export const render = renderGrid;
+export const fallback = ({ rows, columns, cells = [] }) => ({ rows, columns, cells });
+export const styles = imageStyles(id);
+export const examples = imageExamples(id);

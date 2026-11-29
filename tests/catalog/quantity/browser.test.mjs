@@ -1,16 +1,15 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { pathToFileURL, fileURLToPath } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import test from 'node:test';
+import { familyAtlas } from '../image/atlas-fixture.mjs';
 
 const playwright = process.env.PLAYWRIGHT_MODULE;
 const shotDir = process.env.QUANTITY_SCREENSHOTS;
-const atlas = new URL('../../../examples/catalog-atlas/index.html', import.meta.url);
 
-test('quantity atlas fits narrow and wide notebooks and exposes details without JavaScript', { skip: !playwright && 'Set PLAYWRIGHT_MODULE to existing Playwright.' }, async () => {
-  execFileSync(process.execPath, [fileURLToPath(new URL('./build.mjs', atlas))]);
+test('quantity atlas fits narrow and wide notebooks and exposes details without JavaScript', { skip: !playwright && 'Set PLAYWRIGHT_MODULE to existing Playwright.' }, async t => {
+  const atlas = await familyAtlas(t);
   const { chromium } = await import(pathToFileURL(playwright).href);
   const browser = await chromium.launch();
   if (shotDir) mkdirSync(shotDir, { recursive: true });
@@ -26,7 +25,7 @@ test('quantity atlas fits narrow and wide notebooks and exposes details without 
         await frame.screenshot({ path: join(shotDir, `${width}-${kind}-${i % 2}.png`) });
       }
       assert.equal(await page.locator('#quantity .q-wide > .q-chart:visible').count() > 0, width === 680);
-      const groups = page.locator('[data-va-kind="grouped-bar"]').last();
+      const groups = page.locator('#quantity .specimen > figure > [data-va-kind="grouped-bar"]').last();
       const chart = groups.locator('.q-chart:visible');
       const bars = await chart.locator('.q-bar').evaluateAll(nodes => nodes.slice(0, 4).map(n => ({ x: n.x.baseVal.value, bottom: n.y.baseVal.value + n.height.baseVal.value })));
       assert.ok(bars.every((b, i) => i === 0 || b.x > bars[i - 1].x));

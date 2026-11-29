@@ -5,9 +5,13 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 
+import { familyAtlas } from '../image/atlas-fixture.mjs';
+
 const playwright = process.env.PLAYWRIGHT_MODULE;
-const atlas = new URL('../../../examples/catalog-atlas/index.html', import.meta.url);
-test('all scene specimens fit at 680 and 320, with keyboard keys and forced-colour marks', { skip: !playwright && 'Build the atlas and set PLAYWRIGHT_MODULE to local Playwright.' }, async () => {
+const sceneKinds = ['schematic-scene', 'cross-section', 'exploded-view', 'plan-map', 'network-schematic'];
+const sceneFrames = sceneKinds.map(id => `#scene .specimen > figure:has(> .va-visual[data-va-kind="${id}"])`).join(',');
+test('all scene specimens fit at 680 and 320, with keyboard keys and forced-colour marks', { skip: !playwright && 'Build the atlas and set PLAYWRIGHT_MODULE to local Playwright.' }, async t => {
+  const atlas = await familyAtlas(t);
   const { chromium } = await import(pathToFileURL(playwright).href);
   const browser = await chromium.launch();
   const screenshots = mkdtempSync(join(tmpdir(), 'va-scene-'));
@@ -18,7 +22,7 @@ test('all scene specimens fit at 680 and 320, with keyboard keys and forced-colo
     await page.goto(atlas.href);
     for (const width of [680, 320]) {
       await page.setViewportSize({ width, height: 800 });
-      const figures = page.locator('#scene .specimen .va-frame');
+      const figures = page.locator(sceneFrames);
       assert.equal(await figures.count(), 10);
       for (const [i, figure] of (await figures.all()).entries()) {
         const kind = await figure.locator('.va-visual').getAttribute('data-va-kind');
@@ -40,7 +44,7 @@ test('all scene specimens fit at 680 and 320, with keyboard keys and forced-colo
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     }
     await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
-    for (const f of await page.locator('#scene .specimen .va-frame').all()) {
+    for (const f of await page.locator(sceneFrames).all()) {
       assert.ok(await f.locator('.scene-badge-edge').first().evaluate(e => getComputedStyle(e).stroke !== getComputedStyle(e).fill));
     }
     assert.deepEqual(remote, []);

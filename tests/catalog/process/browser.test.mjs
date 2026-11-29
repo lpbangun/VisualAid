@@ -4,13 +4,15 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import { browserMountSource } from '@visualaid/core/catalog';
+import { familyAtlas } from '../image/atlas-fixture.mjs';
 
 const playwright = process.env.PLAYWRIGHT_MODULE;
 const screenshots = process.env.VA_PROCESS_SCREENSHOTS;
-const atlas = new URL('../../../examples/catalog-atlas/index.html', import.meta.url);
+
 const kinds = ['pipeline', 'cycle', 'timeline', 'sequence-strip', 'staged-scene', 'state-machine', 'exchange', 'routing'];
 
-test('process atlas: responsive SVG, native controls, static content and forced colours', { skip: !playwright && 'Set PLAYWRIGHT_MODULE and build the offline atlas first.' }, async () => {
+test('process atlas: responsive SVG, native controls, static content and forced colours', { skip: !playwright && 'Set PLAYWRIGHT_MODULE and build the offline atlas first.' }, async t => {
+  const atlas = await familyAtlas(t);
   const { chromium } = await import(pathToFileURL(playwright).href);
   const browser = await chromium.launch();
   if (screenshots) mkdirSync(screenshots, { recursive: true });
@@ -25,7 +27,7 @@ test('process atlas: responsive SVG, native controls, static content and forced 
     for (const width of [680, 320]) {
       await page.setViewportSize({ width, height: 900 });
       for (const kind of kinds) {
-        const examples = page.locator(`figure:has([data-va-kind="${kind}"])`);
+        const examples = page.locator(`#process .specimen > figure:has(> .va-visual[data-va-kind="${kind}"])`);
         assert.equal(await examples.count(), 2);
         for (const [i, frame] of (await examples.all()).entries()) {
           assert.equal(Math.round((await frame.boundingBox()).width), width);

@@ -1,17 +1,16 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
+import { familyAtlas } from '../image/atlas-fixture.mjs';
 
 const playwright = process.env.PLAYWRIGHT_MODULE;
 const screenshots = process.env.STRUCTURE_SCREENSHOTS;
-const atlas = new URL('../../../examples/catalog-atlas/index.html', import.meta.url);
 const kinds = ['concept-graph', 'tree', 'block-diagram', 'set-diagram', 'cell-grid', 'split-diagram', 'lookup', 'relation-list'];
 
-test('Structure atlas at notebook and phone widths with keyboard, forced colours and no JS', { skip: !playwright && 'Set PLAYWRIGHT_MODULE to a local Playwright.' }, async () => {
-  execFileSync(process.execPath, ['examples/catalog-atlas/build.mjs']);
+test('Structure atlas at notebook and phone widths with keyboard, forced colours and no JS', { skip: !playwright && 'Set PLAYWRIGHT_MODULE to a local Playwright.' }, async t => {
+  const atlas = await familyAtlas(t);
   if (screenshots) mkdirSync(screenshots, { recursive: true });
   const { chromium } = await import(pathToFileURL(playwright).href);
   const browser = await chromium.launch();
@@ -27,7 +26,7 @@ test('Structure atlas at notebook and phone widths with keyboard, forced colours
         label: e.querySelector('.va-caption')?.textContent, overflow: e.scrollWidth - e.clientWidth,
       })).filter(e => e.overflow > 1)).then(errors => assert.deepEqual(errors, []));
       for (const kind of kinds) {
-        const frames = page.locator(`figure:has([data-va-kind="${kind}"])`);
+        const frames = page.locator(`#structure .specimen > figure:has(> .va-visual[data-va-kind="${kind}"])`);
         assert.equal(await frames.count(), 2, kind);
         assert.equal(Math.round((await frames.first().boundingBox()).width), width);
         await assertNoOverflow(frames);
@@ -73,7 +72,7 @@ test('Structure atlas at notebook and phone widths with keyboard, forced colours
     const noScript = await browser.newPage({ viewport: { width: 320, height: 800 }, offline: true, javaScriptEnabled: false });
     await noScript.goto(atlas.href);
     assert.equal(await noScript.locator('[data-va-kind="cell-grid"]').last().locator('.st-grid-drawing circle').count(), 144);
-    const alternative = noScript.locator('figure:has([data-va-kind="lookup"]) .va-alt').last();
+    const alternative = noScript.locator('#structure .specimen > figure:has(> .va-visual[data-va-kind="lookup"]) .va-alt').last();
     await alternative.locator('summary').click();
     assert.match(await alternative.innerText(), /1\.03125 µmol\/L/);
   } finally { await browser.close(); }

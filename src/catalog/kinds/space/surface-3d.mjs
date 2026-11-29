@@ -83,7 +83,8 @@ export function fallback({ formula, yLabel, transects }, { domains, levels, low 
 
 export function render({formula,labels,grid,axes,levels,low,high,flat},ctx) {
   const scene = makeScene(-1.01,.58), box = [3.6,3,1.95];
-  const floor = addAxes(scene,axes,box,{floorOffset:.50, boxFrame:true});
+  const floor = addAxes(scene,axes,box,{floorOffset:.32});
+  scene.probes=[];
   const p = (x,y,z) => [x,y,z].map((v,i) => normalize(v,axes[i],box[i]));
   function normalAt(i,j) {
     const z = grid.values[j][i];
@@ -96,6 +97,11 @@ export function render({formula,labels,grid,axes,levels,low,high,flat},ctx) {
     return n.map(v => v/Math.hypot(...n));
   }
   const isoLevels = flat ? [] : Array.from({length:9},(_,i) => low+(high-low)*(i+1)/10);
+  const stations=a=>[...new Set(Array.from({length:7},(_,i)=>Math.round(i*(a.length-1)/6)))];
+  for (const i of stations(grid.xs)) for (const j of stations(grid.ys)) {
+    const coords=[grid.xs[i],grid.ys[j],grid.values[j][i]];
+    if (coords[2]!==null) scene.probes.push({p:p(...coords),name:'Surface sample',rows:coords.map((v,k)=>[labels[k],displayNumber(v)])});
+  }
   for (let j=1; j<grid.ys.length; j++) for (let i=1; i<grid.xs.length; i++) {
     const sites = [[i-1,j-1],[i,j-1],[i,j],[i-1,j]];
     const samples = sites.map(([a,b]) => [grid.xs[a],grid.ys[b],grid.values[b][a]]);
@@ -121,16 +127,15 @@ export function render({formula,labels,grid,axes,levels,low,high,flat},ctx) {
   if (levels.length) for (const {level,segments} of marchingSquares(grid,levels).contours) {
     const paths = segments.map(seg => seg.map(([x,y]) => [normalize(x,axes[0],box[0]),normalize(y,axes[1],box[1]),floor]));
     for (const vertices of paths) scene.lines.push({vertices,type:'contour'});
-    const sites = paths.flat().sort(([a,b],[c,d]) => a+b*.35-c-d*.35);
-    if (sites.length) scene.labels.push({p:sites[0],text:displayNumber(level),kind:'contour'});
+
   }
   const accessory = `<p class="sp-formula">${mathExpression(compileExpression(formula,{variables:['x','y']}).program,'z')}</p>`;
   const steps = Array.from({length:25},(_,i) => {
-    const f=i/24, rect = (fill,opacity=1) => `<rect x="${i*4}" width="4" height="8" fill="var(--va-hue-${fill})" opacity="${opacity.toFixed(3)}"/>`;
+    const f=i/24, rect = (fill,opacity=1) => `<rect x="${i*4}" width="4" height="8" fill="var(--va-blue-${fill})" opacity="${opacity.toFixed(3)}"/>`;
     return rect('tint')+rect('mark',Math.min(1,.42+f*1.18))+rect('ink',Math.max(0,2*f-1)*.80);
   }).join('');
-  const legend = axisKey(labels) + (flat ? `<p>Sampled height · ${displayNumber(low)}</p>` : `<div class="sp-height"><span>${escape(labels[2])} · Height scale</span><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">${steps}</svg><div class="sp-height-ticks">${[low,...levels.filter(z => (z-low)/(high-low)>.20 && (high-z)/(high-low)>.20),high].map(z => `<span style="left:${100*(z-low)/(high-low)}%">${displayNumber(+z.toPrecision(3))}</span>`).join('')}</div></div>`);
-  return spatialFigure(scene,ctx,{title:'Fixed-angle surface above its contour floor',accessory,legend});
+  const legend = axisKey(labels) + (flat ? `<p>Sampled height · ${displayNumber(low)}</p>` : `<div class="sp-height"><span>${escape(labels[2])} scale</span><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">${steps}</svg><div class="sp-height-ticks">${[low,...levels.filter(z => (z-low)/(high-low)>.20 && (high-z)/(high-low)>.20),high].map(z => `<span style="left:${100*(z-low)/(high-low)}%">${displayNumber(+z.toPrecision(3))}</span>`).join('')}</div></div>`);
+  return spatialFigure(scene,{...ctx,hue:ctx.tokens.hues[0]},{title:'Surface above its contour floor',accessory,legend});
 }
 
 function example(level,caption,prompt,formula,xDomain,yDomain,labels,samples,rows) {

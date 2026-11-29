@@ -3,7 +3,7 @@ import test from 'node:test';
 import { compileExpression } from '../../../src/catalog/expr/index.mjs';
 import { adaptiveTrace } from '../../../src/catalog/lib/space/adaptive.mjs';
 import { mathExpression } from '../../../src/catalog/lib/space/math.mjs';
-import { plane } from '../../../src/catalog/lib/space/figure.mjs';
+import { chart } from '../../../src/catalog/lib/spatial/parts.mjs';
 import { compile, render } from '../../../src/catalog/index.mjs';
 import { examples as functions } from '../../../src/catalog/kinds/space/function-plot.mjs';
 import { examples as parametrics } from '../../../src/catalog/kinds/space/parametric-curve.mjs';
@@ -35,8 +35,8 @@ test('typeset expressions preserve fractions, powers and the evaluator’s group
 });
 
 function wideMarks(result) {
-  const markup = render(result).split('<div class="space-medium">')[0];
-  return [...markup.matchAll(/<circle class="space-mark" cx="([\d.-]+)" cy="([\d.-]+)" r="(?:4|3\.8)"/g)].map(([,x,y]) => [+x,+y]);
+  const markup = render(result).split('<div class="pa-wide pa-layout">')[1];
+  return [...markup.matchAll(/<circle data-va-datum="[^"]+" class="pa-mark" cx="([\d.-]+)" cy="([\d.-]+)" r="5"/g)].map(([,x,y]) => [+x,+y]);
 }
 function verifyMarks(marks, expected) {
   assert.equal(marks.length, expected.length);
@@ -47,7 +47,7 @@ test('function features and parametric checkpoints sit at their evaluated coordi
   const compiled = ({brief,proposal}) => compile(brief,proposal,{capabilities:['compute.expr']});
   const parabola = compiled(functions[0]);
   assert.ok(parabola.ok);
-  const p = plane(960,[-3,3],[-6,6],{xTitle:'x',yTitle:'f(x)'});
+  const p = chart(760,[-3,3],[-6,6],{xTitle:'x',yTitle:'f(x)'});
   verifyMarks(wideMarks(parabola), parabola.spec.plots[0].marks.map(({x}) => p.pos(x,x*x-4)));
 
   const circle = compiled(parametrics[0]);
@@ -58,6 +58,6 @@ test('function features and parametric checkpoints sit at their evaluated coordi
     const low=Math.min(...values), high=Math.max(...values);
     return [low-.12*(high-low), high+.12*(high-low)];
   };
-  const q=plane(960,bounds(0),bounds(1),{equal:true,xTitle:'Horizontal (cm)',yTitle:'Height (cm)'});
+  const q=chart(760,bounds(0),bounds(1),{equal:true,xTitle:'Horizontal (cm)',yTitle:'Height (cm)'});
   verifyMarks(wideMarks(circle),circle.spec.times.map(t => q.pos(3*Math.cos(t),3*Math.sin(t))));
 });

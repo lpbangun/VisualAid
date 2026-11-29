@@ -4,10 +4,10 @@ import { mount } from './object-mount.mjs';
 const token = id => `var(--va-${id})`;
 const xy = points => points.map(v=>v.slice(0,2).map(n=>n.toFixed(1)).join(' ')).join(' L');
 function poster(spec) {
-  const w=720,h=480, projection=mount(null,spec), {yaw,elevation}=projection.defaults;
-  const cam=projection.camera(w,h,yaw,elevation), all=spec.solids.length>8;
-  const texts=spec.solids.map((p,i)=>all ? String(i+1) : p.label);
-  const dims=texts.map(t=>[Math.min(350,17+t.length*8.1),26]);
+  const w=400,h=300, projection=mount(null,spec), {yaw,elevation}=projection.defaults;
+  const cam=projection.camera(w,h,yaw,elevation);
+  const texts=spec.solids.map((_,i)=>String(i+1));
+  const dims=texts.map(()=>[24,24]);
   const labels=projection.placement(cam,w,h,dims,0,false);
   const triangles=projection.polygons(cam,0);
   const paint=triangles.map(({projected,tone,paint})=>{
@@ -34,16 +34,17 @@ export function renderObject(spec,{tokens}) {
   const options=solids.map((p,i)=>`<button type="button" data-part-choice="${i}" aria-pressed="false">${solids.length>8 ? `${i+1}. ` : ''}${esc(p.label)}</button>`).join('');
   const primary=assembly ? '' : `${poster(spec)}`;
   const staticParts=assembly ? '' : `<div data-va3-static><ul>${solids.map((p,i)=>`<li>${solids.length>8 ? `${i+1}. ` : ''}<strong>${esc(p.label)}</strong> — ${esc(p.description)}</li>`).join('')}</ul></div>`;
-  return `<div class="va3"${assembly?' hidden':''} data-palette="${esc(JSON.stringify(palette))}" data-glyphs="${esc(JSON.stringify(glyphs))}">
+  return `<div class="va3" data-va-inspection data-va-part-inspection${assembly?' hidden':''} data-palette="${esc(JSON.stringify(palette))}" data-glyphs="${esc(JSON.stringify(glyphs))}">
     <div class="va3-state-wrap"${states.length ? ' data-va3-states' : ' hidden'}>${statesHTML}</div>
     <div class="sp-stage">${primary}</div>
+    <ul class="va3-live-key" aria-label="Model parts" hidden></ul>
     <div class="va3-tools" data-va3-controls hidden>
       <div class="va3-toolbar"><button type="button" data-va3-reset>Reset view</button>${states.length ? '<button type="button" data-va3-pause aria-pressed="false">Pause motion</button>' : ''}
         <details class="va-picker" data-va3-parts><summary>Part: <span data-part-current>All parts</span></summary><div role="group" aria-label="Choose a part"><button type="button" data-part-choice="" aria-pressed="true">All parts</button>${options}</div></details></div>
       ${assembly ? `<label class="va-slider va3-range"><span>Separate parts <output>76%</output></span><input type="range" min="0" max="100" value="76" aria-label="Separate parts" aria-valuetext="76% separated" data-va3-slider>${tickStrip(['0%', '50%', '100%'])}</label>` : ''}
       ${states.length ? '<p class="va3-legend" data-va3-motion-note></p>' : ''}
       <p class="va3-detail" data-sp-detail aria-live="polite">Select a label to isolate its part.</p>
-      <p class="va3-help">Drag or use arrows to rotate · Shift + drag / arrows to pan · Scroll, pinch or + / − to zoom</p>
+      <p class="va3-help">Drag or use Shift + arrows to orbit. Use + / − to zoom.</p>
     </div>${staticParts}</div>`;
 }
 
@@ -51,7 +52,16 @@ export function objectStyles(id) {
   const s=`[data-va-kind="${id}"]`;
   return `
 ${s} { container-type: inline-size; }
-${s} .va3 { max-width: 1060px; margin-inline: auto; font: .875rem/1.4 system-ui, sans-serif; }
+${s} .va3 { max-width: 820px; margin-inline: auto; font: .875rem/1.4 'Inter Tight', system-ui, sans-serif; font-variant-numeric:tabular-nums lining-nums; }
+${s} .va3-live-key {display:flex;flex-wrap:wrap;gap:5px 12px;list-style:none;padding:0;margin:8px 0;}
+${s} .va3-live-key > li {min-height:25px;display:inline-flex;align-items:center;gap:6px;}
+${s} .va3-live-key [data-va-key-focused] {text-decoration:underline;text-underline-offset:3px;}
+${s} .va3-live-key [data-running="inactive"] {color:var(--va-ink-3);}
+${s} .va3-live-key [data-running="inactive"]::after {content:'Inactive';border:1px dashed var(--va-rule);border-radius:6px;padding:0 4px;}
+${s} .va3 .va-inspect-status {height:92px;}
+${s} .va3 .va-inspect-stage {bottom:55px;}
+${s} .va3 .va-inspect-docked {box-sizing:border-box;max-width:100%;max-height:92px;overflow:hidden;}
+${s} .va3 .va3-badge {font:650 15px 'Inter Tight',sans-serif;fill:var(--va-ink);paint-order:stroke;stroke:var(--va-paper-2);stroke-width:4;stroke-linejoin:round;}
 ${s} .va3 [hidden], ${s} [hidden] { display:none !important; }
 ${s} .va3 .sp-stage { position:relative; isolation:isolate; aspect-ratio:1.62; background:var(--va-paper-3); border:1px solid var(--va-grid); border-radius:.65rem; overflow:hidden; }
 ${s} .va3 :is(.sp-static,.va3-canvas,.va3-leaders,.va3-labels) { position:absolute; inset:0; width:100%; height:100%; }
@@ -66,7 +76,7 @@ ${s} .va3-direction { stroke:var(--va-ink); stroke-width:1.75; }
 ${s} .va3-arrow-halo { stroke:var(--va-paper); stroke-width:3.4; }
 ${s} .va3-face { stroke-width:.57; stroke-linejoin:round; }
 ${s} .va3-tag { fill:var(--va-paper); stroke:var(--va-rule); }
-${s} .va3-text { font:650 15px system-ui,sans-serif; fill:var(--va-ink); }
+${s} .va3-text { font:650 16px 'Inter Tight',system-ui,sans-serif; fill:var(--va-ink); }
 ${s} .va3 button.va3-label { position:absolute; top:0; left:0; display:flex; gap:.34rem; align-items:center; min-width:25px; min-height:26px; padding:.14rem .38rem; pointer-events:auto; text-align:start; border:1px solid var(--va-rule); border-radius:.28rem; font:630 .79rem/1.15 system-ui,sans-serif; color:var(--va-ink); background:var(--va-paper); overflow-wrap:anywhere; }
 ${s} .va3 button.va3-label:hover { border-color:var(--va-ink); }
 ${s} .va3 button.va3-label[aria-pressed="true"] { z-index:1; border-color:var(--va-ink); outline:2px solid var(--va-ink); text-decoration:underline; }
@@ -86,14 +96,15 @@ ${s} .va3-states p { margin:.45rem 0 0; color:var(--va-ink-2); }
 ${s} .va3-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 ${s} .va3-tools { margin-block-start:.7rem; }
 ${s} .va3-toolbar { align-items:start; }
-${s} .va3-range { max-inline-size:24rem; margin-block-start:.6rem; }
+${s} .va3-range { inline-size:100%; margin-block-start:.6rem; }
+${s} .va3-switch button { font-weight:650; }
 ${s} .va3-detail { margin:.55rem 0 0; padding:.55rem .65rem; border-inline-start:3px solid var(--va-rule); background:var(--va-paper-2); min-height:1.3em; }
-${s} .va3-help { margin:.45rem 0 0; color:var(--va-ink-3); font-size:.76rem; }
-${s} .va3-legend { font-size:.79rem; color:var(--va-ink-3); margin:.38rem 0 0; }
+${s} .va3-help { margin:.45rem 0 0; color:var(--va-ink-3); font-size:14px; }
+${s} .va3-legend { font-size:14px; color:var(--va-ink-3); margin:.38rem 0 0; }
 ${s} .va3-toolbar button:disabled { display:none; }
 ${s} .va3 [data-va3-static] ul { display:grid; gap:.3rem 1.2rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); padding-inline-start:1.2rem; }
 @container (max-width:560px) {
-  ${s} .va3 .sp-stage { aspect-ratio:1 / 1.12; }
+  ${s} .va3 .sp-stage { aspect-ratio:1 / .88; }
   ${s} .va3 button.va3-label { font-size:.74rem; }
   ${s} .va3-states p:not(.va3-sr) { min-height:2.8em; }
 }

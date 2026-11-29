@@ -78,7 +78,7 @@ export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], ac
     return `<path class="sp-leader" d="M${anchor.join(',')}L${fmt(cx)},${fmt(cy)}" fill="none" stroke="var(--va-ink-3)" stroke-width="1"/><circle class="sp-badge" cx="${fmt(cx)}" cy="${fmt(cy)}" r="9" fill="var(--va-paper)" stroke="var(--va-ink-3)" stroke-width="${marks.has(index) ? 2.5 : 1}"/><text class="sp-key-text" x="${fmt(cx)}" y="${fmt(cy+4.2)}" text-anchor="middle">${escape(text)}</text>`;
   });
   const sortPaint = entries => entries.sort(([a],[b]) => a-b).map(([,m]) => m).join('');
-  const svg = `<svg class="sp-static" aria-hidden="true" focusable="false" viewBox="0 0 ${WIDTH} ${HEIGHT}"><title>${escape(title)}</title>${grid.join('')}${sortPaint(backing)}${sortPaint(drawing)}${axes.join('')}${callouts.join('')}</svg>`;
+  const svg = `<svg class="sp-static" aria-hidden="true" focusable="false" viewBox="0 0 ${WIDTH} ${HEIGHT}"><title>${escape(title)}</title>${grid.join('')}${axes.join('')}${sortPaint(backing)}${sortPaint(drawing)}${callouts.join('')}</svg>`;
   // Trusted drawing buffers, not proposals. Kept inert so mounts serialized by
   // the atlas need no imports and don't need a JSON-schema exception for meshes.
   const batches = [];
@@ -112,13 +112,13 @@ export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], ac
   }
   for (const p of scene.points) put('point',p.p, { paint:p.paint, glyph:p.glyph, index:p.index });
   const payload = { width: WIDTH, height: HEIGHT, pointSize, palette, center, radius, zoom, yaw: scene.yaw, pitch: scene.pitch,
-    shift: [(l+h)/2,(t+b)/2], batches: batches.map(({key,...b}) => b), labels: scene.labels };
-  const keyMarkup = key.length && !directPoints ? `<div class="sp-key"><p class="sp-kicker">${isolate ? 'Parts' : 'Point key'}</p><ol class="sp-index">${key.map(({label, detail, paint, glyph},i) => {
+    shift: [(l+h)/2,(t+b)/2], batches: batches.map(({key,...b}) => b), labels: scene.labels, probes:scene.probes??scene.points };
+  const keyMarkup = key.length ? `<div class="sp-key"><p class="sp-kicker">${isolate ? 'Parts' : 'Point key'}</p><ol class="sp-index">${key.map(({label, detail, paint, glyph},i) => {
     const badge = `<span class="sp-ordinal">${i+1}</span>${glyph ? `<svg aria-hidden="true" width="16" height="16" viewBox="-8 -8 16 16">${plotGlyph(glyph,paint)}</svg>` : ''}`;
-    return `<li><span class="sp-passive" title="${escape(detail)}">${badge}<bdi>${escape(label)}</bdi></span><button type="button" data-sp-part="${i}" aria-pressed="false" hidden>${badge}<bdi>${escape(label)}</bdi></button></li>`;
+    return `<li data-va-inspect-key="${i}"><span class="sp-passive">${badge}<bdi>${escape(label)}</bdi></span></li>`;
   }).join('')}</ol><p class="sp-detail" data-sp-detail hidden aria-live="polite"></p></div>` : '';
   const stateMarkup = state.length ? `<div class="sp-states"><p class="sp-kicker">Operating state</p><p class="sp-passive"><strong>${escape(first.label)}</strong> · ${escape(first.note)}</p><div class="sp-state-buttons" hidden role="group" aria-label="Operating state">${state.map(({label},i) => `<button type="button" data-sp-state="${i}" aria-pressed="${i === 0}">${escape(label)}</button>`).join('')}</div><p data-sp-state-note aria-live="polite" hidden></p><p class="sp-route-key"><span>━ Live</span><span>┄ Inactive</span></p></div>` : '';
-  return `<div class="spatial"${isolate ? ' data-sp-isolate' : ''}${key.length > 12 || directPoints ? ' data-sp-dense' : ''}${directPoints ? ' data-sp-direct' : ''}>${stateMarkup}<div class="sp-layout"><div class="sp-canvas-column">${accessory}<div class="sp-stage">${svg}</div><div class="sp-controls" hidden><button type="button" data-sp-reset>Reset view</button><span>Drag or use arrow keys to orbit. Scroll, pinch, or use + / − to zoom.</span></div></div>${keyMarkup}</div>${legend}<template data-sp-buffers>${escape(JSON.stringify(payload))}</template></div>`;
+  return `<div class="spatial pa-host" data-va-inspection data-va-part-inspection${isolate ? ' data-sp-isolate' : ''}${key.length > 12 || directPoints ? ' data-sp-dense' : ''}${directPoints ? ' data-sp-direct' : ''}>${stateMarkup}<div class="sp-layout"><div class="sp-canvas-column">${accessory}<div class="sp-stage">${svg}</div><div class="sp-controls" hidden><button type="button" data-sp-reset>Reset view</button><span>Drag or use Shift + arrows to orbit. Use + / − to zoom.</span></div></div>${keyMarkup}</div>${legend}<template data-sp-buffers>${escape(JSON.stringify(payload))}</template></div>`;
 }
 
 export const axisKey = labels => `<p class="sp-axes-key">${labels.map((label,i) => `<span><b>${'xyz'[i]}</b> ${escape(label)}</span>`).join('')}</p>`;

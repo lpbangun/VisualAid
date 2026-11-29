@@ -2,10 +2,12 @@ import { identifier, object, paragraph, requireAt, table } from '../../contracts
 import { axisName } from '../../drawing.mjs';
 import { compileExpression, evaluateExpression, sampleParametric } from '../../expr/index.mjs';
 import { axesAlt, closeTo, componentPair, domainField, orderedDomain, pairedPlane, pointsAlt } from '../../lib/space/data.mjs';
-import { curveBudget, curvePaths, directionOn, formula, gapAlt, gapKey, packSegments, samplesAlt, take } from '../../lib/space/curves.mjs';
+import { curveBudget, directionOn, formula, gapAlt, packSegments, samplesAlt, take } from '../../lib/space/curves.mjs';
 import { mathExpression } from '../../lib/space/math.mjs';
 import { adaptiveTrace } from '../../lib/space/adaptive.mjs';
-import { arrow, detailKeys, dot, figure, labelMarks, padded, plane, stylesFor, tickObstacle } from '../../lib/space/figure.mjs';
+import { padded } from '../../lib/space/figure.mjs';
+import { chart, coord, curveRecord, d, info, keyList, num, partsFigure, partsStyles, point, vector, badgeText, placeLabels, boxAt } from '../../lib/spatial/parts.mjs';
+export { mount } from '../../lib/spatial/parts.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
 export const id = 'parametric-curve';
@@ -13,7 +15,7 @@ export const schema = object({
   datasets: { ...componentPair, description: 'Two categorical coordinate datasets for evenly spaced parameter checkpoints in first-dataset row order.' },
   xFormula: identifier, yFormula: identifier, domain: domainField,
 });
-export const styles = stylesFor(id);
+export const styles = partsStyles(id);
 // XY stations only. Never infer a connecting segment from checkpoint order.
 export const fallback = ({ datasets }) => ({ datasets });
 
@@ -37,30 +39,30 @@ export function compile({ datasets, xFormula, yFormula, domain }, ctx) {
   ], diagnostics: [] };
 }
 
-export function render({ x, y, points, checkpoints, domain, segments, breaks, formulas }) {
+export function render({ x, y, points, checkpoints, domain, segments, formulas }) {
   const programs = formulas.map(s => compileExpression(s, { variables: ['t'] }).program);
   const pairs = segments.flat(3);
   const safe = v => Math.max(-1e12, Math.min(1e12, v));
   const bounds = c => padded([...pairs.map(p => safe(p[c])), ...points.map(p => c === 0 ? p.x : p.y)], .12);
-  return figure(w => {
-    const p = plane(w, bounds(0), bounds(1), { equal: x.unit === y.unit, xTitle: axisName(x), yTitle: axisName(y) });
-    const parts = adaptiveTrace(programs, 't', domain, p.pos, { knots: checkpoints.map(o => o.t) });
-    const trace = packSegments(parts.map(s => s.map(([x,y,t]) => ({x,y,t}))));
-    const anchors = new Map();
-    checkpoints.forEach((o,i) => {
-      const position = `(${points[i].x}, ${points[i].y})`, [x,y] = p.pos(o.x,o.y);
-      const key = `${Math.round(x)},${Math.round(y)}`, existing = anchors.get(key);
-      if (existing) existing.label += ` / ${points[i].label}`;
-      else anchors.set(key, { x, y, label: points[i].label, position });
-    });
-    const labels = labelMarks([...anchors.values()], w, p.h, { obstacles: tickObstacle(p), gap: 7 });
-    const path = curvePaths(p, trace);
-    return { h: p.h, key: labels.key, body: p.frame + p.clip(path + directionOn(trace, p.pos).map(([a, b]) => arrow(a, b, 'var(--va-hue-ink)', 'none', 2, 7)).join('')) +
-      checkpoints.map(o => dot(...p.pos(o.x, o.y), 3.8, 'var(--va-hue-mark)', 'var(--va-paper)')).join('') + labels.body };
-  }, { before: `<p class="space-meta">${mathExpression(programs[0],'x(t)')} ${mathExpression(programs[1],'y(t)')}</p>`, after: detailKeys([
-    { label: 'Increasing t →', detail: 'Arrows show direction, not speed.' },
-    ...points.map((p, i) => ({ label: p.label, detail: `t = ${+checkpoints[i].t.toPrecision(5)}; (${p.x}, ${p.y}). ${p.note}` })), ...gapKey(breaks, 't'),
-  ]) });
+  return partsFigure(w => {
+    const p=chart(w,bounds(0),bounds(1),{equal:x.unit===y.unit,xTitle:axisName(x),yTitle:axisName(y),grid:false});
+    const parts=adaptiveTrace(programs,'t',domain,p.pos,{knots:checkpoints.map(o=>o.t)});
+    const trace=parts.map(part=>part.map(([x,y,t])=>[...p.pos(x,y),t,x,y]));
+    const path=curveRecord(100,'blue','Curve',[['t'],[x.label,x.unit],[y.label,y.unit]],trace);
+    const directions=directionOn(packSegments(parts.map(s=>s.map(([x,y,t])=>({x,y,t})))),p.pos);
+    const arrows=directions.map(([a,b])=>vector(a,b,'blue','none',7)).join('');
+    const entries=[];
+    for (const [i,o] of checkpoints.entries()) {
+      const xy=p.pos(o.x,o.y), found=entries.find(e=>Math.hypot(e.xy[0]-xy[0],e.xy[1]-xy[1])<.1);
+      const station={t:o.t,label:points[i].label,note:points[i].note};
+      if (found) found.stations.push(station);
+      else entries.push({xy,value:coord(o.x,o.y),stations:[station],key:i});
+    }
+    const names=entries.map((e,i)=>({...e,name:String(i+1),cls:'pa-ordinal'}));
+    const labels=placeLabels(w,p.h,names,{obstacles:[...entries.map(e=>boxAt(e.xy)),...trace.flat().map(a=>boxAt(a,3))],limits:[8,32,w-8,p.b-2]});
+    const marks=entries.map(({xy,value,stations,key})=>d(point(...xy),key,xy,stations.map(s=>s.label).join(' / '),[['t',stations.map(s=>num(s.t)).join(' / ')],['Position',value],...info(stations.map(s=>s.note).filter(Boolean).join(' · '))])).join('');
+    return {h:p.h,body:p.frame+path+arrows+marks+labels.body+labels.missed.map(e=>badgeText([e.xy[0],e.xy[1]-15],e.name,e.key)).join(''),keys:keyList(entries.map((e,i)=>({key:e.key,badge:i+1,name:e.stations.map(s=>s.label).join(' / ')})))};
+  },{title:'Parametric path',before:`<div class="pa-formulas"><span>${mathExpression(programs[0],'x(t)')}</span><span>${mathExpression(programs[1],'y(t)')}</span></div>`});
 }
 
 export const examples = [
@@ -69,8 +71,8 @@ export const examples = [
     claims: { u: '3*cos(t)', v: '3*sin(t)' }, names: [['Start', 'Initial position'], ['Top', 'Quarter turn'], ['Left', 'Half turn'], ['Bottom', 'Three quarter turns']],
     components: [['x', 'Horizontal', [3, 0, -3, 0]], ['y', 'Height', [0, 3, 0, -3]]], unit: 'cm', fields: { datasets: ['x', 'y'], xFormula: 'u', yFormula: 'v', domain: [0, Math.PI * 1.5] } }),
   spaceExample(id, 'advanced', { caption: 'Two oscillators write a figure eight', prompt: 'For an electronics lab, trace this oscilloscope XY signal and show which way it moves through each lobe.',
-    passage: 'The horizontal voltage is 4*sin(t) and the vertical is 2*sin(2*t), as phase runs from 0 to 7π/4. The eight checkpoints are spaced by π/4. In volts: (0,0), (2.828427,2), (4,0), (2.828427,−2), (0,0), (−2.828427,2), (−4,0), (−2.828427,−2).',
-    names: [['Start', 'Initial phase'], ['R1', 'Right crest'], ['R2', 'Maximum horizontal voltage'], ['R3', 'Right trough'], ['Cross', 'Passes the origin again'], ['L1', 'Left crest'], ['L2', 'Minimum horizontal voltage'], ['L3', 'Left trough, last checkpoint']],
-    claims: { u: '4*sin(t)', v: '2*sin(2*t)' }, components: [['x', 'Channel X', [0, 2.828427, 4, 2.828427, 0, -2.828427, -4, -2.828427]], ['y', 'Channel Y', [0, 2, 0, -2, 0, 2, 0, -2]]], unit: 'V',
-    fields: { datasets: ['x', 'y'], xFormula: 'u', yFormula: 'v', domain: [0, Math.PI * 7 / 4] } }),
+    passage: 'The horizontal voltage is 4*sin(t) and the vertical is 2*sin(2*t), as phase runs from 0 to 2π. Nine checkpoints are spaced by π/4. In volts: (0,0), (2.828427,2), (4,0), (2.828427,−2), (0,0), (−2.828427,2), (−4,0), (−2.828427,−2), (0,0).',
+    names: [['Start', 'Initial phase'], ['R1', 'Right crest'], ['R2', 'Maximum horizontal voltage'], ['R3', 'Right trough'], ['Cross', 'Passes the origin again'], ['L1', 'Left crest'], ['L2', 'Minimum horizontal voltage'], ['L3', 'Left trough'], ['Return', 'Completion of the first period']],
+    claims: { u: '4*sin(t)', v: '2*sin(2*t)' }, components: [['x', 'Channel X', [0, 2.828427, 4, 2.828427, 0, -2.828427, -4, -2.828427, 0]], ['y', 'Channel Y', [0, 2, 0, -2, 0, 2, 0, -2, 0]]], unit: 'V',
+    fields: { datasets: ['x', 'y'], xFormula: 'u', yFormula: 'v', domain: [0, Math.PI * 2] } }),
 ];

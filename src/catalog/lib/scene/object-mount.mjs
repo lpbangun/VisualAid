@@ -15,7 +15,7 @@ export function mount(root, spec, runtime) {
   const pitch = ([x,y,z], a) => [x,y*Math.cos(a)-z*Math.sin(a),y*Math.sin(a)+z*Math.cos(a)];
   const matrixPoint = (p, q) => add(p.at,spin(pitch(q,(p.tilt||0)*TAU/360),(p.turn||0)*TAU/360));
   const rgb = hex => [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)/255);
-  const cycle = ['orange','teal','blue','green','violet','amber','magenta','red'];
+  const cycle = ['blue','green','violet','amber','magenta','orange','teal','red'];
   const ink = 'ink-3', edge = 'ink-2', shadow = 'ink', white = 'paper', silver = 'grid';
   const names = spec.solids.map((p,i) => p.material ?? cycle[i%cycle.length]);
   const material = (name,step='mark') => name === 'neutral' ? (step === 'mark' ? 'muted' : step === 'tint' ? silver : edge) : `${name}-${step}`;
@@ -351,13 +351,13 @@ export function mount(root, spec, runtime) {
   function camera(w,h,yaw,elevation,zoom=1,pan=[0,0],t=0) {
     const upZ=[0,0,1], dir=[Math.cos(yaw)*Math.cos(elevation),Math.sin(yaw)*Math.cos(elevation),Math.sin(elevation)];
     const right=unit(cross(upZ,dir)), up=cross(dir,right);
-    const points=framePoints(t);
+    const points=framePoints(spec.assembly ? 1 : t);
     let loX=Infinity,hiX=-Infinity,loY=Infinity,hiY=-Infinity;
     for(const p of points) { const x=dot(right,p),y=dot(up,p); loX=Math.min(loX,x);hiX=Math.max(hiX,x);loY=Math.min(loY,y);hiY=Math.max(hiY,y); }
     const center=[(hiX+loX)*.5,(hiY+loY)*.5,dot(dir,overall.center)];
     const modelW=Math.max(.001,hiX-loX), modelH=Math.max(.001,hiY-loY);
-    const margin=w<440 ? 38 : leaf ? 220 : 134;
-    const vertical=w<440 ? (spec.states.length ? 98 : 108) : 122;
+    const margin=w<440 ? 32 : 108;
+    const vertical=w<440 ? 38 : 70;
     const k=Math.min((w-margin)/modelW,(h-vertical)/modelH)*zoom;
     const shift=[w*.5+pan[0]-center[0]*k,h*.5+pan[1]+center[1]*k];
     const depth=Math.max(worldScale,norm(sub(overall.max,overall.min)))*12;
@@ -504,7 +504,11 @@ export function mount(root, spec, runtime) {
       }
       return false;
     }
-    faceVisibility={cam,t,visible,crossesPart}; return faceVisibility;
+    const at = (x,y) => {
+      const i=Math.floor(x*scale),j=Math.floor(y*scale);
+      return i<0||i>=w||j<0||j>=h ? -127 : owner[j*w+i];
+    };
+    faceVisibility={cam,t,visible,crossesPart,at}; return faceVisibility;
   }
   function arrows(cam, live, highlight=[]) {
     const result=[];
@@ -771,7 +775,9 @@ export function mount(root, spec, runtime) {
 
   const NS='http://www.w3.org/2000/svg', svg=doc.createElementNS(NS,'svg');
   svg.setAttribute('aria-hidden','true'); svg.classList.add('va3-leaders');
-  const html=doc.createElement('div'); html.className='va3-labels';
+  svg.setAttribute('data-va-plot','xy'); svg.setAttribute('data-va-projected','');
+  svg.setAttribute('aria-label','Model parts and conduits');
+  const html=panel.querySelector('.va3-live-key');
   const controls=panel.querySelector('[data-va3-controls]'), reset=panel.querySelector('[data-va3-reset]');
   const detail=panel.querySelector('[data-sp-detail]'), status=panel.querySelector('[data-va3-status]');
   const picker=panel.querySelector('[data-va3-parts]'), slider=panel.querySelector('[data-va3-slider]');
@@ -789,7 +795,6 @@ export function mount(root, spec, runtime) {
   const still=panel.querySelector('.sp-static');
   const flat=spec.assembly ? panel.nextElementSibling : null;
   const passive=panel.querySelector('[data-va3-static]');
-  const numbered=groups.length>8;
   let selected=null, current=0, paused=false, dead=false, lost=false, yaw=defaults.yaw, elevation=defaults.elevation, zoom=1, pan=[0,0];
   let slide=slider ? +slider.value/100 : 0, inertia=[0,0,0,0,0], raf=0, last=0, phase=0, onscreen=true;
   const abort=new AbortController(), {signal}=abort;
@@ -800,28 +805,44 @@ export function mount(root, spec, runtime) {
   const partLife=groups.map((_,i)=>initialPart(i));
   const posed=partLife.slice(), angles=groups.map(()=>0);
   const linkLife=spec.links.map((_,i)=>states.length && states[0].live.includes(i) ? 1 : 0);
-  const dots=groups.map(()=>{
-    const line=doc.createElementNS(NS,'path'), dot=doc.createElementNS(NS,'circle');
-    line.setAttribute('class','va3-leader'); dot.setAttribute('r','2.55'); dot.setAttribute('class','va3-dot');
-    svg.append(line,dot);return {line,dot};
+  const dots=groups.map((_,i)=>{
+    const {label,description}=spec.solids[i];
+    const line=doc.createElementNS(NS,'path'), dot=doc.createElementNS(NS,'circle'), badge=doc.createElementNS(NS,'text');
+    line.setAttribute('class','va3-leader'); dot.setAttribute('r','4'); dot.setAttribute('class','va3-dot');
+    badge.setAttribute('class','va3-badge');badge.setAttribute('text-anchor','middle');badge.textContent=String(i+1);badge.dataset.vaInspectKey=i;
+    dot.dataset.vaDatum=JSON.stringify({key:i,order:i,series:0,x:0,y:0,name:label,rows:[['Part',description]],hue:names[i]==='neutral'?'blue':names[i]});
+    svg.append(line,dot,badge);return {line,dot,badge};
+  });
+  const wireMarks=spec.links.flatMap((link,i)=>{
+    if(!link.route?.length) return [];
+    const el=doc.createElementNS(NS,'path');
+    el.setAttribute('fill','none'); el.setAttribute('stroke','transparent'); el.setAttribute('stroke-width','6');
+    el.dataset.vaDatum=JSON.stringify({key:100+i,order:100+i,x:0,y:0,series:1,name:link.text??`Conduit ${i+1}`,rows:[['Route',link.kind??'Connection']],hue:'teal',geometry:'stroke'});
+    svg.prepend(el); return [{i,el,link}];
   });
   const directions=doc.createElementNS(NS,'path'); directions.setAttribute('class','va3-direction');
   const arrowHalo=doc.createElementNS(NS,'path'); arrowHalo.setAttribute('class','va3-arrow-halo');
   svg.prepend(arrowHalo,directions);
   const buttons=spec.solids.map(({label},i)=>{
-    const button=doc.createElement('button'); button.type='button'; button.className='va3-label';
-    button.setAttribute('aria-pressed','false'); button.setAttribute('aria-label',label);
-    const labelText=doc.createElement('span'); labelText.textContent=numbered ? String(i+1) : label;
+    const item=doc.createElement('li');item.dataset.vaInspectKey=i;
+    const labelText=doc.createElement('bdi'); labelText.textContent=`${i+1}. ${label}`;
     const marker=doc.createElement('span'); marker.setAttribute('aria-hidden','true');marker.className=`va3-symbol va3-${names[i]}`;
-    const glyph={square:'■',chevron:'›',diamond:'◆',frame:'□',bar:'▮',hexagon:'⬢',circle:'●',triangle:'▲'};
+    const glyph={square:'■',chevron:'▲',diamond:'◆',frame:'■',bar:'▮',hexagon:'⬢',circle:'●',triangle:'▲'};
     marker.textContent=glyph[JSON.parse(panel.dataset.glyphs)[names[i]]] || '▪';
-    button.append(...(numbered ? [] : [marker]),labelText); html.append(button);
-    on(button,'click',()=>select(selected===i ? null : i));
-    on(button,'focus',()=>describe(i));
-    on(button,'blur',()=>describe(selected));
-    return button;
+    item.append(marker,labelText);html.append(item);return item;
   });
-  stage.append(canvas,svg,html);
+  canvas.removeAttribute('tabindex');
+  stage.append(canvas,svg);
+  const uninspect=runtime?.mountKind('coordinate-plane',panel,{});
+  const hitMesh=e=>{
+    if(!cachedCamera) return;
+    const box=canvas.getBoundingClientRect();
+    const id=visibilityMap(cachedCamera,slide).at(e.clientX-box.left,e.clientY-box.top);
+    const key=id>=0?id:id===-127?null:99-id;
+    if(key===null||selected!==null&&selected!==id) delete canvas.dataset.vaHit;
+    else canvas.dataset.vaHit=key;
+  };
+  for(const event of ['pointermove','click']) on(canvas,event,hitMesh,{capture:true});
 
   function sync() {
     const live=!dead&&!lost&&!forced.matches;
@@ -918,24 +939,31 @@ export function mount(root, spec, runtime) {
     const cam=cachedCamera;
     engine.draw(cam,slide,selected,posed,linkLife,angles,spinIt?phase:-1);
     if(redrawLabels) {
-      cachedDims ??= buttons.map(b=>{
-        b.style.maxWidth=`${Math.max(88,w*.52)}px`;
-        const r=b.getBoundingClientRect(); return [r.width || +b.dataset.width || 100,r.height || +b.dataset.height || 26];
-      });
+      cachedDims ??= buttons.map(()=>[24,24]);
       svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
       const labels=placement(cam,w,h,cachedDims,slide,true);
-      labels.forEach(({q,b,target},i)=>{
-        buttons[i].hidden=false;
-        buttons[i].style.transform=`translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`;
-        const {line,dot}=dots[i];
-        line.setAttribute('d',`M${b[0]} ${b[1]} L${target[0]} ${target[1]}`);
-        dot.setAttribute('cx',target[0]);dot.setAttribute('cy',target[1]);
+      dots.forEach(({line,dot,badge},i)=>{
+        const l=labels[i], at=l?.target??cam.project(add(groups[i].center,offset(i,slide)));
+        const visible=(selected===null||selected===i)&&!!(l||selected===i)&&at[0]>4&&at[1]>4&&at[0]<w-4&&at[1]<h-4;
+        dot.toggleAttribute('hidden',!visible); line.toggleAttribute('hidden',!visible||!l);badge.toggleAttribute('hidden',!visible||!l);
+        dot.setAttribute('cx',at[0]);dot.setAttribute('cy',at[1]);dot.dataset.vaAnchor=at.slice(0,2).join(' ');
+        dot.dataset.vaReading=JSON.stringify([['Part',spec.solids[i].description],...(operative(i)?[['State',s?.highlight.includes(i)?'Active':'Inactive']]:[])]);
+        if(l){
+          line.setAttribute('d',`M${l.b[0]} ${l.b[1]}L${at[0]} ${at[1]}`);
+          badge.setAttribute('x',l.q[0]+12);badge.setAttribute('y',l.q[1]+17);
+        }
       });
-      for(let i=0;i<buttons.length;i++) {
-        buttons[i].hidden=!labels[i]; dots[i].line.style.display=labels[i]?'':'none'; dots[i].dot.style.display=labels[i]?'':'none';
-      }
       const active=s?.live ?? [];
-      const d=spinIt?'':arrows(cam,active,s?.highlight).map(([a,b,c])=>`M${a.join(' ')} L${b.join(' ')} ${c.join(' ')}`).join(' ');
+      for(const {i,el,link} of wireMarks){
+        const ps=link.route.map(p=>cam.project(p).slice(0,2));
+        const runs=ps.slice(1).map((b,j)=>[Math.hypot(b[0]-ps[j][0],b[1]-ps[j][1]),mix(ps[j],b,.5)]).sort(([a],[b])=>b-a);
+        el.setAttribute('d',`M${ps.map(p=>p.join(' ')).join('L')}`);
+        el.dataset.vaAnchor=runs[0][1].join(' ');
+        el.dataset.vaReading=JSON.stringify([['Connection',link.text??'Conduit'],...(s?[['State',active.includes(i)?'Live':'Inactive']]:[])]);
+        el.toggleAttribute('hidden',selected!==null);
+      }
+      panel.dispatchEvent(new view.Event('va-inspect-project'));
+      const d=spinIt||selected!==null?'':arrows(cam,active,s?.highlight).map(([a,b,c])=>`M${a.join(' ')} L${b.join(' ')} ${c.join(' ')}`).join(' ');
       directions.setAttribute('d',d); arrowHalo.setAttribute('d',d);
       redrawLabels=false;
     }
@@ -947,9 +975,10 @@ export function mount(root, spec, runtime) {
     zoom=clamp(zoom*Math.exp(ds),.48,4);
   }
   function resetView() { yaw=defaults.yaw;elevation=defaults.elevation;zoom=1;pan=[0,0];inertia=[0,0,0,0,0];refresh(true); }
-  on(canvas,'keydown',e=>{
+  on(panel,'keydown',e=>{
+    if(e.target!==panel || (e.key.startsWith('Arrow')&&!e.shiftKey) || e.key==='Home') return;
     const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
-    if(dir) { const [x,y]=dir; e.shiftKey ? apply(0,0,x*20,-y*20) : apply(x*.16,y*.13,0,0); }
+    if(dir) { const [x,y]=dir; apply(x*.16,y*.13,0,0); }
     else if(['+','=','-','_'].includes(e.key)) apply(0,0,0,0,['+','='].includes(e.key)?.17:-.17);
     else if(e.key==='Home') { e.preventDefault(); resetView(); return; }
     else return;
@@ -959,6 +988,7 @@ export function mount(root, spec, runtime) {
   const pointers=new Map(); let velocity=[0,0,0,0,0];
   on(canvas,'pointerdown',e=>{
     if(e.button!==0 && e.button!==1 && e.button!==2) return;
+    panel.focus({preventScroll:true});
     pointers.set(e.pointerId,[e.clientX,e.clientY]); canvas.setPointerCapture(e.pointerId);
     velocity=inertia=[0,0,0,0,0];
   });
@@ -1000,7 +1030,7 @@ export function mount(root, spec, runtime) {
   updateMotion(false); sync();
   return () => {
     dead=true; abort.abort(); resize.disconnect(); visibility.disconnect(); view.cancelAnimationFrame(raf);
-    engine?.dispose(); canvas.remove(); svg.remove(); html.remove(); sync();
+    uninspect?.(); engine?.dispose(); canvas.remove(); svg.remove(); html.replaceChildren(); sync();
     if(slider) { slider.value=slider.defaultValue; sliderLabel(); }
     picker.open=false; setPicker(null); describe(null);
     if(states.length) setState(0,false);

@@ -64,7 +64,7 @@ export const examples = [
       ['junction','Manifold','The pressure line branches at the manifold.',part('bevelled-block',[.76,1.0,.44],[.70,.70,.62],'amber')],
       ['actuator','Cylinder & rod','Pressure moves the piston and extends its rod. The return path is shown schematically.',part('piston',[2.68,.24,1.08],[1.27,1.24,2.14],'blue')],
       ['relief','Relief valve','The relief valve opens a bypass to the reservoir when delivery is blocked and pressure reaches its set point.',part('valve',[.70,-1.17,.50],[1.08,1.00,1.0],'violet')],
-      ['return','Return block','The return block collects fluid from either return path.',part('bevelled-block',[-1.15,-1.85,.33],[.75,.72,.52],'blue')],
+      ['return','Return block','The return block collects fluid from either return path.',part('bevelled-block',[-1.15,-1.85,.33],[.75,.72,.52],'magenta')],
     ],
     relations:[
       ['inlet','flow','tank','pump','The pump draws fluid from the reservoir.',pipe([.37,.18,-.15],[-.53,.05,0],[[-1.97,1.01,.625]],'teal')],

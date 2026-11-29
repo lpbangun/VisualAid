@@ -1,7 +1,7 @@
 import { identifier, items, list, object, paragraph, requireAt } from '../../contracts.mjs';
-import { escape } from '../../drawing.mjs';
-import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
-import { badge, bindLink, bindNotes, bindParts, choice, composition, geometry, key, line, LIMIT, notesField, relationsFallback, point, sceneExample, sceneStyles, shapeGroup, svg, unique } from '../../lib/scene/core.mjs';
+import { bindLink, bindNotes, bindParts, choice, geometry, LIMIT, notesField, relationsFallback, point, sceneExample, unique } from '../../lib/scene/core.mjs';
+import { badges, boxAt, d, info, mark, mid, noteLine, obstaclesOn, plate, sceneKeys, scenePartStyles } from '../../lib/scene/inspection.mjs';
+export { mount } from '../../lib/scene/inspection.mjs';
 import { checkWires, directions, drawSymbol, drawWire, orientation, ports, pos, same, STEP, PAD, symbols } from '../../lib/scene/circuit.mjs';
 
 export const id = 'network-schematic';
@@ -11,7 +11,6 @@ const wire = object({ relation: identifier, fromPort: choice('a', 'b'), toPort: 
 export const schema = object({ parts: list(component, 2, LIMIT), wires: list(wire, 1, 24), notes: notesField }, ['parts', 'wires']);
 
 const inGrid = ({ x, y }) => x >= 0 && x <= X && y >= 0 && y <= Y;
-const description = p => p.state ? `${p.state === 'open' ? 'Open' : 'Closed'}. ${p.description}` : p.description;
 const labels = { cell: 'Cell', resistor: 'Resistor', lamp: 'Lamp', switch: 'Switch', fuse: 'Fuse', breaker: 'Circuit breaker', earth: 'Earth', junction: 'Junction' };
 const tag = p => `${labels[p.symbol]}${p.state ? ` · ${p.state}` : ''}`;
 const terminal = (p, port) => p.symbol === 'cell' ? `${port === 'a' ? 'positive' : 'negative'} terminal (${orientation(p, port)})` :
@@ -58,42 +57,42 @@ export function compile({ parts, wires, notes }, ctx) {
   });
   const boundNotes = bindNotes(ctx, notes);
   const crossing = segments.some(s => s.gaps.length) ? 'An interrupted crossing is not a connection.' : null;
-  return { spec: { parts: placed, segments, crossing, notes: boundNotes }, alt: [items(placed.map(p => `${p.label} (${tag(p)}): ${p.description}`)),
+  return { spec: { parts: placed, segments, routes, crossing, notes: boundNotes }, alt: [items(placed.map(p => `${p.label} (${tag(p)}): ${p.description}`)),
     paragraph('Wired connections:'), items(routes.map(r => r.text), false), ...(crossing ? [paragraph(crossing)] : []), ...boundNotes.map(paragraph)], diagnostics: [] };
 }
 
-export function render({ parts, segments, crossing, notes }) {
-  // Crop unused layout rows and columns while leaving room for the numbered callouts.
-  const positions = [...parts.flatMap(p => [p.at, p.keyAt]), ...segments.flatMap(s => [s.a, s.b])];
-  const xs = positions.map(p => p.x), ys = positions.map(p => p.y);
-  const left = Math.floor(Math.min(...xs)), top = Math.floor(Math.min(...ys));
-  const width = STEP * (Math.ceil(Math.max(...xs)) - left) + PAD * 2;
-  const height = STEP * (Math.ceil(Math.max(...ys)) - top) + PAD * 2;
-  const layout = `${segments.map(drawWire).join('')}${parts.map((p, i) => shapeGroup(i, p, drawSymbol(p))).join('')}`;
-  const callouts = parts.map((p, i) => {
-    const [x, y] = pos(p.at), [kx, ky] = pos(p.keyAt), d = Math.hypot(kx - x, ky - y);
-    const start = p.symbol === 'junction' ? 5 : 13;
-    return line(x + (kx - x) * start / d, y + (ky - y) * start / d, kx, ky) + badge(i, kx, ky);
-  }).join('');
-  const drawing = svg(width, height, `<g transform="translate(${-left * STEP} ${-top * STEP})">${layout}${callouts}</g>`);
-  const states = parts.filter(p => p.state);
-  const stateBand = states.length ? `<div class="circuit-status"><span>Switch positions</span><ul>${states.map(p => `<li><bdi>${escape(p.label)}</bdi> · ${p.state === 'open' ? 'Open' : 'Closed'}</li>`).join('')}</ul></div>` : '';
-  return stateBand + composition(drawing, key(parts, { label: 'Circuit symbol key', format: p => ({ description: description(p), tag: p.state ? p.state === 'open' ? 'Open' : 'Closed' : '' }) }), [...(crossing ? [crossing] : []), ...notes]);
+export function render({ parts, segments, routes, crossing, notes }) {
+  const positions=[...parts.flatMap(p=>[p.at,p.keyAt]),...segments.flatMap(s=>[s.a,s.b])];
+  const xs=positions.map(p=>p.x),ys=positions.map(p=>p.y), left=Math.floor(Math.min(...xs))*STEP,top=Math.floor(Math.min(...ys))*STEP;
+  const W=Math.ceil(Math.max(...xs))*STEP-left+PAD*2,H=Math.ceil(Math.max(...ys))*STEP-top+PAD*2;
+  return plate(W,H,'Circuit and terminal connections',({w,h,xy,group})=>{
+    const project=p=>xy(pos(p).map((v,i)=>v-[left,top][i]));
+    const obstacles=segments.flatMap(s=>obstaclesOn(project(s.a),project(s.b),5));
+    const entries=parts.map((p,i)=>({key:i,xy:project(p.at),name:p.label,at:project(p.keyAt),value:p.state==='open'?'Open':p.state?'Closed':''}));
+    obstacles.push(...entries.map(e=>boxAt(e.xy,12)));
+    const wires=routes.map((r,i)=>{
+      const ss=segments.filter(s=>s.i===i);
+      const longest=ss.reduce((a,b)=>Math.hypot(a.a.x-a.b.x,a.a.y-a.b.y)>=Math.hypot(b.a.x-b.b.x,b.a.y-b.b.y)?a:b);
+      const anchor=mid(project(longest.a),project(longest.b),longest.gaps.length?.35:.5);
+      return d(`<g class="scene-wire">${ss.map(drawWire).join('')}</g>`,100+i,anchor,`Connection ${i+1}`,[['Terminals',r.text]],{geometry:'stroke'});
+    }).join('');
+    const symbols=parts.map((p,i)=>{
+      const hue=p.state==='open'?'magenta':p.state?'green':'blue';
+      return d(`<g class="scene-component" color="${mark(hue)}">${drawSymbol(p)}</g>`,i,project(p.at),p.label,[['Symbol',labels[p.symbol]],...(p.state?[['Position',p.state]]:[]),...info(p.description)],{hue,geometry:'fill'});
+    }).join('');
+    return {body:group(`<g transform="translate(${-left} ${-top})">${wires}${symbols}</g>`)+badges(w,h,entries,obstacles),keys:sceneKeys(entries)+[crossing,...notes].map(noteLine).join('')};
+  });
 }
 
 // Relations-in-words fallback assumes a list of bound relationship IDs.
 export const fallback = relationsFallback;
-export const styles = sceneStyles(id, `
-[data-va-kind="${id}"] .scene-svg { max-inline-size: 740px; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; }
-[data-va-kind="${id}"] .circuit-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-block-end: 8px; border-inline-start: 3px solid var(--va-hue-mark); padding: 6px 9px; background: var(--va-hue-tint); }
-[data-va-kind="${id}"] .circuit-status > span { font: ${labelFace()}; color: var(--va-hue-ink); }
-[data-va-kind="${id}"] .circuit-status ul { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; gap: 4px 12px; font: ${readingFace()}; }
-[data-va-kind="${id}"] .scene-key summary { font: ${titleFace(16)}; }
-[data-va-kind="${id}"] :is(.scene-note,.scene-key p) { font: ${readingFace(14)}; }
-[data-va-kind="${id}"] .scene-dot { fill: var(--va-ink-2); }
-@media (forced-colors: active) {
-  [data-va-kind="${id}"] .scene-dot { fill: currentColor; }
-}`);
+export const styles = scenePartStyles(id)+`
+[data-va-kind="${id}"] :is(.scene-edge,.scene-leader,.scene-paper) {fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
+[data-va-kind="${id}"] .scene-wire {color:var(--va-ink-2);}
+[data-va-kind="${id}"] .scene-paper {fill:var(--va-paper-2);}
+[data-va-kind="${id}"] .scene-dot {fill:var(--va-ink-2);}
+@media(forced-colors:active) {[data-va-kind="${id}"] :is(.scene-edge,.scene-leader,.scene-paper) {stroke:currentColor;}}
+`;
 
 const p = (x, y) => ({ x, y });
 const node = (entity, symbol, x, y, bx, by, opts) => ({ entity, symbol, at: p(x, y), badge: p(bx, by), ...opts });

@@ -75,7 +75,7 @@ test('state motion, reduced-motion directions, and exploded slider change real p
   async function open(id,i) {
     const result=prepare(example(id,i));
     const css=Object.values(assets).map(url=>readFileSync(new URL(url),'utf8')).join('')+mod(id).styles;
-    await page.setContent(`<style>${css}</style>${render(result)}<script>window.clean=${browserMountSource(id)}(document.querySelector('.va-visual'),${scriptJSON(result.spec)})</script>`);
+    await page.setContent(`<style>${css}</style>${render(result)}<script>window.clean=${browserMountSource(id)}(document.querySelector('.va-visual'),${scriptJSON(result.spec)},{mountKind:(_kind,root)=>${browserMountSource('coordinate-plane')}(root)})</script>`);
     const c=page.locator('canvas'); await c.waitFor();return c;
   }
   const hash=c=>c.evaluate(el=>el.toDataURL());
@@ -91,10 +91,10 @@ test('state motion, reduced-motion directions, and exploded slider change real p
     assert.equal(await hash(canvas),still);
     await page.getByRole('button',{name:'Relief',exact:true}).press('Enter');
     assert.notEqual(await hash(canvas),still);
-    assert.equal(await page.getByRole('button',{name:'Cylinder & rod',exact:true}).getAttribute('data-running'),'inactive');
+    assert.equal(await page.locator('.va3-live-key li').filter({hasText:'Cylinder & rod'}).getAttribute('data-running'),'inactive');
     await page.getByRole('button',{name:'Stopped',exact:true}).press('Enter');
     assert.equal(await page.locator('.va3-leaders .va3-direction').getAttribute('d'),'');
-    await canvas.press('Shift+ArrowRight');
+    await page.locator('.va3').press('Shift+ArrowRight');
     const panned=await hash(canvas);
     await page.getByRole('button',{name:'Reset view'}).press('Enter');
     assert.notEqual(await hash(canvas),panned);

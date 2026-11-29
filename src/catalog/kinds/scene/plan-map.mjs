@@ -1,9 +1,7 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
-import { badge, bindNotes, bindParts, bindRelations, box, choice, composition, geometry, key, line, LIMIT, notesField, path, point, relationAlt, relationsFallback, relationsField, sceneExample, sceneStyles, shapeGroup, svg, title } from '../../lib/scene/core.mjs';
-
-import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
-
-import { callouts, sceneDescriptions, symbol2d, symbolStyles } from '../../lib/scene/symbols2d.mjs';
+import { bindNotes, bindParts, bindRelations, box, choice, geometry, LIMIT, notesField, point, relationAlt, relationsFallback, relationsField, sceneExample } from '../../lib/scene/core.mjs';
+import { badges, boxAt, d, info, mark as paint, mid, noteLine, obstaclesOn, plate, sceneKeys, scenePartStyles, stroke, text, tint } from '../../lib/scene/inspection.mjs';
+export { mount } from '../../lib/scene/inspection.mjs';
 
 export const id = 'plan-map';
 const X = 16, Y = 10, gridPoint = point(X, Y), STEP = 18, PAD = 20;
@@ -12,7 +10,6 @@ const route = ['path', 'road', 'river', 'contour'];
 const mark = object({ entity: identifier, kind: choice(...area, ...route, 'point', 'tree'), box: box(X, Y), at: gridPoint, waypoints: list(gridPoint, 2, 9), badge: gridPoint }, ['entity', 'kind']);
 export const schema = object({ marks: list(mark, 2, LIMIT), relations: relationsField, north: identifier,
   scale: { ...identifier, description: 'Checked claim of the distance represented by four grid units, such as “20 m”. Omit for a not-to-scale plan.' }, notes: notesField }, ['marks', 'relations']);
-const same = (a, b) => a.x === b.x && a.y === b.y;
 const xy = ({ x, y }) => [PAD + x * STEP, PAD + y * STEP];
 const coords = p => `(${p.x}, ${p.y})`;
 const scaleText = 'Plan view · not to scale';
@@ -52,67 +49,49 @@ export function compile({ marks, relations, north, scale, notes }, ctx) {
 }
 
 export function render({ placed, orientation, distance, notes }) {
-  const mapWidth = X * STEP + 2 * PAD, height = Y * STEP + 2 * PAD, width = mapWidth + 20;
-  const map = `<rect class="scene-bound" x="${PAD}" y="${PAD}" width="${X * STEP}" height="${Y * STEP}" rx="2"/>`;
-  const compass = orientation ? `<g transform="translate(${mapWidth + 2} 29)">${title(0, 0, 'N', 'middle')}${path('M 0 8 V 31 M -4 16 L 0 8 4 16', 'scene-edge')}</g>` : '';
-  const scale = distance ? `<g transform="translate(${mapWidth - 4*STEP - 20} ${height - 2})"><text x="0" y="15" class="s2-meta">0</text><text x="${4*STEP}" y="15" class="s2-meta" text-anchor="end">${distance}</text>${path(`M0 -6 V0 H${4*STEP} V-6 M${2*STEP} 0V-4`, 'scene-edge')}</g>` : `<text class="s2-meta" text-anchor="end" x="${mapWidth-20}" y="${height-4}">Not to scale</text>`;
-  const features = placed.map((p, i) => {
-    let z = 2, body;
-    if (p.box) {
-      const [x, y] = xy(p.box), width = p.box.width * STEP, height = p.box.height * STEP;
-      const cls = { water: 'scene-water', building: 'scene-face', area: 'scene-region' }[p.kind];
-      z = p.kind === 'building' ? 2 : 0;
-      body = `<rect class="${cls}" x="${x}" y="${y}" width="${width}" height="${height}" rx="${p.kind === 'water' ? 7 : 1}"/>`;
-      if (p.kind === 'water') for (let v = 7; v < height - 4; v += 10) {
-        const s = Math.min(5, (width - 8) / 4);
-        body += path(`M ${x + 4} ${y + v} q ${s} -4 ${s * 2} 0 t ${s * 2} 0`, 'scene-leader');
+  const W=X*STEP+2*PAD,H=Y*STEP+2*PAD;
+  const hues={area:'green',water:'blue',building:'amber',river:'blue',road:'violet',path:'magenta',contour:'teal',point:'red',tree:'green'};
+  const dashes={area:'9 5',path:'3 5',contour:'2 6',river:'none',road:'none'};
+  const tag={building:'Building',area:'Area',water:'Water',road:'Road',river:'River',contour:'Contour',tree:'Tree',path:'Path',point:'Site'};
+  return plate(W,H+30,'Plan view',({w,h,xy:project,group,scale})=>{
+    const obstacles=[], entries=[];
+    const features=placed.map((p,i)=>{
+      const hue=hues[p.kind], at=project(xy(p.keyAt));
+      let anchor,shape,z=2;
+      if(p.box){
+        const [x,y]=xy(p.box), W=p.box.width*STEP,H=p.box.height*STEP;
+        const a=project([x,y]), b=project([x+W,y+H]);
+        z=p.kind==='building'?2:0;
+        if(z===2) obstacles.push({left:a[0]-3,right:b[0]+3,top:a[1]-3,bottom:b[1]+3});
+        else for(const [u,v] of [[a,[b[0],a[1]]],[[b[0],a[1]],b],[b,[a[0],b[1]]],[[a[0],b[1]],a]]) obstacles.push(...obstaclesOn(u,v));
+        anchor=z===0 ? project(xy(p.keyAt)) : mid(a,b);
+        shape=`<rect class="pa-mark" x="${x}" y="${y}" width="${W}" height="${H}" rx="${p.kind==='water'?8:2}" fill="${tint(hue)}" stroke="${paint(hue)}" stroke-width="2" stroke-dasharray="${dashes[p.kind]??'none'}"/>`;
+      }else if(p.waypoints){
+        z=1;
+        const ps=p.waypoints.map(xy), seg=ps.map((a,i)=>i?[ps[i-1],a]:null).filter(Boolean);
+        const closest=seg.map(([a,b])=>mid(a,b)).sort((a,b)=>Math.hypot(...a.map((v,i)=>v-xy(p.anchor)[i]))-Math.hypot(...b.map((v,i)=>v-xy(p.anchor)[i])))[0];
+        anchor=project(closest);
+        const width=p.kind==='river'?9:p.kind==='road'?5:2.5;
+        seg.forEach(([a,b])=>obstacles.push(...obstaclesOn(project(a),project(b),width/2+4)));
+        shape=stroke(ps,hue,dashes[p.kind],width);
+      }else{
+        const [x,y]=xy(p.at); anchor=project([x,y]);
+        obstacles.push(boxAt(anchor,7));
+        shape=`<path class="pa-mark" fill="${paint(hue)}" d="M${x} ${y-6}l6 6 -6 6 -6 -6Z"/>`;
       }
-      if (p.kind === 'building') body += line(x + 3, y + height - 4, x + width - 3, y + height - 4, 'scene-edge');
-    } else if (p.waypoints) {
-      const d = `M ${p.waypoints.map(p => xy(p).join(' ')).join(' L ')}`;
-      body = p.kind === 'river' ? path(d, 'scene-river-bank') + path(d, 'scene-river') : path(d, {road:'scene-road',contour:'scene-contour',path:'scene-trail'}[p.kind]) + (p.kind === 'road' ? path(d, 'scene-road-center') : '');
-      z = 1;
-    } else {
-      const [x, y] = xy(p.at);
-      body = p.kind === 'tree' ? symbol2d('tree',x-11,y-13,22,22) : path(`M ${x} ${y - 5} l 5 5 -5 5 -5 -5 Z`, 'scene-face');
-    }
-    return { z, body: shapeGroup(i, p, body) };
-  }).sort((a, b) => a.z - b.z);
-  const records = placed.map(p => {
-    const at = xy(p.keyAt), b = p.box;
-    const inside = b && p.keyAt.x > b.x && p.keyAt.x < b.x+b.width && p.keyAt.y > b.y && p.keyAt.y < b.y+b.height;
-    const anchor = inside ? at : xy(p.anchor);
-    if (same(p.keyAt,p.anchor) && !inside) at[1] -= 18;
-    return { label:p.label, at, anchor };
+      const attach=p.box&&z===2?project(xy({x:p.box.x+p.box.width/2,y:p.box.y})):anchor;
+      entries.push({key:i,xy:attach,name:p.label,at});
+      return {z,body:d(shape,i,anchor,p.label,[[p.waypoints?'Route':'Feature',tag[p.kind]],...info(p.description)],{hue,geometry:p.waypoints?'stroke':'fill'})};
+    });
+    const a=project([W-PAD+1,4]), scaleA=project([PAD,H+3]), scaleB=project([PAD+4*STEP,H+3]);
+    obstacles.push(boxAt(a,20));
+    const guides=(orientation?text(a[0],a[1]-4,'N')+`<path class="pa-scene-leader" d="M${a[0]} ${a[1]+19}v-15m-4 5 4 -5 4 5"/>`:'')+(distance?`<path class="pa-scene-leader" d="M${scaleA.join(' ')}v-6m0 6H${scaleB[0]}v-6"/>`+text((scaleA[0]+scaleB[0])/2,scaleA[1]+18,distance):text(scaleA[0],scaleA[1]+10,'Not to scale','start'));
+    return {body:group(features.sort((a,b)=>a.z-b.z).map(a=>a.body).join(''))+badges(w,h,entries,obstacles)+guides,keys:sceneKeys(entries)+notes.map(noteLine).join('')};
   });
-  const labels = placed.length > 8 ? {extra:0, markup:records.map(({at,anchor},i)=>line(...anchor,...at)+badge(i,...at)).join('')} :
-    callouts(records,width,height+18,[{x:mapWidth-12,y:12,w:28,h:54},{x:mapWidth-120,y:height-21,w:120,h:28},
-      ...placed.filter(p=>p.at).map(p=>{const [x,y]=xy(p.at);return {x:x-8,y:y-8,w:16,h:16};})], {size:18});
-  const tag = { building: 'Building', area: 'Area', water: 'Water', road: 'Road', river: 'River', contour: 'Contour', tree: 'Tree', path: 'Path', point: 'Site' };
-  return composition(svg(width,height+18+labels.extra,map + features.map(f=>f.body).join('') + labels.markup + compass + scale), placed.length > 8 ? key(placed,{ format:p=>({tag:tag[p.kind],description:p.description}) }) : sceneDescriptions(placed,{heading:'Feature notes'}), [...(orientation ? [orientation] : []), ...notes]);
 }
 
 export const fallback = relationsFallback;
-export const styles = symbolStyles(id) + sceneStyles(id, `
-[data-va-kind="${id}"] .scene-svg { max-inline-size: 760px; border: 1px solid var(--va-grid); background: var(--va-paper-2); border-radius: 8px; }
-[data-va-kind="${id}"] .s2-name { font: ${titleFace(18)}; }
-[data-va-kind="${id}"] .scene-key summary { font: ${titleFace(17)}; border: 1px solid var(--va-grid); border-radius: 4px; }
-[data-va-kind="${id}"] .scene-key small, [data-va-kind="${id}"] .scene-badge text { font: ${labelFace()}; }
-[data-va-kind="${id}"] :is(.scene-note,.scene-key p) { font: ${readingFace(15)}; }
-[data-va-kind="${id}"] .scene-bound { fill: var(--va-paper-2); stroke: var(--va-rule); }
-[data-va-kind="${id}"] .scene-water { fill: var(--va-paper); stroke: var(--va-ink-2); stroke-width: 1.5; }
-[data-va-kind="${id}"] .scene-region { fill: var(--va-paper-3); stroke: var(--va-hue-ink); stroke-dasharray: 5 3; stroke-width: 1.5; }
-[data-va-kind="${id}"] .scene-trail { fill: none; stroke: var(--va-ink-2); stroke-width: 2.5; stroke-dasharray: 2 4; stroke-linecap: round; }
-[data-va-kind="${id}"] .scene-road, [data-va-kind="${id}"] .scene-road-center { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-[data-va-kind="${id}"] :is(.scene-river-bank,.scene-river,.scene-contour) { fill:none; stroke-linecap:round; stroke-linejoin:round; }
-[data-va-kind="${id}"] .scene-river-bank { stroke:var(--va-teal-ink); stroke-width:15; }
-[data-va-kind="${id}"] .scene-river { stroke:var(--va-teal-tint); stroke-width:11; }
-[data-va-kind="${id}"] .scene-contour { stroke:var(--va-hue-ink); stroke-dasharray:5 3; }
-[data-va-kind="${id}"] .scene-road { stroke: var(--va-ink-2); stroke-width: 6; }
-[data-va-kind="${id}"] .scene-road-center { stroke: var(--va-paper); stroke-width: 2; }
-@media (forced-colors: active) {
-  [data-va-kind="${id}"] :is(.scene-bound, .scene-water, .scene-region, .scene-trail, .scene-road, .scene-river-bank, .scene-contour) { stroke: currentColor; }
-}`);
+export const styles = scenePartStyles(id);
 
 const p = (x, y) => ({ x, y });
 const region = (entity, kind, x, y, width, height) => ({ entity, kind, box: { x, y, width, height } });

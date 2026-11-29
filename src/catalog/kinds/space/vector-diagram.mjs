@@ -1,7 +1,9 @@
 import { identifier, list, object, paragraph, requireAt } from '../../contracts.mjs';
-import { axisName, formatValue, lineStyle, marker, seriesHues } from '../../drawing.mjs';
+import { axisName, formatValue } from '../../drawing.mjs';
 import { datasetFallback, tuple } from '../../lib/space/data.mjs';
-import { arrow, detailKeys, dot, figure, labelMarks, meta, padded, paint, plane, short, stylesFor, tickObstacle } from '../../lib/space/figure.mjs';
+import { padded } from '../../lib/space/figure.mjs';
+import { chart, colors, d, info, keyList, lineSample, mid, num, obstaclesOn, partsFigure, partsStyles, placeLabels, text, vector } from '../../lib/spatial/parts.mjs';
+export { mount } from '../../lib/spatial/parts.mjs';
 import { bindVectors, vectorAlt, vectorDataField } from '../../lib/space/vectors.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
@@ -9,7 +11,7 @@ export const id = 'vector-diagram';
 const operation = object({ kind: { enum: ['sum', 'scale', 'rotate'] }, inputs: list(identifier, 1, 2), result: identifier }, ['kind', 'inputs', 'result']);
 export const schema = object({ datasets: vectorDataField, operations: list(operation, 1, 4) }, ['datasets']);
 export const fallback = datasetFallback;
-export const styles = stylesFor(id);
+export const styles = partsStyles(id);
 
 function opFrom({ kind, inputs, result }, vectors, at) {
   const find = (id, path) => {
@@ -43,23 +45,24 @@ export function compile({ datasets, operations = [] }, ctx) {
   return { spec: { ...vectors, notes }, alt: [paragraph(`${axisName(x)} · ${axisName(y)}`), ...notes.map(paragraph), vectorAlt(vectors)], diagnostics: [] };
 }
 
-export function render({ vectors, axes, unit, notes }, { hue }) {
-  const hues = vectors.length <= 4 ? seriesHues(hue.id, vectors.length) : [];
-  const legend = detailKeys(vectors.length <= 4 ? vectors.map((v, i) => ({ label: v.label, icon: marker(hues[i], { size: 13 }),
-    detail: `Tail ${tuple(v.x, v.y)}; components ${formatValue(tuple(v.u, v.v), unit)}; magnitude ${formatValue(v.magnitude, unit)}. ${v.note}`,
-  })) : []);
-  return figure(w => {
-    const p = plane(w, padded(vectors.flatMap(v => [v.x, v.tipX]), .16), padded(vectors.flatMap(v => [v.y, v.tipY]), .2), { equal: true, xTitle:axisName(axes[0]), yTitle:axisName(axes[1]) });
-    const ends = vectors.map(v => p.pos(v.tipX, v.tipY));
-    const marks = vectors.map((v, i) => {
-      const start = p.pos(v.x, v.y), h = hues[i];
-      const t = ends[i];
-      return !v.magnitude ? dot(...start, 4, paint(h), 'var(--va-paper)') : dot(...start, 2, paint(h)) +
-        arrow(start, t, paint(h), i === 0 || !h ? 'none' : lineStyle(h), 2.2, 9);
-    }).join('');
-    const labels = labelMarks(vectors.map((v, i) => ({ x: ends[i][0], y: ends[i][1], label: v.label, position: tuple(v.tipX, v.tipY) })), w, p.h, { obstacles: tickObstacle(p), gap: 8 });
-    return { h: p.h, key: labels.key, body: p.frame + marks + labels.body };
-  }, { after: notes.map(text => meta(text)).join('') + legend });
+export function render({ vectors, axes, unit }) {
+  const dashes=['none','9 5','2 6','12 4 2 4','5 3','14 6','1 5','8 3 2 3 2 3'];
+  return partsFigure(w=>{
+    const p=chart(w,padded(vectors.flatMap(v=>[v.x,v.tipX]),.32),padded(vectors.flatMap(v=>[v.y,v.tipY]),.25),{equal:true,xTitle:axisName(axes[0]),yTitle:axisName(axes[1]),grid:false});
+    const entries=vectors.map((v,i)=>{
+      const a=p.pos(v.x,v.y),end=p.pos(v.tipX,v.tipY),distance=Math.hypot(end[0]-a[0],end[1]-a[1]);
+      const same=vectors.slice(0,i).some(o=>o.tipX===v.tipX&&o.tipY===v.tipY);
+      const b=mid(end,a,same&&distance>30?9/distance:0);
+      const [u,t]=[b[0]-a[0],b[1]-a[1]],len=Math.hypot(u,t)||1;
+      const hue=colors[i%colors.length],dash=dashes[i%dashes.length],xy=mid(a,b), value=formatValue(num(v.magnitude),unit);
+      const offsets=[[-26*t/len,26*u/len+5],[26*t/len,-26*u/len+5],[0,-17],[0,26]];
+      return {key:i,name:`${v.label} · ${value}`,value,xy,a,b,hue,dash,offsets,datum:d(vector(a,b,hue,dash),i,xy,v.label,[['Tail',tuple(v.x,v.y),unit],['Components',tuple(v.u,v.v),unit],['Length',num(v.magnitude),unit],...info(v.note)],{hue,geometry:'stroke',series:i})};
+    });
+    const obstacles=entries.flatMap(e=>obstaclesOn(e.a,e.b,5));
+    const labels=placeLabels(w,p.h,entries,{obstacles,limits:[5,31,w-5,p.b-5]});
+    const badges=placeLabels(w,p.h,labels.missed.map(e=>({...e,name:String(e.key+1),cls:'pa-ordinal'})),{obstacles:[...obstacles,...labels.boxes],limits:[5,30,w-5,p.b]});
+    return {h:p.h,body:p.frame+entries.map(e=>e.datum).join('')+labels.body+badges.body+badges.missed.map(e=>text(e.xy[0],e.xy[1]-12,e.name,'middle',e.key,'pa-ordinal')).join(''), keys:keyList(labels.missed.map(e=>({key:e.key,name:e.name,icon:lineSample(e.hue,e.dash),badge:e.key+1})))};
+  },{title:'Vector displacements'});
 }
 
 export const examples = [

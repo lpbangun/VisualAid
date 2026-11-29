@@ -7,6 +7,9 @@ export function datum(mark, record) {
   return mark.replace(/^<[a-z]+/, tag => `${tag} data-va-datum="${escape(JSON.stringify(record))}"`);
 }
 
+// DOM marks use the same engine with screen-space bounds rather than an SVG proxy.
+export const inspectPart = record => `data-va-part-datum="${escape(JSON.stringify(record))}"`;
+
 export const inspectionPlot = ({ axis = 'xy', crosshair, together } = {}) =>
   `data-va-plot="${axis}"${crosshair ? ` data-va-crosshair="${crosshair.join(' ')}"` : ''}${together ? ' data-va-together=""' : ''}`;
 
@@ -35,16 +38,29 @@ export function mount(root) {
   const cleanup = [];
   const containers = root.matches('[data-va-inspection]') ? [root] : [...root.querySelectorAll('[data-va-inspection]')];
   for (const host of containers) {
+    const parts = host.hasAttribute('data-va-part-inspection');
     const dedicated = host.hasAttribute('data-va-inspect-lane');
-    const links = dedicated ? [...host.querySelectorAll('[data-va-link]')].filter(el => el.closest('[data-va-inspection]') === host) : [];
-    const plots = [...host.querySelectorAll('svg[data-va-plot], [data-va-plot="dom"]')].filter(svg => svg.closest('[data-va-inspection]') === host).map(svg => {
-      const records = [...svg.querySelectorAll('[data-va-datum]')].map((el, i) => ({ ...JSON.parse(el.dataset.vaDatum), el, i }));
-      const order = records.slice().sort((a, b) => (a.order ?? a.x ?? a.i) - (b.order ?? b.x ?? b.i) || a.series - b.series || a.i - b.i);
-      const byKey = new Map(records.filter(r => r.key != null).map(r => [String(r.key), r]));
-      return { svg, records, order, byKey, dom: svg.dataset.vaPlot === 'dom', axis: svg.dataset.vaPlot, crosshair: svg.dataset.vaCrosshair?.split(' ').map(Number), together: svg.hasAttribute('data-va-together') };
+    const direct = host.hasAttribute('data-va-direct');
+    const owns = el => el.closest('[data-va-inspection]') === host;
+    const keys = '[data-va-inspect-key], [data-va-link]';
+    const keyNodes = [...host.querySelectorAll(keys)].filter(owns);
+    const keyOf = r => String(r.key ?? r.order ?? r.i);
+    const linked = (el, r) => el.hasAttribute('data-va-inspect-key') ? el.dataset.vaInspectKey === keyOf(r) :
+      el.dataset.vaLink === String(r.key) || el.dataset.vaLink === r.group;
+    const record = (el, i) => ({ ...JSON.parse(el.dataset.vaDatum ?? el.dataset.vaPartDatum), el, i });
+    const plots = [...host.querySelectorAll('svg[data-va-plot], [data-va-plot="dom"]')].filter(owns).map(surface => {
+      const svg = surface.namespaceURI === ns ? surface : null;
+      const records = [...surface.querySelectorAll('[data-va-datum]')].filter(owns).map(record);
+      const order = records.slice().sort((a, b) => (a.order ?? a.x ?? a.i) - (b.order ?? b.x ?? b.i) || (a.series ?? 0) - (b.series ?? 0) || a.i - b.i);
+      const target = svg?.hasAttribute('data-va-projected') ? svg.parentElement.querySelector('canvas') ?? svg : surface;
+      return { svg, surface: target, records, order, axis: surface.dataset.vaPlot, crosshair: surface.dataset.vaCrosshair?.split(' ').map(Number), together: surface.hasAttribute('data-va-together') };
     });
+    const dom = [...host.querySelectorAll('[data-va-part-datum]')].filter(owns).map(record);
+    if (dom.length) plots.push({ surface: host, records: dom, order: dom });
     if (!plots.some(p => p.records.length)) continue;
-    const visible = () => plots.find(p => p.svg.getBoundingClientRect().width > 0);
+    const isVisible = el => !el.hasAttribute('hidden') && el.getClientRects().length && getComputedStyle(el).visibility === 'visible';
+    const visible = () => plots.find(p => isVisible(p.surface) && p.order.some(r => isVisible(r.el)));
+    const lane = host.querySelector('[data-va-tip-lane]');
     const listen = (node, type, fn) => {
       node.addEventListener(type, fn);
       cleanup.push(() => node.removeEventListener(type, fn));
@@ -56,26 +72,27 @@ export function mount(root) {
     status.setAttribute('role', 'status');
     status.setAttribute('aria-atomic', 'true');
     const stage = make('div', 'va-inspect-stage');
-    stage.textContent = dedicated ? 'Point at a part, or use the arrow keys to explore.' : 'Point at or tab to the chart to read values.';
+    stage.textContent = 'Point at a part, or use the arrow keys to inspect.';
     stage.setAttribute('aria-hidden', 'true');
-    const lane = dedicated ? make('div', 'va-inspect-lane') : null;
-    if (lane) { lane.setAttribute('aria-hidden', 'true'); host.append(lane); }
-    host.append(stage, status, tip);
+    const readout = make('div', 'va-inspect-readout');
+    readout.append(stage, status);
+    host.append(readout, tip);
     const prior = new Map(['tabindex', 'role', 'aria-label', 'aria-description'].map(k => [k, host.getAttribute(k)]));
     host.tabIndex = 0;
     host.setAttribute('role', 'group');
-    host.setAttribute('aria-label', (dedicated && prior.get('aria-label')) || plots[0].svg.getAttribute('aria-label') || 'Inspect values');
-    host.setAttribute('aria-description', 'Arrow keys read values. Home and End jump to the first and last value. Enter pins; Escape releases.');
+    host.setAttribute('aria-label', prior.get('aria-label') || plots[0].svg?.getAttribute('aria-label') || 'Inspect figure');
+    const traces = plots.some(p => p.records.some(r => r.el.hasAttribute('data-va-trace')));
+    host.setAttribute('aria-description', `Arrow keys inspect parts. Home and End jump to the first and last part.${traces ? ' Shift and left or right traces the selected curve.' : ''} Enter pins; Escape releases.`);
     let plot, active, overlay, pinned = false, cursor;
-    function highlight(r, on) {
-      r.el.toggleAttribute('data-va-focused', on);
-      if (r.key != null) for (const link of links) {
-        if (link.dataset.vaLink === String(r.key)) link.toggleAttribute('data-va-linked', on);
-      }
-    }
+    const selectKeys = r => keyNodes.forEach(el => {
+      el.toggleAttribute(el.hasAttribute('data-va-inspect-key') ? 'data-va-key-focused' : 'data-va-linked', !!r && linked(el, r));
+    });
+    const traceCache = new WeakMap();
+    const obstacleSelector = `.va-axis text, .q-axis-title, [data-va-axis-label], .va-legend li, .q-part-key li${parts || dedicated ? ', svg text:not(.va-inspect-axis-value)' : ''}, ${keys}`;
     function clear() {
-      if (active) highlight(active, false);
+      if (active) active.el.removeAttribute('data-va-focused');
       active = undefined;
+      selectKeys();
       overlay?.remove(); overlay = undefined;
       tip.hidden = true;
       status.textContent = '';
@@ -124,18 +141,20 @@ export function mount(root) {
       return best;
     }
     function place(r, p, anchor, avoid) {
-      const bounds = host.getBoundingClientRect();
+      const origin = host.getBoundingClientRect();
+      const bounds = lane?.getBoundingClientRect() ?? origin;
       const mark = r.el.getBoundingClientRect();
       const expanded = cursor ? { left: cursor.x - 9, right: cursor.x + 9, top: cursor.y - 9, bottom: cursor.y + 9 } : null;
-      const near = p.records.filter(q=>q!==r).map(q=>[q, q.el.getBoundingClientRect()]);
+      const near = p.records.filter(q=>q!==r && isVisible(q.el)).map(q=>[q, q.el.getBoundingClientRect()]);
+      for(const el of host.querySelectorAll('[data-va-inspect-obstacle]')) near.push([el,el.getBoundingClientRect()]);
       const neighbours = new Set(near.slice().sort(([,a],[,b])=>
         Math.hypot(a.x+a.width/2-anchor.x,a.y+a.height/2-anchor.y) - Math.hypot(b.x+b.width/2-anchor.x,b.y+b.height/2-anchor.y)).slice(0,2).map(([q])=>q));
       const hard = 2_000_000;
       const padded = (b,n)=>({left:b.left-n,right:b.right+n,top:b.top-n,bottom:b.bottom+n});
-      const hardBoxes = [padded(mark,6),status.getBoundingClientRect(), ...avoid, ...(expanded ? [expanded] : [])];
-      if (dedicated) hardBoxes.push(...near.map(([,b]) => padded(b, 4)));
+      const controls = [...host.querySelectorAll('button,summary,input,output')].map(el=>el.getBoundingClientRect()).filter(b=>b.width&&b.height);
+      const hardBoxes = [padded(mark,6),status.getBoundingClientRect(), ...avoid, ...controls, ...(expanded ? [expanded] : [])];
       const marks = [...near.map(([q,b])=>[b, 16 + 3*Number(neighbours.has(q))]),
-        ...[...p.svg.querySelectorAll('.q-value, .q-heat-number')].map(el=>[el.getBoundingClientRect(), 2])];
+        ...[...(p.svg ?? host).querySelectorAll('.q-value, .q-heat-number')].map(el=>[el.getBoundingClientRect(), 2])];
       const occupied = [...hardBoxes.map(b=>[b,hard]), ...marks];
       function find(limit) {
         const { width: w, height: h } = tip.getBoundingClientRect();
@@ -152,34 +171,37 @@ export function mount(root) {
         return preferred ? [...preferred,0] : sweep(occupied,[left,right,top,bottom],w,h,anchor,limit);
       }
       let slot, bestWidth;
-      for (const width of dedicated ? [''] : ['', '220px', '185px', '155px']) {
+      for (const width of ['', '220px', '185px', '155px']) {
         tip.style.inlineSize = width;
-        const next = find(slot ? slot[2]-1 : dedicated ? 0 : hard-1);
+        const next = find(slot ? slot[2]-1 : hard-1);
         if (next) { slot=next; bestWidth=width; }
         if (slot?.[2]===0) break;
       }
       if (!slot) { tip.hidden = true; host.setAttribute('data-va-status-only',''); return; }
       host.removeAttribute('data-va-status-only');
       tip.style.inlineSize = bestWidth;
-      tip.style.left = `${slot[0] - bounds.left}px`;
-      tip.style.top = `${slot[1] - bounds.top}px`;
+      tip.style.left = `${slot[0] - origin.left - host.clientLeft}px`;
+      tip.style.top = `${slot[1] - origin.top - host.clientTop}px`;
     }
     function show(p, r) {
-      const ctm = p.dom ? null : p.svg.getScreenCTM();
-      if (!p.dom && !ctm) return;
+      if (!isVisible(r.el)) return;
+      if (!r.traceAt && r.el.hasAttribute('data-va-trace')) r.traceAt = tracePoint(r,{x:r.x,y:r.y});
+      const ctm = p.svg?.getScreenCTM();
+      if (p.svg && !ctm) return;
       const b = r.el.getBoundingClientRect();
-      const anchor = p.dom ? { x: b.x + b.width / 2, y: b.y + b.height / 2 } : point(ctm, r.x, r.y);
-      if (active && active !== r) highlight(active, false);
+      const anchor = ctm ? point(ctm, r.traceAt?.x ?? r.x, r.traceAt?.y ?? r.y) : { x:b.x+b.width/2, y:b.y+b.height/2 };
+      if (active && active !== r) active.el.removeAttribute('data-va-focused');
       plot = p; active = r;
-      highlight(r, true);
+      r.el.setAttribute('data-va-focused', '');
+      selectKeys(r);
       host.toggleAttribute('data-va-pinned', pinned);
       overlay?.remove(); overlay = undefined;
-      if (!p.dom) {
+      if (p.svg) {
         overlay = shape('g', { class: 'va-inspect-overlay', 'aria-hidden': 'true' });
         p.svg.append(overlay);
       }
-      const avoid = [...host.querySelectorAll(dedicated ? '[data-va-axis-label], [data-va-link]' : '.va-axis text, .q-axis-title, [data-va-axis-label], .va-legend li, .q-part-key li')]
-        .map(el => (dedicated ? el : el.querySelector('bdi') ?? el).getBoundingClientRect()).filter(b=>b.width && b.height);
+      const avoid = [...host.querySelectorAll(obstacleSelector)]
+        .map(el => (el.querySelector('bdi') ?? el).getBoundingClientRect()).filter(b=>b.width && b.height);
       if (p.crosshair) {
         const [left, bottom, top = r.y] = p.crosshair;
         overlay.append(shape('path', { class: 'va-inspect-guide', d: `M ${left} ${r.y} H ${r.x} M ${r.x} ${top} V ${bottom}` }));
@@ -201,11 +223,18 @@ export function mount(root) {
         const y = clamp(r.y+5, 22, bottom-9);
         addValue(r.rows[1], [[left+9,y,'start'],[left+9,y-16,'start'],[left+9,y+17,'start']]);
       }
-      if (overlay) {
-        const matrix = ctm.inverse().multiply(r.el.getScreenCTM());
-        for (const cls of ['va-inspect-halo', 'va-inspect-ring']) {
-          const attrs = Object.fromEntries([...r.el.attributes].filter(a => /^(d|points|cx|cy|r|rx|ry|x|y|width|height|x1|x2|y1|y2)$/.test(a.name)).map(a => [a.name, a.value]));
-          overlay.append(shape(r.el.localName, { ...attrs, class: cls, transform: `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e} ${matrix.f})` }));
+      if (r.traceAt) {
+        const { x, y } = r.traceAt;
+        overlay.append(shape('circle', { cx: x, cy: y, r: 5, class: 'va-inspect-halo' }));
+        overlay.append(shape('circle', { cx: x, cy: y, r: 5, class: 'va-inspect-ring' }));
+      } else if (overlay) {
+        const shapes = r.el.localName === 'g' ? [...r.el.querySelectorAll('path, line, polyline, polygon, circle, ellipse, rect')] : [r.el];
+        for (const cls of ['va-inspect-halo', 'va-inspect-ring']) for (const el of shapes) {
+          const transform = el.getScreenCTM();
+          if (!transform) continue;
+          const matrix = ctm.inverse().multiply(transform);
+          const attrs = Object.fromEntries([...el.attributes].filter(a => /^(d|points|cx|cy|r|rx|ry|x|y|width|height|x1|x2|y1|y2)$/.test(a.name)).map(a => [a.name, a.value]));
+          overlay.append(shape(el.localName, { ...attrs, class: cls, transform: `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e} ${matrix.f})` }));
         }
       }
       const head = make('div', 'va-inspect-heading');
@@ -216,39 +245,53 @@ export function mount(root) {
       const compare = peers.length && peers.length < 4 ? peers : [];
       const row = (key, value) => {
         const node = make('div', 'va-inspect-row');
-        node.append(make('bdi', '', key), make('bdi', /^[+−-]?\d|^\[/.test(value) ? 'va-inspect-number' : '', value));
+        const title = make('bdi', '', key);
+        const data = make('bdi', /^[+−-]?\d|^\[/.test(value) ? 'va-inspect-number' : '', value);
+        node.append(title, data);
         return node;
       };
-      tip.replaceChildren(head, ...r.rows.map(v => row(v[0], amount(v, '\u00a0'))), ...compare.map(q => row(q.name, amount(q.rows[1], '\u00a0'))));
-      const exact = [reading(r), ...compare.map(q => `${q.name}: ${amount(q.rows[1])}`)].join(' · ');
+      const rows = r.traceAt?.rows ?? r.rows;
+      tip.replaceChildren(head, ...rows.map(v => row(v[0], amount(v, '\u00a0'))), ...compare.map(q => row(q.name, amount(q.rows[1], '\u00a0'))));
+      const exact = [reading({ ...r, rows }), ...compare.map(q => `${q.name}: ${amount(q.rows[1])}`)].join(' · ');
       if (status.textContent !== exact) status.textContent = exact;
       stage.hidden = true;
       tip.hidden = false;
       place(r, p, anchor, avoid);
     }
-    function linkAt(e, p) {
-      const link = e.target.closest('[data-va-link]');
-      return link && link.closest('[data-va-inspection]') === host ? p.byKey.get(link.dataset.vaLink) : undefined;
+    // Interpolate on the rendered segment, never between disconnected paths.
+    function tracePoint(r, local) {
+      if (!traceCache.has(r)) traceCache.set(r, JSON.parse(r.el.dataset.vaTrace));
+      const { segments, axes } = traceCache.get(r);
+      let best;
+      for (const part of segments) for (let i = 1; i < part.length; i++) {
+        const a = part[i-1], b = part[i];
+        const dx = b[0]-a[0], dy = b[1]-a[1];
+        const t = clamp(((local.x-a[0])*dx+(local.y-a[1])*dy)/(dx*dx+dy*dy || 1),0,1);
+        const x = a[0]+t*dx, y = a[1]+t*dy, d = Math.hypot(local.x-x,local.y-y);
+        if (!best || d < best.d) best = { x, y, d, a, b, t };
+      }
+      if (best) best.rows = axes.map(([label, unit], i) => [label, Number((best.a[i+2]+best.t*(best.b[i+2]-best.a[i+2])).toPrecision(5)), unit]);
+      return best;
     }
     function pick(e, p) {
-      if (dedicated) {
-        const linked = linkAt(e, p);
-        if (linked) return linked;
-        const target = e.target.closest('[data-va-datum]');
-        const direct = target && p.records.find(r => r.el === target);
-        if (direct || p.dom) return direct;
-        // Hit the visible wire along its length, not the centre of an elbow's
-        // bounding rectangle. A narrower lane wins at an actual crossing.
+      const fromKey = e.target.closest(keys);
+      if (fromKey && owns(fromKey)) {
+        const r = p.records.find(r => linked(fromKey, r) && isVisible(r.el));
+        if (r) return r;
+      }
+      if (direct || dedicated || !p.svg) {
+        const target = e.target.closest('[data-va-datum], [data-va-part-datum]');
+        const r = p.records.find(r => r.el === target);
+        if (r || direct || !p.svg) return r;
         let nearest, best = 7;
-        for (const r of p.records.filter(r => r.route)) {
+        for (const r of p.records) if (r.route && isVisible(r.el)) {
           const m = r.el.getScreenCTM();
           if (!m) continue;
           for (let i = 1; i < r.route.length; i++) {
             const a = point(m, ...r.route[i - 1]), b = point(m, ...r.route[i]);
             const dx = b.x - a.x, dy = b.y - a.y;
-            if (!dx && !dy) continue;
-            const k = clamp(((e.clientX - a.x) * dx + (e.clientY - a.y) * dy) / (dx * dx + dy * dy), 0, 1);
-            const d = Math.hypot(e.clientX - a.x - k * dx, e.clientY - a.y - k * dy);
+            const t = clamp(((e.clientX - a.x) * dx + (e.clientY - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+            const d = Math.hypot(e.clientX - a.x - t * dx, e.clientY - a.y - t * dy);
             if (d < best) { best = d; nearest = r; }
           }
         }
@@ -257,72 +300,96 @@ export function mount(root) {
       const m = p.svg.getScreenCTM();
       if (!m) return;
       const local = point(m.inverse(), e.clientX, e.clientY);
+      const hinted = parts && p.surface.dataset.vaHit;
       let nearest, best = Infinity;
       for (const r of p.records) {
-        const a = point(m, r.x, r.y);
+        if (r.el.hasAttribute('hidden')) continue;
+        const at = parts && r.el.hasAttribute('data-va-trace') ? tracePoint(r, local) : null;
+        const a = point(m, at?.x ?? r.x, at?.y ?? r.y);
         const dx = Math.abs(a.x - e.clientX), dy = Math.abs(a.y - e.clientY);
         const hit = r.hit && local.x >= r.hit[0] && local.y >= r.hit[1] && local.x < r.hit[2] && local.y < r.hit[3];
         // A true band hit takes precedence. For ordinary points the 40px
         // cutoff uses CSS-pixel distance, not the dominant-axis score.
-        if (!hit && Math.hypot(dx, dy) > 40) continue;
-        const score = (hit ? -1000 : 0) + Math.hypot(dx * (p.axis === 'y' ? .01 : 1), dy * (p.axis === 'x' ? .01 : 1));
-        if (score < best) { best = score; nearest = r; }
+        const distance = Math.hypot(dx, dy);
+        let geometryHit = false;
+        if (parts && r.geometry) {
+          const nodes = r.el.localName === 'g' ? [...r.el.querySelectorAll('path, line, polyline, polygon, circle, ellipse, rect')] : [r.el];
+          geometryHit = nodes.some(el => {
+            const c = el.getScreenCTM();
+            if (!c) return false;
+            const uv = point(c.inverse(), e.clientX, e.clientY);
+            return (r.geometry === 'fill' && el.isPointInFill(uv)) || el.isPointInStroke(uv);
+          });
+        }
+        const limit = parts ? (at || r.geometry ? 12 : 24) : 40;
+        const matches = hinted !== undefined && hinted !== false && keyOf(r) === hinted;
+        if (!hit && !geometryHit && !matches && distance > limit) continue;
+        const score = (hit ? -1000 : geometryHit ? 12 : at ? 8 : 0) + (geometryHit ? Math.min(6, distance/30) : Math.hypot(dx * (p.axis === 'y' ? .01 : 1), dy * (p.axis === 'x' ? .01 : 1)));
+        // A mark's exact anchor wins over an enclosing region or tracer.
+        const priority = parts && distance < 2 && !at && !hit ? distance - 20 : matches ? -12 : score;
+        if (priority < best) { best = priority; nearest = r; if (at) r.traceAt = at; }
       }
       return nearest;
     }
-    for (const p of plots) {
-      listen(p.svg, 'pointermove', e => {
-        if (pinned || e.pointerType === 'touch') return;
-        cursor = { x: e.clientX, y: e.clientY };
-        const next = pick(e, p);
-        if (!next) { if (active) clear(); return; }
-        if (next !== active || tip.hidden || overlaps(tip.getBoundingClientRect(), {left:cursor.x-9,right:cursor.x+9,top:cursor.y-9,bottom:cursor.y+9})) show(p, next);
-      });
-      listen(p.svg, 'pointerleave', () => {
-        if (!pinned && (!dedicated || cursor)) clear();
-        cursor = undefined;
-      });
-      listen(p.svg, 'click', e => {
-        if (e.button !== 0) return;
-        const next = pick(e, p);
-        cursor = e.pointerType === 'touch' ? undefined : { x: e.clientX, y: e.clientY };
-        pinned = !!next && !(pinned && next === active);
-        if (pinned) show(p, next); else clear();
-      });
+    function target(e) {
+      if (!owns(e.target)) return [];
+      const hitPlots = plots.filter(p => p.surface.contains(e.target) && isVisible(p.surface));
+      if (e.target.closest(keys)) for (const p of plots) {
+        if (!hitPlots.includes(p) && isVisible(p.surface)) hitPlots.push(p);
+      }
+      for (const p of hitPlots) {
+        const r = pick(e, p);
+        if (r) return [p, r];
+      }
+      return [];
     }
-    if (links.length) {
-      listen(host, 'pointermove', e => {
-        if (plots.some(p => p.svg.contains(e.target))) return;
-        if (pinned || e.pointerType === 'touch') return;
-        const p = visible(), r = p && linkAt(e, p);
-        if (r) {
-          cursor = { x: e.clientX, y: e.clientY };
-          if (r !== active) show(p, r);
-        } else if (active) clear();
-      });
-      listen(host, 'pointerleave', () => { if (!pinned && cursor) clear(); cursor = undefined; });
-      listen(host, 'click', e => {
-        if (e.button !== 0 || plots.some(p => p.svg.contains(e.target))) return;
-        const p = visible(), r = p && linkAt(e, p);
-        if (!r) return;
-        cursor = e.pointerType === 'touch' ? undefined : { x: e.clientX, y: e.clientY };
-        pinned = !(pinned && r === active);
-        if (pinned) show(p, r); else clear();
-      });
-    }
-    listen(doc, 'pointerdown', e => {
-      if (pinned && !plots.some(p => p.svg.contains(e.target)) && !(dedicated && host.contains(e.target) && e.target.closest('[data-va-link]'))) { pinned = false; clear(); }
+    let down;
+    listen(host, 'pointerdown', e => { down = e.target.matches('canvas') ? [e.clientX, e.clientY] : null; });
+    listen(host, 'pointermove', e => {
+      if (pinned || e.pointerType === 'touch' || (e.target.matches('canvas') && e.buttons)) return;
+      const [p, next] = target(e);
+      if (!next) { if (active && cursor) clear(); cursor = undefined; return; }
+      cursor = { x: e.clientX, y: e.clientY };
+      if (next !== active || next.traceAt || tip.hidden || overlaps(tip.getBoundingClientRect(), {left:cursor.x-9,right:cursor.x+9,top:cursor.y-9,bottom:cursor.y+9})) show(p, next);
     });
-    // Optional diagram controls can swap stages without remounting the figure.
-    if (dedicated) listen(host, 'va-inspection-reset', () => { pinned = false; cursor = undefined; clear(); });
+    listen(host, 'pointerleave', () => { if (!pinned && cursor) clear(); cursor = undefined; });
+    listen(host, 'click', e => {
+      if (e.button !== 0 || (down && Math.hypot(down[0]-e.clientX,down[1]-e.clientY)>5)) return;
+      const [p, next] = target(e);
+      cursor = e.pointerType === 'touch' ? undefined : { x: e.clientX, y: e.clientY };
+      pinned = !!next && !(pinned && next === active);
+      if (pinned) show(p, next); else clear();
+    });
+    listen(host, 'va-inspection-reset', () => { pinned = false; cursor = undefined; clear(); });
+    if (parts) listen(host, 'va-inspect-project', () => {
+      for (const p of plots) for (const r of p.records) {
+        const xy = r.el.dataset.vaAnchor?.split(' ').map(Number);
+        if (xy?.length === 2) [r.x, r.y] = xy;
+        if (r.el.dataset.vaReading) r.rows = JSON.parse(r.el.dataset.vaReading);
+      }
+      if (active?.el.hasAttribute('hidden')) { pinned = false; clear(); }
+      else if (active) show(plot,active);
+    });
+    listen(doc, 'pointerdown', e => {
+      if (pinned && !host.contains(e.target)) { pinned = false; clear(); }
+    });
     listen(host, 'focus', () => { if (!active) stage.hidden = false; });
     listen(host, 'blur', () => { if (!pinned) clear(); });
     listen(host, 'keydown', e => {
       if (e.target !== host || e.altKey || e.metaKey || e.ctrlKey) return;
-      const p = visible();
-      if (!p) return;
-      const { order } = p;
-      const current = plot === p ? active : undefined;
+      const entries = (direct ? plots.filter(p => isVisible(p.surface)) : [visible()].filter(Boolean))
+        .flatMap(p => p.order.filter(r => isVisible(r.el)).map(r => ({ p, r })));
+      const order = entries.map(({ r }) => r);
+      if (!order.length) return;
+      if (parts && active?.traceAt && e.shiftKey && ['ArrowLeft','ArrowRight'].includes(e.key)) {
+        const data=traceCache.get(active);
+        const samples=data.segments.flat();
+        const t=active.traceAt.a[2]+active.traceAt.t*(active.traceAt.b[2]-active.traceAt.a[2]);
+        const next=e.key==='ArrowRight' ? samples.find(a=>a[2]>t+1e-9) ?? samples.at(-1) : samples.slice().reverse().find(a=>a[2]<t-1e-9) ?? samples[0];
+        active.traceAt={x:next[0],y:next[1],a:next,b:next,t:0,rows:data.axes.map(([label,unit],j)=>[label,Number(next[j+2].toPrecision(5)),unit])};
+        e.preventDefault(); cursor=undefined; show(plot,active); return;
+      }
+      const current = order.includes(active) ? active : undefined;
       const i = order.indexOf(current);
       let next;
       if (e.key === 'Escape') { pinned = false; clear(); return; }
@@ -335,23 +402,26 @@ export function mount(root) {
         const dir = e.key === 'ArrowUp' ? -1 : 1;
         const candidates = current && order.filter(r => dir * (r.series - current.series) > 0).sort((a, b) =>
           Math.abs(a.series - current.series) - Math.abs(b.series - current.series) || Math.abs(a.x - current.x) - Math.abs(b.x - current.x));
-        next = candidates?.[0] ?? (dedicated ? order[clamp(i + dir, 0, order.length - 1)] : current) ?? order[0];
+        next = candidates?.[0] ?? order[clamp(i + dir, 0, order.length - 1)];
       } else return;
       e.preventDefault(); cursor = undefined;
-      if (dedicated) next.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      show(p, next);
+      if (dedicated || direct) next.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      show(entries.find(({ r }) => r === next).p, next);
     });
     const observer = new win.ResizeObserver(() => {
       if (!active) return;
       const p = visible();
-      if (p === plot) show(p, active);
-      else if (p && active.key != null && p.byKey.has(String(active.key))) show(p, p.byKey.get(String(active.key)));
-      else if (!dedicated && p?.records[active.i]) show(p, p.records[active.i]);
+      if (isVisible(active.el) && isVisible(plot.surface)) show(plot, active);
+      else if (p) {
+        const replacement = active.key != null ? p.records.find(r => r.key === active.key) : p.records[active.i];
+        if (replacement && isVisible(replacement.el)) show(p, replacement);
+        else { pinned = false; clear(); }
+      }
       else { pinned = false; clear(); }
     });
     observer.observe(host);
     cleanup.push(() => {
-      observer.disconnect(); clear(); tip.remove(); status.remove(); stage.remove(); lane?.remove();
+      observer.disconnect(); clear(); tip.remove(); readout.remove();
       for (const [k, v] of prior) if (v === null) host.removeAttribute(k); else host.setAttribute(k, v);
     });
   }

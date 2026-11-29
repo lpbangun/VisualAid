@@ -1,10 +1,11 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
-import { escape, formatValue } from '../../drawing.mjs';
-import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
-import { bindNotes, bindParts, bindRelations, choice, composition, line, n, notesField, path, relationAlt, relationsField, sceneExample, sceneStyles, shapeGroup, svg } from '../../lib/scene/core.mjs';
+import { formatValue } from '../../drawing.mjs';
+import { bindNotes, bindParts, bindRelations, choice, line, n, notesField, path, relationAlt, relationsField, sceneExample } from '../../lib/scene/core.mjs';
+import { colors, d, info, mark, noteLine, plate, sceneKeys, scenePartStyles, text, tint } from '../../lib/scene/inspection.mjs';
+export { mount } from '../../lib/scene/inspection.mjs';
 import { checkStack, stackFallback } from '../../lib/scene/stack.mjs';
 
-import { materials, sceneDescriptions, symbolStyles } from '../../lib/scene/symbols2d.mjs';
+import { materials } from '../../lib/scene/symbols2d.mjs';
 
 export const id = 'cross-section';
 const layer = object({ entity: identifier, texture: choice('hatch', 'reverse', 'dots', 'strata', 'plain', ...materials) }, ['entity']);
@@ -68,36 +69,31 @@ function texture(type, x, y, w, h) {
 }
 
 export function render({ layers, notes, scaleText }) {
-  const x = 19, top = 38, w = 134, depth = 19, height = Math.max(160, layers.length * 42);
-  let y = top;
-  const bands = [], callouts = [];
-  const cap = path(`M ${x} ${top} l ${depth} -16 h ${w} l -${depth} 16 Z`, 'scene-shade');
-  layers.forEach((p, i) => {
-    const h = height * p.share, cy = y + h / 2, label = top + (i + .5) * height / layers.length;
-    const side = path(`M ${x + w} ${n(y)} l ${depth} -16 v ${n(h)} l -${depth} 16 Z`, 'scene-shade');
-    const face = `<rect class="scene-face" x="${x}" y="${n(y)}" width="${w}" height="${n(h)}"/>`;
-    bands.push(shapeGroup(i, p, side + face + texture(p.texture, x, y, w, h)));
-    const start = n(y), end = n(y + h), mid=n(cy);
-    const bracket = path(`M179 ${start}H185V${end}H179`,'cut-bracket');
-    callouts.push(bracket + path(`M185 ${mid}C200 ${mid},196 ${n(label)},211 ${n(label)}`,'scene-leader') + `<foreignObject x="215" y="${n(label-20)}" width="172" height="40"><div class="cut-label"><bdi>${escape(p.label)}</bdi>${p.value ? `<span>${escape(p.value)}</span>` : ''}</div></foreignObject>`);
-    y += h;
+  const W=312, height=Math.max(192,layers.length*35), x=16, cut=226, depth=24, top=25;
+  return plate(W,height+top+4,'Cut face and layer key',({xy,group})=>{
+    let y=top;
+    const bands=[], detail=[], labels=[];
+    const cap=path(`M${x} ${top}l${depth} -16h${cut}l-${depth} 16Z`,'pa-scene-face');
+    for (const [i,p] of layers.entries()) {
+      const h=height*p.share, hue=colors[i], center=y+h/2, key=i;
+      const side=`<path class="pa-mark" d="M${x+cut} ${y}l${depth} -16v${h}l-${depth} 16Z" fill="${tint(hue)}" stroke="${mark(hue)}"/>`;
+      const face=`<rect class="pa-mark" x="${x}" y="${n(y)}" width="${cut}" height="${n(h)}" fill="${tint(hue)}" stroke="${mark(hue)}" stroke-width="1.5"/>`;
+      bands.push(d(`<g>${side}${face}</g>`,key,xy([x+cut/2,center]),p.label,[...(p.value?[['Thickness',p.value]]:[]),...info(p.description)],{hue,geometry:'fill',series:i}));
+      detail.push(`<g pointer-events="none" color="${mark(hue)}">${texture(p.texture==='plain'&&i>0?'strata':p.texture,x,y,cut,h)}</g>`);
+      const a=xy([x+cut+depth,center-8]), v=xy([x+cut+depth+22,center-8]);
+      labels.push(`<path class="pa-scene-leader" d="M${a.join(' ')}L${v[0]-8} ${v[1]}"/>`+text(v[0],v[1]+5,String(i+1),'middle',key,'pa-ordinal'));
+      y+=h;
+    }
+    return {body:group(cap+bands.join('')+detail.join(''))+labels.join(''),keys:sceneKeys(layers.map((p,i)=>({key:i,name:p.label,value:p.value})))+noteLine(scaleText)+notes.map(noteLine).join('')};
   });
-  // A bracket, not an invented numeric scale, identifies the complete cut face.
-  const bracket = `<text class="s2-meta" x="19" y="13">Cut face</text><text class="s2-meta" x="215" y="13">${layers[0].value ? 'Layer · thickness' : 'Layer'}</text>`;
-  const legend = sceneDescriptions(layers,{heading:'Layer notes'});
-  return composition(svg(398, top + height + 11, cap + bands.join('') + bracket + callouts.join('')), legend, [scaleText, ...notes]);
 }
 
 export const fallback = stackFallback;
-export const styles = symbolStyles(id) + sceneStyles(id, `
-[data-va-kind="${id}"] .cut-bracket { fill:none; stroke:var(--va-ink-2); vector-effect:non-scaling-stroke; stroke-width:1.25; }
-@media (forced-colors:active) { [data-va-kind="${id}"] .cut-bracket { stroke:currentColor; } }[data-va-kind="${id}"] .scene-svg { max-inline-size: 690px; padding: 6px; border: 1px solid var(--va-grid); border-radius: 8px; background: var(--va-paper-2); }
-[data-va-kind="${id}"] .cut-label { display: flex; flex-direction: column; justify-content: center; min-block-size: 100%; font: ${titleFace(15)}; }
-[data-va-kind="${id}"] .cut-label span { color: var(--va-hue-ink); font: ${labelFace(13)}; }
-[data-va-kind="${id}"] .scene-key summary { font: ${titleFace(16)}; }
-[data-va-kind="${id}"] .scene-key p { font: ${readingFace(14)}; }
-[data-va-kind="${id}"] .scene-grain { fill: var(--va-hue-ink); }
-@media (forced-colors: active) { [data-va-kind="${id}"] .scene-grain { fill: currentColor; } }`);
+export const styles = scenePartStyles(id)+`
+[data-va-kind="${id}"] :is(.scene-hatch,.scene-guide) {stroke:currentColor;fill:none;stroke-width:1;vector-effect:non-scaling-stroke;}
+[data-va-kind="${id}"] .scene-grain {fill:currentColor;}
+@media(forced-colors:active) {[data-va-kind="${id}"] :is(.scene-hatch,.scene-guide) {stroke:currentColor;} [data-va-kind="${id}"] .scene-grain {fill:currentColor;}}
+`;
 
 const leaf = [['upper', 'Upper epidermis', 'A protective surface layer lies on the light-facing side.'], ['palisade', 'Palisade mesophyll', 'Closely packed cells capture light.'], ['spongy', 'Spongy mesophyll', 'Open air spaces let gases move between cells.'], ['lower', 'Lower epidermis', 'Stomata in this surface allow gas exchange.']];
 const pavement = [['wearing', 'Wearing course', 'Dense asphalt takes direct tyre contact.'], ['binder', 'Binder course', 'Coarser asphalt distributes load into the base.'], ['base', 'Crushed-stone base', 'Compacted aggregate carries load across a wider area.'], ['subbase', 'Granular subbase', 'A lower aggregate layer supports the base.'], ['soil', 'Prepared subgrade', 'The compacted soil below supports the pavement. The diagram shows only the top of this soil.']];

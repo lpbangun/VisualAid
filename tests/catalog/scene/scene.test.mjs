@@ -25,7 +25,7 @@ for (const kind of kinds) test(`${kind} renders two source-bound static examples
     assert.deepEqual(result.bindings.entities, [...example.brief.task.keep.entities].sort());
     assert.deepEqual(result.bindings.relationships, [...example.brief.task.keep.relationships].sort());
     assert.ok(result.alt.length > 0);
-    assert.match(render(result), /<svg class="scene-svg"[^>]+aria-hidden="true"/);
+    assert.match(render(result), kind==='exploded-view'?/<svg class="scene-svg"[^>]+aria-hidden="true"/:/<svg class="pa-plot"[^>]+role="img"[^>]+data-va-plot/);
     example.proposal.fields.a2ui = { surfaceUpdate: [] };
     rejected(example, 'invalid-proposal', '/fields/a2ui');
   }
@@ -59,15 +59,14 @@ for (const id of ['schematic-scene', 'plan-map', 'network-schematic']) {
   });
 }
 
-test('cutaway routes share a focus, require bound ends, and use direct names', () => {
+test('cutaway routes share a focus, require bound ends, and key the objective', () => {
   const scene = sample('schematic-scene',1), result = compiled(scene);
   assert.ok(result.ok);
   assert.equal(result.spec.paths.length,3);
   for (const {points} of result.spec.paths) assert.deepEqual(points.at(-1),{x:21,y:11});
   const markup = render(result);
   assert.match(markup,/data-scene-symbol="convex-lens"/);
-  assert.match(markup,/>Convex objective<\/text>/);
-  assert.doesNotMatch(markup,/class="scene-badge"/);
+  assert.match(markup,/data-va-inspect-key="1"[^]*?<bdi>Convex objective<\/bdi>/);
   scene.proposal.fields.traces[0].points.reverse();
   rejected(scene,'geometry-conflict','/fields/traces/0/points');
   scene.proposal.fields.traces[0].points=[{x:0,y:0},{x:2,y:0}];

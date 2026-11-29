@@ -1,0 +1,109 @@
+import { identifier, object, paragraph, requireAt } from '../../contracts.mjs';
+import { axisName, formatValue } from '../../drawing.mjs';
+import { dataExample } from '../../reference/examples.mjs';
+import { renderBlock } from '../../frame.mjs';
+import { align, bindSeries, result, seriesIds } from '../../lib/quantity/data.mjs';
+import { axesHead, chartStyles, e, fits, key, note, rect, responsive, size, svg, target, text, title } from '../../lib/quantity/chart.mjs';
+import { matrixAlt } from './value-table.mjs';
+
+export const id = 'heatmap';
+export const schema = object({ datasets: seriesIds(2, 64), rowAxis: identifier, orientation: { type: 'string', enum: ['rows', 'columns'] } }, ['datasets', 'rowAxis']);
+const ramp = 'Larger dots and darker cells indicate higher values on the shared scale.';
+export const fallback = ({ datasets, rowAxis, orientation }) => ({ datasets, rowAxis, layout: orientation === 'columns' ? 'transposed' : 'matrix' });
+export function compile({ datasets, rowAxis, orientation = 'rows' }, ctx) {
+  const bound = bindSeries(datasets, ctx);
+  // V2 caps the row count of each dataset at 16. The long dimension can
+  // instead be encoded by the series (e.g. one dataset per time slice).
+  requireAt(bound.length * bound[0].rows.length <= 960, '/fields/datasets', 'Use at most 960 cells in one source grid.', { code: 'resource-limit' });
+  const spec = align(bound);
+  const seriesAxis = ctx.claim(rowAxis, '/fields/rowAxis');
+  return result({ ...spec, seriesAxis, orientation }, [paragraph(ramp), ...matrixAlt(spec, orientation === 'columns', seriesAxis)]);
+}
+
+const cell = (x, y, w, h, v, bins) => {
+  const bin = bins(v), r = Math.min(w, h) * [.065, .135, .205, .285, .375][bin];
+  return rect(x, y, w, h, 'q-heat-tint') + rect(x, y, w, h, `q-heat-level q-heat-${bin}`) +
+    `<circle class="q-heat-dot q-dot-${bin}" cx="${size(x + w / 2)}" cy="${size(y + h / 2)}" r="${size(r)}"/>`;
+};
+const sampled = (length, limit) => {
+  const count = Math.min(length, Math.max(2, limit));
+  return new Set(Array.from({ length: count }, (_, i) => Math.round(i * (length - 1) / (count - 1))));
+};
+export function render(spec) {
+  const { x, y, series, rows, seriesAxis, orientation } = spec;
+  const transpose = orientation === 'columns';
+  const axisValues = rows.map(r => r.x === undefined ? r.label : formatValue(r.x));
+  const horizontal = transpose ? series : axisValues;
+  const vertical = transpose ? axisValues : series;
+  const xLabel = transpose ? seriesAxis : axisName(x), yLabel = transpose ? axisName(x) : seriesAxis;
+  const values = rows.flatMap(r => r.values), min = Math.min(...values), max = Math.max(...values);
+  const bins = v => min === max ? 2 : Math.min(4, Math.floor((v - min) / (max - min) * 5));
+  const reading = (i, j) => `${yLabel}: ${vertical[i]} · ${xLabel}: ${horizontal[j]} · ${formatValue(transpose ? rows[i].values[j] : rows[j].values[i], y.unit)}`;
+  const view = responsive((w, narrow) => {
+    const left = narrow ? 48 : 85, right = w - 7, top = 8;
+    const cellW = (right - left) / horizontal.length;
+    const cellH = Math.min(narrow ? 34 : 38, Math.max(3.2, (narrow ? 150 : 214) / vertical.length));
+    const bottom = top + vertical.length * cellH;
+    const compact = cellW >= 25 && cellH >= 25;
+    const xTicks = sampled(horizontal.length, Math.min(10, Math.floor((right - left) / (narrow ? 39 : 51))));
+    const yTicks = sampled(vertical.length, Math.min(9, Math.floor((bottom - top) / 17)));
+    const xNumbered = [...xTicks].some(j => !fits(horizontal[j], (right - left) / xTicks.size - 5, 11));
+    const yNumbered = [...yTicks].some(i => !fits(vertical[i], left - 9, 11));
+    const marks = vertical.map((_, i) => horizontal.map((_, j) => {
+      const px = left + j * cellW, py = top + i * cellH;
+      const value = transpose ? rows[i].values[j] : rows[j].values[i];
+      const gap = compact ? 1 : 0;
+      return `<g>${title(reading(i, j))}${cell(px + gap, py + gap, cellW - gap * 2, cellH - gap * 2, value, bins)}</g>`;
+    }).join('')).join('');
+    const labels = vertical.map((label, i) => yTicks.has(i) ? text(left - 6, top + (i + .5) * cellH + 4, yNumbered ? i + 1 : label, 'end', 'q-small') : '').join('') +
+      horizontal.map((label, j) => xTicks.has(j) ? text(left + (j + .5) * cellW, bottom + 15, xNumbered ? j + 1 : label, j === 0 && cellW < 24 ? 'start' : j === horizontal.length - 1 && cellW < 24 ? 'end' : 'middle', 'q-small') : '').join('');
+    const focus = compact ? vertical.map((_, i) => horizontal.map((_, j) => target({ x: left + j * cellW, y: top + i * cellH, w: cellW, h: cellH }, reading(i, j), w, bottom + 22)).join('')).join('') : '';
+    return svg(w, bottom + (compact ? 57 : 22), `${axisName(y)}: ${yLabel} by ${xLabel}`, marks + rect(left, top, right - left, bottom - top, 'q-edge') + labels + focus) +
+      (yNumbered ? note(`${yLabel} labels`) + key(vertical) : '') + (xNumbered ? note(`${xLabel} labels`) + key(horizontal) : '');
+  });
+  const scale = min === max ? [min] : Array.from({ length: 5 }, (_, i) => min + (i + .5) / 5 * (max - min));
+  const legend = `<div class="q-heat-key"><bdi>${e(formatValue(min, y.unit))}</bdi><svg width="${scale.length * 24}" height="18" viewBox="0 0 ${scale.length * 24} 18" aria-hidden="true">${scale.map((v, i) => cell(i * 24 + 1, 1, 22, 16, v, bins)).join('')}</svg>${min === max ? '' : `<bdi>${e(formatValue(max, y.unit))}</bdi>`}</div>`;
+  const dense = horizontal.length > 8 || vertical.length > 6;
+  const inspect = dense ? `<details class="q-heat-inspect"><summary>Inspect exact cells</summary><div role="region" aria-label="Exact cells; scroll across columns" tabindex="0">${renderBlock(matrixAlt(spec, false, seriesAxis)[1])}</div></details>` : '';
+  return axesHead({ label: `↓ ${yLabel}` }, { label: `→ ${xLabel}` }) + view + `<div class="q-heat-meta"><strong>${e(axisName(y))}</strong>${legend}</div>` + note(ramp) + inspect;
+}
+export const styles = chartStyles(id, `
+& .q-heat-tint { fill: var(--va-hue-tint); }
+& .q-heat-level { fill: var(--va-hue-ink); }
+& .q-heat-0 { opacity: 0; }
+& .q-heat-1 { opacity: .15; }
+& .q-heat-2 { opacity: .32; }
+& .q-heat-3 { fill: var(--va-hue-mark); }
+& .q-heat-dot { fill: var(--va-ink); }
+& :is(.q-dot-3, .q-dot-4) { fill: var(--va-paper); }
+& .q-heat-meta, & .q-heat-key { display: flex; align-items: center; gap: .4rem .65rem; flex-wrap: wrap; font-size: .85rem; }
+& .q-heat-meta { justify-content: space-between; }
+& + .va-alt > table, & .q-heat-inspect > div { display: block; max-width: 100%; overflow: auto; }
+& + .va-alt :is(th, td), & .q-heat-inspect :is(th, td) { white-space: nowrap; font-size: .85rem; }
+& .q-heat-inspect { font-size: .85rem; }
+& .q-heat-inspect > div { max-height: 19rem; }
+& .q-heat-inspect thead { position: sticky; top: 0; }
+@media (forced-colors: active) {
+  & :is(.q-heat-tint, .q-heat-level) { fill: none; }
+  & .q-heat-dot { fill: currentColor; }
+}
+`);
+
+function example(level, options, seriesAxis, orientation) {
+  const e = dataExample(id, level, { ...options, fields: { datasets: options.series.map(s => s[0]), rowAxis: 'series-axis', orientation } });
+  e.brief.claims.push({ ...e.brief.claims[0], id: 'series-axis', text: seriesAxis });
+  return e;
+}
+const frames = Array.from({ length: 44 }, (_, i) => {
+  const ridge = i < 16 ? 2.5 + i / 7 : i < 26 ? 4.8 : 4.8 + (i - 26) / 7;
+  const values = Array.from({ length: 16 }, (_, j) => Math.round(-64 + 46 * Math.exp(-((j - ridge) ** 2) / .8) +
+    30 * Math.exp(-((j - (2 * ridge + 1)) ** 2) / 2) + ((i * 7 + j * 11) % 9)));
+  return [`frame-${i}`, String(i * 10), values];
+});
+export const examples = [
+  example('introductory', { caption: 'Which earlier words receive attention?', prompt: 'Trace where each query puts its weight in this toy causal-attention matrix. Treat zero as a supplied cell, not missing data.',
+    category: 'Key token', labels: ['The', 'blue', 'kite', 'rose'], unit: '%', measure: 'Attention weight',
+    series: [['the', 'The', [100, 0, 0, 0]], ['blue', 'blue', [25, 75, 0, 0]], ['kite', 'kite', [5, 45, 50, 0]], ['rose', 'rose', [5, 10, 65, 20]]] }, 'Query token', 'rows'),
+  example('advanced', { caption: 'A rising tone and a weaker harmonic', prompt: 'Use the teaching spectrogram to trace the dominant band and its weaker companion across all 44 windows. The column titles give the window centers in milliseconds.',
+    category: 'Frequency', x: Array.from({ length: 16 }, (_, i) => 250 * (i + 1)), xUnit: 'Hz', unit: 'dB', measure: 'Relative level', series: frames }, 'Window center (ms)', 'columns'),
+];

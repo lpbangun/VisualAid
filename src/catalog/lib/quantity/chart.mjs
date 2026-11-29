@@ -27,9 +27,9 @@ export function nice(values, { zero = false, divisions = 5, integer = false } = 
   const rough = (hi - lo) / divisions;
   const base = 10 ** Math.floor(Math.log10(rough));
   const step = Math.max(integer ? 1 : 0, base * [1, 2, 2.5, 5, 10].find(m => m >= rough / base));
-  const from = Math.floor(Number((lo / step).toPrecision(12)));
-  const to = Math.ceil(Number((hi / step).toPrecision(12)));
-  const ticks = Array.from({ length: to - from + 1 }, (_, i) => Number(((i + from) * step).toPrecision(12)));
+  const from = Math.floor(lo / step + 1e-9);
+  const to = Math.ceil(hi / step - 1e-9);
+  const ticks = Array.from({ length: to - from + 1 }, (_, i) => Number(((i + from) * step).toFixed(10)));
   return { domain: [ticks[0], ticks.at(-1)], ticks };
 }
 
@@ -49,10 +49,7 @@ export function verticalAxis(values, left, right, top, bottom, opts) {
 // One focus stop per legible region, not one per tiny glyph. Paint the tooltip
 // in reserved space beneath the axes; it does not obscure neighbouring marks.
 export function target({ x, y, w, h }, label, width, tipY, tipH = 40) {
-  return `<g class="q-target" tabindex="0" role="group" aria-label="${e(label)}">${rect(x, y, w, h, 'q-hit')}<foreignObject class="q-tip" x="2" y="${tipY}" width="${width - 4}" height="${tipH}" aria-hidden="true"><div xmlns="http://www.w3.org/1999/xhtml"><bdi>${e(label)}</bdi></div></foreignObject></g>`;
-}
-export function yCaption(x, label) {
-  return text(x, 0, label, 'start', 'q-strong');
+  return `<g class="q-target" tabindex="0" role="group" aria-label="${e(label)}">${title(label)}${rect(x, y, w, h, 'q-hit')}<foreignObject class="q-tip" x="2" y="${tipY}" width="${width - 4}" height="${tipH}" aria-hidden="true"><div xmlns="http://www.w3.org/1999/xhtml"><bdi>${e(label)}</bdi></div></foreignObject></g>`;
 }
 
 // All visual rules are prefixed with their owning kind, including container and
@@ -75,21 +72,22 @@ export function chartStyles(id, extra = '') {
 & .q-chart .q-outline { fill: var(--va-hue-tint); stroke: var(--va-hue-ink); stroke-width: 1.5; }
 & .q-chart .q-ink { fill: var(--va-hue-ink); }
 & .q-chart .q-paper { fill: var(--va-paper); }
-& .q-chart .q-on-mark { fill: var(--va-paper); }
+& .q-chart .q-on-mark { fill: var(--va-ink); }
 & .q-chart .q-trace { fill: none; stroke: var(--va-hue-mark); stroke-width: 2.4; stroke-linejoin: round; }
 & .q-chart .q-edge { fill: none; stroke: var(--va-hue-ink); stroke-width: 1.5; }
 & .q-chart .q-tint { fill: var(--va-hue-tint); }
 & .q-chart .q-target { outline: none; }
 & .q-chart .q-hit { fill: transparent; stroke: none; pointer-events: all; }
 & .q-chart .q-tip { visibility: hidden; pointer-events: none; overflow: visible; }
-& .q-chart .q-tip > div { background: var(--va-paper-2); color: var(--va-ink); border-left: 3px solid var(--va-hue-ink); padding: 3px 6px; font: 12px/1.3 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+& .q-chart .q-tip > div { background: var(--va-paper-2); color: var(--va-ink); border-left: 3px solid var(--va-hue-ink); padding: 3px 6px; font: 12px/1.3 system-ui, sans-serif; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 & .q-chart .q-target:is(:focus-visible, :hover) .q-hit { stroke: var(--va-ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
 & .q-chart .q-target:is(:focus-visible, :hover) .q-tip { visibility: visible; }
 & .q-chart:has(.q-target:hover) .q-target:not(:hover) .q-tip { visibility: hidden; }
 & .q-head { display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: .8rem; font-size: .86rem; font-weight: 650; margin-block-end: .45rem; color: var(--va-ink-2); }
 & .q-note, & .q-key { font-size: .84rem; color: var(--va-ink-2); }
 & .va-legend { padding: 0; margin-block: .45rem .3rem; font-size: .84rem; }
-& .q-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); column-gap: 1.7rem; margin-block: .25rem; }
+& .q-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.7rem), 1fr)); column-gap: 1.3rem; margin-block: .25rem; }
+& + .va-alt table { table-layout: fixed; font-size: .87rem; }
 @media (forced-colors: active) {
   & .q-chart :is(.q-trace, .q-edge, .q-base, .q-outline) { stroke: currentColor; }
   & .q-chart :is(.q-paper, .q-tint, .q-outline) { fill: var(--va-paper); }
@@ -97,5 +95,5 @@ export function chartStyles(id, extra = '') {
   & .q-chart .q-bar { fill: none; stroke: currentColor; }
   & .q-chart .q-target:is(:focus-visible, :hover) .q-hit { stroke: currentColor; }
 }
-` + extra).replaceAll('&', `:where([data-va-kind="${id}"])`);
+` + extra).replaceAll('&', `[data-va-kind="${id}"]`);
 }

@@ -21,8 +21,7 @@ const capabilities = catalog.capabilities.map(c => c.id);
 const byKind = new Map(registeredKinds.map(module => [module.id, module]));
 const example = id => byKind.get(id).examples[0];
 
-// Simulates the trusted fields these kinds will use, without weakening the
-// existing proposal schemas or changing the v2 reader.
+// Trusted host evidence remains outside the v2 brief and writer proposal.
 test('text tables, literal code and matrices bind to checked sources without extending v2', () => {
   const { brief } = structuredClone(example('bar'));
   for (let i = 0; i < 24; i++) brief.claims.push({ ...brief.claims[0], id: `band-${i}`, text: `Band ${i}` });
@@ -54,6 +53,25 @@ test('text tables, literal code and matrices bind to checked sources without ext
   for (const [key, id] of [['textTable', 'trace'], ['matrix', 'bands'], ['code', 'band-0']]) {
     assert.throws(() => blocked[key](id, '/fields/ref'), error => error.issue.code === 'source-unverified');
   }
+});
+
+test('literal code stays escaped and preserved through both the trace and the exact text table', () => {
+  const { brief, proposal, evidence } = structuredClone(example('code-trace'));
+  const line = '\t  if (x < 2) write("<b>text</b>");  ';
+  evidence.code = { 'line-0-code': line };
+  const primary = compile(brief, proposal, { evidence });
+  const fallback = compileFallback(brief, proposal, { evidence });
+  assert.equal(primary.spec.lines[0].code, line);
+  assert.deepEqual(fallback.bindings.code, ['line-0-code']);
+  assert.deepEqual(fallback.bindings.textTables, ['exact-rows']);
+  assert.deepEqual(fallback.alt, primary.alt);
+  assert.equal(fallback.spec.blocks[1].rows[0][0], line);
+  for (const result of [primary, fallback]) {
+    assert.match(render(result), /\t  if \(x &lt; 2\) write\(&quot;&lt;b&gt;text&lt;\/b&gt;&quot;\);  /);
+    assert.doesNotMatch(render(result), /<b>text<\/b>/);
+  }
+  evidence.textTables[0].rows.reverse();
+  assert.equal(compile(brief, proposal, { evidence }).diagnostics.at(-1).code, 'text-table-mismatch');
 });
 
 test('admitted sourced and generated handles use the public compiler and cannot be copied', () => {

@@ -5,12 +5,30 @@ import { renderBlock } from '../../frame.mjs';
 import { align, bindSeries, result, seriesIds } from '../../lib/quantity/data.mjs';
 import { axesHead, chartStyles, e, fits, key, note, rect, responsive, size, svg, target, text, title } from '../../lib/quantity/chart.mjs';
 import { matrixAlt } from './value-table.mjs';
+import { exactSource, matrixAltBlocks } from '../../lib/table-evidence.mjs';
 
 export const id = 'heatmap';
-export const schema = object({ datasets: seriesIds(2, 64), rowAxis: identifier, orientation: { type: 'string', enum: ['rows', 'columns'] } }, ['datasets', 'rowAxis']);
+export const schema = object({ datasets: seriesIds(2, 64), matrix: identifier, rowAxis: identifier, columnAxis: identifier,
+  orientation: { type: 'string', enum: ['rows', 'columns'] } }, []);
 const ramp = 'Larger dots and darker cells indicate higher values on the shared scale.';
-export const fallback = ({ datasets, rowAxis, orientation }) => ({ datasets, rowAxis, layout: orientation === 'columns' ? 'transposed' : 'matrix' });
-export function compile({ datasets, rowAxis, orientation = 'rows' }, ctx) {
+export const fallback = ({ datasets, matrix, rowAxis, columnAxis, orientation }) => {
+  const transpose = orientation === 'columns';
+  const axis = matrix && transpose ? columnAxis : rowAxis;
+  return { ...(matrix ? { matrix } : { datasets }), ...(axis && { rowAxis: axis }), layout: transpose ? 'transposed' : 'matrix' };
+};
+export function compile(fields, ctx) {
+  exactSource(fields, ['datasets', 'matrix']);
+  const { datasets, matrix, rowAxis, columnAxis, orientation = 'rows' } = fields;
+  if (matrix) {
+    const grid = ctx.matrix(matrix, '/fields/matrix');
+    const seriesAxis = rowAxis ? ctx.claim(rowAxis, '/fields/rowAxis') : 'Row';
+    const columnLabel = columnAxis ? ctx.claim(columnAxis, '/fields/columnAxis') : 'Column';
+    const spec = { x: { label: columnLabel }, y: { label: grid.title, unit: grid.unit }, series: grid.rowLabels,
+      rows: grid.columnLabels.map((label, j) => ({ label, values: grid.values.map(row => row[j]) })), seriesAxis, orientation };
+    const exact = matrixAltBlocks(grid, orientation === 'columns', orientation === 'columns' ? columnLabel : seriesAxis);
+    return result({ ...spec, exact }, [paragraph(ramp), ...exact]);
+  }
+  requireAt(rowAxis && !columnAxis, '/fields/rowAxis', 'For aligned datasets, bind the row axis and use the dataset’s column axis.');
   const bound = bindSeries(datasets, ctx);
   // V2 caps the row count of each dataset at 16. The long dimension can
   // instead be encoded by the series (e.g. one dataset per time slice).
@@ -30,7 +48,7 @@ const sampled = (length, limit) => {
   return new Set(Array.from({ length: count }, (_, i) => Math.round(i * (length - 1) / (count - 1))));
 };
 export function render(spec) {
-  const { x, y, series, rows, seriesAxis, orientation } = spec;
+  const { x, y, series, rows, seriesAxis, orientation, exact } = spec;
   const transpose = orientation === 'columns';
   const axisValues = rows.map(r => r.x === undefined ? r.label : formatValue(r.x));
   const horizontal = transpose ? series : axisValues;
@@ -66,7 +84,7 @@ export function render(spec) {
   const scale = min === max ? [min] : Array.from({ length: 5 }, (_, i) => min + (i + .5) / 5 * (max - min));
   const legend = `<div class="q-heat-key"><bdi>${e(formatValue(min, y.unit))}</bdi><svg width="${scale.length * 24}" height="18" viewBox="0 0 ${scale.length * 24} 18" aria-hidden="true">${scale.map((v, i) => cell(i * 24 + 1, 1, 22, 16, v, bins)).join('')}</svg>${min === max ? '' : `<bdi>${e(formatValue(max, y.unit))}</bdi>`}</div>`;
   const dense = horizontal.length > 8 || vertical.length > 6;
-  const inspect = dense ? `<details class="q-heat-inspect"><summary>Inspect exact cells</summary><div role="region" aria-label="Exact cells; scroll across columns" tabindex="0">${renderBlock(matrixAlt(spec, false, seriesAxis)[1])}</div></details>` : '';
+  const inspect = dense ? `<details class="q-heat-inspect"><summary>Inspect exact cells</summary><div role="region" aria-label="Exact cells; scroll across columns" tabindex="0">${renderBlock((exact ?? matrixAlt(spec, false, seriesAxis))[1])}</div></details>` : '';
   return axesHead({ label: `${risingVertical ? '↑' : '↓'} ${yLabel}` }, { label: `→ ${xLabel}` }) + view + `<div class="q-heat-meta"><strong>${e(axisName(y))}</strong>${legend}</div>` + note(ramp) + inspect;
 }
 export const styles = chartStyles(id, `
@@ -102,10 +120,22 @@ const frames = Array.from({ length: 44 }, (_, i) => {
     30 * Math.exp(-((j - (2 * ridge + 1)) ** 2) / 2) + ((i * 7 + j * 11) % 9)));
   return [`frame-${i}`, String(i * 10), values];
 });
+const attention = example('introductory', { caption: 'Which earlier words receive attention?', prompt: 'Trace where each query puts its weight in this toy causal-attention matrix. Treat zero as a supplied cell, not missing data.',
+  category: 'Key token', labels: ['The', 'blue', 'kite', 'rose'], unit: '%', measure: 'Attention weight',
+  series: [['the', 'The', [100, 0, 0, 0]], ['blue', 'blue', [25, 75, 0, 0]], ['kite', 'kite', [5, 45, 50, 0]], ['rose', 'rose', [5, 10, 65, 20]]] }, 'Query token', 'rows');
+const attentionClaims = Object.fromEntries(attention.brief.claims.map(c => [c.text, c.id]));
+const words = ['The', 'blue', 'kite', 'rose'].map(word => attentionClaims[word]);
+attention.brief.claims.push({ ...attention.brief.claims[0], id: 'key-axis', text: 'Key token' },
+  { ...attention.brief.claims[0], id: 'measure-title', text: 'Attention weight' });
+// The matrix is the evidence source, so there is no primary v2 dataset.
+attention.brief.task.need = 'other';
+delete attention.brief.task.dataset;
+delete attention.brief.datasets;
+attention.evidence = { matrices: [{ id: 'attention', claim: 'measure-title', rowLabels: words, columnLabels: words, unit: '%',
+  values: [[100, 0, 0, 0], [25, 75, 0, 0], [5, 45, 50, 0], [5, 10, 65, 20]] }] };
+attention.proposal.fields = { matrix: 'attention', rowAxis: 'series-axis', columnAxis: 'key-axis' };
 export const examples = [
-  example('introductory', { caption: 'Which earlier words receive attention?', prompt: 'Trace where each query puts its weight in this toy causal-attention matrix. Treat zero as a supplied cell, not missing data.',
-    category: 'Key token', labels: ['The', 'blue', 'kite', 'rose'], unit: '%', measure: 'Attention weight',
-    series: [['the', 'The', [100, 0, 0, 0]], ['blue', 'blue', [25, 75, 0, 0]], ['kite', 'kite', [5, 45, 50, 0]], ['rose', 'rose', [5, 10, 65, 20]]] }, 'Query token', 'rows'),
+  attention,
   example('advanced', { caption: 'A rising tone and a weaker harmonic', prompt: 'Use the teaching spectrogram to trace the dominant band and its weaker companion across all 44 windows. The column titles give the window centers in milliseconds.',
     category: 'Frequency', x: Array.from({ length: 16 }, (_, i) => 250 * (i + 1)), xUnit: 'Hz', unit: 'dB', measure: 'Relative level', series: frames }, 'Window center (ms)', 'columns'),
 ];

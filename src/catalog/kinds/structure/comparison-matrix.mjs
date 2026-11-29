@@ -1,12 +1,15 @@
 import { identifier, list, object } from '../../contracts.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { bindQuantity, renderTable } from '../../reference/quantity.mjs';
+import { exactSource, textTableAlt } from '../../lib/table-evidence.mjs';
 
 export const id = 'comparison-matrix';
-export const schema = object({ datasets: list(identifier, 1, 4) });
-export const compile = ({ datasets }, ctx) => {
-  const result = bindQuantity(datasets, ctx);
-  return { ...result, spec: { alt: result.alt } };
+export const schema = object({ datasets: list(identifier, 1, 4), textTable: identifier }, []);
+export const compile = (fields, ctx) => {
+  exactSource(fields, ['datasets', 'textTable']);
+  const { datasets, textTable } = fields;
+  const alt = textTable ? textTableAlt(ctx, textTable) : bindQuantity(datasets, ctx).alt;
+  return { spec: { alt }, alt, diagnostics: [] };
 };
 export const render = renderTable;
 export const fallback = fields => fields;

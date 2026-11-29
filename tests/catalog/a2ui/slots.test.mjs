@@ -83,7 +83,7 @@ test('rejects unadvertised, fabricated, unsuccessful or incompatible inputs befo
 test('every built kind has an authorable slot, and only admitted asset IDs are added to the envelope', () => {
   for (const kind of registeredKinds) {
     const example = kind.examples.find(e => e.level === 'introductory');
-    const result = compile(example.brief, example.proposal, { capabilities: catalog.capabilities.map(c => c.id), assets: example.assets });
+    const result = compile(example.brief, example.proposal, { capabilities: catalog.capabilities.map(c => c.id), assets: example.assets, evidence: example.evidence });
     assert.equal(result.kind, kind.id, kind.id);
     const { messages } = createSlot(kind.id, result, { advertisedCatalogs: catalogList });
     const { updateComponents: { components: [v] } } = messages[1];

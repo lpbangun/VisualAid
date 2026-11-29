@@ -21,7 +21,7 @@ export const imageFramesSchema = (min, max, linked = false) => object({
 });
 export const gridSchema = object({ ...sourceFields, basis, rows: int(1, 8), columns: int(1, 8),
   cells: list(object({ row: int(1, 8), column: int(1, 8), entity: identifier }), 1, 32),
-  patchMap: object({ dataset: cellGridSchema.properties.dataset, columns: cellGridSchema.properties.columns, states: cellGridSchema.properties.states }) }, [...Object.keys(sourceFields), 'basis', 'rows', 'columns']);
+  patchMap: object({ matrix: identifier, dataset: cellGridSchema.properties.dataset, columns: cellGridSchema.properties.columns, states: cellGridSchema.properties.states }, ['states']) }, [...Object.keys(sourceFields), 'basis', 'rows', 'columns']);
 
 export const picture = (ref, lane = 'source') => ref && ({ id: ref.id, width: ref.basis.width, height: ref.basis.height, lane,
   ...(lane === 'generated' ? {} : { credit: { creator: ref.provenance.creator, licence: ref.provenance.displayRights.label, source: ref.provenance.sourceUrl } }),

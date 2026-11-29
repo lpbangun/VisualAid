@@ -1,17 +1,19 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
 import { specimen } from '../../reference/examples.mjs';
-import { checkedIndex, exampleIndex, indexFallback, orderedIndex } from '../../lib/language/evidence.mjs';
+import { checkedIndex, checkedTextRows, exampleIndex, indexFallback, orderedIndex } from '../../lib/language/evidence.mjs';
+import { withTextTable } from '../../lib/table-evidence.mjs';
 import { drawFormula, notation, parseFormula, termLimit } from '../../lib/language/math-layout.mjs';
 
 export const id = 'equation-breakdown';
 export const schema = object({
   formula: { ...identifier, description: `Claim containing the exact equation. ${notation}` },
   annotations: list({ ...identifier, description: 'Entity with the exact term spelling and its explanation. Annotate each distinct symbol (including any subscript) and standalone constant once. Exponents and subscripts are not separate annotations.' }, 1, termLimit),
+  textTable: identifier,
   indexDataset: { ...identifier, description: 'Optional categorical index giving each annotated term its dimensionless 1-based order of first appearance.' },
 }, ['formula', 'annotations']);
 
-export function compile({ formula, annotations, indexDataset }, ctx) {
+export function compile({ formula, annotations, indexDataset, textTable }, ctx) {
   const source = ctx.claim(formula, '/fields/formula');
   const { nodes, sides, labels } = parseFormula(source);
   const found = new Map();
@@ -25,7 +27,9 @@ export function compile({ formula, annotations, indexDataset }, ctx) {
   requireAt(!missing.length, '/fields/annotations', `Supply annotations for: ${missing.join(', ')}.`, { code: 'term-mismatch' });
   checkedIndex(ctx, indexDataset, orderedIndex(labels));
   const terms = labels.map(label => found.get(label));
-  return { spec: { source, nodes, sides, terms }, alt: [paragraph(source), table(['Term', 'Meaning'], terms.map(({ label, description }) => [label, description]))], diagnostics: [] };
+  const rows = table(['Term', 'Meaning'], terms.map(({ label, description }) => [label, description]));
+  checkedTextRows(ctx, textTable, rows);
+  return { spec: { source, nodes, sides, terms }, alt: [paragraph(source), rows], diagnostics: [] };
 }
 export const fallback = indexFallback;
 
@@ -77,9 +81,10 @@ function example(level, caption, prompt, formula, meanings) {
     return { id, label: `${id}-label`, description: `${id}-note` };
   });
   const dataset = exampleIndex({ claims, entities }, { title: 'Equation term lookup', category: 'Term', measure: 'Order of first appearance', rows: orderedIndex(meanings.map(([label]) => label)) });
-  return specimen(id, level, { caption, prompt, passage: `${formula}\n${meanings.map(([label, meaning]) => `${label}: ${meaning}`).join(' ')}`,
+  return withTextTable(specimen(id, level, { caption, prompt, passage: `${formula}\n${meanings.map(([label, meaning]) => `${label}: ${meaning}`).join(' ')}`,
     claims, entities, datasets: [dataset], fields: { formula: 'formula', annotations: meanings.map((_, i) => `term-${i}`), indexDataset: dataset.id },
-    keep: { claims: ['formula'], entities: meanings.map((_, i) => `term-${i}`) } });
+    keep: { claims: ['formula'], entities: meanings.map((_, i) => `term-${i}`) } }), 'Equation term meanings', ['Term', 'Meaning'],
+    entities.slice(0, meanings.length).map(({ label, description }) => [{ claim: label }, { claim: description }]));
 }
 export const examples = [
   example('introductory', 'Half a rectangle makes the triangle', 'Geometry: help a learner see why the triangle’s area is half the product of base and height.', 'A = b*h/2',

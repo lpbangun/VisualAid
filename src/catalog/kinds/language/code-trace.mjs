@@ -2,20 +2,26 @@ import { identifier, items, list, object, paragraph, table } from '../../contrac
 import { escape, formatValue } from '../../drawing.mjs';
 import { specimen } from '../../reference/examples.mjs';
 import { bindQuantity } from '../../reference/quantity.mjs';
+import { checkedTextRows } from '../../lib/language/evidence.mjs';
+import { withTextTable } from '../../lib/table-evidence.mjs';
 
 export const id = 'code-trace';
-export const schema = object({ datasets: list({ ...identifier, description: 'One categorical dataset per numeric variable. Aligned rows are executed statements in order (entity label = code; description = what it does). Values are the states after each line.' }, 1, 4) });
+export const schema = object({ datasets: list({ ...identifier, description: 'One categorical dataset per numeric variable. Aligned rows are executed statements in order (entity label = code; description = what it does). Values are the states after each line.' }, 1, 4), textTable: identifier }, ['datasets']);
 
-export function compile({ datasets }, ctx) {
+export function compile({ datasets, textTable }, ctx) {
   const { spec: { x, y, series, rows }, alt } = bindQuantity(datasets, ctx, true);
   const { rows: source } = ctx.dataset(datasets[0], '/fields/datasets/0');
-  const lines = rows.map(({ label, values }, i) => ({ code: label, description: source[i].object.description,
-    cells: values.map((value, j) => ({ text: formatValue(value, y.unit), changed: i > 0 && value !== rows[i - 1].values[j] })) }));
-  return { spec: { series, lines }, alt: [paragraph('State after each line. Δ marks a value that changed since the previous row.'), ...alt,
+  const lines = rows.map(({ values }, i) => {
+    const { label: code, description } = ctx.codeEntity(source[i].entity, `/fields/datasets/0/rows/${i}`);
+    return { code, description, cells: values.map((value, j) => ({ text: formatValue(value, y.unit), changed: i > 0 && value !== rows[i - 1].values[j] })) };
+  });
+  const exact = table([x.label, ...series], lines.map(({ code, cells }) => [code, ...cells.map(cell => cell.text)]));
+  checkedTextRows(ctx, textTable, exact);
+  return { spec: { series, lines }, alt: [paragraph('State after each line. Δ marks a value that changed since the previous row.'), alt[0], exact,
     items(lines.map(l => `${l.code} — ${l.description}`)), table([x.label, 'Changed since previous line'], lines.slice(1).map(({ code, cells }) =>
       [code, cells.flatMap((cell, i) => cell.changed ? [series[i]] : []).join(', ') || 'None']))], diagnostics: [] };
 }
-export const fallback = fields => fields;
+export const fallback = ({ datasets, textTable }) => textTable ? { textTable } : { datasets };
 
 export function render({ series, lines }) {
   const names = series.map(name => `<bdi>${escape(name)}</bdi>`);
@@ -69,8 +75,9 @@ function example(level, caption, prompt, variables, steps) {
     claims[id] = name;
     return { id, claim: id, kind: 'category', x: { label: 'Executed line' }, y: { label: 'State after line', unit: '1' }, rows: steps.map(([, , values], i) => ({ entity: entities[i].id, y: values[j] })) };
   });
-  return specimen(id, level, { caption, prompt, passage: steps.map(([code, reason, values]) => `${code} — ${reason} After this line: ${values.map((v, i) => `${variables[i]} = ${v}`).join(', ')}.`).join('\n'),
-    claims, entities, datasets, fields: { datasets: datasets.map(d => d.id) }, keep: { entities: entities.map(e => e.id) } });
+  return withTextTable(specimen(id, level, { caption, prompt, passage: steps.map(([code, reason, values]) => `${code} — ${reason} After this line: ${values.map((v, i) => `${variables[i]} = ${v}`).join(', ')}.`).join('\n'),
+    claims, entities, datasets, fields: { datasets: datasets.map(d => d.id) }, keep: { entities: entities.map(e => e.id) } }),
+  'State after each line', ['Executed line', ...variables], steps.map(([, , values], i) => [{ claim: entities[i].label }, ...values.map(String)]));
 }
 export const examples = [
   example('introductory', 'Follow the running total', 'Computing: trace assignments from top to bottom, keeping the unchanged value visible so students can distinguish reading a variable from updating it.', ['total', 'price'],

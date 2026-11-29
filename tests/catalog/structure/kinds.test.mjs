@@ -3,7 +3,7 @@ import test from 'node:test';
 import { compile, compileFallback, discover, registeredKinds, render } from '../../../src/catalog/index.mjs';
 
 const example = (id, index = 0) => structuredClone(registeredKinds.find(k => k.id === id).examples[index]);
-const run = ({ brief, proposal }) => compile(brief, proposal);
+const run = ({ brief, proposal, evidence }) => compile(brief, proposal, { evidence });
 const ok = sample => {
   const result = run(sample);
   assert.ok(result.ok, JSON.stringify(result.diagnostics));
@@ -22,7 +22,7 @@ test('structure is complete and all first fallbacks preserve alternatives and bi
     assert.ok(entry.available, entry.id);
     for (const index of [0, 1]) {
       const sample = example(entry.id, index), result = ok(sample);
-      const fallback = compileFallback(sample.brief, sample.proposal);
+      const fallback = compileFallback(sample.brief, sample.proposal, { evidence: sample.evidence });
       assert.equal(fallback.kind, entry.fallback, JSON.stringify(fallback.diagnostics));
       assert.deepEqual(fallback.alt, result.alt);
       assert.deepEqual(fallback.bindings, result.bindings);
@@ -36,10 +36,18 @@ test('grid expands checked row masks with leading zeroes, preserves orientation 
   assert.equal(patch.spec.mode, 'patch');
   assert.deepEqual(patch.spec.rows[1], { row: 2, bits: '011000', mask: 24 });
   assert.deepEqual(patch.alt[1].rows[1], ['2', '011000', '2, 3', '24']);
-  const dots = ok(example('cell-grid', 1));
+  const bitmap = example('cell-grid', 1);
+  const dots = ok(bitmap);
   assert.equal(dots.spec.mode, 'dot');
   assert.equal(dots.spec.columns * dots.spec.rows.length, 144);
   assert.equal(dots.spec.rows[0].bits, '000000000000');
+  assert.equal(dots.alt[1].rows[1][4], '1: Lit');
+  assert.equal(dots.alt[1].rows[1][3], '0: Unlit');
+  const fallback = compileFallback(bitmap.brief, bitmap.proposal, { evidence: bitmap.evidence });
+  assert.deepEqual(fallback.bindings.matrices, ['bitmap']);
+  assert.equal(fallback.spec.blocks[1].rows.flatMap(row => row.slice(1)).length, 144);
+  bitmap.evidence.matrices[0].values[0][0] = 2;
+  rejects(bitmap, 'grid-states', '/fields/matrix');
   const badMask = example('cell-grid');
   badMask.brief.datasets[0].rows[0].y = 64;
   rejects(badMask, 'grid-mask', '/fields/dataset');

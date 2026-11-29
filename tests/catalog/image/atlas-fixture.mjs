@@ -20,7 +20,7 @@ export async function familyAtlas(t) {
   const modules = new Map(registeredKinds.map(module => [module.id, module]));
   async function specimen(id, example) {
     const { brief, proposal, imageFixture } = example;
-    const options = { capabilities, assets: example.assets };
+    const options = { capabilities, assets: example.assets, evidence: example.evidence };
     const host = imageFixture && createImageCatalogHost(brief, options);
     const result = host ? await host.compile(proposal, imageFixture.request, exampleAdapters(example)) : compile(brief, proposal, options);
     assert.equal(result.kind, id, JSON.stringify(result.diagnostics));

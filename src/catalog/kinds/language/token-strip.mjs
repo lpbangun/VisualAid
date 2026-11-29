@@ -1,7 +1,8 @@
 import { identifier, items, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { escape, lineStyle, marker, seriesHues } from '../../drawing.mjs';
 import { specimen } from '../../reference/examples.mjs';
-import { checkedIndex, exampleIndex, indexFallback } from '../../lib/language/evidence.mjs';
+import { checkedIndex, checkedTextRows, exampleIndex, indexFallback } from '../../lib/language/evidence.mjs';
+import { withTextTable } from '../../lib/table-evidence.mjs';
 
 export const id = 'token-strip';
 export const schema = object({
@@ -10,6 +11,7 @@ export const schema = object({
     end: { type: 'integer', minimum: 1, maximum: 600, description: 'Exclusive Unicode code-point offset. Starts where the previous segment ends (or at 0).' },
     type: { ...identifier, description: 'Entity naming and explaining this segment’s type.' },
   }), 1, 16),
+  textTable: identifier,
   indexDataset: { ...identifier, description: 'Optional categorical index: labels “1 · ‹piece›”, “2 · ‹piece›”, etc. (without the brackets; spaces as ␠); dimensionless values are exclusive end offsets.' },
 }, ['passage', 'segments']);
 
@@ -18,7 +20,7 @@ const visible = raw => raw.replace(/[\p{White_Space}\p{Cf}␠\\]/gu, ch => ch ==
 const indexRows = pieces => pieces.map(({ display, end }, i) => [`${i + 1} · ${display}`, end]);
 const notation = '␠ = space; \\u{…} = Unicode code point. Positions count code points from 0; end positions are exclusive.';
 
-export function compile({ passage, segments, indexDataset }, ctx) {
+export function compile({ passage, segments, indexDataset, textTable }, ctx) {
   const text = ctx.claim(passage, '/fields/passage');
   const chars = Array.from(text);
   const boundaries = new Set();
@@ -46,6 +48,7 @@ export function compile({ passage, segments, indexDataset }, ctx) {
   checkedIndex(ctx, indexDataset, indexRows(pieces));
   const alt = [paragraph(text), paragraph(notation), table(['Piece', 'Text', 'Type', 'Positions'], pieces.map((p, i) =>
     [String(i + 1), p.display, types[p.type].label, `${p.start}–${p.end}`])), items(types.map(t => `${t.label} — ${t.description}`), false)];
+  checkedTextRows(ctx, textTable, alt[2]);
   return { spec: { pieces, types }, alt, diagnostics: [] };
 }
 export const fallback = indexFallback;
@@ -101,8 +104,15 @@ function example(level, caption, prompt, pieces, types) {
   const rows = indexRows(pieces.map(([text], i) => ({ display: visible(text), end: segments[i].end })));
   const dataset = exampleIndex({ claims, entities }, { title: 'Segment boundaries', category: 'Piece · exact text', measure: 'End position (exclusive)', rows });
   const source = `String: “${claims.string}”.\nSegments: ${pieces.map(([text, type]) => `“${visible(text)}” (${types[type][0]})`).join(' | ')}.\n${Object.values(types).map(([label, note]) => `${label}: ${note}`).join(' ')} ${notation}`;
-  return specimen(id, level, { caption, prompt, passage: source, claims, entities, datasets: [dataset],
+  const example = specimen(id, level, { caption, prompt, passage: source, claims, entities, datasets: [dataset],
     fields: { passage: 'string', segments, indexDataset: dataset.id }, keep: { claims: ['string'], entities: Object.keys(types) } });
+  let start = 0;
+  return withTextTable(example, 'Segment boundaries', ['Piece', 'Text', 'Type', 'Positions'], pieces.map(([raw, type], i) => {
+    const { end } = segments[i];
+    const row = [String(i + 1), visible(raw), { claim: `${type}-label` }, `${start}–${end}`];
+    start = end;
+    return row;
+  }));
 }
 export const examples = [
   example('introductory', 'Where the suffix begins', 'English morphology: show what changes when “replay” becomes “replayed”. Keep the smallest meaningful pieces separate.',

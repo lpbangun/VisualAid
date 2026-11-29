@@ -1,7 +1,7 @@
 import { requireAt } from '../../contracts.mjs';
 
-// The existing table/matrix kinds only accept numeric v2 datasets. Use a checked
-// index of the same entries when one exists; never create a dataset during fallback.
+// Legacy proposals can supply a checked numeric index; full text tables use
+// the same brief and identify the exact rows instead.
 export function checkedIndex(ctx, id, entries) {
   if (!id) return;
   const at = '/fields/indexDataset';
@@ -13,7 +13,14 @@ export function checkedIndex(ctx, id, entries) {
       `Index row ${i + 1} does not match the displayed entry and its position.`, { code: 'index-mismatch' });
   });
 }
-export const indexFallback = ({ indexDataset }) => indexDataset ? { datasets: [indexDataset] } : null;
+export const indexFallback = ({ indexDataset, textTable }) => textTable ? { textTable } : indexDataset ? { datasets: [indexDataset] } : null;
+export function checkedTextRows(ctx, id, block) {
+  if (!id) return;
+  const at = '/fields/textTable';
+  const source = ctx.textTable(id, at);
+  requireAt(JSON.stringify(source.headers) === JSON.stringify(block.headers) && JSON.stringify(source.rows) === JSON.stringify(block.rows), at,
+    'Use a checked table matching the visible entries and order.', { code: 'text-table-mismatch' });
+}
 export const orderedIndex = labels => labels.map((label, i) => [label, i + 1]);
 
 // Author the index as part of a local lesson example, not as part of compilation.

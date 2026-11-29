@@ -4,10 +4,11 @@ import { dataExample } from '../../reference/examples.mjs';
 import { renderBlock } from '../../frame.mjs';
 import { align, altOf, bindSeries, individualAlt, rowLabel, sameAxes, sameRows, seriesIds, withPointNames } from '../../lib/quantity/data.mjs';
 import { chartStyles } from '../../lib/quantity/chart.mjs';
+import { exactSource, matrixAltBlocks, textTableAlt } from '../../lib/table-evidence.mjs';
 
 export const id = 'value-table';
-export const schema = object({ datasets: seriesIds(1, 64),
-  layout: { type: 'string', enum: ['matrix', 'transposed'], description: 'Optional orientation for aligned grid datasets.' }, rowAxis: identifier }, ['datasets']);
+export const schema = object({ datasets: seriesIds(1, 64), textTable: identifier, matrix: identifier,
+  layout: { type: 'string', enum: ['matrix', 'transposed'], description: 'Optional orientation for aligned grid data.' }, rowAxis: identifier }, []);
 
 export function matrixAlt(spec, transpose = false, rowAxis = 'Series') {
   const { x, y, series, rows } = spec;
@@ -16,8 +17,16 @@ export function matrixAlt(spec, transpose = false, rowAxis = 'Series') {
     table([axisName(x), ...series], rows.map(r => [r.label, ...r.values.map(values)])) :
     table([rowAxis, ...rows.map(r => r.label)], series.map((s, i) => [s, ...rows.map(r => values(r.values[i]))]))];
 }
-export function compile({ datasets, layout, rowAxis }, ctx) {
-  requireAt(!rowAxis || layout, '/fields/rowAxis', 'The row-axis label applies only to a matrix layout.');
+export function compile(fields, ctx) {
+  exactSource(fields, ['datasets', 'textTable', 'matrix']);
+  const { datasets, layout, rowAxis, textTable, matrix } = fields;
+  requireAt(!rowAxis || layout || matrix, '/fields/rowAxis', 'The row-axis label applies only to a matrix layout.');
+  if (textTable || matrix) {
+    requireAt(!textTable || !layout, '/fields/layout', 'A text table uses its admitted layout.');
+    const alt = textTable ? textTableAlt(ctx, textTable) : matrixAltBlocks(ctx.matrix(matrix, '/fields/matrix'), layout === 'transposed',
+      rowAxis ? ctx.claim(rowAxis, '/fields/rowAxis') : undefined);
+    return { spec: { blocks: alt, ...(textTable && { text: true }) }, alt, diagnostics: [] };
+  }
   const bound = bindSeries(datasets, ctx);
   const first = bound[0];
   const aligned = bound.every(d => sameAxes(d, first) && sameRows(d, first)) && new Set(bound.map(d => d.title)).size === bound.length;
@@ -26,8 +35,8 @@ export function compile({ datasets, layout, rowAxis }, ctx) {
     bound.flatMap(d => individualAlt({ ...d, rows: d.rows.map(r => ({ label: rowLabel(d, r), value: r.y, name: r.x !== undefined ? r.object?.label : undefined })) }));
   return { spec: { blocks: alt }, alt, diagnostics: [] };
 }
-export function render({ blocks }) {
-  return blocks.map(block => block.type !== 'table' ? renderBlock(block) : `<div class="q-sheet"${block.headers.length > 4 ? ' tabindex="0" role="region" aria-label="Exact values; scroll across columns"' : ''}>${renderBlock(block)}</div>`).join('');
+export function render({ blocks, text }) {
+  return blocks.map(block => block.type !== 'table' ? renderBlock(block) : `<div class="q-sheet${text ? ' q-sheet-text' : ''}"${block.headers.length > 4 && !text ? ' tabindex="0" role="region" aria-label="Exact values; scroll across columns"' : ''}>${renderBlock(block)}</div>`).join('');
 }
 export const styles = chartStyles(id, `
 & .q-sheet { max-inline-size: 100%; overflow-x: auto; }
@@ -36,7 +45,7 @@ export const styles = chartStyles(id, `
 & .q-sheet .va-table thead { background: var(--va-hue-tint); }
 & .q-sheet .va-table tbody tr:nth-child(even) { background: var(--va-paper-2); }
 & .q-sheet .va-table tbody th { font-weight: 600; }
-& .q-sheet .va-table :is(th, td):not(:first-child) { text-align: end; }
+& .q-sheet:not(.q-sheet-text) .va-table :is(th, td):not(:first-child) { text-align: end; }
 & .q-sheet .va-table :is(th, td) { padding: .5rem .55rem; }
 & .q-sheet[tabindex] :is(th, td) { white-space: nowrap; }
 `);

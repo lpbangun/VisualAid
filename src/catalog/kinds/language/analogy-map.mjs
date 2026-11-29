@@ -1,7 +1,8 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { escape, lineStyle } from '../../drawing.mjs';
 import { specimen } from '../../reference/examples.mjs';
-import { checkedIndex, exampleIndex, indexFallback, orderedIndex } from '../../lib/language/evidence.mjs';
+import { checkedIndex, checkedTextRows, exampleIndex, indexFallback, orderedIndex } from '../../lib/language/evidence.mjs';
+import { withTextTable } from '../../lib/table-evidence.mjs';
 
 export const id = 'analogy-map';
 const matchingIndex = pairs => orderedIndex(pairs.map(({ from, to }) => `${from.label} ↔ ${to.label}`));
@@ -10,10 +11,11 @@ export const schema = object({
   target: { ...identifier, description: 'Claim naming the new domain.' },
   links: list({ ...identifier, description: 'A linked relationship from the familiar part to the new part; its claim explains the correspondence.' }, 1, 12),
   boundary: { ...identifier, description: 'Optional claim explaining where the analogy stops working.' },
+  textTable: identifier,
   indexDataset: { ...identifier, description: 'Optional categorical dataset indexing rows as “familiar label ↔ new label” with dimensionless 1-based ordinals.' },
 }, ['familiar', 'target', 'links']);
 
-export function compile({ familiar, target, links, boundary, indexDataset }, ctx) {
+export function compile({ familiar, target, links, boundary, indexDataset, textTable }, ctx) {
   const left = ctx.claim(familiar, '/fields/familiar'), right = ctx.claim(target, '/fields/target');
   requireAt(left !== right, '/fields/target', 'Name a different domain on each side of the analogy.', { code: 'analogy-mismatch' });
   const seen = new Set();
@@ -31,6 +33,7 @@ export function compile({ familiar, target, links, boundary, indexDataset }, ctx
   const alt = [table([left, right, 'How they match'], pairs.map(({ from, to, explanation }) =>
     [`${from.label} — ${from.description}`, `${to.label} — ${to.description}`, explanation])),
     ...(limit ? [paragraph(`Where the analogy stops: ${limit}`)] : [])];
+  checkedTextRows(ctx, textTable, alt[0]);
   return { spec: { left, right, pairs, limit }, alt, diagnostics: [] };
 }
 export const fallback = indexFallback;
@@ -87,9 +90,10 @@ function example(level, caption, prompt, left, right, pairs, boundary) {
     return { id, from, to, kind: 'linked', claim: id };
   });
   const dataset = exampleIndex({ claims, entities }, { title: 'Correspondence lookup', category: 'Familiar ↔ new', measure: 'Pair', rows: orderedIndex(pairs.map(([[a], [b]]) => `${a} ↔ ${b}`)) });
-  return specimen(id, level, { caption, prompt, passage: `${left} ↔ ${right}\n${pairs.map(([[a, an], [b, bn], why]) => `${a} ↔ ${b}: ${why} ${an} ${bn}`).join('\n')}\nWhere the analogy stops: ${boundary}`,
+  return withTextTable(specimen(id, level, { caption, prompt, passage: `${left} ↔ ${right}\n${pairs.map(([[a, an], [b, bn], why]) => `${a} ↔ ${b}: ${why} ${an} ${bn}`).join('\n')}\nWhere the analogy stops: ${boundary}`,
     claims, entities, relationships, datasets: [dataset], fields: { familiar: 'familiar', target: 'target', links: relationships.map(r => r.id), boundary: 'boundary', indexDataset: dataset.id },
-    keep: { claims: ['familiar', 'target', 'boundary'], relationships: relationships.map(r => r.id) } });
+    keep: { claims: ['familiar', 'target', 'boundary'], relationships: relationships.map(r => r.id) } }), 'Correspondences', [left, right, 'How they match'],
+    pairs.map(([[a, an], [b, bn]], i) => [`${a} — ${an}`, `${b} — ${bn}`, { claim: `match-${i}` }]));
 }
 export const examples = [
   example('introductory', 'Fractions on the music staff', 'Music: connect familiar fractions to note lengths in common time so learners can tell how many quarter notes fit into a whole note.', 'Fractions of a whole', 'Note lengths', [

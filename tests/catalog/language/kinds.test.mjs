@@ -5,14 +5,14 @@ import { compile, compileFallback, discover, registeredKinds, render } from '@vi
 const math = { capabilities: ['render.math'] };
 const example = (kind, i = 0) => structuredClone(registeredKinds.find(m => m.id === kind).examples[i]);
 const claim = (brief, id) => brief.claims.find(c => c.id === id);
-function passes({ brief, proposal }, options) {
-  const r = compile(brief, proposal, options);
+function passes({ brief, proposal, evidence }, options) {
+  const r = compile(brief, proposal, { evidence, ...options });
   assert.equal(r.ok, true, JSON.stringify(r.diagnostics));
   assert.equal(r.kind, proposal.kind);
   return r;
 }
-function rejects({ brief, proposal }, code, path, options = math) {
-  const r = compile(brief, proposal, options);
+function rejects({ brief, proposal, evidence }, code, path, options = math) {
+  const r = compile(brief, proposal, { evidence, ...options });
   assert.equal(r.ok, false);
   assert.ok(r.diagnostics.some(d => d.code === code && d.path === path), JSON.stringify(r.diagnostics));
 }
@@ -35,6 +35,7 @@ test('token strip preserves segments, offsets and reusable non-colour identities
 test('token offsets count code points and respect extended grapheme boundaries', () => {
   const ex = example('token-strip');
   delete ex.proposal.fields.indexDataset;
+  delete ex.proposal.fields.textTable;
   claim(ex.brief, ex.proposal.fields.passage).text = 'A👩‍🔬e\u0301';
   const segments = ex.proposal.fields.segments;
   segments.forEach((segment, i) => { segment.end = [1, 4, 6][i]; });
@@ -48,7 +49,7 @@ test('math is source-bound and lays out fractions, indices, powers and roots wit
   const ex = example('equation-breakdown', 1);
   assert.deepEqual(discover().kinds.find(k => k.id === ex.proposal.kind).missing, ['render.math']);
   const primary = passes(ex, math);
-  const fallback = compile(ex.brief, ex.proposal);
+  const fallback = compile(ex.brief, ex.proposal, { evidence: ex.evidence });
   assert.equal(fallback.kind, 'value-table');
   assert.deepEqual(fallback.alt, primary.alt);
   assert.deepEqual(fallback.bindings, primary.bindings);
@@ -80,6 +81,7 @@ test('a checked fallback index cannot replace the visual entries; it is optional
     ds.rows[0].y++;
     rejects(ex, 'index-mismatch', '/fields/indexDataset');
     delete ex.proposal.fields.indexDataset;
+    delete ex.proposal.fields.textTable;
     const primary = passes(ex, options);
     const fallback = compileFallback(ex.brief, ex.proposal, options);
     assert.equal(fallback.kind, 'words');

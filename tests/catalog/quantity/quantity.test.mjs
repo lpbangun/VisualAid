@@ -5,7 +5,7 @@ import { nice } from '../../../src/catalog/lib/quantity/chart.mjs';
 
 const quantity = catalog.kinds.filter(k => k.family === 'quantity');
 const fixture = (id, index = 0) => structuredClone(registeredKinds.find(m => m.id === id).examples[index]);
-const run = ({ brief, proposal }) => compile(brief, proposal);
+const run = ({ brief, proposal, evidence }) => compile(brief, proposal, { evidence });
 function check(input, code, path) {
   const actual = run(input);
   assert.equal(actual.ok, false);
@@ -16,7 +16,7 @@ test('all quantity kinds compile using static capability and keep equivalent fal
   assert.equal(quantity.length, 17);
   for (const { id, fallback } of quantity) for (const index of [0, 1]) {
     const f = fixture(id, index);
-    const result = run(f), alternate = compileFallback(f.brief, f.proposal);
+    const result = run(f), alternate = compileFallback(f.brief, f.proposal, { evidence: f.evidence });
     assert.equal(result.kind, id, JSON.stringify(result.diagnostics));
     assert.equal(alternate.kind, fallback, JSON.stringify(alternate.diagnostics));
     assert.deepEqual(alternate.alt, result.alt);
@@ -107,8 +107,11 @@ test('heatmap binds every cell in the dense spectrogram and attention preserves 
   const html = render(r);
   assert.match(html, /Inspect exact cells/);
   assert.equal([...html.matchAll(/class="q-heat-tint"/g)].length, 44 * 16 * 2 + 5);
-  const a = run(fixture('heatmap'));
+  const attention = fixture('heatmap');
+  const a = run(attention), alt = compileFallback(attention.brief, attention.proposal, { evidence: attention.evidence });
+  assert.deepEqual(a.bindings.matrices, ['attention']);
   assert.deepEqual(a.alt.at(-1).rows[0], ['The', '100%', '0%', '0%', '0%']);
+  assert.deepEqual(alt.spec.blocks.at(-1), a.alt.at(-1));
   h.brief.datasets[1].rows[0].x -= 1;
   check(h, 'dataset-mismatch', '/fields/datasets/1');
 });

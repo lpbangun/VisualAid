@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "cell": "biology/secondary",
+  "fingerprint": "920624f8c0c37c4765fd7ae20455c1b9408c061326bb4163f6767e6c661f2215",
+  "turns": [
+    {
+      "raw": "[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"annotated-photo\",\n    \"caption\": \"answer\",\n    \"fields\": {\n      \"asset\": \"micrograph\",\n      \"description\": \"image\",\n      \"basis\": {\n        \"sha256\": \"18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d\",\n        \"width\": 1120,\n        \"height\": 940\n      },\n      \"annotations\": [\n        {\n          \"type\": \"callout\",\n          \"entity\": \"pore\",\n          \"geometry\": {\"at\": [0.485, 0.510]}\n        },\n        {\n          \"type\": \"callout\",\n          \"entity\": \"guards\",\n          \"geometry\": {\"at\": [0.513, 0.537]}\n        }\n      ]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"concept-graph\",\n    \"caption\": \"s-fact\",\n    \"fields\": {\n      \"entities\": [\"surface\", \"pore\", \"guards\"],\n      \"relationships\": [\"s\", \"r\"]\n    }\n  }\n]\n",
+      "elapsedMs": 16423
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-photo",
+          "caption": "answer",
+          "fields": {
+            "asset": "micrograph",
+            "description": "image",
+            "basis": {
+              "sha256": "18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d",
+              "width": 1120,
+              "height": 940
+            },
+            "annotations": [
+              {
+                "type": "callout",
+                "entity": "pore",
+                "geometry": {
+                  "at": [
+                    0.485,
+                    0.51
+                  ]
+                }
+              },
+              {
+                "type": "callout",
+                "entity": "guards",
+                "geometry": {
+                  "at": [
+                    0.513,
+                    0.537
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "annotated-photo",
+        "kind": "annotated-photo",
+        "revision": "7c266b6dd3a8199e58779a168ac985893506b5aced77e4c3a0e6b3a5867a1609",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "s-fact",
+          "fields": {
+            "entities": [
+              "surface",
+              "pore",
+              "guards"
+            ],
+            "relationships": [
+              "s",
+              "r"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "1b700650dbb535783104c1fd52cd8b8493110ba19ee2264220315c7d83fe6f09",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

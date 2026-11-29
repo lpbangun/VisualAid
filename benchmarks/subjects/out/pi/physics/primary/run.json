@@ -1,0 +1,416 @@
+{
+  "format": 1,
+  "cell": "physics/primary",
+  "fingerprint": "b397a733d9da318fef3be7b65a32e139e2d38fe1e29fdafe22420ae11954cda8",
+  "turns": [
+    {
+      "raw": "[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"network-schematic\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"parts\": [\n        {\"entity\": \"cell\", \"symbol\": \"cell\", \"at\": {\"x\": 8, \"y\": 9}, \"facing\": \"left\", \"badge\": {\"x\": 8, \"y\": 11}},\n        {\"entity\": \"lamp\", \"symbol\": \"lamp\", \"at\": {\"x\": 5, \"y\": 3}, \"facing\": \"right\", \"badge\": {\"x\": 5, \"y\": 1}},\n        {\"entity\": \"switch\", \"symbol\": \"switch\", \"at\": {\"x\": 11, \"y\": 3}, \"facing\": \"right\", \"state\": \"open\", \"badge\": {\"x\": 11, \"y\": 1}}\n      ],\n      \"wires\": [\n        {\"relation\": \"feed\", \"fromPort\": \"b\", \"toPort\": \"a\", \"via\": [{\"x\": 2, \"y\": 9}, {\"x\": 2, \"y\": 3}]},\n        {\"relation\": \"join\", \"fromPort\": \"b\", \"toPort\": \"a\"},\n        {\"relation\": \"return\", \"fromPort\": \"b\", \"toPort\": \"a\", \"via\": [{\"x\": 14, \"y\": 3}, {\"x\": 14, \"y\": 9}]}\n      ],\n      \"notes\": [\"closed\", \"open\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"playback\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"frames\": [\n        {\n          \"label\": \"closed\",\n          \"view\": {\n            \"kind\": \"network-schematic\",\n            \"fieldsJson\": \"{\\\"parts\\\":[{\\\"entity\\\":\\\"cell\\\",\\\"symbol\\\":\\\"cell\\\",\\\"at\\\":{\\\"x\\\":8,\\\"y\\\":9},\\\"facing\\\":\\\"left\\\",\\\"badge\\\":{\\\"x\\\":8,\\\"y\\\":11}},{\\\"entity\\\":\\\"lamp\\\",\\\"symbol\\\":\\\"lamp\\\",\\\"at\\\":{\\\"x\\\":5,\\\"y\\\":3},\\\"facing\\\":\\\"right\\\",\\\"badge\\\":{\\\"x\\\":5,\\\"y\\\":1}},{\\\"entity\\\":\\\"switch\\\",\\\"symbol\\\":\\\"switch\\\",\\\"at\\\":{\\\"x\\\":11,\\\"y\\\":3},\\\"facing\\\":\\\"right\\\",\\\"state\\\":\\\"closed\\\",\\\"badge\\\":{\\\"x\\\":11,\\\"y\\\":1}}],\\\"wires\\\":[{\\\"relation\\\":\\\"feed\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":2,\\\"y\\\":9},{\\\"x\\\":2,\\\"y\\\":3}]},{\\\"relation\\\":\\\"join\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\"},{\\\"relation\\\":\\\"return\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":3},{\\\"x\\\":14,\\\"y\\\":9}]}],\\\"notes\\\":[\\\"closed\\\"]}\"\n          }\n        },\n        {\n          \"label\": \"open\",\n          \"view\": {\n            \"kind\": \"network-schematic\",\n            \"fieldsJson\": \"{\\\"parts\\\":[{\\\"entity\\\":\\\"cell\\\",\\\"symbol\\\":\\\"cell\\\",\\\"at\\\":{\\\"x\\\":8,\\\"y\\\":9},\\\"facing\\\":\\\"left\\\",\\\"badge\\\":{\\\"x\\\":8,\\\"y\\\":11}},{\\\"entity\\\":\\\"lamp\\\",\\\"symbol\\\":\\\"lamp\\\",\\\"at\\\":{\\\"x\\\":5,\\\"y\\\":3},\\\"facing\\\":\\\"right\\\",\\\"badge\\\":{\\\"x\\\":5,\\\"y\\\":1}},{\\\"entity\\\":\\\"switch\\\",\\\"symbol\\\":\\\"switch\\\",\\\"at\\\":{\\\"x\\\":11,\\\"y\\\":3},\\\"facing\\\":\\\"right\\\",\\\"state\\\":\\\"open\\\",\\\"badge\\\":{\\\"x\\\":11,\\\"y\\\":1}}],\\\"wires\\\":[{\\\"relation\\\":\\\"feed\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":2,\\\"y\\\":9},{\\\"x\\\":2,\\\"y\\\":3}]},{\\\"relation\\\":\\\"join\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\"},{\\\"relation\\\":\\\"return\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":3},{\\\"x\\\":14,\\\"y\\\":9}]}],\\\"notes\\\":[\\\"open\\\"]}\"\n          }\n        }\n      ]\n    }\n  }\n]\n",
+      "elapsedMs": 34974
+    },
+    {
+      "raw": "[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"network-schematic\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"parts\": [\n        {\"entity\": \"cell\", \"symbol\": \"cell\", \"at\": {\"x\": 8, \"y\": 9}, \"facing\": \"left\", \"badge\": {\"x\": 8, \"y\": 11}},\n        {\"entity\": \"lamp\", \"symbol\": \"lamp\", \"at\": {\"x\": 5, \"y\": 3}, \"facing\": \"right\", \"badge\": {\"x\": 5, \"y\": 1}},\n        {\"entity\": \"switch\", \"symbol\": \"switch\", \"at\": {\"x\": 11, \"y\": 3}, \"facing\": \"right\", \"badge\": {\"x\": 11, \"y\": 1}}\n      ],\n      \"wires\": [\n        {\"relation\": \"feed\", \"fromPort\": \"b\", \"toPort\": \"a\", \"via\": [{\"x\": 2, \"y\": 9}, {\"x\": 2, \"y\": 3}]},\n        {\"relation\": \"join\", \"fromPort\": \"b\", \"toPort\": \"a\"},\n        {\"relation\": \"return\", \"fromPort\": \"b\", \"toPort\": \"a\", \"via\": [{\"x\": 14, \"y\": 3}, {\"x\": 14, \"y\": 9}]}\n      ],\n      \"notes\": [\"closed\", \"open\", \"switch-detail\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"playback\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"frames\": [\n        {\n          \"label\": \"closed\",\n          \"view\": {\n            \"kind\": \"schematic-scene\",\n            \"fieldsJson\": \"{\\\"parts\\\":[{\\\"entity\\\":\\\"cell\\\",\\\"symbol\\\":\\\"cell\\\",\\\"box\\\":{\\\"x\\\":9,\\\"y\\\":16,\\\"width\\\":6,\\\"height\\\":4},\\\"labelAt\\\":{\\\"x\\\":12,\\\"y\\\":22}},{\\\"entity\\\":\\\"lamp\\\",\\\"symbol\\\":\\\"lamp\\\",\\\"box\\\":{\\\"x\\\":5,\\\"y\\\":4,\\\"width\\\":4,\\\"height\\\":4},\\\"labelAt\\\":{\\\"x\\\":7,\\\"y\\\":2}},{\\\"entity\\\":\\\"switch\\\",\\\"shape\\\":\\\"rect\\\",\\\"box\\\":{\\\"x\\\":12,\\\"y\\\":4,\\\"width\\\":8,\\\"height\\\":4},\\\"labelAt\\\":{\\\"x\\\":16,\\\"y\\\":2}}],\\\"relations\\\":[\\\"feed\\\",\\\"join\\\",\\\"return\\\"],\\\"traces\\\":[{\\\"relation\\\":\\\"feed\\\",\\\"kind\\\":\\\"wire\\\",\\\"points\\\":[{\\\"x\\\":9,\\\"y\\\":18},{\\\"x\\\":2,\\\"y\\\":18},{\\\"x\\\":2,\\\"y\\\":6},{\\\"x\\\":5,\\\"y\\\":6}]},{\\\"relation\\\":\\\"join\\\",\\\"kind\\\":\\\"wire\\\",\\\"points\\\":[{\\\"x\\\":9,\\\"y\\\":6},{\\\"x\\\":16,\\\"y\\\":6}]},{\\\"relation\\\":\\\"return\\\",\\\"kind\\\":\\\"wire\\\",\\\"points\\\":[{\\\"x\\\":16,\\\"y\\\":6},{\\\"x\\\":22,\\\"y\\\":6},{\\\"x\\\":22,\\\"y\\\":18},{\\\"x\\\":15,\\\"y\\\":18}]}],\\\"notes\\\":[\\\"closed\\\"]}\"\n          }\n        },\n        {\n          \"label\": \"open\",\n          \"view\": {\n            \"kind\": \"schematic-scene\",\n            \"fieldsJson\": \"{\\\"parts\\\":[{\\\"entity\\\":\\\"cell\\\",\\\"symbol\\\":\\\"cell\\\",\\\"box\\\":{\\\"x\\\":9,\\\"y\\\":16,\\\"width\\\":6,\\\"height\\\":4},\\\"labelAt\\\":{\\\"x\\\":12,\\\"y\\\":22}},{\\\"entity\\\":\\\"lamp\\\",\\\"symbol\\\":\\\"lamp\\\",\\\"box\\\":{\\\"x\\\":5,\\\"y\\\":4,\\\"width\\\":4,\\\"height\\\":4},\\\"labelAt\\\":{\\\"x\\\":7,\\\"y\\\":2}},{\\\"entity\\\":\\\"switch\\\",\\\"shape\\\":\\\"rect\\\",\\\"box\\\":{\\\"x\\\":12,\\\"y\\\":4,\\\"width\\\":8,\\\"height\\\":4},\\\"labelAt\\\":{\\\"x\\\":16,\\\"y\\\":2}}],\\\"relations\\\":[\\\"feed\\\",\\\"join\\\",\\\"return\\\"],\\\"traces\\\":[{\\\"relation\\\":\\\"feed\\\",\\\"kind\\\":\\\"wire\\\",\\\"points\\\":[{\\\"x\\\":9,\\\"y\\\":18},{\\\"x\\\":2,\\\"y\\\":18},{\\\"x\\\":2,\\\"y\\\":6},{\\\"x\\\":5,\\\"y\\\":6}]},{\\\"relation\\\":\\\"join\\\",\\\"kind\\\":\\\"wire\\\",\\\"points\\\":[{\\\"x\\\":9,\\\"y\\\":6},{\\\"x\\\":14,\\\"y\\\":6}]},{\\\"relation\\\":\\\"return\\\",\\\"kind\\\":\\\"wire\\\",\\\"points\\\":[{\\\"x\\\":18,\\\"y\\\":6},{\\\"x\\\":22,\\\"y\\\":6},{\\\"x\\\":22,\\\"y\\\":18},{\\\"x\\\":15,\\\"y\\\":18}]}],\\\"notes\\\":[\\\"open\\\",\\\"switch-detail\\\"]}\"\n          }\n        }\n      ],\n      \"intervalMs\": 4000\n    }\n  }\n]\n",
+      "elapsedMs": 48273
+    },
+    {
+      "raw": "[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"network-schematic\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"parts\": [\n        {\n          \"entity\": \"cell\",\n          \"symbol\": \"cell\",\n          \"at\": {\"x\": 8, \"y\": 9},\n          \"facing\": \"left\",\n          \"badge\": {\"x\": 8, \"y\": 11}\n        },\n        {\n          \"entity\": \"lamp\",\n          \"symbol\": \"lamp\",\n          \"at\": {\"x\": 5, \"y\": 3},\n          \"facing\": \"right\",\n          \"badge\": {\"x\": 5, \"y\": 1}\n        },\n        {\n          \"entity\": \"switch\",\n          \"symbol\": \"switch\",\n          \"at\": {\"x\": 11, \"y\": 3},\n          \"facing\": \"right\",\n          \"state\": \"open\",\n          \"badge\": {\"x\": 11, \"y\": 1}\n        }\n      ],\n      \"wires\": [\n        {\n          \"relation\": \"feed\",\n          \"fromPort\": \"b\",\n          \"toPort\": \"a\",\n          \"via\": [{\"x\": 2, \"y\": 9}, {\"x\": 2, \"y\": 3}]\n        },\n        {\n          \"relation\": \"join\",\n          \"fromPort\": \"b\",\n          \"toPort\": \"a\"\n        },\n        {\n          \"relation\": \"return\",\n          \"fromPort\": \"b\",\n          \"toPort\": \"a\",\n          \"via\": [{\"x\": 14, \"y\": 3}, {\"x\": 14, \"y\": 9}]\n        }\n      ],\n      \"notes\": [\"closed\", \"open\", \"switch-detail\"]\n    }\n  }\n]\n",
+      "elapsedMs": 13130
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "network-schematic",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "cell",
+                "symbol": "cell",
+                "at": {
+                  "x": 8,
+                  "y": 9
+                },
+                "facing": "left",
+                "badge": {
+                  "x": 8,
+                  "y": 11
+                }
+              },
+              {
+                "entity": "lamp",
+                "symbol": "lamp",
+                "at": {
+                  "x": 5,
+                  "y": 3
+                },
+                "facing": "right",
+                "badge": {
+                  "x": 5,
+                  "y": 1
+                }
+              },
+              {
+                "entity": "switch",
+                "symbol": "switch",
+                "at": {
+                  "x": 11,
+                  "y": 3
+                },
+                "facing": "right",
+                "state": "open",
+                "badge": {
+                  "x": 11,
+                  "y": 1
+                }
+              }
+            ],
+            "wires": [
+              {
+                "relation": "feed",
+                "fromPort": "b",
+                "toPort": "a",
+                "via": [
+                  {
+                    "x": 2,
+                    "y": 9
+                  },
+                  {
+                    "x": 2,
+                    "y": 3
+                  }
+                ]
+              },
+              {
+                "relation": "join",
+                "fromPort": "b",
+                "toPort": "a"
+              },
+              {
+                "relation": "return",
+                "fromPort": "b",
+                "toPort": "a",
+                "via": [
+                  {
+                    "x": 14,
+                    "y": 3
+                  },
+                  {
+                    "x": 14,
+                    "y": 9
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              "closed",
+              "open"
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "network-schematic",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "symbol-mismatch",
+            "path": "/fields/parts/2/state",
+            "message": "The state claim must read “Open” or “Closed”.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "network-schematic",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "cell",
+                "symbol": "cell",
+                "at": {
+                  "x": 8,
+                  "y": 9
+                },
+                "facing": "left",
+                "badge": {
+                  "x": 8,
+                  "y": 11
+                }
+              },
+              {
+                "entity": "lamp",
+                "symbol": "lamp",
+                "at": {
+                  "x": 5,
+                  "y": 3
+                },
+                "facing": "right",
+                "badge": {
+                  "x": 5,
+                  "y": 1
+                }
+              },
+              {
+                "entity": "switch",
+                "symbol": "switch",
+                "at": {
+                  "x": 11,
+                  "y": 3
+                },
+                "facing": "right",
+                "badge": {
+                  "x": 11,
+                  "y": 1
+                }
+              }
+            ],
+            "wires": [
+              {
+                "relation": "feed",
+                "fromPort": "b",
+                "toPort": "a",
+                "via": [
+                  {
+                    "x": 2,
+                    "y": 9
+                  },
+                  {
+                    "x": 2,
+                    "y": 3
+                  }
+                ]
+              },
+              {
+                "relation": "join",
+                "fromPort": "b",
+                "toPort": "a"
+              },
+              {
+                "relation": "return",
+                "fromPort": "b",
+                "toPort": "a",
+                "via": [
+                  {
+                    "x": 14,
+                    "y": 3
+                  },
+                  {
+                    "x": 14,
+                    "y": 9
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              "closed",
+              "open",
+              "switch-detail"
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "network-schematic",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "symbol-mismatch",
+            "path": "/fields/parts/2/state",
+            "message": "Use a state claim on a switch or breaker, and only on those symbols.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "network-schematic",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "cell",
+                "symbol": "cell",
+                "at": {
+                  "x": 8,
+                  "y": 9
+                },
+                "facing": "left",
+                "badge": {
+                  "x": 8,
+                  "y": 11
+                }
+              },
+              {
+                "entity": "lamp",
+                "symbol": "lamp",
+                "at": {
+                  "x": 5,
+                  "y": 3
+                },
+                "facing": "right",
+                "badge": {
+                  "x": 5,
+                  "y": 1
+                }
+              },
+              {
+                "entity": "switch",
+                "symbol": "switch",
+                "at": {
+                  "x": 11,
+                  "y": 3
+                },
+                "facing": "right",
+                "state": "open",
+                "badge": {
+                  "x": 11,
+                  "y": 1
+                }
+              }
+            ],
+            "wires": [
+              {
+                "relation": "feed",
+                "fromPort": "b",
+                "toPort": "a",
+                "via": [
+                  {
+                    "x": 2,
+                    "y": 9
+                  },
+                  {
+                    "x": 2,
+                    "y": 3
+                  }
+                ]
+              },
+              {
+                "relation": "join",
+                "fromPort": "b",
+                "toPort": "a"
+              },
+              {
+                "relation": "return",
+                "fromPort": "b",
+                "toPort": "a",
+                "via": [
+                  {
+                    "x": 14,
+                    "y": 3
+                  },
+                  {
+                    "x": 14,
+                    "y": 9
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              "closed",
+              "open",
+              "switch-detail"
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "network-schematic",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "symbol-mismatch",
+            "path": "/fields/parts/2/state",
+            "message": "The state claim must read “Open” or “Closed”.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "playback",
+          "caption": "caption",
+          "fields": {
+            "frames": [
+              {
+                "label": "closed",
+                "view": {
+                  "kind": "network-schematic",
+                  "fieldsJson": "{\"parts\":[{\"entity\":\"cell\",\"symbol\":\"cell\",\"at\":{\"x\":8,\"y\":9},\"facing\":\"left\",\"badge\":{\"x\":8,\"y\":11}},{\"entity\":\"lamp\",\"symbol\":\"lamp\",\"at\":{\"x\":5,\"y\":3},\"facing\":\"right\",\"badge\":{\"x\":5,\"y\":1}},{\"entity\":\"switch\",\"symbol\":\"switch\",\"at\":{\"x\":11,\"y\":3},\"facing\":\"right\",\"state\":\"closed\",\"badge\":{\"x\":11,\"y\":1}}],\"wires\":[{\"relation\":\"feed\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":2,\"y\":9},{\"x\":2,\"y\":3}]},{\"relation\":\"join\",\"fromPort\":\"b\",\"toPort\":\"a\"},{\"relation\":\"return\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":14,\"y\":3},{\"x\":14,\"y\":9}]}],\"notes\":[\"closed\"]}"
+                }
+              },
+              {
+                "label": "open",
+                "view": {
+                  "kind": "network-schematic",
+                  "fieldsJson": "{\"parts\":[{\"entity\":\"cell\",\"symbol\":\"cell\",\"at\":{\"x\":8,\"y\":9},\"facing\":\"left\",\"badge\":{\"x\":8,\"y\":11}},{\"entity\":\"lamp\",\"symbol\":\"lamp\",\"at\":{\"x\":5,\"y\":3},\"facing\":\"right\",\"badge\":{\"x\":5,\"y\":1}},{\"entity\":\"switch\",\"symbol\":\"switch\",\"at\":{\"x\":11,\"y\":3},\"facing\":\"right\",\"state\":\"open\",\"badge\":{\"x\":11,\"y\":1}}],\"wires\":[{\"relation\":\"feed\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":2,\"y\":9},{\"x\":2,\"y\":3}]},{\"relation\":\"join\",\"fromPort\":\"b\",\"toPort\":\"a\"},{\"relation\":\"return\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":14,\"y\":3},{\"x\":14,\"y\":9}]}],\"notes\":[\"open\"]}"
+                }
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "playback",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "symbol-mismatch",
+            "path": "/fields/frames/0/view/fieldsJson/parts/2/state",
+            "message": "The state claim must read “Open” or “Closed”.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "playback",
+          "caption": "caption",
+          "fields": {
+            "frames": [
+              {
+                "label": "closed",
+                "view": {
+                  "kind": "schematic-scene",
+                  "fieldsJson": "{\"parts\":[{\"entity\":\"cell\",\"symbol\":\"cell\",\"box\":{\"x\":9,\"y\":16,\"width\":6,\"height\":4},\"labelAt\":{\"x\":12,\"y\":22}},{\"entity\":\"lamp\",\"symbol\":\"lamp\",\"box\":{\"x\":5,\"y\":4,\"width\":4,\"height\":4},\"labelAt\":{\"x\":7,\"y\":2}},{\"entity\":\"switch\",\"shape\":\"rect\",\"box\":{\"x\":12,\"y\":4,\"width\":8,\"height\":4},\"labelAt\":{\"x\":16,\"y\":2}}],\"relations\":[\"feed\",\"join\",\"return\"],\"traces\":[{\"relation\":\"feed\",\"kind\":\"wire\",\"points\":[{\"x\":9,\"y\":18},{\"x\":2,\"y\":18},{\"x\":2,\"y\":6},{\"x\":5,\"y\":6}]},{\"relation\":\"join\",\"kind\":\"wire\",\"points\":[{\"x\":9,\"y\":6},{\"x\":16,\"y\":6}]},{\"relation\":\"return\",\"kind\":\"wire\",\"points\":[{\"x\":16,\"y\":6},{\"x\":22,\"y\":6},{\"x\":22,\"y\":18},{\"x\":15,\"y\":18}]}],\"notes\":[\"closed\"]}"
+                }
+              },
+              {
+                "label": "open",
+                "view": {
+                  "kind": "schematic-scene",
+                  "fieldsJson": "{\"parts\":[{\"entity\":\"cell\",\"symbol\":\"cell\",\"box\":{\"x\":9,\"y\":16,\"width\":6,\"height\":4},\"labelAt\":{\"x\":12,\"y\":22}},{\"entity\":\"lamp\",\"symbol\":\"lamp\",\"box\":{\"x\":5,\"y\":4,\"width\":4,\"height\":4},\"labelAt\":{\"x\":7,\"y\":2}},{\"entity\":\"switch\",\"shape\":\"rect\",\"box\":{\"x\":12,\"y\":4,\"width\":8,\"height\":4},\"labelAt\":{\"x\":16,\"y\":2}}],\"relations\":[\"feed\",\"join\",\"return\"],\"traces\":[{\"relation\":\"feed\",\"kind\":\"wire\",\"points\":[{\"x\":9,\"y\":18},{\"x\":2,\"y\":18},{\"x\":2,\"y\":6},{\"x\":5,\"y\":6}]},{\"relation\":\"join\",\"kind\":\"wire\",\"points\":[{\"x\":9,\"y\":6},{\"x\":14,\"y\":6}]},{\"relation\":\"return\",\"kind\":\"wire\",\"points\":[{\"x\":18,\"y\":6},{\"x\":22,\"y\":6},{\"x\":22,\"y\":18},{\"x\":15,\"y\":18}]}],\"notes\":[\"open\",\"switch-detail\"]}"
+                }
+              }
+            ],
+            "intervalMs": 4000
+          }
+        },
+        "ok": true,
+        "requestedKind": "playback",
+        "kind": "playback",
+        "revision": "f100ead87ac59ee889eb771ba27eec272fac95f2215fbdbb7a703a0ff251e6d6",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

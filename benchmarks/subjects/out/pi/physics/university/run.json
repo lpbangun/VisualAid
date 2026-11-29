@@ -1,0 +1,120 @@
+{
+  "format": 1,
+  "cell": "physics/university",
+  "fingerprint": "7b8508c3c85ff419ce440e99fc3cac456539935840fe9529194282c6babafeb6",
+  "turns": [
+    {
+      "raw": "[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"function-plot\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"charging\",\n      \"curves\": [\n        {\n          \"formula\": \"formula\",\n          \"name\": \"charging-title\"\n        }\n      ],\n      \"domain\": [0, 5],\n      \"yDomain\": [0, 10]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"parameter-probe\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"view\": {\n        \"kind\": \"line\",\n        \"fieldsJson\": \"{\\\"dataset\\\":\\\"charging\\\",\\\"band\\\":{\\\"label\\\":\\\"tau\\\",\\\"from\\\":0,\\\"through\\\":1},\\\"events\\\":[{\\\"label\\\":\\\"slope\\\",\\\"row\\\":2}]}\"\n      },\n      \"parameters\": [\n        {\n          \"label\": \"charging-title\",\n          \"pointer\": \"/events/0/row\",\n          \"min\": 2,\n          \"max\": 5,\n          \"step\": 1,\n          \"initial\": 2\n        }\n      ],\n      \"datasets\": [\"charging\"]\n    }\n  }\n]\n",
+      "elapsedMs": 28153
+    },
+    {
+      "raw": "[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"charging\",\n      \"band\": {\n        \"label\": \"tau\",\n        \"from\": 0,\n        \"through\": 1\n      },\n      \"events\": [\n        {\n          \"label\": \"slope\",\n          \"row\": 3\n        }\n      ]\n    }\n  }\n]\n",
+      "elapsedMs": 14931
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "charging",
+            "curves": [
+              {
+                "formula": "formula",
+                "name": "charging-title"
+              }
+            ],
+            "domain": [
+              0,
+              5
+            ],
+            "yDomain": [
+              0,
+              10
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "function-plot",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields/dataset",
+            "message": "Checkpoints must match the first formula at their x values (within dataset precision).",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "charging",
+            "band": {
+              "label": "tau",
+              "from": 0,
+              "through": 1
+            },
+            "events": [
+              {
+                "label": "slope",
+                "row": 3
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "a9b22c98a40e3766ddf6605bc6fcf4c86b132c18af526c94114806d4cf94a553",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "parameter-probe",
+          "caption": "caption",
+          "fields": {
+            "view": {
+              "kind": "line",
+              "fieldsJson": "{\"dataset\":\"charging\",\"band\":{\"label\":\"tau\",\"from\":0,\"through\":1},\"events\":[{\"label\":\"slope\",\"row\":2}]}"
+            },
+            "parameters": [
+              {
+                "label": "charging-title",
+                "pointer": "/events/0/row",
+                "min": 2,
+                "max": 5,
+                "step": 1,
+                "initial": 2
+              }
+            ],
+            "datasets": [
+              "charging"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "parameter-probe",
+        "kind": "parameter-probe",
+        "revision": "fb8d8297330be2be352edddebcb414f08d52273894b672c95bc36c32e5b3d8fe",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

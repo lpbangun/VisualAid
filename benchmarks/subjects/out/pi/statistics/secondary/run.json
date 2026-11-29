@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "cell": "statistics/secondary",
+  "fingerprint": "55561bc1ab32d336a9d784601c752a70b72a90c23f4841436d187938055ee9f7",
+  "turns": [
+    {
+      "raw": "[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"box\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"class-a\", \"class-b\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"playback\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"frames\": [\n        {\n          \"label\": \"center\",\n          \"view\": {\n            \"kind\": \"dot-strip\",\n            \"fieldsJson\": \"{\\\"datasets\\\":[\\\"class-a\\\",\\\"class-b\\\"]}\"\n          }\n        },\n        {\n          \"label\": \"ranges\",\n          \"view\": {\n            \"kind\": \"box\",\n            \"fieldsJson\": \"{\\\"datasets\\\":[\\\"class-a\\\",\\\"class-b\\\"]}\"\n          }\n        }\n      ]\n    }\n  }\n]\n",
+      "elapsedMs": 14561
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "box",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "class-a",
+              "class-b"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "box",
+        "kind": "box",
+        "revision": "6dd26a69b9a8f43973c2cc03ada946148c6c1761a0f00b98993b11332ed646df",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "playback",
+          "caption": "caption",
+          "fields": {
+            "frames": [
+              {
+                "label": "center",
+                "view": {
+                  "kind": "dot-strip",
+                  "fieldsJson": "{\"datasets\":[\"class-a\",\"class-b\"]}"
+                }
+              },
+              {
+                "label": "ranges",
+                "view": {
+                  "kind": "box",
+                  "fieldsJson": "{\"datasets\":[\"class-a\",\"class-b\"]}"
+                }
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "playback",
+        "kind": "playback",
+        "revision": "287e58b946bea62ed75af3791faf2f9daedcb44a4c007cab211b006513a2f855",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

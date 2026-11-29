@@ -1,0 +1,130 @@
+{
+  "signature": "0bedf806c2ccd54221be77203855a98cab22cea524ccabffa6ec109382afe00a",
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 20,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "One time constant closes about 63.2% of the remaining gap.",
+            "10"
+          ]
+        ],
+        "clips": [
+          {
+            "item": "One time constant closes about 63.2% of the remaining gap.",
+            "at": "figure"
+          }
+        ],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 22,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "One time constant closes about 63.2% of the remaining gap.",
+            "10"
+          ]
+        ],
+        "clips": [
+          {
+            "item": "One time constant closes about 63.2% of the remaining gap.",
+            "at": "figure"
+          }
+        ],
+        "invalidImages": [],
+        "empty": false
+      }
+    },
+    "2": {
+      "390": {
+        "textBoxes": 51,
+        "minFontPx": 10.13,
+        "belowFontFloor": true,
+        "overlaps": [
+          [
+            "Capacitor charging curve: 2",
+            "One time constant closes about 63.2% of the remaining gap."
+          ],
+          [
+            "Capacitor charging curve: 2",
+            "One time constant closes about 63.2% of the remaining gap."
+          ],
+          [
+            "Capacitor charging curve: 2",
+            "The charging slope decreases as the gap shrinks. · 2"
+          ],
+          [
+            "Capacitor charging curve: 2",
+            "The charging slope decreases as the gap shrinks. · 2"
+          ],
+          [
+            "Capacitor charging curve: 2",
+            "Straight segments guide the eye between measured points; they are not additional readings."
+          ],
+          [
+            "Capacitor charging curve: 2",
+            "Straight segments guide the eye between measured points; they are not additional readings."
+          ],
+          [
+            "Capacitor charging curve: 2",
+            "Straight segments guide the eye between measured points; they are not additional readings."
+          ],
+          [
+            "Capacitor charging curve: 2",
+            "Straight segments guide the eye between measured points; they are not additional readings."
+          ],
+          [
+            "Capacitor charging curve: 2",
+            "Straight segments guide the eye between measured points; they are not additional readings."
+          ],
+          [
+            "Capacitor charging curve: 2",
+            "Straight segments guide the eye between measured points; they are not additional readings."
+          ],
+          [
+            "One time constant closes about 63.2% of the remaining gap.",
+            "10"
+          ]
+        ],
+        "clips": [
+          {
+            "item": "One time constant closes about 63.2% of the remaining gap.",
+            "at": "figure"
+          }
+        ],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 52,
+        "minFontPx": 10.13,
+        "belowFontFloor": true,
+        "overlaps": [
+          [
+            "Capacitor charging curve: 2",
+            "One time constant closes about 63.2% of the remaining gap."
+          ],
+          [
+            "One time constant closes about 63.2% of the remaining gap.",
+            "10"
+          ]
+        ],
+        "clips": [
+          {
+            "item": "One time constant closes about 63.2% of the remaining gap.",
+            "at": "figure"
+          }
+        ],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

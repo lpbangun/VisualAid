@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "cell": "algebra/secondary",
+  "fingerprint": "5bcc30803b3066b8cb3304d474592a271680f7ff8989264fc365ca1660db2ddf",
+  "turns": [
+    {
+      "raw": "[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"multi-line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"plan-a\", \"plan-b\"],\n      \"events\": [\n        {\"label\": \"below\", \"row\": 1, \"series\": 1},\n        {\"label\": \"meet\", \"row\": 2, \"series\": 0},\n        {\"label\": \"above\", \"row\": 3, \"series\": 0}\n      ]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"function-plot\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"plan-a\",\n      \"curves\": [\n        {\"formula\": \"a\", \"name\": \"plan-a-title\"},\n        {\"formula\": \"b\", \"name\": \"plan-b-title\"}\n      ],\n      \"domain\": [0, 8],\n      \"yDomain\": [0, 18]\n    }\n  }\n]\n",
+      "elapsedMs": 21676
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "multi-line",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "plan-a",
+              "plan-b"
+            ],
+            "events": [
+              {
+                "label": "below",
+                "row": 1,
+                "series": 1
+              },
+              {
+                "label": "meet",
+                "row": 2,
+                "series": 0
+              },
+              {
+                "label": "above",
+                "row": 3,
+                "series": 0
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "multi-line",
+        "kind": "multi-line",
+        "revision": "f1f45c7c2f6ad2676246d95f703a9732fcd5592eca88d617f9eb23f76f30aa3c",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "plan-a",
+            "curves": [
+              {
+                "formula": "a",
+                "name": "plan-a-title"
+              },
+              {
+                "formula": "b",
+                "name": "plan-b-title"
+              }
+            ],
+            "domain": [
+              0,
+              8
+            ],
+            "yDomain": [
+              0,
+              18
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "50dcc4ff37b183566fc79c26c68dfb5d4b777108e508d5c19c14d4fb5e1e63bc",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

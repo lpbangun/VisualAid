@@ -15,7 +15,7 @@ function credit(media) {
 const aral = media => media.id === 'aral-2000' && media.credit?.creator.includes('NASA');
 const rasterImage = (m, raster) => `<img src="${escape(raster(m.id))}" width="${m.width}" height="${m.height}" alt="" decoding="async"${aral(m) ? ' class="im-crop-start"' : ''}>`;
 const lane = '<div class="im-inspection-lane" data-va-tip-lane></div>';
-const part = (key, name, text) => ({ key, name, hue: 'amber', rows: [['', text]] });
+const part = (key, name, text) => ({ key, name, hue: 'blue', rows: [['', text]] });
 const picture = (m, raster, record, overlay = '') => `<div class="im-picture"${record ? ` ${inspectPart(record)}` : ''}>${rasterImage(m, raster)}${overlay}</div>`;
 const notes = key => `<ol class="im-key" aria-label="Image key">${key.map(k => `<li data-va-link="${escape(k.entity)}"><strong><span class="im-badge">${k.number}</span> <bdi>${escape(k.label)}</bdi></strong><p>${escape(k.description)}</p></li>`).join('')}</ol>`;
 const host = (title, body, max = 880) => `<div class="im-figure" data-va-inspection data-va-direct aria-label="${escape(title)}" style="--im-limit:${max}px">${body}${lane}</div>`;

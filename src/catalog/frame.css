@@ -173,7 +173,7 @@
 .va-inspect-row > :last-child { text-align: end; flex: 0 1 auto; min-width: 0; }
 .va-inspect-row > :only-child { text-align: start; }
 .va-inspect-row:has(.va-inspect-number) > :last-child { white-space: nowrap; }
-.va-inspect-row:not(:has(.va-inspect-number)) > :not(:only-child):first-child { min-inline-size: min-content; max-inline-size: 44%; }
+.va-inspect-row:not(:has(.va-inspect-number)) > :not(:only-child):first-child { min-inline-size: min-content; max-inline-size: 44%; overflow-wrap: normal; }
 .va-inspect-row:not(:has(.va-inspect-number)) > :last-child { text-align: start; }
 .va-inspect-status, .va-inspect-stage {
   font: 14px/18px var(--va-sans); font-variant-numeric: lining-nums tabular-nums;
@@ -187,6 +187,7 @@
 [data-va-tip-lane] { display: none; }
 [data-va-inspection]:has(> .va-inspect-tip) > [data-va-tip-lane] { display: block; height: var(--va-tip-space, 130px); }
 :is([data-va-kind="timeline"], [data-va-kind="system-3d"], [data-va-kind="vector-field"]) { --va-tip-space: 164px; }
+:is([data-va-kind="flow"], [data-va-kind="token-strip"], [data-va-kind="annotated-photo"]) { --va-tip-space: 78px; }
 .va-inspect-overlay { pointer-events: none; }
 .va-inspect-overlay :is(.va-inspect-guide,.va-inspect-halo,.va-inspect-ring) { vector-effect: non-scaling-stroke; fill: none; }
 .va-inspect-guide { stroke: var(--va-rule); stroke-width: 1; stroke-dasharray: 5 4; }

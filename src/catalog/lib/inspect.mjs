@@ -91,7 +91,7 @@ export function mount(root) {
       el.toggleAttribute(el.hasAttribute('data-va-inspect-key') ? 'data-va-key-focused' : 'data-va-linked', !!r && linked(el, r));
     });
     const traceCache = new WeakMap();
-    const obstacleSelector = `.va-axis text, .q-axis-title, [data-va-axis-label], .va-legend li, .q-part-key li${parts || dedicated ? ', svg text:not(.va-inspect-axis-value)' : ''}, ${keys}`;
+    const obstacleSelector = `.va-axis text, .q-axis-title, [data-va-axis-label], .va-legend li, .q-part-key li${parts || dedicated || direct ? ', svg text:not(.va-inspect-axis-value)' : ''}, ${keys}`;
     function clear() {
       if (active) active.el.removeAttribute('data-va-focused');
       active = undefined;
@@ -227,7 +227,7 @@ export function mount(root) {
         p.svg.append(overlay);
       }
       const avoid = [...host.querySelectorAll(obstacleSelector)]
-        .map(el => (el.querySelector('bdi') ?? el).getBoundingClientRect()).filter(b=>b.width && b.height);
+        .map(el => (el.matches('[data-va-inspect-key]') ? el : el.querySelector('bdi') ?? el).getBoundingClientRect()).filter(b=>b.width && b.height);
       if (p.crosshair) {
         const [left, bottom, top = r.y] = p.crosshair;
         overlay.append(shape('path', { class: 'va-inspect-guide', d: `M ${left} ${r.y} H ${r.x} M ${r.x} ${top} V ${bottom}` }));

@@ -171,6 +171,7 @@ export function mount(root, spec, runtime) {
     status.textContent = spec.panels[spec.initial].label;
     changeNote.hidden = true; changeNote.textContent = '';
     outputsFor(spec.knobs.map(k => k.initial));
+    controls.querySelectorAll('[data-current]').forEach(el=>el.removeAttribute('data-current'));
     inputs.forEach((input, i) => { input.value = String(spec.knobs[i].initial); input.removeAttribute('aria-valuetext'); });
   };
 }

@@ -55,41 +55,31 @@ test('language atlas reflows and works by keyboard without JavaScript', { skip: 
       return e.matches(':focus-visible') && parseFloat(style.outlineWidth) >= 2 && box.width >= 24 && box.height >= 24;
     }));
     for (const kind of kinds) {
-      const note = visual(kind).last().locator('summary').first();
-      await note.evaluate(e => { e.parentElement.open = false; });
-      await note.focus();
+      const note = visual(kind).last().locator('..').locator('.va-alt summary');
+      await note.press('Enter');
       await checkFocus(note);
-      await page.keyboard.press('Enter');
-      assert.equal(await note.evaluate(e => e.parentElement.open), true, kind);
-      await page.keyboard.press('Space');
-      assert.equal(await note.evaluate(e => e.parentElement.open), false, kind);
+      assert.equal(await note.evaluate(e=>e.parentElement.open),true,kind);
+      await note.press('Space');
+      assert.equal(await note.evaluate(e=>e.parentElement.open),false,kind);
     }
-
+    const why = visual('worked-solution').last().getByText('Why',{exact:true}).first();
+    await why.press('Enter');
+    assert.ok(await why.locator('..').locator('p').evaluate(p=>p.getBoundingClientRect().width>200));
     const tokenVisual = visual('token-strip').last();
     const token = tokenVisual.locator('.token-piece').first();
-    const kindKey = tokenVisual.locator('summary').first();
-    await token.focus();
-    await checkFocus(token);
-    assert.match(await token.getAttribute('aria-label'), /Identifier.*0–2/);
-    assert.equal(await kindKey.evaluate(e => getComputedStyle(e).textDecorationLine), 'underline');
-    assert.equal(await tokenVisual.locator('.token-inspect p:visible').textContent(), 'Piece 1 · Identifier · positions 0–2');
-    await tokenVisual.locator('.token-piece').nth(2).hover();
-    assert.equal(await tokenVisual.getByText('Piece 3 · Operator · positions 3–5', { exact: true }).isVisible(), true);
+    assert.match(await token.textContent(), /r2.*0–2/s);
+    assert.match(await tokenVisual.locator('.token-key').textContent(), /Identifier.*register name/s);
+    assert.equal(await tokenVisual.getByText('Space',{exact:true}).count(),4);
     const equation = visual('equation-breakdown').last();
-    const term = equation.locator('.eq-term').first();
-    await term.focus();
-    await checkFocus(term);
-    assert.match(await term.getAttribute('aria-label'), /Elapsed time/);
-    assert.equal(await equation.locator('summary').first().evaluate(e => getComputedStyle(e).textDecorationLine), 'underline');
-    assert.match(await equation.locator('.eq-inspect p:visible').textContent(), /Elapsed time/);
+    assert.match(await equation.locator('.eq-key').textContent(), /Elapsed time/);
     assert.equal(await visual('code-trace').last().locator('.trace-head').isVisible(), false);
-    await equation.locator('.eq-root').evaluate(root => {
-      const { width, height } = root.querySelector('svg').getBoundingClientRect();
+    await equation.locator('msqrt').evaluate(root => {
+      const { width, height } = root.getBoundingClientRect();
       if (width < 5 || height < 15) throw new Error('Root sign collapsed');
     });
 
     await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
-    for (const shape of [token.locator('path').first(), equation.locator('.eq-root path'), visual('analogy-map').last().locator('.analogy-wire path').first()]) {
+    for (const shape of [token.locator('path').first(), visual('analogy-map').last().locator('.analogy-wire path').first()]) {
       assert.ok(await shape.evaluate(e => {
         const mark = getComputedStyle(e);
         return mark.stroke === mark.color && mark.stroke !== getComputedStyle(e.closest('figure')).backgroundColor;

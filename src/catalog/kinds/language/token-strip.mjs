@@ -81,6 +81,7 @@ ${scope} .token-key { margin-block-start:12px; display:grid; grid-template-colum
 ${scope} .token-key > li { border-top:1px solid var(--va-grid); padding:8px 4px; }
 ${scope} .token-key strong { display:flex; align-items:center; gap:6px; }
 ${scope} .token-key p { margin:4px 0; }
+@media (forced-colors:active) { ${scope} .token-rule path { stroke:currentColor; } }
 `;
 
 function example(level, caption, prompt, pieces, types) {

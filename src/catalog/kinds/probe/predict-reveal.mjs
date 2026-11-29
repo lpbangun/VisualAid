@@ -1,5 +1,6 @@
 import { identifier, items, list, object, paragraph, requireAt } from '../../contracts.mjs';
 import { axisName, escape, formatValue } from '../../drawing.mjs';
+import { reading, plate, inspectionStyles } from '../language/inspection.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { bindView, compactPlots, renderView, view, viewSchema } from '../../lib/probe/inner.mjs';
 
@@ -37,7 +38,7 @@ export function render({ prompt, options, answer, view, plot }, ctx) {
     <ul data-va-static-choices>${options.map(option => `<li><bdi>${escape(option)}</bdi></li>`).join('')}</ul>
     <div class="va-predict-controls" data-va-predict-controls hidden>
       ${measurement ? `<p class="va-predict-axis">${escape(plot.title)}</p>` : ''}
-      <div role="group" aria-label="Prediction candidates" class="va-predict-plot${measurement ? ' va-predict-bars' : ''}">${options.map((option,i) => `<button type="button" data-va-choice="${i}" aria-pressed="false"><bdi>${escape(option)}</bdi>${measurement ? `<span aria-hidden="true" class="va-predict-track"><span hidden data-va-measured style="inline-size:${100*plot.values[i]/measurement}%"></span></span><span hidden data-va-measured>${escape(formatValue(plot.values[i],plot.unit))}</span>` : '<span aria-hidden="true" class="va-predict-symbol">◇</span>'}<small data-va-result></small></button>`).join('')}</div>
+      ${plate('Inspect observed outcomes',`<div role="group" aria-label="Prediction candidates" class="va-predict-plot${measurement ? ' va-predict-bars' : ''}">${options.map((option,i) => `<button type="button" data-va-choice="${i}" aria-pressed="false"><bdi>${escape(option)}</bdi>${measurement ? `<span aria-hidden="true" class="va-predict-track"><span hidden data-va-measured ${reading(`observation-${i}`,option,[[plot.title,formatValue(plot.values[i],plot.unit)]])} style="inline-size:${100*plot.values[i]/measurement}%"></span></span><span hidden data-va-measured>${escape(formatValue(plot.values[i],plot.unit))}</span>` : '<span aria-hidden="true" class="va-predict-symbol">◇</span>'}<small data-va-result></small></button>`).join('')}</div>`)}
       <div><button type="button" data-va-reveal class="va-primary" disabled>Reveal answer</button></div>
       <p data-va-predict-status role="status" aria-atomic="true" class="va-probe-sr"></p>
     </div></section>
@@ -51,7 +52,7 @@ export function mount(root, spec, runtime) {
   const status = controls.querySelector('[data-va-predict-status]');
   const button = controls.querySelector('[data-va-reveal]');
   const candidates = [...controls.querySelectorAll('[data-va-choice]')];
-  let dispose, prediction = null;
+  let dispose, disposeObservations, prediction = null;
   const measurements = [...controls.querySelectorAll('[data-va-measured]')];
   function pick(event) {
     if (!answer.hidden) return;
@@ -68,7 +69,7 @@ export function mount(root, spec, runtime) {
       answer.classList.add('va-control-enter');
       measurements.forEach(el => {el.hidden=false; el.classList.add('va-control-enter');});
       candidates.forEach((item,i) => {
-        item.disabled = true;
+        item.setAttribute('aria-disabled','true');
         item.querySelector('[data-va-result]').textContent = [i===prediction && 'Predicted',i===spec.answerChoice && 'Observed'].filter(Boolean).join(' · ');
       });
       const chosen = `Your prediction: ${spec.options[prediction]}. `;
@@ -76,12 +77,14 @@ export function mount(root, spec, runtime) {
       const delta=spec.plot && +(spec.plot.values[spec.answerChoice]-spec.plot.values[prediction]).toFixed(6);
       const difference=spec.plot ? ` Difference: ${delta}${spec.plot.unit==='1' ? '' : ' '+spec.plot.unit}.` : '';
       status.textContent = `${chosen}${observed}${difference}`;
-      dispose = runtime?.mountKind?.(spec.view.kind, answer.querySelector('.va-probe-inner'), spec.view.spec);
+      if (spec.plot) disposeObservations = runtime?.mountKind?.('bar',controls.querySelector('[data-va-inspection]'),spec);
+      if (!answer.hasAttribute('data-va-plotted')) dispose = runtime?.mountKind?.(spec.view.kind, answer.querySelector('.va-probe-inner'), spec.view.spec);
     } else {
       dispose?.(); dispose = undefined;
+      disposeObservations?.(); disposeObservations = undefined;
       answer.hidden = true; answer.classList.remove('va-control-enter');
       measurements.forEach(el => {el.hidden=true; el.classList.remove('va-control-enter');});
-      candidates.forEach(item => { item.disabled = false; item.querySelector('[data-va-result]').textContent = ''; });
+      candidates.forEach(item => { item.removeAttribute('aria-disabled'); item.querySelector('[data-va-result]').textContent = ''; });
       button.textContent = 'Reveal answer';
       button.setAttribute('aria-expanded', 'false');
       status.textContent = '';
@@ -97,19 +100,19 @@ export function mount(root, spec, runtime) {
   button.addEventListener('click', toggle);
   candidates.forEach(b => b.addEventListener('click',pick));
   return () => {
-    dispose?.();
+    dispose?.(); disposeObservations?.();
     button.removeEventListener('click', toggle);
     controls.hidden = true; choices.hidden = false; answer.hidden = false;
     button.textContent = 'Reveal answer'; button.removeAttribute('aria-expanded'); button.disabled = true; status.textContent = '';
     answer.classList.remove('va-control-enter');
     measurements.forEach(el => {el.hidden=true; el.classList.remove('va-control-enter');});
-    candidates.forEach(b => { b.removeEventListener('click',pick); b.disabled=false; b.setAttribute('aria-pressed','false'); b.querySelector('[data-va-result]').textContent=''; });
+    candidates.forEach(b => { b.removeEventListener('click',pick); b.removeAttribute('aria-disabled'); b.setAttribute('aria-pressed','false'); b.querySelector('[data-va-result]').textContent=''; });
     if (summary) summary.textContent = original;
   };
 }
 
 const scope = '[data-va-kind="predict-reveal"]';
-export const styles = compactPlots(scope) + `
+export const styles = inspectionStyles(scope) + compactPlots(scope) + `
 ${scope} .va-predict-axis { font-size:.875rem; color:var(--va-ink-3); margin:0; }
 ${scope} .va-predict-plot.va-predict-bars { grid-template-columns: minmax(0,1fr); }
 ${scope} .va-predict-bars button { grid-template-columns:minmax(9rem,23%) minmax(0,1fr) 5.5rem; gap:4px 12px; justify-items:start; min-block-size:48px; text-align:start; }
@@ -119,7 +122,8 @@ ${scope} [data-va-result] { font-size:14px; text-decoration:none; }
 ${scope} [data-va-result]:empty { display:none; }
 ${scope} .va-predict-track span { display:block; min-block-size:1rem; background:var(--va-blue-mark); border-radius:0 .25rem .25rem 0; }
 ${scope} .va-predict-bars button[aria-pressed="true"] .va-predict-track { border-style:solid; }
-${scope} button:disabled [data-va-measured] { color:var(--va-ink); }
+${scope} [aria-disabled="true"] [data-va-measured] { color:var(--va-ink); }
+${scope} .va-predict-track [data-va-focused] { background:var(--va-blue-mark); outline:2px solid var(--va-ink); outline-offset:2px; }
 ${scope} .va-prediction:has(.va-predict-controls:not([hidden])) + [data-va-plotted] .va-probe-inner { display:none; }
 @media (max-width:540px) { ${scope} .va-predict-bars button { grid-template-columns:minmax(0,1fr) 4rem; } ${scope} .va-predict-track { grid-column:1; grid-row:2; } ${scope} .va-predict-bars [data-va-result] { grid-column:1 / -1; } }
 ${scope} .va-prediction > strong { color: var(--va-hue-ink); }

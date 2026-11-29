@@ -1,5 +1,35 @@
 # Graph review
 
+## Third pass
+
+All 140 PNGs were recaptured offline in Chromium at 1200 and 390 CSS pixels, device scale 2. I opened individual thumbnails for all 72 Probe and Space PNGs (no contact sheets), reopened the changed figures after fixes, and opened selected originals at full size. The atlas screenshots show the initial mounted states. The keyboard tests exercise the reveal, draw history, slider update, and previous-frame overlay.
+
+| Kind | Change and review notes |
+| --- | --- |
+| View toggle | Shares the Quantity bar and dot drawing and numeric axis, with a segmented switch and reduced-motion-safe transition. Repositioned signed labels that straddled a bar on mobile. |
+| Sampler | Blue probability bars and in-plot cutoff; draw accent, tally, and an animated rolling history of the last eight draws. Restart resets both history and counts. |
+| Predict, then reveal | Learner picks a bar row. Both examples reveal data in those rows, retain the prediction, and report its gap from the observed maximum. The grouped clinic example also reveals the checked evidence chart. Other child kinds retain a categorical prediction with a separate reveal. |
+| Playback | Named, clickable stops, keyboard scrubber, and play/pause/step. Comparable bars use a fixed scale and a dashed outline for the previously viewed value. Reduced-motion mode retains the full sequence without autoplay. |
+| Live input | Larger labelled tokens with distinct border shapes and categorical colours, wrapped in reading order, with per-category counts and a shared text input. |
+| Parameter probe | Unit-bearing or named ticks, a marked default, visible readouts, fixed scale for comparable bar settings, changed-bar outlines and a cutoff-change cue. Other child kinds report an update without per-mark highlighting. |
+| Small multiples | Comparable bar panels now share a scale; mobile panels stack. |
+| Number line | Added interval tracks against the axis with open/closed endpoints and continuation arrows. Matching lanes carry the full interval notation. A dense mobile label may still move below the plot. |
+| Coordinate plane | Moved the axis titles onto the axes. |
+| Geometry figure | Reviewed at both widths; legend and detail text use the shared plain styling. Construction geometry unchanged. |
+| Function plot | Uses the shared segmented controls. Narrow plots may put the second root label in the overflow note. |
+| Parametric curve | Plain key row; trace unchanged. |
+| Vector diagram | Titles moved onto the axes; plain legend row. Coincident tips can still need the overflow note. |
+| Vector field | Titles on the axes, two arrow lengths in the magnitude scale, optional midpoint-integrated streamlines that stop at undefined or uncertified intervals. |
+| Embedding plot | Axis titles and plain legend; at mobile widths some labels still use the overflow note. |
+| Contour map | Plain detail row; contour geometry unchanged. |
+| 3D surface | Reviewed at both widths. No geometry change this round. Floor labels can still sit close to the axis ticks. |
+| 3D point cloud | Replaced numbered pins and the point key with direct labels and leaders. Widened the placement search on mobile. At dense camera angles some labels still defer to the text alternative; only groups appear in the legend. |
+| Threshold bars | Kept the value labels clear of the cutoff, placing near-cutoff values inside when they fit. |
+| Value table | Moved measurement units to headers and aligned decimal columns without changing the source precision or the text alternative. |
+| Part of a whole | Broke the legend into nonbreaking metric chunks so a number and its unit stay together. |
+
+Other Quantity kinds retained their designs. Shared chrome lives in `src/catalog/frame.css`; the shared range style is in `src/catalog/lib/presentation.mjs`.
+
 ## Second pass
 
 The atlas was rebuilt and all 140 screenshots were recaptured. I opened individual files for the revised examples, including the four mobile regressions (bar label, function readout, heatmap marks, and surface height scale), but did not complete the requested 140-file individual audit.

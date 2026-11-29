@@ -8,9 +8,10 @@ import {
 } from './contracts.mjs';
 import { bindAnnotations, locateAnnotations, numberedTextKey, validateAnnotationIntents } from './annotations.mjs';
 import { inspectPng } from './png.mjs';
+import { inspectJpeg, jpegFailureReason } from './jpeg.mjs';
 
 /** @typedef {{status:'pass'|'fail'|'skipped'|'not-applicable',reason:string}} CheckResult */
-/** @typedef {{lane:'generated'|'sourced',sha256:string|null,pass:boolean,checks:Record<string,CheckResult>}} ImageVerdict */
+/** @typedef {{lane:'generated'|'sourced',sha256:string|null,format:'png'|'jpeg'|null,width?:number,height?:number,pass:boolean,checks:Record<string,CheckResult>}} ImageVerdict */
 /** @typedef {{recordVerdict:(verdict:ImageVerdict)=>Promise<void>,storeImage:(asset:object)=>Promise<string>}} ImageStorage */
 
 const pass = reason => ({status:'pass', reason});
@@ -18,7 +19,7 @@ const fail = reason => ({status:'fail', reason});
 const skip = reason => ({status:'skipped', reason});
 const na = {status:'not-applicable', reason:'Not applicable to this image.'};
 const resultOf = ({pass:ok, reason}) => ok ? pass(reason) : fail(reason);
-const pending = (lane, hash, annotated) => ({lane, sha256:hash, pass:false, checks:{
+const pending = (lane, hash, annotated) => ({lane, sha256:hash, format:null, pass:false, checks:{
   response:skip('No response was available.'), hash:skip('No bounded raster was available.'),
   decode:skip('No supported image response was available.'), size:skip('No decoded image and expected dimensions were available.'),
   nonUniform:skip('No decoded pixels were available.'), rights:lane === 'sourced' ? skip('No source metadata was available.') : {...na},
@@ -67,16 +68,24 @@ async function assess(candidate, {lane, subject, style, bound}, judge) {
   }
   let raster;
   if (bounded) {
+    const mime = envelope.mime;
     try {
-      if (envelope.mime !== 'image/png') throw new Error('Unsupported format.');
-      raster = inspectPng(bounded);
-      c.decode = pass('Decoded every row of a supported static PNG.');
-    } catch {
-      c.decode = fail('Image did not decode as a supported static PNG.');
+      if (mime === 'image/jpeg') {
+        raster = inspectJpeg(bounded);
+        verdict.format = 'jpeg';
+        c.decode = pass('Decoded a complete JPEG raster.');
+      } else if (mime === 'image/png') {
+        raster = inspectPng(bounded);
+        verdict.format = 'png';
+        c.decode = pass('Decoded every row of a supported static PNG.');
+      } else c.decode = fail('Expected PNG or JPEG image data.');
+    } catch (error) {
+      c.decode = fail(mime === 'image/jpeg' ? jpegFailureReason(error) : 'Image did not decode as a supported static PNG.');
     }
   }
   if (raster) {
     const {width, height, contrast} = raster;
+    Object.assign(verdict, {width, height});
     const size = sourced ? response?.size : GENERATED_SIZE;
     if (isImageSize(size)) c.size = size.width === width && size.height === height && width * size.aspect[1] === height * size.aspect[0] ?
       pass('The exact expected pixel dimensions and aspect ratio match.') : fail('The pixel dimensions or aspect ratio do not match the request.');

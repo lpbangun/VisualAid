@@ -1,0 +1,121 @@
+import { identifier, object, paragraph, requireAt, table } from '../../contracts.mjs';
+import { escape } from '../../drawing.mjs';
+import { specimen } from '../../reference/examples.mjs';
+
+export const id = 'live-input';
+const maxLength = 160;
+export const schema = object({ passage: identifier, mode: { enum: ['words', 'characters'] } });
+
+// Patterns are chosen by this module, never supplied by the proposal. The
+// same table drives plain JS in the offline atlas and compile-time examples.
+const classes = [
+  { name: 'Word', code: 'W', pattern: String.raw`^\p{L}` },
+  { name: 'Number', code: 'N', pattern: String.raw`^\p{N}` },
+  { name: 'Space', code: 'S', pattern: String.raw`^\s` },
+  { name: 'Symbol', code: 'P', pattern: '.' },
+];
+const patterns = {
+  words: String.raw`\p{L}[\p{L}\p{M}]*(?:['’]\p{L}[\p{L}\p{M}]*)*|\p{N}+(?:\.\p{N}+)?|\s+|[\s\S]`,
+  characters: String.raw`\P{M}\p{M}*|\p{M}+`,
+};
+const rules = {
+  words: 'Groups letters into words, decimal digits into numbers, and consecutive spaces together. Other symbols are separate.',
+  characters: 'Separates each Unicode character, keeping following combining marks with it. Emoji sequences can still split.',
+};
+const whitespace = { ' ': '␠', '\n': '↵', '\t': '⇥', '\r': '␍' };
+const invisible = String.raw`[\p{Cc}\p{Cf}]`;
+function describe(raw, type) {
+  const hidden = new RegExp(invisible, 'u');
+  return { display: [...raw].map(c => whitespace[c] ?? (type.code === 'S' || hidden.test(c) ? `U+${c.codePointAt(0).toString(16).toUpperCase()}` : c)).join(''),
+    code: type.code, name: type.name };
+}
+function split(text, pattern) {
+  return (text.match(new RegExp(pattern, 'gu')) ?? []).map(raw => describe(raw,
+    classes.find(type => new RegExp(type.pattern, 'u').test(raw)) ?? classes.at(-1)));
+}
+const countLabel = count => `${count} ${count === 1 ? 'segment' : 'segments'}`;
+
+export function compile({ passage, mode }, ctx) {
+  const text = ctx.claim(passage, '/fields/passage');
+  requireAt(text.length <= maxLength, '/fields/passage', `Use a source example no longer than ${maxLength} characters.`);
+  const pattern = patterns[mode], rule = rules[mode], tokens = split(text, pattern);
+  return { spec: { text, tokens, maxLength, pattern, rule, classes, whitespace, invisible }, diagnostics: [], alt: [paragraph(rule), paragraph(text),
+    paragraph(countLabel(tokens.length)), table(['Position', 'Segment', 'Type'], tokens.map(({ display, name }, i) => [String(i + 1), display, name]))] };
+}
+// Pending language/token-strip: use the same bound passage and segmentation mode.
+export const fallback = ({ passage, mode }) => ({ passage, mode });
+
+export function render({ text, tokens, maxLength, rule }) {
+  return `<div class="va-live-editor" data-va-live-editor hidden><label>Try your own text<textarea rows="2" maxlength="${maxLength}" spellcheck="false">${escape(text)}</textarea></label>
+    <button type="button" data-va-live-reset>Reset text</button></div>
+    <p class="va-live-rule">${escape(rule)}</p><p class="va-live-count" role="status" aria-atomic="true">${countLabel(tokens.length)}</p>
+    <ol class="va-live-strip" aria-label="Segments in order">${tokens.map(({ display, code, name }) => `<li data-type="${code}" tabindex="0" title="${name}">
+      <span aria-hidden="true" class="va-live-type">${code}</span><span class="va-live-sr">${name}: </span><bdi>${escape(display)}</bdi></li>`).join('')}</ol>
+    <p class="va-live-legend">W Word · N Number · S Space · P Symbol</p>`;
+}
+
+export function mount(root, spec) {
+  const controls = root.querySelector('[data-va-live-editor]');
+  const input = controls.querySelector('textarea');
+  const reset = controls.querySelector('button');
+  const count = root.querySelector('.va-live-count');
+  const strip = root.querySelector('.va-live-strip');
+  const initial = [...strip.childNodes], initialCount = count.textContent;
+  const pattern = new RegExp(spec.pattern, 'gu');
+  const hidden = new RegExp(spec.invisible, 'u');
+  const classes = spec.classes.map(rule => ({ ...rule, test: new RegExp(rule.pattern, 'u') }));
+  function show() {
+    const tokens = input.value.slice(0, spec.maxLength).match(pattern) ?? [];
+    const nodes = tokens.map((raw) => {
+      const { code, name } = classes.find(type => type.test.test(raw)) ?? classes.at(-1);
+      const display = [...raw].map(c => spec.whitespace[c] ?? (code === 'S' || hidden.test(c) ? `U+${c.codePointAt(0).toString(16).toUpperCase()}` : c)).join('');
+      const li = root.ownerDocument.createElement('li');
+      li.dataset.type = code; li.tabIndex = 0; li.title = name;
+      const badge = root.ownerDocument.createElement('span');
+      badge.className = 'va-live-type'; badge.setAttribute('aria-hidden', 'true'); badge.textContent = code;
+      const sr = root.ownerDocument.createElement('span'); sr.className = 'va-live-sr'; sr.textContent = `${name}: `;
+      const value = root.ownerDocument.createElement('bdi'); value.textContent = display;
+      li.append(badge, sr, value);
+      return li;
+    });
+    strip.replaceChildren(...nodes);
+    count.textContent = tokens.length ? `${tokens.length} ${tokens.length === 1 ? 'segment' : 'segments'}` : 'No segments';
+  }
+  function restore() { input.value = spec.text; show(); }
+  input.addEventListener('input', show);
+  reset.addEventListener('click', restore);
+  controls.hidden = false;
+  return () => {
+    input.removeEventListener('input', show);
+    reset.removeEventListener('click', restore);
+    controls.hidden = true; input.value = spec.text;
+    strip.replaceChildren(...initial); count.textContent = initialCount;
+  };
+}
+
+const scope = '[data-va-kind="live-input"]';
+export const styles = `
+${scope} .va-live-editor { display: flex; align-items: end; flex-wrap: wrap; gap: .55rem; background: var(--va-paper-2); padding: .65rem .75rem; border-block-start: 2px solid var(--va-hue-mark); }
+${scope} label { display: grid; gap: .25rem; flex: 1 1 13rem; min-inline-size: 0; font-size: .9rem; font-weight: 650; }
+${scope} textarea { inline-size: 100%; resize: vertical; padding: .35rem; font: 1rem/1.4 system-ui,sans-serif; background: var(--va-paper); color: var(--va-ink); border: 1px solid var(--va-rule); }
+${scope} textarea:focus-visible { outline: 2px solid var(--va-ink); outline-offset: 2px; }
+${scope} .va-live-rule, ${scope} .va-live-legend { font-size: .85rem; color: var(--va-ink-3); }
+${scope} .va-live-count { font-size: .86rem; font-weight: 700; }
+${scope} .va-live-strip { display: flex; flex-wrap: wrap; padding: 0; list-style: none; gap: .35rem; }
+${scope} .va-live-strip li { display: grid; min-block-size: 40px; min-inline-size: 27px; max-inline-size: 100%; padding: .15rem .32rem; background: var(--va-hue-tint); border-block-end: 2px solid var(--va-hue-mark); }
+${scope} .va-live-strip li:is(:hover,:focus-visible) { outline: 2px solid var(--va-ink); }
+${scope} .va-live-strip li[data-type="N"] { border-block-end-style: double; border-block-end-width: 4px; }
+${scope} .va-live-strip li[data-type="S"] { border-block-end-style: dotted; background: var(--va-paper); }
+${scope} .va-live-strip li[data-type="P"] { border-block-end-style: dashed; background: var(--va-paper-2); }
+${scope} .va-live-type { color: var(--va-hue-ink); font: 700 .72rem/1.1 system-ui,sans-serif; }
+${scope} .va-live-strip bdi { font: .92rem/1.4 ui-monospace,monospace; overflow-wrap: anywhere; }
+${scope} .va-live-sr { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; }
+`;
+
+function example(level, caption, prompt, passage, mode) {
+  return specimen(id, level, { caption, prompt, claims: { passage }, passage, fields: { passage: 'passage', mode }, keep: { claims: ['passage'] } });
+}
+export const examples = [
+  example('introductory', 'Where a reader sees word boundaries', 'In an English lesson, compare contractions, words and punctuation. Change an apostrophe or a space and watch where the pieces split.', 'Wait, don’t run!', 'words'),
+  example('advanced', 'Character boundaries are not byte boundaries', 'In a text-encoding lab, compare the decomposed accent in café with the precomposed accent in café. Try a multi-character emoji sequence next.', 'cafe\u0301 / café · 3.5 · 👩🏽‍🎨', 'characters'),
+];

@@ -22,6 +22,9 @@ export const spatialStyles = id => `
   position: absolute; font-size: .72rem; line-height: 1.1rem; min-inline-size: 1rem;
   text-align: center; white-space: nowrap; color: var(--va-ink); background: var(--va-paper-2);
 }
+[data-va-kind="${id}"] .sp-overlay-leader {
+  position: absolute; border-block-start: 1px solid var(--va-ink-3); transform-origin: left top;
+}
 [data-va-kind="${id}"] .sp-key-label { border: 1px solid var(--va-rule); border-radius: 1em; }
 [data-va-kind="${id}"] .sp-highlight { outline: 2px solid var(--va-hue-ink); font-weight: 750; }
 [data-va-kind="${id}"] .sp-axis-label { font-weight: 750; }
@@ -31,6 +34,10 @@ export const spatialStyles = id => `
 [data-va-kind="${id}"] .sp-key-text { font-size: 12px; font-weight: 700; fill: var(--va-ink); }
 [data-va-kind="${id}"] :is(.sp-axis, .sp-route, .sp-contour, .sp-leader, .sp-badge) { vector-effect: non-scaling-stroke; }
 [data-va-kind="${id}"] .sp-key { flex: 1 1 8.5rem; min-inline-size: 0; }
+[data-va-kind="${id}"] [data-sp-dense] .sp-canvas-column { flex-basis: 21rem; }
+[data-va-kind="${id}"] [data-sp-dense] .sp-key { flex-basis: 16rem; }
+[data-va-kind="${id}"] [data-sp-dense] .sp-index li { flex-basis: 7.5rem; }
+[data-va-kind="${id}"] [data-sp-dense] .sp-index :is(button,.sp-passive) { gap: .2rem; }
 [data-va-kind="${id}"] .sp-kicker {
   color: var(--va-ink-3); font-size: .72rem; font-weight: 750; text-transform: uppercase; letter-spacing: .08em;
   margin: 0 0 .35rem;

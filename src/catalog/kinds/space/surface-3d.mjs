@@ -8,6 +8,7 @@ import { spatialStyles } from '../../lib/spatial/styles.mjs';
 export { mount } from '../../lib/spatial/mount.mjs';
 
 export const id = 'surface-3d';
+export const styles = spatialStyles(id);
 // The host supplies the literal expression and two numeric intervals as
 // checked claims. The writer chooses sampling density, not inputs or values.
 export const schema = object({ formula: identifier, xDomain: identifier, yDomain: identifier,
@@ -54,7 +55,8 @@ export function compile(fields,ctx) {
   const hole = finite.length < count*count;
   const alt = [paragraph(`z = ${formula}. x: ${labels[0]}, [${xDomain.join(', ')}]. y: ${labels[1]}, [${yDomain.join(', ')}]. z: ${labels[2]}.`),
     paragraph(`Sampled minimum ${exact(low)}; sampled maximum ${exact(high)}. ${levels.length ? `Contour floor levels: ${levels.map(exact).join(', ')}.` : 'No contour levels.'} Values are sampled; lines and facets interpolate between samples.${hole ? ' Undefined samples are marked “Undefined”; cells touching them are left open.' : ''}`),
-    table(['y ↓ / x →',...grid.xs.map(exact)],grid.ys.map((y,j) => [exact(y),...grid.values[j].map(v => v === null ? 'Undefined' : exact(v))]))];
+    paragraph(`In each row, heights are listed at these x positions, in order: ${grid.xs.map(exact).join(', ')}.`),
+    table(['y','Sampled heights, in x order'],grid.ys.map((y,j) => [exact(y),grid.values[j].map(v => v === null ? 'Undefined' : exact(v)).join(', ')]))];
   return {spec:{formula,labels,grid,axes,levels,low,high,flat},alt,diagnostics:hole ? [{code:'surface-gap',path:'/fields/formula',severity:'info',message:'Some samples are undefined; the mesh leaves holes around them.',repair:'Use a narrower checked domain if a continuous patch is required.'}] : []};
 }
 

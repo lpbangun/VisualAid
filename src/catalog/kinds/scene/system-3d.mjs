@@ -21,7 +21,7 @@ export const examples = [
     caption:'What stays live when a branch breaker trips?',
     prompt:'Secondary-school physics. Use a simplified distribution board to compare normal operation, one branch tripped, and main switch off. Trace the state of each supply path. Show logical connections, not wiring instructions.',
     parts:[
-      ['board','Backplate','A backplate supports the devices in the simplified board.',box([0,0,-.25],[6.6,4.4,.24])],
+      ['board','Backplate','A backplate supports the devices in the simplified board.',box([0,0,-.38],[6.6,4.4,.24])],
       ['feed','Incoming supply','The incoming supply can still be live even when the main switch is off.',cylinder([-.7,1.54,.1],.22,.42)],
       ['main','Main switch','The main switch interrupts the supply to both branch breakers.',box([-.7,.51,.03],[1.38,.86,.57])],
       ['light','Lighting breaker','The lighting breaker can trip without interrupting the socket branch.',box([-1.82,-1.09,.03],[1.14,.81,.57])],
@@ -42,7 +42,7 @@ export const examples = [
     caption:'Follow the flow in a hydraulic relief loop',
     prompt:'University fluid-power lab. Compare delivery, pressure relief and pump stopped. Show where flow returns to the reservoir and distinguish the bypass from the actuator return.',
     parts:[
-      ['base','Test bench','The bench carries the closed-loop teaching rig.',box([0,0,-.4],[7.8,5.4,.25])],
+      ['base','Test bench','The bench carries the closed-loop teaching rig.',box([0,0,-.41],[7.8,5.4,.25])],
       ['tank','Reservoir','The reservoir feeds the pump and collects return fluid.',box([-2.4,.62,.12],[1.48,2.7,.78])],
       ['pump','Pump','The pump draws fluid from the reservoir into the pressure line.',cylinder([-.88,1.53,.12],.43,.78)],
       ['junction','Manifold','The pressure line branches at the manifold.',box([.67,1.46,.09],[.76,.66,.74])],

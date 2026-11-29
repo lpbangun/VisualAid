@@ -30,7 +30,7 @@ export const examples = [
     caption:'Stack and support of a laser-cutting gantry',
     prompt:'University manufacturing lab. Model the three nested motions of the teaching gantry. Distinguish the fixed bed and rails from the bridge, carriage and vertical head. Use schematic dimensions, not machine settings.',
     parts:[
-      ['bed','Work bed','The stock rests on a fixed work bed below the gantry.',box([0,0,-.62],[6.4,4.8,.38])],
+      ['bed','Work bed','The stock rests on a fixed work bed below the gantry.',box([0,0,-.631],[6.4,4.8,.38])],
       ['far-rail','Rear rail','The rear rail guides one end of the bridge.',box([0,2.13,-.27],[6.25,.28,.34])],
       ['near-rail','Front rail','The front rail guides the other end of the bridge.',box([0,-2.13,-.27],[6.25,.28,.34])],
       ['rear-leg','Rear saddle','The rear saddle rides its rail and holds the far end of the beam.',extrusion([-1.25,2.13,.49],[[-.64,-.33],[.64,-.33],[.64,.33],[-.24,.33],[-.24,.48],[-.64,.48]],1.15)],

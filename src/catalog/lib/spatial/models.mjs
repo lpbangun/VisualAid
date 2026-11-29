@@ -75,12 +75,14 @@ export function compileObject({ parts, connections = [], states = [] }, ctx) {
 
 export function renderObject(spec,ctx) {
   const scene = makeScene(-1.03,spec.states.length ? .9 : .64);
-  spec.solids.forEach((part,i) => {
-    const { faces, anchor } = solid(part);
-    scene.faces.push(...faces.map(f => ({ ...f, group: i })));
-    scene.labels.push({p:anchor,text:String(i+1),kind:'key',index:i});
+  const meshes = spec.solids.map(solid);
+  const z = meshes.map(({faces}) => faces.flatMap(f => f.vertices.map(v => v[2])));
+  meshes.forEach(({faces,anchorCenter},i) => {
+    const backing = meshes.length > 1 && z.every((a,j) => j === i || Math.min(...a) >= Math.max(...z[i])-1e-7);
+    scene.faces.push(...faces.map(f => ({ ...f, group: i, backing })));
+    scene.labels.push({p:anchorCenter,text:String(i+1),kind:'key',index:i});
   });
-  spec.links.forEach(({route},i) => route?.slice(1).forEach((p,j) => scene.lines.push({vertices:[route[j],p],type:'route',index:i})));
+  if (spec.states.length) spec.links.forEach(({route},i) => route?.slice(1).forEach((p,j) => scene.lines.push({vertices:[route[j],p],type:'route',index:i})));
   return spatialFigure(scene,ctx,{ title: spec.states.length ? 'Fixed-angle system in its initial state' : 'Fixed-angle view of the assembled model', key:spec.key, state:spec.states, isolate:true });
 }
 

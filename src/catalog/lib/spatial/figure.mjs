@@ -40,7 +40,7 @@ export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], ac
   const project = p => rotated(p).map((v,i) => fmt((v - (i === 0 ? (l+h)/2 : (t+b)/2))*zoom + (i === 0 ? WIDTH/2 : HEIGHT/2)));
   const path = (v, close = false) => `M${v.map(p => project(p).join(',')).join('L')}${close ? 'Z' : ''}`;
   const depth = v => v.reduce((sum,p) => sum + dot(p,eye),0)/v.length;
-  const drawing = [], grid = [], axes = [];
+  const drawing = [], backing = [], grid = [], axes = [];
   for (const { vertices: v, type, index } of scene.lines) {
     const active = live.has(index);
     const [paint,w] = linePaint(type,active);
@@ -54,8 +54,11 @@ export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], ac
     const h = daylight(f.vertices), d = path(f.vertices,true), surface = f.group === -1;
     const paint = surface ? 'family-mark' : 'family-tint';
     const shade = surface ? .16 + .59*f.level + .19*(1-h) : .22*(1-h) + (marks.has(f.group) ? .33 : .03);
+    // Stroke each surface facet with its own base paint to close subpixel
+    // rasterization gaps. Only the shading differs between facet fills.
+    const edge = surface ? ` stroke="${cssPaint(paint)}" stroke-width=".65"` : '';
     const stroke = !surface && f.seam ? ` stroke="var(--va-hue-ink)" stroke-width="${marks.has(f.group) ? 1.6 : .85}"` : '';
-    drawing.push([depth(f.vertices), `<path class="sp-face${surface ? ' sp-surface' : ''}" d="${d}" fill="${cssPaint(paint)}"/><path class="sp-shade" d="${d}" fill="var(--va-hue-ink)" fill-opacity="${fmt(shade)}"${stroke}/>`]);
+    (f.backing ? backing : drawing).push([depth(f.vertices), `<path class="sp-face${surface ? ' sp-surface' : ''}" d="${d}" fill="${cssPaint(paint)}"${edge}/><path class="sp-shade" d="${d}" fill="var(--va-hue-ink)" fill-opacity="${fmt(shade)}"${stroke}/>`]);
   }
   for (const pt of scene.points) {
     const [x,y] = project(pt.p);
@@ -65,14 +68,14 @@ export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], ac
     const [x,y] = project(label.p);
     return { ...label, x,y, width: label.kind === 'key' ? 18 : Math.max(12,label.text.length*7.5), height: 16 };
   });
-  const { placed } = directLabels(labels, {width: WIDTH,height: HEIGHT,gap: 5,
-    obstacles: scene.points.map(pt => { const [x,y] = project(pt.p); return {x:x-5,y:y-5,width:10,height:10}; }) });
-  const callouts = placed.map(({ x,y,anchor,width,height,text,kind }) => {
+  const { placed } = directLabels(labels, {width: WIDTH,height: HEIGHT,gap: 8});
+  const callouts = placed.map(({ x,y,anchor,width,height,text,kind,index }) => {
     if (kind !== 'key') return `<text class="sp-axis-text sp-${kind}-label" x="${fmt(x+width/2)}" y="${fmt(y+12)}" text-anchor="middle">${escape(text)}</text>`;
     const cx = x+width/2, cy = y+height/2;
-    return `<path class="sp-leader" d="M${anchor.join(',')}L${fmt(cx)},${fmt(cy)}" fill="none" stroke="var(--va-ink-3)" stroke-width="1"/><circle class="sp-badge" cx="${fmt(cx)}" cy="${fmt(cy)}" r="9" fill="var(--va-paper)" stroke="var(--va-ink-3)" stroke-width="1"/><text class="sp-key-text" x="${fmt(cx)}" y="${fmt(cy+4.2)}" text-anchor="middle">${escape(text)}</text>`;
+    return `<path class="sp-leader" d="M${anchor.join(',')}L${fmt(cx)},${fmt(cy)}" fill="none" stroke="var(--va-ink-3)" stroke-width="1"/><circle class="sp-badge" cx="${fmt(cx)}" cy="${fmt(cy)}" r="9" fill="var(--va-paper)" stroke="var(--va-ink-3)" stroke-width="${marks.has(index) ? 2.5 : 1}"/><text class="sp-key-text" x="${fmt(cx)}" y="${fmt(cy+4.2)}" text-anchor="middle">${escape(text)}</text>`;
   });
-  const svg = `<svg class="sp-static" aria-hidden="true" focusable="false" viewBox="0 0 ${WIDTH} ${HEIGHT}"><title>${escape(title)}</title>${grid.join('')}${drawing.sort(([a],[b]) => a-b).map(([,m]) => m).join('')}${axes.join('')}${callouts.join('')}</svg>`;
+  const sortPaint = entries => entries.sort(([a],[b]) => a-b).map(([,m]) => m).join('');
+  const svg = `<svg class="sp-static" aria-hidden="true" focusable="false" viewBox="0 0 ${WIDTH} ${HEIGHT}"><title>${escape(title)}</title>${grid.join('')}${sortPaint(backing)}${sortPaint(drawing)}${axes.join('')}${callouts.join('')}</svg>`;
   // Trusted drawing buffers, not proposals. Kept inert so mounts serialized by
   // the atlas need no imports and don't need a JSON-schema exception for meshes.
   const batches = [];
@@ -91,7 +94,16 @@ export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], ac
   }
   for (const { vertices: v, type, index } of scene.lines) {
     if (type === 'route') {
-      put('line',v.flat(), { route: index, active: true, paint:'family-ink' });
+      // Cross two thin ribbons so a live route has width even when the
+      // driver only supports one-pixel GL lines, and from most orbit angles.
+      const [a,b] = v, d = sub(b,a), width = radius/175;
+      const flat = Math.hypot(d[0],d[1]);
+      const sides = [flat ? [-d[1]*width/flat,d[0]*width/flat,0] : [0,width,0],
+        flat ? [0,0,width] : [width,0,0]];
+      for (const offset of sides) {
+        const pos = (p,sign) => p.map((n,i) => n+sign*offset[i]);
+        put('strip',[pos(a,-1),pos(a,1),pos(b,1),pos(a,-1),pos(b,1),pos(b,-1)].flat(), { route:index,active:true,paint:'family-ink' });
+      }
       for (const seg of dash(v,radius/44)) put('line',seg.flat(), { route: index, active: false, paint:'ink-3' });
     } else put('line',v.flat(), { paint: linePaint(type)[0] });
   }
@@ -103,7 +115,7 @@ export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], ac
     return `<li><span class="sp-passive" title="${escape(detail)}">${badge}<bdi>${escape(label)}</bdi></span><button type="button" data-sp-part="${i}" aria-pressed="false" hidden>${badge}<bdi>${escape(label)}</bdi></button></li>`;
   }).join('')}</ol><p class="sp-detail" data-sp-detail hidden aria-live="polite"></p></div>` : '';
   const stateMarkup = state.length ? `<div class="sp-states"><p class="sp-kicker">Operating state</p><p class="sp-passive"><strong>${escape(first.label)}</strong> · ${escape(first.note)}</p><div class="sp-state-buttons" hidden role="group" aria-label="Operating state">${state.map(({label},i) => `<button type="button" data-sp-state="${i}" aria-pressed="${i === 0}">${escape(label)}</button>`).join('')}</div><p data-sp-state-note aria-live="polite" hidden></p><p class="sp-route-key"><span>━ Live</span><span>┄ Inactive</span></p></div>` : '';
-  return `<div class="spatial"${isolate ? ' data-sp-isolate' : ''}>${stateMarkup}<div class="sp-layout"><div class="sp-canvas-column">${accessory}<div class="sp-stage">${svg}</div><div class="sp-controls" hidden><button type="button" data-sp-reset>Reset view</button><span>Drag or use arrow keys to orbit. Scroll, pinch, or use + / − to zoom.</span></div></div>${keyMarkup}</div>${legend}<template data-sp-buffers>${escape(JSON.stringify(payload))}</template></div>`;
+  return `<div class="spatial"${isolate ? ' data-sp-isolate' : ''}${key.length > 12 ? ' data-sp-dense' : ''}>${stateMarkup}<div class="sp-layout"><div class="sp-canvas-column">${accessory}<div class="sp-stage">${svg}</div><div class="sp-controls" hidden><button type="button" data-sp-reset>Reset view</button><span>Drag or use arrow keys to orbit. Scroll, pinch, or use + / − to zoom.</span></div></div>${keyMarkup}</div>${legend}<template data-sp-buffers>${escape(JSON.stringify(payload))}</template></div>`;
 }
 
 export const axisKey = labels => `<p class="sp-axes-key">${labels.map((label,i) => `<span><b>${'xyz'[i]}</b> ${escape(label)}</span>`).join('')}</p>`;

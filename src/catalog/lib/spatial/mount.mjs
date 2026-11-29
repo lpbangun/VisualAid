@@ -34,7 +34,7 @@ export function mount(root, spec) {
     }
     live = value;
     liveElements.forEach(el => { el.hidden = !value; });
-    [svg,...passive].forEach(el => { el.hidden = value; });
+    [svg,...passive].forEach(el => el.toggleAttribute('hidden',value));
     if (value) refreshDetail();
   }
   function on(el, event, fn, options) {
@@ -128,8 +128,13 @@ export function mount(root, spec) {
     const el = doc.createElement('span');
     el.className = `sp-overlay sp-${label.kind}-label`;
     el.textContent = label.text;
+    let leader;
+    if (label.kind === 'key') {
+      leader = doc.createElement('span'); leader.className = 'sp-overlay-leader';
+      labels.append(leader);
+    }
     labels.append(el);
-    return el;
+    return {el,leader};
   });
   const orthogonal = (a,b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
   function draw() {
@@ -174,7 +179,7 @@ export function mount(root, spec) {
       gl.uniform1f(u.pointSize,(mode === 3 && item.index === hover ? 1.55 : 1)*data.pointSize*pixelRatio);
       gl.uniform1f(u.accent,highlighted ? .30 : 0);
       gl.uniform3fv(u.base,paints[item.paint ?? (item.surface ? 'family-mark' : 'family-tint')]);
-      gl.drawArrays(mesh ? gl.TRIANGLES : mode === 3 ? gl.POINTS : gl.LINES,0,item.count);
+      gl.drawArrays(mesh || item.kind === 'strip' ? gl.TRIANGLES : mode === 3 ? gl.POINTS : gl.LINES,0,item.count);
     }
     function project(pos) {
       const v = pos.map((n,i) => n-data.center[i]);
@@ -186,8 +191,9 @@ export function mount(root, spec) {
     const score = l => l.kind === 'axis' || (l.index !== undefined && l.index === hover) ? 0 : 1;
     priority.sort((a,b) => score(a)-score(b));
     for (const {p,text,kind,index,i} of priority) {
-      const el = vb[i], point = project(p);
+      const {el,leader} = vb[i], point = project(p);
       el.hidden = true;
+      if (leader) leader.hidden = true;
       if (!point || (isolate && selected >= 0 && index !== selected)) continue;
       const [x,y] = point, tw = Math.max(16,text.length*7.5), th = 18;
       const slots = kind === 'key' ? [[7,-th-4],[-tw-7,-th-4],[8,5],[-tw-8,5]] : [[-tw/2,2],[5,-th/2],[-tw-5,-th/2],[-tw/2,-th-3]];
@@ -197,6 +203,13 @@ export function mount(root, spec) {
       used.push([...slot,tw,th]);
       el.classList.toggle('sp-highlight', !!current?.highlight.includes(index) || (index !== undefined && index === hover));
       el.style.left = `${slot[0]}px`; el.style.top = `${slot[1]}px`; el.hidden = false;
+      if (leader) {
+        const dx = slot[0]+tw/2-x, dy = slot[1]+th/2-y;
+        leader.style.left = `${x}px`; leader.style.top = `${y}px`;
+        leader.style.width = `${Math.hypot(dx,dy)}px`;
+        leader.style.transform = `rotate(${Math.atan2(dy,dx)}rad)`;
+        leader.hidden = false;
+      }
     }
   }
   function refreshDetail() {

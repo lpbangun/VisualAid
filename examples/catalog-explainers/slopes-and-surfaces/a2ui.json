@@ -1,0 +1,581 @@
+{
+  "batch": {
+    "messages": [
+      {
+        "version": "1.0",
+        "createSurface": {
+          "surfaceId": "slopes-and-surfaces",
+          "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/guided/v1"
+        }
+      },
+      {
+        "version": "1.0",
+        "updateComponents": {
+          "surfaceId": "slopes-and-surfaces",
+          "components": [
+            {
+              "id": "root",
+              "component": "VaGuidedExplainer",
+              "revision": "8efe629b3f645531fdb3ac2d481a1b112b847d873bf9a1eac79e84537e2de5f1",
+              "spec": {
+                "caption": "Slopes and surfaces",
+                "data": {
+                  "id": "slopes-and-surfaces",
+                  "title": "Slopes and surfaces",
+                  "objective": "Find out what changes when “how steep?” becomes “how steep, and in which direction?”",
+                  "steps": [
+                    {
+                      "id": "route",
+                      "title": "Start with a hill",
+                      "prompt": "Follow the arrows. What extra instruction would you give someone standing on a bowl instead of a line?",
+                      "prose": [
+                        {
+                          "text": "If you walk across a bowl, “steep” depends on where you stand and which way you face. We’ll start with a slice through the bowl. Then we’ll find the steepest way up and turn around.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "phase-2",
+                          "term": "steepest way up",
+                          "row": 0,
+                          "start": 149
+                        }
+                      ],
+                      "kind": "flow",
+                      "alt": [
+                        {
+                          "type": "list",
+                          "items": [
+                            "Read a slope — Move along a line: left or right. Give the point a second direction to move.",
+                            "Find a gradient — Find the steepest way uphill. Turn around to take a downhill step.",
+                            "Trace a descent — Step, check your height, and repeat."
+                          ],
+                          "ordered": true
+                        }
+                      ],
+                      "caption": "Same question, more directions",
+                      "revision": "9d5bd17b86e621756c1c00912284c87614de60ecfa568bd4226bd863bac2bd1e",
+                      "parts": [
+                        "phase-1",
+                        "phase-2",
+                        "phase-3"
+                      ]
+                    },
+                    {
+                      "id": "local",
+                      "title": "Read a local slope",
+                      "prompt": "Drag the marked point or use Point x. Find the one place where the ruler lies flat.",
+                      "prose": [
+                        {
+                          "text": "Imagine a ruler resting against the curve at one point. The tangent line is the direction the ruler would point. Move it left or right: uphill gives a positive slope, downhill gives a negative one.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "tangent",
+                          "term": "tangent line",
+                          "row": 0,
+                          "start": 60
+                        }
+                      ],
+                      "stage": "tangent"
+                    },
+                    {
+                      "id": "limit",
+                      "title": "Bring two points together",
+                      "prompt": "Close the gap a few ticks at a time. What happens to the rise? What happens to the slope?",
+                      "prose": [
+                        {
+                          "text": "The secant line joins two points. Its slope is rise divided by run. Move the second dot toward the first: the line settles into the tangent direction, even though the gap goes to zero.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "secant",
+                          "term": "secant line",
+                          "row": 0,
+                          "start": 4
+                        }
+                      ],
+                      "stage": "secant"
+                    },
+                    {
+                      "id": "bowl",
+                      "title": "Give slope a direction",
+                      "prompt": "Move x or y toward zero. Orbit the bowl to see which part of the arrow changes with the viewpoint.",
+                      "prose": [
+                        {
+                          "text": "Now put a point on the bowl. The uphill arrow points where the surface rises fastest. The dashed arrow shows the same direction on the floor, as if you were looking down.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "gradient",
+                          "term": "uphill arrow",
+                          "row": 0,
+                          "start": 33
+                        }
+                      ],
+                      "stage": "surface"
+                    },
+                    {
+                      "id": "map",
+                      "title": "Read the bowl from above",
+                      "prompt": "Move the point from near the middle to an outer ring. Watch the height change.",
+                      "prose": [
+                        {
+                          "text": "Every ring is a place where the bowl has one height. The point can move along a ring without rising at all. To climb fastest, follow the arrow across it.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "contours",
+                          "term": "Every ring",
+                          "row": 0,
+                          "start": 0
+                        }
+                      ],
+                      "stage": "contours"
+                    },
+                    {
+                      "id": "descent",
+                      "title": "Take a downhill step",
+                      "prompt": "Try four short steps. Reset and try four with a rate near 0.9. Which route crosses the valley?",
+                      "prose": [
+                        {
+                          "text": "To go downhill, turn the uphill arrow around and take a step. The learning rate sets how far you go. A long step can take you across the bottom, so the next step may point back the other way.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "path",
+                          "term": "learning rate",
+                          "row": 0,
+                          "start": 66
+                        }
+                      ],
+                      "stage": "descent"
+                    },
+                    {
+                      "id": "sync",
+                      "title": "Follow one path in two views",
+                      "prompt": "Take a step here, then orbit the bowl. Which parts of the path changed, and which stayed put?",
+                      "prose": [
+                        {
+                          "text": "The red path is the same walk in both views. Looking down shows where each step goes. Looking from the side shows how far the point has fallen.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "path",
+                          "term": "red path",
+                          "row": 0,
+                          "start": 4
+                        }
+                      ],
+                      "stage": "twin-descent"
+                    }
+                  ],
+                  "models": {
+                    "calculus": {
+                      "a": 0.5,
+                      "b": 1,
+                      "x": 1.6,
+                      "y": 1.35,
+                      "offset": 0.7,
+                      "rate": 0.25
+                    }
+                  },
+                  "parameters": [
+                    "x",
+                    "offset",
+                    "y",
+                    "orbit",
+                    "rate",
+                    "walk"
+                  ],
+                  "defaults": {
+                    "x": 1.6,
+                    "y": 1.35,
+                    "offset": 0.7,
+                    "rate": 0.25,
+                    "orbit": 34,
+                    "walk": []
+                  },
+                  "refs": [
+                    {
+                      "id": "lesson",
+                      "label": "VisualAid original lesson notes",
+                      "locator": "Slopes and surfaces · lesson passage",
+                      "revision": "2.0"
+                    },
+                    {
+                      "id": "model",
+                      "label": "VisualAid toy-model specification",
+                      "locator": "Model records in this brief and fixed stage equations",
+                      "revision": "2.0"
+                    }
+                  ],
+                  "visual": true,
+                  "interactive": true,
+                  "motion": true
+                },
+                "assets": [],
+                "capabilities": [
+                  "render.interact"
+                ]
+              },
+              "alt": [
+                {
+                  "type": "paragraph",
+                  "text": "Start with a hill"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "If you walk across a bowl, “steep” depends on where you stand and which way you face. We’ll start with a slice through the bowl. Then we’ll find the steepest way up and turn around."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Read a slope — Move along a line: left or right. Give the point a second direction to move.",
+                    "Find a gradient — Find the steepest way uphill. Turn around to take a downhill step.",
+                    "Trace a descent — Step, check your height, and repeat."
+                  ],
+                  "ordered": true
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Follow the arrows. What extra instruction would you give someone standing on a bowl instead of a line?"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Read a local slope"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Imagine a ruler resting against the curve at one point. The tangent line is the direction the ruler would point. Move it left or right: uphill gives a positive slope, downhill gives a negative one."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Upward parabola f(x) = 0.5x² on −3 ≤ x ≤ 3. The tangent goes through (1.6, 1.28) with slope 2 × 0.5 × 1.6 = 1.6. A run of 0.75 has rise 1.2."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "x",
+                    "f(x)"
+                  ],
+                  "rows": [
+                    [
+                      "-3",
+                      "4.5"
+                    ],
+                    [
+                      "-2",
+                      "2"
+                    ],
+                    [
+                      "-1",
+                      "0.5"
+                    ],
+                    [
+                      "0",
+                      "0"
+                    ],
+                    [
+                      "1",
+                      "0.5"
+                    ],
+                    [
+                      "2",
+                      "2"
+                    ],
+                    [
+                      "3",
+                      "4.5"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Drag the marked point or use Point x. Find the one place where the ruler lies flat."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Bring two points together"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The secant line joins two points. Its slope is rise divided by run. Move the second dot toward the first: the line settles into the tangent direction, even though the gap goes to zero."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Upward parabola f(x) = 0.5x² on −3 ≤ x ≤ 3. Secant joins (1.6, 1.28) to (2.3, 2.645); horizontal run 0.7, vertical rise 1.365 and slope 1.95."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "x",
+                    "f(x)"
+                  ],
+                  "rows": [
+                    [
+                      "-3",
+                      "4.5"
+                    ],
+                    [
+                      "-2",
+                      "2"
+                    ],
+                    [
+                      "-1",
+                      "0.5"
+                    ],
+                    [
+                      "0",
+                      "0"
+                    ],
+                    [
+                      "1",
+                      "0.5"
+                    ],
+                    [
+                      "2",
+                      "2"
+                    ],
+                    [
+                      "3",
+                      "4.5"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Close the gap a few ticks at a time. What happens to the rise? What happens to the slope?"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Give slope a direction"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Now put a point on the bowl. The uphill arrow points where the surface rises fastest. The dashed arrow shows the same direction on the floor, as if you were looking down."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Bowl z = 0.5x² + 1y², minimum (0, 0, 0). At (1.6, 1.35), height is 3.1025, gradient is (1.6, 2.7) and its magnitude is 3.13847. The solid arrow points uphill along the tangent plane; the dashed arrow is its projection onto the floor. Drawn length is capped. Camera yaw 34°."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Move x or y toward zero. Orbit the bowl to see which part of the arrow changes with the viewpoint."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Read the bowl from above"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Every ring is a place where the bowl has one height. The point can move along a ring without rising at all. To climb fastest, follow the arrow across it."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Elliptical contours of z = 0.5x² + 1y² at heights 0.25, 1, 2, 4. Current position (1.6, 1.35); height 3.1025; gradient (1.6, 2.7)."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Move the point from near the middle to an outer ring. Watch the height change."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Take a downhill step"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "To go downhill, turn the uphill arrow around and take a step. The learning rate sets how far you go. A long step can take you across the bottom, so the next step may point back the other way."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Elliptical contours of z = 0.5x² + 1y² at heights 0.25, 1, 2, 4. Current position (1.6, 1.35); height 3.1025; gradient (1.6, 2.7). Learning rate 0.25."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Step",
+                    "x",
+                    "y",
+                    "Height"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "1.6",
+                      "1.35",
+                      "3.1025"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Try four short steps. Reset and try four with a rate near 0.9. Which route crosses the valley?"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Follow one path in two views"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The red path is the same walk in both views. Looking down shows where each step goes. Looking from the side shows how far the point has fallen."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Elliptical contours of z = 0.5x² + 1y² at heights 0.25, 1, 2, 4. Current position (1.6, 1.35); height 3.1025; gradient (1.6, 2.7). Learning rate 0.25."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Step",
+                    "x",
+                    "y",
+                    "Height"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "1.6",
+                      "1.35",
+                      "3.1025"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Both views share the same step numbers and coordinates. The surface draws each path segment at the bowl height. View angle 34 degrees."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Take a step here, then orbit the bowl. Which parts of the path changed, and which stayed put?"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "deletion": {
+      "version": "1.0",
+      "deleteSurface": {
+        "surfaceId": "slopes-and-surfaces"
+      }
+    }
+  },
+  "seal": "31d2c873b8bb01c4d84dbc1fa48e355305532a71da8087d3ef4d09fc494c5b44",
+  "slots": {
+    "route": {
+      "seal": "b831c3baf3c74ec04ac175d160183eca973c75e62f3a096356f0d322f5219238",
+      "batch": {
+        "messages": [
+          {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "route",
+              "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+            }
+          },
+          {
+            "version": "1.0",
+            "updateComponents": {
+              "surfaceId": "route",
+              "components": [
+                {
+                  "id": "root",
+                  "component": "VaFlow",
+                  "revision": "9d5bd17b86e621756c1c00912284c87614de60ecfa568bd4226bd863bac2bd1e",
+                  "spec": {
+                    "caption": "Same question, more directions",
+                    "data": {
+                      "steps": [
+                        {
+                          "id": "phase-1",
+                          "label": "Read a slope",
+                          "description": "Move along a line: left or right."
+                        },
+                        {
+                          "id": "phase-2",
+                          "label": "Find a gradient",
+                          "description": "Find the steepest way uphill."
+                        },
+                        {
+                          "id": "phase-3",
+                          "label": "Trace a descent",
+                          "description": "Step, check your height, and repeat."
+                        }
+                      ],
+                      "edges": [
+                        "Give the point a second direction to move.",
+                        "Turn around to take a downhill step."
+                      ],
+                      "alt": [
+                        {
+                          "type": "list",
+                          "items": [
+                            "Read a slope — Move along a line: left or right. Give the point a second direction to move.",
+                            "Find a gradient — Find the steepest way uphill. Turn around to take a downhill step.",
+                            "Trace a descent — Step, check your height, and repeat."
+                          ],
+                          "ordered": true
+                        }
+                      ]
+                    },
+                    "assets": [],
+                    "capabilities": [
+                      "render.interact"
+                    ]
+                  },
+                  "alt": [
+                    {
+                      "type": "list",
+                      "items": [
+                        "Read a slope — Move along a line: left or right. Give the point a second direction to move.",
+                        "Find a gradient — Find the steepest way uphill. Turn around to take a downhill step.",
+                        "Trace a descent — Step, check your height, and repeat."
+                      ],
+                      "ordered": true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "deletion": {
+          "version": "1.0",
+          "deleteSurface": {
+            "surfaceId": "route"
+          }
+        }
+      },
+      "rasters": {}
+    }
+  }
+}

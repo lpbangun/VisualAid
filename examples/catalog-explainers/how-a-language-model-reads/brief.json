@@ -1,0 +1,458 @@
+{
+  "version": 2,
+  "id": "how-a-language-model-reads",
+  "title": "How a language model reads",
+  "objective": "Follow one sentence from its first piece of text to the next word the model draws.",
+  "task": {
+    "id": "how-a-language-model-reads",
+    "need": "process",
+    "prompt": "Follow one sentence from its first piece of text to the next word the model draws.",
+    "keep": {
+      "entities": [
+        "phase-1",
+        "phase-2",
+        "phase-3"
+      ],
+      "relationships": [
+        "edge-1",
+        "edge-2"
+      ],
+      "claims": [
+        "route-p1",
+        "pieces-p1",
+        "vectors-p1",
+        "context-p1",
+        "odds-p1",
+        "continue-p1",
+        "replay-p1"
+      ]
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "claims": [
+    {
+      "id": "model-lexicon",
+      "text": "[{\"w\":\"the\",\"x\":0,\"y\":-2},{\"w\":\"cat\",\"x\":2.4,\"y\":1.8},{\"w\":\"sat\",\"x\":0.5,\"y\":0.5},{\"w\":\"dog\",\"x\":2.1,\"y\":0.9},{\"w\":\"fox\",\"x\":2.5,\"y\":-0.2},{\"w\":\"oak\",\"x\":-2.6,\"y\":1.5},{\"w\":\"pine\",\"x\":-2.2,\"y\":0.55},{\"w\":\"leaf\",\"x\":-2.55,\"y\":-0.65},{\"w\":\"under\",\"x\":0,\"y\":1.75},{\"w\":\"runs\",\"x\":0.85,\"y\":-0.75}]",
+      "scope": "source-backed",
+      "sources": [
+        "model"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "model-lexiconextra",
+      "text": "[\"fern:-2.8:-1.8\",\"moss:-2.14:-2.45\",\"ivy:-1.5:-1.85\",\"rose:-1.45:-0.6\",\"maple:-2.13:2.52\",\"cedar:-1.48:1.73\",\"birch:-2.86:2.68\",\"sage:-2.92:0.38\",\"reed:-1.8:-1.17\",\"wolf:2.82:-1.13\",\"deer:1.78:2.64\",\"hare:2.87:2.75\",\"goat:1.46:1.64\",\"bear:2.89:0.68\",\"otter:1.66:-0.26\",\"owl:1.63:-1.39\",\"robin:2.24:-2.66\",\"lynx:2.86:-2.18\",\"a:-0.82:2.72\",\"near:0.9:2.45\",\"on:0.56:-2.77\",\"beside:-0.59:0.72\",\"slowly:-0.9:-0.42\",\"and:-0.65:-2.64\",\"walks:0.77:-1.7\",\"sleeps:0.09:-0.92\"]",
+      "scope": "source-backed",
+      "sources": [
+        "model"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "model-decoder",
+      "text": "{\"samples\":[\"the cat sat under the oak\",\"the dog runs\",\"the fox sat under the pine\"],\"heads\":[[1,0.2],[0.8,0.05],[-0.55,0.27],[1.5,0.02]],\"outputs\":[\"cat\",\"dog\",\"fox\",\"oak\",\"pine\",\"runs\"],\"bias\":[1.3,1.05,0.85,0.78,0.55,0.35],\"seed\":1206,\"temperature\":0.85,\"topK\":4}",
+      "scope": "source-backed",
+      "sources": [
+        "model"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-1-label",
+      "text": "Split the sentence",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-1-note",
+      "text": "Each piece gets a number.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "edge-1-label",
+      "text": "Use each number to find a word on the map.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-2-label",
+      "text": "Look back",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-2-note",
+      "text": "Attention links a word to earlier pieces.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "edge-2-label",
+      "text": "Use those links to weigh possible next words.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-3-label",
+      "text": "Draw one word",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-3-note",
+      "text": "Add it to the sentence, then start again.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-title",
+      "text": "What comes next?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-p1",
+      "text": "Say “the cat sat…” aloud. You probably have a few ideas for the next word. Our tiny model makes a guess too: it will split the sentence, look back, and draw one word from several possibilities.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-prompt",
+      "text": "Think of two ways the sentence could continue. Follow the same sentence through the three boxes.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-term1",
+      "text": "split the sentence",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-caption",
+      "text": "From a sentence to one new word",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "pieces-title",
+      "text": "Find the token boundaries",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "pieces-p1",
+      "text": "A model cuts the sentence into token pieces before numbering them. Look for “the” twice: both copies get the same number. Spaces have their own number here. A real tokenizer can also split a word into smaller parts.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "pieces-prompt",
+      "text": "Try “the dog ran!” Watch what happens to “ran” and the exclamation mark.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "pieces-term1",
+      "text": "token pieces",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "vectors-title",
+      "text": "Find a word’s neighbours",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "vectors-p1",
+      "text": "On this 36-word map, “cat” sits near other animals. A word is a dot with two coordinates, and shorter links mean closer neighbours. We arranged these groups by hand; real models learn more than two coordinates.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "vectors-prompt",
+      "text": "Find “fern”, then drag the ring toward the animals. Watch the three nearest words and their distances change.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "vectors-term1",
+      "text": "shorter links",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "context-title",
+      "text": "Aim attention at a token",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "context-p1",
+      "text": "Tap a word and watch the arcs bend back to earlier words. A thick arc means more attention. Words to the right get no arc: when predicting text, the model can’t look ahead. Each head is a different way of spreading the same amount of attention.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "context-prompt",
+      "text": "Pick the first word, then the last. Switch from Layer 1 / Head 1 to Layer 2 / Head 2. Which arcs get thicker?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "context-term1",
+      "text": "thick arc",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "odds-title",
+      "text": "Change the next-word odds",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "odds-p1",
+      "text": "The model scores possible next words. Raise the temperature and watch the longest bars lose some of their lead. Top-k draws a harder line: if you keep two, all but the two highest scores are out.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "odds-prompt",
+      "text": "Set top-k to 2. Can you bring the excluded choices back just by raising temperature?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "odds-term1",
+      "text": "longest bars",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "odds-term2",
+      "text": "Top-k",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "continue-title",
+      "text": "Draw one word at a time",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "continue-p1",
+      "text": "Press Draw and a word joins the sentence. The star marks the word that came out; the longest bar doesn’t always win. Now the model has a longer sentence, so it works out new odds for the next draw.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "continue-prompt",
+      "text": "Draw three words. Compare the bars and the star on each draw. Reset to see whether the same settings replay the same words.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "continue-term1",
+      "text": "longest bar",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "replay-title",
+      "text": "See where the draw landed",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "replay-p1",
+      "text": "Imagine placing all the odds end to end on a strip. A word with a bigger chance takes up a bigger slice. The model drops a pointer onto the strip and picks whichever slice it hits.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "replay-prompt",
+      "text": "Use Earlier draw and Later draw to compare your samples. Look for a pointer that missed the biggest slice.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "replay-term1",
+      "text": "bigger slice",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid original lesson notes",
+      "locator": "How a language model reads · lesson passage",
+      "revision": "2.0"
+    },
+    {
+      "id": "model",
+      "status": "checked",
+      "label": "VisualAid toy-model specification",
+      "locator": "Model records in this brief and fixed stage equations",
+      "revision": "2.0"
+    }
+  ],
+  "entities": [
+    {
+      "id": "phase-1",
+      "label": "phase-1-label",
+      "description": "phase-1-note"
+    },
+    {
+      "id": "phase-2",
+      "label": "phase-2-label",
+      "description": "phase-2-note"
+    },
+    {
+      "id": "phase-3",
+      "label": "phase-3-label",
+      "description": "phase-3-note"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "edge-1",
+      "kind": "flow",
+      "claim": "edge-1-label",
+      "from": "phase-1",
+      "to": "phase-2"
+    },
+    {
+      "id": "edge-2",
+      "kind": "flow",
+      "claim": "edge-2-label",
+      "from": "phase-2",
+      "to": "phase-3"
+    }
+  ]
+}

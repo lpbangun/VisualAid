@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "task": "slopes-and-surfaces",
+  "parameters": [
+    "x",
+    "offset",
+    "y",
+    "orbit",
+    "rate",
+    "walk"
+  ],
+  "models": {
+    "calculus": "model-calculus"
+  },
+  "steps": [
+    {
+      "id": "route",
+      "title": "route-title",
+      "prose": [
+        "route-p1"
+      ],
+      "prompt": "route-prompt",
+      "links": [
+        {
+          "claim": "route-term1",
+          "target": "phase-2"
+        }
+      ],
+      "kind": "flow",
+      "caption": "route-caption",
+      "fields": {
+        "sequence": [
+          "phase-1",
+          "phase-2",
+          "phase-3"
+        ],
+        "links": [
+          "edge-1",
+          "edge-2"
+        ]
+      }
+    },
+    {
+      "id": "local",
+      "title": "local-title",
+      "prose": [
+        "local-p1"
+      ],
+      "prompt": "local-prompt",
+      "links": [
+        {
+          "claim": "local-term1",
+          "target": "tangent"
+        }
+      ],
+      "stage": "tangent",
+      "parameters": [
+        "x"
+      ]
+    },
+    {
+      "id": "limit",
+      "title": "limit-title",
+      "prose": [
+        "limit-p1"
+      ],
+      "prompt": "limit-prompt",
+      "links": [
+        {
+          "claim": "limit-term1",
+          "target": "secant"
+        }
+      ],
+      "stage": "secant",
+      "parameters": [
+        "x",
+        "offset"
+      ]
+    },
+    {
+      "id": "bowl",
+      "title": "bowl-title",
+      "prose": [
+        "bowl-p1"
+      ],
+      "prompt": "bowl-prompt",
+      "links": [
+        {
+          "claim": "bowl-term1",
+          "target": "gradient"
+        }
+      ],
+      "stage": "surface",
+      "parameters": [
+        "x",
+        "y",
+        "orbit"
+      ]
+    },
+    {
+      "id": "map",
+      "title": "map-title",
+      "prose": [
+        "map-p1"
+      ],
+      "prompt": "map-prompt",
+      "links": [
+        {
+          "claim": "map-term1",
+          "target": "contours"
+        }
+      ],
+      "stage": "contours",
+      "parameters": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "descent",
+      "title": "descent-title",
+      "prose": [
+        "descent-p1"
+      ],
+      "prompt": "descent-prompt",
+      "links": [
+        {
+          "claim": "descent-term1",
+          "target": "path"
+        }
+      ],
+      "stage": "descent",
+      "parameters": [
+        "x",
+        "y",
+        "rate",
+        "walk"
+      ]
+    },
+    {
+      "id": "sync",
+      "title": "sync-title",
+      "prose": [
+        "sync-p1"
+      ],
+      "prompt": "sync-prompt",
+      "links": [
+        {
+          "claim": "sync-term1",
+          "target": "path"
+        }
+      ],
+      "stage": "twin-descent",
+      "parameters": [
+        "x",
+        "y",
+        "rate",
+        "walk",
+        "orbit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,431 @@
+{
+  "version": 2,
+  "id": "slopes-and-surfaces",
+  "title": "Slopes and surfaces",
+  "objective": "Find out what changes when “how steep?” becomes “how steep, and in which direction?”",
+  "task": {
+    "id": "slopes-and-surfaces",
+    "need": "process",
+    "prompt": "Find out what changes when “how steep?” becomes “how steep, and in which direction?”",
+    "keep": {
+      "entities": [
+        "phase-1",
+        "phase-2",
+        "phase-3"
+      ],
+      "relationships": [
+        "edge-1",
+        "edge-2"
+      ],
+      "claims": [
+        "route-p1",
+        "local-p1",
+        "limit-p1",
+        "bowl-p1",
+        "map-p1",
+        "descent-p1",
+        "sync-p1"
+      ]
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "claims": [
+    {
+      "id": "model-calculus",
+      "text": "{\"a\":0.5,\"b\":1,\"x\":1.6,\"y\":1.35,\"offset\":0.7,\"rate\":0.25}",
+      "scope": "source-backed",
+      "sources": [
+        "model"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-1-label",
+      "text": "Read a slope",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-1-note",
+      "text": "Move along a line: left or right.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "edge-1-label",
+      "text": "Give the point a second direction to move.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-2-label",
+      "text": "Find a gradient",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-2-note",
+      "text": "Find the steepest way uphill.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "edge-2-label",
+      "text": "Turn around to take a downhill step.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-3-label",
+      "text": "Trace a descent",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-3-note",
+      "text": "Step, check your height, and repeat.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-title",
+      "text": "Start with a hill",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-p1",
+      "text": "If you walk across a bowl, “steep” depends on where you stand and which way you face. We’ll start with a slice through the bowl. Then we’ll find the steepest way up and turn around.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-prompt",
+      "text": "Follow the arrows. What extra instruction would you give someone standing on a bowl instead of a line?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-term1",
+      "text": "steepest way up",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-caption",
+      "text": "Same question, more directions",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "local-title",
+      "text": "Read a local slope",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "local-p1",
+      "text": "Imagine a ruler resting against the curve at one point. The tangent line is the direction the ruler would point. Move it left or right: uphill gives a positive slope, downhill gives a negative one.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "local-prompt",
+      "text": "Drag the marked point or use Point x. Find the one place where the ruler lies flat.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "local-term1",
+      "text": "tangent line",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "limit-title",
+      "text": "Bring two points together",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "limit-p1",
+      "text": "The secant line joins two points. Its slope is rise divided by run. Move the second dot toward the first: the line settles into the tangent direction, even though the gap goes to zero.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "limit-prompt",
+      "text": "Close the gap a few ticks at a time. What happens to the rise? What happens to the slope?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "limit-term1",
+      "text": "secant line",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bowl-title",
+      "text": "Give slope a direction",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bowl-p1",
+      "text": "Now put a point on the bowl. The uphill arrow points where the surface rises fastest. The dashed arrow shows the same direction on the floor, as if you were looking down.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bowl-prompt",
+      "text": "Move x or y toward zero. Orbit the bowl to see which part of the arrow changes with the viewpoint.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bowl-term1",
+      "text": "uphill arrow",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "map-title",
+      "text": "Read the bowl from above",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "map-p1",
+      "text": "Every ring is a place where the bowl has one height. The point can move along a ring without rising at all. To climb fastest, follow the arrow across it.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "map-prompt",
+      "text": "Move the point from near the middle to an outer ring. Watch the height change.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "map-term1",
+      "text": "Every ring",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "descent-title",
+      "text": "Take a downhill step",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "descent-p1",
+      "text": "To go downhill, turn the uphill arrow around and take a step. The learning rate sets how far you go. A long step can take you across the bottom, so the next step may point back the other way.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "descent-prompt",
+      "text": "Try four short steps. Reset and try four with a rate near 0.9. Which route crosses the valley?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "descent-term1",
+      "text": "learning rate",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "sync-title",
+      "text": "Follow one path in two views",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "sync-p1",
+      "text": "The red path is the same walk in both views. Looking down shows where each step goes. Looking from the side shows how far the point has fallen.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "sync-prompt",
+      "text": "Take a step here, then orbit the bowl. Which parts of the path changed, and which stayed put?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "sync-term1",
+      "text": "red path",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid original lesson notes",
+      "locator": "Slopes and surfaces · lesson passage",
+      "revision": "2.0"
+    },
+    {
+      "id": "model",
+      "status": "checked",
+      "label": "VisualAid toy-model specification",
+      "locator": "Model records in this brief and fixed stage equations",
+      "revision": "2.0"
+    }
+  ],
+  "entities": [
+    {
+      "id": "phase-1",
+      "label": "phase-1-label",
+      "description": "phase-1-note"
+    },
+    {
+      "id": "phase-2",
+      "label": "phase-2-label",
+      "description": "phase-2-note"
+    },
+    {
+      "id": "phase-3",
+      "label": "phase-3-label",
+      "description": "phase-3-note"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "edge-1",
+      "kind": "flow",
+      "claim": "edge-1-label",
+      "from": "phase-1",
+      "to": "phase-2"
+    },
+    {
+      "id": "edge-2",
+      "kind": "flow",
+      "claim": "edge-2-label",
+      "from": "phase-2",
+      "to": "phase-3"
+    }
+  ]
+}

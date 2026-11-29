@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "task": "how-a-language-model-reads",
+  "parameters": [
+    "sentence",
+    "neighbor",
+    "probe",
+    "query",
+    "head",
+    "temperature",
+    "top-k",
+    "trail",
+    "replay"
+  ],
+  "models": {
+    "lexicon": "model-lexicon",
+    "lexiconExtra": "model-lexiconextra",
+    "decoder": "model-decoder"
+  },
+  "steps": [
+    {
+      "id": "route",
+      "title": "route-title",
+      "prose": [
+        "route-p1"
+      ],
+      "prompt": "route-prompt",
+      "links": [
+        {
+          "claim": "route-term1",
+          "target": "phase-1"
+        }
+      ],
+      "kind": "flow",
+      "caption": "route-caption",
+      "fields": {
+        "sequence": [
+          "phase-1",
+          "phase-2",
+          "phase-3"
+        ],
+        "links": [
+          "edge-1",
+          "edge-2"
+        ]
+      }
+    },
+    {
+      "id": "pieces",
+      "title": "pieces-title",
+      "prose": [
+        "pieces-p1"
+      ],
+      "prompt": "pieces-prompt",
+      "links": [
+        {
+          "claim": "pieces-term1",
+          "target": "pieces"
+        }
+      ],
+      "stage": "tokens",
+      "parameters": [
+        "sentence"
+      ]
+    },
+    {
+      "id": "vectors",
+      "title": "vectors-title",
+      "prose": [
+        "vectors-p1"
+      ],
+      "prompt": "vectors-prompt",
+      "links": [
+        {
+          "claim": "vectors-term1",
+          "target": "neighbors"
+        }
+      ],
+      "stage": "embedding",
+      "parameters": [
+        "sentence",
+        "neighbor",
+        "probe"
+      ]
+    },
+    {
+      "id": "context",
+      "title": "context-title",
+      "prose": [
+        "context-p1"
+      ],
+      "prompt": "context-prompt",
+      "links": [
+        {
+          "claim": "context-term1",
+          "target": "weights"
+        }
+      ],
+      "stage": "attention",
+      "parameters": [
+        "sentence",
+        "query",
+        "head"
+      ]
+    },
+    {
+      "id": "odds",
+      "title": "odds-title",
+      "prose": [
+        "odds-p1"
+      ],
+      "prompt": "odds-prompt",
+      "links": [
+        {
+          "claim": "odds-term1",
+          "target": "probability"
+        },
+        {
+          "claim": "odds-term2",
+          "target": "cutoff"
+        }
+      ],
+      "stage": "probabilities",
+      "parameters": [
+        "sentence",
+        "temperature",
+        "top-k"
+      ]
+    },
+    {
+      "id": "continue",
+      "title": "continue-title",
+      "prose": [
+        "continue-p1"
+      ],
+      "prompt": "continue-prompt",
+      "links": [
+        {
+          "claim": "continue-term1",
+          "target": "probability"
+        }
+      ],
+      "stage": "sampling",
+      "parameters": [
+        "sentence",
+        "temperature",
+        "top-k",
+        "trail"
+      ]
+    },
+    {
+      "id": "replay",
+      "title": "replay-title",
+      "prose": [
+        "replay-p1"
+      ],
+      "prompt": "replay-prompt",
+      "links": [
+        {
+          "claim": "replay-term1",
+          "target": "segment"
+        }
+      ],
+      "stage": "replay",
+      "parameters": [
+        "sentence",
+        "temperature",
+        "top-k",
+        "trail",
+        "replay"
+      ]
+    }
+  ]
+}

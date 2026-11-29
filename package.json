@@ -17,6 +17,7 @@
     "./explainer/v2/style.css": "./src/explainer/v2/style.css",
     "./explainer/v2/proposal.schema.json": "./src/explainer/v2/proposal.schema.json",
     "./catalog": "./src/catalog/index.mjs",
+    "./catalog/explainer": "./src/catalog/explainer/index.mjs",
     "./catalog/runtime": "./src/catalog/runtime.mjs",
     "./catalog/tokens.css": "./src/catalog/tokens.css",
     "./catalog/frame.css": "./src/catalog/frame.css",

@@ -15,7 +15,7 @@ The atlas was rebuilt and all 140 screenshots were recaptured. I opened individu
 | Area | Inherits the tighter XY layout, round observations, and lighter titles. Example density unchanged. |
 | Slope | No kind-specific change. Could use a richer comparison. |
 | Scatter | Inherits the tighter XY layout and lighter titles. Example density unchanged. |
-| Histogram | No second-pass change. Bar ends remain square. |
+| Histogram | Rounded tops, lighter count labels, and tighter axis layout. The advanced example already uses the maximum 16 observations of one v2 dataset. |
 | Dot strip | No second-pass change. |
 | Box | No second-pass change. |
 | Heatmap | Even tick spacing, automatic suppression of small-cell dots, explicit texture field and forced-colour texture, labelled ramp. Desktop retains dots when cells are large enough. |
@@ -27,11 +27,11 @@ The atlas was rebuilt and all 140 screenshots were recaptured. I opened individu
 | Coordinate plane | No second-pass change. |
 | Geometry figure | No second-pass change. |
 | Function plot | Precision-aware trace readout, segmented buttons, MathML, labelled intercept coordinates, and 16 source checkpoints. At narrow widths the formula list substitutes for direct series labels. |
-| Parametric curve | No second-pass change. The expression in the detail key is still plain text. |
+| Parametric curve | Typeset both component functions and shortened parameter values in the detail key. Example density unchanged. |
 | Vector diagram | No second-pass change. |
 | Vector field | No second-pass change. |
 | Embedding plot | No second-pass change. |
-| Contour map | No second-pass change. The expression in the detail key is still plain text. |
+| Contour map | Typeset the model equation above the plot. Contour geometry and example density unchanged. |
 | 3D surface | MathML, sequential height paint, labelled ramp and floor levels, and isolines on the mesh. Some floor labels can still approach axis ticks on mobile or when orbiting. |
 | 3D point cloud | No kind-specific change. |
 | Parameter probe | Inherits rounded, value-labelled nested bars. Example density unchanged. |

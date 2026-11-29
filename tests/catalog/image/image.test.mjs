@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { browserMountSource, catalog, compile, compileFallback, discover, registeredKinds, render } from '../../../src/catalog/index.mjs';
+import { browserMountSource, catalog, compile, compileFallback, registeredKinds, render } from '../../../src/catalog/index.mjs';
 import { createImageCatalogHost } from '../../../src/catalog/lib/image/host.mjs';
 import { png } from '../../../src/catalog/lib/image/example-rasters.mjs';
 import { exampleAdapters } from './example-adapters.mjs';
@@ -9,7 +9,6 @@ import { exampleAdapters } from './example-adapters.mjs';
 const capabilities = catalog.capabilities.map(c => c.id);
 const byKind = new Map(registeredKinds.map(m => [m.id, m]));
 const examples = id => byKind.get(id).examples;
-const built = id => discover().kinds.find(k => k.id === id).built;
 const successful = result => assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
 
 for (const { id, fallback } of catalog.kinds.filter(k => k.family === 'image')) {
@@ -33,7 +32,7 @@ for (const { id, fallback } of catalog.kinds.filter(k => k.family === 'image')) 
       assert.doesNotMatch(html.replace(/data:image\/png;base64,[a-z\d+/=]+/gi, ''), /(?:fill|stroke)="#[\da-f]+"/i);
       if (request) assert.match(html, id === 'sourced-photo' ? /Found for this passage/ : /Generated illustration · not evidence/);
       else assert.match(html, /Source photo/);
-      if (e.assets && (fallback === 'words' || built(fallback))) {
+      if (e.assets) {
         const next = compileFallback(e.brief, e.proposal, opts);
         successful(next);
         assert.equal(next.kind, fallback);
@@ -48,7 +47,6 @@ for (const { id, fallback } of catalog.kinds.filter(k => k.family === 'image')) 
 
 for (const [kind, target] of [['image-grid', 'cell-grid'], ['generated-illustration', 'schematic-scene'], ['annotated-illustration', 'schematic-scene']]) {
   const name = `${kind} → ${target} first-edge conformance`;
-  if (!built(target)) { test.todo(`${name} (await target schema/module)`); continue; }
   test(name, () => {
     for (const { brief, proposal, assets } of examples(kind)) {
       const next = compileFallback(brief, proposal, { assets, capabilities });
@@ -81,7 +79,7 @@ for (const kind of ['generated-illustration', 'annotated-illustration']) {
     const failedAdapters = exampleAdapters(e, { failGenerations: 2 });
     const failed = await host.compile(e.proposal, request, failedAdapters);
     successful(failed);
-    assert.equal(failed.kind, built('schematic-scene') ? 'schematic-scene' : 'words');
+    assert.equal(failed.kind, 'schematic-scene');
     assert.deepEqual(failedAdapters.verdicts.map(v => v.pass), [false, false]);
     assert.equal(failedAdapters.stored.length, 0);
     assert.match(host.acquisitionDiagnostics(failed).map(d => d.message).join(' '), /twice/);
@@ -110,7 +108,7 @@ test('sourced evaluation uses a local raster and visible mandatory attribution; 
   const allFailed = exampleAdapters(e, { failSearch: true, failGenerations: 2 });
   const text = await host.compile(e.proposal, request, allFailed);
   successful(text);
-  assert.equal(text.kind, built('schematic-scene') ? 'schematic-scene' : 'words');
+  assert.equal(text.kind, 'schematic-scene');
   assert.deepEqual(allFailed.verdicts.map(v => v.pass), [false, false, false]);
 });
 
@@ -137,7 +135,7 @@ test('capability and host evidence gates run before adapters', async () => {
   const host = createImageCatalogHost(e.brief, { capabilities: [] });
   const fallback = await host.compile(e.proposal, e.imageFixture.request, fake);
   successful(fallback);
-  assert.equal(fallback.kind, built('schematic-scene') ? 'schematic-scene' : 'words');
+  assert.equal(fallback.kind, 'schematic-scene');
   assert.deepEqual(fake.requests, []);
   const invalid = structuredClone(e.brief);
   invalid.sources[0].status = 'withdrawn';

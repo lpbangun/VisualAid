@@ -5,7 +5,9 @@ import { dataExample } from '../../reference/examples.mjs';
 export const id = 'sampler';
 export const schema = object({ dataset: identifier, cutoff: { type: 'number', minimum: 0, maximum: 100,
   description: 'Reference cutoff in percentage points; it does not exclude outcomes from draws.' },
-seed: { type: 'integer', minimum: 0, maximum: 2 ** 32 - 1 } });
+seed: { type: 'integer', minimum: 0, maximum: 2 ** 32 - 1 },
+cutoffSource: object({ dataset: identifier, row: { type: 'integer', minimum: 0, maximum: 15 } }),
+}, ['dataset', 'cutoff', 'seed']);
 
 function next(state, rows) {
   const seed = (Math.imul(state, 1664525) + 1013904223) >>> 0;
@@ -13,11 +15,18 @@ function next(state, rows) {
   return [seed, index];
 }
 
-export function compile({ dataset, cutoff, seed }, ctx) {
+export function compile({ dataset, cutoff, seed, cutoffSource }, ctx) {
   const d = ctx.dataset(dataset, '/fields/dataset');
   requireAt(d.kind === 'category' && d.y.unit === '%', '/fields/dataset', 'Select labelled outcome probabilities in percent.');
   const units = d.rows.map(r => Math.round(r.y * 1e6));
   requireAt(units.every(n => n >= 0) && units.reduce((sum, n) => sum + n, 0) === 1e8, '/fields/dataset', 'Outcome probabilities must be nonnegative and sum to exactly 100%.');
+  let cutoffBacked = false;
+  if (cutoffSource) {
+    const source = ctx.dataset(cutoffSource.dataset, '/fields/cutoffSource/dataset');
+    requireAt(source.y.unit === d.y.unit && source.y.label === d.y.label, '/fields/cutoffSource/dataset', 'Use a checked cutoff for the same measure and unit.');
+    requireAt(source.rows[cutoffSource.row], '/fields/cutoffSource/row', 'Choose an existing cutoff row.');
+    cutoffBacked = source.rows[cutoffSource.row].y === cutoff;
+  }
   let cumulative = 0;
   const rows = d.rows.map((row, i) => ({ label: row.object.label, value: row.y, until: (cumulative += units[i]) / 1e8 }));
   let state = seed;
@@ -27,10 +36,9 @@ export function compile({ dataset, cutoff, seed }, ctx) {
   const alt = [paragraph(`${d.title}. Reference cutoff: ${cutoff}%. Draws are with replacement; the cutoff does not change the distribution.`),
     table([d.x.label, `${d.y.label} (%)`, 'Relative to cutoff'], rows.map(({ label, value }) => [label, `${value}%`, value < cutoff ? 'Below' : value > cutoff ? 'Above' : 'At'])),
     paragraph(`First ${example.length} draws with seed ${seed}:`), items(example.map(i => rows[i].label))];
-  return { spec: { title: d.title, rows, cutoff, seed, example }, alt, diagnostics: [] };
+  return { spec: { title: d.title, rows, cutoff, cutoffBacked, seed, example }, alt, diagnostics: [] };
 }
-// Pending quantity/threshold-bars: cutoff is expressed in the dataset's y unit.
-export const fallback = ({ dataset, cutoff }) => ({ dataset, cutoff });
+export const fallback = ({ dataset, cutoffSource }, spec) => spec.cutoffBacked ? { dataset, cutoff: cutoffSource } : null;
 
 export function render({ rows, cutoff, seed, example, title }) {
   const left = 3, span = 226, x = left + cutoff * span / 100;
@@ -93,6 +101,7 @@ export function mount(root, { rows, seed }) {
 
 const scope = '[data-va-kind="sampler"]';
 export const styles = `
+${scope} .va-sampler { container-type: inline-size; }
 ${scope} .va-sample-chart { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr) auto; gap: .12rem .6rem; }
 ${scope} .va-sample-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; min-block-size: 26px; }
 ${scope} .va-sample-row:is(:hover,:focus-visible) { background: var(--va-paper-2); }
@@ -106,7 +115,7 @@ ${scope} .va-draw-bench { border-block-start: 2px solid var(--va-hue-mark); back
 ${scope} [data-va-sample-controls] { display: flex; flex-wrap: wrap; gap: .45rem; }
 ${scope} [data-va-trail] { display: flex; flex-wrap: wrap; gap: .3rem 1.7rem; padding-inline-start: 1.45rem; margin: .45rem 0; font-size: .88rem; }
 ${scope} [data-va-trail] li::marker { color: var(--va-hue-ink); font-weight: 650; }
-@media (max-width: 440px) {
+@container (max-width: 395px) {
   ${scope} .va-sample-chart { grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) auto; gap: .12rem .45rem; }
   ${scope} .va-sample-axis span:nth-child(even) { display: none; }
   ${scope} .va-outcome { flex-wrap: wrap; }
@@ -120,8 +129,11 @@ ${scope} [data-va-trail] li::marker { color: var(--va-hue-ink); font-weight: 650
 
 function example(level, caption, prompt, labels, values, seed, cutoff) {
   const e = dataExample(id, level, { caption, prompt, category: 'Outcome', labels, unit: '%', measure: 'Chance',
-    series: [['distribution', caption, values]], fields: { dataset: 'distribution', seed, cutoff } });
-  e.writerPrompt += `\n\nUse seed ${seed} for repeatable draws and mark ${cutoff}% as a reference, not a filter.`;
+    series: [['distribution', caption, values]], fields: { dataset: 'distribution', seed, cutoff, cutoffSource: { dataset: 'sample-cutoffs', row: 0 } } });
+  e.brief.claims.push({ ...e.brief.claims[0], id: 'sample-cutoffs', text: 'Reference cutoffs for the exercise' });
+  e.brief.datasets.push({ id: 'sample-cutoffs', kind: 'numeric', claim: 'sample-cutoffs', x: { label: 'Reference', unit: '1' },
+    y: e.brief.datasets[0].y, rows: [{ x: 1, y: cutoff }, { x: 2, y: 50 }] });
+  e.writerPrompt += `\n\nThe lesson supplies two reference cutoffs: ${cutoff}% for this exercise and 50% for a comparison. Use seed ${seed} for repeatable draws; the cutoff is a reference, not a filter.`;
   return e;
 }
 export const examples = [

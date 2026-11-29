@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { browserMountSource, compile, compileFallback, discover, registeredKinds, render } from '../../../src/catalog/index.mjs';
+import { browserMountSource, compile, compileFallback, registeredKinds, render } from '../../../src/catalog/index.mjs';
 import { triangulate, solid } from '../../../src/catalog/lib/spatial/geometry.mjs';
 
 const targets = { 'model-3d':'exploded-view', 'system-3d':'staged-scene', 'surface-3d':'contour', 'scatter-3d':'embedding-plot' };
@@ -8,7 +8,6 @@ const options = { capabilities:['compute.expr','render.webgl','render.interact']
 const modules = registeredKinds.filter(k => Object.hasOwn(targets,k.id));
 const kind = id => modules.find(k => k.id === id);
 const ex = id => structuredClone(kind(id).examples[0]);
-const built = new Map(discover(options).kinds.map(k => [k.id,k.built]));
 const prepare = ({brief,proposal}, config = options) => compile(brief,proposal,config);
 const text = result => JSON.stringify(result.alt);
 
@@ -27,7 +26,7 @@ for (const module of modules) {
     }
   });
   const target = targets[module.id];
-  test(`${module.id} adapts both examples to ${target} without changing evidence`, { skip: !built.get(target) && `Pending: ${target} is not on this branch` }, () => {
+  test(`${module.id} adapts both examples to ${target} without changing evidence`, () => {
     for (const {brief,proposal} of module.examples) {
       const exact = compile(brief,proposal,options);
       const fallback = compileFallback(brief,proposal,options);
@@ -45,7 +44,7 @@ test('missing optional WebGL follows the named edge without dropping evidence', 
     const primary = prepare(example);
     const fallback = prepare(example,{ capabilities:['compute.expr','render.interact'] });
     assert.equal(fallback.ok,true,JSON.stringify(fallback.diagnostics));
-    if (!built.get(targets[module.id])) assert.equal(fallback.kind,'words');
+    assert.equal(fallback.kind,targets[module.id]);
     assert.match(fallback.diagnostics[0].message,new RegExp(`${module.id} → ${targets[module.id]}`));
     assert.deepEqual(fallback.alt,primary.alt);
     assert.deepEqual(fallback.refs,primary.refs);
@@ -94,6 +93,8 @@ test('surface samples exact endpoints and leaves holes around undefined samples'
   assert.match(render(bowl),/class="sp-contour"/);
   const formula = example.brief.claims.find(c => c.id === 'formula');
   formula.text = '1 / x';
+  delete example.proposal.fields.transects;
+  example.brief.task.keep.claims = example.brief.task.keep.claims.filter(id => !id.startsWith('transect-'));
   const withHole = prepare(example);
   assert.equal(withHole.ok,true);
   assert.equal(withHole.spec.grid.values[4][8],null);

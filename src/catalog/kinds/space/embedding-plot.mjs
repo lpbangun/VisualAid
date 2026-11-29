@@ -1,6 +1,6 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { lineStyle, marker, seriesHues } from '../../drawing.mjs';
-import { bindEdge, componentPair, edgeField, pairedPlane, pointIndex, pointsAlt, tuple } from '../../lib/space/data.mjs';
+import { bindEdge, componentPair, edgeField, numeric, pairedPlane, pointIndex, pointsAlt, tuple } from '../../lib/space/data.mjs';
 import { arrow, n, paint, stylesFor, tint } from '../../lib/space/figure.mjs';
 import { plotPoints } from '../../lib/space/points.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
@@ -8,11 +8,38 @@ import { spaceExample } from '../../lib/space/examples.mjs';
 export const id = 'embedding-plot';
 const cluster = object({ group: identifier, members: list(identifier, 2, 16) });
 const analogy = object({ pairs: list(edgeField, 2, 2), claim: identifier });
-export const schema = object({ datasets: componentPair, clusters: list(cluster, 2, 4), analogy }, ['datasets']);
-export const fallback = ({ datasets }) => ({ datasets });
+export const schema = object({ datasets: componentPair, clusters: list(cluster, 2, 4), analogy,
+  planes: { ...list(identifier, 1, 4), description: 'Alternatively, one named numeric X/Y dataset per group, with an entity at every point.' },
+}, []);
+export const fallback = ({ datasets, planes }) => ({ datasets: datasets ?? planes });
 export const styles = stylesFor(id);
 
-export function compile({ datasets, clusters = [], analogy }, ctx) {
+function compilePlanes(planes, ctx) {
+  const seen = new Set(), labels = new Set(), points = [], groups = [];
+  let x, y;
+  for (const [i, id] of planes.entries()) {
+    const at = `/fields/planes/${i}`, d = numeric(id, ctx, at);
+    x ??= d.x; y ??= d.y;
+    requireAt(d.x.label === x.label && d.x.unit === x.unit && d.y.label === y.label && d.y.unit === y.unit,
+      at, 'Use identical axes for all projected datasets.');
+    requireAt(!labels.has(d.title), at, 'Each group needs a distinct title.');
+    labels.add(d.title);
+    const indexes = d.rows.map(({ x, y, object }) => {
+      requireAt(object && !seen.has(object.id), at, 'Bind a distinct named entity at each point.');
+      seen.add(object.id);
+      return points.push({ ...object, x, y }) - 1;
+    });
+    groups.push({ label: d.title, note: '', indexes });
+  }
+  const data = { x, y, points };
+  return { spec: { ...data, groups, compare: null }, alt: [pointsAlt(data), table(['Group', 'Members'],
+    groups.map(g => [g.label, g.indexes.map(i => points[i].label).join(', ')]))], diagnostics: [] };
+}
+
+export function compile({ datasets, clusters = [], analogy, planes }, ctx) {
+  requireAt(!!datasets !== !!planes && (!planes || (!clusters.length && !analogy)), '/fields',
+    'Choose component datasets with optional clusters/analogy, or numeric group datasets.');
+  if (planes) return compilePlanes(planes, ctx);
   const data = pairedPlane(datasets, ctx), { points } = data;
   const assigned = new Set(), identities = new Set();
   const groups = clusters.map(({ group, members }, i) => {

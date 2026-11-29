@@ -9,10 +9,22 @@ export const compile = compileObject;
 export const render = renderObject;
 export const styles = spatialStyles(id);
 
-// Pending the Scene builder's contract: order is the assembly stack; entity and
-// relationship IDs carry the source meanings, not copied writer-authored labels.
-export function fallback({ parts, connections = [] }) {
-  return { parts: parts.map(p => p.entity), relations: connections.map(c => c.relation) };
+export function fallback({ parts, connections = [] }, spec) {
+  if (parts.length < 2) return null;
+  // Prefer higher parts first without contradicting any checked above edge.
+  const ordered = [], placed = new Set();
+  const remaining = parts.map((p, index) => ({ ...p, index })).sort((a, b) => b.at[2] - a.at[2]);
+  const above = spec.links.filter(link => link.kind === 'above');
+  while (remaining.length) {
+    const next = remaining.findIndex(p => above.every(edge => edge.to !== p.index || placed.has(edge.from)));
+    if (next < 0) return null;
+    const [p] = remaining.splice(next, 1);
+    placed.add(p.index);
+    const profile = p.shape === 'cylinder' ? (p.height > p.radius * 2 ? 'shaft' : 'disc') :
+      p.shape === 'box' && p.size[2] < Math.min(...p.size.slice(0, 2)) / 3 ? 'plate' : 'block';
+    ordered.push({ entity: p.entity, profile });
+  }
+  return { parts: ordered, relations: connections.map(c => c.relation) };
 }
 
 export const examples = [

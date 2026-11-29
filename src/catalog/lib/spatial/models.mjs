@@ -1,4 +1,5 @@
 import { identifier, list, object, requireAt, paragraph, items, table } from '../../contracts.mjs';
+import { addStageOrder } from '../process/staged-fallback.mjs';
 import { specimen } from '../../reference/examples.mjs';
 import { makeScene, solid, triangulate } from './geometry.mjs';
 import { spatialFigure } from './figure.mjs';
@@ -39,7 +40,7 @@ export function compileObject({ parts, connections = [], states = [] }, ctx) {
     const routed = ['flow','linked'].includes(r.kind);
     requireAt(routed || !via.length,`${at}/via`,'Only flow and linked relationships have drawn routes.');
     requireAt(!routed || path.every((p,j) => !j || p.some((v,k) => Math.abs(v - path[j-1][k]) > 1e-7)),`${at}/via`,'Use distinct consecutive positions on each route.');
-    return { from,to,text:r.text,route: routed ? path : null };
+    return { from,to,kind:r.kind,text:r.text,route: routed ? path : null };
   });
   const labels = new Set(), combinations = new Set();
   const boundStates = states.map((step,i) => {
@@ -99,11 +100,15 @@ export function objectExample(kind, level, { caption,prompt,parts,relations = []
     relationships.push({id:relation,kind:type,from,to,claim:relation});
     return {relation,...(via ? {via} : {})};
   });
-  if (states) fields.states = states.map(([label,note,highlight,live],i) => {
-    claims[`state-${i}-label`] = label; claims[`state-${i}-note`] = note;
-    return {label:`state-${i}-label`,note:`state-${i}-note`,highlight,live};
-  });
-  const passage = [...parts.map(([,label,description]) => `${label}: ${description}`), ...relations.map(r => r[4]), ...(states ?? []).map(([label,note]) => `${label}: ${note}`)].join(' ');
+  if (states) {
+    fields.states = states.map(([label,note,highlight,live],i) => {
+      claims[`state-${i}-label`] = label; claims[`state-${i}-note`] = note;
+      return {label:`state-${i}-label`,note:`state-${i}-note`,highlight,live};
+    });
+    fields.order = addStageOrder(claims, entities, relationships, fields.states.map(({ label, note }) => [label, note]));
+  }
+  const passage = [...parts.map(([,label,description]) => `${label}: ${description}`), ...relations.map(r => r[4]),
+    ...(states ?? []).map(([label,note]) => `${label}: ${note}`), ...(fields.order?.links ?? []).map(id => claims[id])].join(' ');
   return specimen(kind,level,{ caption,prompt,need:states ? 'process' : 'spatial',passage,fields,claims,entities,relationships,
     keep:{entities:entities.map(e => e.id),relationships:relationships.map(r => r.id),claims:fields.states?.flatMap(({ label,note }) => [label,note]) ?? []} });
 }

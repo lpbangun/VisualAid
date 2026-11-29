@@ -14,7 +14,7 @@ export function compileEvaluated(fields, ctx, lane) {
     const path = `/fields/links/${i}`;
     const r = ctx.relation(id, path);
     requireAt(partsById.has(r.from) && partsById.has(r.to), path, 'Both ends of a relation must be selected as parts.');
-    return r.text;
+    return { id, kind: r.kind, text: r.text };
   });
   const intents = fields.annotations ?? [];
   const seen = new Set();
@@ -39,8 +39,13 @@ export function compileEvaluated(fields, ctx, lane) {
   }
   const diagnostics = evaluation && annotations.length < intents.length ? [{ code: 'annotation-unlocated', path: '/fields/annotations', severity: 'warning',
     message: 'Some requested marks could not be located. Their source descriptions remain in the text alternative.', repair: 'Use the numbered key and text alternative or request another illustration.' }] : [];
-  return { spec: { media, description, parts, annotations }, alt: [paragraph(description), items(parts.map(entityLine), false),
-    ...(links.length ? [items(links, false)] : []), ...(media ? [paragraph(creditText(media))] : []), ...geometryEvidence(annotations)], diagnostics };
+  return { spec: { media, description, parts, annotations, links }, alt: [paragraph(description), items(parts.map(entityLine), false),
+    ...(links.length ? [items(links.map(link => link.text), false)] : []), ...(media ? [paragraph(creditText(media))] : []), ...geometryEvidence(annotations)], diagnostics };
 }
 
-export const schematicFallback = ({ parts, links }) => ({ parts, links });
+// A keyed layout shows connections, not containment or relative elevation.
+// Spatial relationships that need measured placement stay in the original alt.
+export const schematicFallback = ({ parts, description }, spec) => ({
+  parts: parts.map(entity => ({ entity })), notes: [description],
+  relations: spec.links.filter(({ kind }) => kind === 'flow' || kind === 'linked').map(({ id }) => id),
+});

@@ -6,6 +6,6 @@ export const id = 'image-grid';
 export const schema = gridSchema;
 export const compile = compileGrid;
 export const render = renderGrid;
-export const fallback = ({ rows, columns, cells = [] }) => ({ rows, columns, cells });
+export const fallback = ({ patchMap }) => patchMap ? { ...patchMap, mode: 'patch' } : null;
 export const styles = imageStyles(id);
 export const examples = imageExamples(id);

@@ -4,7 +4,10 @@ import { specimen } from '../../reference/examples.mjs';
 
 export const id = 'live-input';
 const maxLength = 160;
-export const schema = object({ passage: identifier, mode: { enum: ['words', 'characters'] } });
+const tokenTypes = ['word', 'number', 'space', 'symbol'];
+export const schema = object({ passage: identifier, mode: { enum: ['words', 'characters'] },
+  types: object(Object.fromEntries(tokenTypes.map(type => [type, identifier]))),
+}, ['passage', 'mode']);
 
 // Patterns are chosen by this module, never supplied by the proposal. The
 // same table drives plain JS in the offline atlas and compile-time examples.
@@ -16,11 +19,10 @@ const classes = [
 ];
 const patterns = {
   words: String.raw`\p{L}[\p{L}\p{M}]*(?:['’]\p{L}[\p{L}\p{M}]*)*|\p{N}+(?:\.\p{N}+)?|\s+|[\s\S]`,
-  characters: String.raw`\P{M}\p{M}*|\p{M}+`,
 };
 const rules = {
   words: 'Groups letters into words, decimal digits into numbers, and consecutive spaces together. Other symbols are separate.',
-  characters: 'Separates each Unicode character, keeping following combining marks with it. Emoji sequences can still split.',
+  characters: 'Separates complete characters, keeping combining marks and joined emoji sequences together.',
 };
 const whitespace = { ' ': '␠', '\n': '↵', '\t': '⇥', '\r': '␍' };
 const invisible = String.raw`[\p{Cc}\p{Cf}]`;
@@ -29,21 +31,50 @@ function describe(raw, type) {
   return { display: [...raw].map(c => whitespace[c] ?? (type.code === 'S' || hidden.test(c) ? `U+${c.codePointAt(0).toString(16).toUpperCase()}` : c)).join(''),
     code: type.code, name: type.name };
 }
+// Shared verbatim with the browser mount. A word-rule boundary may fall inside
+// a grapheme (e.g. a joined emoji); snap it forward before splitting.
 function split(text, pattern) {
-  return (text.match(new RegExp(pattern, 'gu')) ?? []).map(raw => describe(raw,
-    classes.find(type => new RegExp(type.pattern, 'u').test(raw)) ?? classes.at(-1)));
+  const graphemes = Array.from(new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(text), ({ segment }) => segment);
+  if (!pattern) return graphemes;
+  const stops = [];
+  let end = 0;
+  for (const raw of text.match(new RegExp(pattern, 'gu')) ?? []) stops.push(end += raw.length);
+  const result = [];
+  let start = 0;
+  end = 0;
+  let i = 0;
+  for (const grapheme of graphemes) {
+    end += grapheme.length;
+    if (end < stops[i]) continue;
+    result.push(text.slice(start, end));
+    start = end;
+    while (stops[i] <= end) i++;
+  }
+  return result;
 }
 const countLabel = count => `${count} ${count === 1 ? 'segment' : 'segments'}`;
 
-export function compile({ passage, mode }, ctx) {
+export function compile({ passage, mode, types }, ctx) {
   const text = ctx.claim(passage, '/fields/passage');
   requireAt(text.length <= maxLength, '/fields/passage', `Use a source example no longer than ${maxLength} characters.`);
-  const pattern = patterns[mode], rule = rules[mode], tokens = split(text, pattern);
+  const pattern = patterns[mode] ?? null, rule = rules[mode];
+  let end = 0;
+  const tokens = split(text, pattern).map(raw => ({ ...describe(raw,
+    classes.find(type => new RegExp(type.pattern, 'u').test(raw)) ?? classes.at(-1)), end: end += Array.from(raw).length }));
+  const typeNames = [...new Set(tokens.map(({ name }) => name.toLowerCase()))];
+  const definitions = types ? typeNames.map(key => {
+    const type = ctx.entity(types[key], `/fields/types/${key}`);
+    requireAt(type.label.toLowerCase() === key, `/fields/types/${key}`, `Bind the checked ${key} label.`);
+    return type;
+  }) : [];
   return { spec: { text, tokens, maxLength, pattern, rule, classes, whitespace, invisible }, diagnostics: [], alt: [paragraph(rule), paragraph(text),
-    paragraph(countLabel(tokens.length)), table(['Position', 'Segment', 'Type'], tokens.map(({ display, name }, i) => [String(i + 1), display, name]))] };
+    ...(definitions.length ? [paragraph(definitions.map(({ label, description }) => `${label}: ${description}`).join(' '))] : []),
+    paragraph(countLabel(tokens.length)), ...Array.from({ length: Math.ceil(tokens.length / 32) }, (_, group) =>
+      table(['Position', 'Segment', 'Type'], tokens.slice(32 * group, 32 * (group + 1)).map(({ display, name }, i) => [String(32 * group + i + 1), display, name])))] };
 }
-// Pending language/token-strip: use the same bound passage and segmentation mode.
-export const fallback = ({ passage, mode }) => ({ passage, mode });
+export const fallback = ({ passage, types }, spec) => types && spec.tokens.length <= 16 ? {
+  passage, segments: spec.tokens.map(({ end, name }) => ({ end, type: types[name.toLowerCase()] })),
+} : null;
 
 export function render({ text, tokens, maxLength, rule }) {
   return `<div class="va-live-editor" data-va-live-editor hidden><label>Try your own text<textarea rows="2" maxlength="${maxLength}" spellcheck="false">${escape(text)}</textarea></label>
@@ -61,11 +92,27 @@ export function mount(root, spec) {
   const count = root.querySelector('.va-live-count');
   const strip = root.querySelector('.va-live-strip');
   const initial = [...strip.childNodes], initialCount = count.textContent;
-  const pattern = new RegExp(spec.pattern, 'gu');
+  const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
+  const pieces = text => {
+    const graphemes = [...segmenter.segment(text)];
+    if (!spec.pattern) return graphemes.map(({ segment }) => segment);
+    let end = 0;
+    const stops = (text.match(new RegExp(spec.pattern, 'gu')) ?? []).map(raw => end += raw.length);
+    const result = [];
+    let start = 0, i = 0;
+    for (const { index, segment } of graphemes) {
+      end = index + segment.length;
+      if (end < stops[i]) continue;
+      result.push(text.slice(start, end));
+      start = end;
+      while (stops[i] <= end) i++;
+    }
+    return result;
+  };
   const hidden = new RegExp(spec.invisible, 'u');
   const classes = spec.classes.map(rule => ({ ...rule, test: new RegExp(rule.pattern, 'u') }));
   function show() {
-    const tokens = input.value.slice(0, spec.maxLength).match(pattern) ?? [];
+    const tokens = pieces(input.value.slice(0, spec.maxLength));
     const nodes = tokens.map((raw) => {
       const { code, name } = classes.find(type => type.test.test(raw)) ?? classes.at(-1);
       const display = [...raw].map(c => spec.whitespace[c] ?? (code === 'S' || hidden.test(c) ? `U+${c.codePointAt(0).toString(16).toUpperCase()}` : c)).join('');
@@ -113,9 +160,17 @@ ${scope} .va-live-sr { position: absolute; inline-size: 1px; block-size: 1px; cl
 `;
 
 function example(level, caption, prompt, passage, mode) {
-  return specimen(id, level, { caption, prompt, claims: { passage }, passage, fields: { passage: 'passage', mode }, keep: { claims: ['passage'] } });
+  const notes = ['A letter or a group of letters.', 'A digit or a group of digits.', 'A separator between visible pieces.', 'Punctuation or another non-letter symbol.'];
+  const claims = { passage }, types = {};
+  const entities = tokenTypes.map((key, i) => {
+    const type = `token-${key}`, note = `${type}-note`;
+    claims[type] = classes[i].name; claims[note] = notes[i]; types[key] = type;
+    return { id: type, label: type, description: note };
+  });
+  return specimen(id, level, { caption, prompt, claims, entities, passage: `${passage}\n${classes.map(({ name }, i) => `${name}: ${notes[i]}`).join(' ')}`,
+    fields: { passage: 'passage', mode, types }, keep: { claims: ['passage'] } });
 }
 export const examples = [
   example('introductory', 'Where a reader sees word boundaries', 'In an English lesson, compare contractions, words and punctuation. Change an apostrophe or a space and watch where the pieces split.', 'Wait, don’t run!', 'words'),
-  example('advanced', 'Character boundaries are not byte boundaries', 'In a text-encoding lab, compare the decomposed accent in café with the precomposed accent in café. Try a multi-character emoji sequence next.', 'cafe\u0301 / café · 3.5 · 👩🏽‍🎨', 'characters'),
+  example('advanced', 'Character boundaries are not byte boundaries', 'In a text-encoding lab, compare the decomposed accent in café with the precomposed accent in café. Try a multi-character emoji sequence next.', 'cafe\u0301 / café · 👩🏽‍🎨', 'characters'),
 ];

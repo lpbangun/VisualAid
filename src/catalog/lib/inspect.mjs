@@ -62,7 +62,11 @@ export function mount(root) {
     const dom = [...host.querySelectorAll('[data-va-part-datum]')].filter(owns).map(record);
     if (dom.length) plots.push({ surface: host, records: dom, order: dom });
     if (!plots.some(p => p.records.length)) continue;
-    const isVisible = el => !el.hasAttribute('hidden') && el.getClientRects().length && win.getComputedStyle(el).visibility === 'visible';
+    const isVisible = el => {
+      const closed = el.closest('details:not([open])');
+      if (closed && el !== closed && el.closest('summary')?.parentElement !== closed) return false;
+      return !el.hasAttribute('hidden') && el.getClientRects().length && win.getComputedStyle(el).visibility === 'visible';
+    };
     const visible = () => plots.find(p => isVisible(p.surface) && p.order.some(r => isVisible(r.el)));
     const suppliedLane = host.querySelector(':scope > [data-va-tip-lane]');
     const fallbackLane = suppliedLane ? null : make('div', 'va-inspect-spare');
@@ -98,7 +102,18 @@ export function mount(root) {
     const traceCache = new WeakMap();
     const obstacleSelector = `svg text:not(.va-inspect-axis-value), foreignObject, .va-legend, .q-part-key, ${keys}, button, summary, input, output, canvas, img`;
     const padBox = (b, n) => ({ left:b.left-n, right:b.right+n, top:b.top-n, bottom:b.bottom+n });
-    const hasArea = b => b.width > 0 && b.height > 0;
+    const hasArea = b => b.right > b.left && b.bottom > b.top;
+    function visibleMediaBox(el) {
+      const b = el.getBoundingClientRect();
+      let {left,right,top,bottom} = b;
+      for (let parent=el.parentElement; parent && parent!==host; parent=parent.parentElement) {
+        const {overflowX,overflowY} = win.getComputedStyle(parent);
+        const p = parent.getBoundingClientRect();
+        if (overflowX!=='visible') {left=Math.max(left,p.left); right=Math.min(right,p.right);}
+        if (overflowY!=='visible') {top=Math.max(top,p.top); bottom=Math.min(bottom,p.bottom);}
+      }
+      return {left,right,top,bottom};
+    }
     const contains = (a,b) => a.left <= b.left && a.right >= b.right && a.top <= b.top && a.bottom >= b.bottom;
     function clear() {
       if (active) active.el.removeAttribute('data-va-focused');
@@ -239,7 +254,7 @@ export function mount(root) {
         p.svg.append(overlay);
       }
       const avoid = [...host.querySelectorAll(`${obstacleSelector}, [data-va-inspect-obstacle]:not(line,polyline)`)]
-        .filter(isVisible).map(el => el.getBoundingClientRect()).filter(hasArea);
+        .filter(isVisible).map(el => el.matches('img,canvas') ? visibleMediaBox(el) : el.getBoundingClientRect()).filter(hasArea);
       // HTML titles, labels and notes need their actual ink boxes, not the
       // full width of their block. Ignore the inspector's own live region.
       const walker = doc.createTreeWalker(host, win.NodeFilter.SHOW_TEXT);

@@ -12,11 +12,11 @@ export function renderBlock(block) {
     `<tr>${row.map((cell, i) => i === 0 ? `<th scope="row">${t(cell)}</th>` : `<td>${t(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
-export function renderFrame({ family, caption, visual, alt, plain = false }) {
+export function renderFrame({ family, kind, caption, visual, alt, plain = false }) {
   const alternative = alt.map(renderBlock).join('');
   return `<figure class="va-frame" data-va-hue="${family.hue}">
   <figcaption><span class="va-family">${marker(hueById[family.hue])} ${escape(family.name)}</span><span class="va-caption"><bdi>${escape(caption)}</bdi></span></figcaption>
-  <div class="va-visual">${plain ? alternative : visual}</div>
-  <details class="va-alt"><summary>Text alternative</summary>${plain ? '<p>The text alternative is shown above.</p>' : alternative}</details>
+  ${plain ? '' : `<div class="va-visual" data-va-kind="${escape(kind)}">${visual}</div>`}
+  <details class="va-alt"${plain ? ' open' : ''}><summary>Text alternative</summary>${alternative}</details>
 </figure>`;
 }

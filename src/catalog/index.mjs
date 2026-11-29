@@ -1,5 +1,6 @@
 import { readFileSync, statSync } from 'node:fs';
 import { readBrief } from '../explainer/v2/brief.mjs';
+import { readAssets } from '../explainer/v2/images.mjs';
 import { Diagnostic, canonical, freeze, hash, readJSON } from '../explainer/v2/validate.mjs';
 import { bindingContext } from './bind.mjs';
 import { KindDiagnostic, identifier, requireAt } from './contracts.mjs';
@@ -29,6 +30,11 @@ for (const entry of catalog.kinds) {
 export const assets = freeze({ tokens: new URL('./tokens.css', import.meta.url).href, frame: new URL('./frame.css', import.meta.url).href });
 export const version = catalog.version;
 export const registeredKinds = Object.freeze([...modules.values()].map(({ module }) => module));
+export const kindStyles = () => registeredKinds.map(module => {
+  const css = module.styles ?? '';
+  if (typeof css !== 'string' || /<\/style|@import|url\s*\(/i.test(css)) throw new TypeError(`Use local CSS for ${module.id}.`);
+  return css;
+}).filter(Boolean).join('\n');
 
 const capabilityIds = new Set(catalog.capabilities.map(c => c.id));
 function effective({ capabilities = [], reducedMotion = false } = {}, policy) {
@@ -63,7 +69,7 @@ function validAlt(block) {
 function prepare(entry, data, fields, captionId) {
   const { module, schema } = modules.get(entry.id);
   validateFields(fields, schema, '/fields');
-  const { ctx, checkKeep, bindings, refs } = bindingContext(data);
+  const { ctx, checkKeep, checkAssets, bindings, refs, rasterRefs } = bindingContext(data);
   const caption = ctx.claim(captionId, '/caption');
   const result = readJSON(module.compile(freeze(fields), ctx), '/$compiled');
   if (!keys(result, ['spec', 'alt', 'diagnostics']) || !result.spec || Array.isArray(result.spec) || typeof result.spec !== 'object' ||
@@ -72,10 +78,10 @@ function prepare(entry, data, fields, captionId) {
       [d.code, d.message, d.repair].every(str) && typeof d.path === 'string' && (d.path === '' || d.path.startsWith('/')))) {
     throw new TypeError(`Invalid compiled output from ${entry.id}`);
   }
-  return { ...result, caption, bindings: bindings(), refs: refs(), checkKeep };
+  return { ...result, caption, bindings: bindings(), refs: refs(), checkKeep, checkAssets, rasterRefs: rasterRefs() };
 }
 
-const produced = new WeakSet();
+const produced = new WeakMap();
 const allowVisuals = data => data.b.policy.visuals && !data.b.policy.preferWords && data.b.task.need !== 'words';
 const issue = (code, path, severity, message, repair) => ({ code, path, severity, message, repair });
 const proposalSchema = {
@@ -138,10 +144,12 @@ function compileBound(data, raw, capabilities, forceFallback) {
       }
       entry = target;
     }
+    if (entry) selected.checkAssets();
     const result = { ok: true, version, audience: 'host-only', requestedKind, kind: entry?.id ?? 'words',
-      caption: primary.caption, spec: entry ? selected.spec : {}, alt: primary.alt, bindings: primary.bindings, refs: primary.refs };
+      caption: primary.caption, spec: entry ? selected.spec : {}, alt: primary.alt, bindings: primary.bindings, refs: primary.refs,
+      media: entry ? selected.rasterRefs : [] };
     const compiled = freeze({ ...result, revision: hash(result), diagnostics });
-    produced.add(compiled);
+    produced.set(compiled, new Map(entry ? selected.rasterRefs.map(({ id }) => [id, data.media.get(id)]) : []));
     return compiled;
   } catch (e) {
     if (!(e instanceof Diagnostic || e instanceof KindDiagnostic)) throw e;
@@ -150,7 +158,7 @@ function compileBound(data, raw, capabilities, forceFallback) {
 }
 
 export function createCatalogHost(brief, options) {
-  const data = readBrief(brief);
+  const data = { ...readBrief(brief), media: readAssets(options?.assets ?? []) };
   const capabilities = effective(options, data.b.policy);
   return Object.freeze({ discover: () => discovery(capabilities, allowVisuals(data)),
     compile: proposal => compileBound(data, proposal, capabilities, false),
@@ -166,9 +174,15 @@ export function render(result) {
   checked(result);
   const plain = result.kind === 'words';
   const family = families.get(kinds.get(plain ? result.requestedKind : result.kind).family);
-  const visual = plain ? '' : modules.get(result.kind).module.render(result.spec, freeze({ family, hue: hueById[family.hue], tokens }));
+  const media = produced.get(result);
+  const raster = id => {
+    const asset = media.get(id);
+    if (!asset) throw new TypeError('Only rasters bound by this kind may be rendered.');
+    return `data:${asset.basis.mime};base64,${asset.bytes.toString('base64')}`;
+  };
+  const visual = plain ? '' : modules.get(result.kind).module.render(result.spec, freeze({ family, hue: hueById[family.hue], tokens, raster }));
   if (typeof visual !== 'string' || (!plain && !visual.trim())) throw new TypeError(`Invalid renderer output from ${result.kind}`);
-  return renderFrame({ family, caption: result.caption, visual, alt: result.alt, plain });
+  return renderFrame({ family, kind: result.kind, caption: result.caption, visual, alt: result.alt, plain });
 }
 
 // For hosts emitting a trusted browser bundle, not for evaluating proposal strings.

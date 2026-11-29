@@ -21,8 +21,9 @@ import { copyJSON, requireThat } from '../../library/schema.mjs';
 /** @typedef {SourcedJudgeVerdict & {noText:JudgeCheck, style:JudgeCheck}} GeneratedJudgeVerdict */
 /** @typedef {(request:EvaluateRequest)=>Promise<string>} EvaluateAdapter Returns JSON text encoding exactly the verdict for that lane. */
 
-export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+export const MAX_IMAGE_BYTES = 16 * 1024 * 1024;
 export const MAX_DIMENSION = 4096;
+export const LANDSCAPE_SIZE = Object.freeze({ width: 1536, height: 1024, aspect: Object.freeze([3, 2]) });
 export const MAX_ANNOTATIONS = 12;
 const MAX_PARTS = 64;
 export const GENERATED_SIZE = Object.freeze({ width: 1024, height: 1024, aspect: Object.freeze([1, 1]) });
@@ -64,7 +65,7 @@ export const validateSearchRequest = x => validated(x, a => exact(a, ['query']) 
 export const validateGenerateRequest = x => validated(x, a => exact(a, ['prompt', 'size', 'styleName']) &&
   // The library's builder inserts newlines; the constituent data fields do not allow them.
   typeof a.prompt === 'string' && a.prompt.length <= 4096 && a.prompt.split('\n').every(line => plainText(line, 4000)) &&
-  plainText(a.styleName, 80) && isImageSize(a.size) && a.size.width === GENERATED_SIZE.width && a.size.height === GENERATED_SIZE.height,
+  plainText(a.styleName, 80) && isImageSize(a.size) && [GENERATED_SIZE, LANDSCAPE_SIZE].some(s => s.width === a.size.width && s.height === a.size.height),
 'image.generate request');
 
 // Do not walk binary data as JSON. Inspect the envelope as own data properties only,
@@ -142,7 +143,7 @@ const RETRY = Object.freeze({
 });
 
 /** Only host-cleared input and library-owned retry messages cross into the prompt. */
-export function buildGenerationRequest(brief, houseStyle, failedChecks = []) {
+export function buildGenerationRequest(brief, houseStyle, failedChecks = [], size = GENERATED_SIZE) {
   const subject = validateSubjectBrief(brief), style = validateHouseStyle(houseStyle);
   const checks = copyJSON(failedChecks);
   requireThat(Array.isArray(checks) && checks.length <= Object.keys(RETRY).length &&
@@ -154,8 +155,8 @@ export function buildGenerationRequest(brief, houseStyle, failedChecks = []) {
     ...(parts ? [`Make these parts visible: ${parts}.`] : []),
     `House style (${style.name}): ${style.description}`,
     ...[...new Set(checks)].map(k => `Revision: ${RETRY[k]}`),
-    `Return a ${GENERATED_SIZE.width} × ${GENERATED_SIZE.height} pixel static PNG, aspect ratio 1:1.`,
+    `Return a ${size.width} × ${size.height} pixel static PNG, aspect ratio ${size.aspect.join(':')}.`,
     'Draw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.',
   ];
-  return validateGenerateRequest({ prompt:lines.join('\n'), size:GENERATED_SIZE, styleName:style.name });
+  return validateGenerateRequest({ prompt:lines.join('\n'), size, styleName:style.name });
 }

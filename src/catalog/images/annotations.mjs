@@ -187,12 +187,78 @@ export function renderAnnotationOverlay(input, width, height) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true" focusable="false" style="forced-color-adjust:none;pointer-events:none" stroke-linejoin="round" stroke-linecap="round">${shapes}${regions}${badges}</svg>`;
 }
 
+// The margin plate is shared by previews and the verification composite. The
+// dark/light double line is legible over both bright and dark image details.
+export function renderMarginAnnotations(input, width, height) {
+  if (input.length > 8) return {svg:renderAnnotationOverlay(input, width, height), fullHeight:height};
+  const a = readBound(input).map(m => ({...m, at:geometryAnchor(m.geometry)}));
+  if (!a.length) return {svg:'', fullHeight:height};
+  const columns = Math.min(a.length, width >= 580 ? 4 : 3), cell = width / columns;
+  const maxChars = Math.max(8, Math.floor((cell - 12) / 8.6));
+  function wrap(label) {
+    const lines = [''];
+    for (let word of label.split(/\s+/u)) {
+      while (word.length > maxChars) {
+        if (lines.at(-1)) lines.push('');
+        lines[lines.length - 1] = word.slice(0, maxChars - 1) + '‐';
+        lines.push(''); word = word.slice(maxChars - 1);
+      }
+      if ((lines.at(-1) + ' ' + word).length > maxChars) lines.push(word);
+      else lines[lines.length - 1] = `${lines.at(-1)} ${word}`.trim();
+    }
+    return lines;
+  }
+  // Put the nearest marks on the nearest edge for crowded plates so labels
+  // occupy at most two rows at either edge. Keep horizontal order on each row.
+  const sorted = [...a].sort((p,q) => p.at[1] - q.at[1]);
+  const upperCount = height > width ? sorted.filter(m => m.at[1] < .5).length : a.length <= columns ? 0 : Math.floor(a.length / 2);
+  const top = sorted.slice(0, upperCount), bottom = sorted.slice(upperCount);
+  const plan = group => {
+    const rows = [];
+    [...group].sort((p,q) => p.at[0] - q.at[0]).forEach((m,i) => {
+      const row = Math.floor(i / columns);
+      (rows[row] ??= []).push({...m, words:wrap(m.entity.label)});
+    });
+    return rows.map(items => ({items, depth:16 + 18 * Math.max(...items.map(m => m.words.length))}));
+  };
+  const t = plan(top), b = plan(bottom);
+  const margin = rows => rows.reduce((sum,r) => sum + r.depth, 0);
+  const offset = margin(t), fullHeight = offset + height + margin(b);
+  const inkStroke = (shape, dashed = false) => `${shape(`stroke="${dark}" stroke-width="5"`)}${shape(`stroke="${paper}" stroke-width="3"`)}${shape(`stroke="${ink}" stroke-width="1.25"${dashed ? ` stroke-dasharray="${dash}"` : ''}`)}`;
+  let leaders = '', labels = '';
+  for (const [rows, before] of [[t,true],[b,false]]) {
+    let y = before ? offset : offset + height;
+    for (const {items, depth} of rows) {
+      const edge = before ? offset : offset + height;
+      items.forEach(({at, geometry:g, words, entity, type, number}, i) => {
+        const lx = (i + .5) * width / items.length, ly = before ? y - 9 : y + 9;
+        const [ax, ay] = [at[0] * width, offset + at[1] * height];
+        const d = `M${ax},${ay} L${lx},${edge} V${ly}`;
+        leaders += inkStroke(stroke => `<path d="${d}" ${stroke}/>`);
+        if (type === 'region' || type === 'hotspot') {
+          const shape = g.type === 'box' ? `<rect x="${g.x * width}" y="${offset + g.y * height}" width="${g.width * width}" height="${g.height * height}"` :
+            `<polygon points="${g.points.map(([x,y]) => `${x * width},${offset + y * height}`).join(' ')}"`;
+          leaders += inkStroke(stroke => `${shape} ${stroke}/>`, type === 'region');
+          if (type === 'hotspot') leaders += `${shape} data-hotspot="${number}" class="va-img-hotspot-target"/>`;
+        }
+        leaders += `<circle data-va-anchor="${entity.id}" cx="${ax}" cy="${ay}" r="3.5" fill="${paper}" stroke="${dark}" stroke-width="1.5"/>`;
+        const lineY = before ? ly - 4 - 18 * (words.length - 1) : ly + 14;
+        labels += `<g data-entity="${entity.id}"${type === 'hotspot' ? ` data-hotspot="${number}"` : ''}>` +
+          `<text x="${lx}" y="${lineY}" fill="${dark}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="650">` +
+          words.map((word,j) => `<tspan x="${lx}" dy="${j ? 18 : 0}">${escapeText(word)}</tspan>`).join('') + '</text></g>';
+      });
+      y += before ? -depth : depth;
+    }
+  }
+  return {offset, fullHeight, svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${fullHeight}" viewBox="0 0 ${width} ${fullHeight}" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">${leaders}${labels}</svg>`};
+}
+
 /** The native disclosure is the keyboard-operable counterpart to each hotspot.
  * Use a per-image group ID (unique in the document) for exclusive disclosure. */
-export function renderAnnotationKey(input, groupId) {
+export function renderAnnotationKey(input, groupId, {showPositions = true} = {}) {
   requireThat(isId(groupId), 'Supply a unique key group ID.');
   const items = numberedTextKey(input).map(k => {
-    const label = `${k.number}. ${escapeText(k.label)}`, note = `${escapeText(k.description)} ${escapeText(k.position)}`;
+    const label = `${k.number}. ${escapeText(k.label)}`, note = escapeText(k.description + (showPositions ? ` ${k.position}` : ''));
     return `<li value="${k.number}">${k.type === 'hotspot' ?
       `<details name="${groupId}" data-hotspot-note="${k.number}"><summary style="min-height:24px;min-width:24px;outline-offset:2px">${label}</summary><p>${note}</p></details>` :
       `<p>${label} — ${note}</p>`}</li>`;

@@ -1,4 +1,4 @@
-import { admitSource } from '../../media.mjs';
+import { sourceLicence } from './licences.mjs';
 import { isId, sha256 } from '../../spec.mjs';
 import { copyJSON, requireThat } from '../../library/schema.mjs';
 import {
@@ -7,6 +7,7 @@ import {
   validateGenerateResponse, validateHouseStyle, validateSearchRequest, validateSearchResponse, validateSubjectBrief,
 } from './contracts.mjs';
 import { bindAnnotations, locateAnnotations, numberedTextKey, validateAnnotationIntents } from './annotations.mjs';
+import { verifyAnnotations } from './verify-overlay.mjs';
 import { inspectPng } from './png.mjs';
 import { inspectJpeg, jpegFailureReason } from './jpeg.mjs';
 
@@ -29,14 +30,9 @@ const pending = (lane, hash, annotated) => ({lane, sha256:hash, format:null, pas
   suitable:skip('No valid vision verdict was available.'), locations:annotated ? skip('No valid vision verdict was available.') : {...na},
 }});
 
-function sourceAdmission(meta, bytes) {
-  const a = meta.attribution;
-  // Reuse the *same* allowlist and attribution/identity gate as the legacy lane;
-  // this is the new host's attestation, not evidence authored by the writer or judge.
-  return admitSource({version:1, id:'catalog-image', identity:a.title, identityEvidence:a.licenceEvidence,
-    creator:a.creator, sourceUrl:a.sourceUrl, bytesUrl:a.bytesUrl, attribution:`${a.creator} · ${a.licence}`,
-    mime:meta.mime, sha256:meta.sha256, displayRights:{basis:a.licence, evidenceUrl:a.licenceUrl,
-      evidence:a.licenceEvidence, checkedOn:a.checkedOn}, aiUse:'not-assessed'}, bytes);
+function sourceAdmission(a) {
+  if (/\b(?:unknown|unverified|unclear|ambiguous|unsourced|unidentified)\b/iu.test(`${a.title} ${a.creator}`)) return null;
+  return sourceLicence(a.licence, a.licenceUrl);
 }
 
 function prepare({lane, subject, style, annotations, bindEntity}) {
@@ -48,7 +44,7 @@ function prepare({lane, subject, style, annotations, bindEntity}) {
   return {lane, subject:brief, style:lane === 'generated' ? validateHouseStyle(style) : null, bound:bindAnnotations(intents, bindEntity)};
 }
 
-async function assess(candidate, {lane, subject, style, bound}, judge) {
+async function assess(candidate, {lane, subject, style, bound}, judge, {size: generatedSize = GENERATED_SIZE, verifyOverlay} = {}) {
   // Capture bytes even for a malformed response, so a rejection can be audited
   // against the returned image. Never attempt to hash unbounded/non-binary data.
   let envelope = {};
@@ -86,7 +82,7 @@ async function assess(candidate, {lane, subject, style, bound}, judge) {
   if (raster) {
     const {width, height, contrast} = raster;
     Object.assign(verdict, {width, height});
-    const size = sourced ? response?.size : GENERATED_SIZE;
+    const size = sourced ? response?.size : generatedSize;
     if (isImageSize(size)) c.size = size.width === width && size.height === height && width * size.aspect[1] === height * size.aspect[0] ?
       pass('The exact expected pixel dimensions and aspect ratio match.') : fail('The pixel dimensions or aspect ratio do not match the request.');
     c.nonUniform = contrast >= 4 ? pass('Decoded pixels exceed the minimum visible variation.') : fail('Decoded pixels are blank or near-uniform.');
@@ -98,9 +94,9 @@ async function assess(candidate, {lane, subject, style, bound}, judge) {
       try { credit = copyJSON(envelope.attribution); } catch { /* incomplete or invalid */ }
       if (!isAttribution(credit)) c.rights = fail('Complete attribution and licence evidence are required.');
     } else if (c.hash.status === 'pass' && c.decode.status === 'pass') {
-      const admission = sourceAdmission(response, bounded);
-      c.rights = admission.status === 'admitted' ? pass('Licence and attribution meet the source admission rules.') : fail(admission.issue);
-      if (c.rights.status === 'pass') attribution = {...response.attribution, licenceLabel:admission.provenance.displayRights.label};
+      const licence = sourceAdmission(response.attribution);
+      c.rights = licence ? pass('Licence and attribution meet the source admission rules.') : fail('Known identity, creator and allowlisted rights are required.');
+      if (licence) attribution = {...response.attribution, licenceLabel:licence.label};
     }
   }
   if ([c.response, c.hash, c.decode, c.size, c.nonUniform, ...(sourced ? [c.rights] : [])].some(x => x.status !== 'pass')) return {verdict};
@@ -124,11 +120,23 @@ async function assess(candidate, {lane, subject, style, bound}, judge) {
   const unseen = v.parts.filter(p => !p.visible).length;
   c.subject = unseen ? fail(`${unseen} requested part(s) were not visible.`) : resultOf(v.subject);
   c.suitable = resultOf(v.suitable);
-  const {annotations, dropped} = locateAnnotations(bound, v.parts);
+  let {annotations} = locateAnnotations(bound, v.parts);
   if (locate.length) {
     const reason = `${annotations.length} of ${locate.length} requested annotations have usable locations.`;
     c.locations = annotations.length * 2 >= locate.length ? pass(reason) : fail(reason);
+    if (verifyOverlay) {
+      const checked = c.locations.status === 'pass' && c.subject.status === 'pass' && c.suitable.status === 'pass' &&
+        (sourced || (c.noText.status === 'pass' && c.style.status === 'pass'));
+      if (checked) {
+        const verified = await verifyAnnotations(annotations, {bytes:bounded, mime:response.mime, subject, width:raster.width, height:raster.height}, verifyOverlay);
+        annotations = verified.annotations;
+        verdict.overlayRounds = verified.rounds;
+        const message = `${annotations.length} of ${locate.length} requested marks passed visual overlay verification.`;
+        c.overlay = annotations.length * 2 >= locate.length ? pass(message) : fail(message);
+      } else c.overlay = skip('Overlay verification requires a passing image and usable locations.');
+    }
   }
+  const dropped = bound.filter(m => !annotations.some(a => a.entity.id === m.entity.id));
   verdict.pass = Object.values(c).every(x => x.status === 'pass' || x.status === 'not-applicable');
   if (!verdict.pass) return {verdict};
   return {verdict, image:{
@@ -139,7 +147,7 @@ async function assess(candidate, {lane, subject, style, bound}, judge) {
 
 /** Evaluate one image without storage. Host acquisition wrappers below persist every verdict. */
 export async function evaluateImage(candidate, opts) {
-  const {verdict, annotations, key, dropped} = await assess(candidate, prepare(opts), opts.evaluate);
+  const {verdict, annotations, key, dropped} = await assess(candidate, prepare(opts), opts.evaluate, opts);
   return verdict.pass ? {verdict, annotations, key, dropped} : {verdict};
 }
 
@@ -180,10 +188,10 @@ export async function acquireGeneratedImage(input, host) {
   const prepared = prepare({...options, lane:'generated'}), verdicts = [];
   let failed = [];
   for (let attempt = 0; attempt < 2; attempt++) {
-    const request = buildGenerationRequest(prepared.subject, prepared.style, failed);
+    const request = buildGenerationRequest(prepared.subject, prepared.style, failed, host.generationSize);
     let candidate;
     try { candidate = await host.generate(request); } catch { /* generic failure, no provider error retained */ }
-    const assessed = await assess(candidate, prepared, host.evaluate);
+    const assessed = await assess(candidate, prepared, host.evaluate, {size:request.size, verifyOverlay:host.verifyOverlay});
     if (!await record(host, verdicts, assessed.verdict)) return fallback('Image verdict could not be recorded.', verdicts);
     if (assessed.verdict.pass) return store(host, verdicts, assessed, prepared);
     failed = Object.keys(assessed.verdict.checks).filter(k => assessed.verdict.checks[k].status === 'fail');
@@ -203,7 +211,7 @@ export async function acquireSourcedPhoto(input, host) {
   let candidate;
   try { candidate = await host.search(request); } catch { return fallback('Image search failed.'); }
   if (candidate === null) return fallback('Image search found no candidate.');
-  const verdicts = [], assessed = await assess(candidate, prepared, host.evaluate);
+  const verdicts = [], assessed = await assess(candidate, prepared, host.evaluate, {verifyOverlay:host.verifyOverlay});
   if (!await record(host, verdicts, assessed.verdict)) return fallback('Image verdict could not be recorded.', verdicts);
   return assessed.verdict.pass ? store(host, verdicts, assessed, prepared) : fallback('Sourced photo failed evaluation.', verdicts);
 }

@@ -2,7 +2,7 @@ import { identifier, items, list, object, paragraph, requireAt } from '../../con
 import { escape } from '../../drawing.mjs';
 import { hueById, tokens } from '../../tokens.mjs';
 import { compileGrid as compileCellGrid, schema as cellGridSchema } from '../../kinds/structure/cell-grid.mjs';
-import { compileApprovedAnnotations, numberedTextKey, renderAnnotationKey, renderAnnotationOverlay } from '../../images/annotations.mjs';
+import { compileApprovedAnnotations, numberedTextKey, renderAnnotationKey, renderMarginAnnotations } from '../../images/annotations.mjs';
 
 const int = (minimum, maximum) => ({ type: 'integer', minimum, maximum });
 const fraction = { type: 'number', minimum: 0, maximum: 1 };
@@ -24,25 +24,27 @@ export const gridSchema = object({ ...sourceFields, basis, rows: int(1, 8), colu
   patchMap: object({ matrix: identifier, dataset: cellGridSchema.properties.dataset, columns: cellGridSchema.properties.columns, states: cellGridSchema.properties.states }, ['states']) }, [...Object.keys(sourceFields), 'basis', 'rows', 'columns']);
 
 export const picture = (ref, lane = 'source') => ref && ({ id: ref.id, width: ref.basis.width, height: ref.basis.height, lane,
-  ...(lane === 'generated' ? {} : { credit: { creator: ref.provenance.creator, licence: ref.provenance.displayRights.label, source: ref.provenance.sourceUrl } }),
+  ...(lane === 'generated' ? {} : { credit: { creator: ref.provenance.creator, licence: ref.provenance.displayRights.label, source: ref.provenance.sourceUrl,
+    ...(ref.provenance.evaluation && {title:ref.provenance.identity, licenceUrl:ref.provenance.displayRights.evidenceUrl}) } }),
 });
 const label = { source: 'Source photo', sourced: 'Found for this passage', generated: 'Generated illustration' };
 const policy = media => media.lane === 'generated' ? 'Generated illustration · not evidence' : label[media.lane];
 export function creditText(media) {
   if (!media) return null;
   const { credit } = media;
-  return credit ? `${policy(media)}. Creator: ${credit.creator}. Licence: ${credit.licence}. Source: ${credit.source}` : `${policy(media)}.`;
+  return credit ? `${policy(media)}. ${credit.title ? `${credit.title}. ` : ''}Creator: ${credit.creator}. Licence: ${credit.licence}${credit.licenceUrl ? ` (${credit.licenceUrl})` : ''}. Source: ${credit.source}` : `${policy(media)}.`;
 }
 export function creditLine(media) {
   const { credit } = media;
   // Credit is host provenance, not a writer URL. It remains readable offline.
   return `<div class="va-img-credit"><span class="va-img-lane">${policy(media)}</span>${credit ?
-    `<span><bdi>${escape(credit.creator)}</bdi> · <bdi>${escape(credit.licence)}</bdi> · <a href="${escape(credit.source)}">Source</a></span>` : ''}</div>`;
+    `<span><bdi>${escape(credit.creator)}</bdi> · ${credit.licenceUrl ? `<a href="${escape(credit.licenceUrl)}">${escape(credit.licence)}</a>` : `<bdi>${escape(credit.licence)}</bdi>`} · <a href="${escape(credit.source)}"${credit.title ? ` aria-label="Source: ${escape(credit.title)}"` : ''}>Source</a></span>` : ''}</div>`;
 }
 export const rasterImage = (media, raster) => `<img src="${escape(raster(media.id))}" width="${media.width}" height="${media.height}" alt="" decoding="async">`;
-export const canvas = (media, raster, ink = '') => `<div class="va-img-canvas" dir="ltr">${rasterImage(media, raster)}${ink}</div>`;
+const displayWidth = media => media.width >= 1200 ? Math.floor(media.width / 2) : media.width;
+export const canvas = (media, raster, ink = '') => `<div class="va-img-canvas" dir="ltr" style="--va-img-limit:${displayWidth(media)}px">${rasterImage(media, raster)}${ink}</div>`;
 const finish = (spec, alt, diagnostics = []) => ({ spec, alt, diagnostics });
-const alignment = 'The images are aligned in the same frame. The divider reveals the images, not an intermediate state.';
+const alignment = 'The divider reveals portions of the two views. It does not show an intermediate state.';
 export const entityLine = ({ label, description }) => `${label} — ${description}`;
 const keyLine = ({ number, label, description, position, type }) => `${number}. ${label} (${type}) — ${description} ${position}`;
 const geometryEvidence = annotations => annotations?.length ? [items(numberedTextKey(annotations).map(keyLine), false)] : [];
@@ -91,20 +93,18 @@ const overlayTokens = new Map([
 ]);
 export function renderPhoto({ media, description, annotations }, { raster }, interactive = false) {
   const ratio = media.height / media.width;
-  // Two evaluator-coordinate overlays keep number sizes readable without making
-  // wide-view marks obscure the subject. The container picks the visible one.
-  const overlay = annotations?.length ? [['compact', 260], ['wide', 410]].map(([size, w]) => {
-    const width = Math.min(w, 8192 / ratio);
-    return renderAnnotationOverlay(annotations, width, ratio * width)
-      .replace('<svg ', `<svg class="va-img-overlay-${size}" `)
-      .replace(/"(#[a-f\d]{6})"/gi, (raw, hex) => overlayTokens.has(hex) ? `"var(${overlayTokens.get(hex)})"` : raw);
+  const overlay = annotations?.length ? [['compact', 275], ['medium', 440], ['wide', 650]].map(([size, width]) => {
+    const {svg, offset = 0, fullHeight} = renderMarginAnnotations(annotations, width, ratio * width);
+    const ratioPercentage = n => `${100 * n / width}%`;
+    const ink = svg.replace(/"(#[a-f\d]{6})"/gi, (raw, hex) => overlayTokens.has(hex) ? `"var(${overlayTokens.get(hex)})"` : raw);
+    return `<div class="va-img-annotated va-img-overlay-${size}" style="--va-img-offset:${ratioPercentage(offset)};--va-img-depth:${ratioPercentage(fullHeight)}">${rasterImage(media, raster)}${ink}</div>`;
   }).join('') : '';
   // All indexing and positional descriptions are generated by the image lane.
   // Remove the name on static markup: reuse of the same asset must not group
   // details across independent figures. The mounted handler scopes exclusivity.
-  const key = interactive ? renderAnnotationKey(annotations, 'image-marks').replaceAll(' name="image-marks"', '') : annotations?.length ?
+  const key = interactive ? renderAnnotationKey(annotations, 'image-marks', {showPositions:false}).replaceAll(' name="image-marks"', '') : annotations?.length ?
     `<ol class="va-img-numbered" role="list">${numberedTextKey(annotations).map(k => `<li value="${k.number}"><strong><span aria-hidden="true">${k.number}</span><bdi>${escape(k.label)}</bdi></strong><p>${escape(k.description)}</p></li>`).join('')}</ol>` : '';
-  return `<div class="va-img-plate"${ratio >= .9 ? ' style="max-inline-size:410px"' : ''}>${canvas(media, raster, overlay)}${creditLine(media)}` +
+  return `<div class="va-img-plate" style="--va-img-limit:${Math.min(displayWidth(media), ratio > 1.06 ? 460 : Infinity)}px">${overlay ? `<div class="va-img-annotation-stage" dir="ltr">${overlay}</div>` : canvas(media, raster)}${creditLine(media)}` +
     `<p class="va-img-description">${escape(description)}</p>${key ? `<div class="va-img-key" data-va-img-key>${key}</div>` : ''}</div>`;
 }
 
@@ -143,7 +143,7 @@ export function renderFrames(spec, { raster }, mode) {
   if (mode === 'compare') {
     const [before, after] = spec.frames;
     interactive = `<div data-img-compare hidden><div class="va-img-split-labels"><bdi>${escape(before.label)}</bdi><bdi>${escape(after.label)}</bdi></div>
-      <div class="va-img-split" dir="ltr">${rasterImage(after.media, raster)}<div class="va-img-reveal">${rasterImage(before.media, raster)}</div><div class="va-img-divider" aria-hidden="true"></div></div>
+      <div class="va-img-split" dir="ltr" style="--va-img-limit:${Math.min(displayWidth(before.media),displayWidth(after.media))}px">${rasterImage(after.media, raster)}<div class="va-img-reveal">${rasterImage(before.media, raster)}</div><div class="va-img-divider" aria-hidden="true"></div></div>
       <label class="va-img-slider"><span>Image divider</span><input type="range" min="0" max="100" value="50" step="1" dir="ltr"><output aria-hidden="true">50%</output></label>
       <div class="va-img-split-credits">${spec.frames.map(f => `<div>${creditLine(f.media)}<p>${escape(f.description)}</p></div>`).join('')}</div></div>`;
   }

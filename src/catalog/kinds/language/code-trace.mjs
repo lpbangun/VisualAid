@@ -4,6 +4,7 @@ import { specimen } from '../../reference/examples.mjs';
 import { bindQuantity } from '../../reference/quantity.mjs';
 import { checkedTextRows } from '../../lib/language/evidence.mjs';
 import { withTextTable } from '../../lib/table-evidence.mjs';
+import { labelFace, readingFace } from '../../lib/process/figure-type.mjs';
 
 export const id = 'code-trace';
 export const schema = object({ datasets: list({ ...identifier, description: 'One categorical dataset per numeric variable. Aligned rows are executed statements in order (entity label = code; description = what it does). Values are the states after each line.' }, 1, 4), textTable: identifier }, ['datasets']);
@@ -26,7 +27,7 @@ export const fallback = ({ datasets, textTable }) => textTable ? { textTable } :
 export function render({ series, lines }) {
   const names = series.map(name => `<bdi>${escape(name)}</bdi>`);
   return `<div class="trace-wrap"><div class="trace-grid" style="--trace-columns:${series.length}">
-    <div class="trace-head" aria-hidden="true"><span>Executed line</span>${names.join('')}</div>
+    <div class="trace-head" aria-hidden="true"><span>Executed line · state after execution</span>${names.join('')}</div>
     <ol class="trace-lines" role="list" aria-label="Code execution trace">${lines.map(({ code, description, cells }, i) => `<li>
       <details class="trace-code"><summary aria-label="Line ${i + 1}: ${escape(code)}"><span class="trace-number" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> <code dir="ltr">${escape(code)}</code></summary><p>${escape(description)}</p></details>
       ${cells.map(({ text, changed }, j) => `<div class="trace-value${changed ? ' trace-change' : ''}" role="group" aria-label="${escape(`${series[j]}: ${text}${changed ? ', changed' : ''}`)}"><span class="trace-mobile-name" aria-hidden="true">${names[j]}</span><span aria-hidden="true">${changed ? '<span class="trace-delta">Δ</span> ' : ''}<bdi>${escape(text)}</bdi></span></div>`).join('')}
@@ -35,21 +36,21 @@ export function render({ series, lines }) {
 const scope = '[data-va-kind="code-trace"]';
 export const styles = `
 ${scope} .trace-wrap { container-type: inline-size; }
-${scope} .trace-grid { display: grid; grid-template-columns: minmax(0, 2.5fr) repeat(var(--trace-columns), minmax(0, 1fr)); border-block: 1px solid var(--va-rule); }
+${scope} .trace-grid { display: grid; grid-template-columns: minmax(0, 3fr) repeat(var(--trace-columns), minmax(0, 1fr)); border: 1px solid var(--va-rule); border-radius: 6px; background: var(--va-paper-2); }
 ${scope} :is(.trace-head, .trace-lines > li) { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; }
 ${scope} .trace-lines { display: contents; list-style: none; }
-${scope} .trace-head { background: var(--va-paper-3); border-block-end: 1px solid var(--va-rule); font-size: .83rem; font-weight: 650; text-align: center; }
+${scope} .trace-head { background: var(--va-paper-3); border-block-end: 1px solid var(--va-rule); font: ${labelFace()}; text-align: center; }
 ${scope} .trace-head > span { text-align: start; }
 ${scope} .trace-head > * { padding: .35rem .45rem; }
 ${scope} .trace-lines > li + li { border-block-start: 1px solid var(--va-grid); }
 ${scope} .trace-lines > li:is(:hover, :focus-within) { background: var(--va-paper-2); }
 ${scope} .trace-code summary { cursor: pointer; padding: .35rem .45rem; }
-${scope} .trace-number { color: var(--va-ink-3); font: .72rem ui-monospace, monospace; }
-${scope} .trace-code code { font: .9rem ui-monospace, monospace; white-space: pre-wrap; }
-${scope} .trace-code p { font-size: .82rem; margin: .05rem .45rem .43rem; }
-${scope} .trace-value { min-inline-size: 0; margin: .28rem .18rem; padding: .15rem .18rem; text-align: center; font: .85rem/1.35 ui-monospace, monospace; border: 1px solid transparent; }
+${scope} .trace-number { color: var(--va-ink-3); font: ${labelFace()}; }
+${scope} .trace-code code { font: ${labelFace(14)}; white-space: pre-wrap; tab-size: 4; }
+${scope} .trace-code p { font: ${readingFace(14)}; margin: .05rem .45rem .43rem; }
+${scope} .trace-value { min-inline-size: 0; margin: .28rem .18rem; padding: .15rem .18rem; text-align: center; font: ${labelFace(14)}; border: 1px solid transparent; }
 ${scope} .trace-change { background: var(--va-hue-tint); border-color: var(--va-hue-mark); }
-${scope} .trace-delta { font-size: .75em; font-weight: 700; color: var(--va-hue-ink); }
+${scope} .trace-delta { font-size: 12px; font-weight: 700; color: var(--va-hue-ink); }
 ${scope} .trace-mobile-name { display: none; }
 ${scope} .trace-key { color: var(--va-ink-3); font-size: .8rem; margin-block: .45rem 0; }
 @container (max-width: 27rem) {
@@ -57,7 +58,7 @@ ${scope} .trace-key { color: var(--va-ink-3); font-size: .8rem; margin-block: .4
   ${scope} .trace-grid > .trace-head { display: none; }
   ${scope} .trace-lines > li { padding-block: .12rem; }
   ${scope} .trace-code { grid-column: 1 / -1; }
-  ${scope} .trace-mobile-name { display: block; margin-block-end: .14rem; color: var(--va-ink-3); font: 650 .73rem/1.25 system-ui, sans-serif; }
+  ${scope} .trace-mobile-name { display: block; margin-block-end: .14rem; color: var(--va-ink-3); font: ${labelFace()}; }
 }
 @media (forced-colors: active) {
   ${scope} :is(.trace-grid, .trace-head, .trace-lines > li + li, .trace-change) { border-color: currentColor; }

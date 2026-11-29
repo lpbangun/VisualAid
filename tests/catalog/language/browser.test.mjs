@@ -56,6 +56,7 @@ test('language atlas reflows and works by keyboard without JavaScript', { skip: 
     }));
     for (const kind of kinds) {
       const note = visual(kind).last().locator('summary').first();
+      await note.evaluate(e => { e.parentElement.open = false; });
       await note.focus();
       await checkFocus(note);
       await page.keyboard.press('Enter');

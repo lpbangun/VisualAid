@@ -1,6 +1,7 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
 import { specimen } from '../../reference/examples.mjs';
+import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
 
 export const id = 'definition-card';
 export const schema = object({
@@ -29,7 +30,7 @@ export function render({ definition, fits, misses }) {
     const path = fits ? 'M3 10L8 15L17 5' : 'M5 5L15 15M15 5L5 15';
     const glyph = `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="${path}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
     return `<section class="definition-lane"><h3>${glyph}${title}</h3><ul role="list">${cases.map(({ label, description }) =>
-      `<li><details><summary><bdi>${escape(label)}</bdi></summary><p>${escape(description)}</p></details></li>`).join('')}</ul></section>`;
+      `<li><details open><summary><bdi>${escape(label)}</bdi></summary><p>${escape(description)}</p></details></li>`).join('')}</ul></section>`;
   };
   return `<dl class="definition-entry"><dt><bdi>${escape(definition.label)}</bdi></dt><dd>${escape(definition.description)}</dd></dl>
     <div class="definition-lanes">${lane('Fits', fits, true)}${lane('Does not fit', misses, false)}</div>`;
@@ -38,16 +39,17 @@ export function render({ definition, fits, misses }) {
 const scope = '[data-va-kind="definition-card"]';
 export const styles = `
 ${scope} .definition-entry { padding: .45rem .7rem .55rem; margin: 0 0 .8rem; background: var(--va-hue-tint); border-inline-start: 3px solid var(--va-hue-mark); }
-${scope} dt { font: 650 1.45rem/1.35 Georgia, serif; }
-${scope} dd { margin: .18rem 0 0; }
+${scope} dt { font: ${titleFace(24)}; }
+${scope} dd { margin: .18rem 0 0; font: ${readingFace(17)}; }
 ${scope} .definition-lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .65rem 1.1rem; }
-${scope} h3 { display: flex; align-items: center; gap: .4rem; margin: 0; padding: .26rem .35rem; border-block-end: 1px solid var(--va-rule); font: 650 .9rem/1.4 system-ui, sans-serif; }
+${scope} h3 { display: flex; align-items: center; gap: .4rem; margin: 0; padding: .26rem .35rem; border-block-end: 1px solid var(--va-rule); font: ${labelFace()}; }
 ${scope} h3 svg { flex: none; color: var(--va-hue-ink); }
 ${scope} ul { padding: 0; list-style: none; margin: 0; }
 ${scope} li + li { border-block-start: 1px solid var(--va-grid); }
-${scope} summary { padding: .35rem .45rem; cursor: pointer; font-weight: 550; font-size: .94rem; }
+${scope} .definition-lane { border: 1px solid var(--va-grid); background: var(--va-paper-2); border-radius: 6px; padding: 8px; }
+${scope} summary { min-block-size: 34px; padding: .35rem .45rem; cursor: pointer; font: ${titleFace(16)}; }
 ${scope} summary:is(:hover,:focus-visible) { background: var(--va-paper-2); text-decoration: underline; }
-${scope} p { padding-inline: .45rem; font-size: .87rem; margin: 0 0 .33rem; }
+${scope} p { padding-inline: .45rem; font: ${readingFace()}; margin: 0 0 .45rem; }
 @media (forced-colors: active) { ${scope} :is(.definition-entry, h3) { border-color: currentColor; } }`;
 
 function example(level, caption, prompt, term, definition, yes, no) {

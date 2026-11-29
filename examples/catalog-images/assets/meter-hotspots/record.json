@@ -70,7 +70,7 @@
         },
         "subject": {
           "status": "pass",
-          "reason": "The image is a real photograph of a Siemens electricity meter with a mechanical energy register and a rating plate below it."
+          "reason": "The image is a real photograph of a Siemens electricity meter with a mechanical energy register and a rating plate."
         },
         "style": {
           "status": "not-applicable",
@@ -78,7 +78,7 @@
         },
         "suitable": {
           "status": "pass",
-          "reason": "The meter and its main components are clearly visible and appropriate for learners to identify."
+          "reason": "The register digits and technical markings below are clearly visible and suitable for teaching meter identification."
         },
         "locations": {
           "status": "pass",
@@ -97,27 +97,27 @@
             {
               "geometry": {
                 "type": "box",
-                "x": 0.391,
-                "y": 0.185,
+                "x": 0.392,
+                "y": 0.186,
                 "width": 0.378,
-                "height": 0.079
+                "height": 0.077
               },
               "id": "register",
               "pass": true,
-              "reason": "The outlined region encloses the multi-digit energy register window.",
+              "reason": "The leader ends on the digit register, and the outline tightly encloses its window.",
               "location": null
             },
             {
               "geometry": {
                 "type": "box",
-                "x": 0.216,
+                "x": 0.218,
                 "y": 0.471,
-                "width": 0.477,
-                "height": 0.26
+                "width": 0.476,
+                "height": 0.145
               },
               "id": "plate",
               "pass": true,
-              "reason": "The outlined region encloses the rating plate below the register.",
+              "reason": "The leader ends on the rating plate, and the outline encloses its printed specifications.",
               "location": null
             }
           ]
@@ -126,6 +126,7 @@
     }
   ],
   "errors": [],
+  "rejudged": true,
   "file": "image.jpg",
   "id": "meter-hotspots",
   "mime": "image/jpeg",
@@ -156,10 +157,10 @@
       "number": 1,
       "geometry": {
         "type": "box",
-        "x": 0.391,
-        "y": 0.185,
+        "x": 0.392,
+        "y": 0.186,
         "width": 0.378,
-        "height": 0.079
+        "height": 0.077
       }
     },
     {
@@ -172,10 +173,10 @@
       "number": 2,
       "geometry": {
         "type": "box",
-        "x": 0.216,
+        "x": 0.218,
         "y": 0.471,
-        "width": 0.477,
-        "height": 0.26
+        "width": 0.476,
+        "height": 0.145
       }
     }
   ],
@@ -203,7 +204,7 @@
         "plate"
       ]
     },
-    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The image is a real photograph of a Siemens electricity meter with a mechanical energy register and a rating plate below it.\"},\"suitable\":{\"pass\":true,\"reason\":\"The meter and its main components are clearly visible and appropriate for learners to identify.\"},\"parts\":[{\"id\":\"register\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.391,\"y\":0.185,\"width\":0.378,\"height\":0.079}},{\"id\":\"plate\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.216,\"y\":0.471,\"width\":0.477,\"height\":0.26}}]}"
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The image is a real photograph of a Siemens electricity meter with a mechanical energy register and a rating plate.\"},\"suitable\":{\"pass\":true,\"reason\":\"The register digits and technical markings below are clearly visible and suitable for teaching meter identification.\"},\"parts\":[{\"id\":\"register\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.392,\"y\":0.186,\"width\":0.378,\"height\":0.077}},{\"id\":\"plate\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.218,\"y\":0.471,\"width\":0.476,\"height\":0.145}}]}"
   },
   "overlays": [
     {
@@ -218,10 +219,10 @@
           "number": 1,
           "geometry": {
             "type": "box",
-            "x": 0.391,
-            "y": 0.185,
+            "x": 0.392,
+            "y": 0.186,
             "width": 0.378,
-            "height": 0.079
+            "height": 0.077
           }
         },
         {
@@ -234,15 +235,15 @@
           "number": 2,
           "geometry": {
             "type": "box",
-            "x": 0.216,
+            "x": 0.218,
             "y": 0.471,
-            "width": 0.477,
-            "height": 0.26
+            "width": 0.476,
+            "height": 0.145
           }
         }
       ],
       "correctionAllowed": true,
-      "raw": "[{\"id\":\"register\",\"pass\":true,\"reason\":\"The outlined region encloses the multi-digit energy register window.\",\"location\":null},{\"id\":\"plate\",\"pass\":true,\"reason\":\"The outlined region encloses the rating plate below the register.\",\"location\":null}]"
+      "raw": "[{\"id\":\"register\",\"pass\":true,\"reason\":\"The leader ends on the digit register, and the outline tightly encloses its window.\",\"location\":null},{\"id\":\"plate\",\"pass\":true,\"reason\":\"The leader ends on the rating plate, and the outline encloses its printed specifications.\",\"location\":null}]"
     }
   ]
 }

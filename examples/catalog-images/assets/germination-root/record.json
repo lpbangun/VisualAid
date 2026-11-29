@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "germination-root",
+    "lane": "generated",
+    "subject": {
+      "description": "Natural-history illustration of one tan germinating bean in side view. The split seed coat is still partially visible around the bean, a single elongated cream root now projects downward and bends, and a short pale hooked shoot is beginning to emerge upward. Isolated on warm off-white seamless backdrop. No panels, scale marks or arrows.",
+      "parts": []
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Codex built-in image generation",
+    "judge": "Codex vision"
+  },
+  "style": {
+    "name": "Field guide plate",
+    "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+  },
+  "generationNote": "Generated illustration; not evidence.",
+  "runRequests": [
+    {
+      "prompt": "Subject: Natural-history illustration of one tan germinating bean in side view. The split seed coat is still partially visible around the bean, a single elongated cream root now projects downward and bends, and a short pale hooked shoot is beginning to emerge upward. Isolated on warm off-white seamless backdrop. No panels, scale marks or arrows.\nHouse style (Field guide plate): Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing.\nReturn a 1536 × 1024 pixel static PNG, aspect ratio 3:2.\nDraw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "aspect": [
+          3,
+          2
+        ]
+      },
+      "styleName": "Field guide plate"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "generated",
+      "sha256": "4b35bf9d4e612623092c764ab6f146ac6f61803aab18b7c00e188a4f5937c363",
+      "format": "png",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "pass",
+          "reason": "No writing, numbers, labels, or other text appears anywhere in the image."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "Shows one tan germinating bean in side view, with a split seed coat, an elongated downward-bending cream root, and a short hooked shoot emerging upward."
+        },
+        "style": {
+          "status": "pass",
+          "reason": "Realistic form and fine surface detail, restrained natural colors, a clear isolated silhouette, and an airy warm off-white background match the field guide plate style."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The germinating seed and its emerging root and shoot are clearly distinguishable and appropriate for a natural-history teaching illustration."
+        },
+        "locations": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        }
+      },
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "errors": [],
+  "file": "image.png",
+  "id": "germination-root",
+  "mime": "image/png",
+  "width": 1536,
+  "height": 1024,
+  "sha256": "4b35bf9d4e612623092c764ab6f146ac6f61803aab18b7c00e188a4f5937c363",
+  "lane": "generated",
+  "label": "Generated illustration",
+  "annotations": [],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/png",
+      "lane": "generated",
+      "subject": {
+        "description": "Natural-history illustration of one tan germinating bean in side view. The split seed coat is still partially visible around the bean, a single elongated cream root now projects downward and bends, and a short pale hooked shoot is beginning to emerge upward. Isolated on warm off-white seamless backdrop. No panels, scale marks or arrows.",
+        "parts": []
+      },
+      "style": {
+        "name": "Field guide plate",
+        "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+      },
+      "locate": []
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"Shows one tan germinating bean in side view, with a split seed coat, an elongated downward-bending cream root, and a short hooked shoot emerging upward.\"},\"suitable\":{\"pass\":true,\"reason\":\"The germinating seed and its emerging root and shoot are clearly distinguishable and appropriate for a natural-history teaching illustration.\"},\"parts\":[],\"noText\":{\"pass\":true,\"reason\":\"No writing, numbers, labels, or other text appears anywhere in the image.\"},\"style\":{\"pass\":true,\"reason\":\"Realistic form and fine surface detail, restrained natural colors, a clear isolated silhouette, and an airy warm off-white background match the field guide plate style.\"}}"
+  },
+  "overlays": []
+}

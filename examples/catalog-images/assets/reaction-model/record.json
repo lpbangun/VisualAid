@@ -1,0 +1,860 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "reaction-model",
+    "lane": "generated",
+    "subject": {
+      "description": "A physical landscape analogy for an activation energy diagram, not a graph: close side view of a tabletop pale wooden ramp with a smooth high crest between a clearly lower exit shelf on the right and a slightly higher entrance shelf on the left. Show one blue glass marble at the high point, two short side rails and a broad flat wooden base. Quiet museum demonstration plate. No axes, arrows, other symbols, or people.",
+      "parts": [
+        {
+          "id": "start",
+          "name": "Entrance shelf"
+        },
+        {
+          "id": "crest",
+          "name": "Ramp crest"
+        },
+        {
+          "id": "end",
+          "name": "Exit shelf"
+        },
+        {
+          "id": "marble",
+          "name": "Marble"
+        },
+        {
+          "id": "rail",
+          "name": "Side rail"
+        },
+        {
+          "id": "base",
+          "name": "Wooden base"
+        }
+      ]
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Codex built-in image generation",
+    "judge": "Codex vision"
+  },
+  "style": {
+    "name": "Field guide plate",
+    "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+  },
+  "generationNote": "Generated illustration; not evidence.",
+  "runRequests": [
+    {
+      "prompt": "Subject: A physical landscape analogy for an activation energy diagram, not a graph: close side view of a tabletop pale wooden ramp with a smooth high crest between a clearly lower exit shelf on the right and a slightly higher entrance shelf on the left. Show one blue glass marble at the high point, two short side rails and a broad flat wooden base. Quiet museum demonstration plate. No axes, arrows, other symbols, or people.\nMake these parts visible: Entrance shelf; Ramp crest; Exit shelf; Marble; Side rail; Wooden base.\nHouse style (Field guide plate): Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing.\nReturn a 1536 × 1024 pixel static PNG, aspect ratio 3:2.\nDraw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "aspect": [
+          3,
+          2
+        ]
+      },
+      "styleName": "Field guide plate"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "generated",
+      "sha256": "03d238450b613fe436362a0912afbfa14cde7b3eca0a3c2cdb69d26c33d1b8b2",
+      "format": "png",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "pass",
+          "reason": "No writing, numbers, labels, or symbols are visible."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "Shows a pale wooden tabletop ramp with a high smooth crest, higher left entrance, lower right exit, one blue marble, short rails, and a broad base."
+        },
+        "style": {
+          "status": "pass",
+          "reason": "Realistic wood grain and glass, restrained colors, a clear isolated silhouette, and an airy off-white background match the field guide plate style."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The clear height differences and marble at the crest provide an accurate, uncluttered physical analogy for an activation energy barrier."
+        },
+        "locations": {
+          "status": "pass",
+          "reason": "6 of 6 requested annotations have usable locations."
+        },
+        "overlay": {
+          "status": "pass",
+          "reason": "6 of 6 requested marks passed visual overlay verification."
+        }
+      },
+      "width": 1536,
+      "height": 1024,
+      "overlayRounds": [
+        {
+          "marks": [
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.075,
+                    0.511
+                  ],
+                  [
+                    0.214,
+                    0.511
+                  ],
+                  [
+                    0.253,
+                    0.553
+                  ],
+                  [
+                    0.208,
+                    0.567
+                  ],
+                  [
+                    0.047,
+                    0.567
+                  ]
+                ]
+              },
+              "id": "start",
+              "pass": true,
+              "reason": "Leader and outlined region identify the flat entrance shelf on the left.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.449,
+                    0.281
+                  ],
+                  [
+                    0.473,
+                    0.272
+                  ],
+                  [
+                    0.527,
+                    0.273
+                  ],
+                  [
+                    0.555,
+                    0.287
+                  ],
+                  [
+                    0.576,
+                    0.317
+                  ],
+                  [
+                    0.548,
+                    0.321
+                  ],
+                  [
+                    0.518,
+                    0.306
+                  ],
+                  [
+                    0.479,
+                    0.305
+                  ],
+                  [
+                    0.446,
+                    0.318
+                  ],
+                  [
+                    0.416,
+                    0.342
+                  ]
+                ]
+              },
+              "id": "crest",
+              "pass": true,
+              "reason": "Leader and outlined region identify the ramp's highest section.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.786,
+                    0.619
+                  ],
+                  [
+                    0.926,
+                    0.62
+                  ],
+                  [
+                    0.951,
+                    0.683
+                  ],
+                  [
+                    0.797,
+                    0.681
+                  ],
+                  [
+                    0.756,
+                    0.668
+                  ]
+                ]
+              },
+              "id": "end",
+              "pass": true,
+              "reason": "Leader and outlined region identify the lower exit shelf on the right.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "box",
+                "x": 0.469,
+                "y": 0.193,
+                "width": 0.065,
+                "height": 0.103
+              },
+              "id": "marble",
+              "pass": true,
+              "reason": "Leader ends on the blue marble, and the box encloses it.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.032,
+                    0.535
+                  ],
+                  [
+                    0.061,
+                    0.478
+                  ],
+                  [
+                    0.071,
+                    0.475
+                  ],
+                  [
+                    0.076,
+                    0.483
+                  ],
+                  [
+                    0.072,
+                    0.509
+                  ],
+                  [
+                    0.047,
+                    0.574
+                  ],
+                  [
+                    0.032,
+                    0.573
+                  ]
+                ]
+              },
+              "id": "rail",
+              "pass": true,
+              "reason": "Leader and outlined region identify the short left side rail.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.034,
+                    0.708
+                  ],
+                  [
+                    0.967,
+                    0.709
+                  ],
+                  [
+                    0.994,
+                    0.741
+                  ],
+                  [
+                    0.991,
+                    0.799
+                  ],
+                  [
+                    0.98,
+                    0.806
+                  ],
+                  [
+                    0.016,
+                    0.805
+                  ],
+                  [
+                    0.006,
+                    0.794
+                  ],
+                  [
+                    0.005,
+                    0.744
+                  ]
+                ]
+              },
+              "id": "base",
+              "pass": true,
+              "reason": "Leader and outlined region identify the broad wooden base.",
+              "location": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "rejudged": true,
+  "file": "image.png",
+  "id": "reaction-model",
+  "mime": "image/png",
+  "width": 1536,
+  "height": 1024,
+  "sha256": "03d238450b613fe436362a0912afbfa14cde7b3eca0a3c2cdb69d26c33d1b8b2",
+  "lane": "generated",
+  "label": "Generated illustration",
+  "annotations": [
+    {
+      "type": "callout",
+      "entity": {
+        "id": "start",
+        "label": "Entrance shelf",
+        "description": "Locate this feature on the image."
+      },
+      "number": 1,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.075,
+            0.511
+          ],
+          [
+            0.214,
+            0.511
+          ],
+          [
+            0.253,
+            0.553
+          ],
+          [
+            0.208,
+            0.567
+          ],
+          [
+            0.047,
+            0.567
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "crest",
+        "label": "Ramp crest",
+        "description": "Locate this feature on the image."
+      },
+      "number": 2,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.449,
+            0.281
+          ],
+          [
+            0.473,
+            0.272
+          ],
+          [
+            0.527,
+            0.273
+          ],
+          [
+            0.555,
+            0.287
+          ],
+          [
+            0.576,
+            0.317
+          ],
+          [
+            0.548,
+            0.321
+          ],
+          [
+            0.518,
+            0.306
+          ],
+          [
+            0.479,
+            0.305
+          ],
+          [
+            0.446,
+            0.318
+          ],
+          [
+            0.416,
+            0.342
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "end",
+        "label": "Exit shelf",
+        "description": "Locate this feature on the image."
+      },
+      "number": 3,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.786,
+            0.619
+          ],
+          [
+            0.926,
+            0.62
+          ],
+          [
+            0.951,
+            0.683
+          ],
+          [
+            0.797,
+            0.681
+          ],
+          [
+            0.756,
+            0.668
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "marble",
+        "label": "Marble",
+        "description": "Locate this feature on the image."
+      },
+      "number": 4,
+      "geometry": {
+        "type": "box",
+        "x": 0.469,
+        "y": 0.193,
+        "width": 0.065,
+        "height": 0.103
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "rail",
+        "label": "Side rail",
+        "description": "Locate this feature on the image."
+      },
+      "number": 5,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.032,
+            0.535
+          ],
+          [
+            0.061,
+            0.478
+          ],
+          [
+            0.071,
+            0.475
+          ],
+          [
+            0.076,
+            0.483
+          ],
+          [
+            0.072,
+            0.509
+          ],
+          [
+            0.047,
+            0.574
+          ],
+          [
+            0.032,
+            0.573
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "base",
+        "label": "Wooden base",
+        "description": "Locate this feature on the image."
+      },
+      "number": 6,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.034,
+            0.708
+          ],
+          [
+            0.967,
+            0.709
+          ],
+          [
+            0.994,
+            0.741
+          ],
+          [
+            0.991,
+            0.799
+          ],
+          [
+            0.98,
+            0.806
+          ],
+          [
+            0.016,
+            0.805
+          ],
+          [
+            0.006,
+            0.794
+          ],
+          [
+            0.005,
+            0.744
+          ]
+        ]
+      }
+    }
+  ],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/png",
+      "lane": "generated",
+      "subject": {
+        "description": "A physical landscape analogy for an activation energy diagram, not a graph: close side view of a tabletop pale wooden ramp with a smooth high crest between a clearly lower exit shelf on the right and a slightly higher entrance shelf on the left. Show one blue glass marble at the high point, two short side rails and a broad flat wooden base. Quiet museum demonstration plate. No axes, arrows, other symbols, or people.",
+        "parts": [
+          {
+            "id": "start",
+            "name": "Entrance shelf"
+          },
+          {
+            "id": "crest",
+            "name": "Ramp crest"
+          },
+          {
+            "id": "end",
+            "name": "Exit shelf"
+          },
+          {
+            "id": "marble",
+            "name": "Marble"
+          },
+          {
+            "id": "rail",
+            "name": "Side rail"
+          },
+          {
+            "id": "base",
+            "name": "Wooden base"
+          }
+        ]
+      },
+      "style": {
+        "name": "Field guide plate",
+        "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+      },
+      "locate": [
+        "start",
+        "crest",
+        "end",
+        "marble",
+        "rail",
+        "base"
+      ]
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"Shows a pale wooden tabletop ramp with a high smooth crest, higher left entrance, lower right exit, one blue marble, short rails, and a broad base.\"},\"suitable\":{\"pass\":true,\"reason\":\"The clear height differences and marble at the crest provide an accurate, uncluttered physical analogy for an activation energy barrier.\"},\"noText\":{\"pass\":true,\"reason\":\"No writing, numbers, labels, or symbols are visible.\"},\"style\":{\"pass\":true,\"reason\":\"Realistic wood grain and glass, restrained colors, a clear isolated silhouette, and an airy off-white background match the field guide plate style.\"},\"parts\":[{\"id\":\"start\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.075,0.511],[0.214,0.511],[0.253,0.553],[0.208,0.567],[0.047,0.567]]}},{\"id\":\"crest\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.449,0.281],[0.473,0.272],[0.527,0.273],[0.555,0.287],[0.576,0.317],[0.548,0.321],[0.518,0.306],[0.479,0.305],[0.446,0.318],[0.416,0.342]]}},{\"id\":\"end\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.786,0.619],[0.926,0.62],[0.951,0.683],[0.797,0.681],[0.756,0.668]]}},{\"id\":\"marble\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.469,\"y\":0.193,\"width\":0.065,\"height\":0.103}},{\"id\":\"rail\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.032,0.535],[0.061,0.478],[0.071,0.475],[0.076,0.483],[0.072,0.509],[0.047,0.574],[0.032,0.573]]}},{\"id\":\"base\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.034,0.708],[0.967,0.709],[0.994,0.741],[0.991,0.799],[0.98,0.806],[0.016,0.805],[0.006,0.794],[0.005,0.744]]}}]}"
+  },
+  "overlays": [
+    {
+      "marks": [
+        {
+          "type": "callout",
+          "entity": {
+            "id": "start",
+            "label": "Entrance shelf",
+            "description": "Locate this feature on the image."
+          },
+          "number": 1,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.075,
+                0.511
+              ],
+              [
+                0.214,
+                0.511
+              ],
+              [
+                0.253,
+                0.553
+              ],
+              [
+                0.208,
+                0.567
+              ],
+              [
+                0.047,
+                0.567
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "crest",
+            "label": "Ramp crest",
+            "description": "Locate this feature on the image."
+          },
+          "number": 2,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.449,
+                0.281
+              ],
+              [
+                0.473,
+                0.272
+              ],
+              [
+                0.527,
+                0.273
+              ],
+              [
+                0.555,
+                0.287
+              ],
+              [
+                0.576,
+                0.317
+              ],
+              [
+                0.548,
+                0.321
+              ],
+              [
+                0.518,
+                0.306
+              ],
+              [
+                0.479,
+                0.305
+              ],
+              [
+                0.446,
+                0.318
+              ],
+              [
+                0.416,
+                0.342
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "end",
+            "label": "Exit shelf",
+            "description": "Locate this feature on the image."
+          },
+          "number": 3,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.786,
+                0.619
+              ],
+              [
+                0.926,
+                0.62
+              ],
+              [
+                0.951,
+                0.683
+              ],
+              [
+                0.797,
+                0.681
+              ],
+              [
+                0.756,
+                0.668
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "marble",
+            "label": "Marble",
+            "description": "Locate this feature on the image."
+          },
+          "number": 4,
+          "geometry": {
+            "type": "box",
+            "x": 0.469,
+            "y": 0.193,
+            "width": 0.065,
+            "height": 0.103
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "rail",
+            "label": "Side rail",
+            "description": "Locate this feature on the image."
+          },
+          "number": 5,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.032,
+                0.535
+              ],
+              [
+                0.061,
+                0.478
+              ],
+              [
+                0.071,
+                0.475
+              ],
+              [
+                0.076,
+                0.483
+              ],
+              [
+                0.072,
+                0.509
+              ],
+              [
+                0.047,
+                0.574
+              ],
+              [
+                0.032,
+                0.573
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "base",
+            "label": "Wooden base",
+            "description": "Locate this feature on the image."
+          },
+          "number": 6,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.034,
+                0.708
+              ],
+              [
+                0.967,
+                0.709
+              ],
+              [
+                0.994,
+                0.741
+              ],
+              [
+                0.991,
+                0.799
+              ],
+              [
+                0.98,
+                0.806
+              ],
+              [
+                0.016,
+                0.805
+              ],
+              [
+                0.006,
+                0.794
+              ],
+              [
+                0.005,
+                0.744
+              ]
+            ]
+          }
+        }
+      ],
+      "correctionAllowed": true,
+      "raw": "[{\"id\":\"start\",\"pass\":true,\"reason\":\"Leader and outlined region identify the flat entrance shelf on the left.\",\"location\":null},{\"id\":\"crest\",\"pass\":true,\"reason\":\"Leader and outlined region identify the ramp's highest section.\",\"location\":null},{\"id\":\"end\",\"pass\":true,\"reason\":\"Leader and outlined region identify the lower exit shelf on the right.\",\"location\":null},{\"id\":\"marble\",\"pass\":true,\"reason\":\"Leader ends on the blue marble, and the box encloses it.\",\"location\":null},{\"id\":\"rail\",\"pass\":true,\"reason\":\"Leader and outlined region identify the short left side rail.\",\"location\":null},{\"id\":\"base\",\"pass\":true,\"reason\":\"Leader and outlined region identify the broad wooden base.\",\"location\":null}]"
+    }
+  ]
+}

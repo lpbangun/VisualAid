@@ -70,7 +70,7 @@
         },
         "subject": {
           "status": "pass",
-          "reason": "The image is a real photograph of Tower Bridge in London, showing its twin towers, high walkway, and central roadway."
+          "reason": "The image is a real photograph of Tower Bridge in London."
         },
         "style": {
           "status": "not-applicable",
@@ -78,7 +78,7 @@
         },
         "suitable": {
           "status": "pass",
-          "reason": "Both bridge levels are clearly visible and distinguishable, making the photograph suitable for identifying the high walkway and roadway beneath it."
+          "reason": "Both the high walkway connecting the towers and the central roadway beneath it are clearly visible and suitable for identification."
         },
         "locations": {
           "status": "pass",
@@ -96,28 +96,68 @@
           "marks": [
             {
               "geometry": {
-                "type": "box",
-                "x": 0.357,
-                "y": 0.308,
-                "width": 0.295,
-                "height": 0.145
+                "type": "polygon",
+                "points": [
+                  [
+                    0.358,
+                    0.39
+                  ],
+                  [
+                    0.651,
+                    0.307
+                  ],
+                  [
+                    0.652,
+                    0.405
+                  ],
+                  [
+                    0.406,
+                    0.456
+                  ],
+                  [
+                    0.358,
+                    0.429
+                  ]
+                ]
               },
               "id": "walkway",
               "pass": true,
-              "reason": "The outlined region and leader endpoint identify the high walkway spanning the towers.",
+              "reason": "The leader and outlined region identify the high walkway spanning the two towers.",
               "location": null
             },
             {
               "geometry": {
-                "type": "box",
-                "x": 0.421,
-                "y": 0.727,
-                "width": 0.195,
-                "height": 0.035
+                "type": "polygon",
+                "points": [
+                  [
+                    0.38,
+                    0.735
+                  ],
+                  [
+                    0.614,
+                    0.728
+                  ],
+                  [
+                    0.614,
+                    0.79
+                  ],
+                  [
+                    0.528,
+                    0.76
+                  ],
+                  [
+                    0.486,
+                    0.763
+                  ],
+                  [
+                    0.38,
+                    0.805
+                  ]
+                ]
               },
               "id": "roadway",
               "pass": true,
-              "reason": "The outlined region and leader endpoint identify the central roadway beneath the high walkway.",
+              "reason": "The leader and outlined region identify the central roadway span beneath the high walkway.",
               "location": null
             }
           ]
@@ -126,6 +166,7 @@
     }
   ],
   "errors": [],
+  "rejudged": true,
   "file": "image.jpg",
   "id": "bridge-hotspots",
   "mime": "image/jpeg",
@@ -155,11 +196,29 @@
       },
       "number": 1,
       "geometry": {
-        "type": "box",
-        "x": 0.357,
-        "y": 0.308,
-        "width": 0.295,
-        "height": 0.145
+        "type": "polygon",
+        "points": [
+          [
+            0.358,
+            0.39
+          ],
+          [
+            0.651,
+            0.307
+          ],
+          [
+            0.652,
+            0.405
+          ],
+          [
+            0.406,
+            0.456
+          ],
+          [
+            0.358,
+            0.429
+          ]
+        ]
       }
     },
     {
@@ -171,11 +230,33 @@
       },
       "number": 2,
       "geometry": {
-        "type": "box",
-        "x": 0.421,
-        "y": 0.727,
-        "width": 0.195,
-        "height": 0.035
+        "type": "polygon",
+        "points": [
+          [
+            0.38,
+            0.735
+          ],
+          [
+            0.614,
+            0.728
+          ],
+          [
+            0.614,
+            0.79
+          ],
+          [
+            0.528,
+            0.76
+          ],
+          [
+            0.486,
+            0.763
+          ],
+          [
+            0.38,
+            0.805
+          ]
+        ]
       }
     }
   ],
@@ -203,7 +284,7 @@
         "roadway"
       ]
     },
-    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The image is a real photograph of Tower Bridge in London, showing its twin towers, high walkway, and central roadway.\"},\"suitable\":{\"pass\":true,\"reason\":\"Both bridge levels are clearly visible and distinguishable, making the photograph suitable for identifying the high walkway and roadway beneath it.\"},\"parts\":[{\"id\":\"walkway\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.357,\"y\":0.308,\"width\":0.295,\"height\":0.145}},{\"id\":\"roadway\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.421,\"y\":0.727,\"width\":0.195,\"height\":0.035}}]}"
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The image is a real photograph of Tower Bridge in London.\"},\"suitable\":{\"pass\":true,\"reason\":\"Both the high walkway connecting the towers and the central roadway beneath it are clearly visible and suitable for identification.\"},\"parts\":[{\"id\":\"walkway\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.358,0.39],[0.651,0.307],[0.652,0.405],[0.406,0.456],[0.358,0.429]]}},{\"id\":\"roadway\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.38,0.735],[0.614,0.728],[0.614,0.79],[0.528,0.76],[0.486,0.763],[0.38,0.805]]}}]}"
   },
   "overlays": [
     {
@@ -217,11 +298,29 @@
           },
           "number": 1,
           "geometry": {
-            "type": "box",
-            "x": 0.357,
-            "y": 0.308,
-            "width": 0.295,
-            "height": 0.145
+            "type": "polygon",
+            "points": [
+              [
+                0.358,
+                0.39
+              ],
+              [
+                0.651,
+                0.307
+              ],
+              [
+                0.652,
+                0.405
+              ],
+              [
+                0.406,
+                0.456
+              ],
+              [
+                0.358,
+                0.429
+              ]
+            ]
           }
         },
         {
@@ -233,16 +332,38 @@
           },
           "number": 2,
           "geometry": {
-            "type": "box",
-            "x": 0.421,
-            "y": 0.727,
-            "width": 0.195,
-            "height": 0.035
+            "type": "polygon",
+            "points": [
+              [
+                0.38,
+                0.735
+              ],
+              [
+                0.614,
+                0.728
+              ],
+              [
+                0.614,
+                0.79
+              ],
+              [
+                0.528,
+                0.76
+              ],
+              [
+                0.486,
+                0.763
+              ],
+              [
+                0.38,
+                0.805
+              ]
+            ]
           }
         }
       ],
       "correctionAllowed": true,
-      "raw": "[{\"id\":\"walkway\",\"pass\":true,\"reason\":\"The outlined region and leader endpoint identify the high walkway spanning the towers.\",\"location\":null},{\"id\":\"roadway\",\"pass\":true,\"reason\":\"The outlined region and leader endpoint identify the central roadway beneath the high walkway.\",\"location\":null}]"
+      "raw": "[{\"id\":\"walkway\",\"pass\":true,\"reason\":\"The leader and outlined region identify the high walkway spanning the two towers.\",\"location\":null},{\"id\":\"roadway\",\"pass\":true,\"reason\":\"The leader and outlined region identify the central roadway span beneath the high walkway.\",\"location\":null}]"
     }
   ]
 }

@@ -1,0 +1,954 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "transformer-layers",
+    "lane": "generated",
+    "subject": {
+      "description": "Workshop textbook illustration of a simplified electrical transformer with exposed components, no mains connection or live testing. Stacked dark rectangular steel laminations forming an E-I core, two clearly separated copper windings around different core limbs on two pale insulating bobbins, sheet insulation visible at an end, wide foot and bolts to hold it together. Natural side-lit material textures, no arrows, circuit symbols or labels.",
+      "parts": [
+        {
+          "id": "core",
+          "name": "Laminated core"
+        },
+        {
+          "id": "primary",
+          "name": "Left winding"
+        },
+        {
+          "id": "secondary",
+          "name": "Right winding"
+        },
+        {
+          "id": "bobbin",
+          "name": "Insulating bobbin"
+        },
+        {
+          "id": "foot",
+          "name": "Mounting foot"
+        },
+        {
+          "id": "bolt",
+          "name": "Fastener"
+        }
+      ]
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Codex built-in image generation",
+    "judge": "Codex vision"
+  },
+  "style": {
+    "name": "Field guide plate",
+    "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+  },
+  "generationNote": "Generated illustration; not evidence.",
+  "runRequests": [
+    {
+      "prompt": "Subject: Workshop textbook illustration of a simplified electrical transformer with exposed components, no mains connection or live testing. Stacked dark rectangular steel laminations forming an E-I core, two clearly separated copper windings around different core limbs on two pale insulating bobbins, sheet insulation visible at an end, wide foot and bolts to hold it together. Natural side-lit material textures, no arrows, circuit symbols or labels.\nMake these parts visible: Laminated core; Left winding; Right winding; Insulating bobbin; Mounting foot; Fastener.\nHouse style (Field guide plate): Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing.\nReturn a 1536 × 1024 pixel static PNG, aspect ratio 3:2.\nDraw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "aspect": [
+          3,
+          2
+        ]
+      },
+      "styleName": "Field guide plate"
+    },
+    {
+      "prompt": "Subject: Workshop textbook illustration of a simplified electrical transformer with exposed components, no mains connection or live testing. Stacked dark rectangular steel laminations forming an E-I core, two clearly separated copper windings around different core limbs on two pale insulating bobbins, sheet insulation visible at an end, wide foot and bolts to hold it together. Natural side-lit material textures, no arrows, circuit symbols or labels.\nMake these parts visible: Laminated core; Left winding; Right winding; Insulating bobbin; Mounting foot; Fastener.\nHouse style (Field guide plate): Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing.\nRevision: Make the subject and its parts unambiguous and easy to assess.\nReturn a 1536 × 1024 pixel static PNG, aspect ratio 3:2.\nDraw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "aspect": [
+          3,
+          2
+        ]
+      },
+      "styleName": "Field guide plate"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "generated",
+      "sha256": "332844fb40916c89877bcb2f869fffe33a8e2fec00523134673f75f9ae02b444",
+      "format": "png",
+      "pass": false,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "judge": {
+          "status": "fail",
+          "reason": "The vision judge was unavailable or returned a malformed verdict."
+        },
+        "noText": {
+          "status": "skipped",
+          "reason": "No valid vision verdict was available."
+        },
+        "subject": {
+          "status": "skipped",
+          "reason": "No valid vision verdict was available."
+        },
+        "style": {
+          "status": "skipped",
+          "reason": "No valid vision verdict was available."
+        },
+        "suitable": {
+          "status": "skipped",
+          "reason": "No valid vision verdict was available."
+        },
+        "locations": {
+          "status": "skipped",
+          "reason": "No valid vision verdict was available."
+        }
+      },
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "lane": "generated",
+      "sha256": "8014260e5ab1c44d0c4a875d11175d4c3f59f204c93836cd5175c6f44ce89f61",
+      "format": "png",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "pass",
+          "reason": "No writing, numbers or labels are visible."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "Shows a simplified exposed transformer with a laminated steel core, two separated copper windings, pale bobbins, sheet insulation, mounting feet and bolts."
+        },
+        "style": {
+          "status": "pass",
+          "reason": "Realistic material detail, restrained colors, natural lighting and an isolated subject on an airy off-white background match the field guide plate style."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "Clear, plausible construction and distinct components support introductory identification without depicting mains connections or live testing."
+        },
+        "locations": {
+          "status": "pass",
+          "reason": "6 of 6 requested annotations have usable locations."
+        },
+        "overlay": {
+          "status": "pass",
+          "reason": "6 of 6 requested marks passed visual overlay verification."
+        }
+      },
+      "width": 1536,
+      "height": 1024,
+      "overlayRounds": [
+        {
+          "marks": [
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.174,
+                    0.069
+                  ],
+                  [
+                    0.715,
+                    0.006
+                  ],
+                  [
+                    0.813,
+                    0.071
+                  ],
+                  [
+                    0.266,
+                    0.139
+                  ]
+                ]
+              },
+              "id": "core",
+              "pass": true,
+              "reason": "Leader and outlined region identify the stacked steel core laminations.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.172,
+                    0.328
+                  ],
+                  [
+                    0.264,
+                    0.381
+                  ],
+                  [
+                    0.478,
+                    0.352
+                  ],
+                  [
+                    0.478,
+                    0.616
+                  ],
+                  [
+                    0.447,
+                    0.642
+                  ],
+                  [
+                    0.267,
+                    0.663
+                  ],
+                  [
+                    0.172,
+                    0.614
+                  ]
+                ]
+              },
+              "id": "primary",
+              "pass": true,
+              "reason": "Leader terminates on the outlined left copper winding.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.551,
+                    0.273
+                  ],
+                  [
+                    0.642,
+                    0.317
+                  ],
+                  [
+                    0.822,
+                    0.291
+                  ],
+                  [
+                    0.822,
+                    0.561
+                  ],
+                  [
+                    0.795,
+                    0.582
+                  ],
+                  [
+                    0.643,
+                    0.6
+                  ],
+                  [
+                    0.552,
+                    0.555
+                  ]
+                ]
+              },
+              "id": "secondary",
+              "pass": true,
+              "reason": "Leader terminates on the outlined right copper winding.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.146,
+                    0.568
+                  ],
+                  [
+                    0.171,
+                    0.565
+                  ],
+                  [
+                    0.171,
+                    0.614
+                  ],
+                  [
+                    0.267,
+                    0.663
+                  ],
+                  [
+                    0.447,
+                    0.642
+                  ],
+                  [
+                    0.479,
+                    0.615
+                  ],
+                  [
+                    0.48,
+                    0.591
+                  ],
+                  [
+                    0.509,
+                    0.616
+                  ],
+                  [
+                    0.509,
+                    0.65
+                  ],
+                  [
+                    0.268,
+                    0.695
+                  ],
+                  [
+                    0.148,
+                    0.605
+                  ]
+                ]
+              },
+              "id": "bobbin",
+              "pass": true,
+              "reason": "Leader and outline identify the pale lower flange of the insulating bobbin.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.063,
+                    0.849
+                  ],
+                  [
+                    0.153,
+                    0.825
+                  ],
+                  [
+                    0.246,
+                    0.881
+                  ],
+                  [
+                    0.263,
+                    0.933
+                  ],
+                  [
+                    0.247,
+                    0.964
+                  ],
+                  [
+                    0.139,
+                    0.982
+                  ],
+                  [
+                    0.111,
+                    0.973
+                  ],
+                  [
+                    0.061,
+                    0.882
+                  ]
+                ]
+              },
+              "id": "foot",
+              "pass": true,
+              "reason": "Leader terminates on the outlined mounting foot.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "box",
+                "x": 0.282,
+                "y": 0.148,
+                "width": 0.068,
+                "height": 0.101
+              },
+              "id": "bolt",
+              "pass": true,
+              "reason": "Leader and box identify the upper-left fastening bolt.",
+              "location": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "rejudged": true,
+  "file": "image.png",
+  "id": "transformer-layers",
+  "mime": "image/png",
+  "width": 1536,
+  "height": 1024,
+  "sha256": "8014260e5ab1c44d0c4a875d11175d4c3f59f204c93836cd5175c6f44ce89f61",
+  "lane": "generated",
+  "label": "Generated illustration",
+  "annotations": [
+    {
+      "type": "callout",
+      "entity": {
+        "id": "core",
+        "label": "Laminated core",
+        "description": "Locate this feature on the image."
+      },
+      "number": 1,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.174,
+            0.069
+          ],
+          [
+            0.715,
+            0.006
+          ],
+          [
+            0.813,
+            0.071
+          ],
+          [
+            0.266,
+            0.139
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "primary",
+        "label": "Left winding",
+        "description": "Locate this feature on the image."
+      },
+      "number": 2,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.172,
+            0.328
+          ],
+          [
+            0.264,
+            0.381
+          ],
+          [
+            0.478,
+            0.352
+          ],
+          [
+            0.478,
+            0.616
+          ],
+          [
+            0.447,
+            0.642
+          ],
+          [
+            0.267,
+            0.663
+          ],
+          [
+            0.172,
+            0.614
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "secondary",
+        "label": "Right winding",
+        "description": "Locate this feature on the image."
+      },
+      "number": 3,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.551,
+            0.273
+          ],
+          [
+            0.642,
+            0.317
+          ],
+          [
+            0.822,
+            0.291
+          ],
+          [
+            0.822,
+            0.561
+          ],
+          [
+            0.795,
+            0.582
+          ],
+          [
+            0.643,
+            0.6
+          ],
+          [
+            0.552,
+            0.555
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "bobbin",
+        "label": "Insulating bobbin",
+        "description": "Locate this feature on the image."
+      },
+      "number": 4,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.146,
+            0.568
+          ],
+          [
+            0.171,
+            0.565
+          ],
+          [
+            0.171,
+            0.614
+          ],
+          [
+            0.267,
+            0.663
+          ],
+          [
+            0.447,
+            0.642
+          ],
+          [
+            0.479,
+            0.615
+          ],
+          [
+            0.48,
+            0.591
+          ],
+          [
+            0.509,
+            0.616
+          ],
+          [
+            0.509,
+            0.65
+          ],
+          [
+            0.268,
+            0.695
+          ],
+          [
+            0.148,
+            0.605
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "foot",
+        "label": "Mounting foot",
+        "description": "Locate this feature on the image."
+      },
+      "number": 5,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.063,
+            0.849
+          ],
+          [
+            0.153,
+            0.825
+          ],
+          [
+            0.246,
+            0.881
+          ],
+          [
+            0.263,
+            0.933
+          ],
+          [
+            0.247,
+            0.964
+          ],
+          [
+            0.139,
+            0.982
+          ],
+          [
+            0.111,
+            0.973
+          ],
+          [
+            0.061,
+            0.882
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "bolt",
+        "label": "Fastener",
+        "description": "Locate this feature on the image."
+      },
+      "number": 6,
+      "geometry": {
+        "type": "box",
+        "x": 0.282,
+        "y": 0.148,
+        "width": 0.068,
+        "height": 0.101
+      }
+    }
+  ],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/png",
+      "lane": "generated",
+      "subject": {
+        "description": "Workshop textbook illustration of a simplified electrical transformer with exposed components, no mains connection or live testing. Stacked dark rectangular steel laminations forming an E-I core, two clearly separated copper windings around different core limbs on two pale insulating bobbins, sheet insulation visible at an end, wide foot and bolts to hold it together. Natural side-lit material textures, no arrows, circuit symbols or labels.",
+        "parts": [
+          {
+            "id": "core",
+            "name": "Laminated core"
+          },
+          {
+            "id": "primary",
+            "name": "Left winding"
+          },
+          {
+            "id": "secondary",
+            "name": "Right winding"
+          },
+          {
+            "id": "bobbin",
+            "name": "Insulating bobbin"
+          },
+          {
+            "id": "foot",
+            "name": "Mounting foot"
+          },
+          {
+            "id": "bolt",
+            "name": "Fastener"
+          }
+        ]
+      },
+      "style": {
+        "name": "Field guide plate",
+        "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+      },
+      "locate": [
+        "core",
+        "primary",
+        "secondary",
+        "bobbin",
+        "foot",
+        "bolt"
+      ]
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"Shows a simplified exposed transformer with a laminated steel core, two separated copper windings, pale bobbins, sheet insulation, mounting feet and bolts.\"},\"suitable\":{\"pass\":true,\"reason\":\"Clear, plausible construction and distinct components support introductory identification without depicting mains connections or live testing.\"},\"noText\":{\"pass\":true,\"reason\":\"No writing, numbers or labels are visible.\"},\"style\":{\"pass\":true,\"reason\":\"Realistic material detail, restrained colors, natural lighting and an isolated subject on an airy off-white background match the field guide plate style.\"},\"parts\":[{\"id\":\"core\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.174,0.069],[0.715,0.006],[0.813,0.071],[0.266,0.139]]}},{\"id\":\"primary\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.172,0.328],[0.264,0.381],[0.478,0.352],[0.478,0.616],[0.447,0.642],[0.267,0.663],[0.172,0.614]]}},{\"id\":\"secondary\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.551,0.273],[0.642,0.317],[0.822,0.291],[0.822,0.561],[0.795,0.582],[0.643,0.6],[0.552,0.555]]}},{\"id\":\"bobbin\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.146,0.568],[0.171,0.565],[0.171,0.614],[0.267,0.663],[0.447,0.642],[0.479,0.615],[0.48,0.591],[0.509,0.616],[0.509,0.65],[0.268,0.695],[0.148,0.605]]}},{\"id\":\"foot\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.063,0.849],[0.153,0.825],[0.246,0.881],[0.263,0.933],[0.247,0.964],[0.139,0.982],[0.111,0.973],[0.061,0.882]]}},{\"id\":\"bolt\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.282,\"y\":0.148,\"width\":0.068,\"height\":0.101}}]}"
+  },
+  "overlays": [
+    {
+      "marks": [
+        {
+          "type": "callout",
+          "entity": {
+            "id": "core",
+            "label": "Laminated core",
+            "description": "Locate this feature on the image."
+          },
+          "number": 1,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.174,
+                0.069
+              ],
+              [
+                0.715,
+                0.006
+              ],
+              [
+                0.813,
+                0.071
+              ],
+              [
+                0.266,
+                0.139
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "primary",
+            "label": "Left winding",
+            "description": "Locate this feature on the image."
+          },
+          "number": 2,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.172,
+                0.328
+              ],
+              [
+                0.264,
+                0.381
+              ],
+              [
+                0.478,
+                0.352
+              ],
+              [
+                0.478,
+                0.616
+              ],
+              [
+                0.447,
+                0.642
+              ],
+              [
+                0.267,
+                0.663
+              ],
+              [
+                0.172,
+                0.614
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "secondary",
+            "label": "Right winding",
+            "description": "Locate this feature on the image."
+          },
+          "number": 3,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.551,
+                0.273
+              ],
+              [
+                0.642,
+                0.317
+              ],
+              [
+                0.822,
+                0.291
+              ],
+              [
+                0.822,
+                0.561
+              ],
+              [
+                0.795,
+                0.582
+              ],
+              [
+                0.643,
+                0.6
+              ],
+              [
+                0.552,
+                0.555
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "bobbin",
+            "label": "Insulating bobbin",
+            "description": "Locate this feature on the image."
+          },
+          "number": 4,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.146,
+                0.568
+              ],
+              [
+                0.171,
+                0.565
+              ],
+              [
+                0.171,
+                0.614
+              ],
+              [
+                0.267,
+                0.663
+              ],
+              [
+                0.447,
+                0.642
+              ],
+              [
+                0.479,
+                0.615
+              ],
+              [
+                0.48,
+                0.591
+              ],
+              [
+                0.509,
+                0.616
+              ],
+              [
+                0.509,
+                0.65
+              ],
+              [
+                0.268,
+                0.695
+              ],
+              [
+                0.148,
+                0.605
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "foot",
+            "label": "Mounting foot",
+            "description": "Locate this feature on the image."
+          },
+          "number": 5,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.063,
+                0.849
+              ],
+              [
+                0.153,
+                0.825
+              ],
+              [
+                0.246,
+                0.881
+              ],
+              [
+                0.263,
+                0.933
+              ],
+              [
+                0.247,
+                0.964
+              ],
+              [
+                0.139,
+                0.982
+              ],
+              [
+                0.111,
+                0.973
+              ],
+              [
+                0.061,
+                0.882
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "bolt",
+            "label": "Fastener",
+            "description": "Locate this feature on the image."
+          },
+          "number": 6,
+          "geometry": {
+            "type": "box",
+            "x": 0.282,
+            "y": 0.148,
+            "width": 0.068,
+            "height": 0.101
+          }
+        }
+      ],
+      "correctionAllowed": true,
+      "raw": "[{\"id\":\"core\",\"pass\":true,\"reason\":\"Leader and outlined region identify the stacked steel core laminations.\",\"location\":null},{\"id\":\"primary\",\"pass\":true,\"reason\":\"Leader terminates on the outlined left copper winding.\",\"location\":null},{\"id\":\"secondary\",\"pass\":true,\"reason\":\"Leader terminates on the outlined right copper winding.\",\"location\":null},{\"id\":\"bobbin\",\"pass\":true,\"reason\":\"Leader and outline identify the pale lower flange of the insulating bobbin.\",\"location\":null},{\"id\":\"foot\",\"pass\":true,\"reason\":\"Leader terminates on the outlined mounting foot.\",\"location\":null},{\"id\":\"bolt\",\"pass\":true,\"reason\":\"Leader and box identify the upper-left fastening bolt.\",\"location\":null}]"
+    }
+  ]
+}

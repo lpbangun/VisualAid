@@ -9,15 +9,15 @@
       "parts": [
         {
           "id": "north",
-          "name": "Left stone tower"
+          "name": "Left tower roof just below the highest finial (point)"
         },
         {
           "id": "south",
-          "name": "Right stone tower"
+          "name": "Right tower roof just below the highest finial (point)"
         },
         {
           "id": "deck",
-          "name": "Central roadway deck"
+          "name": "Central roadway deck near its underside (point)"
         }
       ]
     },
@@ -74,7 +74,7 @@
         },
         "subject": {
           "status": "pass",
-          "reason": "The image is a real photograph of illuminated Tower Bridge across the Thames, with both stone towers and the roadway clearly visible."
+          "reason": "The image appears to be a real photograph of illuminated Tower Bridge across the Thames, showing both towers and the roadway."
         },
         "style": {
           "status": "not-applicable",
@@ -82,7 +82,7 @@
         },
         "suitable": {
           "status": "pass",
-          "reason": "The photograph accurately shows the bridge and its main structural features, making it appropriate for learners."
+          "reason": "The bridge is clearly recognizable, and both tower roofs and the central roadway are visible for learners to identify."
         },
         "locations": {
           "status": "pass",
@@ -100,41 +100,41 @@
           "marks": [
             {
               "geometry": {
-                "type": "box",
-                "x": 0.311,
-                "y": 0.183,
-                "width": 0.116,
-                "height": 0.556
+                "type": "point",
+                "at": [
+                  0.374,
+                  0.246
+                ]
               },
               "id": "north",
               "pass": true,
-              "reason": "The leader terminates on the left stone tower.",
+              "reason": "Leader ends on the left tower roof just below its highest finial.",
               "location": null
             },
             {
               "geometry": {
-                "type": "box",
-                "x": 0.648,
-                "y": 0.034,
-                "width": 0.128,
-                "height": 0.697
+                "type": "point",
+                "at": [
+                  0.715,
+                  0.127
+                ]
               },
               "id": "south",
               "pass": true,
-              "reason": "The leader terminates on the right stone tower.",
+              "reason": "Leader ends on the right tower roof just below its highest finial.",
               "location": null
             },
             {
               "geometry": {
-                "type": "box",
-                "x": 0.38,
-                "y": 0.727,
-                "width": 0.235,
-                "height": 0.078
+                "type": "point",
+                "at": [
+                  0.5,
+                  0.758
+                ]
               },
               "id": "deck",
               "pass": true,
-              "reason": "The leader terminates on the central roadway deck structure between the towers.",
+              "reason": "Leader ends on the central roadway deck near its underside.",
               "location": null
             }
           ]
@@ -143,6 +143,7 @@
     }
   ],
   "errors": [],
+  "rejudged": true,
   "file": "image.jpg",
   "id": "tower-bridge",
   "mime": "image/jpeg",
@@ -167,48 +168,48 @@
       "type": "callout",
       "entity": {
         "id": "north",
-        "label": "Left stone tower",
+        "label": "Left tower roof just below the highest finial (point)",
         "description": "Locate this feature on the image."
       },
       "number": 1,
       "geometry": {
-        "type": "box",
-        "x": 0.311,
-        "y": 0.183,
-        "width": 0.116,
-        "height": 0.556
+        "type": "point",
+        "at": [
+          0.374,
+          0.246
+        ]
       }
     },
     {
       "type": "callout",
       "entity": {
         "id": "south",
-        "label": "Right stone tower",
+        "label": "Right tower roof just below the highest finial (point)",
         "description": "Locate this feature on the image."
       },
       "number": 2,
       "geometry": {
-        "type": "box",
-        "x": 0.648,
-        "y": 0.034,
-        "width": 0.128,
-        "height": 0.697
+        "type": "point",
+        "at": [
+          0.715,
+          0.127
+        ]
       }
     },
     {
       "type": "callout",
       "entity": {
         "id": "deck",
-        "label": "Central roadway deck",
+        "label": "Central roadway deck near its underside (point)",
         "description": "Locate this feature on the image."
       },
       "number": 3,
       "geometry": {
-        "type": "box",
-        "x": 0.38,
-        "y": 0.727,
-        "width": 0.235,
-        "height": 0.078
+        "type": "point",
+        "at": [
+          0.5,
+          0.758
+        ]
       }
     }
   ],
@@ -222,15 +223,15 @@
         "parts": [
           {
             "id": "north",
-            "name": "Left stone tower"
+            "name": "Left tower roof just below the highest finial (point)"
           },
           {
             "id": "south",
-            "name": "Right stone tower"
+            "name": "Right tower roof just below the highest finial (point)"
           },
           {
             "id": "deck",
-            "name": "Central roadway deck"
+            "name": "Central roadway deck near its underside (point)"
           }
         ]
       },
@@ -241,7 +242,7 @@
         "deck"
       ]
     },
-    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The image is a real photograph of illuminated Tower Bridge across the Thames, with both stone towers and the roadway clearly visible.\"},\"suitable\":{\"pass\":true,\"reason\":\"The photograph accurately shows the bridge and its main structural features, making it appropriate for learners.\"},\"parts\":[{\"id\":\"north\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.311,\"y\":0.183,\"width\":0.116,\"height\":0.556}},{\"id\":\"south\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.648,\"y\":0.034,\"width\":0.128,\"height\":0.697}},{\"id\":\"deck\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.38,\"y\":0.727,\"width\":0.235,\"height\":0.078}}]}"
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The image appears to be a real photograph of illuminated Tower Bridge across the Thames, showing both towers and the roadway.\"},\"suitable\":{\"pass\":true,\"reason\":\"The bridge is clearly recognizable, and both tower roofs and the central roadway are visible for learners to identify.\"},\"parts\":[{\"id\":\"north\",\"visible\":true,\"location\":{\"type\":\"point\",\"at\":[0.374,0.246]}},{\"id\":\"south\",\"visible\":true,\"location\":{\"type\":\"point\",\"at\":[0.715,0.127]}},{\"id\":\"deck\",\"visible\":true,\"location\":{\"type\":\"point\",\"at\":[0.5,0.758]}}]}"
   },
   "overlays": [
     {
@@ -250,53 +251,53 @@
           "type": "callout",
           "entity": {
             "id": "north",
-            "label": "Left stone tower",
+            "label": "Left tower roof just below the highest finial (point)",
             "description": "Locate this feature on the image."
           },
           "number": 1,
           "geometry": {
-            "type": "box",
-            "x": 0.311,
-            "y": 0.183,
-            "width": 0.116,
-            "height": 0.556
+            "type": "point",
+            "at": [
+              0.374,
+              0.246
+            ]
           }
         },
         {
           "type": "callout",
           "entity": {
             "id": "south",
-            "label": "Right stone tower",
+            "label": "Right tower roof just below the highest finial (point)",
             "description": "Locate this feature on the image."
           },
           "number": 2,
           "geometry": {
-            "type": "box",
-            "x": 0.648,
-            "y": 0.034,
-            "width": 0.128,
-            "height": 0.697
+            "type": "point",
+            "at": [
+              0.715,
+              0.127
+            ]
           }
         },
         {
           "type": "callout",
           "entity": {
             "id": "deck",
-            "label": "Central roadway deck",
+            "label": "Central roadway deck near its underside (point)",
             "description": "Locate this feature on the image."
           },
           "number": 3,
           "geometry": {
-            "type": "box",
-            "x": 0.38,
-            "y": 0.727,
-            "width": 0.235,
-            "height": 0.078
+            "type": "point",
+            "at": [
+              0.5,
+              0.758
+            ]
           }
         }
       ],
       "correctionAllowed": true,
-      "raw": "[{\"id\":\"north\",\"pass\":true,\"reason\":\"The leader terminates on the left stone tower.\",\"location\":null},{\"id\":\"south\",\"pass\":true,\"reason\":\"The leader terminates on the right stone tower.\",\"location\":null},{\"id\":\"deck\",\"pass\":true,\"reason\":\"The leader terminates on the central roadway deck structure between the towers.\",\"location\":null}]"
+      "raw": "[{\"id\":\"north\",\"pass\":true,\"reason\":\"Leader ends on the left tower roof just below its highest finial.\",\"location\":null},{\"id\":\"south\",\"pass\":true,\"reason\":\"Leader ends on the right tower roof just below its highest finial.\",\"location\":null},{\"id\":\"deck\",\"pass\":true,\"reason\":\"Leader ends on the central roadway deck near its underside.\",\"location\":null}]"
     }
   ]
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Explicitly opt in to live provider calls. Never imported by an offline build.
 import { createHash } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -11,9 +11,11 @@ import { renderMarginAnnotations } from '../src/catalog/images/annotations.mjs';
 import { requests, annotationIntents, bindPart, style } from '../examples/catalog-images/requests.mjs';
 import { createCommonsSearch, generateWithCodex, judgeWithCodex, judgeOverlayWithCodex } from '../examples/catalog-images/adapters.mjs';
 
-const [permission, ...slugs] = process.argv.slice(2);
+const [permission, ...args] = process.argv.slice(2);
+const rejudge = args.includes('--rejudge');
+const slugs = args.filter(s => s !== '--rejudge');
 if (permission !== '--live' || slugs.some(slug => !requests.some(r => r.slug === slug))) {
-  console.error('Usage: node scripts/catalog-image-assets.mjs --live [asset-slug ...]');
+  console.error('Usage: node scripts/catalog-image-assets.mjs --live [--rejudge] [asset-slug ...]');
   process.exit(2);
 }
 const selected = slugs.length ? requests.filter(r => slugs.includes(r.slug)) : requests;
@@ -58,17 +60,32 @@ async function cropped(candidate, crop) {
 async function composite({bytes, mime, width, height, marks}) {
   await launch();
   const w = 740, h = height / width * w;
-  const {svg, fullHeight, offset = 0} = renderMarginAnnotations(marks, w, h);
+  const {svg, fullHeight, raster:r} = renderMarginAnnotations(marks, w, h, {outlines:marks.length >= 6});
   const page = await (await browser).newPage({deviceScaleFactor:2, viewport:{width:w, height:Math.ceil(fullHeight)}});
   try {
-    await page.setContent(`<body style="margin:0"><img style="display:block;margin-top:${offset}px;width:${w}px;height:${h}px" src="data:${mime};base64,${Buffer.from(bytes).toString('base64')}">${svg.replace('<svg ', '<svg style="position:absolute;top:0;left:0" ' )}</body>`);
+    await page.setContent(`<body style="margin:0"><img style="position:absolute;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px" src="data:${mime};base64,${Buffer.from(bytes).toString('base64')}">${svg.replace('<svg ', '<svg style="position:absolute;top:0;left:0" ' )}</body>`);
     await page.locator('img').evaluate(img => img.decode());
-    return {bytes:await page.screenshot(), raster:{x:0, y:offset, width:w, height:h, plateWidth:w, plateHeight:fullHeight}};
+    return {bytes:await page.screenshot(), raster:{x:r.x, y:r.y, width:r.w, height:r.h, plateWidth:w, plateHeight:fullHeight}};
   } finally { await page.close(); }
 }
 
 async function run(entry) {
   const {slug, lane, subject, query} = entry;
+  const destination = new URL(`../examples/catalog-images/assets/${slug}/`, import.meta.url);
+  let replay = null;
+  if (rejudge) {
+    try {
+      const saved = JSON.parse(await readFile(new URL('record.json', destination), 'utf8'));
+      const {file,mime,sha256,attribution,width,height} = saved;
+      const bytes = await readFile(new URL(file,destination));
+      if (createHash('sha256').update(bytes).digest('hex') !== sha256) throw new Error('Raster no longer matches recorded SHA-256.');
+      replay = {bytes,mime};
+      if (attribution) {
+        const {licenceLabel:_,...credit} = attribution;
+        Object.assign(replay,{sha256,attribution:credit,size:{width,height,aspect:[width,height]}});
+      }
+    } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  }
   const runRequests = [], evaluations = [], overlays = [], verdicts = [], errors = [];
   let image;
   const annotations = annotationIntents(entry);
@@ -80,11 +97,11 @@ async function run(entry) {
   }
   const host = {
     generationSize:LANDSCAPE_SIZE,
-    search:async req => { runRequests.push(req); return logAdapter('search', request => queuedSearch(request, entry.crop), req); },
-    generate:async req => { runRequests.push(req); return logAdapter('generate', generateWithCodex, req); },
+    search:async req => { runRequests.push(req); return replay ?? logAdapter('search', request => queuedSearch(request, entry.crop), req); },
+    generate:async req => { runRequests.push(req); return replay && runRequests.length === 1 ? replay : logAdapter('generate', generateWithCodex, req); },
     evaluate:async req => {
       const {bytes, ...context} = req;
-      const raw = await logAdapter('evaluate', judgeWithCodex, req);
+      const raw = await logAdapter('evaluate', input => judgeWithCodex(input, {detailed:annotations.length >= 6 || entry.mark === 'hotspot'}), req);
       evaluations.push({context, raw});
       return raw;
     },
@@ -101,12 +118,11 @@ async function run(entry) {
   const input = {subject, annotations, bindEntity:bindPart(entry)};
   const result = lane === 'sourced' ? await acquireSourcedPhoto({...input, query}, host) : await acquireGeneratedImage({...input, style}, host);
   const stored = result.status === 'show';
-  const destination = new URL(`../examples/catalog-images/assets/${slug}/`, import.meta.url);
   await mkdir(destination, {recursive:true});
   const filename = stored ? `image.${image.mime === 'image/jpeg' ? 'jpg' : 'png'}` : null;
   if (stored) await writeFile(new URL(filename, destination), image.bytes);
   const record = {version:1, request:entry, status:result.status, provider:{raster:lane === 'sourced' ? 'Wikimedia Commons' : 'Codex built-in image generation', judge:'Codex vision'},
-    ...(lane === 'generated' && {style, generationNote:'Generated illustration; not evidence.'}), runRequests, verdicts, errors,
+    ...(lane === 'generated' && {style, generationNote:'Generated illustration; not evidence.'}), runRequests, verdicts, errors, ...(replay && {rejudged:true}),
     ...(stored ? {file:filename, ...result.asset, annotations:result.annotations, dropped:result.dropped,
       evaluation:evaluations.at(-1), overlays:result.verdicts.at(-1).overlayRounds?.length ? overlays.slice(-result.verdicts.at(-1).overlayRounds.length) : []} : {reason:result.reason})};
   await writeFile(new URL(stored ? 'record.json' : 'failed.json', destination), JSON.stringify(record, null, 2) + '\n');

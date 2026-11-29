@@ -26,7 +26,7 @@ const { script, notices, manifest } = await bundleClient(generated);
 const advertisedCatalogs = catalogs.map(c => c.id);
 const capabilities = catalog.capabilities.map(c => c.id);
 const advancedNotes = new Set(['value-table', 'state-machine', 'cell-grid', 'annotated-illustration', 'code-trace',
-  'network-schematic', 'function-plot', 'parameter-probe']);
+  'network-schematic', 'function-plot', 'parameter-probe', 'hotspot-photo']);
 const specimens = new Map(registeredKinds.map(module => [module.id,
   (imageExamples.get(module.id) ?? module.examples).find(e => e.level === (advancedNotes.has(module.id) ? 'advanced' : 'introductory'))]));
 const slots = new Map(), seals = Object.create(null);

@@ -3,8 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { assets, browserMountSource, catalog, createCatalogHost, discover, kindStyles, mountPolicy, rasterSource, registeredKinds, render, scriptJSON, tokens } from '../../src/catalog/index.mjs';
 import { offlineModuleGraph } from '../../scripts/catalog-browser.mjs';
 import { escape, lineStyle, marker } from '../../src/catalog/drawing.mjs';
-import { realImageExamples } from '../catalog-images/specimens.mjs';
-const imageExamples = await realImageExamples();
+import { extraImageExamples, realImageExamples } from '../catalog-images/specimens.mjs';
+const [imageExamples, imageStudies] = await Promise.all([realImageExamples(), extraImageExamples()]);
 
 const capabilities = catalog.capabilities.map(c => c.id);
 const { kinds } = discover({ capabilities });
@@ -28,7 +28,7 @@ const families = catalog.families.map((family, i) => {
   const failures = [];
   const cards = entries.map(k => {
     if (!k.built) { failures.push([k.name, 'Not built']); return `<span id="kind-${k.id}"></span>`; }
-    const specimens = (imageExamples.get(k.id) ?? modules.get(k.id).examples).map(example => {
+    const specimens = [...(imageExamples.get(k.id) ?? modules.get(k.id).examples), ...(imageStudies.get(k.id) ?? [])].map(example => {
       const note = message => failures.push([`${k.name} / ${example.level}`, message]);
       try {
         const host = createCatalogHost(example.brief, { capabilities, assets: example.assets, evidence: example.evidence });
@@ -77,6 +77,9 @@ ${readFileSync(new URL(assets.tokens), 'utf8')}
 ${readFileSync(new URL(assets.frame), 'utf8')}
 ${kindStyles()}
 ${readFileSync(new URL('./atlas.css', import.meta.url), 'utf8')}
+@media (min-width: 830px) {
+  #image { inline-size: min(72rem, calc(100vw - 4rem)); margin-inline: calc((100% - min(72rem, calc(100vw - 4rem))) / 2); }
+}
 </style>
 </head>
 <body>

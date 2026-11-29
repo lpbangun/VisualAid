@@ -1,0 +1,1943 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "plant-cell",
+    "lane": "generated",
+    "subject": {
+      "description": "Scientific cutaway of a single rectangular plant cell in three-quarter view. Thick cell wall enclosing a thin line of plasma membrane, huge translucent central vacuole, peripheral cytoplasm, nucleus displaced to one side, multiple distinct green oval chloroplasts, a visibly folded orange mitochondrion. Use believable anatomy, with orderly spacing.",
+      "parts": [
+        {
+          "id": "wall",
+          "name": "Cell wall"
+        },
+        {
+          "id": "membrane",
+          "name": "Cell membrane"
+        },
+        {
+          "id": "vacuole",
+          "name": "Central vacuole"
+        },
+        {
+          "id": "nucleus",
+          "name": "Nucleus"
+        },
+        {
+          "id": "chloroplast",
+          "name": "Chloroplast"
+        },
+        {
+          "id": "mitochondrion",
+          "name": "Mitochondrion"
+        },
+        {
+          "id": "cytoplasm",
+          "name": "Cytoplasm"
+        }
+      ]
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Codex built-in image generation",
+    "judge": "Codex vision"
+  },
+  "style": {
+    "name": "Field guide plate",
+    "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+  },
+  "generationNote": "Generated illustration; not evidence.",
+  "runRequests": [
+    {
+      "prompt": "Subject: Scientific cutaway of a single rectangular plant cell in three-quarter view. Thick cell wall enclosing a thin line of plasma membrane, huge translucent central vacuole, peripheral cytoplasm, nucleus displaced to one side, multiple distinct green oval chloroplasts, a visibly folded orange mitochondrion. Use believable anatomy, with orderly spacing.\nMake these parts visible: Cell wall; Cell membrane; Central vacuole; Nucleus; Chloroplast; Mitochondrion; Cytoplasm.\nHouse style (Field guide plate): Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing.\nReturn a 1536 × 1024 pixel static PNG, aspect ratio 3:2.\nDraw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "aspect": [
+          3,
+          2
+        ]
+      },
+      "styleName": "Field guide plate"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "generated",
+      "sha256": "c0d3bf59f2445aa09e73f87f68f150da4d4e3e20f50683eb0fb1a46d2e468410",
+      "format": "png",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "pass",
+          "reason": "No writing, numbers, or labels are visible."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "Shows a single rectangular plant cell in three-quarter cutaway view with all requested structures."
+        },
+        "style": {
+          "status": "pass",
+          "reason": "Refined scientific plate with fine material detail, natural colors, a clear isolated silhouette, and an airy off-white background."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "Believable plant cell anatomy with a large central vacuole, peripheral cytoplasm, displaced nucleus, distinct chloroplasts, and a folded mitochondrion."
+        },
+        "locations": {
+          "status": "pass",
+          "reason": "7 of 7 requested annotations have usable locations."
+        },
+        "overlay": {
+          "status": "pass",
+          "reason": "7 of 7 requested marks passed visual overlay verification."
+        }
+      },
+      "width": 1536,
+      "height": 1024,
+      "overlayRounds": [
+        {
+          "marks": [
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.141,
+                    0.847
+                  ],
+                  [
+                    0.451,
+                    0.789
+                  ],
+                  [
+                    0.726,
+                    0.704
+                  ],
+                  [
+                    0.979,
+                    0.564
+                  ],
+                  [
+                    0.954,
+                    0.738
+                  ],
+                  [
+                    0.934,
+                    0.772
+                  ],
+                  [
+                    0.175,
+                    0.988
+                  ],
+                  [
+                    0.128,
+                    0.955
+                  ]
+                ]
+              },
+              "id": "wall",
+              "pass": true,
+              "reason": "The outlined region follows the thick outer cell wall.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "point",
+                "at": [
+                  0.406,
+                  0.774
+                ]
+              },
+              "id": "membrane",
+              "pass": false,
+              "reason": "The leader ends in cytoplasm above the thin cell membrane.",
+              "location": {
+                "type": "point",
+                "at": [
+                  0.406,
+                  0.791
+                ]
+              }
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.42,
+                    0.189
+                  ],
+                  [
+                    0.623,
+                    0.12
+                  ],
+                  [
+                    0.675,
+                    0.134
+                  ],
+                  [
+                    0.792,
+                    0.22
+                  ],
+                  [
+                    0.871,
+                    0.314
+                  ],
+                  [
+                    0.905,
+                    0.461
+                  ],
+                  [
+                    0.876,
+                    0.571
+                  ],
+                  [
+                    0.767,
+                    0.658
+                  ],
+                  [
+                    0.673,
+                    0.668
+                  ],
+                  [
+                    0.566,
+                    0.633
+                  ],
+                  [
+                    0.366,
+                    0.679
+                  ],
+                  [
+                    0.227,
+                    0.581
+                  ]
+                ]
+              },
+              "id": "vacuole",
+              "pass": true,
+              "reason": "The outline encloses the large central vacuole.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.112,
+                    0.352
+                  ],
+                  [
+                    0.148,
+                    0.315
+                  ],
+                  [
+                    0.196,
+                    0.303
+                  ],
+                  [
+                    0.232,
+                    0.322
+                  ],
+                  [
+                    0.249,
+                    0.365
+                  ],
+                  [
+                    0.246,
+                    0.438
+                  ],
+                  [
+                    0.226,
+                    0.504
+                  ],
+                  [
+                    0.195,
+                    0.538
+                  ],
+                  [
+                    0.152,
+                    0.533
+                  ],
+                  [
+                    0.117,
+                    0.501
+                  ],
+                  [
+                    0.101,
+                    0.445
+                  ],
+                  [
+                    0.1,
+                    0.393
+                  ]
+                ]
+              },
+              "id": "nucleus",
+              "pass": true,
+              "reason": "The outline follows the purple nucleus.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.241,
+                    0.234
+                  ],
+                  [
+                    0.266,
+                    0.204
+                  ],
+                  [
+                    0.314,
+                    0.177
+                  ],
+                  [
+                    0.356,
+                    0.168
+                  ],
+                  [
+                    0.381,
+                    0.18
+                  ],
+                  [
+                    0.386,
+                    0.201
+                  ],
+                  [
+                    0.366,
+                    0.24
+                  ],
+                  [
+                    0.327,
+                    0.278
+                  ],
+                  [
+                    0.287,
+                    0.296
+                  ],
+                  [
+                    0.253,
+                    0.286
+                  ],
+                  [
+                    0.236,
+                    0.264
+                  ]
+                ]
+              },
+              "id": "chloroplast",
+              "pass": true,
+              "reason": "The outline encloses a green chloroplast with stacked internal membranes.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.235,
+                    0.682
+                  ],
+                  [
+                    0.264,
+                    0.66
+                  ],
+                  [
+                    0.303,
+                    0.662
+                  ],
+                  [
+                    0.347,
+                    0.687
+                  ],
+                  [
+                    0.375,
+                    0.719
+                  ],
+                  [
+                    0.381,
+                    0.749
+                  ],
+                  [
+                    0.365,
+                    0.776
+                  ],
+                  [
+                    0.329,
+                    0.79
+                  ],
+                  [
+                    0.284,
+                    0.787
+                  ],
+                  [
+                    0.248,
+                    0.769
+                  ],
+                  [
+                    0.231,
+                    0.739
+                  ],
+                  [
+                    0.229,
+                    0.711
+                  ]
+                ]
+              },
+              "id": "mitochondrion",
+              "pass": true,
+              "reason": "The outline encloses the orange mitochondrion with folded internal membranes.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.42,
+                    0.139
+                  ],
+                  [
+                    0.475,
+                    0.125
+                  ],
+                  [
+                    0.527,
+                    0.115
+                  ],
+                  [
+                    0.568,
+                    0.105
+                  ],
+                  [
+                    0.567,
+                    0.126
+                  ],
+                  [
+                    0.513,
+                    0.139
+                  ],
+                  [
+                    0.459,
+                    0.159
+                  ],
+                  [
+                    0.416,
+                    0.184
+                  ]
+                ]
+              },
+              "id": "cytoplasm",
+              "pass": true,
+              "reason": "The outlined strip lies in peripheral cytoplasm between the vacuole and cell membrane.",
+              "location": null
+            }
+          ]
+        },
+        {
+          "marks": [
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.141,
+                    0.847
+                  ],
+                  [
+                    0.451,
+                    0.789
+                  ],
+                  [
+                    0.726,
+                    0.704
+                  ],
+                  [
+                    0.979,
+                    0.564
+                  ],
+                  [
+                    0.954,
+                    0.738
+                  ],
+                  [
+                    0.934,
+                    0.772
+                  ],
+                  [
+                    0.175,
+                    0.988
+                  ],
+                  [
+                    0.128,
+                    0.955
+                  ]
+                ]
+              },
+              "id": "wall",
+              "pass": true,
+              "reason": "The outline encloses the thick outer cell wall.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "point",
+                "at": [
+                  0.406,
+                  0.791
+                ]
+              },
+              "id": "membrane",
+              "pass": true,
+              "reason": "The leader ends on the thin membrane just inside the cell wall.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.42,
+                    0.189
+                  ],
+                  [
+                    0.623,
+                    0.12
+                  ],
+                  [
+                    0.675,
+                    0.134
+                  ],
+                  [
+                    0.792,
+                    0.22
+                  ],
+                  [
+                    0.871,
+                    0.314
+                  ],
+                  [
+                    0.905,
+                    0.461
+                  ],
+                  [
+                    0.876,
+                    0.571
+                  ],
+                  [
+                    0.767,
+                    0.658
+                  ],
+                  [
+                    0.673,
+                    0.668
+                  ],
+                  [
+                    0.566,
+                    0.633
+                  ],
+                  [
+                    0.366,
+                    0.679
+                  ],
+                  [
+                    0.227,
+                    0.581
+                  ]
+                ]
+              },
+              "id": "vacuole",
+              "pass": true,
+              "reason": "The outline follows the large central vacuole.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.112,
+                    0.352
+                  ],
+                  [
+                    0.148,
+                    0.315
+                  ],
+                  [
+                    0.196,
+                    0.303
+                  ],
+                  [
+                    0.232,
+                    0.322
+                  ],
+                  [
+                    0.249,
+                    0.365
+                  ],
+                  [
+                    0.246,
+                    0.438
+                  ],
+                  [
+                    0.226,
+                    0.504
+                  ],
+                  [
+                    0.195,
+                    0.538
+                  ],
+                  [
+                    0.152,
+                    0.533
+                  ],
+                  [
+                    0.117,
+                    0.501
+                  ],
+                  [
+                    0.101,
+                    0.445
+                  ],
+                  [
+                    0.1,
+                    0.393
+                  ]
+                ]
+              },
+              "id": "nucleus",
+              "pass": true,
+              "reason": "The outline encloses the purple nucleus.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.241,
+                    0.234
+                  ],
+                  [
+                    0.266,
+                    0.204
+                  ],
+                  [
+                    0.314,
+                    0.177
+                  ],
+                  [
+                    0.356,
+                    0.168
+                  ],
+                  [
+                    0.381,
+                    0.18
+                  ],
+                  [
+                    0.386,
+                    0.201
+                  ],
+                  [
+                    0.366,
+                    0.24
+                  ],
+                  [
+                    0.327,
+                    0.278
+                  ],
+                  [
+                    0.287,
+                    0.296
+                  ],
+                  [
+                    0.253,
+                    0.286
+                  ],
+                  [
+                    0.236,
+                    0.264
+                  ]
+                ]
+              },
+              "id": "chloroplast",
+              "pass": true,
+              "reason": "The outline encloses a green chloroplast with stacked internal discs.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.235,
+                    0.682
+                  ],
+                  [
+                    0.264,
+                    0.66
+                  ],
+                  [
+                    0.303,
+                    0.662
+                  ],
+                  [
+                    0.347,
+                    0.687
+                  ],
+                  [
+                    0.375,
+                    0.719
+                  ],
+                  [
+                    0.381,
+                    0.749
+                  ],
+                  [
+                    0.365,
+                    0.776
+                  ],
+                  [
+                    0.329,
+                    0.79
+                  ],
+                  [
+                    0.284,
+                    0.787
+                  ],
+                  [
+                    0.248,
+                    0.769
+                  ],
+                  [
+                    0.231,
+                    0.739
+                  ],
+                  [
+                    0.229,
+                    0.711
+                  ]
+                ]
+              },
+              "id": "mitochondrion",
+              "pass": true,
+              "reason": "The outline encloses the orange mitochondrion with folded inner membrane.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.42,
+                    0.139
+                  ],
+                  [
+                    0.475,
+                    0.125
+                  ],
+                  [
+                    0.527,
+                    0.115
+                  ],
+                  [
+                    0.568,
+                    0.105
+                  ],
+                  [
+                    0.567,
+                    0.126
+                  ],
+                  [
+                    0.513,
+                    0.139
+                  ],
+                  [
+                    0.459,
+                    0.159
+                  ],
+                  [
+                    0.416,
+                    0.184
+                  ]
+                ]
+              },
+              "id": "cytoplasm",
+              "pass": true,
+              "reason": "The outlined strip lies in the peripheral cytoplasm between the vacuole and cell membrane.",
+              "location": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "rejudged": true,
+  "file": "image.png",
+  "id": "plant-cell",
+  "mime": "image/png",
+  "width": 1536,
+  "height": 1024,
+  "sha256": "c0d3bf59f2445aa09e73f87f68f150da4d4e3e20f50683eb0fb1a46d2e468410",
+  "lane": "generated",
+  "label": "Generated illustration",
+  "annotations": [
+    {
+      "type": "callout",
+      "entity": {
+        "id": "wall",
+        "label": "Cell wall",
+        "description": "Locate this feature on the image."
+      },
+      "number": 1,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.141,
+            0.847
+          ],
+          [
+            0.451,
+            0.789
+          ],
+          [
+            0.726,
+            0.704
+          ],
+          [
+            0.979,
+            0.564
+          ],
+          [
+            0.954,
+            0.738
+          ],
+          [
+            0.934,
+            0.772
+          ],
+          [
+            0.175,
+            0.988
+          ],
+          [
+            0.128,
+            0.955
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "membrane",
+        "label": "Cell membrane",
+        "description": "Locate this feature on the image."
+      },
+      "number": 2,
+      "geometry": {
+        "type": "point",
+        "at": [
+          0.406,
+          0.791
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "vacuole",
+        "label": "Central vacuole",
+        "description": "Locate this feature on the image."
+      },
+      "number": 3,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.42,
+            0.189
+          ],
+          [
+            0.623,
+            0.12
+          ],
+          [
+            0.675,
+            0.134
+          ],
+          [
+            0.792,
+            0.22
+          ],
+          [
+            0.871,
+            0.314
+          ],
+          [
+            0.905,
+            0.461
+          ],
+          [
+            0.876,
+            0.571
+          ],
+          [
+            0.767,
+            0.658
+          ],
+          [
+            0.673,
+            0.668
+          ],
+          [
+            0.566,
+            0.633
+          ],
+          [
+            0.366,
+            0.679
+          ],
+          [
+            0.227,
+            0.581
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "nucleus",
+        "label": "Nucleus",
+        "description": "Locate this feature on the image."
+      },
+      "number": 4,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.112,
+            0.352
+          ],
+          [
+            0.148,
+            0.315
+          ],
+          [
+            0.196,
+            0.303
+          ],
+          [
+            0.232,
+            0.322
+          ],
+          [
+            0.249,
+            0.365
+          ],
+          [
+            0.246,
+            0.438
+          ],
+          [
+            0.226,
+            0.504
+          ],
+          [
+            0.195,
+            0.538
+          ],
+          [
+            0.152,
+            0.533
+          ],
+          [
+            0.117,
+            0.501
+          ],
+          [
+            0.101,
+            0.445
+          ],
+          [
+            0.1,
+            0.393
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "chloroplast",
+        "label": "Chloroplast",
+        "description": "Locate this feature on the image."
+      },
+      "number": 5,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.241,
+            0.234
+          ],
+          [
+            0.266,
+            0.204
+          ],
+          [
+            0.314,
+            0.177
+          ],
+          [
+            0.356,
+            0.168
+          ],
+          [
+            0.381,
+            0.18
+          ],
+          [
+            0.386,
+            0.201
+          ],
+          [
+            0.366,
+            0.24
+          ],
+          [
+            0.327,
+            0.278
+          ],
+          [
+            0.287,
+            0.296
+          ],
+          [
+            0.253,
+            0.286
+          ],
+          [
+            0.236,
+            0.264
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "mitochondrion",
+        "label": "Mitochondrion",
+        "description": "Locate this feature on the image."
+      },
+      "number": 6,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.235,
+            0.682
+          ],
+          [
+            0.264,
+            0.66
+          ],
+          [
+            0.303,
+            0.662
+          ],
+          [
+            0.347,
+            0.687
+          ],
+          [
+            0.375,
+            0.719
+          ],
+          [
+            0.381,
+            0.749
+          ],
+          [
+            0.365,
+            0.776
+          ],
+          [
+            0.329,
+            0.79
+          ],
+          [
+            0.284,
+            0.787
+          ],
+          [
+            0.248,
+            0.769
+          ],
+          [
+            0.231,
+            0.739
+          ],
+          [
+            0.229,
+            0.711
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "cytoplasm",
+        "label": "Cytoplasm",
+        "description": "Locate this feature on the image."
+      },
+      "number": 7,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.42,
+            0.139
+          ],
+          [
+            0.475,
+            0.125
+          ],
+          [
+            0.527,
+            0.115
+          ],
+          [
+            0.568,
+            0.105
+          ],
+          [
+            0.567,
+            0.126
+          ],
+          [
+            0.513,
+            0.139
+          ],
+          [
+            0.459,
+            0.159
+          ],
+          [
+            0.416,
+            0.184
+          ]
+        ]
+      }
+    }
+  ],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/png",
+      "lane": "generated",
+      "subject": {
+        "description": "Scientific cutaway of a single rectangular plant cell in three-quarter view. Thick cell wall enclosing a thin line of plasma membrane, huge translucent central vacuole, peripheral cytoplasm, nucleus displaced to one side, multiple distinct green oval chloroplasts, a visibly folded orange mitochondrion. Use believable anatomy, with orderly spacing.",
+        "parts": [
+          {
+            "id": "wall",
+            "name": "Cell wall"
+          },
+          {
+            "id": "membrane",
+            "name": "Cell membrane"
+          },
+          {
+            "id": "vacuole",
+            "name": "Central vacuole"
+          },
+          {
+            "id": "nucleus",
+            "name": "Nucleus"
+          },
+          {
+            "id": "chloroplast",
+            "name": "Chloroplast"
+          },
+          {
+            "id": "mitochondrion",
+            "name": "Mitochondrion"
+          },
+          {
+            "id": "cytoplasm",
+            "name": "Cytoplasm"
+          }
+        ]
+      },
+      "style": {
+        "name": "Field guide plate",
+        "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+      },
+      "locate": [
+        "wall",
+        "membrane",
+        "vacuole",
+        "nucleus",
+        "chloroplast",
+        "mitochondrion",
+        "cytoplasm"
+      ]
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"Shows a single rectangular plant cell in three-quarter cutaway view with all requested structures.\"},\"suitable\":{\"pass\":true,\"reason\":\"Believable plant cell anatomy with a large central vacuole, peripheral cytoplasm, displaced nucleus, distinct chloroplasts, and a folded mitochondrion.\"},\"noText\":{\"pass\":true,\"reason\":\"No writing, numbers, or labels are visible.\"},\"style\":{\"pass\":true,\"reason\":\"Refined scientific plate with fine material detail, natural colors, a clear isolated silhouette, and an airy off-white background.\"},\"parts\":[{\"id\":\"wall\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.141,0.847],[0.451,0.789],[0.726,0.704],[0.979,0.564],[0.954,0.738],[0.934,0.772],[0.175,0.988],[0.128,0.955]]}},{\"id\":\"membrane\",\"visible\":true,\"location\":{\"type\":\"point\",\"at\":[0.406,0.774]}},{\"id\":\"vacuole\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.42,0.189],[0.623,0.12],[0.675,0.134],[0.792,0.22],[0.871,0.314],[0.905,0.461],[0.876,0.571],[0.767,0.658],[0.673,0.668],[0.566,0.633],[0.366,0.679],[0.227,0.581]]}},{\"id\":\"nucleus\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.112,0.352],[0.148,0.315],[0.196,0.303],[0.232,0.322],[0.249,0.365],[0.246,0.438],[0.226,0.504],[0.195,0.538],[0.152,0.533],[0.117,0.501],[0.101,0.445],[0.1,0.393]]}},{\"id\":\"chloroplast\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.241,0.234],[0.266,0.204],[0.314,0.177],[0.356,0.168],[0.381,0.18],[0.386,0.201],[0.366,0.24],[0.327,0.278],[0.287,0.296],[0.253,0.286],[0.236,0.264]]}},{\"id\":\"mitochondrion\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.235,0.682],[0.264,0.66],[0.303,0.662],[0.347,0.687],[0.375,0.719],[0.381,0.749],[0.365,0.776],[0.329,0.79],[0.284,0.787],[0.248,0.769],[0.231,0.739],[0.229,0.711]]}},{\"id\":\"cytoplasm\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.42,0.139],[0.475,0.125],[0.527,0.115],[0.568,0.105],[0.567,0.126],[0.513,0.139],[0.459,0.159],[0.416,0.184]]}}]}"
+  },
+  "overlays": [
+    {
+      "marks": [
+        {
+          "type": "callout",
+          "entity": {
+            "id": "wall",
+            "label": "Cell wall",
+            "description": "Locate this feature on the image."
+          },
+          "number": 1,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.141,
+                0.847
+              ],
+              [
+                0.451,
+                0.789
+              ],
+              [
+                0.726,
+                0.704
+              ],
+              [
+                0.979,
+                0.564
+              ],
+              [
+                0.954,
+                0.738
+              ],
+              [
+                0.934,
+                0.772
+              ],
+              [
+                0.175,
+                0.988
+              ],
+              [
+                0.128,
+                0.955
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "membrane",
+            "label": "Cell membrane",
+            "description": "Locate this feature on the image."
+          },
+          "number": 2,
+          "geometry": {
+            "type": "point",
+            "at": [
+              0.406,
+              0.774
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "vacuole",
+            "label": "Central vacuole",
+            "description": "Locate this feature on the image."
+          },
+          "number": 3,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.42,
+                0.189
+              ],
+              [
+                0.623,
+                0.12
+              ],
+              [
+                0.675,
+                0.134
+              ],
+              [
+                0.792,
+                0.22
+              ],
+              [
+                0.871,
+                0.314
+              ],
+              [
+                0.905,
+                0.461
+              ],
+              [
+                0.876,
+                0.571
+              ],
+              [
+                0.767,
+                0.658
+              ],
+              [
+                0.673,
+                0.668
+              ],
+              [
+                0.566,
+                0.633
+              ],
+              [
+                0.366,
+                0.679
+              ],
+              [
+                0.227,
+                0.581
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "nucleus",
+            "label": "Nucleus",
+            "description": "Locate this feature on the image."
+          },
+          "number": 4,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.112,
+                0.352
+              ],
+              [
+                0.148,
+                0.315
+              ],
+              [
+                0.196,
+                0.303
+              ],
+              [
+                0.232,
+                0.322
+              ],
+              [
+                0.249,
+                0.365
+              ],
+              [
+                0.246,
+                0.438
+              ],
+              [
+                0.226,
+                0.504
+              ],
+              [
+                0.195,
+                0.538
+              ],
+              [
+                0.152,
+                0.533
+              ],
+              [
+                0.117,
+                0.501
+              ],
+              [
+                0.101,
+                0.445
+              ],
+              [
+                0.1,
+                0.393
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "chloroplast",
+            "label": "Chloroplast",
+            "description": "Locate this feature on the image."
+          },
+          "number": 5,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.241,
+                0.234
+              ],
+              [
+                0.266,
+                0.204
+              ],
+              [
+                0.314,
+                0.177
+              ],
+              [
+                0.356,
+                0.168
+              ],
+              [
+                0.381,
+                0.18
+              ],
+              [
+                0.386,
+                0.201
+              ],
+              [
+                0.366,
+                0.24
+              ],
+              [
+                0.327,
+                0.278
+              ],
+              [
+                0.287,
+                0.296
+              ],
+              [
+                0.253,
+                0.286
+              ],
+              [
+                0.236,
+                0.264
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "mitochondrion",
+            "label": "Mitochondrion",
+            "description": "Locate this feature on the image."
+          },
+          "number": 6,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.235,
+                0.682
+              ],
+              [
+                0.264,
+                0.66
+              ],
+              [
+                0.303,
+                0.662
+              ],
+              [
+                0.347,
+                0.687
+              ],
+              [
+                0.375,
+                0.719
+              ],
+              [
+                0.381,
+                0.749
+              ],
+              [
+                0.365,
+                0.776
+              ],
+              [
+                0.329,
+                0.79
+              ],
+              [
+                0.284,
+                0.787
+              ],
+              [
+                0.248,
+                0.769
+              ],
+              [
+                0.231,
+                0.739
+              ],
+              [
+                0.229,
+                0.711
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "cytoplasm",
+            "label": "Cytoplasm",
+            "description": "Locate this feature on the image."
+          },
+          "number": 7,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.42,
+                0.139
+              ],
+              [
+                0.475,
+                0.125
+              ],
+              [
+                0.527,
+                0.115
+              ],
+              [
+                0.568,
+                0.105
+              ],
+              [
+                0.567,
+                0.126
+              ],
+              [
+                0.513,
+                0.139
+              ],
+              [
+                0.459,
+                0.159
+              ],
+              [
+                0.416,
+                0.184
+              ]
+            ]
+          }
+        }
+      ],
+      "correctionAllowed": true,
+      "raw": "[\n  {\"id\":\"wall\",\"pass\":true,\"reason\":\"The outlined region follows the thick outer cell wall.\",\"location\":null},\n  {\"id\":\"membrane\",\"pass\":false,\"reason\":\"The leader ends in cytoplasm above the thin cell membrane.\",\"location\":{\"type\":\"point\",\"at\":[0.406,0.791]}},\n  {\"id\":\"vacuole\",\"pass\":true,\"reason\":\"The outline encloses the large central vacuole.\",\"location\":null},\n  {\"id\":\"nucleus\",\"pass\":true,\"reason\":\"The outline follows the purple nucleus.\",\"location\":null},\n  {\"id\":\"chloroplast\",\"pass\":true,\"reason\":\"The outline encloses a green chloroplast with stacked internal membranes.\",\"location\":null},\n  {\"id\":\"mitochondrion\",\"pass\":true,\"reason\":\"The outline encloses the orange mitochondrion with folded internal membranes.\",\"location\":null},\n  {\"id\":\"cytoplasm\",\"pass\":true,\"reason\":\"The outlined strip lies in peripheral cytoplasm between the vacuole and cell membrane.\",\"location\":null}\n]"
+    },
+    {
+      "marks": [
+        {
+          "type": "callout",
+          "entity": {
+            "id": "wall",
+            "label": "Cell wall",
+            "description": "Locate this feature on the image."
+          },
+          "number": 1,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.141,
+                0.847
+              ],
+              [
+                0.451,
+                0.789
+              ],
+              [
+                0.726,
+                0.704
+              ],
+              [
+                0.979,
+                0.564
+              ],
+              [
+                0.954,
+                0.738
+              ],
+              [
+                0.934,
+                0.772
+              ],
+              [
+                0.175,
+                0.988
+              ],
+              [
+                0.128,
+                0.955
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "membrane",
+            "label": "Cell membrane",
+            "description": "Locate this feature on the image."
+          },
+          "number": 2,
+          "geometry": {
+            "type": "point",
+            "at": [
+              0.406,
+              0.791
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "vacuole",
+            "label": "Central vacuole",
+            "description": "Locate this feature on the image."
+          },
+          "number": 3,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.42,
+                0.189
+              ],
+              [
+                0.623,
+                0.12
+              ],
+              [
+                0.675,
+                0.134
+              ],
+              [
+                0.792,
+                0.22
+              ],
+              [
+                0.871,
+                0.314
+              ],
+              [
+                0.905,
+                0.461
+              ],
+              [
+                0.876,
+                0.571
+              ],
+              [
+                0.767,
+                0.658
+              ],
+              [
+                0.673,
+                0.668
+              ],
+              [
+                0.566,
+                0.633
+              ],
+              [
+                0.366,
+                0.679
+              ],
+              [
+                0.227,
+                0.581
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "nucleus",
+            "label": "Nucleus",
+            "description": "Locate this feature on the image."
+          },
+          "number": 4,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.112,
+                0.352
+              ],
+              [
+                0.148,
+                0.315
+              ],
+              [
+                0.196,
+                0.303
+              ],
+              [
+                0.232,
+                0.322
+              ],
+              [
+                0.249,
+                0.365
+              ],
+              [
+                0.246,
+                0.438
+              ],
+              [
+                0.226,
+                0.504
+              ],
+              [
+                0.195,
+                0.538
+              ],
+              [
+                0.152,
+                0.533
+              ],
+              [
+                0.117,
+                0.501
+              ],
+              [
+                0.101,
+                0.445
+              ],
+              [
+                0.1,
+                0.393
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "chloroplast",
+            "label": "Chloroplast",
+            "description": "Locate this feature on the image."
+          },
+          "number": 5,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.241,
+                0.234
+              ],
+              [
+                0.266,
+                0.204
+              ],
+              [
+                0.314,
+                0.177
+              ],
+              [
+                0.356,
+                0.168
+              ],
+              [
+                0.381,
+                0.18
+              ],
+              [
+                0.386,
+                0.201
+              ],
+              [
+                0.366,
+                0.24
+              ],
+              [
+                0.327,
+                0.278
+              ],
+              [
+                0.287,
+                0.296
+              ],
+              [
+                0.253,
+                0.286
+              ],
+              [
+                0.236,
+                0.264
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "mitochondrion",
+            "label": "Mitochondrion",
+            "description": "Locate this feature on the image."
+          },
+          "number": 6,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.235,
+                0.682
+              ],
+              [
+                0.264,
+                0.66
+              ],
+              [
+                0.303,
+                0.662
+              ],
+              [
+                0.347,
+                0.687
+              ],
+              [
+                0.375,
+                0.719
+              ],
+              [
+                0.381,
+                0.749
+              ],
+              [
+                0.365,
+                0.776
+              ],
+              [
+                0.329,
+                0.79
+              ],
+              [
+                0.284,
+                0.787
+              ],
+              [
+                0.248,
+                0.769
+              ],
+              [
+                0.231,
+                0.739
+              ],
+              [
+                0.229,
+                0.711
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "cytoplasm",
+            "label": "Cytoplasm",
+            "description": "Locate this feature on the image."
+          },
+          "number": 7,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.42,
+                0.139
+              ],
+              [
+                0.475,
+                0.125
+              ],
+              [
+                0.527,
+                0.115
+              ],
+              [
+                0.568,
+                0.105
+              ],
+              [
+                0.567,
+                0.126
+              ],
+              [
+                0.513,
+                0.139
+              ],
+              [
+                0.459,
+                0.159
+              ],
+              [
+                0.416,
+                0.184
+              ]
+            ]
+          }
+        }
+      ],
+      "correctionAllowed": false,
+      "raw": "[{\"id\":\"wall\",\"pass\":true,\"reason\":\"The outline encloses the thick outer cell wall.\",\"location\":null},{\"id\":\"membrane\",\"pass\":true,\"reason\":\"The leader ends on the thin membrane just inside the cell wall.\",\"location\":null},{\"id\":\"vacuole\",\"pass\":true,\"reason\":\"The outline follows the large central vacuole.\",\"location\":null},{\"id\":\"nucleus\",\"pass\":true,\"reason\":\"The outline encloses the purple nucleus.\",\"location\":null},{\"id\":\"chloroplast\",\"pass\":true,\"reason\":\"The outline encloses a green chloroplast with stacked internal discs.\",\"location\":null},{\"id\":\"mitochondrion\",\"pass\":true,\"reason\":\"The outline encloses the orange mitochondrion with folded inner membrane.\",\"location\":null},{\"id\":\"cytoplasm\",\"pass\":true,\"reason\":\"The outlined strip lies in the peripheral cytoplasm between the vacuole and cell membrane.\",\"location\":null}]"
+    }
+  ]
+}

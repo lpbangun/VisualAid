@@ -1,0 +1,1712 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "watershed",
+    "lane": "generated",
+    "subject": {
+      "description": "A wide, continuous landscape textbook plate for the water cycle with a distinct offshore ocean, coastal cliffs, broad pale clouds, a localized rain curtain, snowy mountain summit, and one clearly traceable river winding from mountain valley to ocean. Hills have mixed forest, no people. Naturalistic editorial gouache, not a diagram. No arrows.",
+      "parts": [
+        {
+          "id": "ocean",
+          "name": "Ocean"
+        },
+        {
+          "id": "cloud",
+          "name": "Cloud bank"
+        },
+        {
+          "id": "rain",
+          "name": "Rain curtain"
+        },
+        {
+          "id": "snow",
+          "name": "Snowpack"
+        },
+        {
+          "id": "river",
+          "name": "River"
+        },
+        {
+          "id": "forest",
+          "name": "Forest"
+        }
+      ]
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Codex built-in image generation",
+    "judge": "Codex vision"
+  },
+  "style": {
+    "name": "Field guide plate",
+    "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+  },
+  "generationNote": "Generated illustration; not evidence.",
+  "runRequests": [
+    {
+      "prompt": "Subject: A wide, continuous landscape textbook plate for the water cycle with a distinct offshore ocean, coastal cliffs, broad pale clouds, a localized rain curtain, snowy mountain summit, and one clearly traceable river winding from mountain valley to ocean. Hills have mixed forest, no people. Naturalistic editorial gouache, not a diagram. No arrows.\nMake these parts visible: Ocean; Cloud bank; Rain curtain; Snowpack; River; Forest.\nHouse style (Field guide plate): Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing.\nReturn a 1536 × 1024 pixel static PNG, aspect ratio 3:2.\nDraw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "aspect": [
+          3,
+          2
+        ]
+      },
+      "styleName": "Field guide plate"
+    },
+    {
+      "prompt": "Subject: A wide, continuous landscape textbook plate for the water cycle with a distinct offshore ocean, coastal cliffs, broad pale clouds, a localized rain curtain, snowy mountain summit, and one clearly traceable river winding from mountain valley to ocean. Hills have mixed forest, no people. Naturalistic editorial gouache, not a diagram. No arrows.\nMake these parts visible: Ocean; Cloud bank; Rain curtain; Snowpack; River; Forest.\nHouse style (Field guide plate): Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing.\nRevision: Make the subject and its parts unambiguous and easy to assess.\nReturn a 1536 × 1024 pixel static PNG, aspect ratio 3:2.\nDraw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "aspect": [
+          3,
+          2
+        ]
+      },
+      "styleName": "Field guide plate"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "generated",
+      "sha256": "491dad526fbdc7ac3cef164adfbc9343dc36dbbab85628661195ee7a9312acff",
+      "format": "png",
+      "pass": false,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "judge": {
+          "status": "fail",
+          "reason": "The vision judge was unavailable or returned a malformed verdict."
+        },
+        "noText": {
+          "status": "skipped",
+          "reason": "No valid vision verdict was available."
+        },
+        "subject": {
+          "status": "skipped",
+          "reason": "No valid vision verdict was available."
+        },
+        "style": {
+          "status": "skipped",
+          "reason": "No valid vision verdict was available."
+        },
+        "suitable": {
+          "status": "skipped",
+          "reason": "No valid vision verdict was available."
+        },
+        "locations": {
+          "status": "skipped",
+          "reason": "No valid vision verdict was available."
+        }
+      },
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "lane": "generated",
+      "sha256": "3c35e2be04bf262d3012ddf6043ad444bc76f84ef3367a7b0595125572ea4166",
+      "format": "png",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "pass",
+          "reason": "No writing, numbers, or labels are visible."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "Shows a continuous coastal landscape with offshore ocean, cliffs, broad clouds, localized rain, snowy mountains, mixed forest, and a traceable river reaching the ocean; no people or arrows."
+        },
+        "style": {
+          "status": "pass",
+          "reason": "Fine naturalistic detail, restrained colors, gouache-like texture, and an airy off-white sky suit a refined textbook landscape plate."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The landscape clearly presents major water-cycle features in a naturalistic setting appropriate for learners."
+        },
+        "locations": {
+          "status": "pass",
+          "reason": "6 of 6 requested annotations have usable locations."
+        },
+        "overlay": {
+          "status": "pass",
+          "reason": "6 of 6 requested marks passed visual overlay verification."
+        }
+      },
+      "width": 1536,
+      "height": 1024,
+      "overlayRounds": [
+        {
+          "marks": [
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.002,
+                    0.755
+                  ],
+                  [
+                    0.115,
+                    0.756
+                  ],
+                  [
+                    0.204,
+                    0.804
+                  ],
+                  [
+                    0.314,
+                    0.832
+                  ],
+                  [
+                    0.412,
+                    0.859
+                  ],
+                  [
+                    0.51,
+                    0.904
+                  ],
+                  [
+                    0.553,
+                    0.947
+                  ],
+                  [
+                    0.438,
+                    0.998
+                  ],
+                  [
+                    0.002,
+                    0.998
+                  ]
+                ]
+              },
+              "id": "ocean",
+              "pass": true,
+              "reason": "The leader and outlined region identify the ocean below the coastal cliffs.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.002,
+                    0.135
+                  ],
+                  [
+                    0.077,
+                    0.046
+                  ],
+                  [
+                    0.148,
+                    0.025
+                  ],
+                  [
+                    0.186,
+                    0.049
+                  ],
+                  [
+                    0.262,
+                    0.008
+                  ],
+                  [
+                    0.351,
+                    0.047
+                  ],
+                  [
+                    0.42,
+                    0.018
+                  ],
+                  [
+                    0.531,
+                    0.083
+                  ],
+                  [
+                    0.641,
+                    0.06
+                  ],
+                  [
+                    0.826,
+                    0.108
+                  ],
+                  [
+                    0.632,
+                    0.198
+                  ],
+                  [
+                    0.002,
+                    0.292
+                  ]
+                ]
+              },
+              "id": "cloud",
+              "pass": true,
+              "reason": "The leader ends on the broad cloud bank enclosed by the outline.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.203,
+                    0.215
+                  ],
+                  [
+                    0.435,
+                    0.224
+                  ],
+                  [
+                    0.399,
+                    0.347
+                  ],
+                  [
+                    0.352,
+                    0.375
+                  ],
+                  [
+                    0.167,
+                    0.371
+                  ]
+                ]
+              },
+              "id": "rain",
+              "pass": true,
+              "reason": "The outline encloses the visible curtain of rain beneath the clouds.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.831,
+                    0.149
+                  ],
+                  [
+                    0.86,
+                    0.134
+                  ],
+                  [
+                    0.914,
+                    0.156
+                  ],
+                  [
+                    0.958,
+                    0.192
+                  ],
+                  [
+                    0.998,
+                    0.21
+                  ],
+                  [
+                    0.997,
+                    0.247
+                  ],
+                  [
+                    0.925,
+                    0.257
+                  ],
+                  [
+                    0.858,
+                    0.304
+                  ],
+                  [
+                    0.815,
+                    0.326
+                  ],
+                  [
+                    0.811,
+                    0.276
+                  ],
+                  [
+                    0.722,
+                    0.232
+                  ],
+                  [
+                    0.775,
+                    0.196
+                  ]
+                ]
+              },
+              "id": "snow",
+              "pass": true,
+              "reason": "The leader and outline identify the snow-covered mountain summit.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.798,
+                    0.431
+                  ],
+                  [
+                    0.778,
+                    0.466
+                  ],
+                  [
+                    0.614,
+                    0.505
+                  ],
+                  [
+                    0.742,
+                    0.55
+                  ],
+                  [
+                    0.534,
+                    0.624
+                  ],
+                  [
+                    0.664,
+                    0.699
+                  ],
+                  [
+                    0.326,
+                    0.85
+                  ],
+                  [
+                    0.4,
+                    0.792
+                  ],
+                  [
+                    0.62,
+                    0.698
+                  ],
+                  [
+                    0.506,
+                    0.621
+                  ],
+                  [
+                    0.706,
+                    0.551
+                  ],
+                  [
+                    0.594,
+                    0.499
+                  ]
+                ]
+              },
+              "id": "river",
+              "pass": false,
+              "reason": "The angular outline crosses forest and hills instead of following the visible river.",
+              "location": {
+                "type": "point",
+                "at": [
+                  0.78,
+                  0.383
+                ]
+              }
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.337,
+                    0.501
+                  ],
+                  [
+                    0.405,
+                    0.522
+                  ],
+                  [
+                    0.468,
+                    0.569
+                  ],
+                  [
+                    0.52,
+                    0.646
+                  ],
+                  [
+                    0.464,
+                    0.715
+                  ],
+                  [
+                    0.407,
+                    0.738
+                  ],
+                  [
+                    0.358,
+                    0.692
+                  ],
+                  [
+                    0.318,
+                    0.616
+                  ],
+                  [
+                    0.307,
+                    0.548
+                  ]
+                ]
+              },
+              "id": "forest",
+              "pass": true,
+              "reason": "The leader terminates within an outlined area of dense trees.",
+              "location": null
+            }
+          ]
+        },
+        {
+          "marks": [
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.002,
+                    0.755
+                  ],
+                  [
+                    0.115,
+                    0.756
+                  ],
+                  [
+                    0.204,
+                    0.804
+                  ],
+                  [
+                    0.314,
+                    0.832
+                  ],
+                  [
+                    0.412,
+                    0.859
+                  ],
+                  [
+                    0.51,
+                    0.904
+                  ],
+                  [
+                    0.553,
+                    0.947
+                  ],
+                  [
+                    0.438,
+                    0.998
+                  ],
+                  [
+                    0.002,
+                    0.998
+                  ]
+                ]
+              },
+              "id": "ocean",
+              "pass": true,
+              "reason": "The outlined region covers the offshore ocean.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.002,
+                    0.135
+                  ],
+                  [
+                    0.077,
+                    0.046
+                  ],
+                  [
+                    0.148,
+                    0.025
+                  ],
+                  [
+                    0.186,
+                    0.049
+                  ],
+                  [
+                    0.262,
+                    0.008
+                  ],
+                  [
+                    0.351,
+                    0.047
+                  ],
+                  [
+                    0.42,
+                    0.018
+                  ],
+                  [
+                    0.531,
+                    0.083
+                  ],
+                  [
+                    0.641,
+                    0.06
+                  ],
+                  [
+                    0.826,
+                    0.108
+                  ],
+                  [
+                    0.632,
+                    0.198
+                  ],
+                  [
+                    0.002,
+                    0.292
+                  ]
+                ]
+              },
+              "id": "cloud",
+              "pass": true,
+              "reason": "The outlined region follows the broad cloud bank.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.203,
+                    0.215
+                  ],
+                  [
+                    0.435,
+                    0.224
+                  ],
+                  [
+                    0.399,
+                    0.347
+                  ],
+                  [
+                    0.352,
+                    0.375
+                  ],
+                  [
+                    0.167,
+                    0.371
+                  ]
+                ]
+              },
+              "id": "rain",
+              "pass": true,
+              "reason": "The outlined region encloses the visible rain curtain.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.831,
+                    0.149
+                  ],
+                  [
+                    0.86,
+                    0.134
+                  ],
+                  [
+                    0.914,
+                    0.156
+                  ],
+                  [
+                    0.958,
+                    0.192
+                  ],
+                  [
+                    0.998,
+                    0.21
+                  ],
+                  [
+                    0.997,
+                    0.247
+                  ],
+                  [
+                    0.925,
+                    0.257
+                  ],
+                  [
+                    0.858,
+                    0.304
+                  ],
+                  [
+                    0.815,
+                    0.326
+                  ],
+                  [
+                    0.811,
+                    0.276
+                  ],
+                  [
+                    0.722,
+                    0.232
+                  ],
+                  [
+                    0.775,
+                    0.196
+                  ]
+                ]
+              },
+              "id": "snow",
+              "pass": true,
+              "reason": "The outlined region encloses the mountain snowpack.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "point",
+                "at": [
+                  0.78,
+                  0.383
+                ]
+              },
+              "id": "river",
+              "pass": true,
+              "reason": "The leader terminates on the river in the mountain valley.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.337,
+                    0.501
+                  ],
+                  [
+                    0.405,
+                    0.522
+                  ],
+                  [
+                    0.468,
+                    0.569
+                  ],
+                  [
+                    0.52,
+                    0.646
+                  ],
+                  [
+                    0.464,
+                    0.715
+                  ],
+                  [
+                    0.407,
+                    0.738
+                  ],
+                  [
+                    0.358,
+                    0.692
+                  ],
+                  [
+                    0.318,
+                    0.616
+                  ],
+                  [
+                    0.307,
+                    0.548
+                  ]
+                ]
+              },
+              "id": "forest",
+              "pass": true,
+              "reason": "The outlined region contains a dense stand of trees.",
+              "location": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "rejudged": true,
+  "file": "image.png",
+  "id": "watershed",
+  "mime": "image/png",
+  "width": 1536,
+  "height": 1024,
+  "sha256": "3c35e2be04bf262d3012ddf6043ad444bc76f84ef3367a7b0595125572ea4166",
+  "lane": "generated",
+  "label": "Generated illustration",
+  "annotations": [
+    {
+      "type": "callout",
+      "entity": {
+        "id": "ocean",
+        "label": "Ocean",
+        "description": "Locate this feature on the image."
+      },
+      "number": 1,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.002,
+            0.755
+          ],
+          [
+            0.115,
+            0.756
+          ],
+          [
+            0.204,
+            0.804
+          ],
+          [
+            0.314,
+            0.832
+          ],
+          [
+            0.412,
+            0.859
+          ],
+          [
+            0.51,
+            0.904
+          ],
+          [
+            0.553,
+            0.947
+          ],
+          [
+            0.438,
+            0.998
+          ],
+          [
+            0.002,
+            0.998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "cloud",
+        "label": "Cloud bank",
+        "description": "Locate this feature on the image."
+      },
+      "number": 2,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.002,
+            0.135
+          ],
+          [
+            0.077,
+            0.046
+          ],
+          [
+            0.148,
+            0.025
+          ],
+          [
+            0.186,
+            0.049
+          ],
+          [
+            0.262,
+            0.008
+          ],
+          [
+            0.351,
+            0.047
+          ],
+          [
+            0.42,
+            0.018
+          ],
+          [
+            0.531,
+            0.083
+          ],
+          [
+            0.641,
+            0.06
+          ],
+          [
+            0.826,
+            0.108
+          ],
+          [
+            0.632,
+            0.198
+          ],
+          [
+            0.002,
+            0.292
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "rain",
+        "label": "Rain curtain",
+        "description": "Locate this feature on the image."
+      },
+      "number": 3,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.203,
+            0.215
+          ],
+          [
+            0.435,
+            0.224
+          ],
+          [
+            0.399,
+            0.347
+          ],
+          [
+            0.352,
+            0.375
+          ],
+          [
+            0.167,
+            0.371
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "snow",
+        "label": "Snowpack",
+        "description": "Locate this feature on the image."
+      },
+      "number": 4,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.831,
+            0.149
+          ],
+          [
+            0.86,
+            0.134
+          ],
+          [
+            0.914,
+            0.156
+          ],
+          [
+            0.958,
+            0.192
+          ],
+          [
+            0.998,
+            0.21
+          ],
+          [
+            0.997,
+            0.247
+          ],
+          [
+            0.925,
+            0.257
+          ],
+          [
+            0.858,
+            0.304
+          ],
+          [
+            0.815,
+            0.326
+          ],
+          [
+            0.811,
+            0.276
+          ],
+          [
+            0.722,
+            0.232
+          ],
+          [
+            0.775,
+            0.196
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "river",
+        "label": "River",
+        "description": "Locate this feature on the image."
+      },
+      "number": 5,
+      "geometry": {
+        "type": "point",
+        "at": [
+          0.78,
+          0.383
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "forest",
+        "label": "Forest",
+        "description": "Locate this feature on the image."
+      },
+      "number": 6,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.337,
+            0.501
+          ],
+          [
+            0.405,
+            0.522
+          ],
+          [
+            0.468,
+            0.569
+          ],
+          [
+            0.52,
+            0.646
+          ],
+          [
+            0.464,
+            0.715
+          ],
+          [
+            0.407,
+            0.738
+          ],
+          [
+            0.358,
+            0.692
+          ],
+          [
+            0.318,
+            0.616
+          ],
+          [
+            0.307,
+            0.548
+          ]
+        ]
+      }
+    }
+  ],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/png",
+      "lane": "generated",
+      "subject": {
+        "description": "A wide, continuous landscape textbook plate for the water cycle with a distinct offshore ocean, coastal cliffs, broad pale clouds, a localized rain curtain, snowy mountain summit, and one clearly traceable river winding from mountain valley to ocean. Hills have mixed forest, no people. Naturalistic editorial gouache, not a diagram. No arrows.",
+        "parts": [
+          {
+            "id": "ocean",
+            "name": "Ocean"
+          },
+          {
+            "id": "cloud",
+            "name": "Cloud bank"
+          },
+          {
+            "id": "rain",
+            "name": "Rain curtain"
+          },
+          {
+            "id": "snow",
+            "name": "Snowpack"
+          },
+          {
+            "id": "river",
+            "name": "River"
+          },
+          {
+            "id": "forest",
+            "name": "Forest"
+          }
+        ]
+      },
+      "style": {
+        "name": "Field guide plate",
+        "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+      },
+      "locate": [
+        "ocean",
+        "cloud",
+        "rain",
+        "snow",
+        "river",
+        "forest"
+      ]
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"Shows a continuous coastal landscape with offshore ocean, cliffs, broad clouds, localized rain, snowy mountains, mixed forest, and a traceable river reaching the ocean; no people or arrows.\"},\"suitable\":{\"pass\":true,\"reason\":\"The landscape clearly presents major water-cycle features in a naturalistic setting appropriate for learners.\"},\"noText\":{\"pass\":true,\"reason\":\"No writing, numbers, or labels are visible.\"},\"style\":{\"pass\":true,\"reason\":\"Fine naturalistic detail, restrained colors, gouache-like texture, and an airy off-white sky suit a refined textbook landscape plate.\"},\"parts\":[{\"id\":\"ocean\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.002,0.755],[0.115,0.756],[0.204,0.804],[0.314,0.832],[0.412,0.859],[0.51,0.904],[0.553,0.947],[0.438,0.998],[0.002,0.998]]}},{\"id\":\"cloud\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.002,0.135],[0.077,0.046],[0.148,0.025],[0.186,0.049],[0.262,0.008],[0.351,0.047],[0.42,0.018],[0.531,0.083],[0.641,0.06],[0.826,0.108],[0.632,0.198],[0.002,0.292]]}},{\"id\":\"rain\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.203,0.215],[0.435,0.224],[0.399,0.347],[0.352,0.375],[0.167,0.371]]}},{\"id\":\"snow\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.831,0.149],[0.86,0.134],[0.914,0.156],[0.958,0.192],[0.998,0.21],[0.997,0.247],[0.925,0.257],[0.858,0.304],[0.815,0.326],[0.811,0.276],[0.722,0.232],[0.775,0.196]]}},{\"id\":\"river\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.798,0.431],[0.778,0.466],[0.614,0.505],[0.742,0.55],[0.534,0.624],[0.664,0.699],[0.326,0.85],[0.4,0.792],[0.62,0.698],[0.506,0.621],[0.706,0.551],[0.594,0.499]]}},{\"id\":\"forest\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.337,0.501],[0.405,0.522],[0.468,0.569],[0.52,0.646],[0.464,0.715],[0.407,0.738],[0.358,0.692],[0.318,0.616],[0.307,0.548]]}}]}"
+  },
+  "overlays": [
+    {
+      "marks": [
+        {
+          "type": "callout",
+          "entity": {
+            "id": "ocean",
+            "label": "Ocean",
+            "description": "Locate this feature on the image."
+          },
+          "number": 1,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.002,
+                0.755
+              ],
+              [
+                0.115,
+                0.756
+              ],
+              [
+                0.204,
+                0.804
+              ],
+              [
+                0.314,
+                0.832
+              ],
+              [
+                0.412,
+                0.859
+              ],
+              [
+                0.51,
+                0.904
+              ],
+              [
+                0.553,
+                0.947
+              ],
+              [
+                0.438,
+                0.998
+              ],
+              [
+                0.002,
+                0.998
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "cloud",
+            "label": "Cloud bank",
+            "description": "Locate this feature on the image."
+          },
+          "number": 2,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.002,
+                0.135
+              ],
+              [
+                0.077,
+                0.046
+              ],
+              [
+                0.148,
+                0.025
+              ],
+              [
+                0.186,
+                0.049
+              ],
+              [
+                0.262,
+                0.008
+              ],
+              [
+                0.351,
+                0.047
+              ],
+              [
+                0.42,
+                0.018
+              ],
+              [
+                0.531,
+                0.083
+              ],
+              [
+                0.641,
+                0.06
+              ],
+              [
+                0.826,
+                0.108
+              ],
+              [
+                0.632,
+                0.198
+              ],
+              [
+                0.002,
+                0.292
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "rain",
+            "label": "Rain curtain",
+            "description": "Locate this feature on the image."
+          },
+          "number": 3,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.203,
+                0.215
+              ],
+              [
+                0.435,
+                0.224
+              ],
+              [
+                0.399,
+                0.347
+              ],
+              [
+                0.352,
+                0.375
+              ],
+              [
+                0.167,
+                0.371
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "snow",
+            "label": "Snowpack",
+            "description": "Locate this feature on the image."
+          },
+          "number": 4,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.831,
+                0.149
+              ],
+              [
+                0.86,
+                0.134
+              ],
+              [
+                0.914,
+                0.156
+              ],
+              [
+                0.958,
+                0.192
+              ],
+              [
+                0.998,
+                0.21
+              ],
+              [
+                0.997,
+                0.247
+              ],
+              [
+                0.925,
+                0.257
+              ],
+              [
+                0.858,
+                0.304
+              ],
+              [
+                0.815,
+                0.326
+              ],
+              [
+                0.811,
+                0.276
+              ],
+              [
+                0.722,
+                0.232
+              ],
+              [
+                0.775,
+                0.196
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "river",
+            "label": "River",
+            "description": "Locate this feature on the image."
+          },
+          "number": 5,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.798,
+                0.431
+              ],
+              [
+                0.778,
+                0.466
+              ],
+              [
+                0.614,
+                0.505
+              ],
+              [
+                0.742,
+                0.55
+              ],
+              [
+                0.534,
+                0.624
+              ],
+              [
+                0.664,
+                0.699
+              ],
+              [
+                0.326,
+                0.85
+              ],
+              [
+                0.4,
+                0.792
+              ],
+              [
+                0.62,
+                0.698
+              ],
+              [
+                0.506,
+                0.621
+              ],
+              [
+                0.706,
+                0.551
+              ],
+              [
+                0.594,
+                0.499
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "forest",
+            "label": "Forest",
+            "description": "Locate this feature on the image."
+          },
+          "number": 6,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.337,
+                0.501
+              ],
+              [
+                0.405,
+                0.522
+              ],
+              [
+                0.468,
+                0.569
+              ],
+              [
+                0.52,
+                0.646
+              ],
+              [
+                0.464,
+                0.715
+              ],
+              [
+                0.407,
+                0.738
+              ],
+              [
+                0.358,
+                0.692
+              ],
+              [
+                0.318,
+                0.616
+              ],
+              [
+                0.307,
+                0.548
+              ]
+            ]
+          }
+        }
+      ],
+      "correctionAllowed": true,
+      "raw": "[\n  {\"id\":\"ocean\",\"pass\":true,\"reason\":\"The leader and outlined region identify the ocean below the coastal cliffs.\",\"location\":null},\n  {\"id\":\"cloud\",\"pass\":true,\"reason\":\"The leader ends on the broad cloud bank enclosed by the outline.\",\"location\":null},\n  {\"id\":\"rain\",\"pass\":true,\"reason\":\"The outline encloses the visible curtain of rain beneath the clouds.\",\"location\":null},\n  {\"id\":\"snow\",\"pass\":true,\"reason\":\"The leader and outline identify the snow-covered mountain summit.\",\"location\":null},\n  {\"id\":\"river\",\"pass\":false,\"reason\":\"The angular outline crosses forest and hills instead of following the visible river.\",\"location\":{\"type\":\"point\",\"at\":[0.78,0.383]}},\n  {\"id\":\"forest\",\"pass\":true,\"reason\":\"The leader terminates within an outlined area of dense trees.\",\"location\":null}\n]"
+    },
+    {
+      "marks": [
+        {
+          "type": "callout",
+          "entity": {
+            "id": "ocean",
+            "label": "Ocean",
+            "description": "Locate this feature on the image."
+          },
+          "number": 1,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.002,
+                0.755
+              ],
+              [
+                0.115,
+                0.756
+              ],
+              [
+                0.204,
+                0.804
+              ],
+              [
+                0.314,
+                0.832
+              ],
+              [
+                0.412,
+                0.859
+              ],
+              [
+                0.51,
+                0.904
+              ],
+              [
+                0.553,
+                0.947
+              ],
+              [
+                0.438,
+                0.998
+              ],
+              [
+                0.002,
+                0.998
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "cloud",
+            "label": "Cloud bank",
+            "description": "Locate this feature on the image."
+          },
+          "number": 2,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.002,
+                0.135
+              ],
+              [
+                0.077,
+                0.046
+              ],
+              [
+                0.148,
+                0.025
+              ],
+              [
+                0.186,
+                0.049
+              ],
+              [
+                0.262,
+                0.008
+              ],
+              [
+                0.351,
+                0.047
+              ],
+              [
+                0.42,
+                0.018
+              ],
+              [
+                0.531,
+                0.083
+              ],
+              [
+                0.641,
+                0.06
+              ],
+              [
+                0.826,
+                0.108
+              ],
+              [
+                0.632,
+                0.198
+              ],
+              [
+                0.002,
+                0.292
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "rain",
+            "label": "Rain curtain",
+            "description": "Locate this feature on the image."
+          },
+          "number": 3,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.203,
+                0.215
+              ],
+              [
+                0.435,
+                0.224
+              ],
+              [
+                0.399,
+                0.347
+              ],
+              [
+                0.352,
+                0.375
+              ],
+              [
+                0.167,
+                0.371
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "snow",
+            "label": "Snowpack",
+            "description": "Locate this feature on the image."
+          },
+          "number": 4,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.831,
+                0.149
+              ],
+              [
+                0.86,
+                0.134
+              ],
+              [
+                0.914,
+                0.156
+              ],
+              [
+                0.958,
+                0.192
+              ],
+              [
+                0.998,
+                0.21
+              ],
+              [
+                0.997,
+                0.247
+              ],
+              [
+                0.925,
+                0.257
+              ],
+              [
+                0.858,
+                0.304
+              ],
+              [
+                0.815,
+                0.326
+              ],
+              [
+                0.811,
+                0.276
+              ],
+              [
+                0.722,
+                0.232
+              ],
+              [
+                0.775,
+                0.196
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "river",
+            "label": "River",
+            "description": "Locate this feature on the image."
+          },
+          "number": 5,
+          "geometry": {
+            "type": "point",
+            "at": [
+              0.78,
+              0.383
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "forest",
+            "label": "Forest",
+            "description": "Locate this feature on the image."
+          },
+          "number": 6,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.337,
+                0.501
+              ],
+              [
+                0.405,
+                0.522
+              ],
+              [
+                0.468,
+                0.569
+              ],
+              [
+                0.52,
+                0.646
+              ],
+              [
+                0.464,
+                0.715
+              ],
+              [
+                0.407,
+                0.738
+              ],
+              [
+                0.358,
+                0.692
+              ],
+              [
+                0.318,
+                0.616
+              ],
+              [
+                0.307,
+                0.548
+              ]
+            ]
+          }
+        }
+      ],
+      "correctionAllowed": false,
+      "raw": "[{\"id\":\"ocean\",\"pass\":true,\"reason\":\"The outlined region covers the offshore ocean.\",\"location\":null},{\"id\":\"cloud\",\"pass\":true,\"reason\":\"The outlined region follows the broad cloud bank.\",\"location\":null},{\"id\":\"rain\",\"pass\":true,\"reason\":\"The outlined region encloses the visible rain curtain.\",\"location\":null},{\"id\":\"snow\",\"pass\":true,\"reason\":\"The outlined region encloses the mountain snowpack.\",\"location\":null},{\"id\":\"river\",\"pass\":true,\"reason\":\"The leader terminates on the river in the mountain valley.\",\"location\":null},{\"id\":\"forest\",\"pass\":true,\"reason\":\"The outlined region contains a dense stand of trees.\",\"location\":null}]"
+    }
+  ]
+}

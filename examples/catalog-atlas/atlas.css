@@ -1,5 +1,5 @@
 :root { color-scheme: light; }
-body { margin: 0; background: var(--va-paper-2); color: var(--va-ink); font: 1rem/1.6 var(--va-sans); }
+body { margin: 0; background: var(--va-paper); color: var(--va-ink); font: 1rem/1.6 var(--va-sans); }
 main { box-sizing: border-box; max-inline-size: 72rem; margin-inline: auto; padding: clamp(.625rem, 2vw, 1.5rem); }
 .masthead { margin-block: 1rem 2.5rem; }
 h1, h2, h3 { font-family: var(--va-serif); font-weight: 400; line-height: 1.15; text-wrap: balance; }
@@ -30,6 +30,7 @@ h3 { margin-block: .2em 1.15rem; font-size: 1.5rem; }
 .family header > p:last-child { color: var(--va-ink-2); }
 .kind { margin-block: 2.2rem; scroll-margin-block-start: 4.5rem; }
 .specimen { margin-block: 0 2rem; }
+#quantity .specimen { max-inline-size: 786px; }
 .prompt, .unbuilt { color: var(--va-ink-2); font-size: .95rem; }
 .prompt { margin: .5rem 0 0; }
 .prompt p { white-space: pre-line; overflow-wrap: anywhere; }

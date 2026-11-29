@@ -16,8 +16,15 @@ const live = graph.module('lib/probe/example-live.mjs');
 const expressions = kinds.filter(k => k.built && k.requires.includes('compute.expr'));
 const expressionImports = expressions.map((k, i) => `import * as e${i} from ${graph.module(`kinds/${k.family}/${k.id}.mjs`)};`).join('\n');
 const expressionModules = new Map(expressions.map((k, i) => [k.id, `e${i}`]));
+const mountSources = new Map();
+function mountName(id) {
+  const source = browserMountSource(id);
+  if (!source) return 'undefined';
+  if (!mountSources.has(source)) mountSources.set(source, `mount${mountSources.size}`);
+  return mountSources.get(source);
+}
 const mounts = kinds.filter(k => k.built).map(k => {
-  const module = expressionModules.get(k.id) ?? `{ mount: ${browserMountSource(k.id) ?? 'undefined'} }`;
+  const module = expressionModules.get(k.id) ?? `{ mount: ${mountName(k.id)} }`;
   return `[${scriptJSON(k.id)}, { family: ${scriptJSON(catalog.families.find(f => f.id === k.family))}, requires: ${scriptJSON(k.requires)}, module: ${module} }]`;
 });
 const palette = tokens.hues.map(hue => `<li class="swatch" data-va-hue="${hue.id}">${marker(hue)} <span>${escape(hue.id)}</span><svg aria-hidden="true" width="48" height="12" viewBox="0 0 48 12"><path d="M 1 6 H 47" stroke="var(--va-hue-mark)" stroke-width="2" stroke-dasharray="${lineStyle(hue)}"/></svg></li>`).join('');
@@ -101,6 +108,7 @@ ${readFileSync(new URL('./atlas.css', import.meta.url), 'utf8')}
   import { createMountRuntime } from ${runtime};
   import { computeExampleLive } from ${live};
   ${expressionImports}
+  ${[...mountSources].map(([source, name]) => `const ${name} = ${source};`).join('\n')}
   const entries = new Map([${mounts.join(',')}]);
   const specimens = JSON.parse(document.getElementById('va-atlas-specs').textContent);
   for (const article of document.querySelectorAll('[data-specimen]')) {

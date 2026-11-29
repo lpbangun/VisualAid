@@ -73,6 +73,11 @@ export const spatialStyles = id => `
   background: var(--va-hue-tint); color: var(--va-ink);
 }
 @media (forced-colors: active) {
+  /* Apply the static view immediately; the matchMedia handler updates mount
+     state and moves focus on the next event. */
+  [data-va-kind="${id}"] .sp-static[hidden] { display: block !important; }
+  [data-va-kind="${id}"] .sp-passive[hidden] { display: flex !important; }
+  [data-va-kind="${id}"] :is(.sp-canvas,.sp-labels,.sp-controls,.sp-state-buttons,[data-sp-part],[data-sp-detail],[data-sp-state-note]) { display: none !important; }
   [data-va-kind="${id}"] :is(.sp-face,.sp-shade) { fill: none; stroke: currentColor; stroke-width: .65; }
   [data-va-kind="${id}"] .sp-face:not(.sp-surface) { fill: var(--va-paper); }
   [data-va-kind="${id}"] :is(.sp-axis,.sp-route,.sp-contour,.sp-leader,.sp-badge) { stroke: currentColor; }

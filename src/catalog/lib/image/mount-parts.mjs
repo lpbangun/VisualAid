@@ -5,7 +5,11 @@ export function mount(root) {
   const detail = stage.querySelector('[data-va-detail]'), marks = [...stage.querySelectorAll('[data-va-part]')];
   const byId = new Map(notes.map(note=>[note.dataset.vaPart,note]));
   const details = notes.map(note=>note.querySelector('details')).filter(Boolean);
-  const original = details.map(note=>note.open);
+  const original = details.map(note=>({open:note.open,name:note.getAttribute('name')}));
+  const names = new Set([...root.getRootNode().querySelectorAll('details[name]')].map(note=>note.getAttribute('name')));
+  let index=1;
+  while (names.has(`va-image-parts-${index}`)) index++;
+  const group = `va-image-parts-${index}`;
   const dispose = [];
   let hover = null, focus = null, selected = null;
   const listen = (element,event,cb) => { element.addEventListener(event,cb); dispose.push(()=>element.removeEventListener(event,cb)); };
@@ -43,6 +47,7 @@ export function mount(root) {
   }
   if (detail) detail.setAttribute('aria-hidden','true'); // Native disclosure already announces the same text.
   for (const note of details) {
+    note.setAttribute('name',group);
     listen(note,'toggle',()=> { if (note.open) choose(note,true); else if (selected === note.closest('[data-va-note]').dataset.vaPart) choose(note,false); });
   }
   for (const item of [...marks,...notes]) {
@@ -72,7 +77,11 @@ export function mount(root) {
   return () => {
     observer.disconnect(); dispose.forEach(fn=>fn()); root.removeAttribute('data-va-parts-mounted');
     for (const item of [...marks,...notes]) item.removeAttribute('data-va-active');
-    details.forEach((note,i)=>{ note.open=original[i]; });
+    for (const note of details) note.removeAttribute('name');
+    details.forEach((note,i)=>{
+      if (original[i].name !== null) note.setAttribute('name',original[i].name);
+      note.open=original[i].open;
+    });
     if (detail) { detail.hidden=true; detail.replaceChildren(); detail.removeAttribute('style'); detail.removeAttribute('aria-hidden'); }
   };
 }

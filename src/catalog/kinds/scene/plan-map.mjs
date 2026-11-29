@@ -71,7 +71,10 @@ export function render({ placed, orientation, notes }) {
   }).sort((a, b) => a.z - b.z);
   const labels = placed.map((p, i) => {
     const [x, y] = xy(p.keyAt);
-    return (same(p.keyAt, p.anchor) ? '' : line(...xy(p.anchor), x, y)) + badge(i, x, y);
+    // Area badges already identify the region they sit in. Linking to its
+    // arbitrary centre would add an apparent path or junction to the map.
+    const inside = p.box && p.keyAt.x > p.box.x && p.keyAt.x < p.box.x + p.box.width && p.keyAt.y > p.box.y && p.keyAt.y < p.box.y + p.box.height;
+    return (inside || same(p.keyAt, p.anchor) ? '' : line(...xy(p.anchor), x, y)) + badge(i, x, y);
   }).join('');
   const tag = { building: 'Building', area: 'Area', water: 'Water', road: 'Road', path: 'Path', point: 'Site' };
   return composition(svg(mapWidth + 20, height, map + features.map(f => f.body).join('') + labels + compass), key(placed, { format: p => ({ tag: tag[p.kind], description: p.description }) }), [scaleText, ...(orientation ? [orientation] : []), ...notes]);

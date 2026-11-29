@@ -1,7 +1,7 @@
 import { identifier, items, list, object, paragraph } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
 import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
-import { badge, bindNotes, bindParts, bindRelations, box, choice, composition, geometry, key, line, LIMIT, n, notesField, path, relationAlt, relationsFallback, relationsField, sceneExample, sceneStyles, shapeGroup, svg } from '../../lib/scene/core.mjs';
+import { badge, bindNotes, bindParts, bindRelations, box, choice, composition, geometry, key, LIMIT, n, notesField, path, relationAlt, relationsFallback, relationsField, sceneExample, sceneStyles, shapeGroup, svg } from '../../lib/scene/core.mjs';
 
 export const id = 'schematic-scene';
 // Boxes are scene coordinates, not measurements. Omit all boxes for a simple keyed arrangement.
@@ -69,8 +69,20 @@ export function render(spec) {
   }).join('');
   const badges = parts.map((p, i) => {
     const enclosure = links.some(r => r.kind === 'inside' && r.to === p.id);
-    const [x, y] = center(p.box);
-    return enclosure ? badge(i, PAD + p.box.x * STEP + 14, PAD + p.box.y * STEP) : badge(i, x, y);
+    const [x, y] = center(p.box), w = p.box.width * STEP, h = p.box.height * STEP;
+    const lines = p.label.split(' ').reduce((out, word) => {
+      const first = out.at(-1), proposed = first ? `${first} ${word}` : word;
+      if (proposed.length * 7.2 < w - 12) out[out.length - 1] = proposed;
+      else out.push(word);
+      return out;
+    }, ['']).filter(Boolean);
+    const label = (cx, cy, align = 'middle') => lines.map((text, j) => `<text class="sc-direct" x="${cx}" y="${cy + (j - (lines.length - 1) / 2) * 15}" text-anchor="${align}" dominant-baseline="central">${escape(text)}</text>`).join('');
+    if (enclosure) {
+      const start = PAD + p.box.x * STEP, top = PAD + p.box.y * STEP;
+      const named = lines.length === 1 && p.label.length * 7.2 < w - 36;
+      return badge(i, start + 14, top) + (named ? `<rect class="sc-backing" x="${start + 25}" y="${top - 9}" width="${p.label.length * 7.2 + 12}" height="18"/>${label(start + 30, top, 'start')}` : '');
+    }
+    return lines.length * 17 + 8 <= h && lines.every(s => s.length * 7.2 < w * (p.shape === 'ellipse' ? .82 : 1) - 10) ? label(x, y) : badge(i, x, y);
   }).join('');
   const linksInWords = links.filter(r => ['flow', 'linked'].includes(r.kind)).map(r => `<li><strong><bdi>${escape(byId.get(r.from).label)}</bdi> ${r.kind === 'flow' ? '→' : '—'} <bdi>${escape(byId.get(r.to).label)}</bdi></strong><bdi>${escape(r.text)}</bdi></li>`).join('');
   return composition(svg(336, height, marks + connections + badges), key(parts), notes) + (linksInWords ? `<ul class="sc-transfers" aria-label="Transfers">${linksInWords}</ul>` : '');
@@ -79,6 +91,8 @@ export function render(spec) {
 export const fallback = relationsFallback;
 export const styles = sceneStyles(id, `
 [data-va-kind="${id}"] .scene-svg { max-inline-size: 780px; border: 1px solid var(--va-grid); border-radius: 8px; background: var(--va-paper-2); }
+[data-va-kind="${id}"] .sc-direct { fill: var(--va-ink); font: ${titleFace(14)}; }
+[data-va-kind="${id}"] .sc-backing { fill: var(--va-paper-2); }
 [data-va-kind="${id}"] .scene-key summary { font: ${titleFace(16)}; }
 [data-va-kind="${id}"] .scene-key p { font: ${readingFace(14)}; }
 [data-va-kind="${id}"] .sc-transfers { padding: 0; margin: 8px 0; list-style: none; }

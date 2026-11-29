@@ -29,10 +29,10 @@ export const examples = [
   example('introductory', 'Water’s repeating journey', 'Trace water through the atmosphere and back to its starting place.', {
     surface: ['Surface water', 'Liquid water collects at the surface.'], vapour: ['Water vapour', 'Water moves through the air as vapour.'],
     cloud: ['Cloud drops', 'Water vapour cools and condenses into droplets.'], rain: ['Rain', 'Growing droplets can fall as rain.'],
-  }, ['Surface water evaporates into the air.', 'Cooling water vapour condenses.', 'Some cloud droplets grow large enough to fall.'], 'Rain collects at the surface again.'),
+  }, ['Evaporation', 'Condensation', 'Precipitation'], 'Rain collects at the surface again.'),
   example('advanced', 'The sedimentary loop in the rock cycle', 'Trace the route that returns exposed rock to exposed rock through sediment, without taking the igneous or metamorphic paths.', {
     exposed: ['Exposed rock', 'Rock at the surface is exposed to weathering.'], loosened: ['Loose grains', 'Physical weathering breaks rock into fragments.'],
     load: ['Sediment in transit', 'Moving water carries some of those grains.'], deposit: ['Deposited layers', 'Sediment settles where water slows.'],
     rock: ['Sedimentary rock', 'Compaction and cementation turn sediment into rock.'], uplift: ['Uplift and erosion', 'Raised strata can be uncovered by erosion.'],
-  }, ['Weathering frees grains from rock.', 'Erosion moves the loosened grains.', 'Transport ends when the grains settle.', 'Burial lets compaction and cementation act.', 'Uplift and erosion bring buried rock toward the surface.'], 'Newly exposed rock weathers again.'),
+  }, ['Physical weathering', 'Erosion', 'Deposition', 'Burial and lithification', 'Uplift and exhumation'], 'Newly exposed rock weathers again.'),
 ];

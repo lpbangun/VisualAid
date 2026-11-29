@@ -381,6 +381,11 @@ export function mount(root, spec, runtime) {
       return {p,box,a:box.center};
     });
     const boxes=[], leaders=[], result=[];
+    const exposedRoutes=spec.links.flatMap((l,index)=>l.route ? l.route.slice(1).flatMap((b,j)=>{
+      const a=l.route[j], radius=clamp(l.radius*cam.k,2,14), steps=clamp(Math.ceil(norm(sub(b,a))*cam.k/14),2,28);
+      return Array.from({length:steps},(_,k)=>cam.project(mix(a,b,(k+.5)/steps))).flatMap(([x,y,z])=>
+        mask.visible(-1-index,[x,y,z+l.radius]) ? [[x-radius,y-radius,2*radius,2*radius]] : []);
+    }) : []);
     const overlap=(a,b,pad=0)=>Math.max(0,Math.min(a[0]+a[2]+pad,b[0]+b[2])-Math.max(a[0]-pad,b[0]))*Math.max(0,Math.min(a[1]+a[3]+pad,b[1]+b[3])-Math.max(a[1]-pad,b[1]));
     const area = (a,b,c) => (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
     const crosses = (a,b,c,d) => area(a,b,c)*area(a,b,d)<0 && area(c,d,a)*area(c,d,b)<0;
@@ -404,6 +409,7 @@ export function mount(root, spec, runtime) {
         const score=gap*1.4 + Math.hypot(x-center[0],y-center[1])*.20 + (gap<10 ? 100:0) +
           .82*blobs.reduce((cost,{box},j)=>cost+overlap(q,[box.min[0],box.min[1],box.max[0]-box.min[0],box.max[1]-box.min[1]],4)*(i===j?1:.42),0) +
           blobs.reduce((cost,o,j)=>cost+(i!==j && obscures([o.box.min[0]+4,o.box.min[1]+4,o.box.max[0]-o.box.min[0]-8,o.box.max[1]-o.box.min[1]-8],a,b) ? 33:0),0) +
+          .66*exposedRoutes.reduce((cost,route)=>cost+overlap(q,route,4),0) +
           5000*boxes.reduce((cost,r)=>cost+overlap(q,r,4),0) +
           100*leaders.reduce((cost,[c,d])=>cost+(crosses(a,b,c,d)?1:0)+(obscures(q,c,d)?2:0),0)+
           210*boxes.filter(q=>obscures(q,a,b)).length + (small ? Math.abs(b[1]-y)*.02 : 0);
@@ -483,19 +489,22 @@ export function mount(root, spec, runtime) {
     };
     faceVisibility={cam,t,visible}; return faceVisibility;
   }
-  function arrows(cam, live) {
+  function arrows(cam, live, highlight=[]) {
     const result=[];
-    for(const index of live) {
-      const l=spec.links[index];
-      if(!l.route) continue;
-      for(let i=1;i<l.route.length;i++) {
-        const aa=l.route[i-1],bb=l.route[i],a=cam.project(aa),b=cam.project(bb);
+    const paths=[...live.flatMap(index=>{
+      const {route,radius}=spec.links[index]; return route ? [{id:-1-index,route,radius}] : [];
+    }), ...highlight.flatMap(index=>{
+      const p=spec.solids[index];return p.path ? [{id:index,route:p.path.map(v=>matrixPoint(p,v)),radius:p.radius}] : [];
+    })];
+    for(const {id,route,radius} of paths) {
+      for(let i=1;i<route.length;i++) {
+        const aa=route[i-1],bb=route[i],a=cam.project(aa),b=cam.project(bb);
         const space=Math.hypot(b[0]-a[0],b[1]-a[1]);
         if (space < 14) continue;
         const mid=mix(a,b,.52);
         const dir=unit([b[0]-a[0],b[1]-a[1]]), side=[-dir[1],dir[0]];
-        if(!visibilityMap(cam,0).visible(-1-index,[mid[0],mid[1],mid[2]+l.radius])) continue;
-        const f=clamp(l.radius*cam.k*.94,3.15,6.2), v=add(mid.slice(0,2),mul(dir,f)), back=add(mid.slice(0,2),mul(dir,-f*.64));
+        if(!visibilityMap(cam,0).visible(id,[mid[0],mid[1],mid[2]+radius])) continue;
+        const f=clamp(radius*cam.k*.94,3.15,6.2), v=add(mid.slice(0,2),mul(dir,f)), back=add(mid.slice(0,2),mul(dir,-f*.64));
         result.push([add(back,mul(side,f*.79)),v,add(back,mul(side,-f*.79))]);
       }
     }
@@ -671,7 +680,7 @@ export function mount(root, spec, runtime) {
       };
       figures.forEach((items,i)=>items.forEach(item=>addPass(item,i,
         selected===null || selected===i ? (operative(i) && !item.node.route ? .24*(1-partLife[i]) : 0) : .92,
-        partLife[i],item.node.route ? (item.node.p.shape==='wire'?2:1) : 0)));
+        partLife[i],item.node.route && spec.states.length ? (item.node.p.shape==='wire'?2:1) : 0)));
       plumbing.forEach((item,i)=>{ if(item) {
         const l=spec.links[i];
         addPass(item,-1,selected===null ? 0 : (l.from===selected || l.to===selected ? .55 : .92),linkLife[i],item.node.route ? (l.conduit==='wire'?2:1) : 0);
@@ -792,7 +801,7 @@ export function mount(root, spec, runtime) {
     const live=!dead&&!lost&&!forced.matches;
     if(spec.assembly) panel.hidden=!live;
     if(flat) flat.hidden=live;
-    if(still) still.hidden=live;
+    if(still) still.toggleAttribute('hidden',live);
     if(passive) passive.hidden=live;
     if(keys.length) {
       keys[0].parentElement.hidden=!live;
@@ -832,7 +841,7 @@ export function mount(root, spec, runtime) {
     if(redraw) refresh(true);
   }
   const animate=()=>!reduce()&&!paused;
-  const isLive=()=>!dead&&!lost&&!forced.matches&&onscreen;
+  const isLive=()=>!dead&&!lost&&!forced.matches;
   function updateMotion(redraw=true) {
     if(pause) {
       pause.disabled=reduce();
@@ -848,12 +857,12 @@ export function mount(root, spec, runtime) {
   function refresh(immediate=false) {
     if(!isLive()) return;
     redrawLabels=true;
-    if(immediate) { view.cancelAnimationFrame(raf); raf=0; draw(view.performance.now()); }
-    else if(!raf) raf=view.requestAnimationFrame(draw);
+    if(immediate) { view.cancelAnimationFrame(raf); raf=0; draw(view.performance.now(),true); }
+    else if(onscreen && !raf) raf=view.requestAnimationFrame(draw);
   }
-  function draw(now) {
+  function draw(now, immediate=false) {
     raf=0;
-    if(!isLive()) return;
+    if(!isLive() || !onscreen && !immediate) return;
     const w=stage.clientWidth || 640, h=stage.clientHeight || 460;
     lastSize=`${w}:${h}`;
     const density=Math.min(2,3072/Math.max(w,h));
@@ -900,11 +909,11 @@ export function mount(root, spec, runtime) {
         buttons[i].hidden=!labels[i]; dots[i].line.style.display=labels[i]?'':'none'; dots[i].dot.style.display=labels[i]?'':'none';
       }
       const active=s?.live ?? [];
-      const d=spinIt?'':arrows(cam,active).map(([a,b,c])=>`M${a.join(' ')} L${b.join(' ')} ${c.join(' ')}`).join(' ');
+      const d=spinIt?'':arrows(cam,active,s?.highlight).map(([a,b,c])=>`M${a.join(' ')} L${b.join(' ')} ${c.join(' ')}`).join(' ');
       directions.setAttribute('d',d); arrowHalo.setAttribute('d',d);
       redrawLabels=false;
     }
-    if(changing || spinIt && s && (s.live.length||s.highlight.some(i=>groups[i].nodes.some(n=>n.route||['fan','spin'].includes(n.moving)))) || inertia.some(v=>Math.abs(v)>.001)) raf=view.requestAnimationFrame(draw);
+    if(onscreen && (changing || spinIt && s && (s.live.length||s.highlight.some(i=>groups[i].nodes.some(n=>n.route||['fan','spin'].includes(n.moving)))) || inertia.some(v=>Math.abs(v)>.001))) raf=view.requestAnimationFrame(draw);
   }
   function apply(dx,dy,px,py,ds=0) {
     yaw+=dx; elevation=clamp(elevation+dy,.11,1.47);
@@ -957,7 +966,7 @@ export function mount(root, spec, runtime) {
     onscreen=entry.isIntersecting;
     // Still render deterministic initial frames for printing and programmatic
     // capture; suspend only continuous work once a scene leaves the viewport.
-    if(onscreen && animate() && states.length) refresh();
+    if(onscreen && (lastSize!==`${stage.clientWidth}:${stage.clientHeight}` || animate() && states.length)) refresh();
   });
   visibility.observe(panel);
   if(states.length) setState(0,false);

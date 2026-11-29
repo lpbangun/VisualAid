@@ -39,13 +39,13 @@ export const examples = [
     prompt:'Secondary-school physics. Use a simplified distribution board to compare normal operation, one branch tripped, and main switch off. Trace the state of each supply path. Show logical connections, not wiring instructions.',
     parts:[
       ['board','Backplate','A backplate supports the devices in the simplified board.',part('board',[0,0,.04],[5.95,4.40,.20],'neutral')],
-      ['feed','Incoming supply','The incoming supply can still be live even when the main switch is off.',part('terminal',[0,1.63,.35],[.68,.60,.47],'amber')],
+      ['feed','Incoming supply','The incoming supply can still be live even when the main switch is off.',part('terminal',[-1.72,1.66,.35],[.68,.60,.47],'amber')],
       ['main','Main switch','The main switch interrupts the supply to both branch breakers.',part('breaker',[0,.47,.49],[1.21,1.22,.70],'orange')],
       ['light','Lighting breaker','The lighting breaker can trip without interrupting the socket branch.',part('breaker',[-1.56,-1.29,.47],[.98,1.32,.66],'teal')],
       ['socket','Socket breaker','The socket branch has a separate breaker.',part('breaker',[1.56,-1.29,.47],[.98,1.32,.66],'violet')],
     ],
     relations:[
-      ['incoming','flow','feed','main','The incoming supply reaches the input side of the main switch.',wire([0,-.36,.0],[0,.44,-.18],[],'amber')],
+      ['incoming','flow','feed','main','The incoming supply reaches the input side of the main switch.',wire([.44,0,0],[0,.44,-.18],[[0,1.66,.35]],'amber')],
       ['lights','flow','main','light','The main switch supplies the lighting circuit when the lighting breaker is closed.',wire([-.19,-.48,-.15],[0,.46,-.16],[[-.23,-.36,.36],[-1.56,-.36,.36]],'teal')],
       ['sockets','flow','main','socket','The main switch supplies the socket circuit when the socket breaker is closed.',wire([.19,-.48,-.15],[0,.46,-.16],[[.23,-.36,.36],[1.56,-.36,.36]],'violet')],
     ],

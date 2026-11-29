@@ -55,6 +55,16 @@ test('the built atlas shares inspection and legible labels across families', { s
                 if (intersects(r, s, 1) && !overlapExceptions[specimen]?.includes(pair)) issues.push(`${specimen}: overlap ${pair}`);
               }));
             }
+            for (const row of f.querySelectorAll('.va-inspect-readout')) {
+              if (!visible(row)) continue;
+              const b=rect(row), host=row.closest('[data-va-inspection]'), visual=row.closest('.va-visual');
+              if (b.height > (width===390 ? 62 : 26)+.2) issues.push(`${specimen}: oversized readout row at rest`);
+              const expected = rect(visual).left + visual.clientLeft + parseFloat(getComputedStyle(visual).paddingLeft);
+              if (Math.abs(expected-b.left)>1) issues.push(`${specimen}: inconsistent readout inset`);
+              const previous = row.parentElement.matches('[data-va-tip-lane]') ? row.parentElement.previousElementSibling : row.previousElementSibling;
+              if (previous && visible(previous) && b.top-rect(previous).bottom>48) issues.push(`${specimen}: empty space before the readout`);
+              if (rect(host).height < b.height) issues.push(`${specimen}: readout outside host flow`);
+            }
             const parts = [...f.querySelectorAll('[data-va-datum], [data-va-part-datum]')].filter(el => {
               const r = rect(el);
               return (r.width || r.height) && visible(el) && el.closest('[data-va-inspection]')?.querySelector(':scope > .va-inspect-tip');
@@ -93,14 +103,21 @@ test('the built atlas shares inspection and legible labels across families', { s
               const tip = host.querySelector(':scope > .va-inspect-tip');
               const css = getComputedStyle(tip);
               styles.add(JSON.stringify([css.fontFamily,css.fontSize,css.fontWeight,css.lineHeight,css.border,css.borderRadius,css.backgroundColor,css.boxShadow]));
-              if (!active || tip.hidden) issues.push(`${specimen}: ${name}: ${!active ? 'no hit' : 'no tooltip'}`);
-              else {
+              const readout = host.querySelector('.va-inspect-readout');
+              const status = readout.querySelector('.va-inspect-status');
+              if (!active || !status.textContent || (tip.hidden && !readout.hasAttribute('data-va-docked'))) issues.push(`${specimen}: ${name}: ${!active ? 'no hit' : 'no reading'}`);
+              else if (!tip.hidden) {
                 const b = rect(tip), a = rect(active), frame = rect(f);
                 const ink = [...host.querySelectorAll('svg text, [data-va-datum], [data-va-part-datum], .va-legend, [data-va-inspect-key]')];
                 if (ink.some(node => visible(node) && intersects(b,rect(node)))) issues.push(`${specimen}: ${name}: tooltip covers ink`);
                 if (b.left < frame.left-.1 || b.right > frame.right+.1 || b.top < frame.top-.1 || b.bottom > frame.bottom+.1) issues.push(`${specimen}: ${name}: tooltip outside frame`);
                 if (!tip.hasAttribute('data-va-docked') && Math.hypot(Math.max(b.left-a.right,a.left-b.right,0),Math.max(b.top-a.bottom,a.top-b.bottom,0))>120) issues.push(`${specimen}: ${name}: tooltip not local`);
               }
+              for (const ring of host.querySelectorAll('.va-inspect-ring')) {
+                const style=getComputedStyle(ring);
+                if (style.strokeWidth!=='2px' || style.stroke!=='rgb(29, 78, 216)') issues.push(`${specimen}: inconsistent SVG ring`);
+              }
+              if (rect(readout).height > (width===390 ? 62 : 26)+.2) issues.push(`${specimen}: oversized readout row`);
               if (JSON.stringify(rect(f)) !== original) issues.push(`${specimen}: inspection changed figure bounds`);
             }
           }

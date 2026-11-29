@@ -16,7 +16,7 @@ for (const width of [1200,390]) test(`diagram parts, links and static labels at 
       if(collisions.length)issues.push(`${name} overlapping text: ${JSON.stringify(collisions)}`);
       assert.equal(await host.count(),1,name);
       assert.equal(await host.getAttribute('tabindex'),'0',name);
-      assert.equal(await host.locator('[tabindex="0"]').count(),0,name);
+      assert.equal(await host.locator('[tabindex="0"]:not(.p-strip-scroll)').count(),0,name);
       const parts=await host.locator(partsSelector).all();
       assert.ok(parts.length>1,name);
       marks+=parts.length;
@@ -26,8 +26,9 @@ for (const width of [1200,390]) test(`diagram parts, links and static labels at 
         await aim(page,mark);
         const result=await mark.evaluate(mark=>{
           const h=mark.closest('[data-va-inspection]'), tip=h.querySelector('.va-inspect-tip');
-          const a=mark.getBoundingClientRect(), b=tip.getBoundingClientRect();
-          return { key:JSON.parse(mark.dataset.vaDatum).key, focus:mark.hasAttribute('data-va-focused'), tip:!tip.hidden, clear:a.left>=b.right||a.right<=b.left||a.top>=b.bottom||a.bottom<=b.top };
+          const status=h.querySelector('.va-inspect-status');
+          const a=mark.getBoundingClientRect(), b=(tip.hidden?status:tip).getBoundingClientRect();
+          return { key:JSON.parse(mark.dataset.vaDatum).key, focus:mark.hasAttribute('data-va-focused'), tip:!!status.textContent, clear:a.left>=b.right||a.right<=b.left||a.top>=b.bottom||a.bottom<=b.top };
         });
         if(!result.focus||!result.tip||!result.clear) issues.push(`${name} · ${result.key}: ${JSON.stringify(result)}`);
         if((await size()).some((value,i)=>value!==original[i]))issues.push(`${name} · ${result.key}: layout changed`);
@@ -70,7 +71,7 @@ test('staged lock, strip and state transitions stay local to their figures', {sk
     const strip=page.locator('[data-va-kind="sequence-strip"]').first();
     assert.match(await strip.locator('[data-strip-frame]:visible').innerText(),/9 mm/);
     await strip.getByRole('button',{name:'Next →'}).click();
-    assert.match(await strip.locator('[data-strip-frame]:visible').innerText(),/Items 2–4/);
+    assert.deepEqual(await strip.locator('[data-strip-frame]:visible .p-in-window strong').allTextContents(),['Tu','We','Th']);
     const machine=page.locator('[data-va-kind="state-machine"]').last(), desk=machine.locator('[data-sm-desk]');
     const beforeHeight=await desk.evaluate(el=>el.offsetHeight);
     await desk.getByRole('button').click();

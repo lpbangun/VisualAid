@@ -40,8 +40,9 @@ test('Space and Scene parts inspect at both reader widths without covering the m
           const focused=plot.querySelector('[data-va-focused]');
           if(focused!==el) { issues.push(`${name} selected ${focused?JSON.parse(focused.dataset.vaDatum).name:'nothing'}`); continue; }
           const tip=host.querySelector('.va-inspect-tip'), ring=plot.querySelector('.va-inspect-ring');
-          if(!tip||tip.hidden||!ring) issues.push(`${name}: missing readout or ring`);
-          else if(touches(tip.getBoundingClientRect(),el.getBoundingClientRect())) issues.push(`${name}: covered by tooltip`);
+          const status=host.querySelector('.va-inspect-status');
+          if(!status?.textContent||!ring) issues.push(`${name}: missing readout or ring`);
+          else if(touches((tip.hidden?status:tip).getBoundingClientRect(),el.getBoundingClientRect())) issues.push(`${name}: covered by reading`);
           const after=frame.getBoundingClientRect();
           if(after.height!==bounds.height||after.width!==bounds.width||after.y!==bounds.y||after.x!==bounds.x) issues.push(`${name}: layout shifted`);
         }

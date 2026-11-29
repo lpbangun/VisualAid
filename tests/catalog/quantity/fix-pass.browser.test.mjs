@@ -31,7 +31,7 @@ test('exact tables inspect every cell, with a stable dock and a row cue', {skip:
         for (const cell of await cells.all()) {
           await cell.hover();
           assert.equal(await cell.getAttribute('data-va-focused'),'');
-          const tip=host.locator('.va-inspect-tip:visible[data-va-docked]');
+          const tip=host.locator('.va-inspect-readout[data-va-docked]');
           const dock=await tip.boundingBox(), table=await host.locator('table').boundingBox();
           assert.ok(dock && dock.y>=table.y+table.height);
           assert.equal((await host.boundingBox()).height,original.height);
@@ -65,6 +65,6 @@ test('heatmap arrows track columns and rows; coincident scatter samples share ex
     const shared=page.locator('svg[data-va-plot]:visible [data-va-datum*="2 observations"]');
     assert.equal(await shared.count(),1);
     const b=await shared.boundingBox(); await page.mouse.move(b.x+b.width/2,b.y+b.height/2);
-    assert.match(await page.locator('.va-inspect-tip:visible').textContent(),/2 observations.*Sand, Loam/s);
+    assert.match(await page.locator('.va-inspect-status').textContent(),/2 observations.*Sand, Loam/s);
   } finally { await browser.close(); }
 });

@@ -101,6 +101,10 @@ test('media atlas: every marked part, non-intersecting readouts and stable layou
           await figure.locator('[data-va-reveal]').click();
         }
         if (id==='playback') await figure.locator('[data-va-step]').click();
+        if (['source-photo','sourced-photo','generated-illustration'].includes(id)) {
+          assert.equal(await figure.locator('[data-va-inspection]').count(),0,label);
+          continue;
+        }
         failures.push(...await examine(page,figure,label));
         const marks=figure.locator(kinds);
         if (process.env.VA_MEDIA_CAPTURE) for (const [suffix,n] of [['hover-a',0],['hover-b',Math.max(0,await marks.count()-1)]]) {

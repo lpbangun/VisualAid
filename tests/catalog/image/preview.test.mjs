@@ -67,8 +67,8 @@ test('offline image preview: each example at 680 and 320, keyboard, no script an
     await host.press('Enter');
     assert.notEqual(await host.getAttribute('data-va-pinned'), null);
     await host.press('Escape');
-    const label = hotspot.locator('svg:visible .im-label').first();
-    const part = await label.getAttribute('data-va-link');
+    const label = hotspot.locator('svg:visible .im-pin').first();
+    const part = await label.evaluate(el=>JSON.parse(el.dataset.vaDatum).key);
     await label.click();
     assert.equal(await hotspot.locator(`.im-key [data-va-link="${part}"][data-va-linked]`).count(), 1);
     assert.equal(await page.locator('#hotspot-photo-introductory [data-va-focused]').count(), 0);

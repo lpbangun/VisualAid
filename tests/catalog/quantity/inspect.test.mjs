@@ -29,7 +29,9 @@ test('datum inspection follows real marks at notebook and phone widths', { skip:
           await show(page,kind,example);
           const plot=page.locator('svg[data-va-plot]:visible');
           const data=await plot.evaluate(svg=>[...svg.querySelectorAll('[data-va-datum]')].map(el=>{
-            const r=el.getBoundingClientRect(); return { x:r.x+r.width/2,y:r.y+r.height/2, box:JSON.parse(JSON.stringify(r)) };
+            const r=el.getBoundingClientRect();
+            const body = el.classList.contains('q-outline') && JSON.parse(el.dataset.vaDatum).name.endsWith(' · Middle half');
+            return { x:r.x+r.width/2,y:r.y+r.height*(body ? .24 : .5), box:JSON.parse(JSON.stringify(r)), body };
           }));
           assert.ok(data.length);
           assert.equal(await page.locator('[data-va-inspection] [tabindex="0"]').count(),0);
@@ -44,7 +46,7 @@ test('datum inspection follows real marks at notebook and phone widths', { skip:
             const keys=[...host.querySelectorAll('.va-legend li,.q-part-key li')].map(el=>(el.querySelector('bdi')??el).getBoundingClientRect()).filter(b=>b.width&&b.height);
             const hits=(a,b)=>a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
             const problems=[];
-            for (const [i,{x,y,box}] of data.entries()) {
+            for (const [i,{x,y,box,body}] of data.entries()) {
               // Dispatch a pointer move at the exact CSS-pixel center. This
               // permits zero-length lines and fractional-pixel SVG marks.
               svg.dispatchEvent(new PointerEvent('pointermove',{clientX:x,clientY:y,pointerType:'mouse'}));
@@ -53,12 +55,12 @@ test('datum inspection follows real marks at notebook and phone widths', { skip:
               const readout=status.getBoundingClientRect();
               const focus=els.indexOf(svg.querySelector('[data-va-focused]'));
               if (focus!==i) problems.push([i,'focus',focus]);
-              else if (!ring || Math.abs(ring.x+ring.width/2-x)>1.5 || Math.abs(ring.y+ring.height/2-y)>1.5) problems.push([i,'ring']);
-              else if (tip.hidden || hits(ti,box) || ti.left < frame.left || ti.right>frame.right || ti.top<frame.top || ti.bottom>frame.bottom || hits(ti,{left:x-1,right:x+1,top:y-1,bottom:y+1})) problems.push([i,'tooltip']);
+              else if (!ring || Math.abs(ring.x+ring.width/2-x)>1.5 || Math.abs(ring.y+ring.height/2-(body?box.y+box.height/2:y))>1.5) problems.push([i,'ring']);
+              else if (tip.hidden ? (!status.textContent || !status.parentElement.hasAttribute('data-va-docked') || hits(readout,box)) :
+                (hits(ti,box) || ti.left < frame.left || ti.right>frame.right || ti.top<frame.top || ti.bottom>frame.bottom || hits(ti,{left:x-1,right:x+1,top:y-1,bottom:y+1}))) problems.push([i,'tooltip']);
               else if (hits(ti,readout)||labels.some(l=>hits(l,ti)||hits(l,readout))) problems.push([i,'label overlap']);
               else if (data.some(q=>hits(ti,q.box)) || keys.some(k=>hits(ti,k)) || [...svg.querySelectorAll('.va-inspect-axis-value')].some(el=>hits(ti,el.getBoundingClientRect()))) problems.push([i,'ink covered']);
-              else if (tip.hasAttribute('data-va-docked') && ti.top < host.querySelector('[data-va-tip-lane]').getBoundingClientRect().top) problems.push([i,'outside dock']);
-              else if (!tip.hasAttribute('data-va-docked') && Math.hypot(Math.max(ti.left-box.right,box.left-ti.right,0),Math.max(ti.top-box.bottom,box.top-ti.bottom,0))>120) problems.push([i,'not local']);
+              else if (!tip.hidden && Math.hypot(Math.max(ti.left-box.right,box.left-ti.right,0),Math.max(ti.top-box.bottom,box.top-ti.bottom,0))>120) problems.push([i,'not local']);
               if (figure.getBoundingClientRect().height !== frame.height) problems.push([i,'layout shifted']);
             }
             return problems;

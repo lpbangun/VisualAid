@@ -50,3 +50,24 @@ The audit JSON files did not include IDs. References below use the file's direct
 | image 1–35; language-probe 1–55 | Shared placement and currency formatting apply, but these files are **not closed**. No photo pixels, credits or annotation locations were changed. Mobile hotspot visibility, image registration, language typography, and the Probe-specific state and layout findings remain. |
 
 Specification discrepancy: the prior tooltip text in `CATALOG.md` explicitly permitted least-bad overlap; this pass requires a clear candidate or a dock. A fixed dock and zero layout shift necessarily trade some resting space for reliable inspection. The catalog also explicitly requires the checked scatter-only all-pairs palette, so using the multi-line palette to satisfy quantity-b 24 would contradict it.
+
+## Fix pass 2
+
+The readout is now the dock: 18 px of text on desktop and 54 px on a phone, with 8 px separation from the drawing. Focus, pinning, and collision-free local tips still work without a tall fallback panel. The row is aligned to the canvas inset. Image annotations use one raster, with numbered pins and matching key badges; tapping a feature scrolls its reading into view. I did not change image pixels or source geometry. The shared inspector now retains an edge's original paint when it draws a highlight and suppresses a popup when its text is already visible. CATALOG.md describes the new contract.
+
+I captured and reviewed one advanced specimen from each family at 1200 and 390, DPR 2, offline, in `screenshots/fix-pass-2/`. The first sheets showed a duplicate definition tooltip on the equation, idle space under the plots, and a timeline card with crowded lines. I removed the duplicate tooltip, tightened the dock, enlarged the timeline cards and re-shot. The phone photo hover was cleared as Chromium scrolled to capture the full tall frame; it is not evidence of a mobile touch pass. The equation highlight still fits too closely around some glyphs. Not every case was visually retested.
+
+Per-finding disposition (one-based JSON record numbers, ranges inclusive). **Not fixed** includes partially addressed or unverified records. A compact shared readout can repair overlap without making the readout visible alongside a mark at the top of a very tall phone figure.
+
+| Audit file | Fixed | Not fixed / remaining work |
+|---|---|---|
+| `process` | 5–6, 10–11, 13, 16–17, 20–26, 29, 35–42, 45–48, 50–51, 53, 59, 65–66, 69–70 | 1–4, 7–9, 12, 14–15, 18–19, 27–28, 30–34, 43–44, 49, 52, 54–58, 60–64, 67–68, 71. Some dense edge labels still need numbered fallback. State-machine routes need a dedicated crossing review. The sequence scrolls on one row, but every control/state height has not been verified. |
+| `structure` | 1–29, 36, 38–44, 47, 49–53, 55–56, 61–65, 68, 73–74, 76, 78–80 | 30–35, 37, 45–46, 48, 54, 57–60, 66–67, 69–72, 75, 77, 81–83. The dock and fill encoding changed; graph routing, split-label fit, matrix scale, table spacing, and set semantics are not fully closed. |
+| `image` | 4–6, 9, 11–16, 24, 27 | 1–3, 7–8, 10, 17–23, 25–26, 28–35. The mobile tap path now scrolls to the note, but needs direct verification on the audited specimens. Photo registration and all credit/caption order variants are not closed. |
+| `language-probe` | 9, 12–13, 16, 19, 23–24, 30, 39–41, 46, 48–50, 52–53 | 1–8, 10–11, 14–15, 17–18, 20–22, 25–29, 31–38, 42–45, 47, 51, 54–55. The source token is already `0x10`; the reported glyph appearance needs separate visual verification. Playback category hue, Probe controls and all math highlight geometry are not closed. |
+| `quantity-a` | 5, 21–22, 50 | 23, 35 and prior-pass caveats remain. Other records retain their Fix pass 1 disposition. Box body and both whiskers have their own records; the phone dot cluster has not been relaid. |
+| `quantity-b` | No new closures. | 24 and the conditional gutter-chip/zero-baseline limits from Fix pass 1 remain. Other records retain their Fix pass 1 disposition. |
+
+No `scene/findings.json` or `space/findings.json` was present at the final directory check. General placement and ring changes affect those families too, but the captures are not exhaustive verification of projected shapes or control states.
+
+The base suite and catalog palette check passed. A full Playwright-enabled run was performed and was not green (340 passed, 7 failed, 3 cancelled); it found stale test selectors, a coincident box-body/median test point, diagram label collisions, and browser load failures and timeouts. Selector, hit-priority and several collision fixes were made after that run. The revised checks cover dock size, inset, overlap, local distance and SVG ring style; they do not yet exhaustively test viewport placement or the height of every control state.

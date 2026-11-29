@@ -55,6 +55,6 @@
       "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ=="
     }
   },
-  "bundleSha256": "27dba66e54788ad19b55a2f3f87ff6f6461566b8ea54875f31cb5dbaff058cd0",
-  "htmlSha256": "9a72932384e8b602bd7c8870b1f9198d4745351cd11c2d087690f45bcff09ab6"
+  "bundleSha256": "f4ec546541e7ed37c3193a8db632ada63786cfcffa4bdb16243bda335c299ee9",
+  "htmlSha256": "92c2b8ed425606729d05c454b9ae340d7da860fe50db5708b3a2dc5b1993179c"
 }

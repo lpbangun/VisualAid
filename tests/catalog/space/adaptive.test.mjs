@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { compileExpression } from '../../../src/catalog/expr/index.mjs';
 import { adaptiveTrace } from '../../../src/catalog/lib/space/adaptive.mjs';
+import { mathExpression } from '../../../src/catalog/lib/space/math.mjs';
 import { plane } from '../../../src/catalog/lib/space/figure.mjs';
 import { compile, render } from '../../../src/catalog/index.mjs';
 import { examples as functions } from '../../../src/catalog/kinds/space/function-plot.mjs';
@@ -23,6 +24,14 @@ test('pixel error subdivides smooth bends and never joins opposite sides of a po
     assert.ok(parts.length >= 2);
     assert.ok(parts.every(part => part.at(-1)[0] < .03 || part[0][0] > .03));
   }
+});
+
+test('typeset expressions preserve fractions, powers and the evaluator’s grouping', () => {
+  const checked = compileExpression('(-x)^2/(1+2*x)', { variables:['x'] });
+  assert.ok(checked.ok);
+  const markup = mathExpression(checked.program,'y');
+  assert.match(markup,/<mfrac><msup><mrow><mo>\(<\/mo>.*<mo>\)<\/mo><\/mrow><mn>2<\/mn><\/msup>/);
+  assert.doesNotMatch(markup.replace(/aria-label="[^"]*"/, ''), /[\^*]/);
 });
 
 function wideMarks(result) {

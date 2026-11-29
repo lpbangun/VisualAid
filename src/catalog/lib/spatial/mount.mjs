@@ -187,6 +187,14 @@ export function mount(root, spec) {
       return d > data.radius*.2 ? [(1+orthogonal(v,right)*sx/d)*w/2,(1-orthogonal(v,up)*sy/d)*h/2] : null;
     }
     const used = [];
+    if (spatial.hasAttribute('data-sp-dense')) {
+      // Reserve point glyphs as well as the label boxes: a number for one
+      // point must not obscure the mark of a neighbouring point.
+      for (const { p, kind } of data.labels) {
+        const point = kind === 'key' && project(p);
+        if (point) used.push([point[0] - 6, point[1] - 6, 12, 12]);
+      }
+    }
     const priority = data.labels.map((l,i) => ({...l,i}));
     const score = l => l.kind === 'axis' || (l.index !== undefined && l.index === hover) ? 0 : 1;
     priority.sort((a,b) => score(a)-score(b));
@@ -195,8 +203,9 @@ export function mount(root, spec) {
       el.hidden = true;
       if (leader) leader.hidden = true;
       if (!point || (isolate && selected >= 0 && index !== selected)) continue;
-      const [x,y] = point, tw = Math.max(16,text.length*7.5), th = 18;
-      const slots = kind === 'key' ? [[7,-th-4],[-tw-7,-th-4],[8,5],[-tw-8,5]] : [[-tw/2,2],[5,-th/2],[-tw-5,-th/2],[-tw/2,-th-3]];
+      const [x,y] = point, tw = Math.max(16,text.length*7.5), th = 20;
+      const slots = kind === 'key' ? [[10,-th-6],[-tw-10,-th-6],[10,8],[-tw-10,8],[-tw/2,-th-11],[11,-th/2],[-tw-11,-th/2],[-tw/2,11]] :
+        [[-tw/2,2],[5,-th/2],[-tw-5,-th/2],[-tw/2,-th-3]];
       const slot = slots.map(([dx,dy]) => [x+dx,y+dy]).find(([a,b]) => a >= 0 && a+tw <= w && b >= 0 && b+th <= h &&
         !used.some(([px,py,pw,ph]) => a < px+pw+3 && a+tw+3 > px && b < py+ph+3 && b+th+3 > py));
       if (!slot) continue;

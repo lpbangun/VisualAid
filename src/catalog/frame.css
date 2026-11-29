@@ -31,6 +31,9 @@
 .va-frame :is(ol, ul) { padding-inline-start: 1.5rem; }
 .va-frame p { margin-block: .6rem; }
 .va-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.va-table bdi, .va-alt :is(p, li) > bdi { white-space: pre-wrap; }
+.va-table-scroll { max-inline-size: 100%; overflow-x: auto; }
+.va-table-scroll th, .va-table-scroll td { min-inline-size: 4rem; }
 .va-table th, .va-table td { text-align: start; padding: .4em .35em; border-block-end: 1px solid var(--va-grid); vertical-align: top; }
 .va-table thead { background: var(--va-paper-2); }
 .va-axis path { fill: none; stroke: var(--va-rule); }

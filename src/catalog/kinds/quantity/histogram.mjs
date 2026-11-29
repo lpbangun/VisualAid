@@ -27,7 +27,7 @@ export const styles = chartStyles(id);
 export function render({ name, measurement, buckets }) {
   const countAxis = { label: 'Count' };
   return axesHead(countAxis, measurement) + responsive((w, narrow) => {
-    const left = narrow ? 37 : 52, right = w - (narrow ? 46 : 53), top = 13, bottom = narrow ? 140 : 188;
+    const left = narrow ? 37 : 52, right = w - (narrow ? 46 : 53), top = 22, bottom = narrow ? 140 : 188;
     const y = verticalAxis(buckets.map(b => b.count), left, right, top, bottom, { integer: true, zero: true });
     const x = horizontalAxis([buckets[0].from, buckets.at(-1).to], left, right, top, bottom, { divisions: narrow ? 2 : 5 });
     const marks = buckets.map(b => {

@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { catalog } from '../../src/catalog/index.mjs';
 
 const {chromium} = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE ?? join(homedir(), 'projects/Absolute Learning/node_modules/playwright/index.mjs')));
-const output = process.env.VISUALAID_SCREENSHOTS ?? fileURLToPath(new URL('./screenshots/', import.meta.url));
+const output = process.env.VISUALAID_SCREENSHOTS ?? fileURLToPath(new URL('../catalog-atlas/screenshots/image-studies/', import.meta.url));
 const ids = catalog.kinds.filter(k=>k.family==='image').map(k=>k.id);
 const browser = await chromium.launch();
 try {

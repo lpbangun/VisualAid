@@ -1,5 +1,5 @@
 import { axis, axisName, escape, legend, linearScale, marker, zeroDomain } from '../../drawing.mjs';
-import { tickFont } from '../presentation.mjs';
+
 
 export const e = escape;
 export const size = n => Number(n.toFixed(4));
@@ -11,10 +11,13 @@ export const hueGroup = (h, body) => `<g data-va-hue="${h.id}">${body}</g>`;
 export const atMarker = (h, x, y, s = 12) => marker(h, { x: size(x - s / 2), y: size(y - s / 2), size: s });
 export const seriesKey = (hues, labels) => legend(hues.map((hue, i) => ({ hue, label: labels[i] })));
 export const note = string => `<p class="q-note">${e(string)}</p>`;
-export const axesHead = (primary, secondary) => `<div class="q-head"><bdi>${e(axisName(primary))}</bdi>${secondary ? `<bdi>${e(axisName(secondary))}</bdi>` : ''}</div>`;
+export const axesHead = (primary, secondary) => `<div class="q-head"><bdi>${e(axisName(primary))}</bdi>${secondary ? `<span>by <bdi>${e(axisName(secondary))}</bdi></span>` : ''}</div>`;
 export const widthOf = (str, font = 13) => Array.from(str).reduce((a, c) => a + (/[^\u0020-\u007e]/u.test(c) ? 1 : /[ .,:il1|]/.test(c) ? .37 : /[MW@%]/.test(c) ? .9 : .69), 0) * font;
 export const fits = (str, space, font) => widthOf(str, font) <= space;
-export const svg = (w, h, label, body) => `<svg class="q-chart" role="group" aria-label="${e(label)}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`;
+export const svg = (w, h, label, body) => {
+  const k = w === 600 ? 960 / w : 1;
+  return `<svg class="q-chart" role="group" aria-label="${e(label)}" width="${w*k}" height="${size(h*k)}" viewBox="0 0 ${w*k} ${size(h*k)}">${k === 1 ? body : `<g transform="scale(${k})">${body}</g>`}</svg>`;
+};
 export const responsive = draw => `<div class="q-responsive"><div class="q-narrow">${draw(256, true)}</div><div class="q-wide">${draw(600, false)}</div></div>`;
 export const key = labels => `<ol class="q-key" aria-label="Numbered labels">${labels.map(s => `<li><bdi>${e(s)}</bdi></li>`).join('')}</ol>`;
 
@@ -64,18 +67,20 @@ export function chartStyles(id, extra = '') {
   & .q-wide { display: block; }
 }
 & .q-chart { width: 100%; height: auto; display: block; overflow: visible; direction: ltr; }
-& .q-chart text { fill: var(--va-ink-2); font: 13px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-& .q-chart .va-axis text { font: ${tickFont}; font-variant-numeric: tabular-nums; }
-& .q-chart .q-small { font-size: 11px; }
-& .q-chart .q-strong { font-weight: 700; }
+& .q-chart text { fill: var(--va-ink-2); font: 13px var(--va-sans); font-variant-numeric: tabular-nums; }
+& .q-chart .va-axis text, & .q-chart .q-value { font: 12px var(--va-mono); }
+& .q-chart .q-small { font-size: 12px; }
+& .q-chart .q-strong { font-weight: 550; }
+& .q-chart :is(.q-grid,.q-base,.va-axis path) { shape-rendering: crispEdges; vector-effect: non-scaling-stroke; }
+& .q-chart .q-axis-title { font-size: 13px; font-weight: 550; }
 & .q-chart .q-grid { stroke: var(--va-grid); stroke-width: 1; }
 & .q-chart .q-base { stroke: var(--va-ink-3); stroke-width: 1.4; }
-& .q-chart .q-bar { fill: var(--va-hue-mark); stroke: var(--va-paper); stroke-width: 1; }
+& .q-chart .q-bar { fill: var(--va-hue-mark); stroke: var(--va-paper); stroke-width: 2; vector-effect: non-scaling-stroke; }
 & .q-chart .q-outline { fill: var(--va-hue-tint); stroke: var(--va-hue-ink); stroke-width: 1.5; }
 & .q-chart .q-ink { fill: var(--va-hue-ink); }
 & .q-chart .q-paper { fill: var(--va-paper); }
 & .q-chart .q-on-mark { fill: var(--va-ink); }
-& .q-chart .q-trace { fill: none; stroke: var(--va-hue-mark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+& .q-chart .q-trace { fill: none; stroke: var(--va-hue-mark); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 & .q-chart .q-edge { fill: none; stroke: var(--va-hue-ink); stroke-width: 1.5; }
 & .q-chart .q-tint { fill: var(--va-hue-tint); }
 & .q-chart .q-target { outline: none; }
@@ -85,7 +90,8 @@ export function chartStyles(id, extra = '') {
 & .q-chart .q-target:is(:focus-visible, :hover) .q-hit { stroke: var(--va-ink); stroke-width: 2; stroke-dasharray: 4 3; }
 & .q-chart .q-target:is(:focus-visible, :hover) .q-tip { visibility: visible; }
 & .q-chart:has(.q-target:hover) .q-target:not(:hover) .q-tip { visibility: hidden; }
-& .q-head { display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: .8rem; font-size: .86rem; font-weight: 650; margin-block-end: .45rem; color: var(--va-ink-2); }
+& .q-head { display: flex; flex-wrap: wrap; column-gap: .38rem; font: 400 1rem/1.4 var(--va-serif); margin-block-end: .7rem; color: var(--va-ink-2); }
+& .q-head > span { color: var(--va-muted); }
 & .q-note, & .q-key { font-size: .84rem; color: var(--va-ink-2); }
 & .va-legend { padding: 0; margin-block: .45rem .3rem; font-size: .84rem; }
 & .q-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.7rem), 1fr)); column-gap: 1.3rem; margin-block: .25rem; }

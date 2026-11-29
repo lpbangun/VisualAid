@@ -85,7 +85,4 @@ ${scope} .va-probe-inner .va-track-axis { margin-inline: calc(48% + .35rem) 0; }
 ${scope} .va-probe-inner .va-axis-label { font-size: .85rem; }
 `;
 
-export const rangeStyles = scope => `
-${scope} input[type="range"] { accent-color: var(--va-hue-mark); min-block-size: 28px; inline-size: 100%; min-inline-size: 0; margin: 0; }
-${scope} input[type="range"]:focus-visible { outline: 2px solid var(--va-ink); outline-offset: 2px; }
-`;
+export { rangeStyles } from '../presentation.mjs';

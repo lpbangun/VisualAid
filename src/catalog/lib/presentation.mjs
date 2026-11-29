@@ -4,6 +4,16 @@ export const keyRadius = '.2rem';
 export const tickFont = '12px system-ui, sans-serif';
 export const focusRing = 'outline: 2px solid var(--va-ink); outline-offset: 2px;';
 
+export const rangeStyles = scope => `
+${scope} input[type="range"] { appearance: none; background: transparent; cursor: pointer; min-block-size: 32px; inline-size: 100%; min-inline-size: 0; margin: 0; }
+${scope} input[type="range"]:focus-visible { ${focusRing} }
+${scope} input[type="range"]::-webkit-slider-runnable-track { background: var(--va-hue-tint); border: 1px solid var(--va-rule); border-radius: 20px; height: 6px; }
+${scope} input[type="range"]::-webkit-slider-thumb { appearance: none; background: var(--va-hue-ink); border: 2px solid var(--va-paper); border-radius: 50%; height: 20px; width: 20px; margin-block-start: -8px; }
+${scope} input[type="range"]::-moz-range-track { background: var(--va-hue-tint); border: 1px solid var(--va-rule); border-radius: 20px; height: 4px; }
+${scope} input[type="range"]::-moz-range-thumb { background: var(--va-hue-ink); border: 2px solid var(--va-paper); border-radius: 50%; height: 16px; width: 16px; }
+@media (forced-colors: active) { ${scope} input[type="range"] { appearance: auto; } }
+`;
+
 export function inspection(scope, target, detail) {
   return `
 ${scope} ${detail} { display: none; min-inline-size: 0; padding: .25rem .45rem; border-inline-start: 2px solid var(--va-rule); background: var(--va-paper-2); color: var(--va-ink-2); font-size: .82rem; line-height: 1.4; overflow-wrap: anywhere; }

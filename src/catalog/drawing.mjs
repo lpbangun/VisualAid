@@ -42,20 +42,20 @@ export function linearScale([min, max], [start, end]) {
 }
 
 // SVG axes take explicitly chosen ticks. Tick labels need space outside `length`.
-export function axis(scale, ticks, { orientation = 'bottom', length, unit = '1' }) {
+export function axis(scale, ticks, { orientation = 'bottom', length, unit = '1', tickSize = 5, labelOffset = 20 } = {}) {
   if (!['bottom', 'left'].includes(orientation) || !Number.isFinite(length) || length <= 0 || !ticks.every(Number.isFinite)) throw new TypeError('Invalid axis.');
   const bottom = orientation === 'bottom';
   return `<g class="va-axis"><path d="M 0 0 ${bottom ? 'H' : 'V'} ${length}"/>${ticks.map(value => {
     const pos = scale(value);
-    return `<g transform="translate(${bottom ? `${pos} 0` : `0 ${pos}`})"><path d="M 0 0 ${bottom ? 'V 5' : 'H -5'}"/><text ${bottom ? 'y="20" text-anchor="middle"' : 'x="-8" dy=".32em" text-anchor="end"'}>${escape(formatValue(value, unit))}</text></g>`;
+    return `<g transform="translate(${bottom ? `${pos} 0` : `0 ${pos}`})"><path d="M 0 0 ${bottom ? `V ${tickSize}` : `H ${-tickSize}`}"/><text ${bottom ? `y="${labelOffset}" text-anchor="middle"` : `x="${-tickSize - 3}" dy=".32em" text-anchor="end"`}>${escape(formatValue(value, unit))}</text></g>`;
   }).join('')}</g>`;
 }
 
 // Deterministic placement given caller-supplied label boxes (pixels or SVG units).
 // Priority is input order. Returned omissions must go in a visible key or note.
-export function directLabels(labels, { width, height, gap = 5, obstacles = [] }) {
+export function directLabels(labels, { width, height, gap = 5, clearance = gap, obstacles = [] }) {
   const placed = [], omitted = [];
-  const hits = (a, b) => a.x < b.x + b.width + gap && b.x < a.x + a.width + gap && a.y < b.y + b.height + gap && b.y < a.y + a.height + gap;
+  const hits = (a, b) => a.x < b.x + b.width + clearance && b.x < a.x + a.width + clearance && a.y < b.y + b.height + clearance && b.y < a.y + a.height + clearance;
   for (const label of labels) {
     const { x, y, width: w, height: h } = label;
     const slots = [[x + gap, y - h / 2], [x - gap - w, y - h / 2], [x - w / 2, y - gap - h], [x - w / 2, y + gap]];

@@ -1,8 +1,8 @@
 :root { color-scheme: light; }
 body { margin: 0; background: var(--va-paper-2); color: var(--va-ink); font: 1rem/1.6 system-ui, sans-serif; }
-main { box-sizing: border-box; max-inline-size: 50rem; margin-inline: auto; padding: clamp(1rem, 5vw, 3.5rem); }
+main { box-sizing: border-box; max-inline-size: 66rem; margin-inline: auto; padding: clamp(.625rem, 2vw, 1.5rem); }
 .masthead { margin-block: 1rem 2.5rem; }
-h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; line-height: 1.15; text-wrap: balance; }
+h1, h2, h3 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; line-height: 1.15; text-wrap: balance; }
 h1 { margin-block: .2em; font-size: clamp(2.6rem, 7vw, 4.5rem); }
 h2 { margin-block: .2em; font-size: clamp(1.8rem, 5vw, 2.7rem); }
 h3 { margin-block: .2em 1.15rem; font-size: 1.5rem; }

@@ -58,7 +58,7 @@ export function render({ title, columns, columnLabels, mode, labels, rows }) {
     const x = left + j * step, y = top + i * step;
     const name = `Row ${label ?? row}, column ${columnLabels?.[j] ?? j + 1}`;
     return part(cell(mode, b === '1', x, y, step), `cell-${i}-${j}`, name,
-      [['State', labels[Number(b)]]], { x:x+step/2, y:y+step/2, hit:[x,y,x+step,y+step], order:j, series:i });
+      [['State', labels[Number(b)]]], { x:x+step/2, y:y+step/2, hit:[x,y,x+step,y+step], order:i*columns+j, series:i, cell:[j,i], readoutOnly:true });
   }).join('')).join('');
   const drawing = svg(width, height, `<rect class="st-bed" x="${left - 2}" y="${top - 2}" width="${columns * step + 4}" height="${rows.length * step + 4}" rx="4"/>
     ${intervals(columns).map(n => tick(left + (n - .5) * step, 11, n)).join('')}${intervals(rows.length).map(n => tick(11, top + (n - .5) * step, n)).join('')}${field}`).replace('<svg ', `<svg ${svgPlot} data-va-proximity `);
@@ -76,7 +76,7 @@ $ .st-bed { fill: var(--va-paper-3); }
 $ .st-cell { fill: var(--va-paper); stroke: var(--va-rule); stroke-width: 1.2; }
 $ .st-on { fill: var(--va-blue-mark); stroke: var(--va-blue-ink); stroke-width: 1.2; }
 $ circle.st-on { fill: var(--va-blue-mark); }
-$ .st-slash { fill: none; stroke: var(--va-blue-ink); stroke-width: 1.5; stroke-linecap: round; pointer-events:none; }
+$ .st-slash { fill: none; stroke: var(--va-paper); stroke-width: 1.5; stroke-linecap: round; pointer-events:none; }
 $ .st-grid-key ul { display: flex; flex-wrap: wrap; justify-content:center; gap: 8px 18px; list-style: none; padding: 0; margin: 2px 0 10px; }
 $ .st-grid-key li { display: inline-flex; align-items: center; gap: 6px; }
 $ .st-grid-key li svg { flex: none; inline-size: 19px; }

@@ -358,10 +358,8 @@ export function mount(root) {
     }
     function pick(e, p) {
       const fromKey = e.target.closest(keys);
-      if (fromKey && owns(fromKey)) {
-        const r = p.records.find(r => linked(fromKey, r) && isVisible(r.el));
-        if (r) return r;
-      }
+      const linkedRecord = fromKey && owns(fromKey) && p.records.find(r=>linked(fromKey,r) && isVisible(r.el));
+      if (linkedRecord && !(media && fromKey.matches('.im-region-hit'))) return linkedRecord;
       if (direct || dedicated || !p.svg) {
         const target = e.target.closest('[data-va-datum], [data-va-part-datum]');
         const r = p.records.find(r => r.el === target);
@@ -412,7 +410,7 @@ export function mount(root) {
         const priority = parts && distance < 2 && !at && !hit ? distance - 20 : matches ? -12 : score;
         if (priority < best) { best = priority; nearest = r; if (at) r.traceAt = at; }
       }
-      return nearest;
+      return nearest ?? (linkedRecord || undefined);
     }
     function target(e) {
       if (!owns(e.target)) return [];
@@ -434,7 +432,7 @@ export function mount(root) {
       const [p, next] = target(e);
       if (!next) { if (active && cursor) clear(); cursor = undefined; return; }
       cursor = { x: e.clientX, y: e.clientY };
-      if (next !== active || next.traceAt || tip.hidden || overlaps(tip.getBoundingClientRect(), {left:cursor.x-9,right:cursor.x+9,top:cursor.y-9,bottom:cursor.y+9})) show(p, next);
+      if (next !== active || next.traceAt || (!tip.hidden && overlaps(tip.getBoundingClientRect(), {left:cursor.x-9,right:cursor.x+9,top:cursor.y-9,bottom:cursor.y+9}))) show(p, next);
     }
     listen(host, 'pointermove', move);
     // Explicit surface dispatches do not bubble; trusted hosts can still

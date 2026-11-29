@@ -1,0 +1,582 @@
+{
+  "batch": {
+    "messages": [
+      {
+        "version": "1.0",
+        "createSurface": {
+          "surfaceId": "slopes-and-surfaces",
+          "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/guided/v1"
+        }
+      },
+      {
+        "version": "1.0",
+        "updateComponents": {
+          "surfaceId": "slopes-and-surfaces",
+          "components": [
+            {
+              "id": "root",
+              "component": "VaGuidedExplainer",
+              "revision": "b43cdc105ace626021015cefe314765cfcbf48318868a04b8dd5e071348aebf5",
+              "spec": {
+                "caption": "Slopes and surfaces",
+                "data": {
+                  "id": "slopes-and-surfaces",
+                  "title": "Slopes and surfaces",
+                  "objective": "Move from the slope of a curve to the direction of steepest change on a surface, then trace a descent by hand.",
+                  "steps": [
+                    {
+                      "id": "route",
+                      "title": "One question at three scales",
+                      "prompt": "Trace the route first. What extra information would you need to give someone directions down a bowl?",
+                      "prose": [
+                        {
+                          "text": "How steep is the curve here? How steep is the surface here, and in which direction? Both questions have to do with local change, but the surface needs two coordinates.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "These figures share the same starting point. Its x coordinate comes from the curve slice; the later views add y and show the whole bowl.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "figure",
+                          "term": "local change",
+                          "row": 0,
+                          "start": 115
+                        }
+                      ],
+                      "kind": "flow",
+                      "alt": [
+                        {
+                          "type": "list",
+                          "items": [
+                            "Read a slope — At one point, measure change along a line. Allow the point to move in two directions.",
+                            "Find a gradient — Describe the steepest uphill direction. Reverse that direction for descent.",
+                            "Trace a descent — Update the point and repeat."
+                          ],
+                          "ordered": true
+                        }
+                      ],
+                      "caption": "The route through the lesson",
+                      "revision": "abb2781ad1a67c3e77f029ef490df5fbc67101a85be52b570089ad9058135cb4",
+                      "parts": [
+                        "phase-1",
+                        "phase-2",
+                        "phase-3"
+                      ]
+                    },
+                    {
+                      "id": "local",
+                      "title": "Read a local slope",
+                      "prompt": "Drag the point through zero, or use the Point x slider. Where does the tangent become horizontal?",
+                      "prose": [
+                        {
+                          "text": "On the slice f(x) = ½x², the tangent line just touches the curve and has slope x at that location. To the left of zero it falls as x increases; to the right it rises.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "The dot follows the curve, not the line. Its coordinates and the line are calculated from the same x.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "tangent",
+                          "term": "tangent line",
+                          "row": 0,
+                          "start": 29
+                        }
+                      ],
+                      "stage": "tangent"
+                    },
+                    {
+                      "id": "limit",
+                      "title": "Bring two points together",
+                      "prompt": "Take Δx from 0.7 to 0. Use the arrow keys to close the gap in small increments.",
+                      "prose": [
+                        {
+                          "text": "A secant line connects two distinct points. On this quadratic its rise divided by run simplifies to x + Δx/2, even for very small gaps. At Δx = 0 the figure draws the tangent, not a division by zero.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "Keep the first point still to isolate the effect of shrinking the gap.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "secant",
+                          "term": "secant line",
+                          "row": 0,
+                          "start": 2
+                        }
+                      ],
+                      "stage": "secant"
+                    },
+                    {
+                      "id": "bowl",
+                      "title": "Give slope a direction",
+                      "prompt": "Move x or y to zero. Orbit left, orbit right, and reset the view.",
+                      "prose": [
+                        {
+                          "text": "The surface z = ½x² + y² curves more sharply in y than in x. At each point, the uphill gradient is (x, 2y). It tells you both the direction of fastest increase on the floor and the rate of change per unit distance in that direction.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "The solid arrow lifts that direction into the tangent plane; the dashed one shows it on the floor. Orbit the camera to separate shape from viewpoint.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "gradient",
+                          "term": "uphill gradient",
+                          "row": 0,
+                          "start": 80
+                        }
+                      ],
+                      "stage": "surface"
+                    },
+                    {
+                      "id": "map",
+                      "title": "Read the same bowl from above",
+                      "prompt": "Move near the center, then near an outer ring. Compare the displayed height and arrow direction.",
+                      "prose": [
+                        {
+                          "text": "Equal-height contours are slices of the surface at fixed z. The red arrow points uphill across them, perpendicular to the local contour, not along the ring.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "The closer adjacent heights are in space for the same height gap, the steeper the surface. Here the rings are labelled at 0.25, 1, 2 and 4.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "contours",
+                          "term": "Equal-height contours",
+                          "row": 0,
+                          "start": 0
+                        }
+                      ],
+                      "stage": "contours"
+                    },
+                    {
+                      "id": "descent",
+                      "title": "Take a downhill step",
+                      "prompt": "Take several steps with η = 0.25. Reset the path and repeat with η near its maximum. Which path zigzags?",
+                      "prose": [
+                        {
+                          "text": "Gradient descent subtracts the gradient multiplied by the learning rate η. The traced path connects the exact iterates of that update, not a smoothed streamline.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "On this bowl, a large step can cross the valley even while lowering the height. A smaller step can stay on the same side as it closes in.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "path",
+                          "term": "traced path",
+                          "row": 0,
+                          "start": 79
+                        }
+                      ],
+                      "stage": "descent"
+                    }
+                  ],
+                  "models": {
+                    "calculus": {
+                      "a": 0.5,
+                      "b": 1,
+                      "x": 1.6,
+                      "y": 1.35,
+                      "offset": 0.7,
+                      "rate": 0.25
+                    }
+                  },
+                  "parameters": [
+                    "x",
+                    "offset",
+                    "y",
+                    "orbit",
+                    "rate",
+                    "walk"
+                  ],
+                  "defaults": {
+                    "x": 1.6,
+                    "y": 1.35,
+                    "offset": 0.7,
+                    "rate": 0.25,
+                    "orbit": 34,
+                    "walk": []
+                  },
+                  "refs": [
+                    {
+                      "id": "lesson",
+                      "label": "VisualAid original teaching notes",
+                      "locator": "Slopes and surfaces · lesson passage",
+                      "revision": "1.0"
+                    },
+                    {
+                      "id": "model",
+                      "label": "VisualAid toy-model specification",
+                      "locator": "Brief model claims and closed deterministic equations",
+                      "revision": "1.0"
+                    }
+                  ],
+                  "visual": true,
+                  "interactive": true,
+                  "motion": true
+                },
+                "assets": [],
+                "capabilities": [
+                  "render.interact"
+                ]
+              },
+              "alt": [
+                {
+                  "type": "paragraph",
+                  "text": "One question at three scales"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "How steep is the curve here? How steep is the surface here, and in which direction? Both questions have to do with local change, but the surface needs two coordinates."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "These figures share the same starting point. Its x coordinate comes from the curve slice; the later views add y and show the whole bowl."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Read a slope — At one point, measure change along a line. Allow the point to move in two directions.",
+                    "Find a gradient — Describe the steepest uphill direction. Reverse that direction for descent.",
+                    "Trace a descent — Update the point and repeat."
+                  ],
+                  "ordered": true
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Trace the route first. What extra information would you need to give someone directions down a bowl?"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Read a local slope"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "On the slice f(x) = ½x², the tangent line just touches the curve and has slope x at that location. To the left of zero it falls as x increases; to the right it rises."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The dot follows the curve, not the line. Its coordinates and the line are calculated from the same x."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Upward parabola f(x) = 0.5x² on −3 ≤ x ≤ 3. The tangent goes through (1.6, 1.28) with slope 2 × 0.5 × 1.6 = 1.6."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "x",
+                    "f(x)"
+                  ],
+                  "rows": [
+                    [
+                      "-3",
+                      "4.5"
+                    ],
+                    [
+                      "-2",
+                      "2"
+                    ],
+                    [
+                      "-1",
+                      "0.5"
+                    ],
+                    [
+                      "0",
+                      "0"
+                    ],
+                    [
+                      "1",
+                      "0.5"
+                    ],
+                    [
+                      "2",
+                      "2"
+                    ],
+                    [
+                      "3",
+                      "4.5"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Drag the point through zero, or use the Point x slider. Where does the tangent become horizontal?"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Bring two points together"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "A secant line connects two distinct points. On this quadratic its rise divided by run simplifies to x + Δx/2, even for very small gaps. At Δx = 0 the figure draws the tangent, not a division by zero."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Keep the first point still to isolate the effect of shrinking the gap."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Upward parabola f(x) = 0.5x² on −3 ≤ x ≤ 3. Secant joins (1.6, 1.28) to (2.3, 2.645); horizontal run 0.7, vertical rise 1.365 and slope 1.95."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "x",
+                    "f(x)"
+                  ],
+                  "rows": [
+                    [
+                      "-3",
+                      "4.5"
+                    ],
+                    [
+                      "-2",
+                      "2"
+                    ],
+                    [
+                      "-1",
+                      "0.5"
+                    ],
+                    [
+                      "0",
+                      "0"
+                    ],
+                    [
+                      "1",
+                      "0.5"
+                    ],
+                    [
+                      "2",
+                      "2"
+                    ],
+                    [
+                      "3",
+                      "4.5"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Take Δx from 0.7 to 0. Use the arrow keys to close the gap in small increments."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Give slope a direction"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The surface z = ½x² + y² curves more sharply in y than in x. At each point, the uphill gradient is (x, 2y). It tells you both the direction of fastest increase on the floor and the rate of change per unit distance in that direction."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The solid arrow lifts that direction into the tangent plane; the dashed one shows it on the floor. Orbit the camera to separate shape from viewpoint."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Bowl z = 0.5x² + 1y², minimum (0, 0, 0). At (1.6, 1.35), height is 3.1025, gradient is (1.6, 2.7) and its magnitude is 3.13847. The solid arrow points uphill along the tangent plane; the dashed arrow is its projection onto the floor. Drawn length is capped. Camera yaw 34°."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Move x or y to zero. Orbit left, orbit right, and reset the view."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Read the same bowl from above"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Equal-height contours are slices of the surface at fixed z. The red arrow points uphill across them, perpendicular to the local contour, not along the ring."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The closer adjacent heights are in space for the same height gap, the steeper the surface. Here the rings are labelled at 0.25, 1, 2 and 4."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Elliptical contours of z = 0.5x² + 1y² at heights 0.25, 1, 2, 4. Current position (1.6, 1.35); height 3.1025; gradient (1.6, 2.7)."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Move near the center, then near an outer ring. Compare the displayed height and arrow direction."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Take a downhill step"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Gradient descent subtracts the gradient multiplied by the learning rate η. The traced path connects the exact iterates of that update, not a smoothed streamline."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "On this bowl, a large step can cross the valley even while lowering the height. A smaller step can stay on the same side as it closes in."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Elliptical contours of z = 0.5x² + 1y² at heights 0.25, 1, 2, 4. Current position (1.6, 1.35); height 3.1025; gradient (1.6, 2.7). Learning rate 0.25."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Step",
+                    "x",
+                    "y",
+                    "Height"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "1.6",
+                      "1.35",
+                      "3.1025"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Take several steps with η = 0.25. Reset the path and repeat with η near its maximum. Which path zigzags?"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "deletion": {
+      "version": "1.0",
+      "deleteSurface": {
+        "surfaceId": "slopes-and-surfaces"
+      }
+    }
+  },
+  "seal": "eda7b424a7e48b542fb9906f653bfc0fd98a63bdad932799da4ae28ddeab933d",
+  "slots": {
+    "route": {
+      "seal": "c642a8aad6b59d47cf476ec3a9a4af8f1dd69d2b69da22a6b47a13f6fb8da403",
+      "batch": {
+        "messages": [
+          {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "route",
+              "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+            }
+          },
+          {
+            "version": "1.0",
+            "updateComponents": {
+              "surfaceId": "route",
+              "components": [
+                {
+                  "id": "root",
+                  "component": "VaFlow",
+                  "revision": "abb2781ad1a67c3e77f029ef490df5fbc67101a85be52b570089ad9058135cb4",
+                  "spec": {
+                    "caption": "The route through the lesson",
+                    "data": {
+                      "steps": [
+                        {
+                          "id": "phase-1",
+                          "label": "Read a slope",
+                          "description": "At one point, measure change along a line."
+                        },
+                        {
+                          "id": "phase-2",
+                          "label": "Find a gradient",
+                          "description": "Describe the steepest uphill direction."
+                        },
+                        {
+                          "id": "phase-3",
+                          "label": "Trace a descent",
+                          "description": "Update the point and repeat."
+                        }
+                      ],
+                      "edges": [
+                        "Allow the point to move in two directions.",
+                        "Reverse that direction for descent."
+                      ],
+                      "alt": [
+                        {
+                          "type": "list",
+                          "items": [
+                            "Read a slope — At one point, measure change along a line. Allow the point to move in two directions.",
+                            "Find a gradient — Describe the steepest uphill direction. Reverse that direction for descent.",
+                            "Trace a descent — Update the point and repeat."
+                          ],
+                          "ordered": true
+                        }
+                      ]
+                    },
+                    "assets": [],
+                    "capabilities": [
+                      "render.interact"
+                    ]
+                  },
+                  "alt": [
+                    {
+                      "type": "list",
+                      "items": [
+                        "Read a slope — At one point, measure change along a line. Allow the point to move in two directions.",
+                        "Find a gradient — Describe the steepest uphill direction. Reverse that direction for descent.",
+                        "Trace a descent — Update the point and repeat."
+                      ],
+                      "ordered": true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "deletion": {
+          "version": "1.0",
+          "deleteSurface": {
+            "surfaceId": "route"
+          }
+        }
+      },
+      "rasters": {}
+    }
+  }
+}

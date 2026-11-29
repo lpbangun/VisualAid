@@ -1,0 +1,448 @@
+{
+  "version": 2,
+  "id": "reactions-and-rates",
+  "title": "Reactions and rates",
+  "objective": "Distinguish meeting, overcoming an energy barrier, and the rate at which a reactant disappears.",
+  "task": {
+    "id": "reactions-and-rates",
+    "need": "process",
+    "prompt": "Distinguish meeting, overcoming an energy barrier, and the rate at which a reactant disappears.",
+    "keep": {
+      "entities": [
+        "phase-1",
+        "phase-2",
+        "phase-3"
+      ],
+      "relationships": [
+        "edge-1",
+        "edge-2"
+      ],
+      "claims": [
+        "route-p1",
+        "motion-p1",
+        "contacts-p1",
+        "energy-p1",
+        "time-p1",
+        "compare-p1"
+      ]
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "claims": [
+    {
+      "id": "model-kinetics",
+      "text": "{\"temperature\":3,\"concentration\":3,\"catalyst\":false,\"barrier\":6,\"lowered\":2.5,\"product\":1.4,\"coefficient\":0.32,\"seed\":1638}",
+      "scope": "source-backed",
+      "sources": [
+        "model"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-1-label",
+      "text": "Meet",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-1-note",
+      "text": "Moving particles can encounter one another.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-1",
+      "text": "An encounter is not automatically a reaction.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-2-label",
+      "text": "Cross a barrier",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-2-note",
+      "text": "A reaction can require activation energy.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-2",
+      "text": "A catalyst can provide a lower barrier.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-3-label",
+      "text": "Watch concentration",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-3-note",
+      "text": "Faster reactions can use reactant sooner.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-title",
+      "text": "A reaction needs more than a meeting",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-p1",
+      "text": "Even in a crowded mixture, an encounter is not automatically a reaction. One picture can show meetings, another the barrier to reaction, and a third the concentration that remains over time.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-p2",
+      "text": "The numbers are relative units for a toy reaction, not measurements or instructions for a lab. The particle box and rate law are separate models with shared controls.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-prompt",
+      "text": "Before changing a control, predict one way to make meetings more frequent and one way to make a meeting more effective.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-term1",
+      "text": "the barrier to reaction",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-caption",
+      "text": "The route through the lesson",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "motion-title",
+      "text": "Change what is in the box",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "motion-p1",
+      "text": "The particle positions are seeded in a fixed box. Raising relative temperature increases every speed by a square-root factor. Raising starting concentration puts more particles in the same volume.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "motion-p2",
+      "text": "Walls reflect the disks. The particles do not change direction on meeting; the simulation will use those overlaps as an encounter signal.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "motion-prompt",
+      "text": "Advance one second without playing, then try playing and pausing. Reset to compare from the same starting arrangement.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "motion-term1",
+      "text": "particle positions",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "contacts-title",
+      "text": "Count new encounters",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "contacts-p1",
+      "text": "Pair contacts are counted when two disks begin to overlap, not at every frame they stay together. The counter has no notion of energy or chemical conversion.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "contacts-p2",
+      "text": "More particles or faster motion can increase encounters over time; a single short run can be noisy. Changing either setting restarts the count.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "contacts-prompt",
+      "text": "Compare several one-second advances at two concentrations. Keep temperature fixed to make it a fair comparison.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "contacts-term1",
+      "text": "Pair contacts",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "energy-title",
+      "text": "Lower the activation barrier",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "energy-p1",
+      "text": "The activation barrier is the difference between reactant energy and the peak. The catalyzed route peaks lower but starts and ends at the same levels.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "energy-p2",
+      "text": "The curves describe energy along a reaction coordinate, not time. Lowering the barrier does not change the number of particles in the box.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "energy-prompt",
+      "text": "Switch the catalyst on and off. Check the peak and then check both endpoints.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "energy-term1",
+      "text": "activation barrier",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "time-title",
+      "text": "Follow the reactant over time",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "time-p1",
+      "text": "The concentration curve uses a toy second-order law: C(t) = C₀/(1 + C₀kt). Temperature and the activation barrier set k through an exponential factor; the initial concentration sets the starting height.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "time-p2",
+      "text": "The half-life is the time to reach half the starting concentration. For slow settings that time can lie beyond this 40-second window.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "time-prompt",
+      "text": "Lower the temperature. Then turn on the catalyst without changing the starting concentration. How does half-life respond?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "time-term1",
+      "text": "concentration curve",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "compare-title",
+      "text": "Change one thing at a time",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "compare-p1",
+      "text": "The solid curve uses the selected catalyst setting; the dashed curve uses the opposite setting at exactly the same temperature and concentration. This comparison isolates the barrier.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "compare-p2",
+      "text": "Keep both curves in view as you adjust the shared controls. Identical starts do not imply identical rates.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "compare-prompt",
+      "text": "Set the temperature and concentration, then flip the catalyst. The curves swap roles. Which reaches half first?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "compare-term1",
+      "text": "solid curve",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid original teaching notes",
+      "locator": "Reactions and rates · lesson passage",
+      "revision": "1.0"
+    },
+    {
+      "id": "model",
+      "status": "checked",
+      "label": "VisualAid toy-model specification",
+      "locator": "Brief model claims and closed deterministic equations",
+      "revision": "1.0"
+    }
+  ],
+  "entities": [
+    {
+      "id": "phase-1",
+      "label": "phase-1-label",
+      "description": "phase-1-note"
+    },
+    {
+      "id": "phase-2",
+      "label": "phase-2-label",
+      "description": "phase-2-note"
+    },
+    {
+      "id": "phase-3",
+      "label": "phase-3-label",
+      "description": "phase-3-note"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "edge-1",
+      "kind": "flow",
+      "claim": "connection-1",
+      "from": "phase-1",
+      "to": "phase-2"
+    },
+    {
+      "id": "edge-2",
+      "kind": "flow",
+      "claim": "connection-2",
+      "from": "phase-2",
+      "to": "phase-3"
+    }
+  ]
+}

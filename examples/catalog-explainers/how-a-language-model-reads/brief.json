@@ -1,0 +1,466 @@
+{
+  "version": 2,
+  "id": "how-a-language-model-reads",
+  "title": "How a language model reads",
+  "objective": "Follow one sentence from the pieces a model can read to the next token it can generate.",
+  "task": {
+    "id": "how-a-language-model-reads",
+    "need": "process",
+    "prompt": "Follow one sentence from the pieces a model can read to the next token it can generate.",
+    "keep": {
+      "entities": [
+        "phase-1",
+        "phase-2",
+        "phase-3"
+      ],
+      "relationships": [
+        "edge-1",
+        "edge-2"
+      ],
+      "claims": [
+        "route-p1",
+        "pieces-p1",
+        "vectors-p1",
+        "context-p1",
+        "odds-p1",
+        "continue-p1"
+      ]
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "claims": [
+    {
+      "id": "model-lexicon",
+      "text": "[{\"w\":\"the\",\"x\":0,\"y\":-2},{\"w\":\"cat\",\"x\":2.4,\"y\":1.8},{\"w\":\"sat\",\"x\":0.5,\"y\":0.5},{\"w\":\"dog\",\"x\":2.1,\"y\":0.9},{\"w\":\"fox\",\"x\":2.5,\"y\":-0.2},{\"w\":\"oak\",\"x\":-2.6,\"y\":1.5},{\"w\":\"pine\",\"x\":-2.2,\"y\":0.55},{\"w\":\"leaf\",\"x\":-2.55,\"y\":-0.65},{\"w\":\"under\",\"x\":0,\"y\":1.75},{\"w\":\"runs\",\"x\":0.85,\"y\":-0.75}]",
+      "scope": "source-backed",
+      "sources": [
+        "model"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "model-decoder",
+      "text": "{\"samples\":[\"the cat sat under the oak\",\"the dog runs\",\"the fox sat under the pine\"],\"heads\":[[1,0.2],[0.8,0.05],[-0.55,0.27],[1.5,0.02]],\"outputs\":[\"cat\",\"dog\",\"fox\",\"oak\",\"pine\",\"runs\"],\"bias\":[1.3,1.05,0.85,0.78,0.55,0.35],\"seed\":1206,\"temperature\":0.85,\"topK\":4}",
+      "scope": "source-backed",
+      "sources": [
+        "model"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-1-label",
+      "text": "Split the text",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-1-note",
+      "text": "Assign an ID to every piece.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-1",
+      "text": "Look up each word ID.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-2-label",
+      "text": "Read the context",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-2-note",
+      "text": "Compare vectors and weight earlier keys.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-2",
+      "text": "Use the context to score candidates.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-3-label",
+      "text": "Draw the next token",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-3-note",
+      "text": "Choose from a filtered distribution.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-title",
+      "text": "From a sentence to a guess",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-p1",
+      "text": "A language model does not begin with a sentence as a single object. It has to split the text into pieces, give them numbers, and use earlier pieces to form a distribution for the next one.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-p2",
+      "text": "The figures use a tiny deterministic decoder, not a trained model. Keep a sentence in mind and follow it through every panel.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-prompt",
+      "text": "Start with “the cat sat under the oak.” Which two words would you expect to land near each other?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-term1",
+      "text": "split the text",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-caption",
+      "text": "The route through the lesson",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "pieces-title",
+      "text": "Find the token boundaries",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "pieces-p1",
+      "text": "The token pieces here are runs of letters or digits, runs of whitespace, or single symbols. Words in the vocabulary get their own IDs; unknown words and symbols share ID 0. The ␣ mark makes otherwise invisible spaces visible.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "pieces-p2",
+      "text": "Real tokenizers often use subword pieces. Here spaces have their own ID, and the later stages ignore them to keep the context readable.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "pieces-prompt",
+      "text": "Type a capital letter, a space and an unfamiliar word. Which changes the pieces and which changes the ID?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "pieces-term1",
+      "text": "token pieces",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "vectors-title",
+      "text": "Put each word on a map",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "vectors-p1",
+      "text": "A vector is a list of coordinates. Our word IDs look up two coordinates exactly; the three nearest words are found by Euclidean distance. The links measure distance, not grammar.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "vectors-p2",
+      "text": "This map is hand-built. A trained model learns many more coordinates, and proximity is not a dictionary definition.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "vectors-prompt",
+      "text": "Choose “cat,” then “oak.” Notice how the nearest words change while the map stays still.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "vectors-term1",
+      "text": "three nearest words",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "context-title",
+      "text": "Aim attention at a token",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "context-p1",
+      "text": "Pick a query. The attention weights distribute one unit of weight across that token and the tokens to its left. Later keys are masked. Each of the four toy heads changes the balance between vector similarity and distance in the sentence.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "context-p2",
+      "text": "For readability the toy has two heads per layer, all using the same input vectors. This isolates weighting; it does not model the full layer-to-layer update of a trained transformer.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "context-prompt",
+      "text": "Choose the first token, then the last. Compare Layer 1 / Head 1 with Layer 2 / Head 2.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "context-term1",
+      "text": "attention weights",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "odds-title",
+      "text": "Reshape the next-token odds",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "odds-p1",
+      "text": "The decoder averages the last query’s four weighted context vectors. Candidate scores are biases plus scaled dot products with that context; the retained scores become probabilities through softmax.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "odds-p2",
+      "text": "The top-k cutoff drops all but the k highest scores. Temperature changes how sharply the surviving odds favor the leaders without changing their rank.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "odds-prompt",
+      "text": "Set k to 2 and move temperature from low to high. Do the dropped words come back?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "odds-term1",
+      "text": "probabilities",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "odds-term2",
+      "text": "top-k cutoff",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "continue-title",
+      "text": "Draw, append, repeat",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "continue-p1",
+      "text": "One draw selects a word in proportion to its retained probability. Appending it changes the context and therefore the next distribution. The temperature and top-k settings above carry into this panel.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "continue-p2",
+      "text": "The draw comes from a seeded generator. Resetting with the same input and controls repeats the same sequence. The model uses up to the last sixteen non-space pieces.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "continue-prompt",
+      "text": "Draw three tokens. Reset, set k to 1 in the previous panel, then draw again. What changes?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "continue-term1",
+      "text": "retained probability",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid original teaching notes",
+      "locator": "How a language model reads · lesson passage",
+      "revision": "1.0"
+    },
+    {
+      "id": "model",
+      "status": "checked",
+      "label": "VisualAid toy-model specification",
+      "locator": "Brief model claims and closed deterministic equations",
+      "revision": "1.0"
+    }
+  ],
+  "entities": [
+    {
+      "id": "phase-1",
+      "label": "phase-1-label",
+      "description": "phase-1-note"
+    },
+    {
+      "id": "phase-2",
+      "label": "phase-2-label",
+      "description": "phase-2-note"
+    },
+    {
+      "id": "phase-3",
+      "label": "phase-3-label",
+      "description": "phase-3-note"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "edge-1",
+      "kind": "flow",
+      "claim": "connection-1",
+      "from": "phase-1",
+      "to": "phase-2"
+    },
+    {
+      "id": "edge-2",
+      "kind": "flow",
+      "claim": "connection-2",
+      "from": "phase-2",
+      "to": "phase-3"
+    }
+  ]
+}

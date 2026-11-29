@@ -1,0 +1,448 @@
+{
+  "version": 2,
+  "id": "slopes-and-surfaces",
+  "title": "Slopes and surfaces",
+  "objective": "Move from the slope of a curve to the direction of steepest change on a surface, then trace a descent by hand.",
+  "task": {
+    "id": "slopes-and-surfaces",
+    "need": "process",
+    "prompt": "Move from the slope of a curve to the direction of steepest change on a surface, then trace a descent by hand.",
+    "keep": {
+      "entities": [
+        "phase-1",
+        "phase-2",
+        "phase-3"
+      ],
+      "relationships": [
+        "edge-1",
+        "edge-2"
+      ],
+      "claims": [
+        "route-p1",
+        "local-p1",
+        "limit-p1",
+        "bowl-p1",
+        "map-p1",
+        "descent-p1"
+      ]
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "claims": [
+    {
+      "id": "model-calculus",
+      "text": "{\"a\":0.5,\"b\":1,\"x\":1.6,\"y\":1.35,\"offset\":0.7,\"rate\":0.25}",
+      "scope": "source-backed",
+      "sources": [
+        "model"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-1-label",
+      "text": "Read a slope",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-1-note",
+      "text": "At one point, measure change along a line.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-1",
+      "text": "Allow the point to move in two directions.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-2-label",
+      "text": "Find a gradient",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-2-note",
+      "text": "Describe the steepest uphill direction.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-2",
+      "text": "Reverse that direction for descent.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-3-label",
+      "text": "Trace a descent",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phase-3-note",
+      "text": "Update the point and repeat.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-title",
+      "text": "One question at three scales",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-p1",
+      "text": "How steep is the curve here? How steep is the surface here, and in which direction? Both questions have to do with local change, but the surface needs two coordinates.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-p2",
+      "text": "These figures share the same starting point. Its x coordinate comes from the curve slice; the later views add y and show the whole bowl.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-prompt",
+      "text": "Trace the route first. What extra information would you need to give someone directions down a bowl?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-term1",
+      "text": "local change",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-caption",
+      "text": "The route through the lesson",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "local-title",
+      "text": "Read a local slope",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "local-p1",
+      "text": "On the slice f(x) = ½x², the tangent line just touches the curve and has slope x at that location. To the left of zero it falls as x increases; to the right it rises.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "local-p2",
+      "text": "The dot follows the curve, not the line. Its coordinates and the line are calculated from the same x.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "local-prompt",
+      "text": "Drag the point through zero, or use the Point x slider. Where does the tangent become horizontal?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "local-term1",
+      "text": "tangent line",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "limit-title",
+      "text": "Bring two points together",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "limit-p1",
+      "text": "A secant line connects two distinct points. On this quadratic its rise divided by run simplifies to x + Δx/2, even for very small gaps. At Δx = 0 the figure draws the tangent, not a division by zero.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "limit-p2",
+      "text": "Keep the first point still to isolate the effect of shrinking the gap.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "limit-prompt",
+      "text": "Take Δx from 0.7 to 0. Use the arrow keys to close the gap in small increments.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "limit-term1",
+      "text": "secant line",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bowl-title",
+      "text": "Give slope a direction",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bowl-p1",
+      "text": "The surface z = ½x² + y² curves more sharply in y than in x. At each point, the uphill gradient is (x, 2y). It tells you both the direction of fastest increase on the floor and the rate of change per unit distance in that direction.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bowl-p2",
+      "text": "The solid arrow lifts that direction into the tangent plane; the dashed one shows it on the floor. Orbit the camera to separate shape from viewpoint.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bowl-prompt",
+      "text": "Move x or y to zero. Orbit left, orbit right, and reset the view.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bowl-term1",
+      "text": "uphill gradient",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "map-title",
+      "text": "Read the same bowl from above",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "map-p1",
+      "text": "Equal-height contours are slices of the surface at fixed z. The red arrow points uphill across them, perpendicular to the local contour, not along the ring.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "map-p2",
+      "text": "The closer adjacent heights are in space for the same height gap, the steeper the surface. Here the rings are labelled at 0.25, 1, 2 and 4.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "map-prompt",
+      "text": "Move near the center, then near an outer ring. Compare the displayed height and arrow direction.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "map-term1",
+      "text": "Equal-height contours",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "descent-title",
+      "text": "Take a downhill step",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "descent-p1",
+      "text": "Gradient descent subtracts the gradient multiplied by the learning rate η. The traced path connects the exact iterates of that update, not a smoothed streamline.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "descent-p2",
+      "text": "On this bowl, a large step can cross the valley even while lowering the height. A smaller step can stay on the same side as it closes in.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "descent-prompt",
+      "text": "Take several steps with η = 0.25. Reset the path and repeat with η near its maximum. Which path zigzags?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "descent-term1",
+      "text": "traced path",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid original teaching notes",
+      "locator": "Slopes and surfaces · lesson passage",
+      "revision": "1.0"
+    },
+    {
+      "id": "model",
+      "status": "checked",
+      "label": "VisualAid toy-model specification",
+      "locator": "Brief model claims and closed deterministic equations",
+      "revision": "1.0"
+    }
+  ],
+  "entities": [
+    {
+      "id": "phase-1",
+      "label": "phase-1-label",
+      "description": "phase-1-note"
+    },
+    {
+      "id": "phase-2",
+      "label": "phase-2-label",
+      "description": "phase-2-note"
+    },
+    {
+      "id": "phase-3",
+      "label": "phase-3-label",
+      "description": "phase-3-note"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "edge-1",
+      "kind": "flow",
+      "claim": "connection-1",
+      "from": "phase-1",
+      "to": "phase-2"
+    },
+    {
+      "id": "edge-2",
+      "kind": "flow",
+      "claim": "connection-2",
+      "from": "phase-2",
+      "to": "phase-3"
+    }
+  ]
+}

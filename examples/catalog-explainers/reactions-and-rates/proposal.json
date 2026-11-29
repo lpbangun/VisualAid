@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "task": "reactions-and-rates",
+  "parameters": [
+    "temperature",
+    "concentration",
+    "catalyst"
+  ],
+  "models": {
+    "kinetics": "model-kinetics"
+  },
+  "steps": [
+    {
+      "id": "route",
+      "title": "route-title",
+      "prose": [
+        "route-p1",
+        "route-p2"
+      ],
+      "prompt": "route-prompt",
+      "links": [
+        {
+          "claim": "route-term1",
+          "target": "phase-2"
+        }
+      ],
+      "kind": "flow",
+      "caption": "route-caption",
+      "fields": {
+        "sequence": [
+          "phase-1",
+          "phase-2",
+          "phase-3"
+        ],
+        "links": [
+          "edge-1",
+          "edge-2"
+        ]
+      }
+    },
+    {
+      "id": "motion",
+      "title": "motion-title",
+      "prose": [
+        "motion-p1",
+        "motion-p2"
+      ],
+      "prompt": "motion-prompt",
+      "links": [
+        {
+          "claim": "motion-term1",
+          "target": "particles"
+        }
+      ],
+      "stage": "particles",
+      "parameters": [
+        "temperature",
+        "concentration"
+      ]
+    },
+    {
+      "id": "contacts",
+      "title": "contacts-title",
+      "prose": [
+        "contacts-p1",
+        "contacts-p2"
+      ],
+      "prompt": "contacts-prompt",
+      "links": [
+        {
+          "claim": "contacts-term1",
+          "target": "particles"
+        }
+      ],
+      "stage": "collisions",
+      "parameters": [
+        "temperature",
+        "concentration"
+      ]
+    },
+    {
+      "id": "energy",
+      "title": "energy-title",
+      "prose": [
+        "energy-p1",
+        "energy-p2"
+      ],
+      "prompt": "energy-prompt",
+      "links": [
+        {
+          "claim": "energy-term1",
+          "target": "barrier"
+        }
+      ],
+      "stage": "barrier",
+      "parameters": [
+        "catalyst"
+      ]
+    },
+    {
+      "id": "time",
+      "title": "time-title",
+      "prose": [
+        "time-p1",
+        "time-p2"
+      ],
+      "prompt": "time-prompt",
+      "links": [
+        {
+          "claim": "time-term1",
+          "target": "curve"
+        }
+      ],
+      "stage": "rate-curve",
+      "parameters": [
+        "temperature",
+        "concentration",
+        "catalyst"
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "compare-title",
+      "prose": [
+        "compare-p1",
+        "compare-p2"
+      ],
+      "prompt": "compare-prompt",
+      "links": [
+        {
+          "claim": "compare-term1",
+          "target": "curve"
+        }
+      ],
+      "stage": "rate-compare",
+      "parameters": [
+        "temperature",
+        "concentration",
+        "catalyst"
+      ]
+    }
+  ]
+}

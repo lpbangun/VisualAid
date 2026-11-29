@@ -1,0 +1,836 @@
+{
+  "batch": {
+    "messages": [
+      {
+        "version": "1.0",
+        "createSurface": {
+          "surfaceId": "reactions-and-rates",
+          "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/guided/v1"
+        }
+      },
+      {
+        "version": "1.0",
+        "updateComponents": {
+          "surfaceId": "reactions-and-rates",
+          "components": [
+            {
+              "id": "root",
+              "component": "VaGuidedExplainer",
+              "revision": "8b7cfbcacc7d4c16b3bad7a73c09ba980813fc29acb124a104b2c150c9c5f6b9",
+              "spec": {
+                "caption": "Reactions and rates",
+                "data": {
+                  "id": "reactions-and-rates",
+                  "title": "Reactions and rates",
+                  "objective": "Distinguish meeting, overcoming an energy barrier, and the rate at which a reactant disappears.",
+                  "steps": [
+                    {
+                      "id": "route",
+                      "title": "A reaction needs more than a meeting",
+                      "prompt": "Before changing a control, predict one way to make meetings more frequent and one way to make a meeting more effective.",
+                      "prose": [
+                        {
+                          "text": "Even in a crowded mixture, an encounter is not automatically a reaction. One picture can show meetings, another the barrier to reaction, and a third the concentration that remains over time.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "The numbers are relative units for a toy reaction, not measurements or instructions for a lab. The particle box and rate law are separate models with shared controls.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "phase-2",
+                          "term": "the barrier to reaction",
+                          "row": 0,
+                          "start": 112
+                        }
+                      ],
+                      "kind": "flow",
+                      "alt": [
+                        {
+                          "type": "list",
+                          "items": [
+                            "Meet — Moving particles can encounter one another. An encounter is not automatically a reaction.",
+                            "Cross a barrier — A reaction can require activation energy. A catalyst can provide a lower barrier.",
+                            "Watch concentration — Faster reactions can use reactant sooner."
+                          ],
+                          "ordered": true
+                        }
+                      ],
+                      "caption": "The route through the lesson",
+                      "revision": "424dbdfd82af5350d7af56902181a1c5887c438bf41aa01fbf58b3b84377b9fd",
+                      "parts": [
+                        "phase-1",
+                        "phase-2",
+                        "phase-3"
+                      ]
+                    },
+                    {
+                      "id": "motion",
+                      "title": "Change what is in the box",
+                      "prompt": "Advance one second without playing, then try playing and pausing. Reset to compare from the same starting arrangement.",
+                      "prose": [
+                        {
+                          "text": "The particle positions are seeded in a fixed box. Raising relative temperature increases every speed by a square-root factor. Raising starting concentration puts more particles in the same volume.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "Walls reflect the disks. The particles do not change direction on meeting; the simulation will use those overlaps as an encounter signal.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "particles",
+                          "term": "particle positions",
+                          "row": 0,
+                          "start": 4
+                        }
+                      ],
+                      "stage": "particles"
+                    },
+                    {
+                      "id": "contacts",
+                      "title": "Count new encounters",
+                      "prompt": "Compare several one-second advances at two concentrations. Keep temperature fixed to make it a fair comparison.",
+                      "prose": [
+                        {
+                          "text": "Pair contacts are counted when two disks begin to overlap, not at every frame they stay together. The counter has no notion of energy or chemical conversion.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "More particles or faster motion can increase encounters over time; a single short run can be noisy. Changing either setting restarts the count.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "particles",
+                          "term": "Pair contacts",
+                          "row": 0,
+                          "start": 0
+                        }
+                      ],
+                      "stage": "collisions"
+                    },
+                    {
+                      "id": "energy",
+                      "title": "Lower the activation barrier",
+                      "prompt": "Switch the catalyst on and off. Check the peak and then check both endpoints.",
+                      "prose": [
+                        {
+                          "text": "The activation barrier is the difference between reactant energy and the peak. The catalyzed route peaks lower but starts and ends at the same levels.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "The curves describe energy along a reaction coordinate, not time. Lowering the barrier does not change the number of particles in the box.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "barrier",
+                          "term": "activation barrier",
+                          "row": 0,
+                          "start": 4
+                        }
+                      ],
+                      "stage": "barrier"
+                    },
+                    {
+                      "id": "time",
+                      "title": "Follow the reactant over time",
+                      "prompt": "Lower the temperature. Then turn on the catalyst without changing the starting concentration. How does half-life respond?",
+                      "prose": [
+                        {
+                          "text": "The concentration curve uses a toy second-order law: C(t) = C₀/(1 + C₀kt). Temperature and the activation barrier set k through an exponential factor; the initial concentration sets the starting height.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "The half-life is the time to reach half the starting concentration. For slow settings that time can lie beyond this 40-second window.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "curve",
+                          "term": "concentration curve",
+                          "row": 0,
+                          "start": 4
+                        }
+                      ],
+                      "stage": "rate-curve"
+                    },
+                    {
+                      "id": "compare",
+                      "title": "Change one thing at a time",
+                      "prompt": "Set the temperature and concentration, then flip the catalyst. The curves swap roles. Which reaches half first?",
+                      "prose": [
+                        {
+                          "text": "The solid curve uses the selected catalyst setting; the dashed curve uses the opposite setting at exactly the same temperature and concentration. This comparison isolates the barrier.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "Keep both curves in view as you adjust the shared controls. Identical starts do not imply identical rates.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "curve",
+                          "term": "solid curve",
+                          "row": 0,
+                          "start": 4
+                        }
+                      ],
+                      "stage": "rate-compare"
+                    }
+                  ],
+                  "models": {
+                    "kinetics": {
+                      "temperature": 3,
+                      "concentration": 3,
+                      "catalyst": false,
+                      "barrier": 6,
+                      "lowered": 2.5,
+                      "product": 1.4,
+                      "coefficient": 0.32,
+                      "seed": 1638
+                    }
+                  },
+                  "parameters": [
+                    "temperature",
+                    "concentration",
+                    "catalyst"
+                  ],
+                  "defaults": {
+                    "temperature": 3,
+                    "concentration": 3,
+                    "catalyst": false
+                  },
+                  "refs": [
+                    {
+                      "id": "lesson",
+                      "label": "VisualAid original teaching notes",
+                      "locator": "Reactions and rates · lesson passage",
+                      "revision": "1.0"
+                    },
+                    {
+                      "id": "model",
+                      "label": "VisualAid toy-model specification",
+                      "locator": "Brief model claims and closed deterministic equations",
+                      "revision": "1.0"
+                    }
+                  ],
+                  "visual": true,
+                  "interactive": true,
+                  "motion": true
+                },
+                "assets": [],
+                "capabilities": [
+                  "render.interact"
+                ]
+              },
+              "alt": [
+                {
+                  "type": "paragraph",
+                  "text": "A reaction needs more than a meeting"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Even in a crowded mixture, an encounter is not automatically a reaction. One picture can show meetings, another the barrier to reaction, and a third the concentration that remains over time."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The numbers are relative units for a toy reaction, not measurements or instructions for a lab. The particle box and rate law are separate models with shared controls."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Meet — Moving particles can encounter one another. An encounter is not automatically a reaction.",
+                    "Cross a barrier — A reaction can require activation energy. A catalyst can provide a lower barrier.",
+                    "Watch concentration — Faster reactions can use reactant sooner."
+                  ],
+                  "ordered": true
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Before changing a control, predict one way to make meetings more frequent and one way to make a meeting more effective."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Change what is in the box"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The particle positions are seeded in a fixed box. Raising relative temperature increases every speed by a square-root factor. Raising starting concentration puts more particles in the same volume."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Walls reflect the disks. The particles do not change direction on meeting; the simulation will use those overlaps as an encounter signal."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Fixed 380 × 190 model box. 16 particles; relative temperature 3, concentration 3. 0 new pair contacts through 0.00 simulated seconds; 0 pairs currently overlap. Disks reflect at walls; overlaps count once per encounter, without changing velocity."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Particle",
+                    "x",
+                    "y",
+                    "Speed"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "35.84",
+                      "20.52",
+                      "72.09"
+                    ],
+                    [
+                      "2",
+                      "110.35",
+                      "20.46",
+                      "58.81"
+                    ],
+                    [
+                      "3",
+                      "213.97",
+                      "24.5",
+                      "67.41"
+                    ],
+                    [
+                      "4",
+                      "240.28",
+                      "37.47",
+                      "75.17"
+                    ],
+                    [
+                      "5",
+                      "336.32",
+                      "17.79",
+                      "54.31"
+                    ],
+                    [
+                      "6",
+                      "29.59",
+                      "74.68",
+                      "61.12"
+                    ],
+                    [
+                      "7",
+                      "124.7",
+                      "59.03",
+                      "74.88"
+                    ],
+                    [
+                      "8",
+                      "206.23",
+                      "59.81",
+                      "56.56"
+                    ],
+                    [
+                      "9",
+                      "282.71",
+                      "59.21",
+                      "66.45"
+                    ],
+                    [
+                      "10",
+                      "344.36",
+                      "71.01",
+                      "65.42"
+                    ],
+                    [
+                      "11",
+                      "27.36",
+                      "112.88",
+                      "56.72"
+                    ],
+                    [
+                      "12",
+                      "109.46",
+                      "119.53",
+                      "68.02"
+                    ],
+                    [
+                      "13",
+                      "173.63",
+                      "114.86",
+                      "62.71"
+                    ],
+                    [
+                      "14",
+                      "266.43",
+                      "102.78",
+                      "69.87"
+                    ],
+                    [
+                      "15",
+                      "336.08",
+                      "107.08",
+                      "53.8"
+                    ],
+                    [
+                      "16",
+                      "38.66",
+                      "167.61",
+                      "75.93"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Advance one second without playing, then try playing and pausing. Reset to compare from the same starting arrangement."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Count new encounters"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Pair contacts are counted when two disks begin to overlap, not at every frame they stay together. The counter has no notion of energy or chemical conversion."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "More particles or faster motion can increase encounters over time; a single short run can be noisy. Changing either setting restarts the count."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Fixed 380 × 190 model box. 16 particles; relative temperature 3, concentration 3. 0 new pair contacts through 0.00 simulated seconds; 0 pairs currently overlap. Disks reflect at walls; overlaps count once per encounter, without changing velocity."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Particle",
+                    "x",
+                    "y",
+                    "Speed"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "35.84",
+                      "20.52",
+                      "72.09"
+                    ],
+                    [
+                      "2",
+                      "110.35",
+                      "20.46",
+                      "58.81"
+                    ],
+                    [
+                      "3",
+                      "213.97",
+                      "24.5",
+                      "67.41"
+                    ],
+                    [
+                      "4",
+                      "240.28",
+                      "37.47",
+                      "75.17"
+                    ],
+                    [
+                      "5",
+                      "336.32",
+                      "17.79",
+                      "54.31"
+                    ],
+                    [
+                      "6",
+                      "29.59",
+                      "74.68",
+                      "61.12"
+                    ],
+                    [
+                      "7",
+                      "124.7",
+                      "59.03",
+                      "74.88"
+                    ],
+                    [
+                      "8",
+                      "206.23",
+                      "59.81",
+                      "56.56"
+                    ],
+                    [
+                      "9",
+                      "282.71",
+                      "59.21",
+                      "66.45"
+                    ],
+                    [
+                      "10",
+                      "344.36",
+                      "71.01",
+                      "65.42"
+                    ],
+                    [
+                      "11",
+                      "27.36",
+                      "112.88",
+                      "56.72"
+                    ],
+                    [
+                      "12",
+                      "109.46",
+                      "119.53",
+                      "68.02"
+                    ],
+                    [
+                      "13",
+                      "173.63",
+                      "114.86",
+                      "62.71"
+                    ],
+                    [
+                      "14",
+                      "266.43",
+                      "102.78",
+                      "69.87"
+                    ],
+                    [
+                      "15",
+                      "336.08",
+                      "107.08",
+                      "53.8"
+                    ],
+                    [
+                      "16",
+                      "38.66",
+                      "167.61",
+                      "75.93"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Compare several one-second advances at two concentrations. Keep temperature fixed to make it a fair comparison."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Lower the activation barrier"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The activation barrier is the difference between reactant energy and the peak. The catalyzed route peaks lower but starts and ends at the same levels."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The curves describe energy along a reaction coordinate, not time. Lowering the barrier does not change the number of particles in the box."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Solid: uncatalyzed route, barrier 6. Dashed comparison: barrier 2.5. Both start at 0 and end at 1.4; the peak is halfway along the reaction coordinate."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Progress",
+                    "Selected",
+                    "Other route"
+                  ],
+                  "rows": [
+                    [
+                      "0%",
+                      "0",
+                      "0"
+                    ],
+                    [
+                      "25%",
+                      "3",
+                      "1.25"
+                    ],
+                    [
+                      "50%",
+                      "6",
+                      "2.5"
+                    ],
+                    [
+                      "75%",
+                      "3.7",
+                      "1.95"
+                    ],
+                    [
+                      "100%",
+                      "1.4",
+                      "1.4"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Switch the catalyst on and off. Check the peak and then check both endpoints."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Follow the reactant over time"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The concentration curve uses a toy second-order law: C(t) = C₀/(1 + C₀kt). Temperature and the activation barrier set k through an exponential factor; the initial concentration sets the starting height."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The half-life is the time to reach half the starting concentration. For slow settings that time can lie beyond this 40-second window."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Selected solid curve: C(t) = C₀ / (1 + C₀kt), with C₀ = 3, k = 0.04330729, relative temperature 3, catalyst off. Half-life 7.6969 s."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Time (s)",
+                    "Selected"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "3"
+                    ],
+                    [
+                      "5",
+                      "1.81861"
+                    ],
+                    [
+                      "10",
+                      "1.30479"
+                    ],
+                    [
+                      "15",
+                      "1.01735"
+                    ],
+                    [
+                      "20",
+                      "0.8337"
+                    ],
+                    [
+                      "25",
+                      "0.70621"
+                    ],
+                    [
+                      "30",
+                      "0.61254"
+                    ],
+                    [
+                      "35",
+                      "0.54081"
+                    ],
+                    [
+                      "40",
+                      "0.48411"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Lower the temperature. Then turn on the catalyst without changing the starting concentration. How does half-life respond?"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Change one thing at a time"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The solid curve uses the selected catalyst setting; the dashed curve uses the opposite setting at exactly the same temperature and concentration. This comparison isolates the barrier."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Keep both curves in view as you adjust the shared controls. Identical starts do not imply identical rates."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Selected solid curve: C(t) = C₀ / (1 + C₀kt), with C₀ = 3, k = 0.04330729, relative temperature 3, catalyst off. Half-life 7.6969 s. Dashed: same temperature and starting concentration, catalyst on, k = 0.13907143."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Time (s)",
+                    "Selected",
+                    "Other route"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "3",
+                      "3"
+                    ],
+                    [
+                      "5",
+                      "1.81861",
+                      "0.97211"
+                    ],
+                    [
+                      "10",
+                      "1.30479",
+                      "0.58003"
+                    ],
+                    [
+                      "15",
+                      "1.01735",
+                      "0.41332"
+                    ],
+                    [
+                      "20",
+                      "0.8337",
+                      "0.32105"
+                    ],
+                    [
+                      "25",
+                      "0.70621",
+                      "0.26246"
+                    ],
+                    [
+                      "30",
+                      "0.61254",
+                      "0.22195"
+                    ],
+                    [
+                      "35",
+                      "0.54081",
+                      "0.19228"
+                    ],
+                    [
+                      "40",
+                      "0.48411",
+                      "0.1696"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Set the temperature and concentration, then flip the catalyst. The curves swap roles. Which reaches half first?"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "deletion": {
+      "version": "1.0",
+      "deleteSurface": {
+        "surfaceId": "reactions-and-rates"
+      }
+    }
+  },
+  "seal": "3abc42552cafdb087e0d9559e670f404e98f2a559c11e6e1fe2099aa195614b5",
+  "slots": {
+    "route": {
+      "seal": "4cb9522b94278bef9db3cfa1e3266771a3dcd9291821fe3c606f4f61d31b8be6",
+      "batch": {
+        "messages": [
+          {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "route",
+              "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+            }
+          },
+          {
+            "version": "1.0",
+            "updateComponents": {
+              "surfaceId": "route",
+              "components": [
+                {
+                  "id": "root",
+                  "component": "VaFlow",
+                  "revision": "424dbdfd82af5350d7af56902181a1c5887c438bf41aa01fbf58b3b84377b9fd",
+                  "spec": {
+                    "caption": "The route through the lesson",
+                    "data": {
+                      "steps": [
+                        {
+                          "id": "phase-1",
+                          "label": "Meet",
+                          "description": "Moving particles can encounter one another."
+                        },
+                        {
+                          "id": "phase-2",
+                          "label": "Cross a barrier",
+                          "description": "A reaction can require activation energy."
+                        },
+                        {
+                          "id": "phase-3",
+                          "label": "Watch concentration",
+                          "description": "Faster reactions can use reactant sooner."
+                        }
+                      ],
+                      "edges": [
+                        "An encounter is not automatically a reaction.",
+                        "A catalyst can provide a lower barrier."
+                      ],
+                      "alt": [
+                        {
+                          "type": "list",
+                          "items": [
+                            "Meet — Moving particles can encounter one another. An encounter is not automatically a reaction.",
+                            "Cross a barrier — A reaction can require activation energy. A catalyst can provide a lower barrier.",
+                            "Watch concentration — Faster reactions can use reactant sooner."
+                          ],
+                          "ordered": true
+                        }
+                      ]
+                    },
+                    "assets": [],
+                    "capabilities": [
+                      "render.interact"
+                    ]
+                  },
+                  "alt": [
+                    {
+                      "type": "list",
+                      "items": [
+                        "Meet — Moving particles can encounter one another. An encounter is not automatically a reaction.",
+                        "Cross a barrier — A reaction can require activation energy. A catalyst can provide a lower barrier.",
+                        "Watch concentration — Faster reactions can use reactant sooner."
+                      ],
+                      "ordered": true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "deletion": {
+          "version": "1.0",
+          "deleteSurface": {
+            "surfaceId": "route"
+          }
+        }
+      },
+      "rasters": {}
+    }
+  }
+}

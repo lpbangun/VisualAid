@@ -1,0 +1,859 @@
+{
+  "batch": {
+    "messages": [
+      {
+        "version": "1.0",
+        "createSurface": {
+          "surfaceId": "how-a-language-model-reads",
+          "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/guided/v1"
+        }
+      },
+      {
+        "version": "1.0",
+        "updateComponents": {
+          "surfaceId": "how-a-language-model-reads",
+          "components": [
+            {
+              "id": "root",
+              "component": "VaGuidedExplainer",
+              "revision": "d235815470db99da2c61849a894a84bc422b853d421875c001c348b5f1bbdf80",
+              "spec": {
+                "caption": "How a language model reads",
+                "data": {
+                  "id": "how-a-language-model-reads",
+                  "title": "How a language model reads",
+                  "objective": "Follow one sentence from the pieces a model can read to the next token it can generate.",
+                  "steps": [
+                    {
+                      "id": "route",
+                      "title": "From a sentence to a guess",
+                      "prompt": "Start with “the cat sat under the oak.” Which two words would you expect to land near each other?",
+                      "prose": [
+                        {
+                          "text": "A language model does not begin with a sentence as a single object. It has to split the text into pieces, give them numbers, and use earlier pieces to form a distribution for the next one.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "The figures use a tiny deterministic decoder, not a trained model. Keep a sentence in mind and follow it through every panel.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "phase-1",
+                          "term": "split the text",
+                          "row": 0,
+                          "start": 78
+                        }
+                      ],
+                      "kind": "flow",
+                      "alt": [
+                        {
+                          "type": "list",
+                          "items": [
+                            "Split the text — Assign an ID to every piece. Look up each word ID.",
+                            "Read the context — Compare vectors and weight earlier keys. Use the context to score candidates.",
+                            "Draw the next token — Choose from a filtered distribution."
+                          ],
+                          "ordered": true
+                        }
+                      ],
+                      "caption": "The route through the lesson",
+                      "revision": "2fdf62d3102fdfcd738e56cabb8e3f654e8229a7b34db1355bcde380b45aa3a3",
+                      "parts": [
+                        "phase-1",
+                        "phase-2",
+                        "phase-3"
+                      ]
+                    },
+                    {
+                      "id": "pieces",
+                      "title": "Find the token boundaries",
+                      "prompt": "Type a capital letter, a space and an unfamiliar word. Which changes the pieces and which changes the ID?",
+                      "prose": [
+                        {
+                          "text": "The token pieces here are runs of letters or digits, runs of whitespace, or single symbols. Words in the vocabulary get their own IDs; unknown words and symbols share ID 0. The ␣ mark makes otherwise invisible spaces visible.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "Real tokenizers often use subword pieces. Here spaces have their own ID, and the later stages ignore them to keep the context readable.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "pieces",
+                          "term": "token pieces",
+                          "row": 0,
+                          "start": 4
+                        }
+                      ],
+                      "stage": "tokens"
+                    },
+                    {
+                      "id": "vectors",
+                      "title": "Put each word on a map",
+                      "prompt": "Choose “cat,” then “oak.” Notice how the nearest words change while the map stays still.",
+                      "prose": [
+                        {
+                          "text": "A vector is a list of coordinates. Our word IDs look up two coordinates exactly; the three nearest words are found by Euclidean distance. The links measure distance, not grammar.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "This map is hand-built. A trained model learns many more coordinates, and proximity is not a dictionary definition.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "neighbors",
+                          "term": "three nearest words",
+                          "row": 0,
+                          "start": 85
+                        }
+                      ],
+                      "stage": "embedding"
+                    },
+                    {
+                      "id": "context",
+                      "title": "Aim attention at a token",
+                      "prompt": "Choose the first token, then the last. Compare Layer 1 / Head 1 with Layer 2 / Head 2.",
+                      "prose": [
+                        {
+                          "text": "Pick a query. The attention weights distribute one unit of weight across that token and the tokens to its left. Later keys are masked. Each of the four toy heads changes the balance between vector similarity and distance in the sentence.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "For readability the toy has two heads per layer, all using the same input vectors. This isolates weighting; it does not model the full layer-to-layer update of a trained transformer.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "weights",
+                          "term": "attention weights",
+                          "row": 0,
+                          "start": 18
+                        }
+                      ],
+                      "stage": "attention"
+                    },
+                    {
+                      "id": "odds",
+                      "title": "Reshape the next-token odds",
+                      "prompt": "Set k to 2 and move temperature from low to high. Do the dropped words come back?",
+                      "prose": [
+                        {
+                          "text": "The decoder averages the last query’s four weighted context vectors. Candidate scores are biases plus scaled dot products with that context; the retained scores become probabilities through softmax.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "The top-k cutoff drops all but the k highest scores. Temperature changes how sharply the surviving odds favor the leaders without changing their rank.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "probability",
+                          "term": "probabilities",
+                          "row": 0,
+                          "start": 168
+                        },
+                        {
+                          "target": "cutoff",
+                          "term": "top-k cutoff",
+                          "row": 1,
+                          "start": 4
+                        }
+                      ],
+                      "stage": "probabilities"
+                    },
+                    {
+                      "id": "continue",
+                      "title": "Draw, append, repeat",
+                      "prompt": "Draw three tokens. Reset, set k to 1 in the previous panel, then draw again. What changes?",
+                      "prose": [
+                        {
+                          "text": "One draw selects a word in proportion to its retained probability. Appending it changes the context and therefore the next distribution. The temperature and top-k settings above carry into this panel.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        },
+                        {
+                          "text": "The draw comes from a seeded generator. Resetting with the same input and controls repeats the same sequence. The model uses up to the last sixteen non-space pieces.",
+                          "sources": [
+                            "lesson"
+                          ]
+                        }
+                      ],
+                      "links": [
+                        {
+                          "target": "probability",
+                          "term": "retained probability",
+                          "row": 0,
+                          "start": 45
+                        }
+                      ],
+                      "stage": "sampling"
+                    }
+                  ],
+                  "models": {
+                    "lexicon": [
+                      {
+                        "w": "the",
+                        "x": 0,
+                        "y": -2
+                      },
+                      {
+                        "w": "cat",
+                        "x": 2.4,
+                        "y": 1.8
+                      },
+                      {
+                        "w": "sat",
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      {
+                        "w": "dog",
+                        "x": 2.1,
+                        "y": 0.9
+                      },
+                      {
+                        "w": "fox",
+                        "x": 2.5,
+                        "y": -0.2
+                      },
+                      {
+                        "w": "oak",
+                        "x": -2.6,
+                        "y": 1.5
+                      },
+                      {
+                        "w": "pine",
+                        "x": -2.2,
+                        "y": 0.55
+                      },
+                      {
+                        "w": "leaf",
+                        "x": -2.55,
+                        "y": -0.65
+                      },
+                      {
+                        "w": "under",
+                        "x": 0,
+                        "y": 1.75
+                      },
+                      {
+                        "w": "runs",
+                        "x": 0.85,
+                        "y": -0.75
+                      }
+                    ],
+                    "decoder": {
+                      "samples": [
+                        "the cat sat under the oak",
+                        "the dog runs",
+                        "the fox sat under the pine"
+                      ],
+                      "heads": [
+                        [
+                          1,
+                          0.2
+                        ],
+                        [
+                          0.8,
+                          0.05
+                        ],
+                        [
+                          -0.55,
+                          0.27
+                        ],
+                        [
+                          1.5,
+                          0.02
+                        ]
+                      ],
+                      "outputs": [
+                        "cat",
+                        "dog",
+                        "fox",
+                        "oak",
+                        "pine",
+                        "runs"
+                      ],
+                      "bias": [
+                        1.3,
+                        1.05,
+                        0.85,
+                        0.78,
+                        0.55,
+                        0.35
+                      ],
+                      "seed": 1206,
+                      "temperature": 0.85,
+                      "topK": 4
+                    }
+                  },
+                  "parameters": [
+                    "sentence",
+                    "neighbor",
+                    "query",
+                    "head",
+                    "temperature",
+                    "top-k",
+                    "trail"
+                  ],
+                  "defaults": {
+                    "sentence": "the cat sat under the oak",
+                    "neighbor": "",
+                    "query": -1,
+                    "head": 0,
+                    "temperature": 0.85,
+                    "topK": 4,
+                    "trail": []
+                  },
+                  "refs": [
+                    {
+                      "id": "lesson",
+                      "label": "VisualAid original teaching notes",
+                      "locator": "How a language model reads · lesson passage",
+                      "revision": "1.0"
+                    },
+                    {
+                      "id": "model",
+                      "label": "VisualAid toy-model specification",
+                      "locator": "Brief model claims and closed deterministic equations",
+                      "revision": "1.0"
+                    }
+                  ],
+                  "visual": true,
+                  "interactive": true,
+                  "motion": true
+                },
+                "assets": [],
+                "capabilities": [
+                  "render.interact"
+                ]
+              },
+              "alt": [
+                {
+                  "type": "paragraph",
+                  "text": "From a sentence to a guess"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "A language model does not begin with a sentence as a single object. It has to split the text into pieces, give them numbers, and use earlier pieces to form a distribution for the next one."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The figures use a tiny deterministic decoder, not a trained model. Keep a sentence in mind and follow it through every panel."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Split the text — Assign an ID to every piece. Look up each word ID.",
+                    "Read the context — Compare vectors and weight earlier keys. Use the context to score candidates.",
+                    "Draw the next token — Choose from a filtered distribution."
+                  ],
+                  "ordered": true
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Start with “the cat sat under the oak.” Which two words would you expect to land near each other?"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Find the token boundaries"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The token pieces here are runs of letters or digits, runs of whitespace, or single symbols. Words in the vocabulary get their own IDs; unknown words and symbols share ID 0. The ␣ mark makes otherwise invisible spaces visible."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Real tokenizers often use subword pieces. Here spaces have their own ID, and the later stages ignore them to keep the context readable."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "11 tokens. Spaces are shown as ␣."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "#",
+                    "Piece",
+                    "Type",
+                    "ID"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "the",
+                      "word",
+                      "1"
+                    ],
+                    [
+                      "2",
+                      "␣",
+                      "space",
+                      "11"
+                    ],
+                    [
+                      "3",
+                      "cat",
+                      "word",
+                      "2"
+                    ],
+                    [
+                      "4",
+                      "␣",
+                      "space",
+                      "11"
+                    ],
+                    [
+                      "5",
+                      "sat",
+                      "word",
+                      "3"
+                    ],
+                    [
+                      "6",
+                      "␣",
+                      "space",
+                      "11"
+                    ],
+                    [
+                      "7",
+                      "under",
+                      "word",
+                      "9"
+                    ],
+                    [
+                      "8",
+                      "␣",
+                      "space",
+                      "11"
+                    ],
+                    [
+                      "9",
+                      "the",
+                      "word",
+                      "1"
+                    ],
+                    [
+                      "10",
+                      "␣",
+                      "space",
+                      "11"
+                    ],
+                    [
+                      "11",
+                      "oak",
+                      "word",
+                      "6"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Type a capital letter, a space and an unfamiliar word. Which changes the pieces and which changes the ID?"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Put each word on a map"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "A vector is a list of coordinates. Our word IDs look up two coordinates exactly; the three nearest words are found by Euclidean distance. The links measure distance, not grammar."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "This map is hand-built. A trained model learns many more coordinates, and proximity is not a dictionary definition."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Euclidean distances from cat. The three nearest are dog, fox, sat."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Word",
+                    "Group",
+                    "x₁",
+                    "x₂",
+                    "Distance"
+                  ],
+                  "rows": [
+                    [
+                      "the",
+                      "other",
+                      "0",
+                      "-2",
+                      "4.4944"
+                    ],
+                    [
+                      "cat",
+                      "animal",
+                      "2.4",
+                      "1.8",
+                      "0"
+                    ],
+                    [
+                      "sat",
+                      "other",
+                      "0.5",
+                      "0.5",
+                      "2.3022"
+                    ],
+                    [
+                      "dog",
+                      "animal",
+                      "2.1",
+                      "0.9",
+                      "0.9487"
+                    ],
+                    [
+                      "fox",
+                      "animal",
+                      "2.5",
+                      "-0.2",
+                      "2.0025"
+                    ],
+                    [
+                      "oak",
+                      "plant",
+                      "-2.6",
+                      "1.5",
+                      "5.009"
+                    ],
+                    [
+                      "pine",
+                      "plant",
+                      "-2.2",
+                      "0.55",
+                      "4.7668"
+                    ],
+                    [
+                      "leaf",
+                      "plant",
+                      "-2.55",
+                      "-0.65",
+                      "5.5231"
+                    ],
+                    [
+                      "under",
+                      "other",
+                      "0",
+                      "1.75",
+                      "2.4005"
+                    ],
+                    [
+                      "runs",
+                      "other",
+                      "0.85",
+                      "-0.75",
+                      "2.9841"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Choose “cat,” then “oak.” Notice how the nearest words change while the map stays still."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Aim attention at a token"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Pick a query. The attention weights distribute one unit of weight across that token and the tokens to its left. Later keys are masked. Each of the four toy heads changes the balance between vector similarity and distance in the sentence."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "For readability the toy has two heads per layer, all using the same input vectors. This isolates weighting; it does not model the full layer-to-layer update of a trained transformer."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Query: 6 · oak · layer 1, head 1"
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Key token",
+                    "Attention"
+                  ],
+                  "rows": [
+                    [
+                      "1 · the",
+                      "5.0%"
+                    ],
+                    [
+                      "2 · cat",
+                      "5.7%"
+                    ],
+                    [
+                      "3 · sat",
+                      "9.8%"
+                    ],
+                    [
+                      "4 · under",
+                      "17.0%"
+                    ],
+                    [
+                      "5 · the",
+                      "11.1%"
+                    ],
+                    [
+                      "6 · oak",
+                      "51.5%"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Choose the first token, then the last. Compare Layer 1 / Head 1 with Layer 2 / Head 2."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Reshape the next-token odds"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The decoder averages the last query’s four weighted context vectors. Candidate scores are biases plus scaled dot products with that context; the retained scores become probabilities through softmax."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The top-k cutoff drops all but the k highest scores. Temperature changes how sharply the surviving odds favor the leaders without changing their rank."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Temperature 0.85; top-k 4."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Token",
+                    "Logit",
+                    "Probability"
+                  ],
+                  "rows": [
+                    [
+                      "cat",
+                      "1.22895",
+                      "31.6%"
+                    ],
+                    [
+                      "oak",
+                      "1.11145",
+                      "27.5%"
+                    ],
+                    [
+                      "dog",
+                      "0.93804",
+                      "22.4%"
+                    ],
+                    [
+                      "pine",
+                      "0.77741",
+                      "18.6%"
+                    ],
+                    [
+                      "fox",
+                      "0.62293",
+                      "Excluded (0%)"
+                    ],
+                    [
+                      "runs",
+                      "0.22249",
+                      "Excluded (0%)"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Set k to 2 and move temperature from low to high. Do the dropped words come back?"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Draw, append, repeat"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "One draw selects a word in proportion to its retained probability. Appending it changes the context and therefore the next distribution. The temperature and top-k settings above carry into this panel."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The draw comes from a seeded generator. Resetting with the same input and controls repeats the same sequence. The model uses up to the last sixteen non-space pieces."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Temperature 0.85; top-k 4. Current context: the cat sat under the oak."
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Token",
+                    "Logit",
+                    "Probability"
+                  ],
+                  "rows": [
+                    [
+                      "cat",
+                      "1.22895",
+                      "31.6%"
+                    ],
+                    [
+                      "oak",
+                      "1.11145",
+                      "27.5%"
+                    ],
+                    [
+                      "dog",
+                      "0.93804",
+                      "22.4%"
+                    ],
+                    [
+                      "pine",
+                      "0.77741",
+                      "18.6%"
+                    ],
+                    [
+                      "fox",
+                      "0.62293",
+                      "Excluded (0%)"
+                    ],
+                    [
+                      "runs",
+                      "0.22249",
+                      "Excluded (0%)"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Draw three tokens. Reset, set k to 1 in the previous panel, then draw again. What changes?"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "deletion": {
+      "version": "1.0",
+      "deleteSurface": {
+        "surfaceId": "how-a-language-model-reads"
+      }
+    }
+  },
+  "seal": "10c34982e7eb3e5e38356ef7ed2620e11dfbf3757f38152628d2e698928b9e91",
+  "slots": {
+    "route": {
+      "seal": "273e0f2b1211f38b433b352faf614e5e5f5e3d353176cfe1fb240e699c8609af",
+      "batch": {
+        "messages": [
+          {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "route",
+              "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+            }
+          },
+          {
+            "version": "1.0",
+            "updateComponents": {
+              "surfaceId": "route",
+              "components": [
+                {
+                  "id": "root",
+                  "component": "VaFlow",
+                  "revision": "2fdf62d3102fdfcd738e56cabb8e3f654e8229a7b34db1355bcde380b45aa3a3",
+                  "spec": {
+                    "caption": "The route through the lesson",
+                    "data": {
+                      "steps": [
+                        {
+                          "id": "phase-1",
+                          "label": "Split the text",
+                          "description": "Assign an ID to every piece."
+                        },
+                        {
+                          "id": "phase-2",
+                          "label": "Read the context",
+                          "description": "Compare vectors and weight earlier keys."
+                        },
+                        {
+                          "id": "phase-3",
+                          "label": "Draw the next token",
+                          "description": "Choose from a filtered distribution."
+                        }
+                      ],
+                      "edges": [
+                        "Look up each word ID.",
+                        "Use the context to score candidates."
+                      ],
+                      "alt": [
+                        {
+                          "type": "list",
+                          "items": [
+                            "Split the text — Assign an ID to every piece. Look up each word ID.",
+                            "Read the context — Compare vectors and weight earlier keys. Use the context to score candidates.",
+                            "Draw the next token — Choose from a filtered distribution."
+                          ],
+                          "ordered": true
+                        }
+                      ]
+                    },
+                    "assets": [],
+                    "capabilities": [
+                      "render.interact"
+                    ]
+                  },
+                  "alt": [
+                    {
+                      "type": "list",
+                      "items": [
+                        "Split the text — Assign an ID to every piece. Look up each word ID.",
+                        "Read the context — Compare vectors and weight earlier keys. Use the context to score candidates.",
+                        "Draw the next token — Choose from a filtered distribution."
+                      ],
+                      "ordered": true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "deletion": {
+          "version": "1.0",
+          "deleteSurface": {
+            "surfaceId": "route"
+          }
+        }
+      },
+      "rasters": {}
+    }
+  }
+}

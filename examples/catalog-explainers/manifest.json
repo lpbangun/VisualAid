@@ -1,0 +1,64 @@
+{
+  "lockSha256": "0ea8b9408ea1f65cb6e68c1e4d73b74da797f6194ea0423750de643d6da94512",
+  "esbuildVersion": "0.28.1",
+  "dependencies": {
+    "@a2ui/lit": {
+      "version": "0.16.0",
+      "integrity": "sha512-TUGWxtyp+NYOnzhABPFrXgiZ4ufaVPcfmdFWgipFjY/5/70VdwWfyBGGy1SEfpo0nbNGguaNCpNBcZ1VZxrwqg=="
+    },
+    "@a2ui/web_core": {
+      "version": "0.16.0",
+      "integrity": "sha512-aCIrUSZxq8yOrIgaxJHqQsZiaFcKqgyAxv/7kRRVtyWs6vpWFYEG0ZqWKxFjtcmew5BPYX98cvvKkucoweo2AA=="
+    },
+    "@lit/context": {
+      "version": "1.1.6",
+      "integrity": "sha512-M26qDE6UkQbZA2mQ3RjJ3Gzd8TxP+/0obMgE5HfkfLhEEyYE3Bui4A5XHiGPjy0MUGAyxB3QgVuw2ciS0kHn6A=="
+    },
+    "@lit/reactive-element": {
+      "version": "2.1.2",
+      "integrity": "sha512-pbCDiVMnne1lYUIaYNN5wrwQXDtHaYtg7YEFPeW+hws6U47WeFvISGUWekPGKWOP1ygrs0ef0o1VJMk1exos5A=="
+    },
+    "@preact/signals-core": {
+      "version": "1.14.5",
+      "integrity": "sha512-vcRv7Ityz5JVmeiVqIluLFzT/PDS/AlhHUpw3/aUWqcVUs6bDGIPXE/6RSC4evBNWYvnniozg5Syfj33al3gkg=="
+    },
+    "lit-element": {
+      "version": "4.2.2",
+      "integrity": "sha512-aFKhNToWxoyhkNDmWZwEva2SlQia+jfG0fjIWV//YeTaWrVnOxD89dPKfigCUspXFmjzOEUQpOkejH5Ly6sG0w=="
+    },
+    "lit-html": {
+      "version": "3.3.3",
+      "integrity": "sha512-el8M6jK2o3RXBnrSHX3ZKrsN8zEV63pSExTO1wYJz7QndGYZ8353e2a5PPX+qHe2aGayfnchQmkAojaWAREOIA=="
+    },
+    "lit": {
+      "version": "3.3.3",
+      "integrity": "sha512-fycuvZg/hkpozL00lm1pEJH5nN/lr9ZXd6mJI2HSN4+Bzc+LDNdEApJ6HFbPkdFNHLvOplIIuJvxkS4XUxqirw=="
+    },
+    "signal-polyfill": {
+      "version": "0.2.3",
+      "integrity": "sha512-9lnybFqkhtuH5xJ0IoRMs+k0HhiNEHAqcedRL2gKGI9bLyPWqlhrNSXTi8PRTwx5XiMktQh954gR5q3dBimwXA=="
+    },
+    "signal-utils": {
+      "version": "0.21.1",
+      "integrity": "sha512-i9cdLSvVH4j8ql8mz2lyrA93xL499P8wEbIev3ldSriXeUwqh+wM4Q5VPhIZ19gPtIS4BOopJuKB8l1+wH9LCg=="
+    },
+    "validate-color": {
+      "version": "2.2.4",
+      "integrity": "sha512-Znolz+b6CwW6eBXYld7MFM3O7funcdyRfjKC/X9hqYV/0VcC5LB/L45mff7m3dIn9wdGdNOAQ/fybNuD5P/HDw=="
+    },
+    "zod-to-json-schema": {
+      "version": "3.25.2",
+      "integrity": "sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA=="
+    },
+    "zod": {
+      "version": "3.25.76",
+      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ=="
+    }
+  },
+  "bundleSha256": "19aaf4267d8d66dcf41752ad3a884816897b3c130d42e25ed0cb1896c3f3e318",
+  "htmlSha256": {
+    "how-a-language-model-reads": "25d87a0b3772f5699c2ea402918ef25f116da49bc75961add4afc767255edace",
+    "slopes-and-surfaces": "2e7fea9a3645bb7474952b25dac301ad73594d734a451e62a4fd102e7391b178",
+    "reactions-and-rates": "6ca5b1753c753a608fa3122674d6ec25245d4f54d73c5ca2afd777c66e004935"
+  }
+}

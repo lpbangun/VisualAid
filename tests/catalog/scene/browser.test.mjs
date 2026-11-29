@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import test from 'node:test';
+
+const playwright = process.env.PLAYWRIGHT_MODULE;
+const atlas = new URL('../../../examples/catalog-atlas/index.html', import.meta.url);
+test('all scene specimens fit at 680 and 320, with keyboard keys and forced-colour marks', { skip: !playwright && 'Build the atlas and set PLAYWRIGHT_MODULE to local Playwright.' }, async () => {
+  const { chromium } = await import(pathToFileURL(playwright).href);
+  const browser = await chromium.launch();
+  const screenshots = mkdtempSync(join(tmpdir(), 'va-scene-'));
+  try {
+    const page = await browser.newPage({ viewport: { width: 680, height: 800 }, offline: true, javaScriptEnabled: false });
+    const remote = [];
+    page.on('request', request => { if (/^https?:/.test(request.url())) remote.push(request.url()); });
+    await page.goto(atlas.href);
+    for (const width of [680, 320]) {
+      await page.setViewportSize({ width, height: 800 });
+      const figures = page.locator('#scene .specimen .va-frame');
+      assert.equal(await figures.count(), 10);
+      for (const [i, figure] of (await figures.all()).entries()) {
+        const kind = await figure.locator('.va-visual').getAttribute('data-va-kind');
+        await figure.screenshot({ path: join(screenshots, `${width}-${kind}-${i % 2}.png`) });
+        const part = figure.locator('.scene-key summary').first();
+        assert.ok(await part.evaluate(e => e.getBoundingClientRect().width >= 24 && e.getBoundingClientRect().height >= 24));
+        await part.focus();
+        assert.equal(await part.evaluate(e => getComputedStyle(e).outlineWidth), '2px');
+        await page.keyboard.press('Enter');
+        assert.equal(await part.evaluate(e => e.parentElement.open), true);
+        await page.keyboard.press('Space');
+        assert.equal(await part.evaluate(e => e.parentElement.open), false);
+        await figure.locator('.va-alt summary').focus();
+        await page.keyboard.press('Enter');
+        assert.equal(await figure.locator('.va-alt').evaluate(e => e.open), true);
+        assert.ok(await figure.evaluate(e => e.scrollWidth <= e.clientWidth + 1));
+        await page.keyboard.press('Enter');
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    }
+    await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
+    for (const f of await page.locator('#scene .specimen .va-frame').all()) {
+      assert.ok(await f.locator('.scene-badge-edge').first().evaluate(e => getComputedStyle(e).stroke !== getComputedStyle(e).fill));
+    }
+    assert.deepEqual(remote, []);
+    console.log(`Scene screenshots: ${screenshots}`);
+  } finally { await browser.close(); }
+});

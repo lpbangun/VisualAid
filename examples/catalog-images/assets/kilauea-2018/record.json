@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "kilauea-2018",
+    "lane": "sourced",
+    "query": "File:Kilauea summit - 2008 vs. 2018.jpg",
+    "subject": {
+      "description": "USGS photograph of the Kīlauea summit after subsidence in 2018. This is the later panel of the official comparison.",
+      "parts": []
+    },
+    "mark": "callout",
+    "crop": [
+      3030,
+      0,
+      3000,
+      2000
+    ]
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Kilauea summit - 2008 vs. 2018.jpg"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "f4f1969a6bcf1d362d51dd93c0bd83eedc2c3fadc966df554a7ad88877d2185b",
+      "format": "png",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "The image is a real photograph consistent with the USGS later comparison panel, showing Kīlauea’s enlarged summit crater after the 2018 subsidence."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The broad view clearly shows the deepened crater, collapsed margins, and surrounding summit terrain, making it appropriate for teaching about the 2018 subsidence."
+        },
+        "locations": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        }
+      },
+      "width": 3000,
+      "height": 2000
+    }
+  ],
+  "errors": [],
+  "file": "image.png",
+  "id": "kilauea-2018",
+  "mime": "image/png",
+  "width": 3000,
+  "height": 2000,
+  "sha256": "f4f1969a6bcf1d362d51dd93c0bd83eedc2c3fadc966df554a7ad88877d2185b",
+  "lane": "sourced",
+  "label": "Found for this passage",
+  "attribution": {
+    "title": "Kilauea summit - 2008 vs. 2018.jpg",
+    "creator": "US Geological Survey",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kilauea_summit_-_2008_vs._2018.jpg",
+    "bytesUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Kilauea_summit_-_2008_vs._2018.jpg",
+    "licence": "Public-Domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenceEvidence": "Wikimedia Commons file record reports Public domain. One comparison panel cropped without scaling; original SHA-256: c90deae7d2fe1fa7d3343dcbc1ab0f27546da930e162f47eadb07cf6883a76b6.",
+    "checkedOn": "2026-11-29",
+    "licenceLabel": "Public domain"
+  },
+  "annotations": [],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/png",
+      "lane": "sourced",
+      "subject": {
+        "description": "USGS photograph of the Kīlauea summit after subsidence in 2018. This is the later panel of the official comparison.",
+        "parts": []
+      },
+      "style": null,
+      "locate": []
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The image is a real photograph consistent with the USGS later comparison panel, showing Kīlauea’s enlarged summit crater after the 2018 subsidence.\"},\"suitable\":{\"pass\":true,\"reason\":\"The broad view clearly shows the deepened crater, collapsed margins, and surrounding summit terrain, making it appropriate for teaching about the 2018 subsidence.\"},\"parts\":[]}"
+  },
+  "overlays": []
+}

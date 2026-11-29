@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "aral-2000",
+    "lane": "sourced",
+    "query": "File:Shrinking Aral Sea (15225687200).jpg",
+    "subject": {
+      "description": "NASA Terra MODIS satellite photograph of the Aral Sea in 2000, one panel of NASA’s repeat comparison.",
+      "parts": []
+    },
+    "mark": "callout",
+    "crop": [
+      0,
+      0,
+      2000,
+      2000
+    ]
+  },
+  "status": "fallback",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Shrinking Aral Sea (15225687200).jpg"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "e36613adb9ca5d61622e01233fa18d39aeb21497f72e80c9d1b54e42ecbc3c29",
+      "format": "png",
+      "pass": false,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "fail",
+          "reason": "The image shows the Aral Sea with its eastern basin largely dry, inconsistent with NASA’s 2000 MODIS panel, which shows substantially more water."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "fail",
+          "reason": "Presenting this later stage of the Aral Sea’s retreat as the year 2000 would mislead learners about the timing and extent of water loss."
+        },
+        "locations": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        }
+      },
+      "width": 2000,
+      "height": 2000
+    }
+  ],
+  "errors": [],
+  "reason": "Sourced photo failed evaluation."
+}

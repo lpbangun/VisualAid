@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "leaf-stomata",
+    "lane": "sourced",
+    "query": "File:Stomata 12 Septmeber 2018.jpg",
+    "subject": {
+      "description": "A real light microscope photograph of a leaf surface with stomata.",
+      "parts": []
+    },
+    "mark": "callout"
+  },
+  "status": "fallback",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Stomata 12 Septmeber 2018.jpg"
+    }
+  ],
+  "verdicts": [],
+  "errors": [
+    {
+      "stage": "search",
+      "reason": "Provider failed or was unavailable."
+    }
+  ],
+  "reason": "Image search failed."
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "tower-at-dusk",
+    "lane": "sourced",
+    "query": "File:Tower Bridge at Dusk - Feb 2006.jpg",
+    "subject": {
+      "description": "A photograph of Tower Bridge in London at dusk.",
+      "parts": []
+    },
+    "mark": "callout"
+  },
+  "status": "fallback",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Tower Bridge at Dusk - Feb 2006.jpg"
+    }
+  ],
+  "verdicts": [],
+  "errors": [
+    {
+      "stage": "search",
+      "reason": "Provider failed or was unavailable."
+    }
+  ],
+  "reason": "Image search failed."
+}

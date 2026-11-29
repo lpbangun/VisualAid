@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "bean-first",
+    "lane": "sourced",
+    "query": "File:Beans germinating 01.jpg",
+    "subject": {
+      "description": "A real close photograph from a germinating bean series, with a bean and early root.",
+      "parts": []
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Beans germinating 01.jpg"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "684dbc6d971bc36f5c0880b4da732340ef5a4ebf107e158392e510a89f595fab",
+      "format": "jpeg",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded a complete JPEG raster."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "The image is a real close photograph of germinating beans in soil, showing a bean and an emerging early root."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The photograph appropriately illustrates early bean germination, although soil partly obscures the emerging structures."
+        },
+        "locations": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        }
+      },
+      "width": 1920,
+      "height": 2550
+    }
+  ],
+  "errors": [],
+  "file": "image.jpg",
+  "id": "bean-first",
+  "mime": "image/jpeg",
+  "width": 1920,
+  "height": 2550,
+  "sha256": "684dbc6d971bc36f5c0880b4da732340ef5a4ebf107e158392e510a89f595fab",
+  "lane": "sourced",
+  "label": "Found for this passage",
+  "attribution": {
+    "title": "Beans germinating 01.jpg",
+    "creator": "Geossegawa",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beans_germinating_01.jpg",
+    "bytesUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Beans_germinating_01.jpg/1920px-Beans_germinating_01.jpg",
+    "licence": "CC-BY-4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "licenceEvidence": "Wikimedia Commons file record reports CC BY 4.0.",
+    "checkedOn": "2026-11-29",
+    "licenceLabel": "CC BY 4.0"
+  },
+  "annotations": [],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/jpeg",
+      "lane": "sourced",
+      "subject": {
+        "description": "A real close photograph from a germinating bean series, with a bean and early root.",
+        "parts": []
+      },
+      "style": null,
+      "locate": []
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The image is a real close photograph of germinating beans in soil, showing a bean and an emerging early root.\"},\"suitable\":{\"pass\":true,\"reason\":\"The photograph appropriately illustrates early bean germination, although soil partly obscures the emerging structures.\"},\"parts\":[]}"
+  },
+  "overlays": []
+}

@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "san-francisco-1906",
+    "lane": "sourced",
+    "query": "File:San Francisco in ruin edit2.jpg",
+    "subject": {
+      "description": "Historic panoramic aerial photograph of San Francisco after the 1906 earthquake and fires.",
+      "parts": []
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:San Francisco in ruin edit2.jpg"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "e6b2c691f55284790c1c57a1cdb6264e364c4e578dc1ef4f30f6836ea2a58864",
+      "format": "jpeg",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded a complete JPEG raster."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "The image appears to be an authentic historical panoramic aerial photograph of San Francisco following the 1906 earthquake and fires."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The broad view clearly shows extensive urban destruction, surviving waterfront structures, and the city's geographic setting, making it appropriate for historical study."
+        },
+        "locations": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        }
+      },
+      "width": 1920,
+      "height": 754
+    }
+  ],
+  "errors": [],
+  "file": "image.jpg",
+  "id": "san-francisco-1906",
+  "mime": "image/jpeg",
+  "width": 1920,
+  "height": 754,
+  "sha256": "e6b2c691f55284790c1c57a1cdb6264e364c4e578dc1ef4f30f6836ea2a58864",
+  "lane": "sourced",
+  "label": "Found for this passage",
+  "attribution": {
+    "title": "San Francisco in ruin edit2.jpg",
+    "creator": "George R. Lawrence (1869-1938), George R. Lawrence Co.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Francisco_in_ruin_edit2.jpg",
+    "bytesUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/San_Francisco_in_ruin_edit2.jpg/1920px-San_Francisco_in_ruin_edit2.jpg",
+    "licence": "Public-Domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenceEvidence": "Wikimedia Commons file record reports Public domain.",
+    "checkedOn": "2026-11-29",
+    "licenceLabel": "Public domain"
+  },
+  "annotations": [],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/jpeg",
+      "lane": "sourced",
+      "subject": {
+        "description": "Historic panoramic aerial photograph of San Francisco after the 1906 earthquake and fires.",
+        "parts": []
+      },
+      "style": null,
+      "locate": []
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The image appears to be an authentic historical panoramic aerial photograph of San Francisco following the 1906 earthquake and fires.\"},\"suitable\":{\"pass\":true,\"reason\":\"The broad view clearly shows extensive urban destruction, surviving waterfront structures, and the city's geographic setting, making it appropriate for historical study.\"},\"parts\":[]}"
+  },
+  "overlays": []
+}

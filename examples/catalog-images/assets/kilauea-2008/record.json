@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "kilauea-2008",
+    "lane": "sourced",
+    "query": "File:Kilauea summit - 2008 vs. 2018.jpg",
+    "subject": {
+      "description": "USGS photograph of the Kīlauea summit in 2008 before the 2018 collapse. This is the earlier panel of the official comparison.",
+      "parts": []
+    },
+    "mark": "callout",
+    "crop": [
+      0,
+      0,
+      3000,
+      2000
+    ]
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Kilauea summit - 2008 vs. 2018.jpg"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "a6817a0d0ec1fffc7d574fc2ad17475fac424e75df3d88fda4d3c268e7fe642b",
+      "format": "png",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "Matches the authentic USGS November 28, 2008 photograph used as the earlier panel of its official Kīlauea summit comparison."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "Clearly shows the summit crater and gas plume before the 2018 collapse, providing an accurate photographic reference for learners."
+        },
+        "locations": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        }
+      },
+      "width": 3000,
+      "height": 2000
+    }
+  ],
+  "errors": [],
+  "file": "image.png",
+  "id": "kilauea-2008",
+  "mime": "image/png",
+  "width": 3000,
+  "height": 2000,
+  "sha256": "a6817a0d0ec1fffc7d574fc2ad17475fac424e75df3d88fda4d3c268e7fe642b",
+  "lane": "sourced",
+  "label": "Found for this passage",
+  "attribution": {
+    "title": "Kilauea summit - 2008 vs. 2018.jpg",
+    "creator": "US Geological Survey",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kilauea_summit_-_2008_vs._2018.jpg",
+    "bytesUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Kilauea_summit_-_2008_vs._2018.jpg",
+    "licence": "Public-Domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenceEvidence": "Wikimedia Commons file record reports Public domain. One comparison panel cropped without scaling; original SHA-256: c90deae7d2fe1fa7d3343dcbc1ab0f27546da930e162f47eadb07cf6883a76b6.",
+    "checkedOn": "2026-11-29",
+    "licenceLabel": "Public domain"
+  },
+  "annotations": [],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/png",
+      "lane": "sourced",
+      "subject": {
+        "description": "USGS photograph of the Kīlauea summit in 2008 before the 2018 collapse. This is the earlier panel of the official comparison.",
+        "parts": []
+      },
+      "style": null,
+      "locate": []
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"Matches the authentic USGS November 28, 2008 photograph used as the earlier panel of its official Kīlauea summit comparison.\"},\"suitable\":{\"pass\":true,\"reason\":\"Clearly shows the summit crater and gas plume before the 2018 collapse, providing an accurate photographic reference for learners.\"},\"parts\":[]}"
+  },
+  "overlays": []
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "bean-late",
+    "lane": "sourced",
+    "query": "File:Beans germinating 07.jpg",
+    "subject": {
+      "description": "A real close photograph from a germinating bean series showing a later developmental stage.",
+      "parts": []
+    },
+    "mark": "callout"
+  },
+  "status": "fallback",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Beans germinating 07.jpg"
+    }
+  ],
+  "verdicts": [],
+  "errors": [
+    {
+      "stage": "search",
+      "reason": "Provider failed or was unavailable."
+    }
+  ],
+  "reason": "Image search failed."
+}

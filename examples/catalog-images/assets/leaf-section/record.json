@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "leaf-section",
+    "lane": "generated",
+    "subject": {
+      "description": "A single broad green dicot leaf shown in a clean cutaway. On the exposed face show a thin upper surface, a dense row of elongated vertical cells immediately beneath it, and loosely arranged round cells with clear open air gaps below. Anatomically credible, not a macro photograph.",
+      "parts": [
+        {
+          "id": "epidermis",
+          "name": "Upper epidermis"
+        },
+        {
+          "id": "palisade",
+          "name": "Palisade cells"
+        },
+        {
+          "id": "spongy",
+          "name": "Spongy mesophyll"
+        }
+      ]
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Codex built-in image generation",
+    "judge": "Codex vision"
+  },
+  "style": {
+    "name": "Field guide plate",
+    "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+  },
+  "generationNote": "Generated illustration; not evidence.",
+  "runRequests": [
+    {
+      "prompt": "Subject: A single broad green dicot leaf shown in a clean cutaway. On the exposed face show a thin upper surface, a dense row of elongated vertical cells immediately beneath it, and loosely arranged round cells with clear open air gaps below. Anatomically credible, not a macro photograph.\nMake these parts visible: Upper epidermis; Palisade cells; Spongy mesophyll.\nHouse style (Field guide plate): Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing.\nReturn a 1536 × 1024 pixel static PNG, aspect ratio 3:2.\nDraw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "aspect": [
+          3,
+          2
+        ]
+      },
+      "styleName": "Field guide plate"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "generated",
+      "sha256": "721d00f28abeb9ef48aafc539fce91339a2593dddd25efe3e71ce8234f6ce5bd",
+      "format": "png",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "pass",
+          "reason": "No writing, numbers, or labels appear anywhere."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "A single broad green leaf is shown in cutaway with a thin upper epidermis, vertical palisade cells, and loosely arranged spongy cells with clear air spaces."
+        },
+        "style": {
+          "status": "pass",
+          "reason": "Refined scientific illustration with fine material detail, natural green colors, a clear isolated silhouette, and an airy off-white background."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The exposed tissue layers are anatomically credible and clearly differentiated for learners."
+        },
+        "locations": {
+          "status": "pass",
+          "reason": "3 of 3 requested annotations have usable locations."
+        },
+        "overlay": {
+          "status": "pass",
+          "reason": "3 of 3 requested marks passed visual overlay verification."
+        }
+      },
+      "width": 1536,
+      "height": 1024,
+      "overlayRounds": [
+        {
+          "marks": [
+            {
+              "geometry": {
+                "type": "box",
+                "x": 0.603,
+                "y": 0.384,
+                "width": 0.062,
+                "height": 0.023
+              },
+              "id": "epidermis",
+              "pass": true,
+              "reason": "Leader terminates on the thin upper epidermal cell layer.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "box",
+                "x": 0.603,
+                "y": 0.407,
+                "width": 0.062,
+                "height": 0.126
+              },
+              "id": "palisade",
+              "pass": true,
+              "reason": "Leader terminates on an elongated palisade cell beneath the upper epidermis.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "box",
+                "x": 0.46,
+                "y": 0.687,
+                "width": 0.058,
+                "height": 0.075
+              },
+              "id": "spongy",
+              "pass": true,
+              "reason": "Leader terminates on a loosely arranged spongy mesophyll cell among air gaps.",
+              "location": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "file": "image.png",
+  "id": "leaf-section",
+  "mime": "image/png",
+  "width": 1536,
+  "height": 1024,
+  "sha256": "721d00f28abeb9ef48aafc539fce91339a2593dddd25efe3e71ce8234f6ce5bd",
+  "lane": "generated",
+  "label": "Generated illustration",
+  "annotations": [
+    {
+      "type": "callout",
+      "entity": {
+        "id": "epidermis",
+        "label": "Upper epidermis",
+        "description": "Locate this feature on the image."
+      },
+      "number": 1,
+      "geometry": {
+        "type": "box",
+        "x": 0.603,
+        "y": 0.384,
+        "width": 0.062,
+        "height": 0.023
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "palisade",
+        "label": "Palisade cells",
+        "description": "Locate this feature on the image."
+      },
+      "number": 2,
+      "geometry": {
+        "type": "box",
+        "x": 0.603,
+        "y": 0.407,
+        "width": 0.062,
+        "height": 0.126
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "spongy",
+        "label": "Spongy mesophyll",
+        "description": "Locate this feature on the image."
+      },
+      "number": 3,
+      "geometry": {
+        "type": "box",
+        "x": 0.46,
+        "y": 0.687,
+        "width": 0.058,
+        "height": 0.075
+      }
+    }
+  ],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/png",
+      "lane": "generated",
+      "subject": {
+        "description": "A single broad green dicot leaf shown in a clean cutaway. On the exposed face show a thin upper surface, a dense row of elongated vertical cells immediately beneath it, and loosely arranged round cells with clear open air gaps below. Anatomically credible, not a macro photograph.",
+        "parts": [
+          {
+            "id": "epidermis",
+            "name": "Upper epidermis"
+          },
+          {
+            "id": "palisade",
+            "name": "Palisade cells"
+          },
+          {
+            "id": "spongy",
+            "name": "Spongy mesophyll"
+          }
+        ]
+      },
+      "style": {
+        "name": "Field guide plate",
+        "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+      },
+      "locate": [
+        "epidermis",
+        "palisade",
+        "spongy"
+      ]
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"A single broad green leaf is shown in cutaway with a thin upper epidermis, vertical palisade cells, and loosely arranged spongy cells with clear air spaces.\"},\"suitable\":{\"pass\":true,\"reason\":\"The exposed tissue layers are anatomically credible and clearly differentiated for learners.\"},\"noText\":{\"pass\":true,\"reason\":\"No writing, numbers, or labels appear anywhere.\"},\"style\":{\"pass\":true,\"reason\":\"Refined scientific illustration with fine material detail, natural green colors, a clear isolated silhouette, and an airy off-white background.\"},\"parts\":[{\"id\":\"epidermis\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.603,\"y\":0.384,\"width\":0.062,\"height\":0.023}},{\"id\":\"palisade\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.603,\"y\":0.407,\"width\":0.062,\"height\":0.126}},{\"id\":\"spongy\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.46,\"y\":0.687,\"width\":0.058,\"height\":0.075}}]}"
+  },
+  "overlays": [
+    {
+      "marks": [
+        {
+          "type": "callout",
+          "entity": {
+            "id": "epidermis",
+            "label": "Upper epidermis",
+            "description": "Locate this feature on the image."
+          },
+          "number": 1,
+          "geometry": {
+            "type": "box",
+            "x": 0.603,
+            "y": 0.384,
+            "width": 0.062,
+            "height": 0.023
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "palisade",
+            "label": "Palisade cells",
+            "description": "Locate this feature on the image."
+          },
+          "number": 2,
+          "geometry": {
+            "type": "box",
+            "x": 0.603,
+            "y": 0.407,
+            "width": 0.062,
+            "height": 0.126
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "spongy",
+            "label": "Spongy mesophyll",
+            "description": "Locate this feature on the image."
+          },
+          "number": 3,
+          "geometry": {
+            "type": "box",
+            "x": 0.46,
+            "y": 0.687,
+            "width": 0.058,
+            "height": 0.075
+          }
+        }
+      ],
+      "correctionAllowed": true,
+      "raw": "[{\"id\":\"epidermis\",\"pass\":true,\"reason\":\"Leader terminates on the thin upper epidermal cell layer.\",\"location\":null},{\"id\":\"palisade\",\"pass\":true,\"reason\":\"Leader terminates on an elongated palisade cell beneath the upper epidermis.\",\"location\":null},{\"id\":\"spongy\",\"pass\":true,\"reason\":\"Leader terminates on a loosely arranged spongy mesophyll cell among air gaps.\",\"location\":null}]"
+    }
+  ]
+}

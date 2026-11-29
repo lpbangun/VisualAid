@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "tower-bridge",
+    "lane": "sourced",
+    "query": "File:Tower Bridge London Feb 2006.jpg",
+    "subject": {
+      "description": "A real daylight photograph of Tower Bridge in London seen from across the Thames with both towers and the roadway.",
+      "parts": [
+        {
+          "id": "north",
+          "name": "Left stone tower"
+        },
+        {
+          "id": "south",
+          "name": "Right stone tower"
+        },
+        {
+          "id": "deck",
+          "name": "Central roadway deck"
+        }
+      ]
+    },
+    "mark": "callout"
+  },
+  "status": "fallback",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Tower Bridge London Feb 2006.jpg"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "496ec7e1871be270374abbf0b679fdf0ed9fe60aa54fda73599cfb51f8bca855",
+      "format": "jpeg",
+      "pass": false,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded a complete JPEG raster."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "fail",
+          "reason": "This appears to be a real photograph of Tower Bridge across the Thames with both towers and the roadway, but it was taken at night rather than in daylight."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "fail",
+          "reason": "The bridge is clearly recognizable, but the nighttime lighting does not meet the daylight requirement and obscures some architectural details."
+        },
+        "locations": {
+          "status": "pass",
+          "reason": "3 of 3 requested annotations have usable locations."
+        },
+        "overlay": {
+          "status": "skipped",
+          "reason": "Overlay verification requires a passing image and usable locations."
+        }
+      },
+      "width": 1920,
+      "height": 961
+    }
+  ],
+  "errors": [],
+  "reason": "Sourced photo failed evaluation."
+}

@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "leaf-stomata",
+    "lane": "sourced",
+    "query": "File:Stomata 12 Septmeber 2018.jpg",
+    "subject": {
+      "description": "A real light microscope photograph of a leaf surface with stomata.",
+      "parts": []
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Stomata 12 Septmeber 2018.jpg"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "a7533c948fa79e3e347181bdc5aedc856583488e52adb3ad9099c70b5fb3fbde",
+      "format": "jpeg",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded a complete JPEG raster."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "The image appears to be a real light microscope photograph of leaf epidermis with multiple oval stomata among surrounding epidermal cells."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "Multiple stomata and their central pores are discernible, making the image appropriate for teaching despite uneven focus, optical artifacts, and some obstruction."
+        },
+        "locations": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        }
+      },
+      "width": 1536,
+      "height": 2048
+    }
+  ],
+  "errors": [],
+  "file": "image.jpg",
+  "id": "leaf-stomata",
+  "mime": "image/jpeg",
+  "width": 1536,
+  "height": 2048,
+  "sha256": "a7533c948fa79e3e347181bdc5aedc856583488e52adb3ad9099c70b5fb3fbde",
+  "lane": "sourced",
+  "label": "Found for this passage",
+  "attribution": {
+    "title": "Stomata 12 Septmeber 2018.jpg",
+    "creator": "Willmage uploader",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stomata_12_Septmeber_2018.jpg",
+    "bytesUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Stomata_12_Septmeber_2018.jpg",
+    "licence": "CC-BY-SA-4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenceEvidence": "Wikimedia Commons file record reports CC BY-SA 4.0.",
+    "checkedOn": "2026-11-29",
+    "licenceLabel": "CC BY-SA 4.0"
+  },
+  "annotations": [],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/jpeg",
+      "lane": "sourced",
+      "subject": {
+        "description": "A real light microscope photograph of a leaf surface with stomata.",
+        "parts": []
+      },
+      "style": null,
+      "locate": []
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The image appears to be a real light microscope photograph of leaf epidermis with multiple oval stomata among surrounding epidermal cells.\"},\"suitable\":{\"pass\":true,\"reason\":\"Multiple stomata and their central pores are discernible, making the image appropriate for teaching despite uneven focus, optical artifacts, and some obstruction.\"},\"parts\":[]}"
+  },
+  "overlays": []
+}

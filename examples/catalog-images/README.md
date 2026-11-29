@@ -1,8 +1,27 @@
-# Optional real adapters
+# Catalog image specimens
 
-`adapters.mjs` exports host-only examples. Importing it does not make requests or read environment variables. The offline library and its tests do not use these adapters.
+The atlas uses 20 real rasters across its 20 image specimens: 16 from Wikimedia Commons and four generated through Codex. The notebook shows one specimen per image kind. `assets/<slug>/record.json` pins the exact bytes, request, rights or generation note, deterministic and vision checks, and any verified locations. `failed.json` records unsuccessful acquisitions. Several specimens deliberately reuse a photo: the plain bridge view, a parts study and a hotspot study ask different questions of the same pixels.
 
-- `createCommonsSearch({userAgent})` queries Wikimedia Commons and fetches an eligible original PNG. Supply an identifying User-Agent with contact information. The example accepts only explicit CC BY 4.0 or CC0 metadata and plain-text attribution; it skips JPEG and HTML-formatted creator fields. The library independently checks the exact returned bytes and applies the existing allowlist.
-- `generateWithOpenAI` calls the OpenAI Images API for one fixed-size PNG. `judgeWithOpenAI` calls a vision-capable model through Chat Completions. They read `OPENAI_API_KEY` only when called. Do not ship the key or these adapter functions to the browser. Both calls may incur charges. The vision response is validated by VisualAid, not trusted merely because JSON mode was requested.
+Build and review without provider access:
 
-Opt in only from authorized host code. Review what data may be sent to a provider and ensure any found material is cleared for model ingestion as well as display. See `src/catalog/images/README.md` for the host hooks, subject/annotation contracts and decoder limits. The examples were not exercised against live services.
+```sh
+node examples/catalog-atlas/build.mjs
+node examples/catalog-a2ui/build.mjs
+node examples/catalog-images/screenshots.mjs
+```
+
+The atlas references the committed rasters by relative path. The existing A2UI client requires local data URIs, so the standalone notebook still embeds its raster bytes. The atlas and notebook load no third-party image URLs. `replay.mjs` hashes and re-admits the local bytes through the catalog acquisition evaluator, checking that the archived vision and overlay responses match the current replay requests. It does not invent verdicts. The tiny module-level fixtures remain for isolated conformance testing; the two demo builds use `specimens.mjs` instead.
+
+## Live acquisition (opt in)
+
+```sh
+node scripts/catalog-image-assets.mjs --live [asset-slug ...]
+```
+
+- `createCommonsSearch` uses a generic User-Agent, validates the origin of every fetched URL and selects a non-upscaled JPEG or PNG. Use it only for images cleared for vision evaluation. The portable Creative Commons BY and BY-SA editions from 2.0 to 4.0, CC0 and public domain are supported; ambiguous creator, rights or port metadata is skipped. Comparison panels are extracted from the original credited composite without scaling and written as lossless PNGs.
+- `generateWithCodex` uses built-in image generation; `judgeWithCodex` and `judgeOverlayWithCodex` attach only the cleared image or local preview from the asset job. Each invocation uses an isolated temporary directory. The optional OpenAI API adapters remain available to hosts and were not run for these assets.
+- `verifyOverlay` is an optional trusted hook for hosts able to render and evaluate a composite. The asset script uses the same vector annotation renderer as the figure. It records a per-mark pass or reason, moves a mark at most once, drops persistent failures, and rejects the image if fewer than half of requested marks survive. With no hook the existing evaluator's location-only mode still works.
+
+## Visual review notes
+
+The first pass showed overly long leaders on portrait photos, crowded credits on mobile, and bean captions describing roots that the photographs do not show. The next pass moved portrait labels to the nearer edge, shortened credit presentation without losing its links, and corrected the bean captions. A reshoot caught a percentage-positioning error in the portrait overlays and an offscreen frame skipped by Chromium's mobile screenshot; the final pass corrected the geometry and uses a paint viewport tall enough to capture each full figure. The bean frames still have small subjects against a busy soil background. The USGS before/after photos show the same summit area but are not pixel-registered; that limitation is visible in the caption.

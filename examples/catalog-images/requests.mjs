@@ -1,0 +1,31 @@
+const specimen = (slug, file, description, parts = [], mark = 'callout') => ({slug, lane:'sourced', query:`File:${file}`, subject:{description, parts:parts.map(([id,name]) => ({id,name}))}, mark});
+const study = (slug, description, parts = [], mark = 'callout') => ({slug, lane:'generated', subject:{description, parts:parts.map(([id,name]) => ({id,name}))}, mark});
+const panel = (slug, file, description, crop) => ({...specimen(slug,file,description), crop});
+export const style = {name:'Field guide plate', description:'Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing.'};
+export const requests = [
+  specimen('leaf-surface', 'Leaf epidermis.jpg', 'Scanning electron micrograph of leaf epidermis showing the surface and multiple stomata.'),
+  specimen('electricity-meter', 'Drehstromzähler Siemens.JPG', 'A real Siemens electromechanical electricity meter with a counter window.'),
+  specimen('san-francisco-1906', 'San Francisco in ruin edit2.jpg', 'Historic panoramic aerial photograph of San Francisco after the 1906 earthquake and fires.'),
+  specimen('tower-bridge', 'Tower Bridge London Feb 2006.jpg', 'A real photograph of the illuminated Tower Bridge in London seen from across the Thames with both towers and the roadway.', [['north','Left stone tower'], ['south','Right stone tower'], ['deck','Central roadway deck']]),
+  specimen('stoma', 'Zebrina pendula stomata.jpg', 'Real microscope photograph of stomata on a Tradescantia leaf, with distinguishable stomatal pores and surrounding epidermal cells.', [['pore','Stomatal pore (mark the dark slit)'], ['guard','One guard cell (mark its body beside, not on, the same slit)']]),
+  specimen('meter-open', 'Drehstromzaehler offen.jpg', 'An electromechanical electricity meter photographed with its front cover removed, exposing the counter and rotating disc.'),
+  specimen('bean-first', 'Beans germinating 01.jpg', 'A real close photograph from a germinating bean series, with a bean and early root.'),
+  specimen('bean-middle', 'Beans germinating 05.jpg', 'A real close photograph from a germinating bean series showing a later developmental stage.'),
+  specimen('bean-late', 'Beans germinating 07.jpg', 'A real close photograph from a germinating bean series showing a later developmental stage.'),
+  specimen('starry-night', 'Van Gogh - Starry Night - Google Art Project.jpg', 'A faithful historical scan of Vincent van Gogh’s painting The Starry Night, with its cypress silhouette, village, and swirling sky.'),
+  specimen('historic-map', 'Turgot map of Paris, general map - Norman B. Leventhal Map Center.jpg', 'A genuine historical scan of the general map from the Turgot plan of Paris; period map lettering is expected.'),
+  specimen('meter-hotspots', 'Drehstromzähler Siemens.JPG', 'A real Siemens electricity meter. Locate the multi-digit energy register window and the markings plate below it.', [['register','Energy register window'],['plate','Rating plate']], 'hotspot'),
+  specimen('bridge-hotspots', 'Tower Bridge London Feb 2006.jpg', 'A real photograph of Tower Bridge in London. Identify its high walkway spanning the towers and the central roadway beneath it.', [['walkway','High walkway'],['roadway','Central roadway']], 'hotspot'),
+  panel('aral-2000', 'Shrinking Aral Sea (15225687200).jpg', 'NASA Terra MODIS satellite photograph of the Aral Sea in 2000, one panel of NASA’s repeat comparison.', [2000,0,2000,2000]),
+  panel('aral-2014', 'Shrinking Aral Sea (15225687200).jpg', 'NASA Terra MODIS satellite photograph of the Aral Sea in 2014, with the eastern basin dry, one panel of NASA’s repeat comparison.', [0,0,2000,2000]),
+  panel('kilauea-2008', 'Kilauea summit - 2008 vs. 2018.jpg', 'USGS photograph of the Kīlauea summit in 2008 before the 2018 collapse. This is the earlier panel of the official comparison.', [0,0,3000,2000]),
+  panel('kilauea-2018', 'Kilauea summit - 2008 vs. 2018.jpg', 'USGS photograph of the Kīlauea summit after subsidence in 2018. This is the later panel of the official comparison.', [3030,0,3000,2000]),
+  specimen('leaf-stomata', 'Stomata 12 Septmeber 2018.jpg', 'A real light microscope photograph of a leaf surface with stomata.'),
+  study('leaf-section', 'A single broad green dicot leaf shown in a clean cutaway. On the exposed face show a thin upper surface, a dense row of elongated vertical cells immediately beneath it, and loosely arranged round cells with clear open air gaps below. Anatomically credible, not a macro photograph.', [['epidermis','Upper epidermis'], ['palisade','Palisade cells'], ['spongy','Spongy mesophyll']]),
+  study('lever-study', 'An isolated first-class lever model: a long rigid wood bar rests on a triangular wooden support beneath the middle, with a compact metal load on the left end and bare bar visible at the right end. Orthographic side view, not a seesaw with seats.', [['fulcrum','Triangular fulcrum'], ['load','Metal load'], ['effort','Free right end of the bar']]),
+  study('bean-seedling', 'A single young bean seedling in a natural-history illustration, with two broad cotyledons above a visibly branching pale root, isolated without soil or a container. No panel divisions.', [['cotyledons','Cotyledons'],['root','Branching root']], null),
+  study('dissolving', 'A clear lab beaker with plain unmarked glass, containing still water and coarse salt crystals at the bottom; slight wispy refractive currents above the crystals. Side view on a pale neutral background. Without graduations or chemical symbols.', [['beaker','Glass beaker'],['salt','Salt crystals']], null),
+  study('crystal-dish', 'A single shallow glass evaporation dish containing a patch of transparent cubic salt crystals, the recognizable cube faces catching soft directional light. No other objects, marks or text.'),
+];
+export const annotationIntents = entry => entry.subject.parts.filter(() => entry.mark).map(({id}) => ({entity:id, type:entry.mark}));
+export const bindPart = entry => id => ({id, label:entry.subject.parts.find(part => part.id === id).name, description:'Locate this feature on the image.'});

@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "bean-seedling",
+    "lane": "generated",
+    "subject": {
+      "description": "A single young bean seedling in a natural-history illustration, with two broad cotyledons above a visibly branching pale root, isolated without soil or a container. No panel divisions.",
+      "parts": [
+        {
+          "id": "cotyledons",
+          "name": "Cotyledons"
+        },
+        {
+          "id": "root",
+          "name": "Branching root"
+        }
+      ]
+    },
+    "mark": null
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Codex built-in image generation",
+    "judge": "Codex vision"
+  },
+  "style": {
+    "name": "Field guide plate",
+    "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+  },
+  "generationNote": "Generated illustration; not evidence.",
+  "runRequests": [
+    {
+      "prompt": "Subject: A single young bean seedling in a natural-history illustration, with two broad cotyledons above a visibly branching pale root, isolated without soil or a container. No panel divisions.\nMake these parts visible: Cotyledons; Branching root.\nHouse style (Field guide plate): Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing.\nReturn a 1536 × 1024 pixel static PNG, aspect ratio 3:2.\nDraw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "aspect": [
+          3,
+          2
+        ]
+      },
+      "styleName": "Field guide plate"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "generated",
+      "sha256": "a910a9ccd3dbc170f56ab2cca6fafe0764ff19ba061288dace14dd0e716c8995",
+      "format": "png",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "pass",
+          "reason": "No writing, numbers, or labels appear anywhere."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "A single young bean seedling has two broad cotyledons and a pale branching root, isolated without soil, container, or panel divisions."
+        },
+        "style": {
+          "status": "pass",
+          "reason": "Fine realistic botanical detail, restrained natural colors, a clear isolated silhouette, and an airy off-white background match the field guide plate style."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The seedling anatomy is clear and plausible, with distinct cotyledons, emerging true leaves, stem, and branching roots suitable for learners."
+        },
+        "locations": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        }
+      },
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "errors": [],
+  "file": "image.png",
+  "id": "bean-seedling",
+  "mime": "image/png",
+  "width": 1536,
+  "height": 1024,
+  "sha256": "a910a9ccd3dbc170f56ab2cca6fafe0764ff19ba061288dace14dd0e716c8995",
+  "lane": "generated",
+  "label": "Generated illustration",
+  "annotations": [],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/png",
+      "lane": "generated",
+      "subject": {
+        "description": "A single young bean seedling in a natural-history illustration, with two broad cotyledons above a visibly branching pale root, isolated without soil or a container. No panel divisions.",
+        "parts": [
+          {
+            "id": "cotyledons",
+            "name": "Cotyledons"
+          },
+          {
+            "id": "root",
+            "name": "Branching root"
+          }
+        ]
+      },
+      "style": {
+        "name": "Field guide plate",
+        "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+      },
+      "locate": []
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"A single young bean seedling has two broad cotyledons and a pale branching root, isolated without soil, container, or panel divisions.\"},\"suitable\":{\"pass\":true,\"reason\":\"The seedling anatomy is clear and plausible, with distinct cotyledons, emerging true leaves, stem, and branching roots suitable for learners.\"},\"noText\":{\"pass\":true,\"reason\":\"No writing, numbers, or labels appear anywhere.\"},\"style\":{\"pass\":true,\"reason\":\"Fine realistic botanical detail, restrained natural colors, a clear isolated silhouette, and an airy off-white background match the field guide plate style.\"},\"parts\":[{\"id\":\"cotyledons\",\"visible\":true,\"location\":null},{\"id\":\"root\",\"visible\":true,\"location\":null}]}"
+  },
+  "overlays": []
+}

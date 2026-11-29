@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "dissolving",
+    "lane": "generated",
+    "subject": {
+      "description": "A clear lab beaker with plain unmarked glass, containing still water and coarse salt crystals at the bottom; slight wispy refractive currents above the crystals. Side view on a pale neutral background. Without graduations or chemical symbols.",
+      "parts": [
+        {
+          "id": "beaker",
+          "name": "Glass beaker"
+        },
+        {
+          "id": "salt",
+          "name": "Salt crystals"
+        }
+      ]
+    },
+    "mark": null
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Codex built-in image generation",
+    "judge": "Codex vision"
+  },
+  "style": {
+    "name": "Field guide plate",
+    "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+  },
+  "generationNote": "Generated illustration; not evidence.",
+  "runRequests": [
+    {
+      "prompt": "Subject: A clear lab beaker with plain unmarked glass, containing still water and coarse salt crystals at the bottom; slight wispy refractive currents above the crystals. Side view on a pale neutral background. Without graduations or chemical symbols.\nMake these parts visible: Glass beaker; Salt crystals.\nHouse style (Field guide plate): Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing.\nReturn a 1536 × 1024 pixel static PNG, aspect ratio 3:2.\nDraw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "aspect": [
+          3,
+          2
+        ]
+      },
+      "styleName": "Field guide plate"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "generated",
+      "sha256": "7f3597a0107d966f55a035167b36a1ea601f928fc583fbf12e38b9f0bd2f5d47",
+      "format": "png",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "pass",
+          "reason": "No writing, numbers, labels, graduations, or chemical symbols are visible."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "Shows a clear unmarked glass beaker containing still water, coarse crystals at the bottom, and subtle wispy currents above them on a pale neutral background."
+        },
+        "style": {
+          "status": "pass",
+          "reason": "Matches a refined scientific plate with realistic glass and crystal detail, a large isolated subject, restrained colors, and an airy off-white background."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The beaker, water, and coarse salt crystals are clearly depicted; subtle refractive wisps plausibly illustrate salt dissolving without distracting learners."
+        },
+        "locations": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        }
+      },
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "errors": [],
+  "file": "image.png",
+  "id": "dissolving",
+  "mime": "image/png",
+  "width": 1536,
+  "height": 1024,
+  "sha256": "7f3597a0107d966f55a035167b36a1ea601f928fc583fbf12e38b9f0bd2f5d47",
+  "lane": "generated",
+  "label": "Generated illustration",
+  "annotations": [],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/png",
+      "lane": "generated",
+      "subject": {
+        "description": "A clear lab beaker with plain unmarked glass, containing still water and coarse salt crystals at the bottom; slight wispy refractive currents above the crystals. Side view on a pale neutral background. Without graduations or chemical symbols.",
+        "parts": [
+          {
+            "id": "beaker",
+            "name": "Glass beaker"
+          },
+          {
+            "id": "salt",
+            "name": "Salt crystals"
+          }
+        ]
+      },
+      "style": {
+        "name": "Field guide plate",
+        "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+      },
+      "locate": []
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"Shows a clear unmarked glass beaker containing still water, coarse crystals at the bottom, and subtle wispy currents above them on a pale neutral background.\"},\"suitable\":{\"pass\":true,\"reason\":\"The beaker, water, and coarse salt crystals are clearly depicted; subtle refractive wisps plausibly illustrate salt dissolving without distracting learners.\"},\"noText\":{\"pass\":true,\"reason\":\"No writing, numbers, labels, graduations, or chemical symbols are visible.\"},\"style\":{\"pass\":true,\"reason\":\"Matches a refined scientific plate with realistic glass and crystal detail, a large isolated subject, restrained colors, and an airy off-white background.\"},\"parts\":[{\"id\":\"beaker\",\"visible\":true,\"location\":null},{\"id\":\"salt\",\"visible\":true,\"location\":null}]}"
+  },
+  "overlays": []
+}

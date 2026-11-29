@@ -32,7 +32,7 @@ export function compileEvaluated(fields, ctx, lane) {
     '/fields/parts', 'Use the source part selection evaluated for this raster.', { code: 'subject-parts-mismatch' });
   const media = picture(ref, lane);
   const annotations = [];
-  if (evaluation) {
+  if (evaluation && fields.annotations) {
     requireAt(evaluation.marks.length === intents.length && evaluation.marks.every(({ type, entity }, i) =>
       type === intents[i].type && entity === intents[i].entity), '/fields/annotations', 'Use the annotation selection evaluated for this raster.');
     evaluation.marks.forEach(({ type, entity, geometry }, i) => {

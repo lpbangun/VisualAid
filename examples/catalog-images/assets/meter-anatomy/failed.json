@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "meter-anatomy",
+    "lane": "sourced",
+    "query": "File:Drehstromzähler Siemens.JPG",
+    "subject": {
+      "description": "A real Siemens electromechanical electricity meter. Identify and tightly locate six separate visible details, using polygons for irregular features. The rotating disc is the narrow toothed strip in the slot, not the whole housing.",
+      "parts": [
+        {
+          "id": "register",
+          "name": "Register window"
+        },
+        {
+          "id": "disc",
+          "name": "Rotating disc edge"
+        },
+        {
+          "id": "plate",
+          "name": "Rating plate"
+        },
+        {
+          "id": "unit",
+          "name": "kWh unit symbol"
+        },
+        {
+          "id": "arrow",
+          "name": "Rotation arrow"
+        },
+        {
+          "id": "cover",
+          "name": "Clear cover rim"
+        }
+      ]
+    },
+    "mark": "hotspot"
+  },
+  "status": "fallback",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Drehstromzähler Siemens.JPG"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "49c60beb9790694bfeaa92ac30ca437c66dd0cf34caf9b83165a4aefa1ee7f71",
+      "format": "jpeg",
+      "pass": false,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded a complete JPEG raster."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "fail",
+          "reason": "The vision judge was unavailable or returned a malformed verdict."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "skipped",
+          "reason": "No valid vision verdict was available."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "skipped",
+          "reason": "No valid vision verdict was available."
+        },
+        "locations": {
+          "status": "skipped",
+          "reason": "No valid vision verdict was available."
+        }
+      },
+      "width": 1920,
+      "height": 2211
+    }
+  ],
+  "errors": [],
+  "rejudged": true,
+  "reason": "Sourced photo failed evaluation."
+}

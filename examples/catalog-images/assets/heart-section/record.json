@@ -1,0 +1,1250 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "heart-section",
+    "lane": "generated",
+    "subject": {
+      "description": "Anatomically faithful front-view textbook cutaway of a human heart, with the anatomical right on the viewer’s left. Show the large thick-walled left ventricle below the left atrium and the right ventricle below the right atrium, both separated by a muscular septum. Show the aortic arch and pulmonary trunk separately above the chambers. Clearly readable interior with no labels or arrows.",
+      "parts": [
+        {
+          "id": "ra",
+          "name": "Right atrium"
+        },
+        {
+          "id": "rv",
+          "name": "Right ventricle"
+        },
+        {
+          "id": "la",
+          "name": "Left atrium"
+        },
+        {
+          "id": "lv",
+          "name": "Left ventricle"
+        },
+        {
+          "id": "septum",
+          "name": "Interventricular septum"
+        },
+        {
+          "id": "aorta",
+          "name": "Aortic arch (mark its large red outer curve near the top center, away from the pulmonary trunk)"
+        },
+        {
+          "id": "pulmonary",
+          "name": "Pulmonary trunk (mark its blue branch well away from the aortic anchor)"
+        }
+      ]
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Codex built-in image generation",
+    "judge": "Codex vision"
+  },
+  "style": {
+    "name": "Field guide plate",
+    "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+  },
+  "generationNote": "Generated illustration; not evidence.",
+  "runRequests": [
+    {
+      "prompt": "Subject: Anatomically faithful front-view textbook cutaway of a human heart, with the anatomical right on the viewer’s left. Show the large thick-walled left ventricle below the left atrium and the right ventricle below the right atrium, both separated by a muscular septum. Show the aortic arch and pulmonary trunk separately above the chambers. Clearly readable interior with no labels or arrows.\nMake these parts visible: Right atrium; Right ventricle; Left atrium; Left ventricle; Interventricular septum; Aortic arch (mark its large red outer curve near the top center, away from the pulmonary trunk); Pulmonary trunk (mark its blue branch well away from the aortic anchor).\nHouse style (Field guide plate): Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing.\nReturn a 1536 × 1024 pixel static PNG, aspect ratio 3:2.\nDraw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "aspect": [
+          3,
+          2
+        ]
+      },
+      "styleName": "Field guide plate"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "generated",
+      "sha256": "d26f4198c8fcdb109c9689b06698cfce086b4ca851e9f45999e23a874192c472",
+      "format": "png",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "pass",
+          "reason": "No writing, numbers, labels, or arrows are visible."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "Shows a frontal human heart cutaway with anatomical right on the viewer’s left, four chambers, a muscular septum, and separate great vessels."
+        },
+        "style": {
+          "status": "pass",
+          "reason": "Realistic anatomical detail, restrained natural colors, an isolated silhouette, and an airy off-white background match the scientific plate style."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "Chamber arrangement, ventricular wall thickness, valves, and major vessels are clearly depicted and appropriate for anatomical teaching."
+        },
+        "locations": {
+          "status": "pass",
+          "reason": "7 of 7 requested annotations have usable locations."
+        },
+        "overlay": {
+          "status": "pass",
+          "reason": "7 of 7 requested marks passed visual overlay verification."
+        }
+      },
+      "width": 1536,
+      "height": 1024,
+      "overlayRounds": [
+        {
+          "marks": [
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.299,
+                    0.335
+                  ],
+                  [
+                    0.349,
+                    0.284
+                  ],
+                  [
+                    0.395,
+                    0.297
+                  ],
+                  [
+                    0.432,
+                    0.363
+                  ],
+                  [
+                    0.435,
+                    0.463
+                  ],
+                  [
+                    0.411,
+                    0.517
+                  ],
+                  [
+                    0.306,
+                    0.556
+                  ],
+                  [
+                    0.275,
+                    0.503
+                  ],
+                  [
+                    0.276,
+                    0.408
+                  ]
+                ]
+              },
+              "id": "ra",
+              "pass": true,
+              "reason": "Leader terminates on the right atrium, and the outline follows its chamber.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.316,
+                    0.604
+                  ],
+                  [
+                    0.365,
+                    0.593
+                  ],
+                  [
+                    0.425,
+                    0.554
+                  ],
+                  [
+                    0.448,
+                    0.654
+                  ],
+                  [
+                    0.468,
+                    0.849
+                  ],
+                  [
+                    0.424,
+                    0.833
+                  ],
+                  [
+                    0.361,
+                    0.785
+                  ],
+                  [
+                    0.315,
+                    0.702
+                  ]
+                ]
+              },
+              "id": "rv",
+              "pass": true,
+              "reason": "Leader terminates in the right ventricle, and the outline encloses its cavity.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.569,
+                    0.299
+                  ],
+                  [
+                    0.619,
+                    0.279
+                  ],
+                  [
+                    0.658,
+                    0.294
+                  ],
+                  [
+                    0.68,
+                    0.344
+                  ],
+                  [
+                    0.679,
+                    0.409
+                  ],
+                  [
+                    0.628,
+                    0.418
+                  ],
+                  [
+                    0.545,
+                    0.439
+                  ],
+                  [
+                    0.548,
+                    0.369
+                  ]
+                ]
+              },
+              "id": "la",
+              "pass": true,
+              "reason": "Leader terminates on the left atrium, and the outline follows its chamber.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.548,
+                    0.522
+                  ],
+                  [
+                    0.6,
+                    0.535
+                  ],
+                  [
+                    0.658,
+                    0.468
+                  ],
+                  [
+                    0.678,
+                    0.529
+                  ],
+                  [
+                    0.679,
+                    0.652
+                  ],
+                  [
+                    0.642,
+                    0.751
+                  ],
+                  [
+                    0.575,
+                    0.852
+                  ],
+                  [
+                    0.542,
+                    0.844
+                  ],
+                  [
+                    0.513,
+                    0.676
+                  ],
+                  [
+                    0.513,
+                    0.572
+                  ]
+                ]
+              },
+              "id": "lv",
+              "pass": true,
+              "reason": "Leader terminates in the left ventricle, and the outline encloses its cavity.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.456,
+                    0.548
+                  ],
+                  [
+                    0.478,
+                    0.526
+                  ],
+                  [
+                    0.5,
+                    0.586
+                  ],
+                  [
+                    0.514,
+                    0.718
+                  ],
+                  [
+                    0.535,
+                    0.855
+                  ],
+                  [
+                    0.548,
+                    0.945
+                  ],
+                  [
+                    0.513,
+                    0.919
+                  ],
+                  [
+                    0.479,
+                    0.853
+                  ],
+                  [
+                    0.461,
+                    0.705
+                  ]
+                ]
+              },
+              "id": "septum",
+              "pass": true,
+              "reason": "Leader and outline identify the muscular wall separating the ventricles.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.465,
+                    0.142
+                  ],
+                  [
+                    0.495,
+                    0.105
+                  ],
+                  [
+                    0.543,
+                    0.074
+                  ],
+                  [
+                    0.59,
+                    0.092
+                  ],
+                  [
+                    0.622,
+                    0.13
+                  ],
+                  [
+                    0.64,
+                    0.174
+                  ],
+                  [
+                    0.611,
+                    0.183
+                  ],
+                  [
+                    0.58,
+                    0.178
+                  ],
+                  [
+                    0.547,
+                    0.177
+                  ],
+                  [
+                    0.508,
+                    0.201
+                  ],
+                  [
+                    0.495,
+                    0.26
+                  ],
+                  [
+                    0.423,
+                    0.26
+                  ]
+                ]
+              },
+              "id": "aorta",
+              "pass": true,
+              "reason": "Leader terminates on the large red aortic curve, and the outline follows the arch.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.596,
+                    0.197
+                  ],
+                  [
+                    0.651,
+                    0.175
+                  ],
+                  [
+                    0.679,
+                    0.165
+                  ],
+                  [
+                    0.69,
+                    0.188
+                  ],
+                  [
+                    0.684,
+                    0.219
+                  ],
+                  [
+                    0.633,
+                    0.234
+                  ],
+                  [
+                    0.58,
+                    0.257
+                  ],
+                  [
+                    0.554,
+                    0.242
+                  ]
+                ]
+              },
+              "id": "pulmonary",
+              "pass": true,
+              "reason": "Leader terminates on the outlined blue pulmonary branch, separate from the aortic anchor.",
+              "location": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "rejudged": true,
+  "file": "image.png",
+  "id": "heart-section",
+  "mime": "image/png",
+  "width": 1536,
+  "height": 1024,
+  "sha256": "d26f4198c8fcdb109c9689b06698cfce086b4ca851e9f45999e23a874192c472",
+  "lane": "generated",
+  "label": "Generated illustration",
+  "annotations": [
+    {
+      "type": "callout",
+      "entity": {
+        "id": "ra",
+        "label": "Right atrium",
+        "description": "Locate this feature on the image."
+      },
+      "number": 1,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.299,
+            0.335
+          ],
+          [
+            0.349,
+            0.284
+          ],
+          [
+            0.395,
+            0.297
+          ],
+          [
+            0.432,
+            0.363
+          ],
+          [
+            0.435,
+            0.463
+          ],
+          [
+            0.411,
+            0.517
+          ],
+          [
+            0.306,
+            0.556
+          ],
+          [
+            0.275,
+            0.503
+          ],
+          [
+            0.276,
+            0.408
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "rv",
+        "label": "Right ventricle",
+        "description": "Locate this feature on the image."
+      },
+      "number": 2,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.316,
+            0.604
+          ],
+          [
+            0.365,
+            0.593
+          ],
+          [
+            0.425,
+            0.554
+          ],
+          [
+            0.448,
+            0.654
+          ],
+          [
+            0.468,
+            0.849
+          ],
+          [
+            0.424,
+            0.833
+          ],
+          [
+            0.361,
+            0.785
+          ],
+          [
+            0.315,
+            0.702
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "la",
+        "label": "Left atrium",
+        "description": "Locate this feature on the image."
+      },
+      "number": 3,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.569,
+            0.299
+          ],
+          [
+            0.619,
+            0.279
+          ],
+          [
+            0.658,
+            0.294
+          ],
+          [
+            0.68,
+            0.344
+          ],
+          [
+            0.679,
+            0.409
+          ],
+          [
+            0.628,
+            0.418
+          ],
+          [
+            0.545,
+            0.439
+          ],
+          [
+            0.548,
+            0.369
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "lv",
+        "label": "Left ventricle",
+        "description": "Locate this feature on the image."
+      },
+      "number": 4,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.548,
+            0.522
+          ],
+          [
+            0.6,
+            0.535
+          ],
+          [
+            0.658,
+            0.468
+          ],
+          [
+            0.678,
+            0.529
+          ],
+          [
+            0.679,
+            0.652
+          ],
+          [
+            0.642,
+            0.751
+          ],
+          [
+            0.575,
+            0.852
+          ],
+          [
+            0.542,
+            0.844
+          ],
+          [
+            0.513,
+            0.676
+          ],
+          [
+            0.513,
+            0.572
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "septum",
+        "label": "Interventricular septum",
+        "description": "Locate this feature on the image."
+      },
+      "number": 5,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.456,
+            0.548
+          ],
+          [
+            0.478,
+            0.526
+          ],
+          [
+            0.5,
+            0.586
+          ],
+          [
+            0.514,
+            0.718
+          ],
+          [
+            0.535,
+            0.855
+          ],
+          [
+            0.548,
+            0.945
+          ],
+          [
+            0.513,
+            0.919
+          ],
+          [
+            0.479,
+            0.853
+          ],
+          [
+            0.461,
+            0.705
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "aorta",
+        "label": "Aortic arch (mark its large red outer curve near the top center, away from the pulmonary trunk)",
+        "description": "Locate this feature on the image."
+      },
+      "number": 6,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.465,
+            0.142
+          ],
+          [
+            0.495,
+            0.105
+          ],
+          [
+            0.543,
+            0.074
+          ],
+          [
+            0.59,
+            0.092
+          ],
+          [
+            0.622,
+            0.13
+          ],
+          [
+            0.64,
+            0.174
+          ],
+          [
+            0.611,
+            0.183
+          ],
+          [
+            0.58,
+            0.178
+          ],
+          [
+            0.547,
+            0.177
+          ],
+          [
+            0.508,
+            0.201
+          ],
+          [
+            0.495,
+            0.26
+          ],
+          [
+            0.423,
+            0.26
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "pulmonary",
+        "label": "Pulmonary trunk (mark its blue branch well away from the aortic anchor)",
+        "description": "Locate this feature on the image."
+      },
+      "number": 7,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.596,
+            0.197
+          ],
+          [
+            0.651,
+            0.175
+          ],
+          [
+            0.679,
+            0.165
+          ],
+          [
+            0.69,
+            0.188
+          ],
+          [
+            0.684,
+            0.219
+          ],
+          [
+            0.633,
+            0.234
+          ],
+          [
+            0.58,
+            0.257
+          ],
+          [
+            0.554,
+            0.242
+          ]
+        ]
+      }
+    }
+  ],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/png",
+      "lane": "generated",
+      "subject": {
+        "description": "Anatomically faithful front-view textbook cutaway of a human heart, with the anatomical right on the viewer’s left. Show the large thick-walled left ventricle below the left atrium and the right ventricle below the right atrium, both separated by a muscular septum. Show the aortic arch and pulmonary trunk separately above the chambers. Clearly readable interior with no labels or arrows.",
+        "parts": [
+          {
+            "id": "ra",
+            "name": "Right atrium"
+          },
+          {
+            "id": "rv",
+            "name": "Right ventricle"
+          },
+          {
+            "id": "la",
+            "name": "Left atrium"
+          },
+          {
+            "id": "lv",
+            "name": "Left ventricle"
+          },
+          {
+            "id": "septum",
+            "name": "Interventricular septum"
+          },
+          {
+            "id": "aorta",
+            "name": "Aortic arch (mark its large red outer curve near the top center, away from the pulmonary trunk)"
+          },
+          {
+            "id": "pulmonary",
+            "name": "Pulmonary trunk (mark its blue branch well away from the aortic anchor)"
+          }
+        ]
+      },
+      "style": {
+        "name": "Field guide plate",
+        "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+      },
+      "locate": [
+        "ra",
+        "rv",
+        "la",
+        "lv",
+        "septum",
+        "aorta",
+        "pulmonary"
+      ]
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"Shows a frontal human heart cutaway with anatomical right on the viewer’s left, four chambers, a muscular septum, and separate great vessels.\"},\"suitable\":{\"pass\":true,\"reason\":\"Chamber arrangement, ventricular wall thickness, valves, and major vessels are clearly depicted and appropriate for anatomical teaching.\"},\"noText\":{\"pass\":true,\"reason\":\"No writing, numbers, labels, or arrows are visible.\"},\"style\":{\"pass\":true,\"reason\":\"Realistic anatomical detail, restrained natural colors, an isolated silhouette, and an airy off-white background match the scientific plate style.\"},\"parts\":[{\"id\":\"ra\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.299,0.335],[0.349,0.284],[0.395,0.297],[0.432,0.363],[0.435,0.463],[0.411,0.517],[0.306,0.556],[0.275,0.503],[0.276,0.408]]}},{\"id\":\"rv\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.316,0.604],[0.365,0.593],[0.425,0.554],[0.448,0.654],[0.468,0.849],[0.424,0.833],[0.361,0.785],[0.315,0.702]]}},{\"id\":\"la\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.569,0.299],[0.619,0.279],[0.658,0.294],[0.68,0.344],[0.679,0.409],[0.628,0.418],[0.545,0.439],[0.548,0.369]]}},{\"id\":\"lv\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.548,0.522],[0.6,0.535],[0.658,0.468],[0.678,0.529],[0.679,0.652],[0.642,0.751],[0.575,0.852],[0.542,0.844],[0.513,0.676],[0.513,0.572]]}},{\"id\":\"septum\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.456,0.548],[0.478,0.526],[0.5,0.586],[0.514,0.718],[0.535,0.855],[0.548,0.945],[0.513,0.919],[0.479,0.853],[0.461,0.705]]}},{\"id\":\"aorta\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.465,0.142],[0.495,0.105],[0.543,0.074],[0.59,0.092],[0.622,0.13],[0.64,0.174],[0.611,0.183],[0.58,0.178],[0.547,0.177],[0.508,0.201],[0.495,0.26],[0.423,0.26]]}},{\"id\":\"pulmonary\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.596,0.197],[0.651,0.175],[0.679,0.165],[0.69,0.188],[0.684,0.219],[0.633,0.234],[0.58,0.257],[0.554,0.242]]}}]}"
+  },
+  "overlays": [
+    {
+      "marks": [
+        {
+          "type": "callout",
+          "entity": {
+            "id": "ra",
+            "label": "Right atrium",
+            "description": "Locate this feature on the image."
+          },
+          "number": 1,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.299,
+                0.335
+              ],
+              [
+                0.349,
+                0.284
+              ],
+              [
+                0.395,
+                0.297
+              ],
+              [
+                0.432,
+                0.363
+              ],
+              [
+                0.435,
+                0.463
+              ],
+              [
+                0.411,
+                0.517
+              ],
+              [
+                0.306,
+                0.556
+              ],
+              [
+                0.275,
+                0.503
+              ],
+              [
+                0.276,
+                0.408
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "rv",
+            "label": "Right ventricle",
+            "description": "Locate this feature on the image."
+          },
+          "number": 2,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.316,
+                0.604
+              ],
+              [
+                0.365,
+                0.593
+              ],
+              [
+                0.425,
+                0.554
+              ],
+              [
+                0.448,
+                0.654
+              ],
+              [
+                0.468,
+                0.849
+              ],
+              [
+                0.424,
+                0.833
+              ],
+              [
+                0.361,
+                0.785
+              ],
+              [
+                0.315,
+                0.702
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "la",
+            "label": "Left atrium",
+            "description": "Locate this feature on the image."
+          },
+          "number": 3,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.569,
+                0.299
+              ],
+              [
+                0.619,
+                0.279
+              ],
+              [
+                0.658,
+                0.294
+              ],
+              [
+                0.68,
+                0.344
+              ],
+              [
+                0.679,
+                0.409
+              ],
+              [
+                0.628,
+                0.418
+              ],
+              [
+                0.545,
+                0.439
+              ],
+              [
+                0.548,
+                0.369
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "lv",
+            "label": "Left ventricle",
+            "description": "Locate this feature on the image."
+          },
+          "number": 4,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.548,
+                0.522
+              ],
+              [
+                0.6,
+                0.535
+              ],
+              [
+                0.658,
+                0.468
+              ],
+              [
+                0.678,
+                0.529
+              ],
+              [
+                0.679,
+                0.652
+              ],
+              [
+                0.642,
+                0.751
+              ],
+              [
+                0.575,
+                0.852
+              ],
+              [
+                0.542,
+                0.844
+              ],
+              [
+                0.513,
+                0.676
+              ],
+              [
+                0.513,
+                0.572
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "septum",
+            "label": "Interventricular septum",
+            "description": "Locate this feature on the image."
+          },
+          "number": 5,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.456,
+                0.548
+              ],
+              [
+                0.478,
+                0.526
+              ],
+              [
+                0.5,
+                0.586
+              ],
+              [
+                0.514,
+                0.718
+              ],
+              [
+                0.535,
+                0.855
+              ],
+              [
+                0.548,
+                0.945
+              ],
+              [
+                0.513,
+                0.919
+              ],
+              [
+                0.479,
+                0.853
+              ],
+              [
+                0.461,
+                0.705
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "aorta",
+            "label": "Aortic arch (mark its large red outer curve near the top center, away from the pulmonary trunk)",
+            "description": "Locate this feature on the image."
+          },
+          "number": 6,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.465,
+                0.142
+              ],
+              [
+                0.495,
+                0.105
+              ],
+              [
+                0.543,
+                0.074
+              ],
+              [
+                0.59,
+                0.092
+              ],
+              [
+                0.622,
+                0.13
+              ],
+              [
+                0.64,
+                0.174
+              ],
+              [
+                0.611,
+                0.183
+              ],
+              [
+                0.58,
+                0.178
+              ],
+              [
+                0.547,
+                0.177
+              ],
+              [
+                0.508,
+                0.201
+              ],
+              [
+                0.495,
+                0.26
+              ],
+              [
+                0.423,
+                0.26
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "pulmonary",
+            "label": "Pulmonary trunk (mark its blue branch well away from the aortic anchor)",
+            "description": "Locate this feature on the image."
+          },
+          "number": 7,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.596,
+                0.197
+              ],
+              [
+                0.651,
+                0.175
+              ],
+              [
+                0.679,
+                0.165
+              ],
+              [
+                0.69,
+                0.188
+              ],
+              [
+                0.684,
+                0.219
+              ],
+              [
+                0.633,
+                0.234
+              ],
+              [
+                0.58,
+                0.257
+              ],
+              [
+                0.554,
+                0.242
+              ]
+            ]
+          }
+        }
+      ],
+      "correctionAllowed": true,
+      "raw": "[\n  {\"id\":\"ra\",\"pass\":true,\"reason\":\"Leader terminates on the right atrium, and the outline follows its chamber.\",\"location\":null},\n  {\"id\":\"rv\",\"pass\":true,\"reason\":\"Leader terminates in the right ventricle, and the outline encloses its cavity.\",\"location\":null},\n  {\"id\":\"la\",\"pass\":true,\"reason\":\"Leader terminates on the left atrium, and the outline follows its chamber.\",\"location\":null},\n  {\"id\":\"lv\",\"pass\":true,\"reason\":\"Leader terminates in the left ventricle, and the outline encloses its cavity.\",\"location\":null},\n  {\"id\":\"septum\",\"pass\":true,\"reason\":\"Leader and outline identify the muscular wall separating the ventricles.\",\"location\":null},\n  {\"id\":\"aorta\",\"pass\":true,\"reason\":\"Leader terminates on the large red aortic curve, and the outline follows the arch.\",\"location\":null},\n  {\"id\":\"pulmonary\",\"pass\":true,\"reason\":\"Leader terminates on the outlined blue pulmonary branch, separate from the aortic anchor.\",\"location\":null}\n]"
+    }
+  ]
+}

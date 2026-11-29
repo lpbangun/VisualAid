@@ -1,0 +1,1430 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "battery-circuit",
+    "lane": "generated",
+    "subject": {
+      "description": "An isolated simple working educational closed series circuit on a light table, with a plain single battery cell oriented horizontally at left in a holder, a lit miniature incandescent bulb at right in a socket, a visible closed knife switch near the top, and three clear lead wires completing the single loop. Distinguish the bulb glass, socket, conductor and one battery terminal. No human hands. No writing, arrows, plus or minus signs, brands, or markings.",
+      "parts": [
+        {
+          "id": "battery",
+          "name": "Battery case"
+        },
+        {
+          "id": "terminal",
+          "name": "Battery terminal"
+        },
+        {
+          "id": "switch",
+          "name": "Switch blade"
+        },
+        {
+          "id": "bulb",
+          "name": "Bulb glass"
+        },
+        {
+          "id": "socket",
+          "name": "Lamp socket"
+        },
+        {
+          "id": "wire",
+          "name": "Connecting wire"
+        }
+      ]
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Codex built-in image generation",
+    "judge": "Codex vision"
+  },
+  "style": {
+    "name": "Field guide plate",
+    "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+  },
+  "generationNote": "Generated illustration; not evidence.",
+  "runRequests": [
+    {
+      "prompt": "Subject: An isolated simple working educational closed series circuit on a light table, with a plain single battery cell oriented horizontally at left in a holder, a lit miniature incandescent bulb at right in a socket, a visible closed knife switch near the top, and three clear lead wires completing the single loop. Distinguish the bulb glass, socket, conductor and one battery terminal. No human hands. No writing, arrows, plus or minus signs, brands, or markings.\nMake these parts visible: Battery case; Battery terminal; Switch blade; Bulb glass; Lamp socket; Connecting wire.\nHouse style (Field guide plate): Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing.\nReturn a 1536 × 1024 pixel static PNG, aspect ratio 3:2.\nDraw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "aspect": [
+          3,
+          2
+        ]
+      },
+      "styleName": "Field guide plate"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "generated",
+      "sha256": "f5909463397c483e1b30f255d4dfefcc1e220ec9af6d1917c71599d22a7d1f30",
+      "format": "png",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "pass",
+          "reason": "No writing, numbers, labels, brands, or polarity markings are visible."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "Shows a single horizontal battery cell, a lit incandescent bulb, a closed knife switch, and three wires forming one series loop."
+        },
+        "style": {
+          "status": "pass",
+          "reason": "Realistic materials and fine detail, restrained colors, and an airy off-white background match the scientific field guide style."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The circuit is visibly complete, with distinct battery terminal, switch blade, bulb glass, socket, and connecting wires suitable for teaching."
+        },
+        "locations": {
+          "status": "pass",
+          "reason": "6 of 6 requested annotations have usable locations."
+        },
+        "overlay": {
+          "status": "pass",
+          "reason": "6 of 6 requested marks passed visual overlay verification."
+        }
+      },
+      "width": 1536,
+      "height": 1024,
+      "overlayRounds": [
+        {
+          "marks": [
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.114,
+                    0.495
+                  ],
+                  [
+                    0.352,
+                    0.545
+                  ],
+                  [
+                    0.367,
+                    0.581
+                  ],
+                  [
+                    0.361,
+                    0.703
+                  ],
+                  [
+                    0.344,
+                    0.739
+                  ],
+                  [
+                    0.091,
+                    0.688
+                  ],
+                  [
+                    0.074,
+                    0.653
+                  ],
+                  [
+                    0.082,
+                    0.541
+                  ]
+                ]
+              },
+              "id": "battery",
+              "pass": true,
+              "reason": "The outlined region follows the battery's cylindrical case.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.354,
+                    0.615
+                  ],
+                  [
+                    0.366,
+                    0.629
+                  ],
+                  [
+                    0.367,
+                    0.659
+                  ],
+                  [
+                    0.358,
+                    0.692
+                  ],
+                  [
+                    0.343,
+                    0.683
+                  ],
+                  [
+                    0.337,
+                    0.659
+                  ],
+                  [
+                    0.34,
+                    0.631
+                  ]
+                ]
+              },
+              "id": "terminal",
+              "pass": true,
+              "reason": "The outlined region encloses the battery's exposed end terminal.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.41,
+                    0.163
+                  ],
+                  [
+                    0.564,
+                    0.154
+                  ],
+                  [
+                    0.568,
+                    0.199
+                  ],
+                  [
+                    0.411,
+                    0.208
+                  ]
+                ]
+              },
+              "id": "switch",
+              "pass": true,
+              "reason": "The outlined region follows the metal switch blade.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.84,
+                    0.34
+                  ],
+                  [
+                    0.866,
+                    0.315
+                  ],
+                  [
+                    0.893,
+                    0.312
+                  ],
+                  [
+                    0.918,
+                    0.329
+                  ],
+                  [
+                    0.931,
+                    0.361
+                  ],
+                  [
+                    0.93,
+                    0.397
+                  ],
+                  [
+                    0.916,
+                    0.436
+                  ],
+                  [
+                    0.908,
+                    0.479
+                  ],
+                  [
+                    0.85,
+                    0.487
+                  ],
+                  [
+                    0.84,
+                    0.44
+                  ],
+                  [
+                    0.828,
+                    0.402
+                  ],
+                  [
+                    0.829,
+                    0.366
+                  ]
+                ]
+              },
+              "id": "bulb",
+              "pass": false,
+              "reason": "The outline includes the metal bulb base as well as the glass.",
+              "location": {
+                "type": "point",
+                "at": [
+                  0.88,
+                  0.38
+                ]
+              }
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.829,
+                    0.458
+                  ],
+                  [
+                    0.846,
+                    0.445
+                  ],
+                  [
+                    0.913,
+                    0.444
+                  ],
+                  [
+                    0.932,
+                    0.474
+                  ],
+                  [
+                    0.934,
+                    0.501
+                  ],
+                  [
+                    0.967,
+                    0.539
+                  ],
+                  [
+                    0.974,
+                    0.596
+                  ],
+                  [
+                    0.966,
+                    0.65
+                  ],
+                  [
+                    0.94,
+                    0.689
+                  ],
+                  [
+                    0.884,
+                    0.705
+                  ],
+                  [
+                    0.809,
+                    0.673
+                  ],
+                  [
+                    0.779,
+                    0.616
+                  ]
+                ]
+              },
+              "id": "socket",
+              "pass": true,
+              "reason": "The outlined region encloses the lamp socket and its mounting base.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.401,
+                    0.737
+                  ],
+                  [
+                    0.397,
+                    0.752
+                  ],
+                  [
+                    0.484,
+                    0.815
+                  ],
+                  [
+                    0.596,
+                    0.844
+                  ],
+                  [
+                    0.727,
+                    0.837
+                  ],
+                  [
+                    0.858,
+                    0.802
+                  ],
+                  [
+                    0.914,
+                    0.766
+                  ],
+                  [
+                    0.941,
+                    0.715
+                  ],
+                  [
+                    0.945,
+                    0.653
+                  ],
+                  [
+                    0.932,
+                    0.65
+                  ],
+                  [
+                    0.914,
+                    0.728
+                  ],
+                  [
+                    0.78,
+                    0.799
+                  ]
+                ]
+              },
+              "id": "wire",
+              "pass": false,
+              "reason": "The outline cuts across empty space instead of closely following the curved wire.",
+              "location": {
+                "type": "point",
+                "at": [
+                  0.664,
+                  0.824
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "marks": [
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.114,
+                    0.495
+                  ],
+                  [
+                    0.352,
+                    0.545
+                  ],
+                  [
+                    0.367,
+                    0.581
+                  ],
+                  [
+                    0.361,
+                    0.703
+                  ],
+                  [
+                    0.344,
+                    0.739
+                  ],
+                  [
+                    0.091,
+                    0.688
+                  ],
+                  [
+                    0.074,
+                    0.653
+                  ],
+                  [
+                    0.082,
+                    0.541
+                  ]
+                ]
+              },
+              "id": "battery",
+              "pass": true,
+              "reason": "The outline follows the battery cell's outer casing.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.354,
+                    0.615
+                  ],
+                  [
+                    0.366,
+                    0.629
+                  ],
+                  [
+                    0.367,
+                    0.659
+                  ],
+                  [
+                    0.358,
+                    0.692
+                  ],
+                  [
+                    0.343,
+                    0.683
+                  ],
+                  [
+                    0.337,
+                    0.659
+                  ],
+                  [
+                    0.34,
+                    0.631
+                  ]
+                ]
+              },
+              "id": "terminal",
+              "pass": true,
+              "reason": "The outline encloses the battery's right-end terminal.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.41,
+                    0.163
+                  ],
+                  [
+                    0.564,
+                    0.154
+                  ],
+                  [
+                    0.568,
+                    0.199
+                  ],
+                  [
+                    0.411,
+                    0.208
+                  ]
+                ]
+              },
+              "id": "switch",
+              "pass": true,
+              "reason": "The outline follows the metal switch blade.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "point",
+                "at": [
+                  0.88,
+                  0.38
+                ]
+              },
+              "id": "bulb",
+              "pass": true,
+              "reason": "The leader ends within the bulb glass.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.829,
+                    0.458
+                  ],
+                  [
+                    0.846,
+                    0.445
+                  ],
+                  [
+                    0.913,
+                    0.444
+                  ],
+                  [
+                    0.932,
+                    0.474
+                  ],
+                  [
+                    0.934,
+                    0.501
+                  ],
+                  [
+                    0.967,
+                    0.539
+                  ],
+                  [
+                    0.974,
+                    0.596
+                  ],
+                  [
+                    0.966,
+                    0.65
+                  ],
+                  [
+                    0.94,
+                    0.689
+                  ],
+                  [
+                    0.884,
+                    0.705
+                  ],
+                  [
+                    0.809,
+                    0.673
+                  ],
+                  [
+                    0.779,
+                    0.616
+                  ]
+                ]
+              },
+              "id": "socket",
+              "pass": true,
+              "reason": "The outline encloses the lamp socket assembly.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "point",
+                "at": [
+                  0.664,
+                  0.824
+                ]
+              },
+              "id": "wire",
+              "pass": true,
+              "reason": "The leader ends on the lower connecting wire.",
+              "location": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "rejudged": true,
+  "file": "image.png",
+  "id": "battery-circuit",
+  "mime": "image/png",
+  "width": 1536,
+  "height": 1024,
+  "sha256": "f5909463397c483e1b30f255d4dfefcc1e220ec9af6d1917c71599d22a7d1f30",
+  "lane": "generated",
+  "label": "Generated illustration",
+  "annotations": [
+    {
+      "type": "callout",
+      "entity": {
+        "id": "battery",
+        "label": "Battery case",
+        "description": "Locate this feature on the image."
+      },
+      "number": 1,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.114,
+            0.495
+          ],
+          [
+            0.352,
+            0.545
+          ],
+          [
+            0.367,
+            0.581
+          ],
+          [
+            0.361,
+            0.703
+          ],
+          [
+            0.344,
+            0.739
+          ],
+          [
+            0.091,
+            0.688
+          ],
+          [
+            0.074,
+            0.653
+          ],
+          [
+            0.082,
+            0.541
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "terminal",
+        "label": "Battery terminal",
+        "description": "Locate this feature on the image."
+      },
+      "number": 2,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.354,
+            0.615
+          ],
+          [
+            0.366,
+            0.629
+          ],
+          [
+            0.367,
+            0.659
+          ],
+          [
+            0.358,
+            0.692
+          ],
+          [
+            0.343,
+            0.683
+          ],
+          [
+            0.337,
+            0.659
+          ],
+          [
+            0.34,
+            0.631
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "switch",
+        "label": "Switch blade",
+        "description": "Locate this feature on the image."
+      },
+      "number": 3,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.41,
+            0.163
+          ],
+          [
+            0.564,
+            0.154
+          ],
+          [
+            0.568,
+            0.199
+          ],
+          [
+            0.411,
+            0.208
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "bulb",
+        "label": "Bulb glass",
+        "description": "Locate this feature on the image."
+      },
+      "number": 4,
+      "geometry": {
+        "type": "point",
+        "at": [
+          0.88,
+          0.38
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "socket",
+        "label": "Lamp socket",
+        "description": "Locate this feature on the image."
+      },
+      "number": 5,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.829,
+            0.458
+          ],
+          [
+            0.846,
+            0.445
+          ],
+          [
+            0.913,
+            0.444
+          ],
+          [
+            0.932,
+            0.474
+          ],
+          [
+            0.934,
+            0.501
+          ],
+          [
+            0.967,
+            0.539
+          ],
+          [
+            0.974,
+            0.596
+          ],
+          [
+            0.966,
+            0.65
+          ],
+          [
+            0.94,
+            0.689
+          ],
+          [
+            0.884,
+            0.705
+          ],
+          [
+            0.809,
+            0.673
+          ],
+          [
+            0.779,
+            0.616
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "wire",
+        "label": "Connecting wire",
+        "description": "Locate this feature on the image."
+      },
+      "number": 6,
+      "geometry": {
+        "type": "point",
+        "at": [
+          0.664,
+          0.824
+        ]
+      }
+    }
+  ],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/png",
+      "lane": "generated",
+      "subject": {
+        "description": "An isolated simple working educational closed series circuit on a light table, with a plain single battery cell oriented horizontally at left in a holder, a lit miniature incandescent bulb at right in a socket, a visible closed knife switch near the top, and three clear lead wires completing the single loop. Distinguish the bulb glass, socket, conductor and one battery terminal. No human hands. No writing, arrows, plus or minus signs, brands, or markings.",
+        "parts": [
+          {
+            "id": "battery",
+            "name": "Battery case"
+          },
+          {
+            "id": "terminal",
+            "name": "Battery terminal"
+          },
+          {
+            "id": "switch",
+            "name": "Switch blade"
+          },
+          {
+            "id": "bulb",
+            "name": "Bulb glass"
+          },
+          {
+            "id": "socket",
+            "name": "Lamp socket"
+          },
+          {
+            "id": "wire",
+            "name": "Connecting wire"
+          }
+        ]
+      },
+      "style": {
+        "name": "Field guide plate",
+        "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+      },
+      "locate": [
+        "battery",
+        "terminal",
+        "switch",
+        "bulb",
+        "socket",
+        "wire"
+      ]
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"Shows a single horizontal battery cell, a lit incandescent bulb, a closed knife switch, and three wires forming one series loop.\"},\"suitable\":{\"pass\":true,\"reason\":\"The circuit is visibly complete, with distinct battery terminal, switch blade, bulb glass, socket, and connecting wires suitable for teaching.\"},\"noText\":{\"pass\":true,\"reason\":\"No writing, numbers, labels, brands, or polarity markings are visible.\"},\"style\":{\"pass\":true,\"reason\":\"Realistic materials and fine detail, restrained colors, and an airy off-white background match the scientific field guide style.\"},\"parts\":[{\"id\":\"battery\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.114,0.495],[0.352,0.545],[0.367,0.581],[0.361,0.703],[0.344,0.739],[0.091,0.688],[0.074,0.653],[0.082,0.541]]}},{\"id\":\"terminal\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.354,0.615],[0.366,0.629],[0.367,0.659],[0.358,0.692],[0.343,0.683],[0.337,0.659],[0.34,0.631]]}},{\"id\":\"switch\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.41,0.163],[0.564,0.154],[0.568,0.199],[0.411,0.208]]}},{\"id\":\"bulb\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.84,0.34],[0.866,0.315],[0.893,0.312],[0.918,0.329],[0.931,0.361],[0.93,0.397],[0.916,0.436],[0.908,0.479],[0.85,0.487],[0.84,0.44],[0.828,0.402],[0.829,0.366]]}},{\"id\":\"socket\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.829,0.458],[0.846,0.445],[0.913,0.444],[0.932,0.474],[0.934,0.501],[0.967,0.539],[0.974,0.596],[0.966,0.65],[0.94,0.689],[0.884,0.705],[0.809,0.673],[0.779,0.616]]}},{\"id\":\"wire\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.401,0.737],[0.397,0.752],[0.484,0.815],[0.596,0.844],[0.727,0.837],[0.858,0.802],[0.914,0.766],[0.941,0.715],[0.945,0.653],[0.932,0.65],[0.914,0.728],[0.78,0.799]]}}]}"
+  },
+  "overlays": [
+    {
+      "marks": [
+        {
+          "type": "callout",
+          "entity": {
+            "id": "battery",
+            "label": "Battery case",
+            "description": "Locate this feature on the image."
+          },
+          "number": 1,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.114,
+                0.495
+              ],
+              [
+                0.352,
+                0.545
+              ],
+              [
+                0.367,
+                0.581
+              ],
+              [
+                0.361,
+                0.703
+              ],
+              [
+                0.344,
+                0.739
+              ],
+              [
+                0.091,
+                0.688
+              ],
+              [
+                0.074,
+                0.653
+              ],
+              [
+                0.082,
+                0.541
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "terminal",
+            "label": "Battery terminal",
+            "description": "Locate this feature on the image."
+          },
+          "number": 2,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.354,
+                0.615
+              ],
+              [
+                0.366,
+                0.629
+              ],
+              [
+                0.367,
+                0.659
+              ],
+              [
+                0.358,
+                0.692
+              ],
+              [
+                0.343,
+                0.683
+              ],
+              [
+                0.337,
+                0.659
+              ],
+              [
+                0.34,
+                0.631
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "switch",
+            "label": "Switch blade",
+            "description": "Locate this feature on the image."
+          },
+          "number": 3,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.41,
+                0.163
+              ],
+              [
+                0.564,
+                0.154
+              ],
+              [
+                0.568,
+                0.199
+              ],
+              [
+                0.411,
+                0.208
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "bulb",
+            "label": "Bulb glass",
+            "description": "Locate this feature on the image."
+          },
+          "number": 4,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.84,
+                0.34
+              ],
+              [
+                0.866,
+                0.315
+              ],
+              [
+                0.893,
+                0.312
+              ],
+              [
+                0.918,
+                0.329
+              ],
+              [
+                0.931,
+                0.361
+              ],
+              [
+                0.93,
+                0.397
+              ],
+              [
+                0.916,
+                0.436
+              ],
+              [
+                0.908,
+                0.479
+              ],
+              [
+                0.85,
+                0.487
+              ],
+              [
+                0.84,
+                0.44
+              ],
+              [
+                0.828,
+                0.402
+              ],
+              [
+                0.829,
+                0.366
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "socket",
+            "label": "Lamp socket",
+            "description": "Locate this feature on the image."
+          },
+          "number": 5,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.829,
+                0.458
+              ],
+              [
+                0.846,
+                0.445
+              ],
+              [
+                0.913,
+                0.444
+              ],
+              [
+                0.932,
+                0.474
+              ],
+              [
+                0.934,
+                0.501
+              ],
+              [
+                0.967,
+                0.539
+              ],
+              [
+                0.974,
+                0.596
+              ],
+              [
+                0.966,
+                0.65
+              ],
+              [
+                0.94,
+                0.689
+              ],
+              [
+                0.884,
+                0.705
+              ],
+              [
+                0.809,
+                0.673
+              ],
+              [
+                0.779,
+                0.616
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "wire",
+            "label": "Connecting wire",
+            "description": "Locate this feature on the image."
+          },
+          "number": 6,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.401,
+                0.737
+              ],
+              [
+                0.397,
+                0.752
+              ],
+              [
+                0.484,
+                0.815
+              ],
+              [
+                0.596,
+                0.844
+              ],
+              [
+                0.727,
+                0.837
+              ],
+              [
+                0.858,
+                0.802
+              ],
+              [
+                0.914,
+                0.766
+              ],
+              [
+                0.941,
+                0.715
+              ],
+              [
+                0.945,
+                0.653
+              ],
+              [
+                0.932,
+                0.65
+              ],
+              [
+                0.914,
+                0.728
+              ],
+              [
+                0.78,
+                0.799
+              ]
+            ]
+          }
+        }
+      ],
+      "correctionAllowed": true,
+      "raw": "[\n  {\"id\":\"battery\",\"pass\":true,\"reason\":\"The outlined region follows the battery's cylindrical case.\",\"location\":null},\n  {\"id\":\"terminal\",\"pass\":true,\"reason\":\"The outlined region encloses the battery's exposed end terminal.\",\"location\":null},\n  {\"id\":\"switch\",\"pass\":true,\"reason\":\"The outlined region follows the metal switch blade.\",\"location\":null},\n  {\"id\":\"bulb\",\"pass\":false,\"reason\":\"The outline includes the metal bulb base as well as the glass.\",\"location\":{\"type\":\"point\",\"at\":[0.88,0.38]}},\n  {\"id\":\"socket\",\"pass\":true,\"reason\":\"The outlined region encloses the lamp socket and its mounting base.\",\"location\":null},\n  {\"id\":\"wire\",\"pass\":false,\"reason\":\"The outline cuts across empty space instead of closely following the curved wire.\",\"location\":{\"type\":\"point\",\"at\":[0.664,0.824]}}\n]"
+    },
+    {
+      "marks": [
+        {
+          "type": "callout",
+          "entity": {
+            "id": "battery",
+            "label": "Battery case",
+            "description": "Locate this feature on the image."
+          },
+          "number": 1,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.114,
+                0.495
+              ],
+              [
+                0.352,
+                0.545
+              ],
+              [
+                0.367,
+                0.581
+              ],
+              [
+                0.361,
+                0.703
+              ],
+              [
+                0.344,
+                0.739
+              ],
+              [
+                0.091,
+                0.688
+              ],
+              [
+                0.074,
+                0.653
+              ],
+              [
+                0.082,
+                0.541
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "terminal",
+            "label": "Battery terminal",
+            "description": "Locate this feature on the image."
+          },
+          "number": 2,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.354,
+                0.615
+              ],
+              [
+                0.366,
+                0.629
+              ],
+              [
+                0.367,
+                0.659
+              ],
+              [
+                0.358,
+                0.692
+              ],
+              [
+                0.343,
+                0.683
+              ],
+              [
+                0.337,
+                0.659
+              ],
+              [
+                0.34,
+                0.631
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "switch",
+            "label": "Switch blade",
+            "description": "Locate this feature on the image."
+          },
+          "number": 3,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.41,
+                0.163
+              ],
+              [
+                0.564,
+                0.154
+              ],
+              [
+                0.568,
+                0.199
+              ],
+              [
+                0.411,
+                0.208
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "bulb",
+            "label": "Bulb glass",
+            "description": "Locate this feature on the image."
+          },
+          "number": 4,
+          "geometry": {
+            "type": "point",
+            "at": [
+              0.88,
+              0.38
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "socket",
+            "label": "Lamp socket",
+            "description": "Locate this feature on the image."
+          },
+          "number": 5,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.829,
+                0.458
+              ],
+              [
+                0.846,
+                0.445
+              ],
+              [
+                0.913,
+                0.444
+              ],
+              [
+                0.932,
+                0.474
+              ],
+              [
+                0.934,
+                0.501
+              ],
+              [
+                0.967,
+                0.539
+              ],
+              [
+                0.974,
+                0.596
+              ],
+              [
+                0.966,
+                0.65
+              ],
+              [
+                0.94,
+                0.689
+              ],
+              [
+                0.884,
+                0.705
+              ],
+              [
+                0.809,
+                0.673
+              ],
+              [
+                0.779,
+                0.616
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "wire",
+            "label": "Connecting wire",
+            "description": "Locate this feature on the image."
+          },
+          "number": 6,
+          "geometry": {
+            "type": "point",
+            "at": [
+              0.664,
+              0.824
+            ]
+          }
+        }
+      ],
+      "correctionAllowed": false,
+      "raw": "[{\"id\":\"battery\",\"pass\":true,\"reason\":\"The outline follows the battery cell's outer casing.\",\"location\":null},{\"id\":\"terminal\",\"pass\":true,\"reason\":\"The outline encloses the battery's right-end terminal.\",\"location\":null},{\"id\":\"switch\",\"pass\":true,\"reason\":\"The outline follows the metal switch blade.\",\"location\":null},{\"id\":\"bulb\",\"pass\":true,\"reason\":\"The leader ends within the bulb glass.\",\"location\":null},{\"id\":\"socket\",\"pass\":true,\"reason\":\"The outline encloses the lamp socket assembly.\",\"location\":null},{\"id\":\"wire\",\"pass\":true,\"reason\":\"The leader ends on the lower connecting wire.\",\"location\":null}]"
+    }
+  ]
+}

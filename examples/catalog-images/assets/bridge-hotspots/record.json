@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "bridge-hotspots",
+    "lane": "sourced",
+    "query": "File:Tower Bridge London Feb 2006.jpg",
+    "subject": {
+      "description": "A real photograph of Tower Bridge in London. Identify its high walkway spanning the towers and the central roadway beneath it.",
+      "parts": [
+        {
+          "id": "walkway",
+          "name": "High walkway"
+        },
+        {
+          "id": "roadway",
+          "name": "Central roadway"
+        }
+      ]
+    },
+    "mark": "hotspot"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Tower Bridge London Feb 2006.jpg"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "496ec7e1871be270374abbf0b679fdf0ed9fe60aa54fda73599cfb51f8bca855",
+      "format": "jpeg",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded a complete JPEG raster."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "The image is a real photograph of Tower Bridge in London."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "Both the high walkway connecting the towers and the central roadway beneath it are clearly visible and suitable for identification."
+        },
+        "locations": {
+          "status": "pass",
+          "reason": "2 of 2 requested annotations have usable locations."
+        },
+        "overlay": {
+          "status": "pass",
+          "reason": "2 of 2 requested marks passed visual overlay verification."
+        }
+      },
+      "width": 1920,
+      "height": 961,
+      "overlayRounds": [
+        {
+          "marks": [
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.358,
+                    0.39
+                  ],
+                  [
+                    0.651,
+                    0.307
+                  ],
+                  [
+                    0.652,
+                    0.405
+                  ],
+                  [
+                    0.406,
+                    0.456
+                  ],
+                  [
+                    0.358,
+                    0.429
+                  ]
+                ]
+              },
+              "id": "walkway",
+              "pass": true,
+              "reason": "The leader and outlined region identify the high walkway spanning the two towers.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.38,
+                    0.735
+                  ],
+                  [
+                    0.614,
+                    0.728
+                  ],
+                  [
+                    0.614,
+                    0.79
+                  ],
+                  [
+                    0.528,
+                    0.76
+                  ],
+                  [
+                    0.486,
+                    0.763
+                  ],
+                  [
+                    0.38,
+                    0.805
+                  ]
+                ]
+              },
+              "id": "roadway",
+              "pass": true,
+              "reason": "The leader and outlined region identify the central roadway span beneath the high walkway.",
+              "location": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "rejudged": true,
+  "file": "image.jpg",
+  "id": "bridge-hotspots",
+  "mime": "image/jpeg",
+  "width": 1920,
+  "height": 961,
+  "sha256": "496ec7e1871be270374abbf0b679fdf0ed9fe60aa54fda73599cfb51f8bca855",
+  "lane": "sourced",
+  "label": "Found for this passage",
+  "attribution": {
+    "title": "Tower Bridge London Feb 2006.jpg",
+    "creator": "Diliff",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_London_Feb_2006.jpg",
+    "bytesUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Tower_Bridge_London_Feb_2006.jpg/1920px-Tower_Bridge_London_Feb_2006.jpg",
+    "licence": "CC-BY-SA-3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "licenceEvidence": "Wikimedia Commons file record reports CC BY-SA 3.0.",
+    "checkedOn": "2026-11-29",
+    "licenceLabel": "CC BY-SA 3.0"
+  },
+  "annotations": [
+    {
+      "type": "hotspot",
+      "entity": {
+        "id": "walkway",
+        "label": "High walkway",
+        "description": "Locate this feature on the image."
+      },
+      "number": 1,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.358,
+            0.39
+          ],
+          [
+            0.651,
+            0.307
+          ],
+          [
+            0.652,
+            0.405
+          ],
+          [
+            0.406,
+            0.456
+          ],
+          [
+            0.358,
+            0.429
+          ]
+        ]
+      }
+    },
+    {
+      "type": "hotspot",
+      "entity": {
+        "id": "roadway",
+        "label": "Central roadway",
+        "description": "Locate this feature on the image."
+      },
+      "number": 2,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.38,
+            0.735
+          ],
+          [
+            0.614,
+            0.728
+          ],
+          [
+            0.614,
+            0.79
+          ],
+          [
+            0.528,
+            0.76
+          ],
+          [
+            0.486,
+            0.763
+          ],
+          [
+            0.38,
+            0.805
+          ]
+        ]
+      }
+    }
+  ],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/jpeg",
+      "lane": "sourced",
+      "subject": {
+        "description": "A real photograph of Tower Bridge in London. Identify its high walkway spanning the towers and the central roadway beneath it.",
+        "parts": [
+          {
+            "id": "walkway",
+            "name": "High walkway"
+          },
+          {
+            "id": "roadway",
+            "name": "Central roadway"
+          }
+        ]
+      },
+      "style": null,
+      "locate": [
+        "walkway",
+        "roadway"
+      ]
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The image is a real photograph of Tower Bridge in London.\"},\"suitable\":{\"pass\":true,\"reason\":\"Both the high walkway connecting the towers and the central roadway beneath it are clearly visible and suitable for identification.\"},\"parts\":[{\"id\":\"walkway\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.358,0.39],[0.651,0.307],[0.652,0.405],[0.406,0.456],[0.358,0.429]]}},{\"id\":\"roadway\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.38,0.735],[0.614,0.728],[0.614,0.79],[0.528,0.76],[0.486,0.763],[0.38,0.805]]}}]}"
+  },
+  "overlays": [
+    {
+      "marks": [
+        {
+          "type": "hotspot",
+          "entity": {
+            "id": "walkway",
+            "label": "High walkway",
+            "description": "Locate this feature on the image."
+          },
+          "number": 1,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.358,
+                0.39
+              ],
+              [
+                0.651,
+                0.307
+              ],
+              [
+                0.652,
+                0.405
+              ],
+              [
+                0.406,
+                0.456
+              ],
+              [
+                0.358,
+                0.429
+              ]
+            ]
+          }
+        },
+        {
+          "type": "hotspot",
+          "entity": {
+            "id": "roadway",
+            "label": "Central roadway",
+            "description": "Locate this feature on the image."
+          },
+          "number": 2,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.38,
+                0.735
+              ],
+              [
+                0.614,
+                0.728
+              ],
+              [
+                0.614,
+                0.79
+              ],
+              [
+                0.528,
+                0.76
+              ],
+              [
+                0.486,
+                0.763
+              ],
+              [
+                0.38,
+                0.805
+              ]
+            ]
+          }
+        }
+      ],
+      "correctionAllowed": true,
+      "raw": "[{\"id\":\"walkway\",\"pass\":true,\"reason\":\"The leader and outlined region identify the high walkway spanning the two towers.\",\"location\":null},{\"id\":\"roadway\",\"pass\":true,\"reason\":\"The leader and outlined region identify the central roadway span beneath the high walkway.\",\"location\":null}]"
+    }
+  ]
+}

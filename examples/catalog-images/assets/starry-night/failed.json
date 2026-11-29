@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "starry-night",
+    "lane": "sourced",
+    "query": "File:Van Gogh - Starry Night - Google Art Project.jpg",
+    "subject": {
+      "description": "A faithful historical scan of Vincent van Gogh’s painting The Starry Night, with its cypress silhouette, village, and swirling sky.",
+      "parts": []
+    },
+    "mark": "callout"
+  },
+  "status": "fallback",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Van Gogh - Starry Night - Google Art Project.jpg"
+    }
+  ],
+  "verdicts": [],
+  "errors": [
+    {
+      "stage": "search",
+      "reason": "Provider failed or was unavailable."
+    }
+  ],
+  "reason": "Image search failed."
+}

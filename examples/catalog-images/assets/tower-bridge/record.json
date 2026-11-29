@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "tower-bridge",
+    "lane": "sourced",
+    "query": "File:Tower Bridge London Feb 2006.jpg",
+    "subject": {
+      "description": "A real photograph of the illuminated Tower Bridge in London seen from across the Thames with both towers and the roadway.",
+      "parts": [
+        {
+          "id": "north",
+          "name": "Left tower roof just below the highest finial (point)"
+        },
+        {
+          "id": "south",
+          "name": "Right tower roof just below the highest finial (point)"
+        },
+        {
+          "id": "deck",
+          "name": "Central roadway deck near its underside (point)"
+        }
+      ]
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Tower Bridge London Feb 2006.jpg"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "496ec7e1871be270374abbf0b679fdf0ed9fe60aa54fda73599cfb51f8bca855",
+      "format": "jpeg",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded a complete JPEG raster."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "The image appears to be a real photograph of illuminated Tower Bridge across the Thames, showing both towers and the roadway."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The bridge is clearly recognizable, and both tower roofs and the central roadway are visible for learners to identify."
+        },
+        "locations": {
+          "status": "pass",
+          "reason": "3 of 3 requested annotations have usable locations."
+        },
+        "overlay": {
+          "status": "pass",
+          "reason": "3 of 3 requested marks passed visual overlay verification."
+        }
+      },
+      "width": 1920,
+      "height": 961,
+      "overlayRounds": [
+        {
+          "marks": [
+            {
+              "geometry": {
+                "type": "point",
+                "at": [
+                  0.374,
+                  0.246
+                ]
+              },
+              "id": "north",
+              "pass": true,
+              "reason": "Leader ends on the left tower roof just below its highest finial.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "point",
+                "at": [
+                  0.715,
+                  0.127
+                ]
+              },
+              "id": "south",
+              "pass": true,
+              "reason": "Leader ends on the right tower roof just below its highest finial.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "point",
+                "at": [
+                  0.5,
+                  0.758
+                ]
+              },
+              "id": "deck",
+              "pass": true,
+              "reason": "Leader ends on the central roadway deck near its underside.",
+              "location": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "rejudged": true,
+  "file": "image.jpg",
+  "id": "tower-bridge",
+  "mime": "image/jpeg",
+  "width": 1920,
+  "height": 961,
+  "sha256": "496ec7e1871be270374abbf0b679fdf0ed9fe60aa54fda73599cfb51f8bca855",
+  "lane": "sourced",
+  "label": "Found for this passage",
+  "attribution": {
+    "title": "Tower Bridge London Feb 2006.jpg",
+    "creator": "Diliff",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_London_Feb_2006.jpg",
+    "bytesUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Tower_Bridge_London_Feb_2006.jpg/1920px-Tower_Bridge_London_Feb_2006.jpg",
+    "licence": "CC-BY-SA-3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "licenceEvidence": "Wikimedia Commons file record reports CC BY-SA 3.0.",
+    "checkedOn": "2026-11-29",
+    "licenceLabel": "CC BY-SA 3.0"
+  },
+  "annotations": [
+    {
+      "type": "callout",
+      "entity": {
+        "id": "north",
+        "label": "Left tower roof just below the highest finial (point)",
+        "description": "Locate this feature on the image."
+      },
+      "number": 1,
+      "geometry": {
+        "type": "point",
+        "at": [
+          0.374,
+          0.246
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "south",
+        "label": "Right tower roof just below the highest finial (point)",
+        "description": "Locate this feature on the image."
+      },
+      "number": 2,
+      "geometry": {
+        "type": "point",
+        "at": [
+          0.715,
+          0.127
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "deck",
+        "label": "Central roadway deck near its underside (point)",
+        "description": "Locate this feature on the image."
+      },
+      "number": 3,
+      "geometry": {
+        "type": "point",
+        "at": [
+          0.5,
+          0.758
+        ]
+      }
+    }
+  ],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/jpeg",
+      "lane": "sourced",
+      "subject": {
+        "description": "A real photograph of the illuminated Tower Bridge in London seen from across the Thames with both towers and the roadway.",
+        "parts": [
+          {
+            "id": "north",
+            "name": "Left tower roof just below the highest finial (point)"
+          },
+          {
+            "id": "south",
+            "name": "Right tower roof just below the highest finial (point)"
+          },
+          {
+            "id": "deck",
+            "name": "Central roadway deck near its underside (point)"
+          }
+        ]
+      },
+      "style": null,
+      "locate": [
+        "north",
+        "south",
+        "deck"
+      ]
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The image appears to be a real photograph of illuminated Tower Bridge across the Thames, showing both towers and the roadway.\"},\"suitable\":{\"pass\":true,\"reason\":\"The bridge is clearly recognizable, and both tower roofs and the central roadway are visible for learners to identify.\"},\"parts\":[{\"id\":\"north\",\"visible\":true,\"location\":{\"type\":\"point\",\"at\":[0.374,0.246]}},{\"id\":\"south\",\"visible\":true,\"location\":{\"type\":\"point\",\"at\":[0.715,0.127]}},{\"id\":\"deck\",\"visible\":true,\"location\":{\"type\":\"point\",\"at\":[0.5,0.758]}}]}"
+  },
+  "overlays": [
+    {
+      "marks": [
+        {
+          "type": "callout",
+          "entity": {
+            "id": "north",
+            "label": "Left tower roof just below the highest finial (point)",
+            "description": "Locate this feature on the image."
+          },
+          "number": 1,
+          "geometry": {
+            "type": "point",
+            "at": [
+              0.374,
+              0.246
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "south",
+            "label": "Right tower roof just below the highest finial (point)",
+            "description": "Locate this feature on the image."
+          },
+          "number": 2,
+          "geometry": {
+            "type": "point",
+            "at": [
+              0.715,
+              0.127
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "deck",
+            "label": "Central roadway deck near its underside (point)",
+            "description": "Locate this feature on the image."
+          },
+          "number": 3,
+          "geometry": {
+            "type": "point",
+            "at": [
+              0.5,
+              0.758
+            ]
+          }
+        }
+      ],
+      "correctionAllowed": true,
+      "raw": "[{\"id\":\"north\",\"pass\":true,\"reason\":\"Leader ends on the left tower roof just below its highest finial.\",\"location\":null},{\"id\":\"south\",\"pass\":true,\"reason\":\"Leader ends on the right tower roof just below its highest finial.\",\"location\":null},{\"id\":\"deck\",\"pass\":true,\"reason\":\"Leader ends on the central roadway deck near its underside.\",\"location\":null}]"
+    }
+  ]
+}

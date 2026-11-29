@@ -1,0 +1,1274 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "volcano-section",
+    "lane": "generated",
+    "subject": {
+      "description": "Museum textbook cutaway of one generic stratovolcano. Show the small summit crater, a tall central conduit, the broad magma reservoir deep below, horizontal surrounding bedrock, alternating rock strata in the slopes, one recognizable lava flow down a side, and an ash plume above the summit. Illustrative geology rather than eruption guidance.",
+      "parts": [
+        {
+          "id": "crater",
+          "name": "Summit crater"
+        },
+        {
+          "id": "conduit",
+          "name": "Central conduit"
+        },
+        {
+          "id": "reservoir",
+          "name": "Magma reservoir"
+        },
+        {
+          "id": "bedrock",
+          "name": "Bedrock"
+        },
+        {
+          "id": "layers",
+          "name": "Volcanic layers"
+        },
+        {
+          "id": "flow",
+          "name": "Lava flow"
+        },
+        {
+          "id": "plume",
+          "name": "Ash plume (first edge on the upper cloud well above the crater)"
+        }
+      ]
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Codex built-in image generation",
+    "judge": "Codex vision"
+  },
+  "style": {
+    "name": "Field guide plate",
+    "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+  },
+  "generationNote": "Generated illustration; not evidence.",
+  "runRequests": [
+    {
+      "prompt": "Subject: Museum textbook cutaway of one generic stratovolcano. Show the small summit crater, a tall central conduit, the broad magma reservoir deep below, horizontal surrounding bedrock, alternating rock strata in the slopes, one recognizable lava flow down a side, and an ash plume above the summit. Illustrative geology rather than eruption guidance.\nMake these parts visible: Summit crater; Central conduit; Magma reservoir; Bedrock; Volcanic layers; Lava flow; Ash plume (first edge on the upper cloud well above the crater).\nHouse style (Field guide plate): Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing.\nReturn a 1536 × 1024 pixel static PNG, aspect ratio 3:2.\nDraw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "aspect": [
+          3,
+          2
+        ]
+      },
+      "styleName": "Field guide plate"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "generated",
+      "sha256": "5d7454221f2849b0bb7f8e97fcc8b68d68c7fd91093f72489664ac92fe7cbd8b",
+      "format": "png",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "pass",
+          "reason": "No writing, numbers, or labels are visible."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "Shows a single stratovolcano cutaway with all seven requested geological features clearly visible."
+        },
+        "style": {
+          "status": "pass",
+          "reason": "Realistic geological textures, a clear isolated silhouette, natural colors, and an airy off-white background match the field guide plate style."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The simplified cutaway clearly distinguishes the crater, conduit, magma reservoir, bedrock, volcanic layers, lava flow, and ash plume for learners."
+        },
+        "locations": {
+          "status": "pass",
+          "reason": "7 of 7 requested annotations have usable locations."
+        },
+        "overlay": {
+          "status": "pass",
+          "reason": "7 of 7 requested marks passed visual overlay verification."
+        }
+      },
+      "width": 1536,
+      "height": 1024,
+      "overlayRounds": [
+        {
+          "marks": [
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.445,
+                    0.262
+                  ],
+                  [
+                    0.479,
+                    0.271
+                  ],
+                  [
+                    0.518,
+                    0.267
+                  ],
+                  [
+                    0.541,
+                    0.274
+                  ],
+                  [
+                    0.521,
+                    0.295
+                  ],
+                  [
+                    0.489,
+                    0.303
+                  ],
+                  [
+                    0.461,
+                    0.291
+                  ]
+                ]
+              },
+              "id": "crater",
+              "pass": true,
+              "reason": "Leader ends on the summit crater rim, and the outline encloses the crater.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.489,
+                    0.311
+                  ],
+                  [
+                    0.506,
+                    0.311
+                  ],
+                  [
+                    0.507,
+                    0.691
+                  ],
+                  [
+                    0.519,
+                    0.754
+                  ],
+                  [
+                    0.531,
+                    0.783
+                  ],
+                  [
+                    0.465,
+                    0.783
+                  ],
+                  [
+                    0.478,
+                    0.736
+                  ],
+                  [
+                    0.483,
+                    0.655
+                  ]
+                ]
+              },
+              "id": "conduit",
+              "pass": true,
+              "reason": "Leader ends at the central conduit, and the outline follows the vertical magma passage.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.402,
+                    0.783
+                  ],
+                  [
+                    0.458,
+                    0.764
+                  ],
+                  [
+                    0.527,
+                    0.765
+                  ],
+                  [
+                    0.605,
+                    0.79
+                  ],
+                  [
+                    0.675,
+                    0.821
+                  ],
+                  [
+                    0.707,
+                    0.861
+                  ],
+                  [
+                    0.739,
+                    0.944
+                  ],
+                  [
+                    0.221,
+                    0.947
+                  ],
+                  [
+                    0.233,
+                    0.897
+                  ],
+                  [
+                    0.276,
+                    0.845
+                  ],
+                  [
+                    0.331,
+                    0.814
+                  ]
+                ]
+              },
+              "id": "reservoir",
+              "pass": true,
+              "reason": "Leader ends on the reservoir boundary, and the outline encloses the broad underground magma chamber.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.06,
+                    0.717
+                  ],
+                  [
+                    0.468,
+                    0.717
+                  ],
+                  [
+                    0.46,
+                    0.754
+                  ],
+                  [
+                    0.396,
+                    0.778
+                  ],
+                  [
+                    0.323,
+                    0.809
+                  ],
+                  [
+                    0.267,
+                    0.844
+                  ],
+                  [
+                    0.227,
+                    0.896
+                  ],
+                  [
+                    0.218,
+                    0.957
+                  ],
+                  [
+                    0.06,
+                    0.955
+                  ]
+                ]
+              },
+              "id": "bedrock",
+              "pass": true,
+              "reason": "Leader ends on the horizontal surrounding bedrock, which the outline encloses.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.471,
+                    0.322
+                  ],
+                  [
+                    0.476,
+                    0.7
+                  ],
+                  [
+                    0.065,
+                    0.7
+                  ],
+                  [
+                    0.173,
+                    0.66
+                  ],
+                  [
+                    0.264,
+                    0.584
+                  ],
+                  [
+                    0.351,
+                    0.487
+                  ],
+                  [
+                    0.42,
+                    0.389
+                  ]
+                ]
+              },
+              "id": "layers",
+              "pass": true,
+              "reason": "Leader ends on the exposed volcanic strata, and the outline encloses layered slope rock.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.559,
+                    0.293
+                  ],
+                  [
+                    0.613,
+                    0.325
+                  ],
+                  [
+                    0.658,
+                    0.368
+                  ],
+                  [
+                    0.681,
+                    0.425
+                  ],
+                  [
+                    0.721,
+                    0.459
+                  ],
+                  [
+                    0.771,
+                    0.486
+                  ],
+                  [
+                    0.822,
+                    0.537
+                  ],
+                  [
+                    0.889,
+                    0.583
+                  ],
+                  [
+                    0.867,
+                    0.59
+                  ],
+                  [
+                    0.796,
+                    0.566
+                  ],
+                  [
+                    0.745,
+                    0.535
+                  ],
+                  [
+                    0.651,
+                    0.456
+                  ]
+                ]
+              },
+              "id": "flow",
+              "pass": true,
+              "reason": "Leader ends at the upper lava flow, and the outline follows the molten stream downhill.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.491,
+                    0.021
+                  ],
+                  [
+                    0.589,
+                    0.006
+                  ],
+                  [
+                    0.68,
+                    0.015
+                  ],
+                  [
+                    0.711,
+                    0.06
+                  ],
+                  [
+                    0.763,
+                    0.056
+                  ],
+                  [
+                    0.837,
+                    0.117
+                  ],
+                  [
+                    0.817,
+                    0.174
+                  ],
+                  [
+                    0.673,
+                    0.249
+                  ],
+                  [
+                    0.575,
+                    0.196
+                  ],
+                  [
+                    0.514,
+                    0.235
+                  ],
+                  [
+                    0.471,
+                    0.266
+                  ],
+                  [
+                    0.428,
+                    0.095
+                  ]
+                ]
+              },
+              "id": "plume",
+              "pass": true,
+              "reason": "Leader ends on the upper cloud edge well above the crater, and the outline encloses the ash plume.",
+              "location": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "rejudged": true,
+  "file": "image.png",
+  "id": "volcano-section",
+  "mime": "image/png",
+  "width": 1536,
+  "height": 1024,
+  "sha256": "5d7454221f2849b0bb7f8e97fcc8b68d68c7fd91093f72489664ac92fe7cbd8b",
+  "lane": "generated",
+  "label": "Generated illustration",
+  "annotations": [
+    {
+      "type": "callout",
+      "entity": {
+        "id": "crater",
+        "label": "Summit crater",
+        "description": "Locate this feature on the image."
+      },
+      "number": 1,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.445,
+            0.262
+          ],
+          [
+            0.479,
+            0.271
+          ],
+          [
+            0.518,
+            0.267
+          ],
+          [
+            0.541,
+            0.274
+          ],
+          [
+            0.521,
+            0.295
+          ],
+          [
+            0.489,
+            0.303
+          ],
+          [
+            0.461,
+            0.291
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "conduit",
+        "label": "Central conduit",
+        "description": "Locate this feature on the image."
+      },
+      "number": 2,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.489,
+            0.311
+          ],
+          [
+            0.506,
+            0.311
+          ],
+          [
+            0.507,
+            0.691
+          ],
+          [
+            0.519,
+            0.754
+          ],
+          [
+            0.531,
+            0.783
+          ],
+          [
+            0.465,
+            0.783
+          ],
+          [
+            0.478,
+            0.736
+          ],
+          [
+            0.483,
+            0.655
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "reservoir",
+        "label": "Magma reservoir",
+        "description": "Locate this feature on the image."
+      },
+      "number": 3,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.402,
+            0.783
+          ],
+          [
+            0.458,
+            0.764
+          ],
+          [
+            0.527,
+            0.765
+          ],
+          [
+            0.605,
+            0.79
+          ],
+          [
+            0.675,
+            0.821
+          ],
+          [
+            0.707,
+            0.861
+          ],
+          [
+            0.739,
+            0.944
+          ],
+          [
+            0.221,
+            0.947
+          ],
+          [
+            0.233,
+            0.897
+          ],
+          [
+            0.276,
+            0.845
+          ],
+          [
+            0.331,
+            0.814
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "bedrock",
+        "label": "Bedrock",
+        "description": "Locate this feature on the image."
+      },
+      "number": 4,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.06,
+            0.717
+          ],
+          [
+            0.468,
+            0.717
+          ],
+          [
+            0.46,
+            0.754
+          ],
+          [
+            0.396,
+            0.778
+          ],
+          [
+            0.323,
+            0.809
+          ],
+          [
+            0.267,
+            0.844
+          ],
+          [
+            0.227,
+            0.896
+          ],
+          [
+            0.218,
+            0.957
+          ],
+          [
+            0.06,
+            0.955
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "layers",
+        "label": "Volcanic layers",
+        "description": "Locate this feature on the image."
+      },
+      "number": 5,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.471,
+            0.322
+          ],
+          [
+            0.476,
+            0.7
+          ],
+          [
+            0.065,
+            0.7
+          ],
+          [
+            0.173,
+            0.66
+          ],
+          [
+            0.264,
+            0.584
+          ],
+          [
+            0.351,
+            0.487
+          ],
+          [
+            0.42,
+            0.389
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "flow",
+        "label": "Lava flow",
+        "description": "Locate this feature on the image."
+      },
+      "number": 6,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.559,
+            0.293
+          ],
+          [
+            0.613,
+            0.325
+          ],
+          [
+            0.658,
+            0.368
+          ],
+          [
+            0.681,
+            0.425
+          ],
+          [
+            0.721,
+            0.459
+          ],
+          [
+            0.771,
+            0.486
+          ],
+          [
+            0.822,
+            0.537
+          ],
+          [
+            0.889,
+            0.583
+          ],
+          [
+            0.867,
+            0.59
+          ],
+          [
+            0.796,
+            0.566
+          ],
+          [
+            0.745,
+            0.535
+          ],
+          [
+            0.651,
+            0.456
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "plume",
+        "label": "Ash plume (first edge on the upper cloud well above the crater)",
+        "description": "Locate this feature on the image."
+      },
+      "number": 7,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.491,
+            0.021
+          ],
+          [
+            0.589,
+            0.006
+          ],
+          [
+            0.68,
+            0.015
+          ],
+          [
+            0.711,
+            0.06
+          ],
+          [
+            0.763,
+            0.056
+          ],
+          [
+            0.837,
+            0.117
+          ],
+          [
+            0.817,
+            0.174
+          ],
+          [
+            0.673,
+            0.249
+          ],
+          [
+            0.575,
+            0.196
+          ],
+          [
+            0.514,
+            0.235
+          ],
+          [
+            0.471,
+            0.266
+          ],
+          [
+            0.428,
+            0.095
+          ]
+        ]
+      }
+    }
+  ],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/png",
+      "lane": "generated",
+      "subject": {
+        "description": "Museum textbook cutaway of one generic stratovolcano. Show the small summit crater, a tall central conduit, the broad magma reservoir deep below, horizontal surrounding bedrock, alternating rock strata in the slopes, one recognizable lava flow down a side, and an ash plume above the summit. Illustrative geology rather than eruption guidance.",
+        "parts": [
+          {
+            "id": "crater",
+            "name": "Summit crater"
+          },
+          {
+            "id": "conduit",
+            "name": "Central conduit"
+          },
+          {
+            "id": "reservoir",
+            "name": "Magma reservoir"
+          },
+          {
+            "id": "bedrock",
+            "name": "Bedrock"
+          },
+          {
+            "id": "layers",
+            "name": "Volcanic layers"
+          },
+          {
+            "id": "flow",
+            "name": "Lava flow"
+          },
+          {
+            "id": "plume",
+            "name": "Ash plume (first edge on the upper cloud well above the crater)"
+          }
+        ]
+      },
+      "style": {
+        "name": "Field guide plate",
+        "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+      },
+      "locate": [
+        "crater",
+        "conduit",
+        "reservoir",
+        "bedrock",
+        "layers",
+        "flow",
+        "plume"
+      ]
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"Shows a single stratovolcano cutaway with all seven requested geological features clearly visible.\"},\"suitable\":{\"pass\":true,\"reason\":\"The simplified cutaway clearly distinguishes the crater, conduit, magma reservoir, bedrock, volcanic layers, lava flow, and ash plume for learners.\"},\"noText\":{\"pass\":true,\"reason\":\"No writing, numbers, or labels are visible.\"},\"style\":{\"pass\":true,\"reason\":\"Realistic geological textures, a clear isolated silhouette, natural colors, and an airy off-white background match the field guide plate style.\"},\"parts\":[{\"id\":\"crater\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.445,0.262],[0.479,0.271],[0.518,0.267],[0.541,0.274],[0.521,0.295],[0.489,0.303],[0.461,0.291]]}},{\"id\":\"conduit\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.489,0.311],[0.506,0.311],[0.507,0.691],[0.519,0.754],[0.531,0.783],[0.465,0.783],[0.478,0.736],[0.483,0.655]]}},{\"id\":\"reservoir\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.402,0.783],[0.458,0.764],[0.527,0.765],[0.605,0.79],[0.675,0.821],[0.707,0.861],[0.739,0.944],[0.221,0.947],[0.233,0.897],[0.276,0.845],[0.331,0.814]]}},{\"id\":\"bedrock\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.06,0.717],[0.468,0.717],[0.46,0.754],[0.396,0.778],[0.323,0.809],[0.267,0.844],[0.227,0.896],[0.218,0.957],[0.06,0.955]]}},{\"id\":\"layers\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.471,0.322],[0.476,0.7],[0.065,0.7],[0.173,0.66],[0.264,0.584],[0.351,0.487],[0.42,0.389]]}},{\"id\":\"flow\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.559,0.293],[0.613,0.325],[0.658,0.368],[0.681,0.425],[0.721,0.459],[0.771,0.486],[0.822,0.537],[0.889,0.583],[0.867,0.59],[0.796,0.566],[0.745,0.535],[0.651,0.456]]}},{\"id\":\"plume\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.491,0.021],[0.589,0.006],[0.68,0.015],[0.711,0.06],[0.763,0.056],[0.837,0.117],[0.817,0.174],[0.673,0.249],[0.575,0.196],[0.514,0.235],[0.471,0.266],[0.428,0.095]]}}]}"
+  },
+  "overlays": [
+    {
+      "marks": [
+        {
+          "type": "callout",
+          "entity": {
+            "id": "crater",
+            "label": "Summit crater",
+            "description": "Locate this feature on the image."
+          },
+          "number": 1,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.445,
+                0.262
+              ],
+              [
+                0.479,
+                0.271
+              ],
+              [
+                0.518,
+                0.267
+              ],
+              [
+                0.541,
+                0.274
+              ],
+              [
+                0.521,
+                0.295
+              ],
+              [
+                0.489,
+                0.303
+              ],
+              [
+                0.461,
+                0.291
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "conduit",
+            "label": "Central conduit",
+            "description": "Locate this feature on the image."
+          },
+          "number": 2,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.489,
+                0.311
+              ],
+              [
+                0.506,
+                0.311
+              ],
+              [
+                0.507,
+                0.691
+              ],
+              [
+                0.519,
+                0.754
+              ],
+              [
+                0.531,
+                0.783
+              ],
+              [
+                0.465,
+                0.783
+              ],
+              [
+                0.478,
+                0.736
+              ],
+              [
+                0.483,
+                0.655
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "reservoir",
+            "label": "Magma reservoir",
+            "description": "Locate this feature on the image."
+          },
+          "number": 3,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.402,
+                0.783
+              ],
+              [
+                0.458,
+                0.764
+              ],
+              [
+                0.527,
+                0.765
+              ],
+              [
+                0.605,
+                0.79
+              ],
+              [
+                0.675,
+                0.821
+              ],
+              [
+                0.707,
+                0.861
+              ],
+              [
+                0.739,
+                0.944
+              ],
+              [
+                0.221,
+                0.947
+              ],
+              [
+                0.233,
+                0.897
+              ],
+              [
+                0.276,
+                0.845
+              ],
+              [
+                0.331,
+                0.814
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "bedrock",
+            "label": "Bedrock",
+            "description": "Locate this feature on the image."
+          },
+          "number": 4,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.06,
+                0.717
+              ],
+              [
+                0.468,
+                0.717
+              ],
+              [
+                0.46,
+                0.754
+              ],
+              [
+                0.396,
+                0.778
+              ],
+              [
+                0.323,
+                0.809
+              ],
+              [
+                0.267,
+                0.844
+              ],
+              [
+                0.227,
+                0.896
+              ],
+              [
+                0.218,
+                0.957
+              ],
+              [
+                0.06,
+                0.955
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "layers",
+            "label": "Volcanic layers",
+            "description": "Locate this feature on the image."
+          },
+          "number": 5,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.471,
+                0.322
+              ],
+              [
+                0.476,
+                0.7
+              ],
+              [
+                0.065,
+                0.7
+              ],
+              [
+                0.173,
+                0.66
+              ],
+              [
+                0.264,
+                0.584
+              ],
+              [
+                0.351,
+                0.487
+              ],
+              [
+                0.42,
+                0.389
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "flow",
+            "label": "Lava flow",
+            "description": "Locate this feature on the image."
+          },
+          "number": 6,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.559,
+                0.293
+              ],
+              [
+                0.613,
+                0.325
+              ],
+              [
+                0.658,
+                0.368
+              ],
+              [
+                0.681,
+                0.425
+              ],
+              [
+                0.721,
+                0.459
+              ],
+              [
+                0.771,
+                0.486
+              ],
+              [
+                0.822,
+                0.537
+              ],
+              [
+                0.889,
+                0.583
+              ],
+              [
+                0.867,
+                0.59
+              ],
+              [
+                0.796,
+                0.566
+              ],
+              [
+                0.745,
+                0.535
+              ],
+              [
+                0.651,
+                0.456
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "plume",
+            "label": "Ash plume (first edge on the upper cloud well above the crater)",
+            "description": "Locate this feature on the image."
+          },
+          "number": 7,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.491,
+                0.021
+              ],
+              [
+                0.589,
+                0.006
+              ],
+              [
+                0.68,
+                0.015
+              ],
+              [
+                0.711,
+                0.06
+              ],
+              [
+                0.763,
+                0.056
+              ],
+              [
+                0.837,
+                0.117
+              ],
+              [
+                0.817,
+                0.174
+              ],
+              [
+                0.673,
+                0.249
+              ],
+              [
+                0.575,
+                0.196
+              ],
+              [
+                0.514,
+                0.235
+              ],
+              [
+                0.471,
+                0.266
+              ],
+              [
+                0.428,
+                0.095
+              ]
+            ]
+          }
+        }
+      ],
+      "correctionAllowed": true,
+      "raw": "[{\"id\":\"crater\",\"pass\":true,\"reason\":\"Leader ends on the summit crater rim, and the outline encloses the crater.\",\"location\":null},{\"id\":\"conduit\",\"pass\":true,\"reason\":\"Leader ends at the central conduit, and the outline follows the vertical magma passage.\",\"location\":null},{\"id\":\"reservoir\",\"pass\":true,\"reason\":\"Leader ends on the reservoir boundary, and the outline encloses the broad underground magma chamber.\",\"location\":null},{\"id\":\"bedrock\",\"pass\":true,\"reason\":\"Leader ends on the horizontal surrounding bedrock, which the outline encloses.\",\"location\":null},{\"id\":\"layers\",\"pass\":true,\"reason\":\"Leader ends on the exposed volcanic strata, and the outline encloses layered slope rock.\",\"location\":null},{\"id\":\"flow\",\"pass\":true,\"reason\":\"Leader ends at the upper lava flow, and the outline follows the molten stream downhill.\",\"location\":null},{\"id\":\"plume\",\"pass\":true,\"reason\":\"Leader ends on the upper cloud edge well above the crater, and the outline encloses the ash plume.\",\"location\":null}]"
+    }
+  ]
+}

@@ -21,8 +21,9 @@ import { copyJSON, requireThat } from '../../library/schema.mjs';
 /** @typedef {SourcedJudgeVerdict & {noText:JudgeCheck, style:JudgeCheck}} GeneratedJudgeVerdict */
 /** @typedef {(request:EvaluateRequest)=>Promise<string>} EvaluateAdapter Returns JSON text encoding exactly the verdict for that lane. */
 
-export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+export const MAX_IMAGE_BYTES = 16 * 1024 * 1024;
 export const MAX_DIMENSION = 4096;
+export const LANDSCAPE_SIZE = Object.freeze({ width: 1536, height: 1024, aspect: Object.freeze([3, 2]) });
 export const MAX_ANNOTATIONS = 12;
 const MAX_PARTS = 64;
 export const GENERATED_SIZE = Object.freeze({ width: 1024, height: 1024, aspect: Object.freeze([1, 1]) });
@@ -32,7 +33,28 @@ const fraction = n => Number.isFinite(n) && n >= 0 && n <= 1;
 export const isPoint = p => Array.isArray(p) && p.length === 2 && fraction(p[0]) && fraction(p[1]);
 export const isBox = b => exact(b, ['type', 'x', 'y', 'width', 'height']) && b.type === 'box' &&
   [b.x, b.y, b.width, b.height].every(fraction) && b.width > 0 && b.height > 0 && b.x + b.width <= 1 && b.y + b.height <= 1;
-export const isLocation = p => (exact(p, ['type', 'at']) && p.type === 'point' && isPoint(p.at)) || isBox(p);
+const turn = (a,b,c) => (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]);
+const within = (n,a,b) => n >= Math.min(a,b) && n <= Math.max(a,b);
+const on = (a,b,p) => turn(a,b,p) === 0 && within(p[0],a[0],b[0]) && within(p[1],a[1],b[1]);
+function simplePolygon(p) {
+  if (!exact(p,['type','points']) || p.type !== 'polygon' || !Array.isArray(p.points) || p.points.length < 3 ||
+      p.points.length > 32 || !p.points.every(isPoint) || new Set(p.points.map(x=>x.join(','))).size !== p.points.length) return false;
+  const n = p.points.length, at = i => p.points[i%n];
+  let area = 0;
+  for (let i=0;i<n;i++) {
+    const a=at(i), b=at(i+1);
+    if (turn(a,b,at(i+2))===0) return false;
+    area += a[0]*b[1]-a[1]*b[0];
+    for (let j=i+2;j<n;j++) {
+      if (!i && j===n-1) continue;
+      const c=at(j),d=at(j+1);
+      if (on(a,b,c)||on(a,b,d)||on(c,d,a)||on(c,d,b)||(turn(a,b,c)*turn(a,b,d)<0 && turn(c,d,a)*turn(c,d,b)<0)) return false;
+    }
+  }
+  return Math.abs(area)>1e-10;
+}
+export { simplePolygon as isPolygon };
+export const isLocation = p => (exact(p, ['type', 'at']) && p.type === 'point' && isPoint(p.at)) || isBox(p) || simplePolygon(p);
 export const isImageSize = s => exact(s, ['width', 'height', 'aspect']) &&
   [s.width, s.height].every(n => integer(n, 1, MAX_DIMENSION)) && Array.isArray(s.aspect) && s.aspect.length === 2 &&
   [s.aspect[0], s.aspect[1]].every(n => integer(n, 1, MAX_DIMENSION)) && s.width * s.aspect[1] === s.height * s.aspect[0];
@@ -64,7 +86,7 @@ export const validateSearchRequest = x => validated(x, a => exact(a, ['query']) 
 export const validateGenerateRequest = x => validated(x, a => exact(a, ['prompt', 'size', 'styleName']) &&
   // The library's builder inserts newlines; the constituent data fields do not allow them.
   typeof a.prompt === 'string' && a.prompt.length <= 4096 && a.prompt.split('\n').every(line => plainText(line, 4000)) &&
-  plainText(a.styleName, 80) && isImageSize(a.size) && a.size.width === GENERATED_SIZE.width && a.size.height === GENERATED_SIZE.height,
+  plainText(a.styleName, 80) && isImageSize(a.size) && [GENERATED_SIZE, LANDSCAPE_SIZE].some(s => s.width === a.size.width && s.height === a.size.height),
 'image.generate request');
 
 // Do not walk binary data as JSON. Inspect the envelope as own data properties only,
@@ -142,7 +164,7 @@ const RETRY = Object.freeze({
 });
 
 /** Only host-cleared input and library-owned retry messages cross into the prompt. */
-export function buildGenerationRequest(brief, houseStyle, failedChecks = []) {
+export function buildGenerationRequest(brief, houseStyle, failedChecks = [], size = GENERATED_SIZE) {
   const subject = validateSubjectBrief(brief), style = validateHouseStyle(houseStyle);
   const checks = copyJSON(failedChecks);
   requireThat(Array.isArray(checks) && checks.length <= Object.keys(RETRY).length &&
@@ -154,8 +176,8 @@ export function buildGenerationRequest(brief, houseStyle, failedChecks = []) {
     ...(parts ? [`Make these parts visible: ${parts}.`] : []),
     `House style (${style.name}): ${style.description}`,
     ...[...new Set(checks)].map(k => `Revision: ${RETRY[k]}`),
-    `Return a ${GENERATED_SIZE.width} × ${GENERATED_SIZE.height} pixel static PNG, aspect ratio 1:1.`,
+    `Return a ${size.width} × ${size.height} pixel static PNG, aspect ratio ${size.aspect.join(':')}.`,
     'Draw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.',
   ];
-  return validateGenerateRequest({ prompt:lines.join('\n'), size:GENERATED_SIZE, styleName:style.name });
+  return validateGenerateRequest({ prompt:lines.join('\n'), size, styleName:style.name });
 }

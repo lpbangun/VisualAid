@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "meter-open",
+    "lane": "sourced",
+    "query": "File:Drehstromzaehler offen.jpg",
+    "subject": {
+      "description": "An electromechanical electricity meter photographed with its front cover removed, exposing the counter and rotating disc.",
+      "parts": []
+    },
+    "mark": "callout"
+  },
+  "status": "fallback",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Drehstromzaehler offen.jpg"
+    }
+  ],
+  "verdicts": [],
+  "errors": [],
+  "reason": "Image search found no candidate."
+}

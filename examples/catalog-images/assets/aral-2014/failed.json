@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "aral-2014",
+    "lane": "sourced",
+    "query": "File:Shrinking Aral Sea (15225687200).jpg",
+    "subject": {
+      "description": "NASA Terra MODIS satellite photograph of the Aral Sea in 2014, with the eastern basin dry, one panel of NASA’s repeat comparison.",
+      "parts": []
+    },
+    "mark": "callout",
+    "crop": [
+      2000,
+      0,
+      2000,
+      2000
+    ]
+  },
+  "status": "fallback",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Shrinking Aral Sea (15225687200).jpg"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "8bb0272ae5462f7fb2d1d5011cfd56f7210ea2b874c7cbcb2a49299570f83cff",
+      "format": "png",
+      "pass": false,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "fail",
+          "reason": "The eastern basin contains a large expanse of green water, whereas it was dry in NASA’s 2014 comparison panel. This appears to be an earlier satellite image."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "fail",
+          "reason": "The image would mislead learners about the Aral Sea in 2014 because it shows extensive water in the eastern basin rather than the exposed dry lakebed."
+        },
+        "locations": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        }
+      },
+      "width": 2000,
+      "height": 2000
+    }
+  ],
+  "errors": [],
+  "reason": "Sourced photo failed evaluation."
+}

@@ -2,7 +2,7 @@ import { identifier, items, list, object, paragraph, requireAt } from '../../con
 import { escape } from '../../drawing.mjs';
 import { hueById, tokens } from '../../tokens.mjs';
 import { compileGrid as compileCellGrid, schema as cellGridSchema } from '../../kinds/structure/cell-grid.mjs';
-import { compileApprovedAnnotations, numberedTextKey, renderAnnotationKey, renderAnnotationOverlay } from '../../images/annotations.mjs';
+import { compileApprovedAnnotations, numberedTextKey, renderMarginAnnotations } from '../../images/annotations.mjs';
 
 const int = (minimum, maximum) => ({ type: 'integer', minimum, maximum });
 const fraction = { type: 'number', minimum: 0, maximum: 1 };
@@ -13,7 +13,7 @@ const intent = types => ({ type: 'string', enum: types });
 export const sourceFields = { asset: identifier, description: identifier };
 export const photoSchema = object(sourceFields);
 export const annotationSchema = hotspot => object({ ...sourceFields, basis,
-  annotations: list(object({ type: intent(hotspot ? ['hotspot'] : ['pin', 'region', 'callout']), entity: identifier, geometry }), 1, 12) });
+  annotations: list(object({ type: intent(hotspot ? ['hotspot'] : ['pin', 'region', 'callout']), entity: identifier, geometry }, ['type','entity']), 1, 12) });
 
 export const imageFramesSchema = (min, max, linked = false) => object({
   frames: list(object({ asset: identifier, entity: identifier }), min, max),
@@ -23,26 +23,28 @@ export const gridSchema = object({ ...sourceFields, basis, rows: int(1, 8), colu
   cells: list(object({ row: int(1, 8), column: int(1, 8), entity: identifier }), 1, 32),
   patchMap: object({ matrix: identifier, dataset: cellGridSchema.properties.dataset, columns: cellGridSchema.properties.columns, states: cellGridSchema.properties.states }, ['states']) }, [...Object.keys(sourceFields), 'basis', 'rows', 'columns']);
 
-export const picture = (ref, lane = 'source') => ref && ({ id: ref.id, width: ref.basis.width, height: ref.basis.height, lane,
-  ...(lane === 'generated' ? {} : { credit: { creator: ref.provenance.creator, licence: ref.provenance.displayRights.label, source: ref.provenance.sourceUrl } }),
+export const picture = (ref, lane = ref?.kind === 'illustration' ? 'generated' : 'source') => ref && ({ id: ref.id, width: ref.basis.width, height: ref.basis.height, lane,
+  ...(lane === 'generated' ? {} : { credit: { creator: ref.provenance.creator, licence: ref.provenance.displayRights.label, source: ref.provenance.sourceUrl,
+    ...(ref.provenance.evaluation && {title:ref.provenance.identity, licenceUrl:ref.provenance.displayRights.evidenceUrl}) } }),
 });
 const label = { source: 'Source photo', sourced: 'Found for this passage', generated: 'Generated illustration' };
 const policy = media => media.lane === 'generated' ? 'Generated illustration · not evidence' : label[media.lane];
 export function creditText(media) {
   if (!media) return null;
   const { credit } = media;
-  return credit ? `${policy(media)}. Creator: ${credit.creator}. Licence: ${credit.licence}. Source: ${credit.source}` : `${policy(media)}.`;
+  return credit ? `${policy(media)}. ${credit.title ? `${credit.title}. ` : ''}Creator: ${credit.creator}. Licence: ${credit.licence}${credit.licenceUrl ? ` (${credit.licenceUrl})` : ''}. Source: ${credit.source}` : `${policy(media)}.`;
 }
 export function creditLine(media) {
   const { credit } = media;
   // Credit is host provenance, not a writer URL. It remains readable offline.
   return `<div class="va-img-credit"><span class="va-img-lane">${policy(media)}</span>${credit ?
-    `<span><bdi>${escape(credit.creator)}</bdi> · <bdi>${escape(credit.licence)}</bdi> · <a href="${escape(credit.source)}">Source</a></span>` : ''}</div>`;
+    `<span><bdi>${escape(credit.creator)}</bdi> · ${credit.licenceUrl ? `<a href="${escape(credit.licenceUrl)}">${escape(credit.licence)}</a>` : `<bdi>${escape(credit.licence)}</bdi>`} · <a href="${escape(credit.source)}"${credit.title ? ` aria-label="Source: ${escape(credit.title)}"` : ''}>Source</a></span>` : ''}</div>`;
 }
 export const rasterImage = (media, raster) => `<img src="${escape(raster(media.id))}" width="${media.width}" height="${media.height}" alt="" decoding="async">`;
-export const canvas = (media, raster, ink = '') => `<div class="va-img-canvas" dir="ltr">${rasterImage(media, raster)}${ink}</div>`;
+const displayWidth = media => media.width >= 1200 ? Math.floor(media.width / 2) : media.width;
+export const canvas = (media, raster, ink = '') => `<div class="va-img-canvas" dir="ltr" style="--va-img-limit:${displayWidth(media)}px">${rasterImage(media, raster)}${ink}</div>`;
 const finish = (spec, alt, diagnostics = []) => ({ spec, alt, diagnostics });
-const alignment = 'The images are aligned in the same frame. The divider reveals the images, not an intermediate state.';
+const alignment = 'The divider reveals portions of the two views. It does not show an intermediate state.';
 export const entityLine = ({ label, description }) => `${label} — ${description}`;
 const keyLine = ({ number, label, description, position, type }) => `${number}. ${label} (${type}) — ${description} ${position}`;
 const geometryEvidence = annotations => annotations?.length ? [items(numberedTextKey(annotations).map(keyLine), false)] : [];
@@ -63,16 +65,26 @@ export function imagePresentation(kind, spec) {
     ...(credits.length ? [items(credits)] : [])];
 }
 
-export function compilePhoto(fields, ctx, annotated = false) {
+export function compilePhoto(fields, ctx, annotated = false, allowIllustration = annotated) {
   const description = ctx.claim(fields.description, '/fields/description');
-  const media = picture(ctx.asset(fields.asset, '/fields/asset', { kind: 'photo', ...(annotated && { adapt: true, basis: fields.basis }) }));
+  const ref = ctx.asset(fields.asset, '/fields/asset', { ...(!allowIllustration && {kind:'photo'}), ...(annotated && { adapt: true, basis: fields.basis }) });
+  const evaluated = ref?.kind === 'illustration' ? ref.provenance.evaluation : null;
+  requireAt(ref?.kind !== 'illustration' || evaluated?.lane === 'generated', '/fields/asset', 'Use an evaluated generated illustration for this photo-based form.');
+  const media = picture(ref);
   if (!annotated) return finish({ media, description }, [paragraph(description)]);
   const seen = new Set(), byId = new Map();
   const approved = fields.annotations.map(({ type, entity, geometry: g }, i) => {
     const path = `/fields/annotations/${i}`;
     requireAt(!seen.has(entity), `${path}/entity`, 'Use one annotation per entity.');
     seen.add(entity); byId.set(entity, ctx.entity(entity, `${path}/entity`));
-    requireAt(Object.keys(g).length === 1, `${path}/geometry`, 'Choose exactly one point, box or polygon.');
+    if (evaluated || !g && !ref) {
+      requireAt(!g, `${path}/geometry`, 'Illustration locations come from the evaluation, not the proposal.');
+      if (!evaluated) return null;
+      const located = evaluated.marks.find(m=>m.entity===entity);
+      requireAt(located && (located.type === type || (type === 'callout' && located.type === 'hotspot') || (type === 'hotspot' && located.type === 'callout' && located.geometry && located.geometry.type !== 'point')), `${path}/entity`, 'Choose a part verified for this annotation type.');
+      return located.geometry && {type, entity, geometry:located.geometry};
+    }
+    requireAt(g && Object.keys(g).length === 1, `${path}/geometry`, 'Choose exactly one point, box or polygon.');
     const geometry = g.at ? { type: 'point', at: g.at } : g.polygon ? { type: 'polygon', points: g.polygon } :
       { type: 'box', x: g.box[0], y: g.box[1], width: g.box[2], height: g.box[3] };
     const mark = { type, entity, geometry };
@@ -81,7 +93,7 @@ export function compilePhoto(fields, ctx, annotated = false) {
     }
     return mark;
   });
-  const annotations = compileApprovedAnnotations(approved, id => byId.get(id));
+  const annotations = compileApprovedAnnotations(approved.filter(Boolean), id => byId.get(id));
   return finish({ media, description, annotations }, [paragraph(description), items([...byId.values()].map(entityLine), false)]);
 }
 
@@ -91,21 +103,28 @@ const overlayTokens = new Map([
 ]);
 export function renderPhoto({ media, description, annotations }, { raster }, interactive = false) {
   const ratio = media.height / media.width;
-  // Two evaluator-coordinate overlays keep number sizes readable without making
-  // wide-view marks obscure the subject. The container picks the visible one.
-  const overlay = annotations?.length ? [['compact', 260], ['wide', 410]].map(([size, w]) => {
-    const width = Math.min(w, 8192 / ratio);
-    return renderAnnotationOverlay(annotations, width, ratio * width)
-      .replace('<svg ', `<svg class="va-img-overlay-${size}" `)
-      .replace(/"(#[a-f\d]{6})"/gi, (raw, hex) => overlayTokens.has(hex) ? `"var(${overlayTokens.get(hex)})"` : raw);
+  const widths = [280, 345, 420, 500, 585, 690, 815, 975, 1100];
+  const key = annotations?.length ? numberedTextKey(annotations).map(k => `<li data-va-part="${k.entity}" data-va-note>` +
+    (interactive ? `<details data-hotspot-note="${k.number}"><summary>${escape(k.label)}</summary><p>${escape(k.description)}</p></details>` :
+      `<strong tabindex="0">${escape(k.label)}</strong><p>${escape(k.description)}</p>`) + '</li>').join('') : '';
+  const art = rasterImage(media, raster);
+  const overlays = annotations?.length ? widths.map((width, size) => {
+    const cap = displayWidth(media) * width / (widths[size+1] ?? 1280);
+    // Repeat the same specimen with fewer labels per panel on phones rather
+    // than reducing the view of the part to a tiny central patch.
+    const groups = width < 365 && annotations.length >= 6 ? Array.from({length:Math.ceil(annotations.length/4)},(_,i)=>annotations.slice(i*4,(i+1)*4)) : [annotations];
+    const panels = groups.map((group,index) => {
+      const {svg, raster:r, fullHeight, missing} = renderMarginAnnotations(group, width, ratio * width,
+        {outlines:annotations.length >= 6, heightLimit:ratio>1.06 && width>420 ? 520 : Infinity, widthLimit:cap});
+      const percent = n => `${100*n/width}%`;
+      const ink = svg.replace(/"(#[a-f\d]{6})"/gi, (raw, hex) => overlayTokens.has(hex) ? `"var(${overlayTokens.get(hex)})"` : raw);
+      return `${groups.length > 1 ? `<p class="va-img-panel-label">Parts · view ${index+1} of ${groups.length}</p>` : ''}<div class="va-img-annotated" style="--va-img-offset:${percent(r.y)};--va-img-x:${percent(r.x)};--va-img-width:${percent(r.w)};--va-img-depth:${percent(fullHeight)}">${art}${ink}</div>${missing}`;
+    }).join('');
+    return `<div class="va-img-overlay-${size}">${panels}</div>`;
   }).join('') : '';
-  // All indexing and positional descriptions are generated by the image lane.
-  // Remove the name on static markup: reuse of the same asset must not group
-  // details across independent figures. The mounted handler scopes exclusivity.
-  const key = interactive ? renderAnnotationKey(annotations, 'image-marks').replaceAll(' name="image-marks"', '') : annotations?.length ?
-    `<ol class="va-img-numbered" role="list">${numberedTextKey(annotations).map(k => `<li value="${k.number}"><strong><span aria-hidden="true">${k.number}</span><bdi>${escape(k.label)}</bdi></strong><p>${escape(k.description)}</p></li>`).join('')}</ol>` : '';
-  return `<div class="va-img-plate"${ratio >= .9 ? ' style="max-inline-size:410px"' : ''}>${canvas(media, raster, overlay)}${creditLine(media)}` +
-    `<p class="va-img-description">${escape(description)}</p>${key ? `<div class="va-img-key" data-va-img-key>${key}</div>` : ''}</div>`;
+  const figure = overlays ? `<div class="va-img-annotation-stage" dir="ltr">${overlays}${interactive ? '<div class="va-img-part-detail" data-va-detail hidden></div>' : ''}</div>` : canvas(media, raster);
+  return `<div class="va-img-plate" style="--va-img-limit:${overlays ? 1300 : Math.min(displayWidth(media), ratio > 1.06 ? 460 : Infinity)}px">${figure}${creditLine(media)}` +
+    `<p class="va-img-description">${escape(description)}</p>${key ? `<div class="va-img-key" data-va-img-key><ul role="list">${key}</ul></div>` : ''}</div>`;
 }
 
 export function compileFrames({ frames, comparison, links }, ctx, aligned = false) {
@@ -115,7 +134,9 @@ export function compileFrames({ frames, comparison, links }, ctx, aligned = fals
     requireAt(!used.has(entity) && !assetIds.has(asset), path, 'Use a distinct image and entity for each frame.');
     const frame = ctx.entity(entity, `${path}/entity`);
     used.add(entity); assetIds.add(asset);
-    return { ...frame, media: picture(ctx.asset(asset, `${path}/asset`, { kind: 'photo' })) };
+    const ref = ctx.asset(asset, `${path}/asset`, links ? {} : {kind:'photo'});
+    requireAt(ref?.kind !== 'illustration' || ref.provenance.evaluation?.lane === 'generated', `${path}/asset`, 'Use a verified generated illustration in the sequence.');
+    return { ...frame, media: picture(ref) };
   }) };
   if (aligned && spec.frames.every(frame => frame.media)) {
     const [a, b] = spec.frames.map(frame => frame.media);
@@ -143,7 +164,7 @@ export function renderFrames(spec, { raster }, mode) {
   if (mode === 'compare') {
     const [before, after] = spec.frames;
     interactive = `<div data-img-compare hidden><div class="va-img-split-labels"><bdi>${escape(before.label)}</bdi><bdi>${escape(after.label)}</bdi></div>
-      <div class="va-img-split" dir="ltr">${rasterImage(after.media, raster)}<div class="va-img-reveal">${rasterImage(before.media, raster)}</div><div class="va-img-divider" aria-hidden="true"></div></div>
+      <div class="va-img-split" dir="ltr" style="--va-img-limit:${Math.min(displayWidth(before.media),displayWidth(after.media))}px">${rasterImage(after.media, raster)}<div class="va-img-reveal">${rasterImage(before.media, raster)}</div><div class="va-img-divider" aria-hidden="true"></div></div>
       <label class="va-img-slider"><span>Image divider</span><input type="range" min="0" max="100" value="50" step="1" dir="ltr"><output aria-hidden="true">50%</output></label>
       <div class="va-img-split-credits">${spec.frames.map(f => `<div>${creditLine(f.media)}<p>${escape(f.description)}</p></div>`).join('')}</div></div>`;
   }
@@ -153,7 +174,7 @@ export function renderFrames(spec, { raster }, mode) {
 export function compileGrid(fields, ctx) {
   const { rows, columns, cells = [] } = fields;
   const { spec: { media, description }, alt } = compilePhoto(fields, { ...ctx,
-    asset: (id, path, opts) => ctx.asset(id, path, { ...opts, adapt: true, basis: fields.basis }) });
+    asset: (id, path, opts) => ctx.asset(id, path, { ...opts, adapt: true, basis: fields.basis }) }, false, true);
   requireAt(rows * columns >= 2, '/fields/columns', 'Split the image into at least two tiles.');
   const seen = new Set();
   const key = cells.map(({ row, column, entity }, i) => {

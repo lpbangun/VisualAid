@@ -1,0 +1,921 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "meter-anatomy",
+    "lane": "sourced",
+    "query": "File:Drehstromzähler Siemens.JPG",
+    "subject": {
+      "description": "A real Siemens electromechanical electricity meter. Identify and tightly locate six separate visible details, using polygons for irregular features. The rotating disc is the narrow toothed strip in the slot, not the whole housing. For the rating plate, outline only the printed technical rating block below the disc slot (not the full metal face, and not the separate serial-number sticker).",
+      "parts": [
+        {
+          "id": "register",
+          "name": "Register window"
+        },
+        {
+          "id": "disc",
+          "name": "Rotating disc edge"
+        },
+        {
+          "id": "plate",
+          "name": "Rating plate"
+        },
+        {
+          "id": "unit",
+          "name": "kWh unit symbol"
+        },
+        {
+          "id": "arrow",
+          "name": "Rotation arrow"
+        },
+        {
+          "id": "brand",
+          "name": "Siemens maker mark"
+        },
+        {
+          "id": "glass",
+          "name": "Inspection window edge"
+        }
+      ]
+    },
+    "mark": "hotspot"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Drehstromzähler Siemens.JPG"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "49c60beb9790694bfeaa92ac30ca437c66dd0cf34caf9b83165a4aefa1ee7f71",
+      "format": "jpeg",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded a complete JPEG raster."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "The image is a real photograph of a Siemens electromechanical electricity meter."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The meter and all seven named details are visible and sufficiently clear for learners to identify."
+        },
+        "locations": {
+          "status": "pass",
+          "reason": "7 of 7 requested annotations have usable locations."
+        },
+        "overlay": {
+          "status": "pass",
+          "reason": "7 of 7 requested marks passed visual overlay verification."
+        }
+      },
+      "width": 1920,
+      "height": 2211,
+      "overlayRounds": [
+        {
+          "marks": [
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.392,
+                    0.205
+                  ],
+                  [
+                    0.768,
+                    0.185
+                  ],
+                  [
+                    0.769,
+                    0.26
+                  ],
+                  [
+                    0.392,
+                    0.268
+                  ]
+                ]
+              },
+              "id": "register",
+              "pass": true,
+              "reason": "The outline tightly encloses the register digit window.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.265,
+                    0.436
+                  ],
+                  [
+                    0.406,
+                    0.442
+                  ],
+                  [
+                    0.506,
+                    0.44
+                  ],
+                  [
+                    0.632,
+                    0.431
+                  ],
+                  [
+                    0.632,
+                    0.441
+                  ],
+                  [
+                    0.507,
+                    0.449
+                  ],
+                  [
+                    0.406,
+                    0.452
+                  ],
+                  [
+                    0.265,
+                    0.445
+                  ]
+                ]
+              },
+              "id": "disc",
+              "pass": true,
+              "reason": "The outline follows the narrow rotating disc edge within the slot.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.217,
+                    0.481
+                  ],
+                  [
+                    0.427,
+                    0.478
+                  ],
+                  [
+                    0.624,
+                    0.471
+                  ],
+                  [
+                    0.689,
+                    0.471
+                  ],
+                  [
+                    0.69,
+                    0.608
+                  ],
+                  [
+                    0.543,
+                    0.614
+                  ],
+                  [
+                    0.225,
+                    0.615
+                  ]
+                ]
+              },
+              "id": "plate",
+              "pass": true,
+              "reason": "The outline encloses the printed technical rating block and excludes the separate lower sticker.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "box",
+                "x": 0.621,
+                "y": 0.273,
+                "width": 0.09,
+                "height": 0.036
+              },
+              "id": "unit",
+              "pass": true,
+              "reason": "The box encloses the kWh unit symbol.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.667,
+                    0.437
+                  ],
+                  [
+                    0.72,
+                    0.435
+                  ],
+                  [
+                    0.712,
+                    0.429
+                  ],
+                  [
+                    0.716,
+                    0.424
+                  ],
+                  [
+                    0.745,
+                    0.439
+                  ],
+                  [
+                    0.718,
+                    0.455
+                  ],
+                  [
+                    0.713,
+                    0.45
+                  ],
+                  [
+                    0.725,
+                    0.442
+                  ],
+                  [
+                    0.667,
+                    0.444
+                  ]
+                ]
+              },
+              "id": "arrow",
+              "pass": true,
+              "reason": "The outline follows the visible rotation arrow.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "box",
+                "x": 0.143,
+                "y": 0.285,
+                "width": 0.15,
+                "height": 0.024
+              },
+              "id": "brand",
+              "pass": true,
+              "reason": "The box tightly encloses the Siemens maker mark.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.03,
+                    0.142
+                  ],
+                  [
+                    0.846,
+                    0.123
+                  ],
+                  [
+                    0.859,
+                    0.135
+                  ],
+                  [
+                    0.849,
+                    0.787
+                  ],
+                  [
+                    0.832,
+                    0.804
+                  ],
+                  [
+                    0.078,
+                    0.813
+                  ],
+                  [
+                    0.06,
+                    0.799
+                  ],
+                  [
+                    0.025,
+                    0.159
+                  ]
+                ]
+              },
+              "id": "glass",
+              "pass": true,
+              "reason": "The outline follows the inspection window perimeter.",
+              "location": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "rejudged": true,
+  "file": "image.jpg",
+  "id": "meter-anatomy",
+  "mime": "image/jpeg",
+  "width": 1920,
+  "height": 2211,
+  "sha256": "49c60beb9790694bfeaa92ac30ca437c66dd0cf34caf9b83165a4aefa1ee7f71",
+  "lane": "sourced",
+  "label": "Found for this passage",
+  "attribution": {
+    "title": "Drehstromzähler Siemens.JPG",
+    "creator": "Bicycle Tourer",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Drehstromz%C3%A4hler_Siemens.JPG",
+    "bytesUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Drehstromz%C3%A4hler_Siemens.JPG/1920px-Drehstromz%C3%A4hler_Siemens.JPG",
+    "licence": "CC-BY-SA-4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenceEvidence": "Wikimedia Commons file record reports CC BY-SA 4.0.",
+    "checkedOn": "2026-11-29",
+    "licenceLabel": "CC BY-SA 4.0"
+  },
+  "annotations": [
+    {
+      "type": "hotspot",
+      "entity": {
+        "id": "register",
+        "label": "Register window",
+        "description": "Locate this feature on the image."
+      },
+      "number": 1,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.392,
+            0.205
+          ],
+          [
+            0.768,
+            0.185
+          ],
+          [
+            0.769,
+            0.26
+          ],
+          [
+            0.392,
+            0.268
+          ]
+        ]
+      }
+    },
+    {
+      "type": "hotspot",
+      "entity": {
+        "id": "disc",
+        "label": "Rotating disc edge",
+        "description": "Locate this feature on the image."
+      },
+      "number": 2,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.265,
+            0.436
+          ],
+          [
+            0.406,
+            0.442
+          ],
+          [
+            0.506,
+            0.44
+          ],
+          [
+            0.632,
+            0.431
+          ],
+          [
+            0.632,
+            0.441
+          ],
+          [
+            0.507,
+            0.449
+          ],
+          [
+            0.406,
+            0.452
+          ],
+          [
+            0.265,
+            0.445
+          ]
+        ]
+      }
+    },
+    {
+      "type": "hotspot",
+      "entity": {
+        "id": "plate",
+        "label": "Rating plate",
+        "description": "Locate this feature on the image."
+      },
+      "number": 3,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.217,
+            0.481
+          ],
+          [
+            0.427,
+            0.478
+          ],
+          [
+            0.624,
+            0.471
+          ],
+          [
+            0.689,
+            0.471
+          ],
+          [
+            0.69,
+            0.608
+          ],
+          [
+            0.543,
+            0.614
+          ],
+          [
+            0.225,
+            0.615
+          ]
+        ]
+      }
+    },
+    {
+      "type": "hotspot",
+      "entity": {
+        "id": "unit",
+        "label": "kWh unit symbol",
+        "description": "Locate this feature on the image."
+      },
+      "number": 4,
+      "geometry": {
+        "type": "box",
+        "x": 0.621,
+        "y": 0.273,
+        "width": 0.09,
+        "height": 0.036
+      }
+    },
+    {
+      "type": "hotspot",
+      "entity": {
+        "id": "arrow",
+        "label": "Rotation arrow",
+        "description": "Locate this feature on the image."
+      },
+      "number": 5,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.667,
+            0.437
+          ],
+          [
+            0.72,
+            0.435
+          ],
+          [
+            0.712,
+            0.429
+          ],
+          [
+            0.716,
+            0.424
+          ],
+          [
+            0.745,
+            0.439
+          ],
+          [
+            0.718,
+            0.455
+          ],
+          [
+            0.713,
+            0.45
+          ],
+          [
+            0.725,
+            0.442
+          ],
+          [
+            0.667,
+            0.444
+          ]
+        ]
+      }
+    },
+    {
+      "type": "hotspot",
+      "entity": {
+        "id": "brand",
+        "label": "Siemens maker mark",
+        "description": "Locate this feature on the image."
+      },
+      "number": 6,
+      "geometry": {
+        "type": "box",
+        "x": 0.143,
+        "y": 0.285,
+        "width": 0.15,
+        "height": 0.024
+      }
+    },
+    {
+      "type": "hotspot",
+      "entity": {
+        "id": "glass",
+        "label": "Inspection window edge",
+        "description": "Locate this feature on the image."
+      },
+      "number": 7,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.03,
+            0.142
+          ],
+          [
+            0.846,
+            0.123
+          ],
+          [
+            0.859,
+            0.135
+          ],
+          [
+            0.849,
+            0.787
+          ],
+          [
+            0.832,
+            0.804
+          ],
+          [
+            0.078,
+            0.813
+          ],
+          [
+            0.06,
+            0.799
+          ],
+          [
+            0.025,
+            0.159
+          ]
+        ]
+      }
+    }
+  ],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/jpeg",
+      "lane": "sourced",
+      "subject": {
+        "description": "A real Siemens electromechanical electricity meter. Identify and tightly locate six separate visible details, using polygons for irregular features. The rotating disc is the narrow toothed strip in the slot, not the whole housing. For the rating plate, outline only the printed technical rating block below the disc slot (not the full metal face, and not the separate serial-number sticker).",
+        "parts": [
+          {
+            "id": "register",
+            "name": "Register window"
+          },
+          {
+            "id": "disc",
+            "name": "Rotating disc edge"
+          },
+          {
+            "id": "plate",
+            "name": "Rating plate"
+          },
+          {
+            "id": "unit",
+            "name": "kWh unit symbol"
+          },
+          {
+            "id": "arrow",
+            "name": "Rotation arrow"
+          },
+          {
+            "id": "brand",
+            "name": "Siemens maker mark"
+          },
+          {
+            "id": "glass",
+            "name": "Inspection window edge"
+          }
+        ]
+      },
+      "style": null,
+      "locate": [
+        "register",
+        "disc",
+        "plate",
+        "unit",
+        "arrow",
+        "brand",
+        "glass"
+      ]
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The image is a real photograph of a Siemens electromechanical electricity meter.\"},\"suitable\":{\"pass\":true,\"reason\":\"The meter and all seven named details are visible and sufficiently clear for learners to identify.\"},\"parts\":[{\"id\":\"register\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.392,0.205],[0.768,0.185],[0.769,0.26],[0.392,0.268]]}},{\"id\":\"disc\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.265,0.436],[0.406,0.442],[0.506,0.44],[0.632,0.431],[0.632,0.441],[0.507,0.449],[0.406,0.452],[0.265,0.445]]}},{\"id\":\"plate\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.217,0.481],[0.427,0.478],[0.624,0.471],[0.689,0.471],[0.69,0.608],[0.543,0.614],[0.225,0.615]]}},{\"id\":\"unit\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.621,\"y\":0.273,\"width\":0.09,\"height\":0.036}},{\"id\":\"arrow\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.667,0.437],[0.72,0.435],[0.712,0.429],[0.716,0.424],[0.745,0.439],[0.718,0.455],[0.713,0.45],[0.725,0.442],[0.667,0.444]]}},{\"id\":\"brand\",\"visible\":true,\"location\":{\"type\":\"box\",\"x\":0.143,\"y\":0.285,\"width\":0.15,\"height\":0.024}},{\"id\":\"glass\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.03,0.142],[0.846,0.123],[0.859,0.135],[0.849,0.787],[0.832,0.804],[0.078,0.813],[0.06,0.799],[0.025,0.159]]}}]}"
+  },
+  "overlays": [
+    {
+      "marks": [
+        {
+          "type": "hotspot",
+          "entity": {
+            "id": "register",
+            "label": "Register window",
+            "description": "Locate this feature on the image."
+          },
+          "number": 1,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.392,
+                0.205
+              ],
+              [
+                0.768,
+                0.185
+              ],
+              [
+                0.769,
+                0.26
+              ],
+              [
+                0.392,
+                0.268
+              ]
+            ]
+          }
+        },
+        {
+          "type": "hotspot",
+          "entity": {
+            "id": "disc",
+            "label": "Rotating disc edge",
+            "description": "Locate this feature on the image."
+          },
+          "number": 2,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.265,
+                0.436
+              ],
+              [
+                0.406,
+                0.442
+              ],
+              [
+                0.506,
+                0.44
+              ],
+              [
+                0.632,
+                0.431
+              ],
+              [
+                0.632,
+                0.441
+              ],
+              [
+                0.507,
+                0.449
+              ],
+              [
+                0.406,
+                0.452
+              ],
+              [
+                0.265,
+                0.445
+              ]
+            ]
+          }
+        },
+        {
+          "type": "hotspot",
+          "entity": {
+            "id": "plate",
+            "label": "Rating plate",
+            "description": "Locate this feature on the image."
+          },
+          "number": 3,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.217,
+                0.481
+              ],
+              [
+                0.427,
+                0.478
+              ],
+              [
+                0.624,
+                0.471
+              ],
+              [
+                0.689,
+                0.471
+              ],
+              [
+                0.69,
+                0.608
+              ],
+              [
+                0.543,
+                0.614
+              ],
+              [
+                0.225,
+                0.615
+              ]
+            ]
+          }
+        },
+        {
+          "type": "hotspot",
+          "entity": {
+            "id": "unit",
+            "label": "kWh unit symbol",
+            "description": "Locate this feature on the image."
+          },
+          "number": 4,
+          "geometry": {
+            "type": "box",
+            "x": 0.621,
+            "y": 0.273,
+            "width": 0.09,
+            "height": 0.036
+          }
+        },
+        {
+          "type": "hotspot",
+          "entity": {
+            "id": "arrow",
+            "label": "Rotation arrow",
+            "description": "Locate this feature on the image."
+          },
+          "number": 5,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.667,
+                0.437
+              ],
+              [
+                0.72,
+                0.435
+              ],
+              [
+                0.712,
+                0.429
+              ],
+              [
+                0.716,
+                0.424
+              ],
+              [
+                0.745,
+                0.439
+              ],
+              [
+                0.718,
+                0.455
+              ],
+              [
+                0.713,
+                0.45
+              ],
+              [
+                0.725,
+                0.442
+              ],
+              [
+                0.667,
+                0.444
+              ]
+            ]
+          }
+        },
+        {
+          "type": "hotspot",
+          "entity": {
+            "id": "brand",
+            "label": "Siemens maker mark",
+            "description": "Locate this feature on the image."
+          },
+          "number": 6,
+          "geometry": {
+            "type": "box",
+            "x": 0.143,
+            "y": 0.285,
+            "width": 0.15,
+            "height": 0.024
+          }
+        },
+        {
+          "type": "hotspot",
+          "entity": {
+            "id": "glass",
+            "label": "Inspection window edge",
+            "description": "Locate this feature on the image."
+          },
+          "number": 7,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.03,
+                0.142
+              ],
+              [
+                0.846,
+                0.123
+              ],
+              [
+                0.859,
+                0.135
+              ],
+              [
+                0.849,
+                0.787
+              ],
+              [
+                0.832,
+                0.804
+              ],
+              [
+                0.078,
+                0.813
+              ],
+              [
+                0.06,
+                0.799
+              ],
+              [
+                0.025,
+                0.159
+              ]
+            ]
+          }
+        }
+      ],
+      "correctionAllowed": true,
+      "raw": "[\n  {\"id\":\"register\",\"pass\":true,\"reason\":\"The outline tightly encloses the register digit window.\",\"location\":null},\n  {\"id\":\"disc\",\"pass\":true,\"reason\":\"The outline follows the narrow rotating disc edge within the slot.\",\"location\":null},\n  {\"id\":\"plate\",\"pass\":true,\"reason\":\"The outline encloses the printed technical rating block and excludes the separate lower sticker.\",\"location\":null},\n  {\"id\":\"unit\",\"pass\":true,\"reason\":\"The box encloses the kWh unit symbol.\",\"location\":null},\n  {\"id\":\"arrow\",\"pass\":true,\"reason\":\"The outline follows the visible rotation arrow.\",\"location\":null},\n  {\"id\":\"brand\",\"pass\":true,\"reason\":\"The box tightly encloses the Siemens maker mark.\",\"location\":null},\n  {\"id\":\"glass\",\"pass\":true,\"reason\":\"The outline follows the inspection window perimeter.\",\"location\":null}\n]"
+    }
+  ]
+}

@@ -1,0 +1,1346 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "animal-cell",
+    "lane": "generated",
+    "subject": {
+      "description": "Single educational animal-cell cutaway, large organelles distinctly separated and recognizable on sight. Thin membrane enclosing pale cytosol; purple nucleus containing one distinct dark nucleolus; bean-shaped mitochondrion with folds; curved smooth stack of Golgi sacs; ribosome-studded rough endoplasmic reticulum beside nucleus. No repeated callout panels.",
+      "parts": [
+        {
+          "id": "membrane",
+          "name": "Cell membrane"
+        },
+        {
+          "id": "cytosol",
+          "name": "Cytosol"
+        },
+        {
+          "id": "nucleus",
+          "name": "Nucleus"
+        },
+        {
+          "id": "nucleolus",
+          "name": "Nucleolus"
+        },
+        {
+          "id": "mitochondrion",
+          "name": "Mitochondrion"
+        },
+        {
+          "id": "golgi",
+          "name": "Golgi apparatus"
+        },
+        {
+          "id": "er",
+          "name": "Rough ER"
+        }
+      ]
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Codex built-in image generation",
+    "judge": "Codex vision"
+  },
+  "style": {
+    "name": "Field guide plate",
+    "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+  },
+  "generationNote": "Generated illustration; not evidence.",
+  "runRequests": [
+    {
+      "prompt": "Subject: Single educational animal-cell cutaway, large organelles distinctly separated and recognizable on sight. Thin membrane enclosing pale cytosol; purple nucleus containing one distinct dark nucleolus; bean-shaped mitochondrion with folds; curved smooth stack of Golgi sacs; ribosome-studded rough endoplasmic reticulum beside nucleus. No repeated callout panels.\nMake these parts visible: Cell membrane; Cytosol; Nucleus; Nucleolus; Mitochondrion; Golgi apparatus; Rough ER.\nHouse style (Field guide plate): Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing.\nReturn a 1536 × 1024 pixel static PNG, aspect ratio 3:2.\nDraw no text, numbers, or labels anywhere in the image. No letters, lettering, logos, or watermarks.",
+      "size": {
+        "width": 1536,
+        "height": 1024,
+        "aspect": [
+          3,
+          2
+        ]
+      },
+      "styleName": "Field guide plate"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "generated",
+      "sha256": "d7ef4b5137b04dd9dd1c354204ecdfc83cc0ab85b4179177dd6aa36c779e8fc9",
+      "format": "png",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded every row of a supported static PNG."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "pass",
+          "reason": "No writing, numbers, or labels are visible."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "Single animal-cell cutaway shows all seven requested structures, with recognizable organelles and no repeated panels."
+        },
+        "style": {
+          "status": "pass",
+          "reason": "Realistic forms and fine material detail, restrained colors, an off-white background, and a clear isolated silhouette match the field guide style."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The major organelles are recognizable and appropriately depicted for an introductory animal-cell illustration."
+        },
+        "locations": {
+          "status": "pass",
+          "reason": "7 of 7 requested annotations have usable locations."
+        },
+        "overlay": {
+          "status": "pass",
+          "reason": "7 of 7 requested marks passed visual overlay verification."
+        }
+      },
+      "width": 1536,
+      "height": 1024,
+      "overlayRounds": [
+        {
+          "marks": [
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.328,
+                    0.946
+                  ],
+                  [
+                    0.42,
+                    0.968
+                  ],
+                  [
+                    0.491,
+                    0.956
+                  ],
+                  [
+                    0.49,
+                    0.97
+                  ],
+                  [
+                    0.42,
+                    0.984
+                  ],
+                  [
+                    0.325,
+                    0.96
+                  ]
+                ]
+              },
+              "id": "membrane",
+              "pass": true,
+              "reason": "Leader and outlined strip identify the lower cell membrane.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.499,
+                    0.061
+                  ],
+                  [
+                    0.587,
+                    0.045
+                  ],
+                  [
+                    0.663,
+                    0.079
+                  ],
+                  [
+                    0.617,
+                    0.143
+                  ],
+                  [
+                    0.589,
+                    0.181
+                  ],
+                  [
+                    0.55,
+                    0.136
+                  ],
+                  [
+                    0.487,
+                    0.126
+                  ]
+                ]
+              },
+              "id": "cytosol",
+              "pass": true,
+              "reason": "Leader and outlined region identify pale cytosol between organelles.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.197,
+                    0.189
+                  ],
+                  [
+                    0.261,
+                    0.113
+                  ],
+                  [
+                    0.351,
+                    0.088
+                  ],
+                  [
+                    0.432,
+                    0.117
+                  ],
+                  [
+                    0.479,
+                    0.189
+                  ],
+                  [
+                    0.497,
+                    0.316
+                  ],
+                  [
+                    0.486,
+                    0.421
+                  ],
+                  [
+                    0.437,
+                    0.478
+                  ],
+                  [
+                    0.347,
+                    0.511
+                  ],
+                  [
+                    0.241,
+                    0.495
+                  ],
+                  [
+                    0.167,
+                    0.457
+                  ],
+                  [
+                    0.149,
+                    0.326
+                  ]
+                ]
+              },
+              "id": "nucleus",
+              "pass": true,
+              "reason": "Leader and outline identify the large purple nucleus.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.309,
+                    0.275
+                  ],
+                  [
+                    0.345,
+                    0.244
+                  ],
+                  [
+                    0.378,
+                    0.247
+                  ],
+                  [
+                    0.405,
+                    0.27
+                  ],
+                  [
+                    0.418,
+                    0.316
+                  ],
+                  [
+                    0.412,
+                    0.36
+                  ],
+                  [
+                    0.39,
+                    0.394
+                  ],
+                  [
+                    0.355,
+                    0.405
+                  ],
+                  [
+                    0.323,
+                    0.384
+                  ],
+                  [
+                    0.302,
+                    0.346
+                  ],
+                  [
+                    0.299,
+                    0.306
+                  ]
+                ]
+              },
+              "id": "nucleolus",
+              "pass": true,
+              "reason": "Leader and outline identify the dark nucleolus inside the nucleus.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.636,
+                    0.232
+                  ],
+                  [
+                    0.655,
+                    0.175
+                  ],
+                  [
+                    0.694,
+                    0.146
+                  ],
+                  [
+                    0.738,
+                    0.148
+                  ],
+                  [
+                    0.78,
+                    0.189
+                  ],
+                  [
+                    0.826,
+                    0.277
+                  ],
+                  [
+                    0.881,
+                    0.338
+                  ],
+                  [
+                    0.916,
+                    0.414
+                  ],
+                  [
+                    0.923,
+                    0.485
+                  ],
+                  [
+                    0.894,
+                    0.55
+                  ],
+                  [
+                    0.852,
+                    0.569
+                  ],
+                  [
+                    0.716,
+                    0.463
+                  ]
+                ]
+              },
+              "id": "mitochondrion",
+              "pass": true,
+              "reason": "Leader and outline identify the orange mitochondrion with internal folds.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.452,
+                    0.655
+                  ],
+                  [
+                    0.522,
+                    0.63
+                  ],
+                  [
+                    0.659,
+                    0.539
+                  ],
+                  [
+                    0.685,
+                    0.537
+                  ],
+                  [
+                    0.699,
+                    0.574
+                  ],
+                  [
+                    0.726,
+                    0.54
+                  ],
+                  [
+                    0.744,
+                    0.573
+                  ],
+                  [
+                    0.773,
+                    0.603
+                  ],
+                  [
+                    0.763,
+                    0.767
+                  ],
+                  [
+                    0.695,
+                    0.877
+                  ],
+                  [
+                    0.568,
+                    0.885
+                  ],
+                  [
+                    0.414,
+                    0.759
+                  ]
+                ]
+              },
+              "id": "golgi",
+              "pass": true,
+              "reason": "Leader and outline identify the curved stack of Golgi sacs.",
+              "location": null
+            },
+            {
+              "geometry": {
+                "type": "polygon",
+                "points": [
+                  [
+                    0.485,
+                    0.157
+                  ],
+                  [
+                    0.552,
+                    0.153
+                  ],
+                  [
+                    0.59,
+                    0.207
+                  ],
+                  [
+                    0.586,
+                    0.324
+                  ],
+                  [
+                    0.617,
+                    0.316
+                  ],
+                  [
+                    0.624,
+                    0.449
+                  ],
+                  [
+                    0.566,
+                    0.582
+                  ],
+                  [
+                    0.237,
+                    0.767
+                  ],
+                  [
+                    0.074,
+                    0.557
+                  ],
+                  [
+                    0.116,
+                    0.385
+                  ],
+                  [
+                    0.18,
+                    0.482
+                  ],
+                  [
+                    0.479,
+                    0.489
+                  ]
+                ]
+              },
+              "id": "er",
+              "pass": true,
+              "reason": "Leader and outline identify ribosome-studded rough ER beside the nucleus.",
+              "location": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "rejudged": true,
+  "file": "image.png",
+  "id": "animal-cell",
+  "mime": "image/png",
+  "width": 1536,
+  "height": 1024,
+  "sha256": "d7ef4b5137b04dd9dd1c354204ecdfc83cc0ab85b4179177dd6aa36c779e8fc9",
+  "lane": "generated",
+  "label": "Generated illustration",
+  "annotations": [
+    {
+      "type": "callout",
+      "entity": {
+        "id": "membrane",
+        "label": "Cell membrane",
+        "description": "Locate this feature on the image."
+      },
+      "number": 1,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.328,
+            0.946
+          ],
+          [
+            0.42,
+            0.968
+          ],
+          [
+            0.491,
+            0.956
+          ],
+          [
+            0.49,
+            0.97
+          ],
+          [
+            0.42,
+            0.984
+          ],
+          [
+            0.325,
+            0.96
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "cytosol",
+        "label": "Cytosol",
+        "description": "Locate this feature on the image."
+      },
+      "number": 2,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.499,
+            0.061
+          ],
+          [
+            0.587,
+            0.045
+          ],
+          [
+            0.663,
+            0.079
+          ],
+          [
+            0.617,
+            0.143
+          ],
+          [
+            0.589,
+            0.181
+          ],
+          [
+            0.55,
+            0.136
+          ],
+          [
+            0.487,
+            0.126
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "nucleus",
+        "label": "Nucleus",
+        "description": "Locate this feature on the image."
+      },
+      "number": 3,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.197,
+            0.189
+          ],
+          [
+            0.261,
+            0.113
+          ],
+          [
+            0.351,
+            0.088
+          ],
+          [
+            0.432,
+            0.117
+          ],
+          [
+            0.479,
+            0.189
+          ],
+          [
+            0.497,
+            0.316
+          ],
+          [
+            0.486,
+            0.421
+          ],
+          [
+            0.437,
+            0.478
+          ],
+          [
+            0.347,
+            0.511
+          ],
+          [
+            0.241,
+            0.495
+          ],
+          [
+            0.167,
+            0.457
+          ],
+          [
+            0.149,
+            0.326
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "nucleolus",
+        "label": "Nucleolus",
+        "description": "Locate this feature on the image."
+      },
+      "number": 4,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.309,
+            0.275
+          ],
+          [
+            0.345,
+            0.244
+          ],
+          [
+            0.378,
+            0.247
+          ],
+          [
+            0.405,
+            0.27
+          ],
+          [
+            0.418,
+            0.316
+          ],
+          [
+            0.412,
+            0.36
+          ],
+          [
+            0.39,
+            0.394
+          ],
+          [
+            0.355,
+            0.405
+          ],
+          [
+            0.323,
+            0.384
+          ],
+          [
+            0.302,
+            0.346
+          ],
+          [
+            0.299,
+            0.306
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "mitochondrion",
+        "label": "Mitochondrion",
+        "description": "Locate this feature on the image."
+      },
+      "number": 5,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.636,
+            0.232
+          ],
+          [
+            0.655,
+            0.175
+          ],
+          [
+            0.694,
+            0.146
+          ],
+          [
+            0.738,
+            0.148
+          ],
+          [
+            0.78,
+            0.189
+          ],
+          [
+            0.826,
+            0.277
+          ],
+          [
+            0.881,
+            0.338
+          ],
+          [
+            0.916,
+            0.414
+          ],
+          [
+            0.923,
+            0.485
+          ],
+          [
+            0.894,
+            0.55
+          ],
+          [
+            0.852,
+            0.569
+          ],
+          [
+            0.716,
+            0.463
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "golgi",
+        "label": "Golgi apparatus",
+        "description": "Locate this feature on the image."
+      },
+      "number": 6,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.452,
+            0.655
+          ],
+          [
+            0.522,
+            0.63
+          ],
+          [
+            0.659,
+            0.539
+          ],
+          [
+            0.685,
+            0.537
+          ],
+          [
+            0.699,
+            0.574
+          ],
+          [
+            0.726,
+            0.54
+          ],
+          [
+            0.744,
+            0.573
+          ],
+          [
+            0.773,
+            0.603
+          ],
+          [
+            0.763,
+            0.767
+          ],
+          [
+            0.695,
+            0.877
+          ],
+          [
+            0.568,
+            0.885
+          ],
+          [
+            0.414,
+            0.759
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "entity": {
+        "id": "er",
+        "label": "Rough ER",
+        "description": "Locate this feature on the image."
+      },
+      "number": 7,
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          [
+            0.485,
+            0.157
+          ],
+          [
+            0.552,
+            0.153
+          ],
+          [
+            0.59,
+            0.207
+          ],
+          [
+            0.586,
+            0.324
+          ],
+          [
+            0.617,
+            0.316
+          ],
+          [
+            0.624,
+            0.449
+          ],
+          [
+            0.566,
+            0.582
+          ],
+          [
+            0.237,
+            0.767
+          ],
+          [
+            0.074,
+            0.557
+          ],
+          [
+            0.116,
+            0.385
+          ],
+          [
+            0.18,
+            0.482
+          ],
+          [
+            0.479,
+            0.489
+          ]
+        ]
+      }
+    }
+  ],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/png",
+      "lane": "generated",
+      "subject": {
+        "description": "Single educational animal-cell cutaway, large organelles distinctly separated and recognizable on sight. Thin membrane enclosing pale cytosol; purple nucleus containing one distinct dark nucleolus; bean-shaped mitochondrion with folds; curved smooth stack of Golgi sacs; ribosome-studded rough endoplasmic reticulum beside nucleus. No repeated callout panels.",
+        "parts": [
+          {
+            "id": "membrane",
+            "name": "Cell membrane"
+          },
+          {
+            "id": "cytosol",
+            "name": "Cytosol"
+          },
+          {
+            "id": "nucleus",
+            "name": "Nucleus"
+          },
+          {
+            "id": "nucleolus",
+            "name": "Nucleolus"
+          },
+          {
+            "id": "mitochondrion",
+            "name": "Mitochondrion"
+          },
+          {
+            "id": "golgi",
+            "name": "Golgi apparatus"
+          },
+          {
+            "id": "er",
+            "name": "Rough ER"
+          }
+        ]
+      },
+      "style": {
+        "name": "Field guide plate",
+        "description": "Refined scientific textbook plate, realistic shape and fine material detail, airy off-white neutral background, clear silhouette and large isolated subject; restrained natural colors; no lettering or decorative framing."
+      },
+      "locate": [
+        "membrane",
+        "cytosol",
+        "nucleus",
+        "nucleolus",
+        "mitochondrion",
+        "golgi",
+        "er"
+      ]
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"Single animal-cell cutaway shows all seven requested structures, with recognizable organelles and no repeated panels.\"},\"suitable\":{\"pass\":true,\"reason\":\"The major organelles are recognizable and appropriately depicted for an introductory animal-cell illustration.\"},\"noText\":{\"pass\":true,\"reason\":\"No writing, numbers, or labels are visible.\"},\"style\":{\"pass\":true,\"reason\":\"Realistic forms and fine material detail, restrained colors, an off-white background, and a clear isolated silhouette match the field guide style.\"},\"parts\":[{\"id\":\"membrane\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.328,0.946],[0.42,0.968],[0.491,0.956],[0.49,0.97],[0.42,0.984],[0.325,0.96]]}},{\"id\":\"cytosol\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.499,0.061],[0.587,0.045],[0.663,0.079],[0.617,0.143],[0.589,0.181],[0.55,0.136],[0.487,0.126]]}},{\"id\":\"nucleus\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.197,0.189],[0.261,0.113],[0.351,0.088],[0.432,0.117],[0.479,0.189],[0.497,0.316],[0.486,0.421],[0.437,0.478],[0.347,0.511],[0.241,0.495],[0.167,0.457],[0.149,0.326]]}},{\"id\":\"nucleolus\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.309,0.275],[0.345,0.244],[0.378,0.247],[0.405,0.27],[0.418,0.316],[0.412,0.36],[0.39,0.394],[0.355,0.405],[0.323,0.384],[0.302,0.346],[0.299,0.306]]}},{\"id\":\"mitochondrion\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.636,0.232],[0.655,0.175],[0.694,0.146],[0.738,0.148],[0.78,0.189],[0.826,0.277],[0.881,0.338],[0.916,0.414],[0.923,0.485],[0.894,0.55],[0.852,0.569],[0.716,0.463]]}},{\"id\":\"golgi\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.452,0.655],[0.522,0.63],[0.659,0.539],[0.685,0.537],[0.699,0.574],[0.726,0.54],[0.744,0.573],[0.773,0.603],[0.763,0.767],[0.695,0.877],[0.568,0.885],[0.414,0.759]]}},{\"id\":\"er\",\"visible\":true,\"location\":{\"type\":\"polygon\",\"points\":[[0.485,0.157],[0.552,0.153],[0.59,0.207],[0.586,0.324],[0.617,0.316],[0.624,0.449],[0.566,0.582],[0.237,0.767],[0.074,0.557],[0.116,0.385],[0.18,0.482],[0.479,0.489]]}}]}"
+  },
+  "overlays": [
+    {
+      "marks": [
+        {
+          "type": "callout",
+          "entity": {
+            "id": "membrane",
+            "label": "Cell membrane",
+            "description": "Locate this feature on the image."
+          },
+          "number": 1,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.328,
+                0.946
+              ],
+              [
+                0.42,
+                0.968
+              ],
+              [
+                0.491,
+                0.956
+              ],
+              [
+                0.49,
+                0.97
+              ],
+              [
+                0.42,
+                0.984
+              ],
+              [
+                0.325,
+                0.96
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "cytosol",
+            "label": "Cytosol",
+            "description": "Locate this feature on the image."
+          },
+          "number": 2,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.499,
+                0.061
+              ],
+              [
+                0.587,
+                0.045
+              ],
+              [
+                0.663,
+                0.079
+              ],
+              [
+                0.617,
+                0.143
+              ],
+              [
+                0.589,
+                0.181
+              ],
+              [
+                0.55,
+                0.136
+              ],
+              [
+                0.487,
+                0.126
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "nucleus",
+            "label": "Nucleus",
+            "description": "Locate this feature on the image."
+          },
+          "number": 3,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.197,
+                0.189
+              ],
+              [
+                0.261,
+                0.113
+              ],
+              [
+                0.351,
+                0.088
+              ],
+              [
+                0.432,
+                0.117
+              ],
+              [
+                0.479,
+                0.189
+              ],
+              [
+                0.497,
+                0.316
+              ],
+              [
+                0.486,
+                0.421
+              ],
+              [
+                0.437,
+                0.478
+              ],
+              [
+                0.347,
+                0.511
+              ],
+              [
+                0.241,
+                0.495
+              ],
+              [
+                0.167,
+                0.457
+              ],
+              [
+                0.149,
+                0.326
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "nucleolus",
+            "label": "Nucleolus",
+            "description": "Locate this feature on the image."
+          },
+          "number": 4,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.309,
+                0.275
+              ],
+              [
+                0.345,
+                0.244
+              ],
+              [
+                0.378,
+                0.247
+              ],
+              [
+                0.405,
+                0.27
+              ],
+              [
+                0.418,
+                0.316
+              ],
+              [
+                0.412,
+                0.36
+              ],
+              [
+                0.39,
+                0.394
+              ],
+              [
+                0.355,
+                0.405
+              ],
+              [
+                0.323,
+                0.384
+              ],
+              [
+                0.302,
+                0.346
+              ],
+              [
+                0.299,
+                0.306
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "mitochondrion",
+            "label": "Mitochondrion",
+            "description": "Locate this feature on the image."
+          },
+          "number": 5,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.636,
+                0.232
+              ],
+              [
+                0.655,
+                0.175
+              ],
+              [
+                0.694,
+                0.146
+              ],
+              [
+                0.738,
+                0.148
+              ],
+              [
+                0.78,
+                0.189
+              ],
+              [
+                0.826,
+                0.277
+              ],
+              [
+                0.881,
+                0.338
+              ],
+              [
+                0.916,
+                0.414
+              ],
+              [
+                0.923,
+                0.485
+              ],
+              [
+                0.894,
+                0.55
+              ],
+              [
+                0.852,
+                0.569
+              ],
+              [
+                0.716,
+                0.463
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "golgi",
+            "label": "Golgi apparatus",
+            "description": "Locate this feature on the image."
+          },
+          "number": 6,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.452,
+                0.655
+              ],
+              [
+                0.522,
+                0.63
+              ],
+              [
+                0.659,
+                0.539
+              ],
+              [
+                0.685,
+                0.537
+              ],
+              [
+                0.699,
+                0.574
+              ],
+              [
+                0.726,
+                0.54
+              ],
+              [
+                0.744,
+                0.573
+              ],
+              [
+                0.773,
+                0.603
+              ],
+              [
+                0.763,
+                0.767
+              ],
+              [
+                0.695,
+                0.877
+              ],
+              [
+                0.568,
+                0.885
+              ],
+              [
+                0.414,
+                0.759
+              ]
+            ]
+          }
+        },
+        {
+          "type": "callout",
+          "entity": {
+            "id": "er",
+            "label": "Rough ER",
+            "description": "Locate this feature on the image."
+          },
+          "number": 7,
+          "geometry": {
+            "type": "polygon",
+            "points": [
+              [
+                0.485,
+                0.157
+              ],
+              [
+                0.552,
+                0.153
+              ],
+              [
+                0.59,
+                0.207
+              ],
+              [
+                0.586,
+                0.324
+              ],
+              [
+                0.617,
+                0.316
+              ],
+              [
+                0.624,
+                0.449
+              ],
+              [
+                0.566,
+                0.582
+              ],
+              [
+                0.237,
+                0.767
+              ],
+              [
+                0.074,
+                0.557
+              ],
+              [
+                0.116,
+                0.385
+              ],
+              [
+                0.18,
+                0.482
+              ],
+              [
+                0.479,
+                0.489
+              ]
+            ]
+          }
+        }
+      ],
+      "correctionAllowed": true,
+      "raw": "[\n  {\"id\":\"membrane\",\"pass\":true,\"reason\":\"Leader and outlined strip identify the lower cell membrane.\",\"location\":null},\n  {\"id\":\"cytosol\",\"pass\":true,\"reason\":\"Leader and outlined region identify pale cytosol between organelles.\",\"location\":null},\n  {\"id\":\"nucleus\",\"pass\":true,\"reason\":\"Leader and outline identify the large purple nucleus.\",\"location\":null},\n  {\"id\":\"nucleolus\",\"pass\":true,\"reason\":\"Leader and outline identify the dark nucleolus inside the nucleus.\",\"location\":null},\n  {\"id\":\"mitochondrion\",\"pass\":true,\"reason\":\"Leader and outline identify the orange mitochondrion with internal folds.\",\"location\":null},\n  {\"id\":\"golgi\",\"pass\":true,\"reason\":\"Leader and outline identify the curved stack of Golgi sacs.\",\"location\":null},\n  {\"id\":\"er\",\"pass\":true,\"reason\":\"Leader and outline identify ribosome-studded rough ER beside the nucleus.\",\"location\":null}\n]"
+    }
+  ]
+}

@@ -7,6 +7,8 @@ import { escape } from '../../src/catalog/drawing.mjs';
 import { catalogs, createSlot } from '../../src/catalog/a2ui/index.mjs';
 import { dataExample, sequenceExample } from '../../src/catalog/reference/examples.mjs';
 import { bundleClient } from './bundle.mjs';
+import { realImageExamples } from '../catalog-images/specimens.mjs';
+const imageExamples = await realImageExamples();
 
 const read = url => readFileSync(url, 'utf8');
 const here = fileURLToPath(new URL('.', import.meta.url));
@@ -24,9 +26,9 @@ const { script, notices, manifest } = await bundleClient(generated);
 const advertisedCatalogs = catalogs.map(c => c.id);
 const capabilities = catalog.capabilities.map(c => c.id);
 const advancedNotes = new Set(['value-table', 'state-machine', 'cell-grid', 'annotated-illustration', 'code-trace',
-  'network-schematic', 'function-plot', 'parameter-probe']);
+  'network-schematic', 'function-plot', 'parameter-probe', 'hotspot-photo']);
 const specimens = new Map(registeredKinds.map(module => [module.id,
-  module.examples.find(e => e.level === (advancedNotes.has(module.id) ? 'advanced' : 'introductory'))]));
+  (imageExamples.get(module.id) ?? module.examples).find(e => e.level === (advancedNotes.has(module.id) ? 'advanced' : 'introductory'))]));
 const slots = new Map(), seals = Object.create(null);
 function add(id, examples, first, passage) {
   const rasters = Object.create(null);

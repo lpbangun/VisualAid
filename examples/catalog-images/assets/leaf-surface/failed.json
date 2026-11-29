@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "leaf-surface",
+    "lane": "sourced",
+    "query": "File:Leaf epidermis.jpg",
+    "subject": {
+      "description": "Scanning electron micrograph of leaf epidermis showing the surface and multiple stomata.",
+      "parts": []
+    },
+    "mark": "callout"
+  },
+  "status": "fallback",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Leaf epidermis.jpg"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "2d8908510e6a27bd82de922eb44601c727782cea87958945499f782cb6e41365",
+      "format": "jpeg",
+      "pass": false,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded a complete JPEG raster."
+        },
+        "size": {
+          "status": "fail",
+          "reason": "The pixel dimensions or aspect ratio do not match the request."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "skipped",
+          "reason": "Vision checks require a deterministically admitted image."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "skipped",
+          "reason": "No valid vision verdict was available."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "skipped",
+          "reason": "No valid vision verdict was available."
+        },
+        "locations": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        }
+      },
+      "width": 1920,
+      "height": 1943
+    }
+  ],
+  "errors": [],
+  "reason": "Sourced photo failed evaluation."
+}

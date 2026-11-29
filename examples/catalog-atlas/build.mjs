@@ -1,8 +1,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { assets, browserMountSource, catalog, createCatalogHost, discover, kindStyles, mountPolicy, registeredKinds, render, scriptJSON, tokens } from '../../src/catalog/index.mjs';
+import { assets, browserMountSource, catalog, createCatalogHost, discover, kindStyles, mountPolicy, rasterSource, registeredKinds, render, scriptJSON, tokens } from '../../src/catalog/index.mjs';
 import { offlineModuleGraph } from '../../scripts/catalog-browser.mjs';
 import { escape, lineStyle, marker } from '../../src/catalog/drawing.mjs';
+import { extraImageExamples, realImageExamples } from '../catalog-images/specimens.mjs';
+const [imageExamples, imageStudies] = await Promise.all([realImageExamples(), extraImageExamples()]);
 
 const capabilities = catalog.capabilities.map(c => c.id);
 const { kinds } = discover({ capabilities });
@@ -26,18 +28,27 @@ const families = catalog.families.map((family, i) => {
   const failures = [];
   const cards = entries.map(k => {
     if (!k.built) { failures.push([k.name, 'Not built']); return `<span id="kind-${k.id}"></span>`; }
-    const specimens = modules.get(k.id).examples.map(example => {
+    const specimens = [...(imageExamples.get(k.id) ?? modules.get(k.id).examples), ...(imageStudies.get(k.id) ?? [])].map(example => {
       const note = message => failures.push([`${k.name} / ${example.level}`, message]);
       try {
         const host = createCatalogHost(example.brief, { capabilities, assets: example.assets, evidence: example.evidence });
         const result = host.compile(example.proposal);
         if (!result.ok || result.kind !== k.id) { note(result.diagnostics.map(d => d.message).join(' ') || 'Wrong visual kind'); return ''; }
-        const html = render(result);
+        const html = render(result).replace(/src="data:image\/(?:png|jpeg);base64,[^"]+"/g, (attribute) => {
+          for (const asset of result.media) {
+            const file = example.rasterFiles?.[asset.id];
+            if (file && attribute === `src="${rasterSource(result, asset.id)}"`) return `src="../catalog-images/assets/${file}"`;
+          }
+          return attribute;
+        });
         const { capabilities: declared } = mountPolicy(result);
         const index = browserMountSource(k.id) ? instances.push({ kind: k.id, spec: result.spec, capabilities: declared }) - 1 : null;
         try {
-          const fallback = host.compileFallback(example.proposal);
-          if (!fallback.ok || fallback.kind !== k.fallback) note(`Fallback: ${fallback.diagnostics.map(d => d.message).join(' ')}`);
+          // These two source lessons have no matching generated alternate; the
+          // next available offline edge is their source-bound schematic.
+          const textFirst = k.id === 'sourced-photo' && example.rasterFiles;
+          const fallback = textFirst ? createCatalogHost(example.brief, {capabilities:capabilities.filter(c => c !== 'image.generate'),assets:example.assets}).compileFallback(example.proposal) : host.compileFallback(example.proposal);
+          if (!fallback.ok || fallback.kind !== (textFirst ? 'schematic-scene' : k.fallback)) note(`Fallback: ${fallback.diagnostics.map(d => d.message).join(' ')}`);
           else render(fallback);
         } catch (error) { note(`Fallback: ${error.message}`); }
         return `<article class="specimen"${index !== null ? ` data-specimen="${index}"` : ''}>
@@ -66,6 +77,9 @@ ${readFileSync(new URL(assets.tokens), 'utf8')}
 ${readFileSync(new URL(assets.frame), 'utf8')}
 ${kindStyles()}
 ${readFileSync(new URL('./atlas.css', import.meta.url), 'utf8')}
+@media (min-width: 830px) {
+  #image { inline-size: min(72rem, calc(100vw - 4rem)); margin-inline: calc((100% - min(72rem, calc(100vw - 4rem))) / 2); }
+}
 </style>
 </head>
 <body>

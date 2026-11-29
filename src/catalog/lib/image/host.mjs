@@ -37,8 +37,9 @@ export async function acquireForProposal(raw, request = {}, adapters = {}, { com
     return Object.freeze({ ok: false, version: original.version, audience: 'host-only', requestedKind: original.requestedKind,
       kind: null, spec: null, alt: null, diagnostics: Object.freeze([{ ...failed('subject-parts-mismatch', 'The host request must name exactly the selected source parts.', '/fields/parts'), severity: 'error' }]) });
   }
-  const storage = Object.fromEntries(['search', 'generate', 'evaluate', 'recordVerdict'].filter(key => typeof adapters[key] === 'function')
+  const storage = Object.fromEntries(['search', 'generate', 'evaluate', 'verifyOverlay', 'recordVerdict'].filter(key => typeof adapters[key] === 'function')
     .map(key => [key, adapters[key].bind(adapters)]));
+  if (adapters.generationSize) storage.generationSize = adapters.generationSize;
   if (typeof adapters.storeImage === 'function') storage.storeImage = async image => {
     const id = await adapters.storeImage(image, { asset: proposal.fields.asset });
     if (id !== proposal.fields.asset) throw new Error('Storage must return the task’s local asset ID.');

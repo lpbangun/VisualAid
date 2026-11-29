@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "bean-middle",
+    "lane": "sourced",
+    "query": "File:Beans germinating 05.jpg",
+    "subject": {
+      "description": "A real close photograph from a germinating bean series showing a later developmental stage.",
+      "parts": []
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Beans germinating 05.jpg"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "128396b1beb330c4e42c888b730b493849b0405513c6bb1250ff01428e8cc517",
+      "format": "jpeg",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded a complete JPEG raster."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "The photograph shows bean seedlings emerging from soil, with the larger seedling displaying raised cotyledons and unfolding first leaves consistent with a later germination stage."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The larger seedling clearly shows developing leaves, cotyledons, and stem, making the photograph appropriate for teaching later bean germination."
+        },
+        "locations": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        }
+      },
+      "width": 1920,
+      "height": 2550
+    }
+  ],
+  "errors": [],
+  "file": "image.jpg",
+  "id": "bean-middle",
+  "mime": "image/jpeg",
+  "width": 1920,
+  "height": 2550,
+  "sha256": "128396b1beb330c4e42c888b730b493849b0405513c6bb1250ff01428e8cc517",
+  "lane": "sourced",
+  "label": "Found for this passage",
+  "attribution": {
+    "title": "Beans germinating 05.jpg",
+    "creator": "Geossegawa",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beans_germinating_05.jpg",
+    "bytesUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Beans_germinating_05.jpg/1920px-Beans_germinating_05.jpg",
+    "licence": "CC-BY-4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "licenceEvidence": "Wikimedia Commons file record reports CC BY 4.0.",
+    "checkedOn": "2026-11-29",
+    "licenceLabel": "CC BY 4.0"
+  },
+  "annotations": [],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/jpeg",
+      "lane": "sourced",
+      "subject": {
+        "description": "A real close photograph from a germinating bean series showing a later developmental stage.",
+        "parts": []
+      },
+      "style": null,
+      "locate": []
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The photograph shows bean seedlings emerging from soil, with the larger seedling displaying raised cotyledons and unfolding first leaves consistent with a later germination stage.\"},\"suitable\":{\"pass\":true,\"reason\":\"The larger seedling clearly shows developing leaves, cotyledons, and stem, making the photograph appropriate for teaching later bean germination.\"},\"parts\":[]}"
+  },
+  "overlays": []
+}

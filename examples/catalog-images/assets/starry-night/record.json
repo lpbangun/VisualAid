@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "starry-night",
+    "lane": "sourced",
+    "query": "File:Van Gogh - Starry Night - Google Art Project.jpg",
+    "subject": {
+      "description": "A faithful historical scan of Vincent van Gogh’s painting The Starry Night, with its cypress silhouette, village, and swirling sky.",
+      "parts": []
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Van Gogh - Starry Night - Google Art Project.jpg"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "5eae7173d11b857ece0b66d572f08fcd8c187a8697139db916376a8f8a522ea3",
+      "format": "jpeg",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded a complete JPEG raster."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "The image is a faithful scan of The Starry Night, showing the distinctive cypress silhouette, village, and swirling night sky."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The painting is clearly reproduced with its composition, colors, and brushwork visible, making it appropriate for learners."
+        },
+        "locations": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        }
+      },
+      "width": 1920,
+      "height": 1520
+    }
+  ],
+  "errors": [],
+  "file": "image.jpg",
+  "id": "starry-night",
+  "mime": "image/jpeg",
+  "width": 1920,
+  "height": 1520,
+  "sha256": "5eae7173d11b857ece0b66d572f08fcd8c187a8697139db916376a8f8a522ea3",
+  "lane": "sourced",
+  "label": "Found for this passage",
+  "attribution": {
+    "title": "Van Gogh - Starry Night - Google Art Project.jpg",
+    "creator": "Vincent van Gogh",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+    "bytesUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1920px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+    "licence": "Public-Domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenceEvidence": "Wikimedia Commons file record reports Public domain.",
+    "checkedOn": "2026-11-29",
+    "licenceLabel": "Public domain"
+  },
+  "annotations": [],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/jpeg",
+      "lane": "sourced",
+      "subject": {
+        "description": "A faithful historical scan of Vincent van Gogh’s painting The Starry Night, with its cypress silhouette, village, and swirling sky.",
+        "parts": []
+      },
+      "style": null,
+      "locate": []
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The image is a faithful scan of The Starry Night, showing the distinctive cypress silhouette, village, and swirling night sky.\"},\"suitable\":{\"pass\":true,\"reason\":\"The painting is clearly reproduced with its composition, colors, and brushwork visible, making it appropriate for learners.\"},\"parts\":[]}"
+  },
+  "overlays": []
+}

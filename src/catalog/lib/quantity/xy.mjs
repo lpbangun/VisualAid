@@ -38,9 +38,10 @@ export function xy({ series, x, y, events = [], band: period }, { hue }, mode) {
     const unitStepFits = (right-left)/Math.max(1,samples.length-1) >= Math.max(...samples.map(v=>widthOf(formatValue(v))))+8;
     const xTicks = !scatter && regularlySpaced && unitStepFits ? {domain:[samples[0],samples.at(-1)],ticks:samples} : {};
     const vx = horizontalAxis(valuesX,left,right,top,bottom,{divisions:narrow ? 4 : 6,grid:false,tight:true,...xTicks,...(scatter ? scatterScale(valuesX,narrow ? 4 : 6) : {})});
-    const lineMin = Math.min(...valuesY), lineMax = Math.max(...valuesY);
-    const traceDomain = !scatter && !area && lineMax>lineMin ? [lineMin-(lineMax-lineMin)*.04,...valuesY] : valuesY;
-    const vy = verticalAxis(traceDomain,left,right,top,bottom,{zero:area,divisions:5,skipBottom:true,...(scatter ? scatterScale(valuesY,5) : {})});
+    const lineScale = nice(valuesY,{divisions:5});
+    if (Math.min(...valuesY) === lineScale.domain[0]) lineScale.domain[0] -= (lineScale.domain[1]-lineScale.domain[0])*.045;
+    const vy = verticalAxis(valuesY,left,right,top,bottom,{zero:area,divisions:5,skipBottom:true,
+      ...(scatter ? scatterScale(valuesY,5) : area ? {} : lineScale)});
     const sx = vx.scale, sy = vy.scale;
     const traces = [], markers = [], fills = [], ends = [], coincident = new Map();
     if (scatter) series.forEach((s,i) => s.rows.forEach(r => {
@@ -52,7 +53,7 @@ export function xy({ series, x, y, events = [], band: period }, { hue }, mode) {
     series.forEach((s,i) => {
       const h = hues[i], data = s.rows.map(r => [size(sx(r.x)),size(sy(r.value))]);
       const pairs = data.map(p=>p.join(',')).join(' '), [endX,endY] = data.at(-1);
-      if (area) fills.push(hueGroup(h,`<polygon points="${data[0][0]},${size(sy(0))} ${pairs} ${endX},${size(sy(0))}" class="q-tint"/>`));
+      if (area) fills.push(hueGroup(h,`<polygon points="${data[0][0]},${size(sy(0))} ${pairs} ${endX},${size(sy(0))}" class="q-tint" data-va-inspect-obstacle=""/>`));
       if (!scatter) {
         traces.push(hueGroup(h,`<polyline points="${pairs}" class="q-trace" stroke-dasharray="${lineStyle(h)}"/>`));
         if (events.length) for (let j=1;j<data.length;j++) {

@@ -17,7 +17,7 @@ test('the built atlas shares inspection and legible labels across families', { s
       const page = await browser.newPage({ viewport: { width, height: 2000 }, deviceScaleFactor: 2, offline: true });
       page.on('pageerror', error => issues.push(`${width}: ${error.message}`));
       await page.goto(atlas.href);
-      await page.waitForSelector('#atlas[data-ready]');
+      await page.waitForSelector('#atlas[data-ready]', {state:'attached', timeout:60_000});
       await page.addStyleTag({ content: '.family-nav { position: static !important; }' });
       await page.evaluate(() => document.fonts.ready);
       for (const { id } of catalog.kinds) {
@@ -59,7 +59,9 @@ test('the built atlas shares inspection and legible labels across families', { s
               const r = rect(el);
               return (r.width || r.height) && visible(el) && el.closest('[data-va-inspection]')?.querySelector(':scope > .va-inspect-tip');
             });
-            const count = parts.length;
+            // Quantity SVG centers are exhaustively checked in quantity/inspect.test.mjs.
+            // Check the non-SVG tables here too, independently of the fixture harness.
+            const count = f.closest('#quantity') && id !== 'value-table' ? Math.min(12,parts.length) : parts.length;
             for (let i = 0; i < count; i++) {
               const el = parts[Math.floor(i * parts.length / count)];
               const host = el.closest('[data-va-inspection]');

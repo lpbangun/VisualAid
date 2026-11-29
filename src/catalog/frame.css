@@ -210,8 +210,7 @@
 [data-va-inspection]:has(> .va-inspect-tip) > [data-va-tip-lane] { display: block; height: var(--va-tip-space, 144px); }
 [data-va-inspection] > .va-inspect-spare { padding-block-start: 1px; }
 .q-responsive { --va-tip-space: 92px; }
-:is([data-va-kind="multi-line"], [data-va-kind="slope"]) { --va-tip-space: 120px; }
-:is([data-va-kind="multi-line"], [data-va-kind="slope"]) .q-responsive { --va-tip-space: inherit; }
+:is([data-va-kind="multi-line"], [data-va-kind="slope"]) .q-responsive { --va-tip-space: 120px; }
 :is([data-va-kind="timeline"], [data-va-kind="system-3d"], [data-va-kind="vector-field"], [data-va-kind="network-schematic"]) { --va-tip-space: 164px; }
 :is([data-va-kind="token-strip"], [data-va-kind="annotated-photo"]) { --va-tip-space: 112px; }
 .va-inspect-overlay { pointer-events: none; }

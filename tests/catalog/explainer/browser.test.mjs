@@ -46,8 +46,15 @@ test('offline A2UI explainer controls, correspondence, shared state and reflow',
   await nav.hover(); assert.equal(await tip.textContent(),'Find the token boundaries');
   await a.mouse.move(0,0); await nav.focus(); assert.equal(await tip.isVisible(),true);
   await nav.press('Escape'); assert.equal(await tip.isVisible(),false);
+  const column = a.locator('[data-step=pieces] .gx-figure-column');
+  // Witness the animation starting, even if the short animation finishes
+  // before Playwright receives the keyboard-command acknowledgement.
+  await column.evaluate(el => {
+    const animate = el.animate.bind(el);
+    el.animate = (...args) => { el.dataset.testAnimated = ''; return animate(...args); };
+  });
   await jump(a, 2); await settle(a);
-  assert.ok(await a.locator('[data-step=pieces] .gx-figure-column').evaluate(el=>el.getAnimations().length));
+  assert.equal(await column.getAttribute('data-test-animated'),'');
   assert.equal(await a.locator('[aria-current="step"]').textContent(), '02');
   assert.equal(await a.locator(':focus').textContent(), 'Find the token boundaries');
   assert.equal(await a.locator('[data-step=pieces] .gx-figure-column').evaluate(n => getComputedStyle(n).position), 'sticky');

@@ -1,5 +1,6 @@
 import { identifier, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
+import { reading, plate, inspectionStyles } from '../language/inspection.mjs';
 import { specimen } from '../../reference/examples.mjs';
 
 export const id = 'live-input';
@@ -28,8 +29,9 @@ const whitespace = { ' ': '␠', '\n': '↵', '\t': '⇥', '\r': '␍' };
 const invisible = String.raw`[\p{Cc}\p{Cf}]`;
 function describe(raw, type) {
   const hidden = new RegExp(invisible, 'u');
-  return { display: [...raw].map(c => whitespace[c] ?? (type.code === 'S' || hidden.test(c) ? `U+${c.codePointAt(0).toString(16).toUpperCase()}` : c)).join(''),
-    code: type.code, name: type.name };
+  const joined = /\p{Extended_Pictographic}/u.test(raw);
+  return { display: [...raw].map(c => whitespace[c] ?? (type.code === 'S' || (!joined && hidden.test(c)) ? `U+${c.codePointAt(0).toString(16).toUpperCase()}` : c)).join(''),
+    code: type.code, name: type.name, bytes: [...new TextEncoder().encode(raw)].map(n=>n.toString(16).padStart(2,'0').toUpperCase()).join(' ') };
 }
 // Shared verbatim with the browser mount. A word-rule boundary may fall inside
 // a grapheme (e.g. a joined emoji); snap it forward before splitting.
@@ -71,19 +73,20 @@ export function compile({ passage, mode, types }, ctx) {
   return { spec: { text, tokens, maxLength, mode, pattern, rule, classes, whitespace, invisible }, diagnostics: [], alt: [paragraph(rule), paragraph(text),
     ...(definitions.length ? [paragraph(definitions.map(({ label, description }) => `${label}: ${description}`).join(' '))] : []),
     paragraph(countLabel(tokens.length)), ...Array.from({ length: Math.ceil(tokens.length / 32) }, (_, group) =>
-      table(['Position', 'Segment', 'Type'], tokens.slice(32 * group, 32 * (group + 1)).map(({ display, name }, i) => [String(32 * group + i + 1), display, name])))] };
+      table(['Position', 'Segment', 'Type', ...(mode==='characters' ? ['UTF-8 bytes (hex)'] : [])], tokens.slice(32 * group, 32 * (group + 1)).map(({ display, name, bytes }, i) => [String(32 * group + i + 1), display, name, ...(mode==='characters' ? [bytes] : [])])))] };
 }
 export const fallback = ({ passage, types }, spec) => types && spec.tokens.length <= 16 ? {
   passage, segments: spec.tokens.map(({ end, name }) => ({ end, type: types[name.toLowerCase()] })),
 } : null;
 
-export function render({ text, tokens, maxLength, rule }) {
+const paintHue = { W:'blue', N:'green', S:'violet', P:'amber' };
+export function render({ text, tokens, maxLength, rule, mode }) {
   return `<div class="va-live-editor va-control-panel" data-va-live-editor hidden><label>Try your own text<textarea rows="2" maxlength="${maxLength}" spellcheck="false">${escape(text)}</textarea></label>
     <button type="button" data-va-live-reset>Reset text</button></div>
-    <p class="va-live-rule">${escape(rule)}</p><p class="va-live-count" role="status" aria-atomic="true">${countLabel(tokens.length)}</p>
-    <dl class="va-token-tally" aria-label="Segments by category">${classes.map(({code,name}) => `<div data-type="${code}"><dt>${name}</dt><dd>${tokens.filter(t=>t.code===code).length}</dd></div>`).join('')}</dl>
-    <ol class="va-live-strip" aria-label="Segments in order">${tokens.map(({ display, code, name }) => `<li data-type="${code}" tabindex="0" title="${name}">
-      <span class="va-live-type">${name}</span><bdi>${escape(display)}</bdi></li>`).join('')}</ol>
+    <p class="va-live-rule">${escape(rule)}${mode==='characters' ? ' Bytes shown in hexadecimal.' : ''}</p><p class="va-live-count" role="status" aria-atomic="true">${countLabel(tokens.length)}</p>
+    ${plate('Inspect segments', `<dl class="va-token-tally" aria-label="Segments by category">${classes.map(({code,name}) => `<div data-type="${code}" data-va-link="type-${code}"><dt>${name}</dt><dd>${tokens.filter(t=>t.code===code).length}</dd></div>`).join('')}</dl>
+    <ol class="va-live-strip" aria-label="Segments in order">${tokens.map(({ display, code, name, bytes },i) => `<li data-type="${code}" ${reading(`token-${i}`,`Segment ${i+1}`,[['Type',name],['Text',display.replaceAll('␠','⎵')],...(mode==='characters' ? [['UTF-8',bytes]] : [])],paintHue[code],`type-${code}`)}>
+      <span class="va-live-type">${mode==='characters' && name==='Word' ? 'Letter' : name}</span><bdi>${escape(display.replaceAll('␠','⎵'))}</bdi>${mode==='characters' ? `<span class="va-live-bytes">${escape(bytes)}</span>` : ''}</li>`).join('')}</ol>`)}
     `;
 }
 
@@ -95,6 +98,10 @@ export function mount(root, spec, runtime) {
   const strip = root.querySelector('.va-live-strip');
   const initial = [...strip.childNodes], initialCount = count.textContent;
   const totals = [...root.querySelectorAll('.va-token-tally dd')];
+  const inspect = strip.closest('[data-va-inspection]');
+  let dispose;
+  function mountInspection() { dispose = runtime?.mountKind?.('bar',inspect,spec); }
+  mountInspection();
   function tally(tokens = []) {
     totals.forEach((node,i) => { node.textContent = String(tokens.filter(t=>t.code===spec.classes[i].code).length); });
   }
@@ -124,20 +131,29 @@ export function mount(root, spec, runtime) {
     return { code, name, display };
   });
   const valid = tokens => Array.isArray(tokens) && tokens.length <= spec.maxLength && tokens.every(token =>
-    token && typeof token === 'object' && !Array.isArray(token) && Object.keys(token).length === 3 &&
+    token && typeof token === 'object' && !Array.isArray(token) && Object.keys(token).every(key=>['display','code','name','bytes'].includes(key)) &&
+    (token.bytes === undefined || typeof token.bytes === 'string' && /^(?:[0-9A-F]{2})(?: [0-9A-F]{2}){0,639}$/.test(token.bytes)) &&
     classes.some(type => type.code === token.code && type.name === token.name) &&
     typeof token.display === 'string' && token.display.length > 0 && token.display.length <= spec.maxLength * 8);
   function paint(tokens) {
-    const nodes = tokens.map(({ code, name, display }) => {
+    dispose?.();
+    const hues = {W:'blue',N:'green',S:'violet',P:'amber'};
+    const nodes = tokens.map(({ code, name, display, bytes },i) => {
       const li = root.ownerDocument.createElement('li');
-      li.dataset.type = code; li.tabIndex = 0; li.title = name;
+      li.dataset.type = code;
+      const label = display.replaceAll('␠','⎵');
+      li.dataset.vaPartDatum = JSON.stringify({key:`token-${i}`, name:`Segment ${i+1}`, group:`type-${code}`, hue:hues[code], rows:[['Type',name],['Text',label],...(spec.mode==='characters' && bytes ? [['UTF-8',bytes]] : [])]});
       const badge = root.ownerDocument.createElement('span');
-      badge.className = 'va-live-type'; badge.textContent = name;
-      const value = root.ownerDocument.createElement('bdi'); value.textContent = display;
+      badge.className = 'va-live-type'; badge.textContent = spec.mode==='characters' && name==='Word' ? 'Letter' : name;
+      const value = root.ownerDocument.createElement('bdi'); value.textContent = label;
       li.append(badge, value);
+      if (spec.mode==='characters' && bytes) {
+        const byteLabel = root.ownerDocument.createElement('span');
+        byteLabel.className = 'va-live-bytes'; byteLabel.textContent = bytes; li.append(byteLabel);
+      }
       return li;
     });
-    strip.replaceChildren(...nodes); tally(tokens);
+    strip.replaceChildren(...nodes); tally(tokens); mountInspection();
     count.textContent = tokens.length ? `${tokens.length} ${tokens.length === 1 ? 'segment' : 'segments'}` : 'No segments';
   }
   let version = 0;
@@ -146,7 +162,7 @@ export function mount(root, spec, runtime) {
     const text = input.value.slice(0, spec.maxLength);
     const fail = () => {
       if (changed !== version) return;
-      strip.replaceChildren(); tally();
+      dispose?.(); strip.replaceChildren(); tally();
       count.textContent = 'Could not segment this text. Edit it or reset to the example.';
     };
     const receive = tokens => {
@@ -156,7 +172,7 @@ export function mount(root, spec, runtime) {
     try {
       const answer = hostCompute ? hostCompute(text, { mode: spec.mode }) : local(text);
       if (answer instanceof Promise) {
-        strip.replaceChildren(); count.textContent = 'Segmenting text…';
+        dispose?.(); strip.replaceChildren(); count.textContent = 'Segmenting text…';
         answer.then(receive, fail);
       } else receive(answer);
     } catch { fail(); }
@@ -164,20 +180,21 @@ export function mount(root, spec, runtime) {
   function restore() {
     version++;
     input.value = spec.text;
-    strip.replaceChildren(...initial); count.textContent = initialCount; tally(spec.tokens);
+    dispose?.(); strip.replaceChildren(...initial); count.textContent = initialCount; tally(spec.tokens);
   }
   input.addEventListener('input', show);
-  reset.addEventListener('click', restore);
+  const resetExample = () => { restore(); mountInspection(); };
+  reset.addEventListener('click', resetExample);
   controls.hidden = false;
   return () => {
     input.removeEventListener('input', show);
-    reset.removeEventListener('click', restore);
+    reset.removeEventListener('click', resetExample);
     controls.hidden = true; restore();
   };
 }
 
 const scope = '[data-va-kind="live-input"]';
-export const styles = `
+export const styles = inspectionStyles(scope) + `
 ${scope} .va-live-editor { display:flex; align-items:end; flex-wrap:wrap; gap:.6rem; }
 ${scope} label { display: grid; gap: .25rem; flex: 1 1 13rem; min-inline-size: 0; font-size: .9rem; font-weight: 650; }
 ${scope} textarea { inline-size: 100%; resize: vertical; }
@@ -195,9 +212,14 @@ ${scope} .va-live-strip li { display:grid; grid-template-rows: auto 1fr; align-i
 ${scope} .va-live-strip li:is(:hover,:focus-visible) { outline: 2px solid var(--va-ink); }
 ${scope} .va-live-strip li[data-type="N"] { background:var(--va-green-tint); border-color:var(--va-green-mark); border-radius:1rem; }
 ${scope} .va-live-strip li[data-type="S"] { background:var(--va-paper); border-color:var(--va-violet-mark); border-style:dashed; }
-${scope} .va-live-strip li[data-type="P"] { background:var(--va-amber-tint); border-color:var(--va-amber-mark); border-style:double; border-width:3px; }
-${scope} .va-live-type { font:500 .75rem/1.2 system-ui,sans-serif; }
-${scope} .va-live-strip bdi { font:1rem/1.4 ui-monospace,monospace; overflow-wrap:anywhere; }
+${scope} .va-live-strip li[data-type="P"] { background:var(--va-amber-tint); border-color:var(--va-amber-mark); border-style:solid; border-radius:0; }
+${scope} .va-live-type, ${scope} .va-live-bytes { font:500 14px/1.3 var(--va-sans); }
+${scope} .va-live-strip bdi { font:650 19px/1.45 var(--va-sans); overflow-wrap:anywhere; }
+${scope} .va-live-strip li[data-type="S"] { min-inline-size:47px; }
+${scope} .va-token-tally [data-type="W"] dt { color:var(--va-blue-ink); }
+${scope} .va-token-tally [data-type="N"] dt { color:var(--va-green-ink); }
+${scope} .va-token-tally [data-type="S"] dt { color:var(--va-violet-ink); }
+${scope} .va-token-tally [data-type="P"] dt { color:var(--va-amber-ink); }
 ${scope} .va-live-sr { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; }
 `;
 

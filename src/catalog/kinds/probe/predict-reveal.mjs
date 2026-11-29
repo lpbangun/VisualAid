@@ -36,7 +36,7 @@ export function render({ prompt, options, answer, view, plot }, ctx) {
   return `<section class="va-prediction va-control-panel"><strong>Predict</strong><p>${escape(prompt)}</p>
     <ul data-va-static-choices>${options.map(option => `<li><bdi>${escape(option)}</bdi></li>`).join('')}</ul>
     <div class="va-predict-controls" data-va-predict-controls hidden>
-      ${measurement ? `<p class="va-predict-axis">${escape(plot.title)} · Pick the expected longest bar</p>` : '<p class="va-predict-axis">Pick a position on the outcome track</p>'}
+      ${measurement ? `<p class="va-predict-axis">${escape(plot.title)}</p>` : ''}
       <div role="group" aria-label="Prediction candidates" class="va-predict-plot${measurement ? ' va-predict-bars' : ''}">${options.map((option,i) => `<button type="button" data-va-choice="${i}" aria-pressed="false"><bdi>${escape(option)}</bdi>${measurement ? `<span aria-hidden="true" class="va-predict-track"><span hidden data-va-measured style="inline-size:${100*plot.values[i]/measurement}%"></span></span><span hidden data-va-measured>${escape(formatValue(plot.values[i],plot.unit))}</span>` : '<span aria-hidden="true" class="va-predict-symbol">◇</span>'}<small data-va-result></small></button>`).join('')}</div>
       <div><button type="button" data-va-reveal class="va-primary" disabled>Reveal answer</button></div>
       <p data-va-predict-status role="status" aria-atomic="true" class="va-probe-sr"></p>
@@ -75,7 +75,7 @@ export function mount(root, spec, runtime) {
       const observed = spec.answerChoice === null ? '' : `Observed: ${spec.options[spec.answerChoice]}. `;
       const delta=spec.plot && +(spec.plot.values[spec.answerChoice]-spec.plot.values[prediction]).toFixed(6);
       const difference=spec.plot ? ` Difference: ${delta}${spec.plot.unit==='1' ? '' : ' '+spec.plot.unit}.` : '';
-      status.textContent = `${chosen}${observed}${spec.answer}${difference}`;
+      status.textContent = `${chosen}${observed}${difference}`;
       dispose = runtime?.mountKind?.(spec.view.kind, answer.querySelector('.va-probe-inner'), spec.view.spec);
     } else {
       dispose?.(); dispose = undefined;
@@ -112,13 +112,16 @@ const scope = '[data-va-kind="predict-reveal"]';
 export const styles = compactPlots(scope) + `
 ${scope} .va-predict-axis { font-size:.875rem; color:var(--va-ink-3); margin:0; }
 ${scope} .va-predict-plot.va-predict-bars { grid-template-columns: minmax(0,1fr); }
-${scope} .va-predict-bars button { grid-template-columns:minmax(6rem,auto) minmax(0,1fr) auto auto; justify-items:start; min-block-size:48px; text-align:start; }
-${scope} .va-predict-track { inline-size:100%; min-block-size:1.05rem; background:var(--va-paper-3); border:1px dashed var(--va-rule); }
+${scope} .va-predict-bars button { grid-template-columns:minmax(9rem,23%) minmax(0,1fr) 5.5rem; gap:4px 12px; justify-items:start; min-block-size:48px; text-align:start; }
+${scope} .va-predict-track { grid-column:2; inline-size:100%; min-block-size:18px; background:var(--va-paper-3); border:1px dashed var(--va-rule); border-inline-start:2px solid var(--va-ink-2); }
+${scope} .va-predict-bars [data-va-result] { grid-column:2 / -1; }
+${scope} [data-va-result] { font-size:14px; text-decoration:none; }
+${scope} [data-va-result]:empty { display:none; }
 ${scope} .va-predict-track span { display:block; min-block-size:1rem; background:var(--va-blue-mark); border-radius:0 .25rem .25rem 0; }
-${scope} .va-predict-bars button[aria-pressed="true"] .va-predict-track { border:2px solid var(--va-ink); }
+${scope} .va-predict-bars button[aria-pressed="true"] .va-predict-track { border-style:solid; }
 ${scope} button:disabled [data-va-measured] { color:var(--va-ink); }
 ${scope} .va-prediction:has(.va-predict-controls:not([hidden])) + [data-va-plotted] .va-probe-inner { display:none; }
-@media (max-width:490px) { ${scope} .va-predict-bars button { grid-template-columns:minmax(0,1fr) auto; } ${scope} .va-predict-track { grid-column:1 / -1; grid-row:2; } }
+@media (max-width:540px) { ${scope} .va-predict-bars button { grid-template-columns:minmax(0,1fr) 4rem; } ${scope} .va-predict-track { grid-column:1; grid-row:2; } ${scope} .va-predict-bars [data-va-result] { grid-column:1 / -1; } }
 ${scope} .va-prediction > strong { color: var(--va-hue-ink); }
 ${scope} .va-predict-controls { display: grid; gap: .75rem; }
 ${scope} .va-predict-plot { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap: .45rem; }
@@ -127,7 +130,7 @@ ${scope} .va-predict-symbol { color:var(--va-blue-ink); font-size:1.2rem; }
 ${scope} .va-predict-plot button:has([data-va-result]:not(:empty)) { border-block-end: 3px solid var(--va-blue-mark); }
 ${scope} [data-va-predict-status]:not(:empty) { position:static; inline-size:auto; block-size:auto; clip-path:none; margin:0; color:var(--va-ink-3); font-size:.875rem; }
 ${scope} .va-revelation { margin-block-start: 1rem; border-inline-start: 4px double var(--va-hue-mark); padding-inline-start: .75rem; }
-${scope} h3 { margin: 0; font: 700 1rem system-ui,sans-serif; }
+${scope} h3 { margin: 0; font:650 17px var(--va-sans); }
 ${scope} .va-probe-sr { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; }
 `;
 

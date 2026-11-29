@@ -1,7 +1,6 @@
 import { identifier, items, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
-import { bars, barStyles } from '../../lib/quantity/bars.mjs';
-import { hueById } from '../../tokens.mjs';
+import { probePlot, probePlotStyles } from '../../lib/probe/plot.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 
 export const id = 'sampler';
@@ -43,8 +42,8 @@ export function compile({ dataset, cutoff, seed, cutoffSource }, ctx) {
 export const fallback = ({ dataset, cutoffSource }, spec) => spec.cutoffBacked ? { dataset, cutoff: cutoffSource } : null;
 
 export function render({ rows, cutoff, seed, example, title }) {
-  const chart = bars({x:{label:'Outcome'}, y:{label:'Probability',unit:'%'}, series:[title], cutoff, cutoffUnit:'%',
-    rows: rows.map(({label,value}) => ({label,values:[value]}))}, {hue:hueById.blue});
+  const chart = probePlot({x:{label:'Outcome'}, y:{label:'Probability',unit:'%'}, series:[title], cutoff, cutoffUnit:'%',
+    rows: rows.map(({label,value}) => ({label,values:[value]}))});
   return `<div class="va-sampler" role="group" aria-label="${escape(title)}">
     <div class="va-sample-chart" data-va-hue="blue">${chart}</div>
     <p class="va-sample-legend">Draws are with replacement. The cutoff is a reference, not a filter.</p>
@@ -55,7 +54,9 @@ export function render({ rows, cutoff, seed, example, title }) {
       <h3>Draw history</h3><ol data-va-trail>${example.map(i => `<li><bdi>${escape(rows[i].label)}</bdi></li>`).join('')}</ol></section></div>`;
 }
 
-export function mount(root, { rows, seed }) {
+export function mount(root, spec, runtime) {
+  const { rows, seed } = spec;
+  const dispose = runtime?.mountKind?.('bar',root.querySelector('.va-sample-chart'),spec);
   const controls = root.querySelector('[data-va-sample-controls]');
   const [draw, replay] = controls.querySelectorAll('button');
   const status = root.querySelector('[data-va-draw-status]');
@@ -63,12 +64,12 @@ export function mount(root, { rows, seed }) {
   const initial = [...trail.childNodes], label = status.textContent;
   let state = seed, count = 0;
   const tally = root.querySelector('[data-va-tally]'), totals = [...tally.querySelectorAll('dd')], numbers = rows.map(() => 0);
-  const highlights = [...root.querySelectorAll('[data-q-datum]')];
+  const highlights = [...root.querySelectorAll('[data-va-datum]')];
   function restart() {
     state = seed; count = 0;
     trail.replaceChildren(); trail.start = 1;
-    numbers.fill(0); totals.forEach(t => { t.textContent = '0'; });
-    highlights.forEach(mark => mark.classList.remove('q-changed'));
+    numbers.fill(0); totals.forEach(t => { t.textContent = '0 · 0%'; t.parentElement.style.removeProperty('--sample-share'); });
+    highlights.forEach(mark => mark.classList.remove('probe-changed'));
     status.textContent = `Seed ${seed} · Ready to draw`;
   }
   function sample() {
@@ -76,8 +77,13 @@ export function mount(root, { rows, seed }) {
     const row = rows.find(row => state / 2 ** 32 < row.until);
     count++;
     const at = rows.indexOf(row);
-    totals[at].textContent = String(++numbers[at]);
-    highlights.forEach(mark => { mark.classList.toggle('q-changed',mark.dataset.qDatum === `${at}:0`); });
+    numbers[at]++;
+    totals.forEach((el,i)=>{
+      const percent = numbers[i]/count*100;
+      el.textContent = `${numbers[i]} · ${Math.round(percent)}%`;
+      el.parentElement.style.setProperty('--sample-share',`${percent}%`);
+    });
+    highlights.forEach(mark => mark.classList.toggle('probe-changed',JSON.parse(mark.dataset.vaDatum).order === at));
     const entry = root.ownerDocument.createElement('li');
     const text = root.ownerDocument.createElement('bdi');
     text.textContent = row.label;
@@ -91,6 +97,7 @@ export function mount(root, { rows, seed }) {
   draw.addEventListener('click', sample);
   replay.addEventListener('click', restart);
   return () => {
+    dispose?.();
     draw.removeEventListener('click', sample);
     replay.removeEventListener('click', restart);
     restart(); controls.hidden = tally.hidden = true; trail.removeAttribute('start');
@@ -99,15 +106,16 @@ export function mount(root, { rows, seed }) {
 }
 
 const scope = '[data-va-kind="sampler"]';
-export const styles = barStyles(id) + `
+export const styles = probePlotStyles(id) + `
 ${scope} .va-sample-legend { color: var(--va-ink-3); font-size: .875rem; }
 ${scope} [data-va-sample-controls] { display: flex; flex-wrap: wrap; gap: .5rem; }
 ${scope} .va-tally { display: grid; grid-template-columns: repeat(auto-fit,minmax(3rem,1fr)); gap: .35rem; margin-block: .75rem; }
-${scope} .va-tally div { display: grid; justify-items: center; padding: .35rem; background: var(--va-paper); border-block-end: 2px solid var(--va-blue-mark); }
-${scope} .va-tally dd { margin: 0; font: 500 1.15rem ui-monospace,monospace; }
-${scope} .va-tally dt, ${scope} h3 { font-size: .85rem; margin: .2rem 0; }
-${scope} [data-va-trail] { display: flex; flex-wrap: wrap; gap: .25rem 1.65rem; margin: .35rem 0; }
-${scope} [data-va-trail] li { padding-inline-end: .2rem; }
+${scope} .va-tally div { display:grid; padding:6px; background:var(--va-paper); border-radius:4px; }
+${scope} .va-tally div::after { content:''; display:block; width:var(--sample-share,0%); height:3px; background:var(--va-blue-mark); }
+${scope} .va-tally dd { margin:0; font:650 14px var(--va-sans); }
+${scope} .va-tally dt, ${scope} h3 { font:650 15px var(--va-sans); margin:4px 0; }
+${scope} [data-va-trail] { display:grid; grid-template-columns:repeat(auto-fit,minmax(5rem,1fr)); gap:6px; margin:6px 0; padding:0; }
+${scope} [data-va-trail] li { list-style-position:inside; padding:4px; background:var(--va-paper); border-radius:4px; }
 `;
 
 function example(level, caption, prompt, labels, values, seed, cutoff) {

@@ -6,6 +6,8 @@ import { checkSequence } from '../../lib/process/evidence.mjs';
 import { addStageOrder, keyedParts } from '../../lib/process/staged-fallback.mjs';
 import { bindPanels, compactPlots, rangeStyles, renderView, view, viewSchema } from '../../lib/probe/inner.mjs';
 
+import { probePlotStyles } from '../../lib/probe/plot.mjs';
+
 export const id = 'playback';
 const frames = list(object({ label: identifier, view: viewSchema }), 2, 8);
 export const schema = object({ frames, order: sequenceSchema, intervalMs: { type: 'integer', minimum: 600, maximum: 6000 } }, ['frames']);
@@ -91,7 +93,7 @@ export function mount(root, spec, runtime) {
       if (previous !== null) frames[i].classList.add('va-control-enter');
       dispose = runtime?.mountKind?.(child.kind, frames[i].querySelector('.va-probe-inner'), child.spec);
     }
-    if (!media.matches && frames[i].querySelector('.q-ghost') && previous !== null) { note.hidden = false; note.textContent = `Dashed outline: ${spec.panels[previous].label}`; }
+    if (!media.matches && frames[i].querySelector('.probe-previous') && previous !== null) { note.hidden = false; note.textContent = `Open dots mark the previous values (${spec.panels[previous].label}).`; }
     position.value = String(i + 1);
     const description = `Step ${i + 1} of ${frames.length}: ${spec.panels[i].label}`;
     position.setAttribute('aria-valuetext', description);
@@ -126,20 +128,20 @@ export function mount(root, spec, runtime) {
 }
 
 const scope = '[data-va-kind="playback"]';
-export const styles = rangeStyles(scope) + compactPlots(scope) + `
+export const styles = probePlotStyles(id) + rangeStyles(scope) + compactPlots(scope) + `
 ${scope} .va-player { display: grid; grid-template-columns: minmax(0,1fr); justify-items: start; gap: .45rem; }
 ${scope} .va-stops { display:flex; gap:.35rem; flex-wrap:wrap; }
-${scope} .va-stops button { font-size:.8rem; }
+${scope} .va-stops button { font-size:14px; }
 ${scope} [data-va-ghost-note] { color:var(--va-ink-3); font-size:.84rem; }
 ${scope} .va-player-buttons { display: flex; gap: .4rem; flex-wrap: wrap; }
-${scope} button[aria-disabled="true"] { color: var(--va-ink-3); background: var(--va-paper); text-decoration: line-through; }
+${scope} button[aria-disabled="true"] { color: var(--va-muted); background: var(--va-paper-3); }
 ${scope} label { inline-size: 100%; display: grid; font-size: .88rem; font-weight: 650; }
 ${scope} .va-player-ruler { display:none; }
 ${scope} [data-va-player-status] { margin: 0; font-size: .88rem; }
 ${scope} .va-player-frames { list-style: none; padding: 0; display: grid; gap: .85rem; }
 ${scope} .va-player-frames > li { border-inline-start: 2px solid var(--va-rule); padding-inline-start: .65rem; min-inline-size: 0; }
 ${scope} .va-player-frames > li[aria-current="step"] { border-inline-start: 4px double var(--va-hue-mark); }
-${scope} h3 { display: flex; align-items: baseline; gap: .5em; margin: 0 0 .7rem; font: 700 1rem/1.3 system-ui,sans-serif; }
+${scope} h3 { display: flex; align-items: baseline; gap: .5em; margin: 0 0 .7rem; font:650 17px/1.3 var(--va-sans); }
 ${scope} h3 > span { color: var(--va-hue-ink); min-inline-size: 1.3em; font-variant-numeric: tabular-nums; }
 @media (forced-colors: active) {
   ${scope} .va-player-ruler :is(circle,path[data-va-position-mark]) { fill: currentColor; }

@@ -1,5 +1,5 @@
 import { identifier, object, paragraph, requireAt, table } from '../../contracts.mjs';
-import { axisName, formatValue } from '../../drawing.mjs';
+import { axisName, escape, formatValue } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { renderBlock } from '../../frame.mjs';
 import { align, altOf, bindSeries, individualAlt, rowLabel, sameAxes, sameRows, seriesIds, withPointNames } from '../../lib/quantity/data.mjs';
@@ -23,9 +23,10 @@ export function compile(fields, ctx) {
   requireAt(!rowAxis || layout || matrix, '/fields/rowAxis', 'The row-axis label applies only to a matrix layout.');
   if (textTable || matrix) {
     requireAt(!textTable || !layout, '/fields/layout', 'A text table uses its admitted layout.');
-    const alt = textTable ? textTableAlt(ctx, textTable) : matrixAltBlocks(ctx.matrix(matrix, '/fields/matrix'), layout === 'transposed',
+    const grid = matrix && ctx.matrix(matrix,'/fields/matrix');
+    const alt = textTable ? textTableAlt(ctx, textTable) : matrixAltBlocks(grid, layout === 'transposed',
       rowAxis ? ctx.claim(rowAxis, '/fields/rowAxis') : undefined);
-    return { spec: { blocks: alt, ...(textTable && { text: true }) }, alt, diagnostics: [] };
+    return { spec: { blocks: alt, ...(textTable ? { text:true } : {units:[{value:grid.unit}]}) }, alt, diagnostics: [] };
   }
   const bound = bindSeries(datasets, ctx);
   const first = bound[0];
@@ -33,10 +34,44 @@ export function compile(fields, ctx) {
   const alt = layout ? matrixAlt(align(bound), layout === 'transposed', rowAxis ? ctx.claim(rowAxis, '/fields/rowAxis') : undefined) :
     aligned ? withPointNames(altOf(align(bound)), bound) :
     bound.flatMap(d => individualAlt({ ...d, rows: d.rows.map(r => ({ label: rowLabel(d, r), value: r.y, name: r.x !== undefined ? r.object?.label : undefined })) }));
-  return { spec: { blocks: alt }, alt, diagnostics: [] };
+  const units = layout ? [{ value:first.y.unit, ...(layout === 'transposed' && first.x.unit && {x:first.x.unit}) }] : aligned ?
+    [{ value:first.y.unit, ...(first.x.unit && {x:first.x.unit}) }, ...bound.filter(d=>d.kind==='numeric' && d.rows.some(r=>r.object)).map(d=>({ value:d.y.unit, x:d.x.unit, last:true }))] :
+    bound.map(d => ({value:d.y.unit, ...(d.x.unit && {x:d.x.unit}), last:true}));
+  return { spec: { blocks: alt, units }, alt, diagnostics: [] };
 }
-export function render({ blocks, text }) {
-  return blocks.map(block => block.type !== 'table' ? renderBlock(block) : `<div class="q-sheet${text ? ' q-sheet-text' : ''}"${block.headers.length > 4 && !text ? ' tabindex="0" role="region" aria-label="Exact values; scroll across columns"' : ''}>${renderBlock(block)}</div>`).join('');
+
+const suffix = unit => !unit || unit === '1' ? '' : unit === '%' ? '%' : ` ${unit}`;
+function measurementTable({headers,rows}, meta) {
+  const column = i => i===0 ? meta.x : !meta.last || i===headers.length-1 ? meta.value : undefined;
+  const numeric = (s,i) => {
+    const unit = suffix(column(i));
+    const value = unit && s.endsWith(unit) ? s.slice(0,-unit.length) : s;
+    return /^(-?\d+)(\.\d+)?$/.test(value) && (i>0 && column(i) !== undefined || i===0 && meta.x !== undefined) ? value : null;
+  };
+  const digits = headers.map((_,i)=>Math.max(0,...rows.map(r=>numeric(r[i],i)?.split('.')[1]?.length ?? 0)));
+  const shared = !meta.last && headers.length > 2 && suffix(meta.value);
+  const header = headers.map((label,i)=>{
+    const unit=column(i);
+    return (shared && i > 0) || !suffix(unit) || label.endsWith(`(${unit})`) ? label : `${label} (${unit})`;
+  });
+  return `<table class="va-table"><thead>${shared ? `<tr><td></td><th scope="colgroup" colspan="${headers.length-1}">${escape(meta.value)}</th></tr>` : ''}<tr>${header.map(s=>`<th scope="col"><bdi>${escape(s)}</bdi></th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((s,i)=>{
+    const tag=i?'td':'th', n=numeric(s,i);
+    if (n===null) return `<${tag}${i?'':' scope="row"'}><bdi>${escape(s)}</bdi></${tag}>`;
+    const [whole,frac='']=n.split('.');
+    const pad=digits[i]-frac.length;
+    return `<${tag}${i?'':' scope="row"'} class="q-decimal"><bdi>${whole}${frac ? `.${frac}` : ''}<span aria-hidden="true">${digits[i] && !frac ? '.' : ''}${'0'.repeat(pad)}</span></bdi></${tag}>`;
+  }).join('')}</tr>`).join('')}</tbody></table>`;
+}
+export function render({ blocks, text, units = [] }) {
+  let i=0;
+  return blocks.map(block => {
+    if (block.type !== 'table') {
+      const unit=units[i]?.value, ending=unit && unit !== '1' ? ` (${unit})` : '';
+      return renderBlock(block.type==='paragraph' && ending && block.text.endsWith(ending) ? {...block,text:block.text.slice(0,-ending.length)} : block);
+    }
+    const meta=units[i++];
+    return `<div class="q-sheet${text ? ' q-sheet-text' : ''}"${block.headers.length > 4 && !text ? ' tabindex="0" role="region" aria-label="Exact values; scroll across columns"' : ''}>${meta ? measurementTable(block,meta) : renderBlock(block)}</div>`;
+  }).join('');
 }
 export const styles = chartStyles(id, `
 & .q-sheet { max-inline-size: 100%; overflow-x: auto; }
@@ -47,6 +82,9 @@ export const styles = chartStyles(id, `
 & .q-sheet .va-table tbody th { font-weight: 600; }
 & .q-sheet:not(.q-sheet-text) .va-table :is(th, td):not(:first-child) { text-align: end; }
 & .q-sheet .va-table :is(th, td) { padding: .5rem .55rem; }
+& .q-decimal bdi { white-space:nowrap; font-variant-numeric:tabular-nums; }
+& .q-decimal:first-child { text-align:end; }
+& .q-decimal span { visibility:hidden; }
 & .q-sheet[tabindex] :is(th, td) { white-space: nowrap; }
 `);
 export const examples = [

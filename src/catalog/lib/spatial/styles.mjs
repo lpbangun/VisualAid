@@ -33,6 +33,8 @@ export const spatialStyles = id => `
 [data-va-kind="${id}"] .sp-axis-text {
   font-size: 14px; fill: var(--va-ink); stroke: var(--va-paper-2); stroke-width: 2px; paint-order: stroke;
 }
+[data-va-kind="${id}"] .sp-point-text { font-size:14px; fill:var(--va-ink); stroke:var(--va-paper-2); stroke-width:3px; paint-order:stroke; }
+[data-va-kind="${id}"] .sp-point-label { font-size:.76rem; }
 [data-va-kind="${id}"] .sp-key-text { font-size: 12px; font-weight: 700; fill: var(--va-ink); }
 [data-va-kind="${id}"] :is(.sp-axis, .sp-route, .sp-contour, .sp-leader, .sp-badge) { vector-effect: non-scaling-stroke; }
 [data-va-kind="${id}"] .sp-key { flex: 1 1 8.5rem; min-inline-size: 0; }

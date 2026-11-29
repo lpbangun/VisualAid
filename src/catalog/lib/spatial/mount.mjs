@@ -137,7 +137,7 @@ export function mount(root, spec) {
     el.className = `sp-overlay sp-${label.kind}-label`;
     el.textContent = label.text;
     let leader;
-    if (label.kind === 'key') {
+    if (label.kind === 'key' || label.kind === 'point') {
       leader = doc.createElement('span'); leader.className = 'sp-overlay-leader';
       labels.append(leader);
     }
@@ -203,7 +203,7 @@ export function mount(root, spec) {
       // Reserve point glyphs as well as the label boxes: a number for one
       // point must not obscure the mark of a neighbouring point.
       for (const { p, kind } of data.labels) {
-        const point = kind === 'key' && project(p);
+        const point = (kind === 'key' || kind === 'point') && project(p);
         if (point) used.push([point[0] - 6, point[1] - 6, 12, 12]);
       }
     }
@@ -216,8 +216,14 @@ export function mount(root, spec) {
       if (leader) leader.hidden = true;
       if (!point || (isolate && selected >= 0 && index !== selected)) continue;
       const [x,y] = point, tw = Math.max(16,text.length*7.5), th = 20;
-      const slots = kind === 'key' ? [[10,-th-6],[-tw-10,-th-6],[10,8],[-tw-10,8],[-tw/2,-th-11],[11,-th/2],[-tw-11,-th/2],[-tw/2,11]] :
+      const slots = kind === 'key' || kind === 'point' ? [[10,-th-6],[-tw-10,-th-6],[10,8],[-tw-10,8],[-tw/2,-th-11],[11,-th/2],[-tw-11,-th/2],[-tw/2,11]] :
         [[-tw/2,2],[5,-th/2],[-tw-5,-th/2],[-tw/2,-th-3]];
+      if (kind === 'point') {
+        // Dense views can place a name in adjacent whitespace and retain the
+        // exact point as the leader anchor. Keep the search bounded per frame.
+        for (const reach of [27,46,69]) slots.push([reach,-th/2],[-tw-reach,-th/2],[-tw/2,reach],[-tw/2,-th-reach],
+          [reach,reach/2],[-tw-reach,reach/2],[reach,-th-reach/2],[-tw-reach,-th-reach/2]);
+      }
       const slot = slots.map(([dx,dy]) => [x+dx,y+dy]).find(([a,b]) => a >= 0 && a+tw <= w && b >= 0 && b+th <= h &&
         !used.some(([px,py,pw,ph]) => a < px+pw+3 && a+tw+3 > px && b < py+ph+3 && b+th+3 > py));
       if (!slot) continue;

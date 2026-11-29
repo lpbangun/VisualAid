@@ -43,6 +43,20 @@ test('quantity atlas fits narrow and wide notebooks and exposes details without 
       }));
       await page.keyboard.press('Tab');
       assert.match(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), /Harbor/);
+      const threshold = page.locator('[data-va-kind="threshold-bars"] .q-chart:visible').last();
+      const overlapsCutoff = await threshold.evaluate(svg => {
+        const x = svg.querySelector('.q-limit').getBoundingClientRect().left;
+        return [...svg.querySelectorAll('.q-value')].map(el => [el.textContent,el.getBoundingClientRect()])
+          .filter(([,box]) => box.left < x && box.right > x).map(([s]) => s);
+      });
+      assert.deepEqual(overlapsCutoff,[]);
+      const table = page.locator('[data-va-kind="value-table"] .q-sheet .va-table').last();
+      const aligned = await table.evaluate(el => {
+        const cells=[...el.tBodies[0].rows].map(row=>row.cells[1]);
+        return cells.every(cell=>cell.classList.contains('q-decimal') && !cell.textContent.includes('µS/cm')) &&
+          [...el.tHead.querySelectorAll('th')].filter(h=>h.textContent.includes('µS/cm')).length===1;
+      });
+      assert.ok(aligned);
       const inspect = page.locator('details.q-heat-inspect').first();
       await inspect.locator('summary').focus();
       await page.keyboard.press('Enter');

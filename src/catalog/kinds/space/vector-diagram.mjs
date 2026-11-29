@@ -49,7 +49,7 @@ export function render({ vectors, axes, unit, notes }, { hue }) {
     detail: `Tail ${tuple(v.x, v.y)}; components ${formatValue(tuple(v.u, v.v), unit)}; magnitude ${formatValue(v.magnitude, unit)}. ${v.note}`,
   })) : []);
   return figure(w => {
-    const p = plane(w, padded(vectors.flatMap(v => [v.x, v.tipX]), .16), padded(vectors.flatMap(v => [v.y, v.tipY]), .2), { equal: true });
+    const p = plane(w, padded(vectors.flatMap(v => [v.x, v.tipX]), .16), padded(vectors.flatMap(v => [v.y, v.tipY]), .2), { equal: true, xTitle:axisName(axes[0]), yTitle:axisName(axes[1]) });
     const ends = vectors.map(v => p.pos(v.tipX, v.tipY));
     const marks = vectors.map((v, i) => {
       const start = p.pos(v.x, v.y), h = hues[i];
@@ -59,7 +59,7 @@ export function render({ vectors, axes, unit, notes }, { hue }) {
     }).join('');
     const labels = labelMarks(vectors.map((v, i) => ({ x: ends[i][0], y: ends[i][1], label: v.label, position: tuple(v.tipX, v.tipY) })), w, p.h, { obstacles: tickObstacle(p), gap: 8 });
     return { h: p.h, key: labels.key, body: p.frame + marks + labels.body };
-  }, { before: meta(axisName(axes[1]), `Horizontal: ${axisName(axes[0])}`), after: notes.map(text => meta(text)).join('') + legend });
+  }, { after: notes.map(text => meta(text)).join('') + legend });
 }
 
 export const examples = [

@@ -36,7 +36,7 @@ export function compile({groups},ctx) {
   const key = sets.flatMap(set => set.points.map(({label,description,coords}) => ({label,
     detail: `${label} · ${set.label}. ${coords.map((v,i) => `${axes[i].label}: ${formatValue(v,axes[i].unit)}`).join('; ')}. ${description}` })));
   const alt = [paragraph(`Three-axis point cloud. x: ${headers[0]}; y: ${headers[1]}; z: ${headers[2]}.`),
-    table(['Key','Point','Group',...headers,'Note'],sets.flatMap(set => set.points.map(p => ({...p,group:set.label}))).map(({label,group,coords,description},i) => [String(i+1),label,group,...coords.map(String),description]))];
+    table(['Point','Group',...headers,'Note'],sets.flatMap(set => set.points.map(p => ({...p,group:set.label}))).map(({label,group,coords,description}) => [label,group,...coords.map(String),description]))];
   return { spec:{ axes,sets,key }, alt, diagnostics:[] };
 }
 
@@ -53,16 +53,16 @@ export function render({axes,sets,key},ctx) {
   const labelledKey = [];
   sets.forEach(({points},g) => {
     const {id,glyph} = hues[g], paint = `${id}-mark`;
-    points.forEach(({coords}) => {
+    points.forEach(({coords,label}) => {
       const p = coords.map((v,i) => normalize(v,limits[i],box[i]));
       scene.points.push({p,paint,glyph,index});
-      scene.labels.push({p,text:String(index+1),kind:'key',index});
+      scene.labels.push({p,text:label,kind:'point',index});
       scene.lines.push({vertices:[p,[p[0],p[1],floor]],type:'grid'});
       labelledKey.push({...key[index++],paint,glyph});
     });
   });
   const legend = axisKey(axes.map(axisName)) + `<p class="sp-group-key">${sets.map(({label},g) => `<span><svg width="16" height="16" aria-hidden="true" viewBox="-8 -8 16 16">${plotGlyph(hues[g].glyph,`${hues[g].id}-mark`)}</svg>${escape(label)}</span>`).join('')}</p>`;
-  return spatialFigure(scene,ctx,{title:'Fixed-angle projected point cloud',key:labelledKey,legend});
+  return spatialFigure(scene,ctx,{title:'Fixed-angle projected point cloud',key:labelledKey,legend,directPoints:true});
 }
 
 function example(level,caption,prompt,axes,groups) {

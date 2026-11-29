@@ -27,9 +27,10 @@ export function compile({ dataset, mode = 'bar' }, ctx) {
   return result({ mode, name: d.title, total, unit: d.y.unit, parts }, alt);
 }
 export const styles = chartStyles(id, `
-& .q-part-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .35rem .75rem; list-style: none; padding: 0; margin-block: .55rem 0; }
-& .q-part-key li { display: grid; grid-template-columns: auto 1fr; gap: .12rem .45rem; align-items: center; font-size: .85rem; }
-& .q-part-key strong { grid-column: 2; font-variant-numeric: tabular-nums; }
+& .q-part-key { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.55rem 1rem; list-style:none; padding:0; margin-block:.65rem 0; }
+& .q-part-key li { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.15rem .45rem; align-items:center; padding-block:.3rem; border-block-start:1px solid var(--va-grid); font-size:.85rem; }
+& .q-part-key .q-part-metrics { grid-column:2; display:flex; flex-wrap:wrap; gap:.15rem .55rem; font-variant-numeric:tabular-nums; }
+& .q-part-metrics > span { white-space:nowrap; color:var(--va-ink-3); }
 `);
 export function render({ mode, name, total, unit, parts }, { hue }) {
   const hues = seriesHues(hue.id, parts.length);
@@ -55,7 +56,7 @@ export function render({ mode, name, total, unit, parts }, { hue }) {
     });
     return svg(w, 62, label, marks.join(''));
   });
-  return `${note(`Total · ${formatValue(total, unit)}`)}${draw}<ul class="q-part-key">${parts.map((p, i) => `<li tabindex="0" title="${e(describe(p))}" aria-label="${e(describe(p))}">${atMarker(hues[i], 8, 8, 16)}<bdi>${e(p.label)}</bdi><strong>${percent(p.share)}${mode === 'grid' ? ` · ${p.cells} squares` : ''} · ${e(formatValue(p.value, unit))}</strong></li>`).join('')}</ul>${mode === 'grid' ? note(gridNote) : ''}`;
+  return `${note(`Total · ${formatValue(total, unit)}`)}${draw}<ul class="q-part-key">${parts.map((p, i) => `<li tabindex="0" title="${e(describe(p))}" aria-label="${e(describe(p))}">${atMarker(hues[i], 8, 8, 16)}<bdi>${e(p.label)}</bdi><span class="q-part-metrics"><strong>${percent(p.share)}</strong><span>${e(formatValue(p.value, unit))}</span>${mode === 'grid' ? `<span>${p.cells} squares</span>` : ''}</span></li>`).join('')}</ul>${mode === 'grid' ? note(gridNote) : ''}`;
 }
 export const examples = [
   dataExample(id, 'introductory', { caption: 'Which surface covers most of the schoolyard?', prompt: 'Show each surface as part of the same measured area.',

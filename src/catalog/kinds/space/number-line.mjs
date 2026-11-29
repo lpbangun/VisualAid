@@ -38,19 +38,26 @@ export function compile({ dataset, intervals = [] }, ctx) {
 export function render({ axis: scaleAxis, title, points, bands }) {
   const bounds = padded([...points.map(p => p.value), ...bands.flatMap(({ lo, hi }) => [lo, hi].filter(x => x !== null))], .20);
   return figure(w => {
-    const l = 24, r = w - 24, y = 67 + bands.length * 39, x = linearScale(bounds, [l, r]);
+    const l = 24, r = w - 24, y = 58 + bands.length * 38, x = linearScale(bounds, [l, r]);
+    const onAxis = bands.map(({lo,hi,left,right},i) => {
+      const a=lo===null?l:x(lo), b=hi===null?r:x(hi);
+      const track=y-3-7*i;
+      const end=(value,closed,p,direction) => value===null ? arrow([p+8*direction,track],[p,track],paint(),'none',2,5) :
+        dot(p,track,2.4,paint(),closed ? paint() : 'var(--va-paper)');
+      return line([a,track],[b,track],paint(),i ? '6 3' : 'none',2.5)+end(lo,left,a,1)+end(hi,right,b,-1);
+    }).join('');
     const bodies = bands.map(({ text, lo, hi, left, right }, i) => {
-      const yy = 25 + i * 39, a = [lo === null ? l : x(lo), yy], b = [hi === null ? r : x(hi), yy];
+      const yy = 27 + i * 38, a = [lo === null ? l : x(lo), yy], b = [hi === null ? r : x(hi), yy];
       const heads = [[a, lo, left, b], [b, hi, right, a]].map(([p, v, closed, other]) => v === null ?
         arrow([p[0] + Math.sign(other[0] - p[0]) * 12, yy], p, paint(), 'none', 2.5) : dot(...p, 4.5, paint(), closed ? paint() : 'var(--va-paper)'));
-      return line(a, b, paint(), 'none', 2.5) + heads.join('') + `<text x="${(a[0] + b[0]) / 2}" y="${yy - 10}" text-anchor="middle">${escape(text)}</text>`;
+      return `<path d="M${a[0]} ${y}V${yy}H${b[0]}V${y}" fill="none" stroke="var(--va-rule)" stroke-dasharray="3 4"/>` + line(a, b, paint(), i ? '6 3' : 'none', 2.5) + heads.join('') + `<text x="${(a[0] + b[0]) / 2}" y="${yy - 10}" text-anchor="middle">${escape(text)}</text>`;
     }).join('');
-    const labels = labelMarks(points.map((p, i) => ({ x: x(p.value), y: y - 8 - (i % 2) * 17, label: p.label, position: formatValue(p.value, scaleAxis.unit) })), w, y + 35, {
-      obstacles: [{ x: 0, y: 0, width: w, height: y - 55 }, { x: 0, y: y + 4, width: w, height: 31 }], gap: 7,
+    const labels = labelMarks(points.map((p, i) => ({ x: x(p.value), y: y + 39 + (i % 2) * 23, label: p.label, position: formatValue(p.value, scaleAxis.unit) })), w, y + 92, {
+      obstacles: [{ x: 0, y: 0, width: w, height: y+24 }], gap: 7,
     });
-    return { h: y + 31, key: labels.key, body: bodies +
+    return { h: y + 92, key: labels.key, body: bodies + onAxis +
       `<g transform="translate(${l} ${y})">${axis(v => x(v) - l, ticks(bounds, w < 400 ? 5 : 8), { length: r - l })}</g>` +
-      points.map((p, i) => line([x(p.value), y - 8 - (i % 2) * 17], [x(p.value), y], 'var(--va-rule)', 'none', 1) + dot(x(p.value), y, 4)).join('') + labels.body };
+      points.map((p, i) => line([x(p.value), y + 39 + (i % 2) * 23], [x(p.value), y], 'var(--va-rule)', 'none', 1) + dot(x(p.value), y, 4)).join('') + labels.body };
   }, { before: meta(axisName(scaleAxis), title) });
 }
 

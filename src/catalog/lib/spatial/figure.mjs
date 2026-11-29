@@ -24,7 +24,7 @@ export function dash([a,b], length) {
   return Array.from({length: Math.ceil(n/2)}, (_,i) => [mix(a,b,2*i/n), mix(a,b,Math.min(1,(2*i+1)/n))]);
 }
 
-export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], accessory = '', legend = '', title, isolate = false } = {}) {
+export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], accessory = '', legend = '', title, isolate = false, directPoints = false } = {}) {
   const vertices = [...scene.faces.flatMap(f => f.vertices), ...scene.lines.flatMap(l => l.vertices), ...scene.points.map(p => p.p), ...scene.labels.map(l => l.p)];
   const {center,radius} = fit(vertices);
   const palette = { ...tokens.surfaces, ...tokens.ink,
@@ -70,8 +70,9 @@ export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], ac
     const [x,y] = project(label.p);
     return { ...label, x,y, width: label.kind === 'key' ? 18 : Math.max(12,label.text.length*7.5), height: 16 };
   });
-  const { placed } = directLabels(labels, {width: WIDTH,height: HEIGHT,gap: 8});
+  const { placed } = directLabels(labels, {width: WIDTH,height: HEIGHT,gap: 8,diagonal:directPoints, obstacles: directPoints ? scene.points.map(({p}) => {const [x,y]=project(p); return {x:x-4,y:y-4,width:8,height:8};}) : []});
   const callouts = placed.map(({ x,y,anchor,width,height,text,kind,index }) => {
+    if (kind === 'point') return `<path class="sp-leader" d="M${anchor.join(',')}L${fmt(x+width/2)},${fmt(y+height/2)}" fill="none" stroke="var(--va-rule)"/><text class="sp-point-text" x="${fmt(x+width/2)}" y="${fmt(y+12)}" text-anchor="middle">${escape(text)}</text>`;
     if (kind !== 'key') return `<text class="sp-axis-text sp-${kind}-label" x="${fmt(x+width/2)}" y="${fmt(y+12)}" text-anchor="middle">${escape(text)}</text>`;
     const cx = x+width/2, cy = y+height/2;
     return `<path class="sp-leader" d="M${anchor.join(',')}L${fmt(cx)},${fmt(cy)}" fill="none" stroke="var(--va-ink-3)" stroke-width="1"/><circle class="sp-badge" cx="${fmt(cx)}" cy="${fmt(cy)}" r="9" fill="var(--va-paper)" stroke="var(--va-ink-3)" stroke-width="${marks.has(index) ? 2.5 : 1}"/><text class="sp-key-text" x="${fmt(cx)}" y="${fmt(cy+4.2)}" text-anchor="middle">${escape(text)}</text>`;
@@ -112,12 +113,12 @@ export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], ac
   for (const p of scene.points) put('point',p.p, { paint:p.paint, glyph:p.glyph, index:p.index });
   const payload = { width: WIDTH, height: HEIGHT, pointSize, palette, center, radius, zoom, yaw: scene.yaw, pitch: scene.pitch,
     shift: [(l+h)/2,(t+b)/2], batches: batches.map(({key,...b}) => b), labels: scene.labels };
-  const keyMarkup = key.length ? `<div class="sp-key"><p class="sp-kicker">${isolate ? 'Parts' : 'Point key'}</p><ol class="sp-index">${key.map(({label, detail, paint, glyph},i) => {
+  const keyMarkup = key.length && !directPoints ? `<div class="sp-key"><p class="sp-kicker">${isolate ? 'Parts' : 'Point key'}</p><ol class="sp-index">${key.map(({label, detail, paint, glyph},i) => {
     const badge = `<span class="sp-ordinal">${i+1}</span>${glyph ? `<svg aria-hidden="true" width="16" height="16" viewBox="-8 -8 16 16">${plotGlyph(glyph,paint)}</svg>` : ''}`;
     return `<li><span class="sp-passive" title="${escape(detail)}">${badge}<bdi>${escape(label)}</bdi></span><button type="button" data-sp-part="${i}" aria-pressed="false" hidden>${badge}<bdi>${escape(label)}</bdi></button></li>`;
   }).join('')}</ol><p class="sp-detail" data-sp-detail hidden aria-live="polite"></p></div>` : '';
   const stateMarkup = state.length ? `<div class="sp-states"><p class="sp-kicker">Operating state</p><p class="sp-passive"><strong>${escape(first.label)}</strong> · ${escape(first.note)}</p><div class="sp-state-buttons" hidden role="group" aria-label="Operating state">${state.map(({label},i) => `<button type="button" data-sp-state="${i}" aria-pressed="${i === 0}">${escape(label)}</button>`).join('')}</div><p data-sp-state-note aria-live="polite" hidden></p><p class="sp-route-key"><span>━ Live</span><span>┄ Inactive</span></p></div>` : '';
-  return `<div class="spatial"${isolate ? ' data-sp-isolate' : ''}${key.length > 12 ? ' data-sp-dense' : ''}>${stateMarkup}<div class="sp-layout"><div class="sp-canvas-column">${accessory}<div class="sp-stage">${svg}</div><div class="sp-controls" hidden><button type="button" data-sp-reset>Reset view</button><span>Drag or use arrow keys to orbit. Scroll, pinch, or use + / − to zoom.</span></div></div>${keyMarkup}</div>${legend}<template data-sp-buffers>${escape(JSON.stringify(payload))}</template></div>`;
+  return `<div class="spatial"${isolate ? ' data-sp-isolate' : ''}${key.length > 12 || directPoints ? ' data-sp-dense' : ''}${directPoints ? ' data-sp-direct' : ''}>${stateMarkup}<div class="sp-layout"><div class="sp-canvas-column">${accessory}<div class="sp-stage">${svg}</div><div class="sp-controls" hidden><button type="button" data-sp-reset>Reset view</button><span>Drag or use arrow keys to orbit. Scroll, pinch, or use + / − to zoom.</span></div></div>${keyMarkup}</div>${legend}<template data-sp-buffers>${escape(JSON.stringify(payload))}</template></div>`;
 }
 
 export const axisKey = labels => `<p class="sp-axes-key">${labels.map((label,i) => `<span><b>${'xyz'[i]}</b> ${escape(label)}</span>`).join('')}</p>`;

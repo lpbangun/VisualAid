@@ -30,8 +30,9 @@ ${s} :is(.space-grid,.space-origin,.va-axis path) { shape-rendering: crispEdges;
 ${s} .space-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; color: var(--va-ink-3); font-size: .82rem; }
 ${s} .space-meta b { color: var(--va-ink); }
 ${s} .space-keys { display: flex; flex-wrap: wrap; gap: .35rem .6rem; margin-block: .35rem 0; }
-${s} .space-key { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .24rem; min-inline-size: 24px; min-block-size: 24px; max-inline-size: 100%; border-block-end: 1px dotted var(--va-rule); color: var(--va-ink-2); font-size: .83rem; }
+${s} .space-key { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .24rem; min-inline-size: 24px; min-block-size: 24px; max-inline-size: 100%; color: var(--va-ink-2); font-size: .83rem; }
 ${s} .space-key > bdi { grid-column: 2; }
+${s} .space-key:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:.18em; }
 ${s} .space-tip { grid-column: 1 / -1; max-inline-size: 24rem; }
 ${inspection(s, '.space-key', '.space-tip')}
 ${s} .space-omissions { font-size: .83rem; color: var(--va-ink-3); }

@@ -4,12 +4,12 @@
   "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1",
   "a2ui": { "protocol": "1.0", "componentPrefix": "Va" },
 
-  "surfaces": { "paper": "#ffffff", "paper-2": "#f8f9fb", "paper-3": "#f0f2f5" },
-  "ink": { "ink": "#0f1115", "ink-2": "#2a2d33", "ink-3": "#4a4e56", "muted": "#5a6373", "rule": "#7a8394", "grid": "#e4e7ec" },
+  "surfaces": { "paper": "#ffffff", "paper-2": "#f7f8fa", "paper-3": "#eef1f5" },
+  "ink": { "ink": "#12151a", "ink-2": "#2b303a", "ink-3": "#4a5262", "muted": "#5a6373", "rule": "#7a8394", "grid": "#dfe3e9" },
   "thresholds": { "textContrast": 4.5, "markContrast": 3, "cvdDeltaE": 8, "normalDeltaE": 15 },
 
   "hues": [
-    { "id": "blue",    "mark": "#2563eb", "ink": "#1a4ab3", "tint": "#e1f1ff", "dash": "solid",      "glyph": "square" },
+    { "id": "blue",    "mark": "#1d4ed8", "ink": "#1e3a8a", "tint": "#eef4ff", "dash": "solid",      "glyph": "square" },
     { "id": "green",   "mark": "#548c03", "ink": "#345a01", "tint": "#e8f5df", "dash": "9 5",        "glyph": "chevron" },
     { "id": "violet",  "mark": "#8151db", "ink": "#603ba6", "tint": "#f2ebff", "dash": "2 6",        "glyph": "diamond" },
     { "id": "amber",   "mark": "#a77f19", "ink": "#664c0b", "tint": "#f8efde", "dash": "12 4 2 4",   "glyph": "frame" },

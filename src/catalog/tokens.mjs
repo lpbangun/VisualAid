@@ -7,9 +7,9 @@ export const tokens = freeze({
   "hues": [
     {
       "id": "blue",
-      "mark": "#2563eb",
-      "ink": "#1a4ab3",
-      "tint": "#e1f1ff",
+      "mark": "#1d4ed8",
+      "ink": "#1e3a8a",
+      "tint": "#eef4ff",
       "dash": "solid",
       "glyph": "square"
     },
@@ -71,17 +71,17 @@ export const tokens = freeze({
     }
   ],
   "ink": {
-    "ink": "#0f1115",
-    "ink-2": "#2a2d33",
-    "ink-3": "#4a4e56",
+    "ink": "#12151a",
+    "ink-2": "#2b303a",
+    "ink-3": "#4a5262",
     "muted": "#5a6373",
     "rule": "#7a8394",
-    "grid": "#e4e7ec"
+    "grid": "#dfe3e9"
   },
   "surfaces": {
     "paper": "#ffffff",
-    "paper-2": "#f8f9fb",
-    "paper-3": "#f0f2f5"
+    "paper-2": "#f7f8fa",
+    "paper-3": "#eef1f5"
   },
   "allPairsSets": {
     "3": [

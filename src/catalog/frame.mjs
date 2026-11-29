@@ -16,7 +16,8 @@ export function renderFrame({ family, kind, caption, visual, alt, plain = false 
   const alternative = alt.map(block => block.type === 'table' && block.headers.length > 4 ?
     `<div class="va-table-scroll" tabindex="0" role="region" aria-label="Text alternative table; scroll across columns">${renderBlock(block)}</div>` : renderBlock(block)).join('');
   return `<figure class="va-frame" data-va-hue="${family.hue}">
-  <figcaption><span class="va-family">${marker(hueById[family.hue])} ${escape(family.name)}</span><span class="va-caption"><bdi>${escape(caption)}</bdi></span></figcaption>
+  <figcaption><strong class="va-caption"><bdi>${escape(caption)}</bdi></strong></figcaption>
+  <div class="va-family">${marker(hueById[family.hue], { size: 12 })} ${escape(family.name)}</div>
   ${plain ? '' : `<div class="va-visual" data-va-kind="${escape(kind)}">${visual}</div>`}
   <details class="va-alt"${plain ? ' open' : ''}><summary>Text alternative</summary>${alternative}</details>
 </figure>`;

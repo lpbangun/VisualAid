@@ -248,14 +248,14 @@ The palette is eight hues in a fixed cyclic order. It was chosen by search and i
 <!-- generated:palette -->
 | Hue | Mark | Text ink | Tint | Mark on paper-3 | Ink on paper-3 | Ink on tint | Line style | Glyph |
 |---|---|---|---|---|---|---|---|---|
-| blue | `#2563eb` | `#1a4ab3` | `#e1f1ff` | 4.61 | 7.00 | 6.82 | solid | square |
-| green | `#548c03` | `#345a01` | `#e8f5df` | 3.65 | 7.18 | 7.11 | 9 5 | chevron |
-| violet | `#8151db` | `#603ba6` | `#f2ebff` | 4.53 | 7.00 | 6.77 | 2 6 | diamond |
-| amber | `#a77f19` | `#664c0b` | `#f8efde` | 3.29 | 7.19 | 7.06 | 12 4 2 4 | frame |
-| magenta | `#950e4f` | `#950e4f` | `#ffe7ef` | 7.63 | 7.63 | 7.31 | 5 3 | bar |
-| orange | `#cf6f19` | `#7e410b` | `#ffebde` | 3.15 | 7.07 | 6.87 | 14 6 | hexagon |
-| teal | `#1f93b8` | `#0e586f` | `#e1f4fc` | 3.16 | 7.08 | 7.01 | 1 5 | circle |
-| red | `#b00d10` | `#a40b0e` | `#ffe7e2` | 6.43 | 7.11 | 6.75 | 8 3 2 3 2 3 | triangle |
+| blue | `#1d4ed8` | `#1e3a8a` | `#eef4ff` | 5.92 | 9.14 | 9.38 | solid | square |
+| green | `#548c03` | `#345a01` | `#e8f5df` | 3.61 | 7.10 | 7.11 | 9 5 | chevron |
+| violet | `#8151db` | `#603ba6` | `#f2ebff` | 4.48 | 6.93 | 6.77 | 2 6 | diamond |
+| amber | `#a77f19` | `#664c0b` | `#f8efde` | 3.26 | 7.12 | 7.06 | 12 4 2 4 | frame |
+| magenta | `#950e4f` | `#950e4f` | `#ffe7ef` | 7.55 | 7.55 | 7.31 | 5 3 | bar |
+| orange | `#cf6f19` | `#7e410b` | `#ffebde` | 3.12 | 7.00 | 6.87 | 14 6 | hexagon |
+| teal | `#1f93b8` | `#0e586f` | `#e1f4fc` | 3.13 | 7.01 | 7.01 | 1 5 | circle |
+| red | `#b00d10` | `#a40b0e` | `#ffe7e2` | 6.37 | 7.04 | 6.75 | 8 3 2 3 2 3 | triangle |
 <!-- /generated:palette -->
 
 Each hue has three steps with fixed jobs:
@@ -348,6 +348,14 @@ Composite kinds use `lib/probe/inner.mjs` to bind a one-level child with `bindVi
 For `compute.live`, the host supplies `computeLive(input, context)` as a trusted mount callback. A kind calls `runtime.computeLive(input, context)` only from a learner event; it gets bounded JSON synchronously or a promise of bounded JSON. Render its strings via text nodes, validate the returned data shape, handle failure/stale responses and clean up on unmount. Without the callback the learner gets the complete static render. The learner's input is not source evidence or author data.
 
 Use `drawing.mjs` for `linearScale`, `zeroDomain`, `axis`, `directLabels`, `legend`, `seriesHues`, `marker`, `lineStyle` and `formatValue`. Direct-label placement takes measured or conservative box dimensions in a shared coordinate space and returns `placed` and `omitted`; explain omissions in a visible key. Use at most four directly labelled series; `seriesHues(hue.id, count, { scatter: true })` uses the checked all-pairs sets rather than unrestricted hues. Read `tokens.mjs` for the token names; never define new colours. Inspect at 320 CSS pixels, in forced colours and with the keyboard.
+
+#### Optional inspection for SVG marks
+
+Quantity plots use the shared `lib/inspect.mjs` engine. To adopt it, put `data-va-inspection` on the chart wrapper and use `inspectionPlot({ axis, crosshair, together })` on the SVG. `axis` is `xy` for nearest in two dimensions, `x` or `y` for dominant-axis selection. `crosshair` is an optional `[left, bottom, top?]` in SVG coordinates. `together` adds peer values at the same x when there are at most four series at that x. Label obstacles use `data-va-axis-label`, `.q-axis-title`, or the shared `.va-axis` text.
+
+Stamp each **real SVG geometry element** with `datum(trustedShape, { x, y, series, name, hue, rows, order?, hit? })`. `x,y` is the anchor in the owning SVG’s viewBox (bar end for bars); the element itself supplies the ring geometry. Use a stable numeric `series`, a descriptive `name`, a catalog hue ID, and `rows: [[label, value, unit?], ...]` with the x and y readings first for crosshairs. `order` can override x for a categorical chart; `hit: [left, top, right, bottom]` is an optional explicit bar band or cell. It wins over the proximity search within the datum’s hit area. Otherwise the engine uses a 40 CSS-pixel radius with the current screen transform. Identical points have a deterministic pointer tie-break; arrow traversal retains all records. Responsive layouts can share one wrapper if the records are emitted in the same order in each layout.
+
+Re-export `mount` from the engine; the browser bundle can serialize that function unchanged. It adds one chart focus stop and a status lane, supports hover, tap/click to pin, arrow keys, Home/End and Escape, and removes all enhancement on cleanup. The tooltip avoids the active mark, pointer and axis labels; very tight plots can fall back to the status text if there is no legal placement. Use the named house faces from a host that already has them locally; otherwise they fall back to Georgia and system sans. Keep the projected chart complete without interactive controls, and always include the source-bound text alternative. Use real browser geometry at target widths rather than assuming viewBox units are CSS pixels.
 
 Run `node --test tests/catalog/*.test.mjs` (also run your family's tests) and `node scripts/catalog-check.mjs`. The shared conformance test covers schema validity, deterministic compilation/rendering, nonempty text alternatives, token use and the first declared fallback from the same example. Use `compileFallback(brief, proposal, options)` to force that first edge in tests, even for static kinds. Coordinate dependencies with the target builder if its entrypoint or compatible fields are not present yet; a words result does not count as a passing conformance check for a named target. Generate the standalone page with `node examples/catalog-atlas/build.mjs`, then open `examples/catalog-atlas/index.html` offline.
 

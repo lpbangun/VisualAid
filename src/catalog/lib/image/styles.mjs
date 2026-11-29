@@ -1,3 +1,5 @@
+import { focusRing, keyRadius } from '../presentation.mjs';
+
 // The classes are private to this family. Scope every selector to its kind.
 export function imageStyles(id) {
   const s = `[data-va-kind="${id}"]`;
@@ -16,12 +18,12 @@ ${s} .va-img-canvas > svg, ${s} .va-img-tiles { position: absolute; inset: 0; wi
 ${s} .va-img-credit { display: flex; flex-wrap: wrap; gap: .2rem .6rem; align-items: baseline; padding-block: .35rem; color: var(--va-muted); font-size: .75rem; }
 ${s} .va-img-lane { font-weight: 700; color: var(--va-hue-ink); }
 ${s} a { color: var(--va-hue-ink); outline-offset: 2px; display: inline-block; min-height: 24px; min-width: 24px; }
-${s} a:focus-visible { outline: 2px solid var(--va-ink); }
+${s} a:focus-visible { ${focusRing} }
 ${s} .va-img-description { color: var(--va-ink-2); font-size: .94rem; }
 ${s} :is(.va-img-numbered, .va-img-key ol, .va-img-strip) { list-style: none; padding: 0; margin: 0; }
 ${s} :is(.va-img-numbered, .va-img-key ol) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .45rem 1rem; border-block-start: 1px solid var(--va-grid); padding-block-start: .5rem; }
 ${s} .va-img-numbered strong { display: flex; gap: .5rem; align-items: baseline; }
-${s} .va-img-numbered strong span, ${s} .va-img-tiles span, ${s} .va-img-frame-head span { background: var(--va-hue-tint); color: var(--va-hue-ink); border: 1px solid var(--va-hue-mark); font: 700 .75rem/1.25 system-ui, sans-serif; font-variant-numeric: tabular-nums; padding: .19rem .38rem; }
+${s} .va-img-numbered strong span, ${s} .va-img-tiles span, ${s} .va-img-frame-head span { background: var(--va-hue-tint); color: var(--va-hue-ink); border: 1px solid var(--va-hue-mark); border-radius: ${keyRadius}; font: 700 .75rem/1.25 system-ui, sans-serif; font-variant-numeric: tabular-nums; padding: .19rem .38rem; }
 ${s} :is(.va-img-numbered, .va-img-key, .va-img-strip, .va-img-split-credits) p { margin-block: .2rem .4rem; font-size: .86rem; color: var(--va-ink-2); }
 ${s} .va-img-key summary { cursor: pointer; padding: .15rem .25rem; font-weight: 650; }
 ${s} .va-img-key summary:hover, ${s} .va-img-key details[open] summary { background: var(--va-hue-tint); color: var(--va-hue-ink); }
@@ -41,7 +43,7 @@ ${s} .va-img-reveal { position: absolute; inset: 0; clip-path: inset(0 calc(100%
 ${s} .va-img-divider { position: absolute; inset-block: 0; left: clamp(2px, var(--va-img-position,50%), calc(100% - 2px)); width: 4px; transform: translateX(-50%); background: var(--va-paper); border-inline: 1px solid var(--va-ink); }
 ${s} .va-img-slider { display: grid; grid-template-columns: auto minmax(0,1fr) 5ch; align-items: center; gap: .5rem; font-size: .82rem; padding-block: .3rem; }
 ${s} .va-img-slider input { margin: 0; width: 100%; min-width: 24px; min-height: 28px; accent-color: var(--va-hue-ink); }
-${s} .va-img-slider input:focus-visible { outline: 2px solid var(--va-ink); outline-offset: 2px; }
+${s} .va-img-slider input:focus-visible { ${focusRing} }
 ${s} .va-img-slider output { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
 ${s} .va-img-grid-head { display: flex; align-items: baseline; gap: .6rem; padding-block-end: .35rem; }
 ${s} .va-img-grid-head strong { font-size: 1.05rem; color: var(--va-hue-ink); }

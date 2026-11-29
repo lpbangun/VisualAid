@@ -1,4 +1,5 @@
 import { axis, directLabels, escape, linearScale } from '../../drawing.mjs';
+import { inspection, tickFont } from '../presentation.mjs';
 
 export const n = v => Number(v.toFixed(3));
 export const short = v => String(Number(v.toPrecision(4))).replace('-', '−');
@@ -16,23 +17,22 @@ ${s} .space-narrow { display: none; }
   ${s} .space-narrow { display: block; }
 }
 ${s} .space-svg text { font: 12px system-ui, sans-serif; fill: var(--va-ink); }
-${s} .space-svg .va-axis text { font-size: 11px; }
+${s} .space-svg .va-axis text { font: ${tickFont}; fill: var(--va-ink-2); font-variant-numeric: tabular-nums; }
 ${s} .space-svg .space-direct { font-weight: 620; paint-order: stroke; stroke: var(--va-paper); stroke-width: 3.5; stroke-linejoin: round; }
 ${s} .space-mark { stroke-linecap: round; stroke-linejoin: round; }
 ${s} .space-grid { stroke: var(--va-grid); }
 ${s} .space-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; color: var(--va-ink-3); font-size: .82rem; }
 ${s} .space-meta b { color: var(--va-ink); }
 ${s} .space-keys { display: flex; flex-wrap: wrap; gap: .35rem .6rem; margin-block: .35rem 0; }
-${s} .space-key { position: relative; display: inline-flex; align-items: center; gap: .24rem; min-inline-size: 24px; min-block-size: 24px; max-inline-size: 100%; border-block-end: 1px dotted var(--va-rule); color: var(--va-ink-2); font-size: .83rem; }
-${s} .space-key svg { flex: none; }
-${s} .space-tip { display: none; position: absolute; z-index: 1; inset-block-start: 100%; inset-inline-start: 0; min-inline-size: min(12rem, 68cqi); max-inline-size: min(19rem, 68cqi); padding: .35rem .52rem; background: var(--va-paper-2); border: 1px solid var(--va-rule); border-radius: .2rem; }
-${s} .space-key:is(:hover, :focus) .space-tip { display: block; }
-${s} .space-key:nth-child(n+2) .space-tip { position: static; }
+${s} .space-key { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .24rem; min-inline-size: 24px; min-block-size: 24px; max-inline-size: 100%; border-block-end: 1px dotted var(--va-rule); color: var(--va-ink-2); font-size: .83rem; }
+${s} .space-key > bdi { grid-column: 2; }
+${s} .space-tip { grid-column: 1 / -1; max-inline-size: 24rem; }
+${inspection(s, '.space-key', '.space-tip')}
 ${s} .space-omissions { font-size: .83rem; color: var(--va-ink-3); }
 ${s} .va-table { font-size: .82rem; }
 @media (forced-colors: active) {
   ${s} .space-svg :is(.space-mark, .space-leader, .space-origin) { stroke: currentColor; }
-  ${s} .space-svg text { fill: currentColor; }
+  ${s} .space-svg text, ${s} .space-svg .va-axis text { fill: currentColor; }
   ${s} .space-svg .space-direct { stroke: none; }
 }`;
 }
@@ -48,7 +48,7 @@ export function figure(draw, { before = '', after = '' } = {}) {
 export const meta = (a, b = '') => `<div class="space-meta"><b>${escape(a)}</b>${b ? `<span>${escape(b)}</span>` : ''}</div>`;
 export function detailKeys(entries) {
   return entries.length ? `<div class="space-keys">${entries.map(({ label, detail, icon = '' }) =>
-    `<span class="space-key" tabindex="0" aria-label="${escape(`${label}: ${detail}`)}" title="${escape(detail)}">${icon}<bdi>${escape(label)}</bdi><span class="space-tip" aria-hidden="true">${escape(detail)}</span></span>`).join('')}</div>` : '';
+    `<span class="space-key" role="group" tabindex="0" aria-label="${escape(`${label}: ${detail}`)}">${icon}<bdi>${escape(label)}</bdi><span class="space-tip" aria-hidden="true">${escape(detail)}</span></span>`).join('')}</div>` : '';
 }
 
 export function padded(values, fraction = .12) {
@@ -91,7 +91,7 @@ export function plane(w, xDomain, yDomain, { equal = false, fit = false, grid = 
   const xt = ticks(xDomain, w < 400 ? 4 : 7), yt = ticks(yDomain, w < 400 ? 4 : 6);
   const frame = `<rect x="${l}" y="${t}" width="${dx}" height="${dy}" rx="2" fill="var(--va-paper-2)" stroke="var(--va-grid)"/>` +
     (grid ? `<path class="space-grid" fill="none" d="${xt.map(v => `M${x(v)} ${t}V${b}`).join(' ')} ${yt.map(v => `M${l} ${y(v)}H${r}`).join(' ')}"/>` : '') +
-    `<path class="space-origin" fill="none" stroke="var(--va-rule)" stroke-width="1.1" d="${xDomain[0] < 0 && 0 < xDomain[1] ? `M${x(0)} ${t}V${b}` : ''} ${yDomain[0] < 0 && 0 < yDomain[1] ? `M${l} ${y(0)}H${r}` : ''}"/>` +
+    `<path class="space-origin" fill="none" stroke="var(--va-rule)" stroke-width="1.4" d="${xDomain[0] < 0 && 0 < xDomain[1] ? `M${x(0)} ${t}V${b}` : ''} ${yDomain[0] < 0 && 0 < yDomain[1] ? `M${l} ${y(0)}H${r}` : ''}"/>` +
     `<g transform="translate(${l} ${b})">${axis(v => x(v) - l, xt, { length: dx })}</g>` +
     `<g transform="translate(${l} ${t})">${axis(v => y(v) - t, yt, { orientation: 'left', length: dy })}</g>`;
   const clip = body => `<svg x="${l}" y="${t}" width="${dx}" height="${dy}" viewBox="${l} ${t} ${dx} ${dy}" overflow="hidden">${body}</svg>`;

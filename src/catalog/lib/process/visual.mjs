@@ -1,4 +1,5 @@
 import { escape, lineStyle, marker } from '../../drawing.mjs';
+import { focusRing, inspection, keyRadius } from '../presentation.mjs';
 
 export const bdi = value => `<bdi>${escape(value)}</bdi>`;
 export const svg = (width, height, content, stretch = false) => `<svg class="p-figure" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"${stretch ? ' preserveAspectRatio="none"' : ''} aria-hidden="true" focusable="false">${content}</svg>`;
@@ -31,7 +32,7 @@ export function labelLines(label, width, size) {
 }
 
 export const key = (entries, label = 'Figure key') => `<div role="group" aria-label="${escape(label)}" class="p-key">${entries.map(({ tag, label, note }) =>
-  `<div class="p-key-item" tabindex="0"><span class="p-index">${escape(tag)}</span><span>${bdi(label)}</span><span class="p-detail">${bdi(note)}</span></div>`).join('')}</div>`;
+  `<div class="p-key-item" role="group" tabindex="0" aria-label="${escape(`${tag}. ${label}: ${note}`)}"><span class="p-index">${escape(tag)}</span><span>${bdi(label)}</span><span class="p-detail" aria-hidden="true">${bdi(note)}</span></div>`).join('')}</div>`;
 export const numbered = parts => parts.map(({ label, description }, i) => ({ tag: i + 1, label, note: description }));
 
 export function visualStyles(id, extra = '') {
@@ -49,11 +50,11 @@ ${s} .p-paper { fill: var(--va-paper); stroke: var(--va-rule); }
 ${s} .p-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .3rem .8rem; margin-block: .65rem 0; }
 ${s} .p-key-item { display: grid; grid-template-columns: auto 1fr; align-content: start; align-items: baseline; min-block-size: 24px; gap: .1rem .45rem; position: relative; font-size: .875rem; }
 ${s} .p-index { display: inline-grid; place-items: center; min-inline-size: 1.4em; font-weight: 700; color: var(--va-hue-ink); }
-${s} .p-detail { display: none; grid-column: 1 / -1; color: var(--va-ink); border-inline-start: 2px solid var(--va-rule); padding-inline-start: .45rem; overflow-wrap: anywhere; }
-${s} .p-key-item:is(:hover, :focus) .p-detail { display: block; }
+${s} .p-detail { grid-column: 1 / -1; }
+${inspection(s, '.p-key-item', '.p-detail')}
 ${s} label.p-control { display: flex; flex-wrap: wrap; gap: .35rem .75rem; align-items: center; font-weight: 650; font-size: .9rem; margin-block: 0 .65rem; }
-${s} select { font: inherit; min-block-size: 32px; min-inline-size: 24px; max-inline-size: 100%; color: var(--va-ink); background: var(--va-paper-2); border: 1px solid var(--va-rule); border-radius: .25rem; padding-inline: .35rem; }
-${s} select:focus-visible { outline: 2px solid var(--va-ink); outline-offset: 2px; }
+${s} select { font: inherit; min-block-size: 32px; min-inline-size: 24px; max-inline-size: 100%; color: var(--va-ink); background: var(--va-paper-2); border: 1px solid var(--va-rule); border-radius: ${keyRadius}; padding-inline: .35rem; }
+${s} select:focus-visible { ${focusRing} }
 @media (forced-colors: active) {
   ${s} .p-line, ${s} .p-quiet, ${s} .p-node, ${s} .p-paper { stroke: currentColor; }
   ${s} .p-node, ${s} .p-paper { fill: var(--va-paper); }

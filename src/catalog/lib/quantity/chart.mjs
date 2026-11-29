@@ -1,4 +1,5 @@
 import { axis, axisName, escape, legend, linearScale, marker, zeroDomain } from '../../drawing.mjs';
+import { tickFont } from '../presentation.mjs';
 
 export const e = escape;
 export const size = n => Number(n.toFixed(4));
@@ -64,6 +65,7 @@ export function chartStyles(id, extra = '') {
 }
 & .q-chart { width: 100%; height: auto; display: block; overflow: visible; direction: ltr; }
 & .q-chart text { fill: var(--va-ink-2); font: 13px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+& .q-chart .va-axis text { font: ${tickFont}; font-variant-numeric: tabular-nums; }
 & .q-chart .q-small { font-size: 11px; }
 & .q-chart .q-strong { font-weight: 700; }
 & .q-chart .q-grid { stroke: var(--va-grid); stroke-width: 1; }
@@ -73,14 +75,14 @@ export function chartStyles(id, extra = '') {
 & .q-chart .q-ink { fill: var(--va-hue-ink); }
 & .q-chart .q-paper { fill: var(--va-paper); }
 & .q-chart .q-on-mark { fill: var(--va-ink); }
-& .q-chart .q-trace { fill: none; stroke: var(--va-hue-mark); stroke-width: 2.4; stroke-linejoin: round; }
+& .q-chart .q-trace { fill: none; stroke: var(--va-hue-mark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 & .q-chart .q-edge { fill: none; stroke: var(--va-hue-ink); stroke-width: 1.5; }
 & .q-chart .q-tint { fill: var(--va-hue-tint); }
 & .q-chart .q-target { outline: none; }
 & .q-chart .q-hit { fill: transparent; stroke: none; pointer-events: all; }
 & .q-chart .q-tip { visibility: hidden; pointer-events: none; overflow: visible; }
-& .q-chart .q-tip > div { background: var(--va-paper-2); color: var(--va-ink); border-left: 3px solid var(--va-hue-ink); padding: 3px 6px; font: 12px/1.3 system-ui, sans-serif; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-& .q-chart .q-target:is(:focus-visible, :hover) .q-hit { stroke: var(--va-ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+& .q-chart .q-tip > div { background: var(--va-paper-2); color: var(--va-ink-2); border-inline-start: 2px solid var(--va-rule); padding: 3px 6px; font: 12px/1.3 system-ui, sans-serif; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+& .q-chart .q-target:is(:focus-visible, :hover) .q-hit { stroke: var(--va-ink); stroke-width: 2; stroke-dasharray: 4 3; }
 & .q-chart .q-target:is(:focus-visible, :hover) .q-tip { visibility: visible; }
 & .q-chart:has(.q-target:hover) .q-target:not(:hover) .q-tip { visibility: hidden; }
 & .q-head { display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: .8rem; font-size: .86rem; font-weight: 650; margin-block-end: .45rem; color: var(--va-ink-2); }

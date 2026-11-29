@@ -23,7 +23,7 @@ export function render({ x, y, rows, series }, { hue }) {
   const palette = seriesHues(hue.id,4);
   const hues = rows.map((_,i)=>palette[i%palette.length]);
   return responsive((w,narrow)=>{
-    const left=narrow?44:57, top=44, bottom=top+Math.max(narrow?204:254,rows.length*20);
+    const left=narrow?44:57, top=44, bottom=top+Math.max(narrow ? (rows.length === 4 ? 281 : 204) : 254,rows.length*20);
     const reserve=Math.max(...rows.map(r=>widthOf(r.label)))+19;
     const direct=reserve < w*.44;
     const right=w-(direct?reserve:20), start=left+24;

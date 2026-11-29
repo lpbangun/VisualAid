@@ -1,6 +1,12 @@
 import { readFileSync, statSync } from 'node:fs';
 import { readBrief } from '../explainer/v2/brief.mjs';
-import { readAssets } from '../explainer/v2/images.mjs';
+import { definitions } from './definitions.mjs';
+import { readEvidence } from './evidence.mjs';
+import { imageLane, readCatalogAssets } from './images/admission.mjs';
+import { compiledData } from './json.mjs';
+import { exampleAssets } from './lib/image/example-options.mjs';
+import { createMountRuntime } from './runtime.mjs';
+export { acquireGeneratedImage, acquireSourcedPhoto } from './images/evaluate.mjs';
 import { Diagnostic, canonical, freeze, hash, readJSON } from '../explainer/v2/validate.mjs';
 import { bindingContext } from './bind.mjs';
 import { KindDiagnostic, identifier, requireAt } from './contracts.mjs';
@@ -26,10 +32,18 @@ for (const entry of catalog.kinds) {
   const schema = freeze(readJSON(module.schema));
   assertSchema(schema);
   modules.set(entry.id, { module, schema });
+  definitions.set(entry.id, { ...entry, module, family: families.get(entry.family) });
 }
 export const assets = freeze({ tokens: new URL('./tokens.css', import.meta.url).href, frame: new URL('./frame.css', import.meta.url).href });
 export const version = catalog.version;
-export const registeredKinds = Object.freeze([...modules.values()].map(({ module }) => module));
+export const registeredKinds = Object.freeze(await Promise.all([...modules.values()].map(async ({ module }) => {
+  if (!module.examples?.some(example => example.imageFixture)) return module;
+  // The exported example contract is always usable with sync compile(). These
+  // local fixture assets run through the same evaluator as host acquisitions.
+  const examples = await Promise.all(module.examples.map(async example => ({ ...example,
+    assets: await exampleAssets(example, { includeFallback: true }) })));
+  return Object.freeze({ ...module, examples: Object.freeze(examples) });
+})));
 export const kindStyles = () => registeredKinds.map(module => {
   const css = module.styles ?? '';
   if (typeof css !== 'string' || /<\/style|@import|url\s*\(/i.test(css)) throw new TypeError(`Use local CSS for ${module.id}.`);
@@ -69,16 +83,18 @@ function validAlt(block) {
 function prepare(entry, data, fields, captionId) {
   const { module, schema } = modules.get(entry.id);
   validateFields(fields, schema, '/fields');
-  const { ctx, checkKeep, checkAssets, bindings, refs, rasterRefs } = bindingContext(data);
+  const requirements = new Map(entry.requires.map(id => [id, '/kind']));
+  const { ctx, checkKeep, checkAssets, assetIssue, bindings, refs, rasterRefs, rasterMedia } = bindingContext({ ...data,
+    lane: imageLane(entry.id), capabilityRequirements: requirements, staticChildren: entry.id === 'small-multiples' });
   const caption = ctx.claim(captionId, '/caption');
-  const result = readJSON(module.compile(freeze(fields), ctx), '/$compiled');
+  const result = compiledData(module.compile(freeze(fields), ctx));
   if (!keys(result, ['spec', 'alt', 'diagnostics']) || !result.spec || Array.isArray(result.spec) || typeof result.spec !== 'object' ||
     !Array.isArray(result.alt) || !result.alt.length || !result.alt.every(validAlt) || !Array.isArray(result.diagnostics) ||
     !result.diagnostics.every(d => keys(d, ['code', 'path', 'severity', 'message', 'repair']) && ['warning', 'info'].includes(d.severity) &&
       [d.code, d.message, d.repair].every(str) && typeof d.path === 'string' && (d.path === '' || d.path.startsWith('/')))) {
     throw new TypeError(`Invalid compiled output from ${entry.id}`);
   }
-  return { ...result, caption, bindings: bindings(), refs: refs(), checkKeep, checkAssets, rasterRefs: rasterRefs() };
+  return { ...result, caption, bindings: bindings(), refs: refs(), checkKeep, checkAssets, assetIssue, requirements, rasterMedia, rasterRefs: rasterRefs() };
 }
 
 const produced = new WeakMap();
@@ -90,7 +106,7 @@ const proposalSchema = {
     // The selected module validates the entire fields object.
     fields: { type: 'object' } },
 };
-function compileBound(data, raw, capabilities, forceFallback) {
+function compileBound(data, raw, capabilities, forceFallback, skipImages = false) {
   const diagnostics = [];
   let requestedKind = null;
   try {
@@ -114,11 +130,12 @@ function compileBound(data, raw, capabilities, forceFallback) {
       diagnostics.push(issue('visual-policy', '/kind', 'warning', 'Host policy selected words instead of a visual.', 'Offer the source-bound text alternative.'));
       entry = null;
     }
-    while (entry && (forceFallback || entry.requires.some(id => !capabilities.has(id)) || !selected)) {
+    const missingCaps = () => [...(selected?.requirements ?? new Map(entry.requires.map(id => [id, '/kind'])))].filter(([id]) => !capabilities.has(id));
+    while (entry && (forceFallback || !selected || missingCaps().length || (skipImages && imageLane(entry.id) && selected.assetIssue()))) {
       if (visited.has(entry.id)) throw new Error(`Fallback loop reached ${entry.id}`);
       visited.add(entry.id);
-      const missing = entry.requires.filter(id => !capabilities.has(id));
-      diagnostics.push(issue('kind-fallback', '/kind', 'warning', `${entry.id} → ${entry.fallback}${missing.length ? ` (missing ${missing.join(', ')})` : ''}.`, 'Declare the optional capabilities only if the host provides them.'));
+      const missing = missingCaps();
+      diagnostics.push(issue('kind-fallback', missing[0]?.[1] ?? '/kind', 'warning', `${entry.id} → ${entry.fallback}${missing.length ? ` (missing ${missing.map(([id]) => id).join(', ')})` : ''}.`, 'Declare the optional capabilities only if the host provides them.'));
       forceFallback = false;
       const target = kinds.get(entry.fallback);
       if (!target) { entry = null; break; }
@@ -149,7 +166,8 @@ function compileBound(data, raw, capabilities, forceFallback) {
       caption: primary.caption, spec: entry ? selected.spec : {}, alt: primary.alt, bindings: primary.bindings, refs: primary.refs,
       media: entry ? selected.rasterRefs : [] };
     const compiled = freeze({ ...result, revision: hash(result), diagnostics });
-    produced.set(compiled, new Map(entry ? selected.rasterRefs.map(({ id }) => [id, data.media.get(id)]) : []));
+    produced.set(compiled, { rasters: entry ? selected.rasterMedia : new Map(), capabilities: [...capabilities],
+      required: entry ? [...selected.requirements.keys()] : [] });
     return compiled;
   } catch (e) {
     if (!(e instanceof Diagnostic || e instanceof KindDiagnostic)) throw e;
@@ -158,11 +176,24 @@ function compileBound(data, raw, capabilities, forceFallback) {
 }
 
 export function createCatalogHost(brief, options) {
-  const data = { ...readBrief(brief), media: readAssets(options?.assets ?? []) };
+  const data = readBrief(brief);
+  data.media = readCatalogAssets(options?.assets ?? []);
+  data.evidence = readEvidence(options?.evidence, data);
   const capabilities = effective(options, data.b.policy);
   return Object.freeze({ discover: () => discovery(capabilities, allowVisuals(data)),
     compile: proposal => compileBound(data, proposal, capabilities, false),
-    compileFallback: proposal => compileBound(data, proposal, capabilities, true) });
+    compileFallback: proposal => compileBound(data, proposal, capabilities, true),
+    async compileImage(proposal, request, adapters) {
+      const { acquireForProposal } = await import('./lib/image/host.mjs');
+      return acquireForProposal(proposal, request, adapters, {
+        capabilities, allowVisuals: allowVisuals(data), compile: p => compileBound(data, p, capabilities, false),
+        bind: p => prepare(kinds.get(p.kind), { ...data, media: new Map() }, p.fields, p.caption).spec,
+        select: (p, admissions) => {
+          const media = new Map([...data.media, ...readCatalogAssets(admissions)]);
+          return compileBound({ ...data, media }, p, capabilities, false, true);
+        },
+      });
+    } });
 }
 export const compile = (brief, proposal, options) => createCatalogHost(brief, options).compile(proposal);
 export const compileFallback = (brief, proposal, options) => createCatalogHost(brief, options).compileFallback(proposal);
@@ -174,15 +205,29 @@ export function render(result) {
   checked(result);
   const plain = result.kind === 'words';
   const family = families.get(kinds.get(plain ? result.requestedKind : result.kind).family);
-  const media = produced.get(result);
-  const raster = id => {
-    const asset = media.get(id);
-    if (!asset) throw new TypeError('Only rasters bound by this kind may be rendered.');
-    return `data:${asset.basis.mime};base64,${asset.bytes.toString('base64')}`;
-  };
+  const raster = id => rasterSource(result, id);
   const visual = plain ? '' : modules.get(result.kind).module.render(result.spec, freeze({ family, hue: hueById[family.hue], tokens, raster }));
   if (typeof visual !== 'string' || (!plain && !visual.trim())) throw new TypeError(`Invalid renderer output from ${result.kind}`);
   return renderFrame({ family, kind: result.kind, caption: result.caption, visual, alt: result.alt, plain });
+}
+
+export function mountPolicy(result) {
+  checked(result);
+  const { capabilities, required } = produced.get(result);
+  return freeze({ capabilities: [...capabilities], required: [...required] });
+}
+export function rasterSource(result, id) {
+  checked(result);
+  const asset = produced.get(result).rasters.get(id);
+  if (!asset) throw new TypeError('Only rasters bound by this kind may be rendered.');
+  return `data:${asset.basis.mime};base64,${asset.bytes.toString('base64')}`;
+}
+export function mount(root, result, { capabilities, computeLive, reducedMotion } = {}) {
+  const declared = mountPolicy(result).capabilities;
+  const limited = capabilities ? new Set(capabilities) : new Set(declared);
+  const runtime = createMountRuntime({ entries: definitions, capabilities: declared.filter(id => limited.has(id)),
+    raster: id => rasterSource(result, id), computeLive, reducedMotion });
+  return runtime.mountKind(result.kind, root, result.spec);
 }
 
 // For hosts emitting a trusted browser bundle, not for evaluating proposal strings.

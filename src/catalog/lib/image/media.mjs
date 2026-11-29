@@ -1,7 +1,7 @@
 import { identifier, items, list, object, paragraph, requireAt } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
 import { hueById, tokens } from '../../tokens.mjs';
-import { compileApprovedAnnotations, numberedTextKey, renderAnnotationKey, renderAnnotationOverlay } from '../../images/index.mjs';
+import { compileApprovedAnnotations, numberedTextKey, renderAnnotationKey, renderAnnotationOverlay } from '../../images/annotations.mjs';
 
 const int = (minimum, maximum) => ({ type: 'integer', minimum, maximum });
 const fraction = { type: 'number', minimum: 0, maximum: 1 };

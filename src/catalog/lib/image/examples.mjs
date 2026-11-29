@@ -153,6 +153,8 @@ function gridExample(n) {
 }
 
 export function imageExamples(kind) {
+  // The browser renderer imports the kind, not its Node-only fixture authoring.
+  if (typeof Buffer === 'undefined') return [];
   return levelName.map((_, n) => {
     if (kind === 'image-grid') return gridExample(n);
     if (kind === 'image-sequence') return framesExample(kind, n, n ? folds : shadows);

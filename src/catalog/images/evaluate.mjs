@@ -140,12 +140,25 @@ async function record(host, verdicts, verdict) {
   verdicts.push(verdict);
   try { await host.recordVerdict(structuredClone(verdict)); return true; } catch { return false; }
 }
-async function store(host, verdicts, {image, annotations, key, dropped}) {
+// A live passing result is an admission handle; copying its public metadata
+// cannot mint one. Bytes and verdict metadata are detached from host adapters.
+const admissions = new WeakMap();
+export function readImageAdmission(handle) {
+  const admission = admissions.get(handle);
+  if (!admission) throw new TypeError('Expected a live passing image acquisition result.');
+  return structuredClone(admission);
+}
+
+async function store(host, verdicts, {image, annotations, key, dropped}, prepared) {
   try {
     const assetId = await host.storeImage(structuredClone(image));
     requireThat(isId(assetId), 'Expected an opaque local asset ID.');
     const {bytes, ...basis} = image;
-    return {status:'show', asset:{id:assetId, ...basis}, annotations, key, dropped, verdicts};
+    const result = {status:'show', asset:{id:assetId, ...basis}, annotations, key, dropped, verdicts};
+    const located = new Map(annotations.map(a => [a.entity.id, a.geometry]));
+    const marks = prepared.bound.map(({ entity, type }) => ({ entity: entity.id, type, geometry: located.get(entity.id) ?? null }));
+    admissions.set(result, structuredClone({ ...image, id: assetId, marks, subject: prepared.subject, verdict: verdicts.at(-1) }));
+    return result;
   } catch { return fallback('Local image storage failed.', verdicts); }
 }
 
@@ -163,7 +176,7 @@ export async function acquireGeneratedImage(input, host) {
     try { candidate = await host.generate(request); } catch { /* generic failure, no provider error retained */ }
     const assessed = await assess(candidate, prepared, host.evaluate);
     if (!await record(host, verdicts, assessed.verdict)) return fallback('Image verdict could not be recorded.', verdicts);
-    if (assessed.verdict.pass) return store(host, verdicts, assessed);
+    if (assessed.verdict.pass) return store(host, verdicts, assessed, prepared);
     failed = Object.keys(assessed.verdict.checks).filter(k => assessed.verdict.checks[k].status === 'fail');
   }
   return fallback('Generated image failed evaluation twice.', verdicts);
@@ -183,5 +196,5 @@ export async function acquireSourcedPhoto(input, host) {
   if (candidate === null) return fallback('Image search found no candidate.');
   const verdicts = [], assessed = await assess(candidate, prepared, host.evaluate);
   if (!await record(host, verdicts, assessed.verdict)) return fallback('Image verdict could not be recorded.', verdicts);
-  return assessed.verdict.pass ? store(host, verdicts, assessed) : fallback('Sourced photo failed evaluation.', verdicts);
+  return assessed.verdict.pass ? store(host, verdicts, assessed, prepared) : fallback('Sourced photo failed evaluation.', verdicts);
 }

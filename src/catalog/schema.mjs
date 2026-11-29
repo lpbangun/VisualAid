@@ -1,4 +1,4 @@
-import { canonical, path, record } from '../explainer/v2/validate.mjs';
+import { canonical, path, record } from './json.mjs';
 import { requireAt } from './contracts.mjs';
 
 // This closed subset is intentionally smaller than a general JSON Schema engine.

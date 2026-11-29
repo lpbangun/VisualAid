@@ -1,9 +1,9 @@
 import { freeze, get } from '../explainer/v2/validate.mjs';
 import { requireAt } from './contracts.mjs';
 
-export function bindingContext({ b, sources, claims, entities, relationships, datasets, media = new Map() }) {
-  const used = { claims: new Set(), entities: new Set(), relationships: new Set(), datasets: new Set(), assets: new Set() };
-  const raster = new Map(), missingMedia = [];
+export function bindingContext({ b, sources, claims, entities, relationships, datasets, evidence, media = new Map(), lane, capabilityRequirements, staticChildren = false }) {
+  const used = { claims: new Set(), entities: new Set(), relationships: new Set(), datasets: new Set(), assets: new Set(), textTables: new Set(), matrices: new Set(), code: new Set() };
+  const raster = new Map(), rasterMedia = new Map(), missingMedia = [];
   const { id, need, dataset, asset, keep } = b.task;
   const ctx = Object.freeze({
     task: freeze({ id, need, dataset, asset, keep }),
@@ -29,10 +29,38 @@ export function bindingContext({ b, sources, claims, entities, relationships, da
       used.datasets.add(id);
       return freeze({ ...d, title: ctx.claim(d.claim, at), rows: d.rows.map(r => ({ ...r, object: r.entity ? ctx.entity(r.entity, at) : null })) });
     },
-    asset(id, at, { kind, basis, adapt = false } = {}) {
+    code(id, at) {
+      const label = ctx.claim(id, at);
+      if (!evidence?.code.has(id)) return label;
+      used.code.add(id);
+      return evidence.code.get(id);
+    },
+    codeEntity(id, at) {
+      const entity = ctx.entity(id, at);
+      return freeze({ ...entity, label: ctx.code(entities.get(id).label, at) });
+    },
+    textTable(id, at) {
+      const source = get(evidence?.textTables ?? new Map(), id, at, 'text table');
+      used.textTables.add(id);
+      return freeze({ id, title: ctx.claim(source.claim, at), headers: source.headers.map(key => ctx.claim(key, at)),
+        rows: source.rows.map(row => row.map(key => ctx.code(key, at))) });
+    },
+    matrix(id, at) {
+      const source = get(evidence?.matrices ?? new Map(), id, at, 'matrix');
+      used.matrices.add(id);
+      return freeze({ id, title: ctx.claim(source.claim, at), rowLabels: source.rowLabels.map(key => ctx.claim(key, at)),
+        columnLabels: source.columnLabels.map(key => ctx.claim(key, at)), values: source.values, unit: source.unit });
+    },
+    requireCapabilities(ids, at) {
+      for (const id of ids) {
+        if (staticChildren && (id === 'render.interact' || id === 'render.motion')) continue;
+        capabilityRequirements?.set(id, capabilityRequirements.get(id) ?? at);
+      }
+    },
+    asset(id, at, { kind, basis, adapt = false, imageLane = lane } = {}) {
       // The evidence and alt still compile if this visual is never selected.
       used.assets.add(id);
-      const a = media.get(id);
+      const a = media.get(imageLane ? `${imageLane}:${id}` : id);
       const unavailable = (code, path, message) => { missingMedia.push({ code, path, message }); return null; };
       if (!a) return unavailable('asset-unavailable', at, 'The host has not supplied the selected raster.');
       for (const right of adapt ? ['display', 'adaptation'] : ['display']) {
@@ -45,7 +73,9 @@ export function bindingContext({ b, sources, claims, entities, relationships, da
         if (basis[key] !== a.basis[key]) return unavailable('asset-basis-mismatch', at, 'The selected raster basis has changed.');
       }
       const ref = freeze({ id, kind: a.kind, basis: structuredClone(a.basis), provenance: structuredClone(a.provenance) });
+      requireAt(!raster.has(id) || rasterMedia.get(id) === a, at, 'Use distinct asset IDs for different rasters in a visual.', { code: 'asset-id-conflict' });
       raster.set(id, ref);
+      rasterMedia.set(id, a);
       return ref;
     },
   });
@@ -58,9 +88,10 @@ export function bindingContext({ b, sources, claims, entities, relationships, da
   };
   const bindings = () => Object.fromEntries(Object.entries(used).map(([k, ids]) => [k, [...ids].sort()]));
   const refs = () => [...new Set([...used.claims].flatMap(id => claims.get(id).sources))].sort().map(id => sources.get(id));
+  const assetIssue = () => missingMedia[0];
   const checkAssets = () => {
-    const first = missingMedia[0];
+    const first = assetIssue();
     if (first) requireAt(false, first.path, first.message, { code: first.code, severity: 'withheld', repair: 'Supply an admitted local raster with display rights and the required adaptation permission and basis, or choose words.' });
   };
-  return { ctx, checkKeep, checkAssets, bindings, refs, rasterRefs: () => [...raster.values()] };
+  return { ctx, checkKeep, checkAssets, assetIssue, bindings, refs, rasterMedia, rasterRefs: () => [...raster.values()] };
 }

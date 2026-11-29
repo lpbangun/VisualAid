@@ -1,5 +1,5 @@
 import { identifier, items, list, object, paragraph, requireAt } from '../../contracts.mjs';
-import { MAX_ANNOTATIONS } from '../../images/index.mjs';
+import { MAX_ANNOTATIONS } from '../../images/contracts.mjs';
 import { creditText, entityLine, geometryEvidence, picture, sourceFields } from './media.mjs';
 
 export const evaluatedSchema = annotated => object({ ...sourceFields, parts: list(identifier, 1, MAX_ANNOTATIONS),
@@ -28,6 +28,8 @@ export function compileEvaluated(fields, ctx, lane) {
   const evaluation = ref?.provenance.evaluation;
   requireAt(!ref || evaluation?.lane === lane && evaluation.sha256 === ref.basis.sha256,
     '/fields/asset', 'Use the catalog image host to acquire and evaluate this raster.', { code: 'image-not-evaluated' });
+  requireAt(!evaluation || evaluation.subject.parts.length === parts.length && evaluation.subject.parts.every(p => partsById.has(p.id)),
+    '/fields/parts', 'Use the source part selection evaluated for this raster.', { code: 'subject-parts-mismatch' });
   const media = picture(ref, lane);
   const annotations = [];
   if (evaluation) {

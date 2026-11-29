@@ -23,7 +23,10 @@ const { script, notices, manifest } = await bundleClient(generated);
 
 const advertisedCatalogs = catalogs.map(c => c.id);
 const capabilities = catalog.capabilities.map(c => c.id);
-const specimens = new Map(registeredKinds.map(module => [module.id, module.examples.find(e => e.level === 'introductory')]));
+const advancedNotes = new Set(['value-table', 'state-machine', 'cell-grid', 'annotated-illustration', 'code-trace',
+  'network-schematic', 'function-plot', 'parameter-probe']);
+const specimens = new Map(registeredKinds.map(module => [module.id,
+  module.examples.find(e => e.level === (advancedNotes.has(module.id) ? 'advanced' : 'introductory'))]));
 const slots = new Map(), seals = Object.create(null);
 function add(id, examples, first, passage) {
   const rasters = Object.create(null);
@@ -96,7 +99,11 @@ const html = `<!doctype html>
     <p class="eyebrow">02 / Beyond a comparison</p>
     <h2 id="reading-title">Choose the form that fits the question</h2>
     <p>Read how a process moves, where a passage puts its emphasis, or how layers fit together. These notes use the same component contract, while each drawing uses its own source and form.</p>
-    <div class="field-notes">${entries.map(e => `<section class="note"><h3>${escape(e.title)}</h3><p>${escape(slots.get(e.kind).passage)}</p><div data-slot="${e.kind}" class="slot"></div></section>`).join('')}</div>
+    <div class="field-notes">${entries.map(e => {
+      const example = specimens.get(e.kind);
+      return `<section class="note"><p class="eyebrow">${escape(example.level)}</p><h3>${escape(e.title)}</h3><p>${escape(slots.get(e.kind).passage)}</p>
+      <div data-slot="${e.kind}" class="slot"></div><details class="writer-prompt"><summary>Writer prompt</summary><p>${escape(example.writerPrompt)}</p></details></section>`;
+    }).join('')}</div>
   </section>
   <aside class="inspector" aria-labelledby="messages-title">
     <p class="eyebrow">On the wire / A2UI ${catalog.a2ui.protocol}</p>

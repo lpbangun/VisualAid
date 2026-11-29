@@ -6,7 +6,7 @@ Run from the checkout with the existing official 0.16.0 client install and esbui
 node examples/catalog-a2ui/build.mjs
 ```
 
-Open `output/index.html` in Chromium as a local file. It needs no server, installation, or network access. Set `A2UI_CLIENT_DIR` and `A2UI_ESBUILD_MODULE` to override the default local paths; the build uses the admitted client lockfile. Keep `manifest.json` and `notices.txt` with the generated notebook. Rebuild to include newly registered kinds. The first three slots serve the workshop reading; the field notes compile one introductory example for every built kind. Use **Slot messages** to inspect a slot and close or reopen it. Use the arrow keys, Home, or End to move between alternatives, and Tab to enter the visual.
+Open `output/index.html` in Chromium as a local file. It needs no server, installation, or network access. Set `A2UI_CLIENT_DIR` and `A2UI_ESBUILD_MODULE` to override the default local paths; the build uses the admitted client lockfile. Keep `manifest.json` and `notices.txt` with the generated notebook. Rebuild to include newly registered kinds. The first three slots serve the workshop reading; the field notes compile one introductory or advanced example for every built kind and show its writer prompt. Use **Slot messages** to inspect a slot and close or reopen it. Use the arrow keys, Home, or End to move between alternatives, and Tab to enter the visual.
 
 ## Host integration
 

@@ -17,6 +17,10 @@ h3 { margin: 0; font-size: 1.05rem; }
 .entry, .inspector { border-block-start: 1px solid var(--va-rule); padding-block-start: 1.4rem; margin-block: 1.4rem 2.2rem; }
 .note { border-block-start: 1px solid var(--va-grid); padding-block: 1rem; }
 .note > p { margin-block: .45rem .8rem; }
+.note > .eyebrow { margin-block: 0 .2rem; }
+.writer-prompt { margin-block-start: .6rem; font-size: .88rem; }
+.writer-prompt summary { min-block-size: 24px; width: fit-content; cursor: pointer; }
+.writer-prompt p { white-space: pre-wrap; }
 .slot[data-failed] { font-weight: 650; }
 .notebook :focus-visible { outline: 2px solid var(--va-ink); outline-offset: 2px; }
 .inspector :is(select, button) {

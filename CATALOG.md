@@ -103,11 +103,11 @@ Eight families, one per question a learner can have. Each family owns one hue, o
 | Photo found for the passage | `VaSourcedPhoto` | What does the real thing look like, when the lesson supplied no photo? | `image.display`, `image.search`, `image.evaluate` | Generated illustration | shipped |
 | Annotated photo | `VaAnnotatedPhoto` | Where on the photo is each feature? Pins, outlined regions, callouts and a numbered key. | `image.display` | Source photo | shipped |
 | Photo with hotspots | `VaHotspotPhoto` | What is this part? The learner opens one feature at a time. | `image.display`, `render.interact` | Annotated photo | shipped |
-| Generated illustration | `VaGeneratedIllustration` | What might it look like? Labelled as generated; never evidence. | `image.display`, `image.generate`, `image.evaluate` | Schematic scene | extend |
-| Annotated generated illustration | `VaAnnotatedIllustration` | Which part of the picture is which? Labels are drawn by the renderer, never inside the image. | `image.display`, `image.generate`, `image.evaluate` | Schematic scene | new |
+| Generated illustration | `VaGeneratedIllustration` | What might it look like? Labelled as generated; never evidence. | `image.display`, `image.generate`, `image.evaluate` | Schematic scene | shipped |
+| Annotated generated illustration | `VaAnnotatedIllustration` | Which part of the picture is which? Labels are drawn by the renderer, never inside the image. | `image.display`, `image.generate`, `image.evaluate` | Schematic scene | shipped |
 | Before and after | `VaBeforeAfter` | What changed between two images of the same frame? | `image.display`, `render.interact` | Image pair | shipped |
 | Image pair | `VaImagePair` | How do two images differ, shown next to each other? | `image.display` | words | shipped |
-| Image cut into a grid | `VaImageGrid` | How is an image divided into patches or tiles? | `image.display` | Cell grid | new |
+| Image cut into a grid | `VaImageGrid` | How is an image divided into patches or tiles? | `image.display` | Cell grid | shipped |
 | Image sequence | `VaImageSequence` | How does the appearance change across a few frames? | `image.display` | Ordered steps in words | shipped |
 
 ### Language and notation (magenta)
@@ -126,13 +126,13 @@ Eight families, one per question a learner can have. Each family owns one hue, o
 
 | Kind | A2UI component | Answers | Needs | Falls back to | Status |
 |---|---|---|---|---|---|
-| Schematic scene | `VaSchematicScene` | How are the parts arranged and joined? | none | Relations in words | extend |
+| Schematic scene | `VaSchematicScene` | How are the parts arranged and joined? | none | Relations in words | shipped |
 | Cross-section | `VaCrossSection` | What is inside, layer by layer? | none | Schematic scene | shipped |
 | Exploded parts | `VaExplodedView` | What are the parts and how do they fit together? | none | Schematic scene | shipped |
-| Plan or map | `VaPlanMap` | Where are things relative to each other on the ground? | none | Relations in words | new |
-| Circuit or network schematic | `VaNetworkSchematic` | What is wired to what, using the field's standard symbols? | none | Relations in words | new |
-| 3D model | `VaModel3d` | How is the object built in three dimensions? The learner orbits, zooms and isolates parts. | `render.webgl`, `render.interact` | Exploded parts | new |
-| 3D system with states | `VaSystem3d` | What does the system do when a part is switched? The home distribution board example. | `render.webgl`, `render.interact` | Staged scene | new |
+| Plan or map | `VaPlanMap` | Where are things relative to each other on the ground? | none | Relations in words | shipped |
+| Circuit or network schematic | `VaNetworkSchematic` | What is wired to what, using the field's standard symbols? | none | Relations in words | shipped |
+| 3D model | `VaModel3d` | How is the object built in three dimensions? The learner orbits, zooms and isolates parts. | `render.webgl`, `render.interact` | Exploded parts | shipped |
+| 3D system with states | `VaSystem3d` | What does the system do when a part is switched? The home distribution board example. | `render.webgl`, `render.interact` | Staged scene | shipped |
 
 ### Space and function (teal)
 
@@ -146,20 +146,20 @@ Eight families, one per question a learner can have. Each family owns one hue, o
 | Vector diagram | `VaVectorDiagram` | How do these arrows add, scale or rotate? | none | Exact-value table | shipped |
 | Vector field | `VaVectorField` | Which way and how strongly does the field point at each place? | `compute.expr` | Vector diagram | shipped |
 | Labelled point cloud | `VaEmbeddingPlot` | Which items sit near each other, and what direction separates the groups? | none | Comparison matrix | shipped |
-| Contour map | `VaContour` | Where is a two-input function high, low or flat? | `compute.expr` | Heatmap | new |
-| 3D surface | `VaSurface3d` | What does a two-input function look like as a landscape? | `compute.expr`, `render.webgl`, `render.interact` | Contour map | new |
-| 3D point cloud | `VaScatter3d` | How are points arranged when three measures matter? | `render.webgl`, `render.interact` | Labelled point cloud | new |
+| Contour map | `VaContour` | Where is a two-input function high, low or flat? | `compute.expr` | Heatmap | shipped |
+| 3D surface | `VaSurface3d` | What does a two-input function look like as a landscape? | `compute.expr`, `render.webgl`, `render.interact` | Contour map | shipped |
+| 3D point cloud | `VaScatter3d` | How are points arranged when three measures matter? | `render.webgl`, `render.interact` | Labelled point cloud | shipped |
 
 ### Probe (red)
 
 | Kind | A2UI component | Answers | Needs | Falls back to | Status |
 |---|---|---|---|---|---|
 | Parameter probe | `VaParameterProbe` | What happens to the picture as I move this value? One to three sliders bound to another kind. | `render.interact` | Small multiples | shipped |
-| Sampler | `VaSampler` | What comes out when I draw from this distribution? | `render.interact` | Bars with a cutoff | new |
+| Sampler | `VaSampler` | What comes out when I draw from this distribution? | `render.interact` | Bars with a cutoff | shipped |
 | View toggle | `VaViewToggle` | What is the same content in its other form? | `render.interact` | Side by side | shipped |
 | Predict, then reveal | `VaPredictReveal` | What do I expect, before I see it? | `render.interact` | words | shipped |
-| Playback | `VaPlayback` | How does it unfold when played, paused and stepped? | `render.interact`, `render.motion` | Staged scene | new |
-| Live input | `VaLiveInput` | What does the system do with my own input? | `render.interact`, `compute.live` | Segmented text | new |
+| Playback | `VaPlayback` | How does it unfold when played, paused and stepped? | `render.interact`, `render.motion` | Staged scene | shipped |
+| Live input | `VaLiveInput` | What does the system do with my own input? | `render.interact`, `compute.live` | Segmented text | shipped |
 | Small multiples | `VaSmallMultiples` | How does the picture look at three or four fixed settings? The static form of a probe. | none | Exact-value table | shipped |
 <!-- /generated:kinds -->
 
@@ -188,7 +188,7 @@ Rules:
 
 - A capability is declared by trusted host code. A proposal can never grant one.
 - Every kind names a fallback. Following fallbacks from any kind always ends at a kind that needs no optional capability, or at words. The check script enforces this.
-- A fallback keeps the same source evidence and the same text alternative. Only the form changes.
+- A fallback keeps the same source evidence and equivalent source facts in the text alternative. Only the form changes. Raster credit and annotation locations describe the image actually displayed; omit them if the fallback displays no raster.
 - `render.motion` is treated as absent when the learner prefers reduced motion.
 - A kind that needs no interaction may export `mount` as an optional enhancement. The host mounts it only if it declared `render.interact`; the static render must be complete by itself.
 - A composite binds child fields against the same brief and adds the child's requirements to its own. If any required capability is absent, follow the outer kind's fallback chain. A static alternative can use a child's complete static render without mounting it, but it still needs capabilities for that child’s data and visual form.
@@ -334,7 +334,7 @@ Pass v2 asset inputs and `{ evaluated: handle }` inputs together in `options.ass
 {"version":1,"task":"bar-introductory","kind":"bar","caption":"caption","fields":{"dataset":"minutes"}}
 ```
 
-`compile` gets `ctx.dataset('minutes', '/fields/dataset')`, checks that its x axis is categorical, and derives bar geometry and a row for each exact value. `render` draws bars from a common zero baseline, retaining the direct names and figures. `fallback({ dataset })` returns `{ datasets: [dataset] }` for `value-table`. No fallback gets to introduce evidence. The registry keeps the original alternative and source bindings even if the new form is simpler. If a capability is absent, diagnostics name each visited fallback edge and any missing module. An unbuilt **requested** kind cannot be validated, so it returns `unbuilt-kind` rather than inventing a visual or prose.
+`compile` gets `ctx.dataset('minutes', '/fields/dataset')`, checks that its x axis is categorical, and derives bar geometry and a row for each exact value. `render` draws bars from a common zero baseline, retaining the direct names and figures. `fallback({ dataset })` returns `{ datasets: [dataset] }` for `value-table`. No fallback gets to introduce evidence. The registry keeps the original source alternative and bindings even if the new form is simpler, and adds any credit and annotation locations for the selected image form. If a capability is absent, diagnostics name each visited fallback edge and any missing module. An unbuilt **requested** kind cannot be validated, so it returns `unbuilt-kind` rather than inventing a visual or prose.
 
 ### Host and mount
 

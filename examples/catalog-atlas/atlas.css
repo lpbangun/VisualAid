@@ -1,0 +1,29 @@
+:root { color-scheme: light; }
+body { margin: 0; background: var(--va-paper-2); color: var(--va-ink); font: 1rem/1.6 system-ui, sans-serif; }
+main { box-sizing: border-box; max-inline-size: 50rem; margin-inline: auto; padding: clamp(1rem, 5vw, 3.5rem); }
+.masthead { margin-block: 1rem 2.5rem; }
+h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; line-height: 1.15; text-wrap: balance; }
+h1 { margin-block: .2em; font-size: clamp(2.6rem, 7vw, 4.5rem); }
+h2 { margin-block: .2em; font-size: clamp(1.8rem, 5vw, 2.7rem); }
+h3 { margin-block: .2em 1.15rem; font-size: 1.5rem; }
+.lead { color: var(--va-ink-2); font: 1.2rem/1.5 Georgia, serif; }
+.eyebrow { margin-block: 0 .3rem; color: var(--va-muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 650; font-size: .75rem; }
+.family > header .eyebrow { color: var(--va-hue-ink); }
+nav ul, .palette ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+nav a { color: var(--va-ink-2); display: inline-block; min-block-size: 24px; text-underline-offset: .18em; }
+.palette { margin-block: 2.5rem; }
+.palette h2 { font-size: 1.5rem; }
+.swatch { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .55rem; color: var(--va-hue-ink); background: var(--va-hue-tint); font-size: .84rem; }
+.swatch path { fill: none; }
+.family { border-block-start: 1px solid var(--va-rule); padding-block-start: 1.6rem; margin-block: 3.6rem; scroll-margin-block-start: 1rem; }
+.family header > p:last-child { color: var(--va-ink-2); }
+.kind { margin-block: 2.2rem; }
+.specimen { margin-block: 0 2rem; }
+.prompt, .unbuilt { color: var(--va-ink-2); font-size: .95rem; }
+.prompt { margin: .5rem 0 0; }
+.prompt p { white-space: pre-line; overflow-wrap: anywhere; }
+.unbuilt li span { font-size: .83rem; color: var(--va-muted); }
+.unbuilt li span::before { content: ' · '; }
+summary { width: fit-content; min-block-size: 24px; min-inline-size: 24px; cursor: pointer; }
+:is(a, summary, button):focus-visible { outline: 2px solid var(--va-ink); outline-offset: 2px; }
+@media (forced-colors: active) { .swatch path { stroke: currentColor; } }

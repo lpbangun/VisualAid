@@ -7,6 +7,10 @@ export function datum(mark, record) {
   return mark.replace(/^<[a-z]+/, tag => `${tag} data-va-datum="${escape(JSON.stringify(record))}"`);
 }
 
+// DOM marks are measured in screen space, so wrapped text and MathML do
+// not need an SVG proxy. A link may address a mark by stable key or group.
+export const inspectPart = record => `data-va-part-datum="${escape(JSON.stringify(record))}"`;
+
 export const inspectionPlot = ({ axis = 'xy', crosshair, together } = {}) =>
   `data-va-plot="${axis}"${crosshair ? ` data-va-crosshair="${crosshair.join(' ')}"` : ''}${together ? ' data-va-together=""' : ''}`;
 
@@ -40,8 +44,17 @@ export function mount(root) {
       const order = records.slice().sort((a, b) => (a.order ?? a.x) - (b.order ?? b.x) || a.series - b.series || a.i - b.i);
       return { svg, records, order, axis: svg.dataset.vaPlot, crosshair: svg.dataset.vaCrosshair?.split(' ').map(Number), together: svg.hasAttribute('data-va-together') };
     });
+    const owns = el => el.closest('[data-va-inspection]') === host;
+    const dom = [...host.querySelectorAll('[data-va-part-datum]')].filter(owns)
+      .map((el, i) => ({ ...JSON.parse(el.dataset.vaPartDatum), el, i }));
+    if (dom.length) plots.push({ records: dom, order: dom });
     if (!plots.some(p => p.records.length)) continue;
-    const visible = () => plots.find(p => p.svg.getBoundingClientRect().width > 0);
+    const visible = () => plots.find(p => p.svg?.getBoundingClientRect().width > 0 || !p.svg);
+    const allParts = () => plots.flatMap(p => p.order.filter(r => r.el.getClientRects().length && r.el.getBoundingClientRect().width).map(r => ({p, r})));
+    const direct = host.hasAttribute('data-va-direct');
+    const links = direct ? [...host.querySelectorAll('[data-va-link]')].filter(owns) : [];
+    const linked = (el, r) => el.dataset.vaLink === r.key || el.dataset.vaLink === r.group;
+    const lane = host.querySelector('[data-va-tip-lane]');
     const listen = (node, type, fn) => {
       node.addEventListener(type, fn);
       cleanup.push(() => node.removeEventListener(type, fn));
@@ -53,18 +66,20 @@ export function mount(root) {
     status.setAttribute('role', 'status');
     status.setAttribute('aria-atomic', 'true');
     const stage = make('div', 'va-inspect-stage');
-    stage.textContent = 'Point at or tab to the chart to read values.';
+    stage.textContent = direct ? 'Point at a part, or use the arrow keys to explore.' : 'Point at or tab to the chart to read values.';
     stage.setAttribute('aria-hidden', 'true');
-    host.append(stage, status, tip);
+    (lane ?? host).append(stage, status);
+    host.append(tip);
     const prior = new Map(['tabindex', 'role', 'aria-label', 'aria-description'].map(k => [k, host.getAttribute(k)]));
     host.tabIndex = 0;
     host.setAttribute('role', 'group');
-    host.setAttribute('aria-label', plots[0].svg.getAttribute('aria-label') || 'Inspect values');
+    host.setAttribute('aria-label', host.getAttribute('aria-label') || plots[0].svg?.getAttribute('aria-label') || 'Inspect values');
     host.setAttribute('aria-description', 'Arrow keys read values. Home and End jump to the first and last value. Enter pins; Escape releases.');
     let plot, active, overlay, pinned = false, cursor;
     function clear() {
       if (active) active.el.removeAttribute('data-va-focused');
       active = undefined;
+      for (const el of links) el.removeAttribute('data-va-linked');
       overlay?.remove(); overlay = undefined;
       tip.hidden = true;
       status.textContent = '';
@@ -113,8 +128,22 @@ export function mount(root) {
       return best;
     }
     function place(r, p, anchor, avoid) {
-      const bounds = host.getBoundingClientRect();
+      const origin = host.getBoundingClientRect();
+      const bounds = lane?.getBoundingClientRect() ?? origin;
       const mark = r.el.getBoundingClientRect();
+      if (lane) {
+        const preferred = Math.min(bounds.width, 440);
+        tip.style.inlineSize = `${preferred}px`;
+        tip.style.maxInlineSize = '100%';
+        const { width, height } = tip.getBoundingClientRect();
+        if (height > bounds.height || width > bounds.width || overlaps(bounds, mark)) {
+          tip.hidden = true; host.setAttribute('data-va-status-only', ''); return;
+        }
+        host.removeAttribute('data-va-status-only');
+        tip.style.left = `${clamp(anchor.x - width / 2, bounds.left, bounds.right - width) - origin.left}px`;
+        tip.style.top = `${bounds.top - origin.top}px`;
+        return;
+      }
       const expanded = cursor ? { left: cursor.x - 9, right: cursor.x + 9, top: cursor.y - 9, bottom: cursor.y + 9 } : null;
       const near = p.records.filter(q=>q!==r).map(q=>[q, q.el.getBoundingClientRect()]);
       const neighbours = new Set(near.slice().sort(([,a],[,b])=>
@@ -123,7 +152,7 @@ export function mount(root) {
       const padded = (b,n)=>({left:b.left-n,right:b.right+n,top:b.top-n,bottom:b.bottom+n});
       const hardBoxes = [padded(mark,6),status.getBoundingClientRect(), ...avoid, ...(expanded ? [expanded] : [])];
       const marks = [...near.map(([q,b])=>[b, 16 + 3*Number(neighbours.has(q))]),
-        ...[...p.svg.querySelectorAll('.q-value, .q-heat-number')].map(el=>[el.getBoundingClientRect(), 2])];
+        ...[...(p.svg ?? host).querySelectorAll('.q-value, .q-heat-number')].map(el=>[el.getBoundingClientRect(), 2])];
       const occupied = [...hardBoxes.map(b=>[b,hard]), ...marks];
       function find(limit) {
         const { width: w, height: h } = tip.getBoundingClientRect();
@@ -153,16 +182,20 @@ export function mount(root) {
       tip.style.top = `${slot[1] - bounds.top}px`;
     }
     function show(p, r) {
-      const ctm = p.svg.getScreenCTM();
-      if (!ctm) return;
-      const anchor = point(ctm, r.x, r.y);
+      const ctm = p.svg?.getScreenCTM();
+      if (p.svg && !ctm) return;
+      const { left, top, width, height } = r.el.getBoundingClientRect();
+      const anchor = ctm ? point(ctm, r.x, r.y) : { x: left + width / 2, y: top + height / 2 };
       if (active && active !== r) active.el.removeAttribute('data-va-focused');
       plot = p; active = r;
       r.el.setAttribute('data-va-focused', '');
       host.toggleAttribute('data-va-pinned', pinned);
       overlay?.remove();
-      overlay = shape('g', { class: 'va-inspect-overlay', 'aria-hidden': 'true' });
-      p.svg.append(overlay);
+      if (p.svg) {
+        overlay = shape('g', { class: 'va-inspect-overlay', 'aria-hidden': 'true' });
+        p.svg.append(overlay);
+      }
+      for (const el of links) el.toggleAttribute('data-va-linked', linked(el, r));
       const avoid = [...host.querySelectorAll('.va-axis text, .q-axis-title, [data-va-axis-label], .va-legend li, .q-part-key li')]
         .map(el => (el.querySelector('bdi') ?? el).getBoundingClientRect()).filter(b=>b.width && b.height);
       if (p.crosshair) {
@@ -186,10 +219,12 @@ export function mount(root) {
         const y = clamp(r.y+5, 22, bottom-9);
         addValue(r.rows[1], [[left+9,y,'start'],[left+9,y-16,'start'],[left+9,y+17,'start']]);
       }
-      const matrix = ctm.inverse().multiply(r.el.getScreenCTM());
-      for (const cls of ['va-inspect-halo', 'va-inspect-ring']) {
-        const attrs = Object.fromEntries([...r.el.attributes].filter(a => /^(d|points|cx|cy|r|rx|ry|x|y|width|height|x1|x2|y1|y2)$/.test(a.name)).map(a => [a.name, a.value]));
-        overlay.append(shape(r.el.localName, { ...attrs, class: cls, transform: `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e} ${matrix.f})` }));
+      if (p.svg) {
+        const matrix = ctm.inverse().multiply(r.el.getScreenCTM());
+        for (const cls of ['va-inspect-halo', 'va-inspect-ring']) {
+          const attrs = Object.fromEntries([...r.el.attributes].filter(a => /^(d|points|cx|cy|r|rx|ry|x|y|width|height|x1|x2|y1|y2)$/.test(a.name)).map(a => [a.name, a.value]));
+          overlay.append(shape(r.el.localName, { ...attrs, class: cls, transform: `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e} ${matrix.f})` }));
+        }
       }
       const head = make('div', 'va-inspect-heading');
       const swatch = make('span', 'va-inspect-swatch');
@@ -226,7 +261,32 @@ export function mount(root) {
       }
       return nearest;
     }
-    for (const p of plots) {
+    if (direct) {
+      const target = e => {
+        if (!e.target.closest || !owns(e.target)) return;
+        const el = e.target.closest('[data-va-datum], [data-va-part-datum], [data-va-link]');
+        if (!el) return;
+        const parts = allParts();
+        return parts.find(({r}) => r.el === el) ??
+          parts.find(({r,p}) => p.svg === el.ownerSVGElement && linked(el, r)) ?? parts.find(({r}) => linked(el, r));
+      };
+      listen(host, 'pointermove', e => {
+        if (pinned || e.pointerType === 'touch') return;
+        const next = target(e);
+        cursor = {x:e.clientX, y:e.clientY};
+        if (next && next.r !== active) show(next.p, next.r);
+        else if (!next && active) clear();
+      });
+      listen(host, 'pointerleave', () => { cursor = undefined; if (!pinned) clear(); });
+      listen(host, 'click', e => {
+        if (e.button !== 0) return;
+        const next = target(e);
+        if (!next) return;
+        cursor = undefined;
+        pinned = !pinned || next.r !== active;
+        if (pinned) show(next.p, next.r); else clear();
+      });
+    } else for (const p of plots) {
       listen(p.svg, 'pointermove', e => {
         if (pinned || e.pointerType === 'touch') return;
         cursor = { x: e.clientX, y: e.clientY };
@@ -244,12 +304,25 @@ export function mount(root) {
       });
     }
     listen(doc, 'pointerdown', e => {
-      if (pinned && !plots.some(p => p.svg.contains(e.target))) { pinned = false; clear(); }
+      if (pinned && !(direct ? host.contains(e.target) : plots.some(p => p.svg.contains(e.target)))) { pinned = false; clear(); }
     });
     listen(host, 'focus', () => { if (!active) stage.hidden = false; });
     listen(host, 'blur', () => { if (!pinned) clear(); });
     listen(host, 'keydown', e => {
       if (e.target !== host || e.altKey || e.metaKey || e.ctrlKey) return;
+      if (direct) {
+        if (e.key === 'Escape') { pinned = false; clear(); return; }
+        const parts = allParts(), i = parts.findIndex(({r}) => r === active);
+        const next = e.key === 'Home' ? parts[0] : e.key === 'End' ? parts.at(-1) :
+          ['ArrowDown','ArrowRight'].includes(e.key) ? parts[Math.min(parts.length-1, i+1)] :
+          ['ArrowUp','ArrowLeft'].includes(e.key) ? parts[i < 0 ? parts.length-1 : Math.max(0,i-1)] :
+          ['Enter',' '].includes(e.key) ? parts[Math.max(0,i)] : null;
+        if (!next) return;
+        e.preventDefault(); cursor = undefined;
+        if (e.key === 'Enter' || e.key === ' ') pinned = !pinned;
+        show(next.p, next.r);
+        return;
+      }
       const p = visible();
       if (!p) return;
       const { order } = p;
@@ -272,6 +345,13 @@ export function mount(root) {
     });
     const observer = new win.ResizeObserver(() => {
       if (!active) return;
+      if (direct) {
+        const parts = allParts();
+        const next = parts.find(({r}) => r === active) ?? (active.key && parts.find(({r}) => r.key === active.key));
+        if (next) show(next.p, next.r);
+        else { pinned = false; clear(); }
+        return;
+      }
       const p = visible();
       if (p === plot) show(p, active);
       else if (p?.records[active.i]) show(p, p.records[active.i]);

@@ -1,0 +1,99 @@
+import { identifier, object, paragraph, requireAt, table } from '../../contracts.mjs';
+import { escape } from '../../drawing.mjs';
+import { compileExpression, marchingSquares, sampleGrid } from '../../expr/index.mjs';
+import { specimen } from '../../reference/examples.mjs';
+import { addAxes, displayNumber, makeScene, niceAxis, normalize } from '../../lib/spatial/geometry.mjs';
+import { axisKey, spatialFigure } from '../../lib/spatial/figure.mjs';
+import { spatialStyles } from '../../lib/spatial/styles.mjs';
+export { mount } from '../../lib/spatial/mount.mjs';
+
+export const id = 'surface-3d';
+// The host supplies the literal expression and two numeric intervals as
+// checked claims. The writer chooses sampling density, not inputs or values.
+export const schema = object({ formula: identifier, xDomain: identifier, yDomain: identifier,
+  xLabel: identifier, yLabel: identifier, zLabel: identifier,
+  samples: { type: 'integer', minimum: 5, maximum: 27, description: 'Sample count per axis.' },
+}, ['formula','xDomain','yDomain','xLabel','yLabel','zLabel']);
+const number = '[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?';
+const interval = new RegExp(`^\\s*\\[\\s*(${number})\\s*,\\s*(${number})\\s*\\]\\s*$`,'i');
+const exact = n => String(n).replace(/^-/, '−');
+
+export function compile(fields,ctx) {
+  const bind = name => ctx.claim(fields[name],`/fields/${name}`);
+  const formula = bind('formula');
+  const expression = compileExpression(formula,{variables:['x','y']});
+  const propagate = (result,path) => {
+    if (!result.ok) {
+      const { code,message,repair } = result.diagnostics[0];
+      requireAt(false,path,message,{code,repair});
+    }
+    return result;
+  };
+  propagate(expression,'/fields/formula');
+  const domain = name => {
+    const match = interval.exec(bind(name));
+    const range = match?.slice(1).map(Number);
+    requireAt(range?.every(n => Math.abs(n) <= 1e9) && range[1]-range[0] >= 1e-6,`/fields/${name}`,
+      'The checked domain must be a finite increasing [min, max] interval within ±1e9 and at least 0.000001 wide.');
+    return range;
+  };
+  const xDomain = domain('xDomain'), yDomain = domain('yDomain');
+  const labels = ['xLabel','yLabel','zLabel'].map(bind);
+  const count = fields.samples ?? 17;
+  const {grid} = propagate(sampleGrid(expression.program,{xDomain,yDomain,xCount:count,yCount:count}),'/fields/formula');
+  const finite = grid.values.flat().filter(n => n !== null);
+  requireAt(grid.values.slice(1).some((row,j) => row.slice(1).some((v,i) => [v,row[i],grid.values[j][i],grid.values[j][i+1]].every(n => n !== null))),
+    '/fields/formula','No complete mesh cell in the supplied domain.',{repair:'Use a checked domain with a defined patch, or a denser sampling grid.'});
+  const low = Math.min(...finite), high = Math.max(...finite);
+  requireAt(Math.max(Math.abs(low),Math.abs(high)) <= 1e12,'/fields/formula','Sampled heights exceed the supported plotting range (±1e12).');
+  // Treat a numerically flat surface as flat in the view, not in the source table.
+  const flat = high-low < Math.max(1e-10,Math.abs(high)*1e-12);
+  const extent = flat ? [low,low] : [low,high];
+  const axes = [niceAxis(...xDomain,true),niceAxis(...yDomain,true),niceAxis(...extent)];
+  const levels = flat ? [] : niceAxis(low,high,true).ticks.filter(n => n > low && n < high);
+  const hole = finite.length < count*count;
+  const alt = [paragraph(`z = ${formula}. x: ${labels[0]}, [${xDomain.join(', ')}]. y: ${labels[1]}, [${yDomain.join(', ')}]. z: ${labels[2]}.`),
+    paragraph(`Sampled minimum ${exact(low)}; sampled maximum ${exact(high)}. ${levels.length ? `Contour floor levels: ${levels.map(exact).join(', ')}.` : 'No contour levels.'} Values are sampled; lines and facets interpolate between samples.${hole ? ' Undefined samples are marked “Undefined”; cells touching them are left open.' : ''}`),
+    table(['y ↓ / x →',...grid.xs.map(exact)],grid.ys.map((y,j) => [exact(y),...grid.values[j].map(v => v === null ? 'Undefined' : exact(v))]))];
+  return {spec:{formula,labels,grid,axes,levels,low,high,flat},alt,diagnostics:hole ? [{code:'surface-gap',path:'/fields/formula',severity:'info',message:'Some samples are undefined; the mesh leaves holes around them.',repair:'Use a narrower checked domain if a continuous patch is required.'}] : []};
+}
+
+// Pending contour's field contract: it must evaluate the same source-bound
+// formula over the same two intervals, not use a second writer expression.
+export function fallback(fields) { return { ...fields }; }
+
+export function render({formula,labels,grid,axes,levels,low,high,flat},ctx) {
+  const scene = makeScene(-1.01,.58), box = [3.6,3,1.95];
+  const floor = addAxes(scene,axes,box,{floorOffset:.67});
+  const p = (x,y,z) => [x,y,z].map((v,i) => normalize(v,axes[i],box[i]));
+  const add = (vertices,z) => scene.faces.push({vertices,triangles:[vertices],group:-1,
+    level: flat ? .5 : (z-low)/(high-low)});
+  for (let j=1; j<grid.ys.length; j++) for (let i=1; i<grid.xs.length; i++) {
+    const samples = [[i-1,j-1],[i,j-1],[i,j],[i-1,j]].map(([a,b]) => [grid.xs[a],grid.ys[b],grid.values[b][a]]);
+    if (samples.some(v => v[2] === null)) continue;
+    const verts = samples.map(v => p(...v));
+    for (const indices of [[0,1,2],[0,2,3]]) {
+      add(indices.map(k => verts[k]),indices.reduce((s,k) => s+samples[k][2],0)/3);
+    }
+  }
+  if (levels.length) for (const {segments} of marchingSquares(grid,levels).contours) for (const seg of segments) {
+    scene.lines.push({vertices:seg.map(([x,y]) => [normalize(x,axes[0],box[0]),normalize(y,axes[1],box[1]),floor]),type:'contour'});
+  }
+  const accessory = `<p class="sp-formula"><bdi>z = ${escape(formula)}</bdi></p>`;
+  const legend = axisKey(labels) + `<p class="sp-axes-key"><strong>${levels.length ? 'Contour floor' : 'Sampled height'}</strong> ${levels.length ? levels.map(displayNumber).join(' · ') : displayNumber(low)}</p>`;
+  return spatialFigure(scene,ctx,{title:'Fixed-angle surface above its contour floor',accessory,legend});
+}
+
+function example(level,caption,prompt,formula,xDomain,yDomain,labels,samples) {
+  const claims = {formula,'x-domain':xDomain,'y-domain':yDomain,'x-measure':labels[0],'y-measure':labels[1],'z-measure':labels[2]};
+  const fields = {formula:'formula',xDomain:'x-domain',yDomain:'y-domain',xLabel:'x-measure',yLabel:'y-measure',zLabel:'z-measure',samples};
+  return specimen(id,level,{caption,prompt,need:'spatial',passage:`The model uses z = ${formula}. x is ${labels[0]} in ${xDomain}; y is ${labels[1]} in ${yDomain}; z is ${labels[2]}.`,claims,fields,keep:{claims:Object.keys(claims)}});
+}
+export const examples = [
+  example('introductory','A bowl has a low point in every direction away from its centre',
+    'Secondary-school mathematics. Show how the height increases away from the origin. Use the contour floor to connect the landscape to nested rings.',
+    'x^2 + y^2','[-2, 2]','[-2, 2]',['Horizontal position','Depth position','Height'],17),
+  example('advanced','A transition state is a saddle on the energy surface',
+    'University physical chemistry. In a local model of a transition state, contrast descending motion on the reaction coordinate with rising energy on the transverse mode. This is a qualitative potential-energy model, not molecular data.',
+    '2*y^2 - x^2 + 0.15*x^4','[-3, 3]','[-2, 2]',['Reaction coordinate','Transverse mode','Relative energy (a.u.)'],27),
+];

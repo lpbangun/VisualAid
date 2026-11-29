@@ -106,6 +106,8 @@ export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], ac
   return `<div class="spatial"${isolate ? ' data-sp-isolate' : ''}>${stateMarkup}<div class="sp-layout"><div class="sp-canvas-column">${accessory}<div class="sp-stage">${svg}</div><div class="sp-controls" hidden><button type="button" data-sp-reset>Reset view</button><span>Drag or use arrow keys to orbit. Scroll, pinch, or use + / − to zoom.</span></div></div>${keyMarkup}</div>${legend}<template data-sp-buffers>${escape(JSON.stringify(payload))}</template></div>`;
 }
 
+export const axisKey = labels => `<p class="sp-axes-key">${labels.map((label,i) => `<span><b>${'xyz'[i]}</b> ${escape(label)}</span>`).join('')}</p>`;
+
 // Same shapes in the SVG, swatch and point fragment shader, sized in pixels.
 export function plotGlyph(glyph, paint) {
   const shapes = {

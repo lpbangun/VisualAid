@@ -1,0 +1,117 @@
+import { escape, lineStyle, marker } from '../../drawing.mjs';
+import { diagram, link, part, palette, chip, stylesFor, svgPlot } from './inspection.mjs';
+
+const strokePath = points => points.map(([x,y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ');
+const boxOverlap = (a,b,pad=0) => a.x < b.x+b.w+pad && a.x+a.w > b.x-pad && a.y < b.y+b.h+pad && a.y+a.h > b.y-pad;
+const segments = points => points.slice(1).map((b,i) => [points[i], b]).filter(([[x,y],[u,v]]) => x !== u || y !== v);
+const pointAt = ([[x,y],[u,v]], t) => [x+(u-x)*t, y+(v-y)*t];
+
+export function graphFigure(layoutGraph, { nodes, edges, stages, spine, stageNames = [], tree = false, states = false }) {
+  const byId = new Map(nodes.map((n,i) => [n.id, { ...n, i }]));
+  const paint = id => palette(states ? byId.get(id).i : 0, states ? nodes.length : 1);
+  const edgeId = i => `edge-${i}`;
+  const nodeKey = id => `node-${id}`;
+  const indexed = edges.map((edge, i) => ({ ...edge, i }));
+  function variant(compact) {
+    const { ranks, placed, connections, fans, bands, height, sheetWidth } = layoutGraph(nodes, indexed, stages, spine, compact);
+    const occupied = [...placed.values()];
+    const routes = [...connections.map(c=>c.points), ...fans.flatMap(f=>[f.points,f.bus])].flatMap(segments);
+    const routeBoxes = routes.map(([[x,y],[u,v]]) => ({ x:Math.min(x,u), y:Math.min(y,v), w:Math.abs(x-u), h:Math.abs(y-v) }));
+    const margin = compact ? 2 : 5;
+    const meta = bands.map(({ y, rank }, i) => {
+      if (!stageNames[rank] || bands[i-1]?.rank === rank || compact) return '';
+      occupied.push({ x:8, y:y+8, w:154, h:33 });
+      return `<foreignObject x="8" y="${y+8}" width="154" height="33"><div class="dg-meta" data-va-axis-label>${escape(stageNames[rank])}</div></foreignObject>`;
+    }).join('');
+    // Use unique positions for full labels and for numbered fallbacks; a label
+    // is never drawn across the wire it describes, nor across a foreign wire.
+    function badge(points, label, key, color) {
+      const w = Math.max(22, Math.min(26, 9 + String(label).length * 9)), h = 22;
+      const ss = segments(points).slice().sort((a,b)=>distance(b)-distance(a));
+      const positions = ss.flatMap(seg => {
+        const [[x,y],[u,v]] = seg, horizontal = y === v;
+        return [.5, .33, .67, .2, .8].flatMap(t => {
+          const [cx,cy] = pointAt(seg,t);
+          return [1,-1].map(s => ({ x:cx-w/2+(horizontal?0:s*(w/2+7)), y:cy-h/2+(horizontal?s*(h/2+7):0), w,h }));
+        });
+      });
+      const match = positions.find(b=>b.x>=margin && b.y>=0 && b.x+w<=sheetWidth-margin && b.y+h<=height &&
+        !occupied.some(a=>boxOverlap(a,b,5)) && !routeBoxes.some(a=>boxOverlap(a,b,5)));
+      if (!match) return '';
+      occupied.push(match);
+      return `<foreignObject x="${match.x}" y="${match.y}" width="${w}" height="${h}"><div class="dg-badge" data-va-hue="${color.id}" ${link(key)}>${escape(label)}</div></foreignObject>`;
+    }
+    const distance = ([[x,y],[u,v]]) => Math.hypot(u-x,v-y);
+    const anchor = points => {
+      const ss = segments(points);
+      const best = ss.slice().sort((a,b)=>distance(b)-distance(a))[0];
+      for (const t of [.53,.37,.67,.21,.79]) {
+        const [x,y] = pointAt(best,t);
+        if (!routeBoxes.some(b=>b.x-5<=x && b.x+b.w+5>=x && b.y-5<=y && b.y+b.h+5>=y && !(b.w===0 ? best[0][0]===best[1][0] : best[0][1]===best[1][1]))) return [x,y];
+      }
+      return pointAt(best,.53);
+    };
+    const arrow = (points, key, color) => {
+      const [[x,y],[u,v]] = segments(points).at(-1), len = Math.hypot(u-x,v-y);
+      const dx = (u-x)/len, dy = (v-y)/len, h = 7, w = 3.5, bx = u-h*dx, by = v-h*dy;
+      return `<path class="dg-tip" ${link(key)} data-va-hue="${color.id}" d="M ${u} ${v} L ${bx+dy*w} ${by-dx*w} L ${bx-dy*w} ${by+dx*w} Z"/>`;
+    };
+    const labels = [];
+    const wires = connections.map(({ edge, points, feedback }) => {
+      const color = paint(edge.from), key = edgeId(edge.i), [x,y] = anchor(points);
+      const dash = feedback ? '7 5' : tree ? 'none' : edge.kind !== 'flow' && color.id === 'blue' ? '3 5' : lineStyle(color);
+      const description = `${byId.get(edge.from).label} ${edge.kind === 'flow' ? '→' : '—'} ${byId.get(edge.to).label}`;
+      labels.push(badge(points, edge.i+1, key, color));
+      const d = strokePath(points);
+      return `<path class="dg-halo" d="${d}"/>` + part(`<path class="dg-wire${feedback ? ' dg-feedback' : ''}" data-dg-edge="${escape(edge.id ?? `${edge.from}-${edge.to}`)}" data-va-hue="${color.id}" stroke-dasharray="${dash}" d="${d}"/>`, key, edge.label || description, [[edge.label ? 'Transition' : 'Relation', edge.label ? description : edge.text], ['Note', edge.label ? edge.text : '']], { x,y,route:points,order:nodes.length+edge.i,hue:color.id }) +
+        (edge.kind === 'flow' && !tree ? arrow(points,key,color) : '');
+    }).join('');
+    const trunk = fans.map(({edge, points, bus, peers}, i) => {
+      const joined = [...points, ...bus], [x,y] = pointAt(segments(bus)[0] ?? segments(points)[0],.5);
+      const color = paint(edge.from);
+      return part(`<path class="dg-trunk dg-wire" data-va-hue="${color.id}" d="${strokePath(points)} ${strokePath(bus)}"/>`, `fan-${i}`, edge.label || 'Shared signal', [['From',byId.get(edge.from).label], ['To',peers.map(e=>byId.get(e.to).label).join(', ')]], { x,y,route:joined,order:nodes.length+edges.length+i,hue:color.id })+
+        `<circle class="dg-junction" cx="${points[1][0]}" cy="${points[1][1]}" r="3" ${link(`fan-${i}`)}/>`;
+    }).join('');
+    const blocks = ranks.flat().map(id => {
+      const b = placed.get(id), node = byId.get(id), color = paint(id), key = nodeKey(id);
+      const {x,y,w,h,center} = b;
+      return `<g data-dg-node="${escape(id)}" data-va-hue="${color.id}">`+
+        part(`<rect class="dg-block" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`,key,node.label,[['Description',node.description]], {x:center,y:y+h/2,order:node.i,hue:color.id})+
+        `<foreignObject class="dg-copy-box" x="${x+7}" y="${y+4}" width="${w-14}" height="${h-8}"><div class="dg-copy" ${link(key)}>${states && !compact ? `<svg viewBox="0 0 16 16" aria-hidden="true">${marker(color,{x:2,y:2,size:12})}</svg>` : ''}<bdi>${escape(node.label)}</bdi></div></foreignObject></g>`;
+    }).join('');
+    return `<div class="dg-variant dg-${compact ? 'compact' : 'wide'}"><svg ${svgPlot} class="dg-sheet" viewBox="0 0 ${sheetWidth} ${height}" width="${sheetWidth}" height="${height}" aria-hidden="true" focusable="false">${meta}${wires}${trunk}${blocks}${labels.join('')}</svg></div>`;
+  }
+  const key = indexed.map(e => `<li class="diagram-key-row" ${link(edgeId(e.i))}>${chip(paint(e.from),e.i+1)}<div><strong><bdi>${escape(e.label ?? `${byId.get(e.from).label} ${e.kind==='flow'?'→':'—'} ${byId.get(e.to).label}`)}</bdi></strong>${e.label ? ` <span class="dg-key-text"><bdi>${escape(`${byId.get(e.from).label} → ${byId.get(e.to).label}`)}</bdi></span>` : ''}<div class="dg-key-text"><bdi>${escape(e.text)}</bdi></div></div></li>`).join('');
+  return diagram(`<div class="dg-shell">${variant(true)}${variant(false)}${key ? `<ul class="diagram-key" aria-label="Connections">${key}</ul>`:''}</div>`, tree ? 'Inspect the hierarchy' : 'Inspect the connected parts');
+}
+
+export function graphStyles(id) {
+  const s=`[data-va-kind="${id}"]`;
+  return stylesFor(id) + `
+${s} .dg-shell { container-type: inline-size; max-inline-size: 820px; margin-inline: auto; }
+${s} .dg-sheet { display:block; inline-size:100%; block-size:auto; direction:ltr; }
+${s} .dg-wide { display:none; }
+${s} :is(.dg-wire,.dg-halo) { fill:none; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+${s} .dg-halo { stroke:var(--va-paper-2); stroke-width:6; pointer-events:none; }
+${s} .dg-wire { stroke:var(--va-hue-ink); stroke-width:1.8; pointer-events:stroke; }
+${s} .dg-feedback { stroke-width:2; }
+${s} :is(.dg-tip,.dg-junction) { fill:var(--va-hue-ink); }
+${s} .dg-block { fill:var(--va-hue-tint); stroke:var(--va-hue-mark); stroke-width:1.5; vector-effect:non-scaling-stroke; }
+${s} :is(.dg-copy,.dg-badge) { block-size:100%; display:flex; align-items:center; justify-content:center; gap:5px; color:var(--va-ink); text-align:center; overflow-wrap:anywhere; }
+${s} .dg-copy { font:650 19px/1.18 var(--va-sans); }
+${s} .dg-copy svg { height:15px; width:15px; flex:none; }
+${s} .dg-compact .dg-copy { font-size:16px; }
+${s} .dg-badge { font:650 17px/1 var(--va-sans); background:var(--va-paper); color:var(--va-hue-ink); border:1px solid var(--va-rule); border-radius:5px; }
+${s} .dg-meta { font:650 17px/1.25 var(--va-sans); }
+${s} .dg-key-text { color:var(--va-ink-3); }
+${s} .dg-shell .diagram-key { border-block-start:1px solid var(--va-grid); padding-block-start:8px; }
+@container (min-width: 550px) {
+  ${s} .dg-wide { display:block; }
+  ${s} .dg-compact { display:none; }
+}
+@media (forced-colors:active) {
+ ${s} :is(.dg-block,.dg-wire) { stroke:currentColor; }
+ ${s} :is(.dg-tip,.dg-junction) { fill:currentColor; }
+}
+`;
+}

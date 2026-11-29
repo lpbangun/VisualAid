@@ -1,8 +1,10 @@
 import { identifier, items, list, object, requireAt } from '../../contracts.mjs';
 import { sequenceSchema } from '../../reference/sequence.mjs';
 import { bindEntities, checkSequence, describe, directed, edgeText, lesson, orderedLesson, sequenceOf } from '../../lib/process/evidence.mjs';
-import { arrow, bdi, dot, line, svg, visualStyles } from '../../lib/process/visual.mjs';
-import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
+import { arrow, bdi } from '../../lib/process/visual.mjs';
+import { escape, lineStyle } from '../../drawing.mjs';
+import { chip, diagram, glyph, link, palette, part, stylesFor, svgPlot } from '../../lib/process/inspection.mjs';
+export { mount } from '../../lib/process/inspection.mjs';
 
 export const id = 'exchange';
 export const schema = object({ actors: list(identifier, 2, 4), messages: list(identifier, 2, 12),
@@ -21,31 +23,35 @@ export function compile({ actors, messages, order }, ctx) {
 }
 export const fallback = ({ order }) => order ?? null;
 export function render({ people, exchanges }) {
-  const width = 960, step = width / people.length;
-  const x = new Map(people.map((p, i) => [p.id, step * (i + .5)]));
-  const lifelines = people.map(p => line(x.get(p.id), 0, x.get(p.id), 40, 'ex-life')).join('');
-  return `<div class="ex-sequence"><div class="ex-actors">${people.map(p => `<div><h3>${bdi(p.label)}</h3><p>${bdi(p.description)}</p></div>`).join('')}</div><ol aria-label="Messages in order">${exchanges.map((m, i) => {
-    const start = x.get(m.from), end = x.get(m.to), direction = Math.sign(end - start);
-    return `<li>${svg(width, 40, lifelines + line(start, 22, end, 22) + dot(start, 22, 4, 'p-tip') + `<g transform="translate(${end} 22) scale(2.2) translate(${-end} -22)">${arrow(end, 22, direction, 0)}</g>`, true)}<div class="ex-message"><span>${String(i + 1).padStart(2, '0')} · ${bdi(m.fromEntity.label)} → ${bdi(m.toEntity.label)}</span><p>${m.message ? `<strong>${bdi(m.message)}.</strong> ` : ''}${bdi(m.text)}</p></div></li>`;
-  }).join('')}</ol></div>`;
+  const width=332, step=width/people.length, height=76+exchanges.length*48;
+  const get=new Map(people.map((p,i)=>[p.id,{x:step*(i+.5),hue:palette(i,people.length)}]));
+  const actors=people.map(p=>{
+    const {x,hue}=get.get(p.id), key=`actor-${p.id}`, w=step-8;
+    return `<path class="ex-life" d="M${x} 58V${height-8}"/>`+part(`<rect class="ex-actor" data-va-hue="${hue.id}" x="${x-w/2}" y="8" width="${w}" height="50" rx="6"/>`,key,p.label,[['Role',p.description]],{x,y:33,order:people.indexOf(p),hue:hue.id})+
+      `<foreignObject x="${x-w/2+4}" y="9" width="${w-8}" height="48"><div class="ex-label" ${link(key)}>${glyph(hue)}${bdi(p.label)}</div></foreignObject>`;
+  }).join('');
+  const arrows=exchanges.map((m,i)=>{
+    const {x:start,hue}=get.get(m.from), end=get.get(m.to).x, y=82+48*i, key=`msg-${i}`, x=(start+end)/2;
+    const route=[[start,y],[end,y]], title=m.message||`Message ${i+1}`;
+    return `<g data-va-hue="${hue.id}">${part(`<path class="ex-line" stroke-dasharray="${lineStyle(hue)}" d="M${start} ${y}H${end}"/>`,key,title,[['From',m.fromEntity.label],['To',m.toEntity.label],['Message',m.text]],{x,y,route,order:people.length+i,hue:hue.id})}<g ${link(key)}>${arrow(end,y,Math.sign(end-start),0,'ex-tip')}</g><circle class="ex-tip" ${link(key)} cx="${start}" cy="${y}" r="3"/>
+      <foreignObject x="${x-11}" y="${y+5}" width="22" height="22"><div class="ex-number" ${link(key)}>${i+1}</div></foreignObject></g>`;
+  }).join('');
+  const key=exchanges.map((m,i)=>`<li class="diagram-key-row" ${link(`msg-${i}`)}>${chip(get.get(m.from).hue,i+1)}<div><strong>${bdi(m.message || `${m.fromEntity.label} → ${m.toEntity.label}`)}</strong><div>${bdi(m.text)}</div></div></li>`).join('');
+  return diagram(`<div class="ex-sequence"><svg ${svgPlot} class="p-figure" viewBox="0 0 ${width} ${height}" aria-hidden="true">${actors}${arrows}</svg><ol class="diagram-key" aria-label="Messages in order">${key}</ol></div>`, 'Inspect actors and messages');
 }
-export const styles = visualStyles(id, `
-& .ex-sequence { max-inline-size: 960px; margin-inline: auto; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; }
-& .ex-actors { display: flex; text-align: center; }
-& .ex-actors > div { flex: 1 1 0; border-block-end: 1px solid var(--va-rule); padding: 8px; min-inline-size: 0; }
-& .ex-actors > div + div { border-inline-start: 1px solid var(--va-grid); }
-& .ex-actors h3 { margin: 0; font: ${titleFace(17)}; }
-& .ex-actors p { margin: 4px 0; font: ${readingFace(14)}; }
-& .ex-sequence ol { list-style: none; padding: 0; margin: 0; }
-& .ex-message { margin: 0 8px; padding: 5px 10px; background: var(--va-paper); border: 1px solid var(--va-grid); border-radius: 4px; }
-& .ex-message > span { color: var(--va-hue-ink); font: ${labelFace()}; }
-& .ex-message p { margin: 2px 0; font: ${readingFace()}; }
-& .ex-sequence li:last-child { padding-block-end: 8px; }
-& .p-figure { max-inline-size: none; block-size: 29px; }
-& .ex-life { stroke: var(--va-rule); stroke-dasharray: 3 4; fill: none; vector-effect: non-scaling-stroke; }
-& .ex-sequence .p-line { vector-effect: non-scaling-stroke; }
-@media (forced-colors: active) { & .ex-life { stroke: currentColor; } }
-`);
+export const styles = stylesFor(id)+`
+[data-va-kind="exchange"] .diagram-inspection { max-inline-size:760px; }
+[data-va-kind="exchange"] .ex-sequence { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:12px; align-items:start; }
+[data-va-kind="exchange"] .ex-sequence > svg { width:100%; height:auto; max-inline-size:410px; margin-inline:auto; }
+[data-va-kind="exchange"] .ex-sequence ol { grid-template-columns:1fr; margin:0; }
+[data-va-kind="exchange"] .ex-life { fill:none; stroke:var(--va-rule); stroke-width:1; stroke-dasharray:5 4; }
+[data-va-kind="exchange"] .ex-line { fill:none; stroke:var(--va-hue-ink); stroke-width:2; pointer-events:stroke; }
+[data-va-kind="exchange"] .ex-tip { fill:var(--va-hue-ink); }
+[data-va-kind="exchange"] .ex-actor { fill:var(--va-hue-tint); stroke:var(--va-hue-mark); stroke-width:1.4; }
+[data-va-kind="exchange"] :is(.ex-label,.ex-number) { display:flex; align-items:center; justify-content:center; gap:4px; block-size:100%; font:650 15px/1.15 var(--va-sans); text-align:center; overflow-wrap:anywhere; }
+[data-va-kind="exchange"] .ex-number { border:1px solid var(--va-rule); border-radius:5px; background:var(--va-paper); }
+@media (forced-colors:active) { [data-va-kind="exchange"] :is(.ex-life,.ex-line,.ex-actor) { stroke:currentColor; } [data-va-kind="exchange"] .ex-tip { fill:currentColor; } }
+`;
 
 function example(level, caption, prompt, actors, messages) {
   const steps = Object.fromEntries(messages.map(([id, , , note, label]) => [`step-${id}`, [label, note]]));

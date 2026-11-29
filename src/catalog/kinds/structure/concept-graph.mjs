@@ -1,3 +1,4 @@
+export { mount } from '../../lib/process/inspection.mjs';
 import { object, requireAt } from '../../contracts.mjs';
 import { bindRelations, entities, relationAlt, relationExample, relationships } from '../../lib/structure/relations.mjs';
 import { layeredDiagram, layeredStyles } from '../../lib/process/layered.mjs';

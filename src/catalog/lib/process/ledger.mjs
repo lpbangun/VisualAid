@@ -1,32 +1,31 @@
 import { escape } from '../../drawing.mjs';
-import { labelFace, readingFace, titleFace } from './figure-type.mjs';
+import { diagram, domPlot, glyph, palette, part, stylesFor } from './inspection.mjs';
 
-export function sequenceLedger({ steps, edges }, { layer = false, flow = true, prose = false } = {}) {
-  return `<ol class="seq-ledger${layer ? ' seq-layer' : prose ? ' seq-prose' : ''}" role="list">${steps.map(({ label, description }, i) => {
-    const note = edges[i];
-    return `<li><div class="seq-unit"><span class="seq-ordinal" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div class="seq-content"><h3><bdi>${escape(label)}</bdi></h3><p><bdi>${escape(description)}</bdi></p></div></div>${note ? `<div class="seq-transition"${flow ? ' data-seq-arrow' : ''}><bdi>${escape(note)}</bdi></div>` : ''}</li>`;
-  }).join('')}</ol>`;
+export function sequenceLedger({ steps, edges }, { layer = false, prose = false } = {}) {
+  return diagram(`<ol class="seq-ledger${layer ? ' seq-layer' : prose ? ' seq-prose' : ' seq-flow'}" ${domPlot}>${steps.map(({label,description},i) => {
+    const color=palette(i,layer?steps.length:1), note=edges[i];
+    const unit=part(`<div class="seq-unit" data-va-hue="${color.id}">${layer ? glyph(color) : `<span class="seq-index">${i+1}</span>`}<div><strong><bdi>${escape(label)}</bdi></strong><p><bdi>${escape(description)}</bdi></p></div></div>`, `step-${i}`, label, [['Description',description], ...(layer && note ? [['Next layer', note]] : [])], {order:2*i,hue:color.id});
+    const transition=note&&!layer ? part(`<div class="seq-transition"><span aria-hidden="true">↓</span><bdi>${escape(note)}</bdi></div>`, `edge-${i}`, `${label} → ${steps[i+1]?.label ?? ''}`, [['Transition',note]], {order:2*i+1}) : '';
+    return `<li>${unit}${transition}</li>`;
+  }).join('')}</ol>`,layer?'Inspect the layers':'Inspect the steps', 'seq-diagram');
 }
 export function ledgerStyles(id) {
-  const s = `[data-va-kind="${id}"]`;
-  return `
-${s} .seq-ledger { list-style: none; max-inline-size: 960px; margin: 0 auto; padding: 0; }
-${s} .seq-unit { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-items: stretch; border: 1px solid var(--va-rule); border-radius: 6px; background: var(--va-paper-2); }
-${s} .seq-ordinal { display: grid; place-content: center; border-inline-end: 1px solid var(--va-hue-mark); background: var(--va-hue-tint); color: var(--va-hue-ink); font: ${labelFace()}; }
-${s} .seq-content { padding: 10px 13px; }
-${s} .seq-content h3 { font: ${titleFace()}; margin: 0; }
-${s} .seq-content p { font: ${readingFace()}; margin: 4px 0 0; }
-${s} .seq-transition { position: relative; min-block-size: 36px; padding: 7px 0 7px 3.2rem; }
-${s} .seq-transition bdi { display: inline-block; background: var(--va-paper); padding: 3px 8px; font: ${readingFace(14)}; }
-${s} .seq-transition::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 1.5rem; border-inline-start: 2px solid var(--va-hue-mark); }
-${s} .seq-transition[data-seq-arrow]::after { content: ''; inline-size: 9px; block-size: 9px; position: absolute; inset-block-end: 2px; inset-inline-start: calc(1.5rem - 3.5px); border-inline-end: 2px solid var(--va-hue-mark); border-block-end: 2px solid var(--va-hue-mark); transform: rotate(45deg); }
-${s} .seq-prose .seq-unit { border: 0; background: var(--va-paper); }
-${s} .seq-prose .seq-ordinal { border: 0; border-radius: 4px; }
-${s} .seq-prose .seq-transition::before { border-inline-start: 1px dashed var(--va-rule); }
-${s} .seq-prose .seq-transition bdi { color: var(--va-ink-3); font-style: italic; }
-${s} .seq-layer .seq-unit { border-inline-start: 5px solid var(--va-hue-mark); }
-${s} .seq-layer .seq-ordinal { background: var(--va-paper-3); }
-${s} .seq-layer li:nth-child(2n) .seq-ordinal { background: var(--va-hue-tint); }
-${s} .seq-layer .seq-transition::before { border-inline-start-style: dashed; }
-@media (forced-colors: active) { ${s} .seq-transition::before, ${s} .seq-transition::after, ${s} .seq-ordinal, ${s} .seq-unit { border-color: currentColor; } }`;
+  const s=`[data-va-kind="${id}"]`;
+  return stylesFor(id)+`
+${s} .seq-diagram { max-inline-size:39rem; }
+${s} .seq-ledger { list-style:none; margin:0; padding:0; }
+${s} .seq-unit { display:grid; grid-template-columns:24px minmax(0,1fr); align-items:baseline; gap:10px; padding:9px 12px; border:1px solid var(--va-rule); border-radius:6px; background:var(--va-paper); }
+${s} .seq-index { font-size:14px; color:var(--va-blue-ink); font-weight:650; }
+${s} .seq-unit strong { font-size:17px; font-weight:650; }
+${s} .seq-unit p { margin:3px 0 0; }
+${s} .seq-transition { display:flex; align-items:center; gap:13px; padding:5px 12px; min-block-size:32px; color:var(--va-ink-3); }
+${s} .seq-transition span { inline-size:21px; text-align:center; font-size:19px; font-weight:650; color:var(--va-blue-ink); }
+${s} .seq-prose .seq-unit { background:transparent; border-color:transparent; }
+${s} .seq-prose .seq-transition { margin-inline-start:12px; }
+${s} .seq-prose li+li { border-block-start:1px solid var(--va-grid); }
+${s} .seq-layer .seq-unit { margin-block-start:-1px; border-radius:0; border-inline-start:4px solid var(--va-hue-mark); background:var(--va-hue-tint); }
+${s} .seq-layer li:first-child .seq-unit { border-radius:6px 6px 0 0; }
+${s} .seq-layer li:last-child .seq-unit { border-radius:0 0 6px 6px; }
+@media (forced-colors:active) { ${s} .seq-layer .seq-unit { border-color:currentColor; } }
+`;
 }

@@ -1,9 +1,10 @@
 import { identifier, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { axisName, formatValue } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
-import { arrow, common, keyLabel, observation, scoped, svg, text } from '../../lib/structure/presentation.mjs';
-
-import { labelFace, titleFace } from '../../lib/process/figure-type.mjs';
+import { arrow, common, keyLabel, scoped, svg, text } from '../../lib/structure/presentation.mjs';
+import { diagram, domPlot, link, part, stylesFor } from '../../lib/process/inspection.mjs';
+export { mount } from '../../lib/process/inspection.mjs';
+const valueText = (value, unit) => formatValue(value, value === 1 && unit === 'points' ? 'point' : unit);
 
 export const id = 'lookup';
 export const schema = object({
@@ -14,7 +15,7 @@ export function compile({ dataset, row }, ctx) {
   const data = ctx.dataset(dataset, '/fields/dataset');
   requireAt(row <= data.rows.length, '/fields/row', 'Choose a row that exists in the bound table.', { code: 'lookup-row' });
   const rows = data.rows.map(({ object, x, y }) => ({ key: data.kind === 'category' ? object.label : formatValue(x, data.x.unit),
-    output: formatValue(y, data.y.unit), detail: object ? `${data.kind === 'numeric' ? `${object.label}: ` : ''}${object.description}` : null }));
+    output: valueText(y, data.y.unit), detail: object ? `${data.kind === 'numeric' ? `${object.label}: ` : ''}${object.description}` : null }));
   const input = axisName(data.x), output = axisName(data.y), selection = rows[row - 1];
   const alt = [paragraph(`${data.title}. Exact key ${selection.key} selects row ${row}. Output: ${selection.output} (${output}).`),
     table(['Row', input, output, 'Detail'], rows.map(({ key, output, detail }, i) => [String(i + 1), key, output, detail ?? '—']))];
@@ -24,29 +25,29 @@ export function compile({ dataset, row }, ctx) {
 const pointer = () => svg(28, 26, '<path class="st-lookup-line" d="M 3 13 H 25"/>' + arrow(25, 13, 1, 0), 'st-lookup-arrow');
 export function render({ title, input, output, selected, rows }) {
   const current = rows[selected];
-  return `<div class="st-lookup-layout"><div class="st-lookup-trace" aria-label="Lookup trace">
-    <div class="st-endpoint"><span>Key</span><strong>${text(current.key)}</strong></div>${pointer()}
-    <div class="st-endpoint st-endpoint-selected"><span>Match</span><strong>Row ${selected + 1}</strong></div>${pointer()}
-    <div class="st-endpoint"><span>Output</span><strong>${text(current.output)}</strong></div>
-    </div><table class="st-lookup-table"><caption>${text(title)}</caption><thead><tr><th scope="col">Row</th><th scope="col">${text(input)}</th><th scope="col">${text(output)}</th></tr></thead><tbody>${rows.map(({ key, output, detail }, i) => {
-    const active = i === selected;
-    return `<tr${active ? ' class="st-match"' : ''}><td>${i + 1}${active ? svg(16, 16, keyLabel(8, 8, '✓'), 'st-match-mark') : ''}</td>
-      <th scope="row">${observation(key, detail, { className: 'st-key-cell' })}</th><td>${text(output)}</td></tr>`;
-  }).join('')}</tbody></table></div>`;
+  const data = [['Key', current.key], ['Match', `Row ${selected+1}`], ['Output', current.output]];
+  const trace = data.map(([label,value],i)=>`<div class="st-endpoint${i===1?' st-endpoint-selected':''}" ${link(`${selected}-${[1,0,2][i]}`)}><span>${label}</span><strong>${text(value)}</strong></div>`).join(pointer());
+  return diagram(`<div ${domPlot}><div class="st-lookup-trace" aria-label="Lookup trace">${trace}</div>
+    <table class="st-lookup-table"><caption data-va-axis-label>${text(title)}</caption><thead data-va-axis-label><tr><th scope="col">Row</th><th scope="col">${text(input)}</th><th scope="col">${text(output)}</th></tr></thead><tbody>${rows.map(({ key, output, detail }, i) => {
+    const active = i === selected, note=[['Key',key],['Output',output],['Detail',detail]];
+    return `<tr${active ? ' class="st-match"' : ''}>${part(`<td>${i+1}${active ? svg(16,16,keyLabel(8,8,'✓'),'st-match-mark'):''}</td>`,`${i}-0`, `Row ${i+1}`,note,{series:i,order:0})}
+      ${part(`<th scope="row">${text(key)}</th>`,`${i}-1`,key,[['Row',i+1],['Detail',detail]],{series:i,order:1})}${part(`<td>${text(output)}</td>`,`${i}-2`,output,[['Key',key],['Row',i+1]],{series:i,order:2})}</tr>`;
+  }).join('')}</tbody></table></div>`, title, 'st-lookup-layout');
 }
 export const fallback = ({ dataset }) => ({ datasets: [dataset] });
-export const styles = common(id) + scoped(id, `
-$ .st-lookup-layout { display: grid; gap: .85rem; max-inline-size: 960px; margin-inline: auto; }
+export const styles = stylesFor(id) + common(id) + scoped(id, `
+$ .st-lookup-layout { max-inline-size: 36rem; }
+$ .st-lookup-trace { margin-block-end:16px; }
 $ .st-lookup-trace { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) min(1.35rem, 5%) minmax(0, 1fr) min(1.35rem, 5%) minmax(0, 1fr); gap: .25rem; text-align: center; }
-$ .st-endpoint { background: var(--va-paper-2); border: 1px solid var(--va-rule); border-radius: 5px; padding: 9px 4px; font: ${titleFace(16)}; }
-$ .st-endpoint span { display: block; font: ${labelFace()}; color: var(--va-hue-ink); }
+$ .st-endpoint { background: var(--va-paper-2); border: 1px solid var(--va-rule); border-radius: 5px; padding: 9px 4px; font: 650 15px/1.4 var(--va-sans); }
+$ .st-endpoint span { display: block; font: 550 14px/1.4 var(--va-sans); color: var(--va-blue-ink); }
 $ .st-endpoint-selected { background: var(--va-hue-tint); border: 2px solid var(--va-hue-mark); }
 $ .st-lookup-line { fill: none; stroke: currentColor; stroke-width: 1.7; }
 $ .st-lookup-table { inline-size: 100%; table-layout: fixed; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
-$ .st-lookup-table caption { text-align: start; font: ${titleFace()}; margin-block-end: 6px; }
-$ .st-lookup-table :is(thead th,td) { font: ${labelFace(13)}; }
+$ .st-lookup-table caption { text-align: start; font-weight:650; margin-block-end: 6px; }
 $ .st-lookup-table thead { background: var(--va-paper-2); border-block-start: 1px solid var(--va-rule); }
-$ .st-lookup-table th, $ .st-lookup-table td { text-align: start; vertical-align: top; padding: .3rem .4rem; border-block-end: 1px solid var(--va-grid); }
+$ .st-lookup-table th, $ .st-lookup-table td { text-align: start; vertical-align: middle; padding: 7px; border-block-end: 1px solid var(--va-grid); overflow-wrap:anywhere; }
+$ .st-lookup-table :is(th,td):last-child { text-align:end; }
 $ .st-lookup-table thead th { color: var(--va-ink-3); }
 $ .st-lookup-table thead th:first-child { inline-size: 3.1rem; }
 $ .st-lookup-table thead th:nth-child(2) { inline-size: 34%; }

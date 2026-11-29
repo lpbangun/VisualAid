@@ -1,30 +1,24 @@
 import { identifier, list, object } from '../../contracts.mjs';
 import { dataExample } from '../../reference/examples.mjs';
-import { bindQuantity, renderTable } from '../../reference/quantity.mjs';
+import { bindQuantity } from '../../reference/quantity.mjs';
 import { exactSource, textTableAlt } from '../../lib/table-evidence.mjs';
-import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
-import { scoped } from '../../lib/structure/presentation.mjs';
+import { compareMatrix, comparisonStyles, textMatrix } from '../../lib/structure/comparison.mjs';
+export { mount } from '../../lib/process/inspection.mjs';
 
 export const id = 'comparison-matrix';
 export const schema = object({ datasets: list(identifier, 1, 4), textTable: identifier }, []);
 export const compile = (fields, ctx) => {
   exactSource(fields, ['datasets', 'textTable']);
   const { datasets, textTable } = fields;
-  const alt = textTable ? textTableAlt(ctx, textTable) : bindQuantity(datasets, ctx).alt;
-  return { spec: { alt }, alt, diagnostics: [] };
+  if (textTable) {
+    const alt = textTableAlt(ctx, textTable);
+    return { spec: { alt }, alt, diagnostics: [] };
+  }
+  const { spec, alt } = bindQuantity(datasets, ctx);
+  return { spec, alt, diagnostics: [] };
 };
-export const render = spec => `<div class="st-matrix">${renderTable(spec)}</div>`;
-export const styles = scoped(id, `
-$ .st-matrix { max-inline-size: 960px; margin-inline: auto; padding: 10px; border: 1px solid var(--va-grid); border-radius: 8px; background: var(--va-paper-2); }
-$ .st-matrix > p { margin: 3px 0 10px; font: ${titleFace()}; }
-$ .st-matrix .va-table { background: var(--va-paper); }
-$ .st-matrix thead { background: var(--va-hue-tint); }
-$ .st-matrix th { font: ${labelFace()}; }
-$ .st-matrix :is(th, td) { padding: 8px 5px; min-inline-size: 0; }
-$ .st-matrix td { font: ${readingFace(14)}; }
-$ .st-matrix tr > :first-child { border-inline-end: 1px solid var(--va-grid); }
-$ .st-matrix tbody tr:nth-child(even) { background: var(--va-paper-2); }
-`);
+export const render = spec => spec.rows ? compareMatrix(spec) : textMatrix(spec.alt);
+export const styles = comparisonStyles(id);
 export const fallback = fields => fields;
 
 export const examples = [

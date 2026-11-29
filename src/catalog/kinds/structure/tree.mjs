@@ -1,3 +1,4 @@
+export { mount } from '../../lib/process/inspection.mjs';
 import { object, requireAt } from '../../contracts.mjs';
 import { bindRelations, entities, relationAlt, relationExample, relationships } from '../../lib/structure/relations.mjs';
 import { layeredDiagram, layeredStyles } from '../../lib/process/layered.mjs';
@@ -47,7 +48,7 @@ export function render({ layout }) {
     if (depth) edges.push({ from: ancestors[depth - 1], to: id, text: incoming, kind: 'linked' });
     ancestors[depth] = id;
   }
-  return layeredDiagram({ nodes: layout, edges, stages, label: 'Level' });
+  return layeredDiagram({ nodes: layout, edges, stages, tree: true, label: 'Level' });
 }
 export const fallback = fields => fields;
 export const styles = layeredStyles(id);

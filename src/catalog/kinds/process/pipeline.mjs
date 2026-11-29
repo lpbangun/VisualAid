@@ -1,3 +1,4 @@
+export { mount } from '../../lib/process/inspection.mjs';
 import { identifier, items, list, object, paragraph, requireAt } from '../../contracts.mjs';
 import { sequenceSchema } from '../../reference/sequence.mjs';
 import { checkSequence, describe, edgeText, lesson, sequenceOf } from '../../lib/process/evidence.mjs';

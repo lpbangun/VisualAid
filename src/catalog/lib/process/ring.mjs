@@ -1,68 +1,49 @@
 import { escape } from '../../drawing.mjs';
-import { labelFace, readingFace, titleFace } from './figure-type.mjs';
+import { chip, diagram, link, palette, part, stylesFor, svgPlot } from './inspection.mjs';
 
-const xy = (angle, radius) => [210+radius*Math.cos(angle), 200+radius*Math.sin(angle)];
+const xy = (a,r) => [168+r*Math.cos(a),154+r*Math.sin(a)];
 const fmt = p => p.map(n=>+n.toFixed(3)).join(' ');
 export function ringDiagram(steps, captions) {
-  const r=135, d=2*Math.PI/steps.length, angle=i=>d*i-Math.PI/2;
-  const positions = steps.map((_,i)=>xy(angle(i),r));
-  const paths = steps.map((_,i)=>{
-    const a=angle(i), b=a+d, start=positions[i], end=positions[(i+1)%steps.length];
-    const outside=(p,[x,y])=>Math.abs(p[0]-x)>=45 || Math.abs(p[1]-y)>=22;
-    const border = (from,to,center)=> {
-      let inAt=from,outAt=to;
-      for(let j=0;j<20;j++){const mid=(inAt+outAt)/2;if(outside(xy(mid,r),center))outAt=mid;else inAt=mid;}
-      return outAt;
+  const r=104, d=2*Math.PI/steps.length, angle=i=>d*i-Math.PI/2;
+  const boxes=steps.map((_,i)=>xy(angle(i),r));
+  const color=palette(0,1);
+  const paths=steps.map((s,i)=>{
+    const a=angle(i), b=a+d, start=boxes[i], end=boxes[(i+1)%steps.length];
+    const outside=(p,[x,y])=>Math.abs(p[0]-x)>=51||Math.abs(p[1]-y)>=23;
+    const border=(from,to,center)=>{
+      let inside=from,out=to;
+      for(let j=0;j<24;j++){const m=(inside+out)/2;if(outside(xy(m,r),center))out=m;else inside=m;}
+      return out;
     };
-    const s=border(a,(a+b)/2,start), e=border(b,(a+b)/2,end);
-    const arc=xy(e,r), tangent=[-Math.sin(e),Math.cos(e)], normal=[-tangent[1],tangent[0]];
-    const tip=[arc,[arc[0]-9*tangent[0]+4*normal[0],arc[1]-9*tangent[1]+4*normal[1]],[arc[0]-9*tangent[0]-4*normal[0],arc[1]-9*tangent[1]-4*normal[1]]];
-    return `<path class="ring-arc" d="M ${fmt(xy(s,r))} A ${r} ${r} 0 0 1 ${fmt(arc)}"/><path class="ring-tip" d="M ${tip.map(fmt).join('L')}Z"/>`;
+    const mid=(a+b)/2,u=border(a,mid,start),v=border(b,mid,end),key=`arc-${i}`;
+    const tip=xy(v,r),t=[-Math.sin(v), Math.cos(v)],n=[-t[1],t[0]];
+    const triangle=[tip,[tip[0]-9*t[0]+4*n[0],tip[1]-9*t[1]+4*n[1]],[tip[0]-9*t[0]-4*n[0],tip[1]-9*t[1]-4*n[1]]];
+    const [x,y]=xy(mid,r),[tx,ty]=xy(mid,r+27);
+    const samples=Array.from({length:19},(_,j)=>xy(u+j*(v-u)/18,r));
+    return part(`<path class="ring-arc" d="M${fmt(xy(u,r))} A${r} ${r} 0 0 1 ${fmt(tip)}"/>`,key,captions[i], [['From',s.label],['To',steps[(i+1)%steps.length].label]],{x,y,route:samples,order:2*i+1})+
+      `<path class="ring-tip" ${link(key)} d="M${triangle.map(fmt).join(' L')}Z"/><foreignObject x="${tx-11}" y="${ty-11}" width="22" height="22"><div class="ring-label" ${link(key)}>${i+1}</div></foreignObject>`;
   }).join('');
-  const names = steps.map((s,i)=> {
-    const [x,y]=positions[i];
-    return `<rect class="ring-part" x="${x-45}" y="${y-22}" width="90" height="44" rx="5"/><foreignObject x="${x-42}" y="${y-21}" width="84" height="42"><div class="ring-name">${escape(s.label)}</div></foreignObject>`;
+  const nodes=steps.map(({label,description},i)=>{
+    const [x,y]=boxes[i],key=`node-${i}`;
+    return part(`<rect class="ring-part" x="${x-51}" y="${y-23}" width="102" height="46" rx="6"/>`,key,label,[['Description',description]],{x,y,order:2*i})+
+      `<foreignObject x="${x-44}" y="${y-22}" width="88" height="44"><div class="ring-name" ${link(key)}><bdi>${escape(label)}</bdi></div></foreignObject>`;
   }).join('');
-  const occupied=positions.map(([x,y])=>[x-45,y-22,90,44]);
-  const overlaps=([x,y,w,h],[a,b,u,v])=>x<a+u+3&&a<x+w+3&&y<b+v+3&&b<y+h+3;
-  const labels = captions.map((label,i)=>{
-    if (label.length>30) return '';
-    const t=angle(i)+d/2, [ax,ay]=xy(t,r);
-    const w = Math.min(133,Math.max(50,label.length*7.3+8));
-    const rows = label.length*7.3+8>w ? 2 : 1, h=rows*17+5;
-    const candidates=(Math.abs(Math.sin(t))>.55 ? [178,165,100,70,55] : [90,78,62,53,168]).flatMap(radius=>{
-      const [x,y]=xy(t,radius), side=Math.sign(Math.cos(t)), up=Math.sign(Math.sin(t));
-      return [[0,0],[side*30,0],[side*36,up*16],[side*24,up*28],[0,up*26]].map(([dx,dy])=>[x+dx-w/2,y+dy-h/2,w,h]);
-    });
-    const clearsArc = ([x,y,w,h]) => {
-      const closest=Math.hypot(Math.max(x-210,210-(x+w),0),Math.max(y-200,200-(y+h),0));
-      const furthest=Math.max(...[x,x+w].flatMap(a=>[y,y+h].map(b=>Math.hypot(a-210,b-200))));
-      return closest>r+3 || furthest<r-3;
-    };
-    const box=candidates.find(b=>b[0]>=4&&b[1]>=5&&b[0]+w<=416&&b[1]+h<=395&&clearsArc(b)&&!occupied.some(a=>overlaps(a,b)));
-    if(!box) return '';
-    occupied.push(box);
-    const [x,y]=box, tx=Math.max(x,Math.min(x+w,ax)),ty=Math.max(y,Math.min(y+h,ay));
-    return `<path class="ring-tick" d="M${fmt([ax,ay])}L${fmt([tx,ty])}"/><foreignObject x="${x}" y="${y}" width="${w}" height="${h}"><div class="ring-label">${escape(label)}</div></foreignObject>`;
-  }).join('');
-  return `<div class="ring-sheet"><svg class="p-figure ring-diagram" viewBox="0 0 420 400" width="420" height="400" aria-hidden="true" focusable="false">${paths}${labels}${names}</svg><ol aria-label="Cycle phases and transitions">${steps.map((s,i)=>`<li><strong><bdi>${escape(s.label)}</bdi></strong><p>${escape(s.description)}</p><span class="ring-transfer">→ <bdi>${escape(captions[i])}</bdi></span></li>`).join('')}</ol></div>`;
+  const key=steps.map(({label},i)=>`<li class="diagram-key-row" ${link(`arc-${i}`)}>${chip(color,i+1)}<div><strong><bdi>${escape(captions[i])}</bdi></strong><div class="ring-route"><bdi>${escape(label)} → ${escape(steps[(i+1)%steps.length].label)}</bdi></div></div></li>`).join('');
+  return diagram(`<div class="ring-sheet"><svg ${svgPlot} class="p-figure ring-diagram" viewBox="0 0 336 308" aria-hidden="true">${paths}${nodes}</svg><ol class="diagram-key ring-key" aria-label="Cycle transitions">${key}</ol></div>`, 'Inspect phases and transitions');
 }
 export const ringStyles = id => {
   const s=`[data-va-kind="${id}"]`;
   return `
-${s} .ring-sheet { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:12px; align-items:center; background:var(--va-paper-2); border:1px solid var(--va-grid); border-radius:8px; }
-${s} .ring-diagram { display:block; inline-size:100%; block-size:auto; max-inline-size:540px; margin:auto; }
-${s} .ring-arc, ${s} .ring-tick { fill:none; stroke:var(--va-hue-ink); stroke-width:2.1; }
-${s} .ring-tick { stroke:var(--va-rule); stroke-width:1; }
-${s} .ring-tip { fill:var(--va-hue-ink); }
-${s} .ring-part { fill:var(--va-paper); stroke:var(--va-hue-mark); stroke-width:1.5; }
-${s} :is(.ring-name,.ring-label) { display:grid; align-content:center; text-align:center; block-size:100%; }
-${s} .ring-name { font:${titleFace(16)}; line-height:1.12; }
-${s} .ring-label { background:var(--va-paper-2); color:var(--va-hue-ink); font:${titleFace(15)}; line-height:1.1; }
-${s} .ring-sheet ol { list-style:none; margin:0; padding:8px; display:grid; gap:5px; }
-${s} .ring-sheet li { border-block-start:1px solid var(--va-grid); padding:6px; background:var(--va-paper); font:${readingFace(14)}; }
-${s} .ring-sheet li strong { font:${titleFace(17)}; }
-${s} .ring-sheet li p { margin:2px 0; }
-${s} .ring-transfer { font:${labelFace()}; color:var(--va-hue-ink); }
-@media (forced-colors:active) { ${s} :is(.ring-arc,.ring-tick,.ring-part) { stroke:currentColor; } ${s} .ring-tip { fill:currentColor; } }`;
+${s} .diagram-inspection { max-inline-size:790px; }
+${s} .ring-sheet { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); align-items:center; gap:16px; }
+${s} .ring-diagram { display:block; inline-size:100%; block-size:auto; max-inline-size:400px; margin:auto; }
+${s} .ring-arc { fill:none; stroke:var(--va-blue-ink); stroke-width:2; stroke-linecap:round; pointer-events:stroke; }
+${s} .ring-tip { fill:var(--va-blue-ink); }
+${s} .ring-part { fill:var(--va-blue-tint); stroke:var(--va-blue-mark); stroke-width:1.4; }
+${s} :is(.ring-name,.ring-label) { display:grid; place-content:center; text-align:center; block-size:100%; font:650 16px/1.2 var(--va-sans); overflow-wrap:anywhere; }
+${s} .ring-label { border:1px solid var(--va-rule); border-radius:5px; background:var(--va-paper); }
+${s} .ring-route { color:var(--va-ink-3); }
+${s} .ring-sheet .ring-key { grid-template-columns:1fr; margin:0; }
+@media (forced-colors:active) { ${s} :is(.ring-arc,.ring-part) { stroke:currentColor; } ${s} .ring-tip { fill:currentColor; } }
+`;
 };

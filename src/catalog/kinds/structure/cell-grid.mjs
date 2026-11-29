@@ -1,9 +1,9 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { axisName, escape } from '../../drawing.mjs';
 import { specimen } from '../../reference/examples.mjs';
-import { common, observation, scoped, svg, text } from '../../lib/structure/presentation.mjs';
-
-import { labelFace, titleFace } from '../../lib/process/figure-type.mjs';
+import { common, scoped, svg, text } from '../../lib/structure/presentation.mjs';
+import { diagram, part, stylesFor, svgPlot } from '../../lib/process/inspection.mjs';
+export { mount } from '../../lib/process/inspection.mjs';
 
 export const id = 'cell-grid';
 export const schema = object({
@@ -50,40 +50,36 @@ function cell(mode, active, x, y, size) {
     ${active ? `<path class="st-slash" d="M ${x + .27 * size} ${y + .73 * size} L ${x + .73 * size} ${y + .27 * size}"/>` : ''}`;
 }
 export function render({ title, columns, columnLabels, mode, labels, rows }) {
-  const step = columns > 20 ? 6 : 23, top = 28, left = 28;
-  const width = left + columns * step + 7, height = top + rows.length * step + 7;
-  const intervals = length => Array.from({ length }, (_, i) => i + 1).filter(i => length <= 8 || i === 1 || i % 4 === 0 || (i === length && i % 4 !== 1));
-  const tick = (x, y, value) => `<text class="st-coordinate" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${value}</text>`;
-  const field = rows.map(({ bits, row }, i) => `<g><title>${escape(`Row ${row} · ${labels[1]}: ${describeRow(bits)}`)}</title>${[...bits].map((b, j) =>
-    cell(mode, b === '1', left + j * step, top + i * step, step)).join('')}</g>`).join('');
-  const drawing = svg(width, height, `<rect class="st-bed" x="${left - 4}" y="${top - 4}" width="${columns * step + 8}" height="${rows.length * step + 8}" rx="5"/>
-    ${intervals(columns).map(n => tick(left + (n - .5) * step, 13, n)).join('')}${intervals(rows.length).map(n => tick(13, top + (n - .5) * step, n)).join('')}${field}`);
+  const step = 24, top = 22, left = 25;
+  const width = left + columns * step + 4, height = top + rows.length * step + 4;
+  const intervals = length => Array.from({ length }, (_, i) => i + 1).filter(i => length <= 12 || i % Math.ceil(length/12) === 1);
+  const tick = (x, y, value) => `<text class="st-coordinate" data-va-axis-label x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${value}</text>`;
+  const field = rows.map(({ bits, row, label }, i) => [...bits].map((b, j) => {
+    const x = left + j * step, y = top + i * step;
+    const name = `Row ${label ?? row}, column ${columnLabels?.[j] ?? j + 1}`;
+    return part(cell(mode, b === '1', x, y, step), `cell-${i}-${j}`, name,
+      [['State', labels[Number(b)]]], { x:x+step/2, y:y+step/2, hit:[x,y,x+step,y+step], order:j, series:i });
+  }).join('')).join('');
+  const drawing = svg(width, height, `<rect class="st-bed" x="${left - 2}" y="${top - 2}" width="${columns * step + 4}" height="${rows.length * step + 4}" rx="4"/>
+    ${intervals(columns).map(n => tick(left + (n - .5) * step, 11, n)).join('')}${intervals(rows.length).map(n => tick(11, top + (n - .5) * step, n)).join('')}${field}`).replace('<svg ', `<svg ${svgPlot} data-va-proximity `);
   const key = labels.map((label, i) => `<li>${svg(18, 18, cell(mode, i === 1, 0, 0, 18))}${text(label)}</li>`).join('');
-  const details = rows.map(({ bits, row, label, mask }) => observation(label && label !== String(row) ? `Row ${row}: ${label}` : `Row ${row}`,
-    `${labels[1]}: ${describeRow(bits)} · States: ${bits}${mask === undefined ? '' : ` · Mask: ${mask}`}`)).join('');
-  const columnKey = columnLabels ? `<details><summary>Column labels</summary><ol>${columnLabels.map(label => `<li>${text(label)}</li>`).join('')}</ol></details>` : '';
-  return `<div class="st-grid-layout"><div class="st-grid-drawing">${drawing}</div><div class="st-grid-key">
-    <div class="st-grid-title">${text(title)}</div><div class="st-grid-size">${rows.length} rows × ${columns} columns</div><ul aria-label="Cell states">${key}</ul>
-    ${columnKey}<details><summary>Row readout</summary><div class="st-row-readout" role="group" aria-label="Grid rows">${details}</div></details></div></div>`;
+  const axisKey = (labels, name) => labels?.some((label,i) => label != null && label !== String(i+1)) ? `<p data-va-axis-label><strong>${name}:</strong> ${labels.map((label,i) => `${i+1} ${text(label ?? i+1)}`).join(' · ')}</p>` : '';
+  return diagram(`<div class="st-grid-key"><ul aria-label="Cell states" data-va-axis-label>${key}</ul>${axisKey(rows.map(r=>r.label),'Rows')}${axisKey(columnLabels,'Columns')}</div>
+    <div class="st-grid-drawing" style="max-inline-size:${Math.max(256, Math.min(width*1.34,560))}px">${drawing}</div>`, title, 'st-grid-layout');
 }
 export const fallback = ({ matrix, dataset }) => matrix ? { matrix } : { datasets: [dataset] };
-export const styles = common(id) + scoped(id, `
-$ .st-grid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 12px 18px; align-items: start; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; padding: 12px; }
-$ .st-grid-drawing { max-inline-size: 440px; inline-size: 100%; margin-inline: auto; }
-$ .st-coordinate { fill: currentColor; font: ${labelFace(13)}; }
-$ .st-bed { fill: var(--va-paper-2); stroke: var(--va-rule); stroke-width: 1; }
-$ .st-cell { fill: var(--va-paper); stroke: var(--va-rule); stroke-width: 1.15; }
-$ .st-on { fill: var(--va-hue-tint); stroke: var(--va-hue-mark); stroke-width: 1.55; }
-$ circle.st-on { fill: var(--va-hue-mark); }
-$ .st-slash { fill: none; stroke: var(--va-hue-ink); stroke-width: 1.5; stroke-linecap: round; }
-$ .st-grid-key { background: var(--va-paper); border-inline-start: 3px solid var(--va-hue-mark); padding: 10px; }
-$ .st-grid-title { font: ${titleFace()}; }
-$ .st-grid-size { font: ${labelFace()}; color: var(--va-hue-ink); }
-$ .st-grid-key details { font-size: 14px; }
-$ .st-grid-key ul { display: flex; flex-wrap: wrap; gap: .35rem .85rem; list-style: none; padding: 0; margin: .5rem 0; }
-$ .st-grid-key li { display: inline-flex; align-items: center; gap: .3rem; }
-$ .st-grid-key li svg { flex: none; inline-size: 1.1rem; }
-$ .st-row-readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: .2rem; padding: .35rem .2rem; }
+export const styles = stylesFor(id) + common(id) + scoped(id, `
+$ .st-grid-layout { max-inline-size: 40rem; }
+$ .st-grid-drawing { inline-size: 100%; margin-inline: auto; }
+$ .st-coordinate { fill: var(--va-ink-3); font: 550 15px var(--va-sans); }
+$ .st-bed { fill: var(--va-paper-3); }
+$ .st-cell { fill: var(--va-paper); stroke: var(--va-rule); stroke-width: 1.2; }
+$ .st-on { fill: var(--va-blue-tint); stroke: var(--va-blue-mark); stroke-width: 1.55; }
+$ circle.st-on { fill: var(--va-blue-mark); }
+$ .st-slash { fill: none; stroke: var(--va-blue-ink); stroke-width: 1.5; stroke-linecap: round; pointer-events:none; }
+$ .st-grid-key ul { display: flex; flex-wrap: wrap; justify-content:center; gap: 8px 18px; list-style: none; padding: 0; margin: 2px 0 10px; }
+$ .st-grid-key li { display: inline-flex; align-items: center; gap: 6px; }
+$ .st-grid-key li svg { flex: none; inline-size: 19px; }
 @media (forced-colors: active) {
   $ :is(.st-bed, .st-cell, .st-slash) { stroke: currentColor; }
   $ circle.st-on { fill: currentColor; }

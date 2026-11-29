@@ -1,6 +1,7 @@
 import { object, requireAt } from '../../contracts.mjs';
 import { renderBlock } from '../../frame.mjs';
 import { scoped } from '../../lib/structure/presentation.mjs';
+import { labelFace, readingFace } from '../../lib/process/figure-type.mjs';
 import { bindRelations, entities, relationAlt, relationExample, relationships } from '../../lib/structure/relations.mjs';
 
 export const id = 'relation-list';
@@ -16,9 +17,10 @@ export const render = ({ alt }) => `<div class="st-relations">${alt.map((block, 
 }).join('')}</div>`;
 export const styles = scoped(id, `
 $ .st-relations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .8rem 1.1rem; }
-$ .st-relations > section { border-block-start: 1px solid var(--va-rule); padding-block-start: .4rem; }
-$ .st-relations ul { margin-block: .35rem 0; padding-inline-start: 1.15rem; }
-$ .st-relations li + li { margin-block-start: .3rem; }
+$ .st-relations > section { background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; padding: 12px; }
+$ .st-relations strong { font: ${labelFace()}; color: var(--va-hue-ink); }
+$ .st-relations ul { margin: 6px 0 0; padding: 0; list-style: none; }
+$ .st-relations li { padding: 7px 3px; border-block-start: 1px solid var(--va-grid); font: ${readingFace()}; }
 `);
 
 export const examples = [

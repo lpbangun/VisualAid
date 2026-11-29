@@ -3,6 +3,8 @@ import { axisName, escape } from '../../drawing.mjs';
 import { specimen } from '../../reference/examples.mjs';
 import { common, observation, scoped, svg, text } from '../../lib/structure/presentation.mjs';
 
+import { labelFace, titleFace } from '../../lib/process/figure-type.mjs';
+
 export const id = 'cell-grid';
 export const schema = object({
   matrix: { ...identifier, description: 'Dimensionless checked matrix of 0/1 states, with named rows and columns.' },
@@ -48,7 +50,7 @@ function cell(mode, active, x, y, size) {
     ${active ? `<path class="st-slash" d="M ${x + .27 * size} ${y + .73 * size} L ${x + .73 * size} ${y + .27 * size}"/>` : ''}`;
 }
 export function render({ title, columns, columnLabels, mode, labels, rows }) {
-  const step = columns > 20 ? 6 : columns > 10 ? 17 : 26, top = 28, left = 28;
+  const step = columns > 20 ? 6 : 23, top = 28, left = 28;
   const width = left + columns * step + 7, height = top + rows.length * step + 7;
   const intervals = length => Array.from({ length }, (_, i) => i + 1).filter(i => length <= 8 || i === 1 || i % 4 === 0 || (i === length && i % 4 !== 1));
   const tick = (x, y, value) => `<text class="st-coordinate" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${value}</text>`;
@@ -66,16 +68,18 @@ export function render({ title, columns, columnLabels, mode, labels, rows }) {
 }
 export const fallback = ({ matrix, dataset }) => matrix ? { matrix } : { datasets: [dataset] };
 export const styles = common(id) + scoped(id, `
-$ .st-grid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .7rem 1rem; align-items: center; }
-$ .st-grid-drawing { max-inline-size: 19rem; inline-size: 100%; margin-inline: auto; }
-$ .st-coordinate { fill: currentColor; font: 650 12px system-ui, sans-serif; }
+$ .st-grid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 12px 18px; align-items: start; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; padding: 12px; }
+$ .st-grid-drawing { max-inline-size: 440px; inline-size: 100%; margin-inline: auto; }
+$ .st-coordinate { fill: currentColor; font: ${labelFace(13)}; }
 $ .st-bed { fill: var(--va-paper-2); stroke: var(--va-rule); stroke-width: 1; }
 $ .st-cell { fill: var(--va-paper); stroke: var(--va-rule); stroke-width: 1.15; }
 $ .st-on { fill: var(--va-hue-tint); stroke: var(--va-hue-mark); stroke-width: 1.55; }
 $ circle.st-on { fill: var(--va-hue-mark); }
 $ .st-slash { fill: none; stroke: var(--va-hue-ink); stroke-width: 1.5; stroke-linecap: round; }
-$ .st-grid-title { font-weight: 700; }
-$ .st-grid-size, $ .st-grid-key details { font-size: .88rem; }
+$ .st-grid-key { background: var(--va-paper); border-inline-start: 3px solid var(--va-hue-mark); padding: 10px; }
+$ .st-grid-title { font: ${titleFace()}; }
+$ .st-grid-size { font: ${labelFace()}; color: var(--va-hue-ink); }
+$ .st-grid-key details { font-size: 14px; }
 $ .st-grid-key ul { display: flex; flex-wrap: wrap; gap: .35rem .85rem; list-style: none; padding: 0; margin: .5rem 0; }
 $ .st-grid-key li { display: inline-flex; align-items: center; gap: .3rem; }
 $ .st-grid-key li svg { flex: none; inline-size: 1.1rem; }

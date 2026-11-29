@@ -50,7 +50,7 @@ function texture(type, x, y, w, h) {
   return marks.join('');
 }
 
-export function render({ layers, notes, scaleText, measure }) {
+export function render({ layers, notes, scaleText }) {
   const x = 41, top = 39, w = 168, depth = 24, height = Math.max(116, layers.length * 27);
   let y = top;
   const bands = [], callouts = [];
@@ -66,7 +66,7 @@ export function render({ layers, notes, scaleText, measure }) {
   // A bracket, not an invented numeric scale, identifies the complete cut face.
   const bracket = path(`M 31 ${top} H 23 V ${top + height} H 31`, 'scene-leader');
   const legend = key(layers, { label: 'Layers from the top', format: p => ({ description: p.description, tag: p.value }) });
-  return composition(svg(320, top + height + 12, cap + bands.join('') + bracket + callouts.join('')), legend, [scaleText, ...(measure ? [measure] : []), ...notes]);
+  return composition(svg(320, top + height + 12, cap + bands.join('') + bracket + callouts.join('')), legend, [scaleText, ...notes]);
 }
 
 export const fallback = stackFallback;

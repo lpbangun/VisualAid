@@ -27,10 +27,17 @@ export function compile({ marks, relations, north, notes }, ctx) {
     geometry(!p.badge || Math.hypot(a.x - p.anchor.x, a.y - p.anchor.y) <= 4, `/fields/marks/${i}/badge`, 'The label is too far from its mark.', 'Keep an offset badge within four layout units of its anchor.');
   });
   const links = bindRelations(relations, placed, ctx);
-  const orientation = north ? `North is up. ${ctx.claim(north, '/fields/north')}` : null;
+  links.forEach((r, i) => {
+    if (r.kind !== 'inside') return;
+    const b = r.b.box;
+    const points = r.a.waypoints ?? (r.a.box ? [r.a.box, { x: r.a.box.x + r.a.box.width, y: r.a.box.y + r.a.box.height }] : [r.a.at]);
+    geometry(b && points.every(p => p.x >= b.x && p.x <= b.x + b.width && p.y >= b.y && p.y <= b.y + b.height), `/fields/relations/${i}`,
+      'The mapped feature must be within the bounds of its enclosing area.', 'Adjust the positions to match the bound containment relationship.');
+  });
+  const orientation = north ? ctx.claim(north, '/fields/north') : null;
   const boundNotes = bindNotes(ctx, notes);
   const rows = placed.map((p, i) => [String(i + 1), p.label, `${p.kind}: ${p.waypoints ? p.waypoints.map(coords).join(' → ') : p.at ? coords(p.at) : `${coords(p.box)} to ${coords({ x: p.box.x + p.box.width, y: p.box.y + p.box.height })}`}`, p.description]);
-  return { spec: { placed, orientation, notes: boundNotes }, alt: [paragraph(`${scaleText}. ${orientation ? `${orientation} ` : ''}Layout positions increase to the right and downward from the top left; the coordinates are not distances.`),
+  return { spec: { placed, orientation, notes: boundNotes }, alt: [paragraph(`${scaleText}. ${orientation ? `North is up. ${orientation} ` : ''}Layout positions increase to the right and downward from the top left; the coordinates are not distances.`),
     table(['Key', 'Feature', 'Plan position', 'Detail'], rows), ...relationAlt(links), ...boundNotes.map(paragraph)], diagnostics: [] };
 }
 
@@ -45,7 +52,10 @@ export function render({ placed, orientation, notes }) {
       const cls = { water: 'scene-water', building: 'scene-face', area: 'scene-region' }[p.kind];
       z = p.kind === 'building' ? 2 : 0;
       body = `<rect class="${cls}" x="${x}" y="${y}" width="${width}" height="${height}" rx="${p.kind === 'water' ? 7 : 1}"/>`;
-      if (p.kind === 'water') for (let v = 7; v < height - 4; v += 10) body += path(`M ${x + 4} ${y + v} q 5 -4 10 0 t 10 0`, 'scene-leader');
+      if (p.kind === 'water') for (let v = 7; v < height - 4; v += 10) {
+        const s = Math.min(5, (width - 8) / 4);
+        body += path(`M ${x + 4} ${y + v} q ${s} -4 ${s * 2} 0 t ${s * 2} 0`, 'scene-leader');
+      }
       if (p.kind === 'building') body += line(x + 3, y + height - 4, x + width - 3, y + height - 4, 'scene-edge');
     } else if (p.waypoints) {
       const d = `M ${p.waypoints.map(p => xy(p).join(' ')).join(' L ')}`;

@@ -68,7 +68,7 @@ export function badge(i, x, y) {
 export function key(parts, { format = p => ({ description: p.description, tag: '' }), label = 'Figure key' } = {}) {
   return `<ol class="scene-key" aria-label="${escape(label)}" role="list">${parts.map((p, i) => {
     const { description, tag } = format(p);
-    return `<li><details data-scene-key="${i + 1}"><summary><span class="scene-index" aria-hidden="true">${i + 1}</span><span><bdi>${escape(p.label)}</bdi>${tag ? `<small><bdi>${escape(tag)}</bdi></small>` : ''}</span></summary><p><bdi>${escape(description)}</bdi></p></details></li>`;
+    return `<li><details data-scene-key="${i + 1}"><summary><span class="scene-index" aria-hidden="true">${i + 1}</span><span><bdi>${escape(p.label)}</bdi>${tag ? `<small><bdi>${escape(tag)}</bdi></small>` : ''}</span><span class="scene-disclosure" aria-hidden="true"></span></summary><p><bdi>${escape(description)}</bdi></p></details></li>`;
   }).join('')}</ol>`;
 }
 
@@ -94,12 +94,12 @@ ${s} .scene-badge-edge { fill: var(--va-paper); stroke: var(--va-hue-ink); strok
 ${s} .scene-badge text { fill: var(--va-ink); font: 700 12px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
 ${s} .scene-key { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: .2rem .6rem; align-items: start; }
 ${side ? `${s} .scene-key { grid-template-columns: 1fr; }` : ''}
-${s} .scene-key summary { display: grid; grid-template-columns: 1.65rem minmax(0, 1fr); align-items: baseline; gap: .35rem; cursor: pointer; width: 100%; padding: .2rem .35rem; font: 600 .87rem/1.35 system-ui, sans-serif; }
+${s} .scene-key summary { display: grid; grid-template-columns: 1.65rem minmax(0, 1fr) auto; align-items: baseline; gap: .35rem; cursor: pointer; width: 100%; padding: .2rem .35rem; font: 600 .87rem/1.35 system-ui, sans-serif; }
 ${s} .scene-key summary:hover, ${s} .scene-key summary:focus-visible { background: var(--va-paper-2); }
 ${s} .scene-key summary small { display: block; color: var(--va-ink-3); font-weight: 500; font-size: .76rem; }
 ${s} .scene-key summary .scene-index { text-align: center; color: var(--va-hue-ink); border: 1px solid var(--va-hue-ink); border-radius: .25rem; }
-${s} .scene-key summary > span:last-child::after { content: ' +'; color: var(--va-ink-3); }
-${s} .scene-key details[open] summary > span:last-child::after { content: ' −'; }
+${s} .scene-disclosure::after { content: '+'; color: var(--va-ink-3); }
+${s} .scene-key details[open] .scene-disclosure::after { content: '−'; }
 ${s} .scene-key p { margin: .25rem .3rem .65rem 2.35rem; font-size: .85rem; line-height: 1.4; }
 ${s} .scene-note { font-size: .85rem; color: var(--va-ink-3); }
 ${Array.from({ length: LIMIT }, (_, i) => `${s}:has([data-scene-key="${i + 1}"] > summary:is(:hover, :focus-visible)) [data-scene-part="${i + 1}"] :is(.scene-face, .scene-edge, .scene-paper, .scene-badge-edge) { stroke-width: 3; }`).join('\n')}

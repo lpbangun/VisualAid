@@ -47,7 +47,10 @@ export function compile({ parts, wires, notes }, ctx) {
     requireAt(to, `${at}/toPort`, 'The destination symbol does not have that terminal.', { code: 'symbol-mismatch' });
     return { points: [from, ...(w.via ?? []), to], text: `${r.a.label} (${terminal(r.a, w.fromPort)}) — ${r.b.label} (${terminal(r.b, w.toPort)}): ${r.text}` };
   });
+  const at = '/fields/wires';
+  geometry(routes.reduce((total, w) => total + w.points.length - 1, 0) <= 96, at, 'The schematic has too many wire segments for one figure.', 'Split the circuit across figures or simplify the routes.');
   const segments = checkWires(routes, terminals, placed);
+  geometry(segments.reduce((total, segment) => total + segment.gaps.length, 0) <= 100, at, 'The schematic has too many wire crossings for one figure.', 'Simplify the routes or draw separate subcircuits.');
   placed.forEach((p, i) => {
     geometry(placed.slice(0, i).every(q => Math.abs(p.keyAt.x - q.keyAt.x) >= 1.05 || Math.abs(p.keyAt.y - q.keyAt.y) >= 1.2), `/fields/parts/${i}/badge`, 'Two circuit labels would overlap.', 'Set a badge position clear of other labels.');
   });
@@ -71,7 +74,7 @@ export function render({ parts, segments, crossing, notes }) {
     return line(x + (kx - x) * start / d, y + (ky - y) * start / d, kx, ky) + badge(i, kx, ky);
   }).join('');
   const drawing = svg(width, height, `<g transform="translate(${-left * STEP} ${-top * STEP})">${layout}${callouts}</g>`);
-  return composition(drawing, key(parts, { label: 'Circuit symbol key', format: p => ({ description: description(p), tag: tag(p) }) }), [...(crossing ? [crossing] : []), ...notes]);
+  return composition(drawing, key(parts, { label: 'Circuit symbol key', format: p => ({ description: description(p), tag: p.state ? p.state === 'open' ? 'Open' : 'Closed' : '' }) }), [...(crossing ? [crossing] : []), ...notes]);
 }
 
 // Relations-in-words fallback assumes a list of bound relationship IDs.
@@ -79,10 +82,8 @@ export const fallback = ({ wires }) => ({ relations: wires.map(w => w.relation) 
 export const styles = sceneStyles(id, `
 [data-va-kind="${id}"] .scene-svg { max-inline-size: 31rem; }
 [data-va-kind="${id}"] .scene-dot { fill: var(--va-ink-2); }
-[data-va-kind="${id}"] .scene-trip { stroke: var(--va-hue-ink); fill: none; stroke-width: 1.6; }
 @media (forced-colors: active) {
   [data-va-kind="${id}"] .scene-dot { fill: currentColor; }
-  [data-va-kind="${id}"] .scene-trip { stroke: currentColor; }
 }`);
 
 const p = (x, y) => ({ x, y });

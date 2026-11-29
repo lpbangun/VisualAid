@@ -72,7 +72,7 @@ export function drawSymbol(p) {
     lamp: () => path('M -22 0 H -10 M 10 0 H 22') + dot(0, 0, 10, 'scene-paper') + path('M -6.8 -6.8 L 6.8 6.8 M -6.8 6.8 L 6.8 -6.8'),
     fuse: () => `<rect class="scene-paper" x="-11" y="-5" width="22" height="10"/>${path('M -22 0 H 22')}`,
     switch: () => contacts(p.state),
-    breaker: () => contacts(p.state) + path('M -6 -12 Q 0 -21 6 -12', 'scene-trip') + path('M -3 7 L 0 11 3 7', 'scene-trip'),
+    breaker: () => contacts(p.state, true),
     earth: () => path('M 0 -22 V -1 M -9 -1 H 9 M -6 3 H 6 M -3 7 H 3'),
     junction: () => dot(0, 0, 3.15, 'scene-dot'),
   }[p.symbol]();
@@ -81,6 +81,8 @@ export function drawSymbol(p) {
   return `<g data-symbol="${p.symbol}" transform="translate(${n(x)} ${n(y)}) rotate(${turn})">${local}</g>`;
 }
 
-function contacts(state) {
-  return path('M -22 0 H -10 M 10 0 H 22') + path(state === 'open' ? 'M -8 0 L 6 -10' : 'M -8 0 H 8') + dot(-8, 0, 2, 'scene-paper') + dot(8, 0, 2, 'scene-paper');
+function contacts(state, breaker = false) {
+  // The cross at the fixed contact distinguishes the IEC-style breaker from a plain switch.
+  const fixed = breaker ? path('M 5 -3 L 11 3 M 5 3 L 11 -3') : dot(8, 0, 2, 'scene-paper');
+  return path(`M -22 0 H -10 M ${breaker ? 8 : 10} 0 H 22`) + path(state === 'open' ? 'M -8 0 L 6 -10' : 'M -8 0 H 8') + dot(-8, 0, 2, 'scene-paper') + fixed;
 }

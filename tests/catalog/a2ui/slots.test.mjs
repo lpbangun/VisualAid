@@ -31,7 +31,8 @@ test('catalog IDs and per-kind registrations come from the live registry', () =>
   }
   assert.equal(byKind.size, registeredKinds.length);
   assert.equal(catalogGroup(['image.display', 'image.generate']), 'media');
-  assert.equal(catalogGroup(['render.webgl', 'image.display']), 'spatial');
+  assert.equal(catalogGroup(['render.webgl', 'image.display']), 'media');
+  assert.equal(catalogGroup(['render.webgl', 'render.interact']), 'spatial');
   assert.equal(catalogGroup(['render.math', 'compute.expr']), 'core');
 });
 

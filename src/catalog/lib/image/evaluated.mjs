@@ -1,6 +1,6 @@
 import { identifier, items, list, object, paragraph, requireAt } from '../../contracts.mjs';
 import { MAX_ANNOTATIONS } from '../../images/contracts.mjs';
-import { creditText, entityLine, geometryEvidence, picture, sourceFields } from './media.mjs';
+import { entityLine, picture, sourceFields } from './media.mjs';
 
 export const evaluatedSchema = annotated => object({ ...sourceFields, parts: list(identifier, 1, MAX_ANNOTATIONS),
   links: list(identifier, 0, 24), ...(annotated && { annotations: list(object({ entity: identifier,
@@ -42,7 +42,7 @@ export function compileEvaluated(fields, ctx, lane) {
   const diagnostics = evaluation && annotations.length < intents.length ? [{ code: 'annotation-unlocated', path: '/fields/annotations', severity: 'warning',
     message: 'Some requested marks could not be located. Their source descriptions remain in the text alternative.', repair: 'Use the numbered key and text alternative or request another illustration.' }] : [];
   return { spec: { media, description, parts, annotations, links }, alt: [paragraph(description), items(parts.map(entityLine), false),
-    ...(links.length ? [items(links.map(link => link.text), false)] : []), ...(media ? [paragraph(creditText(media))] : []), ...geometryEvidence(annotations)], diagnostics };
+    ...(links.length ? [items(links.map(link => link.text), false)] : [])], diagnostics };
 }
 
 // A keyed layout shows connections, not containment or relative elevation.

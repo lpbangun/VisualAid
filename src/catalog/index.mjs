@@ -5,6 +5,7 @@ import { readEvidence } from './evidence.mjs';
 import { imageLane, readCatalogAssets } from './images/admission.mjs';
 import { compiledData } from './json.mjs';
 import { exampleAssets } from './lib/image/example-options.mjs';
+import { imagePresentation } from './lib/image/media.mjs';
 import { createMountRuntime } from './runtime.mjs';
 export { acquireGeneratedImage, acquireSourcedPhoto } from './images/evaluate.mjs';
 import { Diagnostic, canonical, freeze, hash, readJSON } from '../explainer/v2/validate.mjs';
@@ -163,7 +164,8 @@ function compileBound(data, raw, capabilities, forceFallback, skipImages = false
     }
     if (entry) selected.checkAssets();
     const result = { ok: true, version, audience: 'host-only', requestedKind, kind: entry?.id ?? 'words',
-      caption: primary.caption, spec: entry ? selected.spec : {}, alt: primary.alt, bindings: primary.bindings, refs: primary.refs,
+      caption: primary.caption, spec: entry ? selected.spec : {},
+      alt: [...primary.alt, ...(entry ? imagePresentation(entry.id, selected.spec) : [])], bindings: primary.bindings, refs: primary.refs,
       media: entry ? selected.rasterRefs : [] };
     const compiled = freeze({ ...result, revision: hash(result), diagnostics });
     produced.set(compiled, { rasters: entry ? selected.rasterMedia : new Map(), capabilities: [...capabilities],

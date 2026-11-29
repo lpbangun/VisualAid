@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { assets, browserMountSource, catalog, compile, compileFallback, discover, kindStyles, registeredKinds, render, tokens } from '@visualaid/core/catalog';
 import { assertSchema, validateFields } from '../../src/catalog/schema.mjs';
+import { assertEquivalentFacts } from './image/fallback-facts.mjs';
 
 const capabilities = catalog.capabilities.map(c => c.id);
 const entries = new Map(discover({ capabilities }).kinds.map(k => [k.id, k]));
@@ -78,7 +79,7 @@ for (const entry of entries.values()) test(`${entry.id} conforms on every exampl
     const fallback = compileFallback(brief, proposal, options);
     assert.equal(fallback.ok, true, JSON.stringify(fallback.diagnostics));
     assert.equal(fallback.kind, entry.fallback, JSON.stringify(fallback.diagnostics));
-    assert.deepEqual(fallback.alt, result.alt);
+    assertEquivalentFacts(result, fallback);
     assert.deepEqual(fallback.refs, result.refs);
     assert.deepEqual(fallback.bindings, result.bindings);
     assert.ok(fallback.diagnostics.some(d => d.code === 'kind-fallback'));

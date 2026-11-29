@@ -15,6 +15,7 @@ import { readEvidence } from '../../src/catalog/evidence.mjs';
 import { renderBlock } from '../../src/catalog/frame.mjs';
 import { view } from '../../src/catalog/lib/probe/inner.mjs';
 import { exampleCandidate } from '../../src/catalog/lib/image/examples.mjs';
+import { assertEquivalentFacts } from './image/fallback-facts.mjs';
 
 const capabilities = catalog.capabilities.map(c => c.id);
 const byKind = new Map(registeredKinds.map(module => [module.id, module]));
@@ -62,7 +63,9 @@ test('admitted sourced and generated handles use the public compiler and cannot 
   const fallback = compileFallback(brief, proposal, { capabilities, assets });
   assert.equal(result.kind, 'sourced-photo');
   assert.equal(fallback.kind, 'generated-illustration');
-  assert.deepEqual(fallback.alt, result.alt);
+  assertEquivalentFacts(result, fallback);
+  assert.match(JSON.stringify(fallback.alt), /Generated illustration · not evidence/);
+  assert.doesNotMatch(JSON.stringify(fallback.alt), /Found for this passage|Creator:/);
   assert.deepEqual(fallback.refs, result.refs);
   assert.notEqual(rasterSource(result, result.media[0].id), rasterSource(fallback, fallback.media[0].id));
   assert.match(render(fallback), /Generated illustration · not evidence/);

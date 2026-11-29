@@ -5,6 +5,7 @@ import { browserMountSource, catalog, compile, compileFallback, registeredKinds,
 import { createImageCatalogHost } from '../../../src/catalog/lib/image/host.mjs';
 import { png } from '../../../src/catalog/lib/image/example-rasters.mjs';
 import { exampleAdapters } from './example-adapters.mjs';
+import { assertEquivalentFacts } from './fallback-facts.mjs';
 
 const capabilities = catalog.capabilities.map(c => c.id);
 const byKind = new Map(registeredKinds.map(m => [m.id, m]));
@@ -36,7 +37,7 @@ for (const { id, fallback } of catalog.kinds.filter(k => k.family === 'image')) 
         const next = compileFallback(e.brief, e.proposal, opts);
         successful(next);
         assert.equal(next.kind, fallback);
-        assert.deepEqual(next.alt, result.alt);
+        assertEquivalentFacts(result, next);
         assert.deepEqual(next.bindings, result.bindings);
         assert.deepEqual(next.refs, result.refs);
       }
@@ -103,6 +104,10 @@ test('sourced evaluation uses a local raster and visible mandatory attribution; 
   successful(searched);
   assert.deepEqual(selected.refs, searched.refs);
   assert.deepEqual(selected.bindings, searched.bindings);
+  assertEquivalentFacts(searched, selected);
+  assert.match(JSON.stringify(searched.alt), /Creator: VisualAid original test artwork/);
+  assert.match(JSON.stringify(selected.alt), /Generated illustration · not evidence/);
+  assert.doesNotMatch(JSON.stringify(selected.alt), /Found for this passage|Creator:/);
   assert.match(host.render(searched), /Found for this passage.*VisualAid original test artwork.*Creative Commons CC0 1\.0.*href="https:\/\/example.test\/visualaid\/arch"/s);
   assert.doesNotMatch(host.render(searched), /src="https?:/);
   const allFailed = exampleAdapters(e, { failSearch: true, failGenerations: 2 });
@@ -122,6 +127,10 @@ test('generated marks come from the judge and missing places do not turn into in
   assert.deepEqual(result.spec.annotations[0].geometry, e.imageFixture.regions['part-0']);
   assert.match(JSON.stringify(result.alt), /Eyepiece/);
   assert.doesNotMatch(host.render(result), /data-entity="part-1"/);
+  const fallback = compileFallback(e.brief, e.proposal, { capabilities, assets: e.assets });
+  assert.match(JSON.stringify(result.alt), /1\. .*\((pin|region|callout)\)/);
+  assert.doesNotMatch(JSON.stringify(fallback.alt), /Generated illustration · not evidence|1\. .*\((pin|region|callout)\)/);
+  assertEquivalentFacts(result, fallback);
   assert.ok(result.diagnostics.some(d => d.code === 'annotation-unlocated'));
   const proposal = structuredClone(e.proposal);
   proposal.fields.annotations[0].geometry = { at: [.4, .4] };

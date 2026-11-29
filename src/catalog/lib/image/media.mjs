@@ -42,15 +42,31 @@ export function creditLine(media) {
 export const rasterImage = (media, raster) => `<img src="${escape(raster(media.id))}" width="${media.width}" height="${media.height}" alt="" decoding="async">`;
 export const canvas = (media, raster, ink = '') => `<div class="va-img-canvas" dir="ltr">${rasterImage(media, raster)}${ink}</div>`;
 const finish = (spec, alt, diagnostics = []) => ({ spec, alt, diagnostics });
-const evidence = (description, media) => [paragraph(description), ...(media ? [paragraph(creditText(media))] : [])];
+const alignment = 'The images are aligned in the same frame. The divider reveals the images, not an intermediate state.';
 export const entityLine = ({ label, description }) => `${label} — ${description}`;
 const keyLine = ({ number, label, description, position, type }) => `${number}. ${label} (${type}) — ${description} ${position}`;
-export const geometryEvidence = annotations => annotations.length ? [items(numberedTextKey(annotations).map(keyLine), false)] : [];
+const geometryEvidence = annotations => annotations?.length ? [items(numberedTextKey(annotations).map(keyLine), false)] : [];
+
+// Facts belong to the author's source alternative; credit and positions belong
+// to the rendered form. Never describe the discarded pixels on a fallback.
+export function imagePresentation(kind, spec) {
+  if (spec.media?.lane) return [paragraph(creditText(spec.media)), ...geometryEvidence(spec.annotations)];
+  if (['parameter-probe', 'small-multiples', 'playback', 'predict-reveal'].includes(kind)) {
+    return (spec.panels ?? [spec.view]).flatMap(child => {
+      const blocks = imagePresentation(child.kind, child.spec);
+      return blocks.length && child.label ? [paragraph(child.label), ...blocks] : blocks;
+    });
+  }
+  if (!['image-pair', 'before-after', 'image-sequence'].includes(kind)) return [];
+  const credits = spec.frames.flatMap(({ label, media }) => media ? [`${label}: ${creditText(media)}`] : []);
+  return [...(kind === 'before-after' && credits.length === 2 ? [paragraph(alignment)] : []),
+    ...(credits.length ? [items(credits)] : [])];
+}
 
 export function compilePhoto(fields, ctx, annotated = false) {
   const description = ctx.claim(fields.description, '/fields/description');
   const media = picture(ctx.asset(fields.asset, '/fields/asset', { kind: 'photo', ...(annotated && { adapt: true, basis: fields.basis }) }));
-  if (!annotated) return finish({ media, description }, evidence(description, media));
+  if (!annotated) return finish({ media, description }, [paragraph(description)]);
   const seen = new Set(), byId = new Map();
   const approved = fields.annotations.map(({ type, entity, geometry: g }, i) => {
     const path = `/fields/annotations/${i}`;
@@ -66,8 +82,7 @@ export function compilePhoto(fields, ctx, annotated = false) {
     return mark;
   });
   const annotations = compileApprovedAnnotations(approved, id => byId.get(id));
-  return finish({ media, description, annotations }, [...evidence(description, media),
-    ...(media ? geometryEvidence(annotations) : [items([...byId.values()].map(entityLine))])]);
+  return finish({ media, description, annotations }, [paragraph(description), items([...byId.values()].map(entityLine), false)]);
 }
 
 const overlayTokens = new Map([
@@ -115,8 +130,8 @@ export function compileFrames({ frames, comparison, links }, ctx, aligned = fals
       return relation.text;
     });
   } else spec.comparison = ctx.claim(comparison, '/fields/comparison');
-  return finish(spec, [...(comparison ? [paragraph(spec.comparison), ...(aligned ? [paragraph('The images are aligned in the same frame. The divider reveals the images, not an intermediate state.')] : [])] : []),
-    items(spec.frames.map((frame, i) => [entityLine(frame), creditText(frame.media), spec.transitions?.[i]].filter(Boolean).join(' ')))]);
+  return finish(spec, [...(comparison ? [paragraph(spec.comparison)] : []),
+    items(spec.frames.map((frame, i) => [entityLine(frame), spec.transitions?.[i]].filter(Boolean).join(' ')))]);
 }
 
 export function renderFrames(spec, { raster }, mode) {

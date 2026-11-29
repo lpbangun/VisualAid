@@ -13,7 +13,7 @@ export const fallback = ({ dataset }) => ({ datasets: [dataset] });
 export const examples = [
   dataExample(id, 'introductory', { caption: 'Drawing time before lunch', prompt: 'Show who has more drawing time.',
     category: 'Learner', labels: ['Mina', 'Sol'], unit: 'min', measure: 'Time', series: [['minutes', 'Available drawing time', [20, 25]]], fields: { dataset: 'minutes' } }),
-  dataExample(id, 'advanced', { caption: 'Temperature change from baseline', prompt: 'Make the sign of each change visible.',
-    category: 'Site', labels: ['Hill', 'Valley', 'Ridge', 'Basin'], unit: '°C', measure: 'Temperature change',
-    series: [['delta', 'Change from baseline', [-2.5, 3.25, 0, -1.75]]], fields: { dataset: 'delta' } }),
+  dataExample(id, 'advanced', { caption: 'Nighttime temperature anomalies after a front', prompt: 'Locate the sites that warmed while nearby sites cooled; distinguish a zero anomaly from a missing reading.',
+    category: 'Station', labels: ['North ridge', 'Hill crest', 'West slope', 'River bend', 'Central basin', 'South flats', 'Airport', 'Dune field', 'Harbor'], unit: '°C', measure: 'Temperature anomaly',
+    series: [['delta', 'Change from 30-year mean', [-2.5, -1.75, -.8, 1.4, 3.25, 1.2, 0, -.5, .75]]], fields: { dataset: 'delta' } }),
 ];

@@ -1,5 +1,5 @@
 import { axisName, formatValue, lineStyle, seriesHues } from '../../drawing.mjs';
-import { atMarker, axesHead, chartStyles, fits, horizontalAxis, hueGroup, line, note, responsive, seriesKey, size, svg, target, text, title, verticalAxis } from './chart.mjs';
+import { atMarker, chartStyles, fits, horizontalAxis, hueGroup, line, note, responsive, seriesKey, size, svg, target, text, title, verticalAxis } from './chart.mjs';
 
 export const xyStyles = chartStyles;
 export const straightGuide = 'Straight segments guide the eye between measured points; they are not additional readings.';
@@ -11,8 +11,8 @@ export function xy({ series, x, y }, { hue }, mode) {
   const valuesX = series.flatMap(s => s.rows.map(r => r.x));
   const valuesY = series.flatMap(s => s.rows.map(r => r.value));
   const describe = (series, sample) => `${series.title} · ${sample.name ? `${sample.name} · ` : ''}${formatValue(sample.x, x.unit)} → ${formatValue(sample.value, y.unit)}`;
-  return axesHead(y, x) + responsive((w, narrow) => {
-    const left = narrow ? 51 : 64, top = 11, right = w - (narrow ? 15 : series.length > 1 && !scatter ? 110 : 26), bottom = narrow ? 149 : 202;
+  return responsive((w, narrow) => {
+    const left = narrow ? 51 : 64, top = 34, right = w - (narrow ? 24 : series.length > 1 && !scatter ? 110 : 31), bottom = narrow ? 200 : 282;
     const vx = horizontalAxis(valuesX, left, right, top, bottom, { divisions: narrow ? 3 : 6 });
     const vy = verticalAxis(valuesY, left, right, top, bottom, { zero: area, divisions: narrow ? 4 : 5 });
     const sx = vx.scale, sy = vy.scale;
@@ -29,9 +29,9 @@ export function xy({ series, x, y }, { hue }, mode) {
       let prev = top - 17;
       const ranked = rendered.slice().sort((a, b) => a.y - b.y);
       ranked.forEach((p, i) => {
-        if (!fits(p.label, w - right - 16, 11)) return;
+        if (!fits(p.label, w - right - 16, 12)) return;
         const labelY = Math.min(bottom - (ranked.length - 1 - i) * 17, Math.max(p.y, prev + 17));
-        labels.push(line(p.x + 5, p.y, right + 8, labelY, 'q-base'), text(right + 12, labelY + 4, p.label, 'start', 'q-small q-strong'));
+        labels.push(line(p.x, p.y, right + 8, labelY, 'q-base'), text(right + 12, labelY + 4, p.label, 'start', 'q-small q-strong'));
         prev = labelY;
       });
     }
@@ -51,9 +51,11 @@ export function xy({ series, x, y }, { hue }, mode) {
       if (!samples.length) return '';
       const more = samples.length > limit ? ` / +${samples.length - limit} more (see text alternative)` : '';
       return target({ x: left - 6 + (i % nx) * band, y: top - 6 + Math.floor(i / nx) * bandH, w: band, h: bandH },
-        samples.slice(0, limit).join(' / ') + more, w, bottom + 28);
+        samples.slice(0, limit).join(' / ') + more, w, bottom + 47);
     }).join('');
-    return svg(w, bottom + (Math.max(...bins.map(b => b.length)) > 1 ? 77 : 60), `${axisName(y)} by ${axisName(x)}`,
-      rendered.map(r => r.fill).join('') + vx.markup + vy.markup + rendered.map(r => r.ink).join('') + labels.join('') + focus);
-  }) + seriesKey(hues, series.map(s => s.title)) + (scatter ? '' : note(area ? areaGuide : straightGuide));
+    return svg(w, bottom + (Math.max(...bins.map(b => b.length)) > 1 ? 91 : 72), `${axisName(y)} by ${axisName(x)}`,
+      text(left, 19, axisName(y), 'start', 'q-axis-title') +
+      text((left+right)/2, bottom+41, axisName(x), 'middle', 'q-axis-title') +
+      rendered.map(r => r.fill).join('') + vx.markup + vy.markup + labels.join('') + rendered.map(r => r.ink).join('') + focus);
+  }) + (series.length > 1 ? seriesKey(hues, series.map(s => s.title)) : '') + (scatter ? '' : note(area ? areaGuide : straightGuide));
 }

@@ -122,6 +122,9 @@ export function mount(root, spec, runtime) {
     at = next;
     panel.replaceChildren(templates[at].content.cloneNode(true));
     mountInner();
+    if (!root.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      panel.animate?.([{ opacity: .55 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
+    }
     values.forEach((value, i) => { outputs[i].value = String(value); });
     status.textContent = spec.panels[at].label;
   }
@@ -140,10 +143,10 @@ export function mount(root, spec, runtime) {
 
 const scope = '[data-va-kind="parameter-probe"]';
 export const styles = rangeStyles(scope) + compactPlots(scope) + `
-${scope} .va-knobs { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap: .65rem 1rem; padding: .65rem .8rem; background: var(--va-paper-2); border-block-start: 2px solid var(--va-hue-mark); }
+${scope} .va-knobs { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .85rem 1.25rem; padding: .8rem 1rem; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: .5rem; }
 ${scope} label { display: grid; min-inline-size: 0; gap: .1rem; }
-${scope} label span { display: flex; justify-content: space-between; gap: .4rem; font-size: .88rem; font-weight: 650; }
-${scope} output { color: var(--va-hue-ink); font-variant-numeric: tabular-nums; }
+${scope} label span { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; font-size: .88rem; font-weight: 500; }
+${scope} output { color: var(--va-hue-ink); font: 500 1.25rem/1.1 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 ${scope} .va-ends, ${scope} .va-setting { color: var(--va-ink-3); font-size: .84rem; }
 ${scope} .va-knobs:not([hidden]) + .va-setting { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; }
 ${scope} .va-knobs:not([hidden]) ~ [data-va-current] { margin-block-start: .7rem; }
@@ -153,9 +156,9 @@ const intro = dataExample(id, 'introductory', { caption: 'How incline affects tr
   category: 'Surface', labels: ['Felt', 'Cork', 'Wood'], unit: 'cm', measure: 'Travel distance',
   series: [['low', 'Ramp at 5°', [10, 20, 70]], ['middle', 'Ramp at 10°', [20, 35, 70]], ['high', 'Ramp at 15°', [30, 50, 70]]], fields: {} });
 const advanced = dataExample(id, 'advanced', { caption: 'Three fee policies across account tiers', prompt: 'In a public-finance workshop, vary each office’s selected fee schedule independently. Find which office charges most at each account tier.',
-  category: 'Account tier', labels: ['Basic', 'Plus', 'Pro'], unit: '$', measure: 'Monthly fee',
-  series: [['a0', 'North / Base', [0, 10, 25]], ['a1', 'North / Revised', [5, 15, 25]], ['b0', 'Central / Base', [5, 10, 25]],
-    ['b1', 'Central / Revised', [10, 15, 25]], ['c0', 'South / Base', [5, 12, 25]], ['c1', 'South / Revised', [3, 8, 25]]], fields: {} });
+  category: 'Account tier', labels: ['Basic', 'Plus', 'Pro', 'Studio', 'Team', 'Enterprise'], unit: '$', measure: 'Monthly fee',
+  series: [['a0', 'North / Base', [0, 10, 25, 33, 48, 85]], ['a1', 'North / Revised', [5, 15, 25, 38, 52, 83]], ['b0', 'Central / Base', [5, 10, 25, 36, 54, 82]],
+    ['b1', 'Central / Revised', [10, 15, 25, 39, 50, 76]], ['c0', 'South / Base', [5, 12, 25, 34, 50, 88]], ['c1', 'South / Revised', [3, 8, 25, 39, 54, 89]]], fields: {} });
 function configure(example, fields, labels, note) {
   for (const [id, text] of Object.entries(labels)) example.brief.claims.push({ id, text, scope: 'source-backed', sources: ['lesson'], modelInput: 'allow' });
   example.writerPrompt += `\n\nSource settings: ${note}`;

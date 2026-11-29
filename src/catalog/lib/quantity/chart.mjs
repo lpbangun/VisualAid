@@ -5,6 +5,7 @@ export const e = escape;
 export const size = n => Number(n.toFixed(4));
 export const title = text => `<title>${e(text)}</title>`;
 export const text = (x, y, content, anchor = 'start', cls = '') => `<text x="${size(x)}" y="${size(y)}" text-anchor="${anchor}" class="${cls}">${e(content)}</text>`;
+export const textBox = (x, y, w, h, content, align = 'start') => `<foreignObject x="${x}" y="${y}" width="${w}" height="${h}"><div class="q-label-box q-label-${align}" xmlns="http://www.w3.org/1999/xhtml"><bdi>${e(content)}</bdi></div></foreignObject>`;
 export const line = (x, y, x2, y2, cls = '') => `<line x1="${size(x)}" y1="${size(y)}" x2="${size(x2)}" y2="${size(y2)}" class="${cls}"/>`;
 export const rect = (x, y, w, h, cls = '') => `<rect x="${size(x)}" y="${size(y)}" width="${Math.max(0, size(w))}" height="${Math.max(0, size(h))}" class="${cls}"/>`;
 export const hueGroup = (h, body) => `<g data-va-hue="${h.id}">${body}</g>`;
@@ -67,12 +68,15 @@ export function chartStyles(id, extra = '') {
   & .q-wide { display: block; }
 }
 & .q-chart { width: 100%; height: auto; display: block; overflow: visible; direction: ltr; }
-& .q-chart text { fill: var(--va-ink-2); font: 13px var(--va-sans); font-variant-numeric: tabular-nums; }
-& .q-chart .va-axis text, & .q-chart .q-value { font: 12px var(--va-mono); }
+& .q-chart text { fill: var(--va-ink-2); font: 13px 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+& .q-chart .va-axis text, & .q-chart .q-value { font: 12px 'JetBrains Mono', ui-monospace, monospace; }
 & .q-chart .q-small { font-size: 12px; }
 & .q-chart .q-strong { font-weight: 550; }
 & .q-chart :is(.q-grid,.q-base,.va-axis path) { shape-rendering: crispEdges; vector-effect: non-scaling-stroke; }
 & .q-chart .q-axis-title { font-size: 13px; font-weight: 550; }
+& .q-label-box { height: 100%; display: flex; align-items: center; font: 13px/1.12 'Inter Tight', system-ui, sans-serif; color: var(--va-ink-2); overflow-wrap: anywhere; }
+& .q-label-end { justify-content: end; text-align: end; }
+& .q-label-middle { justify-content: center; text-align: center; }
 & .q-chart .q-grid { stroke: var(--va-grid); stroke-width: 1; }
 & .q-chart .q-base { stroke: var(--va-ink-3); stroke-width: 1.4; }
 & .q-chart .q-bar { fill: var(--va-hue-mark); stroke: var(--va-paper); stroke-width: 2; vector-effect: non-scaling-stroke; }
@@ -90,7 +94,7 @@ export function chartStyles(id, extra = '') {
 & .q-chart .q-target:is(:focus-visible, :hover) .q-hit { stroke: var(--va-ink); stroke-width: 2; stroke-dasharray: 4 3; }
 & .q-chart .q-target:is(:focus-visible, :hover) .q-tip { visibility: visible; }
 & .q-chart:has(.q-target:hover) .q-target:not(:hover) .q-tip { visibility: hidden; }
-& .q-head { display: flex; flex-wrap: wrap; column-gap: .38rem; font: 400 1rem/1.4 var(--va-serif); margin-block-end: .7rem; color: var(--va-ink-2); }
+& .q-head { display: flex; flex-wrap: wrap; column-gap: .38rem; font: 400 1rem/1.4 'Source Serif 4', Georgia, serif; margin-block-end: .7rem; color: var(--va-ink-2); }
 & .q-head > span { color: var(--va-muted); }
 & .q-note, & .q-key { font-size: .84rem; color: var(--va-ink-2); }
 & .va-legend { padding: 0; margin-block: .45rem .3rem; font-size: .84rem; }

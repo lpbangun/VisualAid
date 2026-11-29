@@ -53,12 +53,13 @@ export function axis(scale, ticks, { orientation = 'bottom', length, unit = '1',
 
 // Deterministic placement given caller-supplied label boxes (pixels or SVG units).
 // Priority is input order. Returned omissions must go in a visible key or note.
-export function directLabels(labels, { width, height, gap = 5, clearance = gap, obstacles = [] }) {
+export function directLabels(labels, { width, height, gap = 5, clearance = gap, obstacles = [], diagonal = false }) {
   const placed = [], omitted = [];
   const hits = (a, b) => a.x < b.x + b.width + clearance && b.x < a.x + a.width + clearance && a.y < b.y + b.height + clearance && b.y < a.y + a.height + clearance;
   for (const label of labels) {
     const { x, y, width: w, height: h } = label;
     const slots = [[x + gap, y - h / 2], [x - gap - w, y - h / 2], [x - w / 2, y - gap - h], [x - w / 2, y + gap]];
+    if (diagonal) slots.push([x+gap,y-gap-h], [x-gap-w,y-gap-h], [x+gap,y+gap], [x-gap-w,y+gap]);
     const slot = slots.map(([x, y]) => ({ x, y, width: w, height: h })).find(a => a.x >= 0 && a.y >= 0 &&
       a.x + w <= width && a.y + h <= height && ![...placed, ...obstacles].some(b => hits(a, b)));
     if (slot) placed.push({ ...label, ...slot, anchor: [x, y] });

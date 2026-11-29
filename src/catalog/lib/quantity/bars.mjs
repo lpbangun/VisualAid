@@ -1,13 +1,11 @@
 import { axisName, formatValue, lineStyle, seriesHues } from '../../drawing.mjs';
 import { round } from './data.mjs';
-import { chartStyles, e, fits, horizontalAxis, hueGroup, line, rect, responsive, seriesKey, svg, target, text, verticalAxis, title, widthOf } from './chart.mjs';
+import { chartStyles, e, fits, horizontalAxis, hueGroup, line, rect, responsive, seriesKey, svg, target, text, textBox, verticalAxis, title, widthOf } from './chart.mjs';
 
 export const barStyles = id => chartStyles(id, `
 & .q-chart .q-limit { stroke: var(--va-ink); stroke-width: 1.5; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; }
 & .q-chart .q-zero-bar { stroke: var(--va-hue-mark); stroke-width: 2; vector-effect: non-scaling-stroke; }
 & .q-chart .q-stack-part { fill: var(--va-hue-tint); stroke: var(--va-hue-mark); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-& .q-chart .q-bar-name { font: 13px/1.15 var(--va-sans); color: var(--va-ink-2); text-align: end; overflow-wrap: anywhere; }
-& .q-chart .q-bar-name > bdi { display: flex; justify-content: end; align-items: center; height: 100%; }
 & .q-series-order { font-size: .82rem; color: var(--va-ink-3); }
 @media (forced-colors: active) { & .q-chart :is(.q-zero-bar,.q-stack-part) { stroke: currentColor; } }
 @media (forced-colors: active) { & .q-chart .q-limit { stroke: currentColor; } }
@@ -47,14 +45,16 @@ export function bars(spec, { hue }, mode = 'single') {
       const v = displayValues[i];
       const exact = formatValue(v); // The shared axis heading already supplies the unit.
       const endpoint = a.scale(v), space = v < 0 ? endpoint - left : w - endpoint;
-      const name = `<foreignObject x="0" y="${starts[i]}" width="${left-10}" height="${steps[i]}"><div class="q-bar-name" style="height:100%" xmlns="http://www.w3.org/1999/xhtml"><bdi>${e(row.label)}</bdi></div></foreignObject>`;
+      const name = textBox(0, starts[i], left-10, steps[i], row.label, 'end');
       return name + marks + (mode !== 'group' && fits(exact, space - 7, 12) ? text(endpoint + (v < 0 ? -6 : 6), cy + 4, exact, v < 0 ? 'end' : 'start', 'q-value') : '');
     }).join('');
     const limit = cutoff === undefined ? '' : `<g>${line(a.scale(cutoff), top, a.scale(cutoff), bottom, 'q-limit')}${text(a.scale(cutoff), 15, `Cutoff ${formatValue(cutoff)}`, a.scale(cutoff) > w / 2 ? 'end' : 'start', 'q-small q-strong')}</g>`;
     return svg(w, bottom + 69, label, a.markup + body + limit + text((left+right)/2, bottom+42, axisName(y), 'middle', 'q-axis-title') + rows.map((_, i) => target({ x: 1, y: starts[i], w: w - 2, h: steps[i] }, read(i), w, bottom + 46)).join(''));
   }
   function vertical(w, narrow) {
-    const left = narrow ? 39 : 60, right = w - 12, top = bands ? 37 : 30, bottom = narrow ? 178 : 270;
+    const left = narrow ? 39 : 60, right = w - 12, measureName = axisName(y);
+    const titleH = Math.ceil(widthOf(measureName)/(w-14))*17;
+    const top = titleH + (bands ? 27 : 10), bottom = top + (narrow ? 146 : 240);
     if (!bands && (rows.length > 6 || rows.some(r => !fits(r.label, (right-left)/rows.length-5)))) return horizontal(w, narrow);
     const a = verticalAxis(values, left, right, top, bottom, { zero: true, divisions: 5 });
     const step = (right - left) / rows.length;
@@ -63,7 +63,7 @@ export function bars(spec, { hue }, mode = 'single') {
     const bandBG = (bands ?? []).map((band, i) => {
       const start = left + step * band.start, width = step * (band.end - band.start), center = start + width / 2;
       return (i % 2 === 0 ? rect(start, top, width, bottom - top, 'q-tint') : '') +
-        line(start + 2, 27, start + width - 2, 27, 'q-edge') + (!longBands ? text(center, 19, band.label, 'middle', 'q-small q-strong') : '');
+        line(start + 2, top-6, start + width - 2, top-6, 'q-edge') + (!longBands ? text(center, top-14, band.label, 'middle', 'q-small q-strong') : '');
     }).join('');
     const body = rows.map((row, i) => {
       const center = left + (i + .5) * step;
@@ -85,7 +85,7 @@ export function bars(spec, { hue }, mode = 'single') {
       focus.push(target({ x: left + i * step, y: top - 2, w: n * step, h: bottom - top + 27 },
         rows.slice(i, i + n).map((_, j) => read(i + j)).join(' / '), w, bottom + 28));
     }
-    return svg(w, bottom + 62, label, text(left, 14, axisName(y), 'start', 'q-axis-title') + bandBG + a.markup + body + focus.join('')) +
+    return svg(w, bottom + 62, label, textBox(7, 0, w-14, titleH, measureName) + bandBG + a.markup + body + focus.join('')) +
       (longBands ? `<p class="q-note">${bands.map(b => `${e(b.label)} · ${e(rows[b.start].label)}–${e(rows[b.end-1].label)}`).join(' / ')}</p>` : '');
   }
   return responsive(mode === 'group' || bands ? vertical : horizontal) + (series.length > 1 ?

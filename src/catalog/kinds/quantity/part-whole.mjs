@@ -37,7 +37,7 @@ export function render({ mode, name, total, unit, parts }, { hue }) {
   const describe = p => `${p.label}: ${formatValue(p.value, unit)} of ${formatValue(total, unit)} · ${percent(p.share)}${mode === 'grid' ? ` · ${p.cells} squares` : ''}`;
   const draw = responsive((w, narrow) => {
     if (mode === 'grid') {
-      const cell = narrow ? 16 : 18, left = narrow ? 48 : 12;
+      const cell = narrow ? 18 : 25, left = (w - 10 * cell) / 2;
       let i = 0;
       return svg(w, 10 * cell + 10, label, parts.map((p, s) => hueGroup(hues[s], Array.from({ length: p.cells }, () => {
         const x = left + cell * (i % 10), y = 5 + cell * Math.floor(i++ / 10);
@@ -47,8 +47,9 @@ export function render({ mode, name, total, unit, parts }, { hue }) {
     let left = 2;
     const marks = parts.map((p, i) => {
       const width = p.share * (w - 4), center = left + width / 2;
-      const out = rect(left, 4, width, 33, 'q-outline') + (width >= 17 ? atMarker(hues[i], center, 20.5) : '') +
-        (fits(p.label, width - 8) ? text(center, 57, p.label, 'middle', 'q-small') : '');
+      const out = rect(left + 1, 4, Math.max(0, width - 2), 34, 'q-outline') +
+        (fits(p.label, width - 8) ? text(center, 25, p.label, 'middle', 'q-small') : '') +
+        (fits(percent(p.share), width - 6, 12) ? text(center, 57, percent(p.share), 'middle', 'q-value') : '');
       left += width;
       return hueGroup(hues[i], out);
     });

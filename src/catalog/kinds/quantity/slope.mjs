@@ -27,11 +27,10 @@ export function render({ x, y, rows, series }, { hue }) {
   const hueOf = i => rows.length <= 4 ? hues[i] : hues[0];
   const detail = r => `${formatValue(r.values[0], y.unit)} → ${formatValue(r.values[1], y.unit)} · ${signed(r.change, changeUnit(y.unit))}`;
   return axesHead(y, x) + responsive((w, narrow) => {
-    const top = 42, bottom = Math.max(narrow ? 167 : 198, top + (rows.length - 1) * 13), left = narrow ? 44 : 59, before = narrow ? 88 : 157, after = narrow ? 188 : 435;
+    const top = 42, bottom = Math.max(narrow ? 178 : 248, top + (rows.length - 1) * 15), left = narrow ? 39 : 59, before = narrow ? 63 : 137, after = narrow ? 151 : 396;
     const shortHeadings = series.every(s => fits(s, narrow ? 92 : 178));
     const a = verticalAxis(rows.flatMap(r => r.values), left, after, top, bottom, { divisions: 4 });
-    const names = rows.length <= 7 && rows.every(r => fits(r.label, w - after - 15, 11));
-    const useIndices = !names;
+    const names = rows.map(r => fits(r.label, w - after - 15, 12));
     const labelY = new Map();
     const ranked = rows.map((r, i) => [a.scale(r.values[1]), i]).sort(([a], [b]) => a - b);
     ranked.forEach(([p, i], order) => {
@@ -48,10 +47,10 @@ export function render({ x, y, rows, series }, { hue }) {
         const h = hueOf(i), [a0, a1] = r.values.map(a.scale);
         const dash = rows.length <= 4 ? (h.dash === 'solid' ? 'none' : h.dash) : ['none', '9 5', '2 4', '9 4 2 4'][i % 4];
         return hueGroup(h, title(`${r.label}: ${detail(r)}`) + `<path d="M ${before} ${a0} L ${after} ${a1}" class="q-trace" stroke-dasharray="${dash}"/>` + atMarker(h, before, a0) + atMarker(h, after, a1));
-      }).join('') + rows.map((r, i) => line(after + 5, a.scale(r.values[1]), after + 11, labelY.get(i), 'q-base') +
-        text(after + 13, labelY.get(i) + 4, useIndices ? i + 1 : r.label, 'start', 'q-small q-strong')).join('')) +
+      }).join('') + rows.map((r, i) => (names[i] ? line(after, a.scale(r.values[1]), after + 11, labelY.get(i), 'q-base') +
+        text(after + 13, labelY.get(i) + 4, r.label, 'start', 'q-small') : '')).join('')) +
       (shortHeadings ? '' : `<div class="q-head"><bdi>① ${e(series[0])}</bdi><bdi>② ${e(series[1])}</bdi></div>`);
-  }) + `<ol class="q-slopes">${rows.map((r, i) => `<li tabindex="0" aria-label="${e(`${r.label}: ${detail(r)}`)}">${i + 1}. <bdi>${e(r.label)}</bdi> <strong>${r.change > 0 ? '↑' : r.change < 0 ? '↓' : '—'} ${e(signed(r.change, changeUnit(y.unit)))}</strong><span> · <bdi>${e(formatValue(r.values[0], y.unit))} → ${e(formatValue(r.values[1], y.unit))}</bdi></span></li>`).join('')}</ol>`;
+  }) + `<ol class="q-slopes">${rows.map(r => `<li tabindex="0" aria-label="${e(`${r.label}: ${detail(r)}`)}"><bdi>${e(r.label)}</bdi> <strong>${r.change > 0 ? '↑' : r.change < 0 ? '↓' : '—'} ${e(signed(r.change, changeUnit(y.unit)))}</strong><span> · <bdi>${e(formatValue(r.values[0], y.unit))} → ${e(formatValue(r.values[1], y.unit))}</bdi></span></li>`).join('')}</ol>`;
 }
 export const examples = [
   dataExample(id, 'introductory', { caption: 'Which seedlings reached closer to the light?', prompt: 'Compare heights at two observations for the same three seedlings.',

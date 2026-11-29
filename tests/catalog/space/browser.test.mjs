@@ -44,6 +44,8 @@ test('offline space atlas at wide, notebook and mobile widths, with keyboard and
     const plot = page.locator('#space [data-va-kind="function-plot"] .space-narrow').first();
     const slider = plot.getByRole('slider');
     await slider.focus();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Shift+Tab');
     assert.equal(await slider.evaluate(e => e === document.activeElement), true);
     assert.equal(await slider.evaluate(e => getComputedStyle(e).outlineWidth), '2px');
     await slider.press('Home');

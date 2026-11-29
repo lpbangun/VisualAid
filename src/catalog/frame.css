@@ -4,10 +4,7 @@
   margin: 0; padding: clamp(.75rem, 3%, 1.5rem);
   background: var(--va-paper); color: var(--va-ink);
   border: 1px solid var(--va-grid); border-radius: .4rem;
-  --va-serif: 'Source Serif 4', Georgia, serif;
-  --va-sans: 'Inter Tight', system-ui, sans-serif;
-  --va-mono: 'JetBrains Mono', ui-monospace, monospace;
-  font: 1rem/1.5 var(--va-sans);
+  font: 1rem/1.5 'Inter Tight', system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
 .va-frame *, .va-frame *::before, .va-frame *::after { box-sizing: border-box; }
@@ -17,7 +14,7 @@
 }
 .va-frame :is(button, summary) { min-block-size: 24px; min-inline-size: 24px; }
 .va-frame button {
-  font: 500 .875rem/1.4 var(--va-sans); color: var(--va-ink); background: var(--va-paper);
+  font: 500 .875rem/1.4 'Inter Tight', system-ui, sans-serif; color: var(--va-ink); background: var(--va-paper);
   border: 1px solid var(--va-rule); border-radius: .35rem; padding: .48rem .8rem;
   min-block-size: 36px; cursor: pointer;
   transition: background-color 180ms ease, border-color 180ms ease;
@@ -30,10 +27,10 @@
 .va-frame button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
 .va-family {
   display: inline-flex; gap: .4em; align-items: center;
-  font: 500 .75rem/1.5 var(--va-mono); letter-spacing: .065em;
+  font: 500 .75rem/1.5 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .065em;
   text-transform: uppercase; color: var(--va-hue-ink);
 }
-.va-caption { display: block; font: 400 clamp(1.25rem, 2.3vw, 1.75rem)/1.24 var(--va-serif); margin-block: .45rem 0; text-wrap: balance; }
+.va-caption { display: block; font: 400 clamp(1.25rem, 2.3vw, 1.75rem)/1.24 'Source Serif 4', Georgia, serif; margin-block: .45rem 0; text-wrap: balance; }
 .va-visual { min-inline-size: 0; margin-block: 1.1rem; }
 .va-visual > svg { display: block; max-inline-size: 100%; block-size: auto; }
 .va-marker { flex: none; fill: var(--va-hue-mark); stroke: var(--va-hue-mark); }

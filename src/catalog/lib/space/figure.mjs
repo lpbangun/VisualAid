@@ -20,9 +20,9 @@ ${s} :is(.space-narrow, .space-medium) { display: none; }
   ${s} .space-medium { display: none; }
   ${s} .space-narrow { display: block; }
 }
-${s} .space-svg text { font: 16px var(--va-sans); fill: var(--va-ink); }
+${s} .space-svg text { font: 16px 'Inter Tight', system-ui, sans-serif; fill: var(--va-ink); }
 ${s} .space-narrow .space-svg text { font-size: 13px; }
-${s} .space-svg .va-axis text { font-family: var(--va-mono); fill: var(--va-ink-2); font-variant-numeric: tabular-nums; }
+${s} .space-svg .va-axis text { font-family: 'JetBrains Mono', ui-monospace, monospace; fill: var(--va-ink-2); font-variant-numeric: tabular-nums; }
 ${s} .space-svg .space-direct { font-weight: 500; paint-order: stroke; stroke: var(--va-paper); stroke-width: 4; stroke-linejoin: round; }
 ${s} .space-mark { stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 ${s} .space-grid { stroke: var(--va-grid); }
@@ -135,7 +135,7 @@ export function labelMarks(entries, w, h, { obstacles = [], gap = 5, padding = 4
     // but still receive separate labels where room permits.
     const avoid = entries.filter(other => Math.hypot(other.x - entry.x, other.y - entry.y) > 3)
       .map(m => ({ x: m.x - 3, y: m.y - 3, width: 6, height: 6 }));
-    const box = directLabels([entry], { width: w - padding, height: h, gap, clearance: 3,
+    const box = directLabels([entry], { width: w - padding, height: h, gap, clearance: 3, diagonal: true,
       obstacles: [...obstacles, { x: 0, y: 0, width: padding, height: h }, ...avoid, ...placed] }).placed[0];
     if (box) placed.push(box);
     return Boolean(box);

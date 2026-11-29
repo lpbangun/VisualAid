@@ -17,12 +17,12 @@ export const schema = object({
 const scope = `[data-va-kind="${id}"]`;
 export const styles = stylesFor(id) + rangeStyles(scope) + `
 ${scope} .fn-tracer { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .25rem .8rem; align-items: center; padding: .65rem .85rem; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: .5rem; font-size: .875rem; }
-${scope} .fn-tracer output { font: .83rem var(--va-mono); overflow-wrap: anywhere; grid-column: 1 / -1; }
+${scope} .fn-tracer output { font: .83rem 'JetBrains Mono', ui-monospace, monospace; overflow-wrap: anywhere; grid-column: 1 / -1; }
 ${scope} .fn-tracer select { max-inline-size: 9rem; min-block-size: 32px; color: var(--va-ink); background: var(--va-paper); border: 1px solid var(--va-rule); font: inherit; }
 ${scope} .fn-tracer input { grid-column: 1 / -1; }
 ${scope} .fn-formulas { list-style: none; padding-inline-start: 0; display: grid; gap: .35rem; margin-block: 0 .8rem; }
 ${scope} .fn-formulas li { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; font-size: .875rem; }
-${scope} .fn-formulas bdi { font-family: var(--va-mono); }
+${scope} .fn-formulas bdi { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 ${scope} [data-fn-hit] { cursor: crosshair; }
 `;
 export const fallback = ({ dataset }, spec) => spec.safeLine ? { dataset } : null;

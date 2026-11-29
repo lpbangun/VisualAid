@@ -1,7 +1,8 @@
 import { identifier, items, list, object, paragraph, requireAt } from '../../contracts.mjs';
 import { describe, distinctNames, lesson } from '../../lib/process/evidence.mjs';
-import { arrow, bdi, dot, path, svg, visualStyles } from '../../lib/process/visual.mjs';
-import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
+import { arrow, bdi } from '../../lib/process/visual.mjs';
+import { diagram, glyph, link, palette, part, stylesFor, svgPlot } from '../../lib/process/inspection.mjs';
+export { mount } from '../../lib/process/inspection.mjs';
 
 const exactScore = score => score.toFixed(Math.max(2,String(score).split('.')[1]?.length ?? 0));
 export const id = 'routing';
@@ -34,42 +35,39 @@ export function fallback({ input }, { choices }) {
   return { sequence: [input, first.id], links: [first.relation] };
 }
 export function render({ source, choices }) {
-  return `<div class="p-routing"><div class="p-input"><span>Input · ${choices.filter(c => c.selected).length} of ${choices.length} selected</span><h3>${bdi(source.label)}</h3><p>${bdi(source.description)}</p>${choices[0].score === undefined ? '' : '<p class="p-route-legend">Selected branch width follows its gate score.</p>'}</div><ol>${choices.map((c, i) => {
-    const status = c.selected ? 'Selected' : 'Not selected';
-    const stroke = c.score !== undefined && c.selected ? `<path class="weighted-route" d="M3 18H48" stroke-width="${1.4+12*c.score}"/>` : path('M 3 18 H 48', c.selected ? 'p-line' : 'p-quiet');
-    const branch = `<g${c.selected ? '' : ' stroke-dasharray="3 4"'}>${stroke}</g>` + (c.selected ? dot(3, 18, 2.5, 'p-tip') + (c.score === undefined ? arrow(48, 18, 1, 0) : `<path class="p-tip" d="M48 18l-12 ${-3-5*c.score}v${6+10*c.score}Z"/>`) : dot(46, 18, 2.5, 'p-paper'));
-    const score = c.score === undefined ? '' : `<div class="p-score"><span>Gate score</span><span>${bdi(exactScore(c.score))}</span><div class="p-score-track" aria-hidden="true"><i style="inline-size:${c.score*100}%"></i></div><div class="p-score-axis" aria-hidden="true"><span>0</span><span>1</span></div></div>`;
-    return `<li><div class="p-branch" aria-hidden="true">${svg(48, 36, branch)}</div><div data-route-preview="${i + 1}" class="p-choice${c.selected ? ' p-selected' : ''}" tabindex="0"><div class="p-choice-title"><h3>${bdi(c.label)}</h3><span class="p-status">${status}</span></div><p>${bdi(c.description)}</p>${score}<p class="p-route-explanation" data-route-note="${i + 1}">${bdi(c.note)}</p></div></li>`;
-  }).join('')}</ol></div>`;
+  const score=choices[0].score!==undefined, spacing=score?76:58, start=77, last=start+spacing*(choices.length-1), w=334,h=last+spacing/2;
+  const status=c=>c.selected?'Selected':'Not selected';
+  const rows=choices.map((c,i)=>{
+    const y=start+i*spacing, hue=palette(c.selected?0:1), key=`branch-${i}`, d=`M24 ${y}H81`;
+    const stroke=part(`<path class="${score&&c.selected?'weighted-route':'branch-route'}${!c.selected?' branch-idle':''}" d="${d}"${score&&c.selected?` stroke-width="${2+10*c.score}"`:''}/>`,key,`${source.label} → ${c.label}`,[['Route',status(c)],['Gate score',score?exactScore(c.score):null],['Description',c.note]],{x:51,y,route:[[24,y],[81,y]],order:1+3*i,hue:hue.id});
+    const card=part(`<rect class="rt-card" x="81" y="${y-spacing/2+5}" width="247" height="${spacing-10}" rx="6"/>`,`destination-${i}`,c.label,[['Route',status(c)],['Description',c.description]],{x:119,y:y-5,order:2+3*i,hue:hue.id});
+    const meter=score?`<path class="rt-track" d="M93 ${y+17}H${93+192}"/>${part(`<rect class="rt-bar" x="93" y="${y+12}" width="${Math.max(2,c.score*192)}" height="10" rx="1"/>`,`score-${i}`,`${c.label} · gate score`,[['Score',exactScore(c.score)],['Scale','0 to 1']],{x:93+Math.max(2,c.score*192)/2,y:y+17,order:3+3*i,hue:hue.id})}<text x="318" y="${y+17}" class="rt-value" dominant-baseline="central" text-anchor="end" ${link(`score-${i}`)}>${exactScore(c.score)}</text>`:'';
+    return `<g data-va-hue="${hue.id}">${stroke}${c.selected?`<g ${link(key)}>${arrow(80,y,1,0,'rt-arrow')}</g>`:`<circle class="rt-open" ${link(key)} cx="77" cy="${y}" r="4"/>`}${card}
+      <foreignObject x="91" y="${y+(score?-27:-17)}" width="227" height="${score?31:34}"><div class="rt-label" ${link(`destination-${i}`)}><strong>${bdi(c.label)}</strong><span>${glyph(hue)}${status(c)}</span></div></foreignObject>${meter}</g>`;
+  }).join('');
+  const input=part('<rect class="rt-input" x="5" y="3" width="323" height="33" rx="6"/>','source',source.label,[['Role','Input'],['Description',source.description]],{x:160,y:20,order:0});
+  const trunk=part(`<path class="rt-trunk" d="M24 36V${last}"/>`,'trunk','Input distribution',[['Source',source.label],['Options',choices.length]],{x:24,y:56,route:[[24,36],[24,last]],order:1});
+  return diagram(`${score?'<div class="rt-top" data-va-axis-label>Gate score (0–1)</div>':''}<svg ${svgPlot} class="p-figure" viewBox="0 0 ${w} ${h}" aria-hidden="true">${trunk}${input}<foreignObject x="13" y="5" width="305" height="30"><div class="rt-label" ${link('source')}><strong>${bdi(source.label)}</strong><span>${choices.filter(c=>c.selected).length} of ${choices.length} selected</span></div></foreignObject>${rows}</svg>`, 'Inspect the input and its routes', 'rt-figure');
 }
-export const styles = visualStyles(id, `
-& .p-routing { max-inline-size: 960px; margin-inline: auto; }
-& .p-input, & .p-choice { padding: 9px 12px; border: 1px solid var(--va-rule); border-radius: 5px; background: var(--va-paper-2); }
-& .p-input { border-inline-start: 4px solid var(--va-hue-mark); }
-& .p-status, & .p-input > span { font: ${labelFace()}; color: var(--va-hue-ink); }
-& .p-routing h3 { margin: 2px 0; font: ${titleFace()}; }
-& .p-routing p { margin: 2px 0; font: ${readingFace()}; }
-& .p-routing ol { list-style: none; margin: 0; padding: 0; }
-& .p-routing li { display: grid; grid-template-columns: 44px minmax(0, 1fr); padding-block-start: 8px; }
-& .p-branch { position: relative; display: grid; align-items: center; }
-& .p-branch::before { content: ''; position: absolute; inset-block: -8px 0; inset-inline-start: 2.75px; border-inline-start: 1px solid var(--va-hue-ink); }
-& li:last-child .p-branch::before { inset-block-end: 50%; }
-& .p-branch svg { position: relative; }
-& .weighted-route { fill:none; stroke:var(--va-hue-ink); vector-effect:non-scaling-stroke; }
-& .p-score { display:grid; grid-template-columns:1fr auto; gap:2px 8px; font:${labelFace()}; margin:5px 0; }
-& .p-score-track, & .p-score-axis { grid-column:1/-1; }
-& .p-score-track { height:9px; border:1px solid var(--va-rule); background:var(--va-paper); }
-& .p-score-track i { display:block; height:100%; background:var(--va-hue-mark); }
-& .p-score-axis { display:flex; justify-content:space-between; color:var(--va-ink-3); }
-@media (forced-colors:active) { & .weighted-route { stroke:currentColor; } & .p-score-track i { border-block-start:6px solid currentColor; } }
-& .p-choice:is(:hover, :focus-visible) { border-color: var(--va-ink); }
-& .p-choice:is(:hover, :focus-visible) .p-route-explanation { text-decoration: underline; text-underline-offset: .16em; }
-& .p-choice-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
-& .p-selected { background: var(--va-hue-tint); border-inline-start: 4px solid var(--va-hue-mark); }
-& .p-routing :is(.p-route-explanation,.p-route-legend) { color: var(--va-ink-3); font-size: 14px; }
-& .p-score-track i { min-inline-size:0; }
-@media (forced-colors: active) { & .p-branch::before, & .p-selected { border-color: currentColor; } }
-`);
+export const styles = stylesFor(id)+`
+[data-va-kind="routing"] .rt-figure { max-inline-size:460px; }
+[data-va-kind="routing"] .p-figure { display:block; width:100%; height:auto; }
+[data-va-kind="routing"] .rt-top { font-weight:650; }
+[data-va-kind="routing"] :is(.branch-route,.weighted-route,.rt-trunk,.rt-track) { fill:none; stroke:var(--va-hue-ink); stroke-linecap:round; pointer-events:stroke; }
+[data-va-kind="routing"] .branch-route { stroke-width:2; }
+[data-va-kind="routing"] .branch-idle { stroke-dasharray:4 4; }
+[data-va-kind="routing"] .rt-trunk { stroke:var(--va-rule); stroke-width:1.5; }
+[data-va-kind="routing"] .rt-track { stroke:var(--va-grid); stroke-width:10; stroke-linecap:butt; }
+[data-va-kind="routing"] :is(.rt-card,.rt-open,.rt-input) { fill:var(--va-paper); stroke:var(--va-hue-mark); stroke-width:1.3; }
+[data-va-kind="routing"] .rt-input { stroke:var(--va-blue-mark); fill:var(--va-blue-tint); }
+[data-va-kind="routing"] :is(.rt-bar,.rt-arrow) { fill:var(--va-hue-mark); }
+[data-va-kind="routing"] .rt-arrow { stroke:var(--va-hue-mark); stroke-width:1.1; }
+[data-va-kind="routing"] .rt-label { display:flex; justify-content:space-between; align-items:center; gap:5px; height:100%; font:550 15px/1.1 var(--va-sans); overflow-wrap:anywhere; }
+[data-va-kind="routing"] .rt-label span { flex:none; }
+[data-va-kind="routing"] .rt-label svg { margin-inline-end:3px; }
+[data-va-kind="routing"] .rt-value { font:650 15px var(--va-sans); fill:var(--va-ink); }
+@media (forced-colors:active) { [data-va-kind="routing"] :is(.rt-card,.rt-open,.rt-input,.branch-route,.weighted-route,.rt-trunk,.rt-track) { stroke:currentColor; } [data-va-kind="routing"] :is(.rt-bar,.rt-arrow,.rt-value) { fill:currentColor; } }
+`;
 
 function example(level, caption, prompt, input, choices) {
   const output = Object.fromEntries(choices.map(([name, label, description]) => [name, [label, description]]));

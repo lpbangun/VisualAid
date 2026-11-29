@@ -1,3 +1,4 @@
+export { mount } from '../../lib/process/inspection.mjs';
 import { sequenceExample } from '../../reference/examples.mjs';
 import { bindSequence, sequenceSchema } from '../../reference/sequence.mjs';
 import { ledgerStyles, sequenceLedger } from '../../lib/process/ledger.mjs';

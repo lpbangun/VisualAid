@@ -1,10 +1,12 @@
 import { identifier, items, list, object, paragraph, requireAt } from '../../contracts.mjs';
-import { lineStyle, marker, seriesHues } from '../../drawing.mjs';
+import { escape, lineStyle } from '../../drawing.mjs';
+import { hueById } from '../../tokens.mjs';
+import { diagram, glyph, link, palette, part, stylesFor, svgPlot } from '../../lib/process/inspection.mjs';
+import { regionPaths } from '../../lib/structure/set-regions.mjs';
+export { mount } from '../../lib/process/inspection.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { bindQuantity } from '../../reference/quantity.mjs';
-import { badge, common, keyLabel, observation, scoped, svg, text } from '../../lib/structure/presentation.mjs';
-
-import { labelFace, readingFace } from '../../lib/process/figure-type.mjs';
+import { common, scoped, svg, text } from '../../lib/structure/presentation.mjs';
 
 export const id = 'set-diagram';
 export const schema = object({ datasets: { ...list(identifier, 2, 3), description: 'One categorical dataset per set: same members and axes; y = 1 for in, 0 for out, unit 1.' } });
@@ -32,39 +34,51 @@ export function compile({ datasets }, ctx) {
   return { spec: { sets, regions }, alt, diagnostics: [] };
 }
 
-export function render({ sets, regions }, { hue }) {
-  const { height, circles, labels, positions } = geometry[sets.length];
-  const hues = seriesHues(hue.id, sets.length);
-  const figure = svg(280, height, `${circles.map(([x, y], i) =>
-    `<circle class="st-ring" data-va-hue="${hues[i].id}" cx="${x}" cy="${y}" r="67" stroke-dasharray="${lineStyle(hues[i])}"/>`).join('')}
-    ${labels.map(([x, y], i) => `<rect class="st-set-tag" data-va-hue="${hues[i].id}" x="${x - 10}" y="${y - 10}" width="20" height="20" rx="4"/>${keyLabel(x, y, sets[i].letter)}`).join('')}
-    ${regions.map(({ mask, members }) => keyLabel(...positions[mask], members.length)).join('')}
-    <text class="st-outside" x="${positions[0][0]}" y="${positions[0][1] + 16}" text-anchor="middle">Outside</text>`);
-  const key = sets.map(({ letter, name }, i) => `<li data-va-hue="${hues[i].id}">${marker(hues[i])} ${text(`${letter} · ${name}`)}</li>`).join('');
-  return `<div class="st-sets"><div class="st-overlap">${figure}<p>Count of members · area is not proportional</p></div><div class="st-membership"><ul class="st-set-key" aria-label="Sets">${key}</ul>
-    <div class="st-region-grid" role="group" aria-label="Exact regions">${[...regions.slice(1), regions[0]].map(({ code, mask, members }) => {
-      const names = sets.filter((_, i) => mask & (1 << i)).map(set => set.name).join(' + ');
-      return observation(`${names ? `${names}${mask === regions.length - 1 ? '' : ' only'}` : 'Outside all sets'} · ${members.length}`,  members.join('; ') || 'No members', { prefix: badge(code) });
-    }).join('')}</div></div></div>`;
+export function render({ sets, regions }) {
+  const { height, circles, positions } = geometry[sets.length];
+  const hues = sets.map(({ name }, i) => {
+    const named = name.toLowerCase().match(/^(blue|green|violet|purple|amber|magenta|orange|teal|red)\b/)?.[1];
+    return hueById[named === 'purple' ? 'violet' : named] ?? palette(i,sets.length);
+  });
+  const membership = mask => sets.flatMap((s,i)=>mask&(1<<i)?[i]:[]);
+  const paths = regionPaths(circles,67,280,height);
+  const fill = regions.map(({ mask, code, members }) => {
+    const includes=membership(mask), hue=hues[includes[0]]??palette(0,1), [x,y]=positions[mask];
+    const label=includes.map(i=>sets[i].name).join(' + ')||'Outside all sets';
+    return part(`<path class="st-region st-region-${includes.length}" data-va-hue="${hue.id}" fill-rule="evenodd" d="${paths[mask]}"/>`, `region-${mask}`, `${code} · ${label}`, [['Count',members.length],['Members',members.join(', ')||'None']],{x,y,order:sets.length+mask,hue:hue.id});
+  }).join('');
+  const labels = regions.map(({mask,members})=>{
+    const [x,y]=positions[mask];
+    return `<text class="st-svg-label" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" ${link(`region-${mask}`)}>${members.length}</text>`;
+  }).join('');
+  const contours = circles.map(([x,y],i)=>{
+    const [ax,ay] = (sets.length===2 ? [[38,88],[242,88]] : [[29,85],[251,85],[140,217]])[i];
+    const set = sets[i], hue = hues[i];
+    return part(`<circle class="st-ring" data-va-hue="${hue.id}" cx="${x}" cy="${y}" r="67" stroke-dasharray="${lineStyle(hue)}"/>`, `set-${i}`, set.name, [['Set',set.letter],['Members',regions.filter(r=>r.mask&(1<<i)).reduce((n,r)=>n+r.members.length,0)]], {x:ax,y:ay,hit:[ax-3,ay-3,ax+3,ay+3],order:i,hue:hue.id});
+  }).join('');
+  const figure = svg(280,height,fill+contours+labels).replace('<svg ',`<svg ${svgPlot} `);
+  const key=sets.map(({letter,name},i)=>`<li class="diagram-key-row" ${link(`set-${i}`)} data-va-hue="${hues[i].id}">${glyph(hues[i])}${text(`${letter} · ${name}`)}</li>`).join('');
+  return diagram(`<ul class="st-set-key" aria-label="Sets">${key}</ul><div class="st-sets">${figure}<ul class="st-region-grid" aria-label="Exact regions">${[...regions.slice(1),regions[0]].map(({code,mask,members})=>{
+    const includes=membership(mask);
+    return `<li class="diagram-key-row" ${link(`region-${mask}`)}><span class="st-region-code">${includes.map(i=>glyph(hues[i])).join('')}<strong>${escape(code)}</strong></span><span>${text(members.join(', ')||'No members')}</span></li>`;
+  }).join('')}</ul></div><p class="st-area-note" data-va-axis-label>Numbers count members; area does not.</p>`, 'Inspect sets and exact regions');
 }
 export const fallback = ({ datasets }) => ({ datasets });
-export const styles = common(id) + scoped(id, `
-$ .st-sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 12px; align-items: start; }
-$ .st-overlap, $ .st-membership { padding: 9px; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; }
-$ .st-overlap p { text-align: center; margin: 2px 0; color: var(--va-ink-3); font: ${labelFace()}; }
-$ .st-svg { max-inline-size: 430px; }
-$ .st-outside { fill: currentColor; font: ${labelFace(11)}; }
-$ .st-ring { fill: none; stroke: var(--va-hue-mark); stroke-width: 2.4; stroke-linecap: round; }
-$ .st-set-tag { fill: var(--va-hue-tint); stroke: var(--va-hue-mark); stroke-width: 1.5; }
-$ .st-set-key { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: .3rem .65rem; margin: 0 0 .55rem; font-size: .86rem; }
-$ .st-set-key li { display: inline-flex; align-items: center; gap: .3rem; }
-$ .st-region-grid { display: grid; gap: 4px; font: ${readingFace(14)}; }
-$ .st-region-grid .st-observation { border: 1px solid var(--va-grid); background: var(--va-paper); padding: 5px; }
-$ .st-region-grid .st-note { display: block; border: none; padding: 1px 4px 1px 2rem; background: var(--va-paper); }
-$ .st-region-grid .st-badge { min-inline-size: 1.65rem; }
-@media (forced-colors: active) {
-  $ :is(.st-ring, .st-set-tag) { stroke: currentColor; }
-}
+export const styles = stylesFor(id) + common(id) + scoped(id, `
+$ .diagram-inspection { max-inline-size:43rem; }
+$ .st-sets { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:12px; align-items:center; }
+$ .st-svg { max-inline-size:340px; }
+$ .st-svg-label { font:650 15px var(--va-sans); }
+$ .st-region { fill:var(--va-hue-tint); }
+$ .st-region-0 { fill:var(--va-paper); }
+$ .st-region-2 { fill:var(--va-paper-3); }
+$ .st-region-3 { fill:var(--va-magenta-tint); }
+$ .st-ring { fill:none; stroke:var(--va-hue-mark); stroke-width:2; stroke-linecap:round; pointer-events:stroke; }
+$ :is(.st-set-key,.st-region-grid) { list-style:none; padding:0; margin:0; }
+$ .st-set-key, $ .st-region-code { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+$ .st-region-code { min-inline-size:5.1em; flex:none; }
+$ .st-area-note { color:var(--va-ink-3); }
+@media (forced-colors:active) { $ .st-ring { stroke:currentColor; } }
 `);
 
 export const examples = [

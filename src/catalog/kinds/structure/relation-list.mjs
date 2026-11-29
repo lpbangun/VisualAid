@@ -1,7 +1,6 @@
+export { mount } from '../../lib/process/inspection.mjs';
 import { object, requireAt } from '../../contracts.mjs';
 import { renderBlock } from '../../frame.mjs';
-import { scoped } from '../../lib/structure/presentation.mjs';
-import { labelFace, readingFace } from '../../lib/process/figure-type.mjs';
 import { layeredDiagram, layeredStyles } from '../../lib/process/layered.mjs';
 import { bindRelations, entities, relationAlt, relationExample, relationships } from '../../lib/structure/relations.mjs';
 
@@ -13,21 +12,8 @@ export function compile(fields, ctx) {
   const alt = relationAlt(graph);
   return { spec: { ...graph, alt }, alt, diagnostics: [] };
 }
-export const render = ({ alt, nodes, edges }) => `<div class="st-relations">${edges.length ? `<div class="st-relation-map" aria-hidden="true"><p>Relationship map</p>${layeredDiagram({nodes:nodes.map(({id,label})=>({id,label})),edges,overview:true})}</div>` : ''}<div class="st-relation-copy">${alt.map((block, i) => {
-  const heading = i ? 'Relationships' : 'Parts';
-  return `<section aria-label="${heading}"><strong>${heading}</strong>${renderBlock(block)}</section>`;
-}).join('')}</div></div>`;
-export const styles = layeredStyles(id) + scoped(id, `
-$ .st-relations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .8rem 1.1rem; }
-$ .st-relation-copy { display:grid; gap:8px; }
-$ .st-relation-map { min-inline-size:0; align-self:start; background:var(--va-paper-2); border:1px solid var(--va-grid); border-radius:8px; padding:6px; }
-$ .st-relation-map > p { margin:4px; font:${labelFace()}; color:var(--va-hue-ink); }
-$ .st-relation-copy > section { background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; padding: 12px; }
-$ .st-relations strong { font: ${labelFace()}; color: var(--va-hue-ink); }
-$ .st-relations ul { margin: 6px 0 0; padding: 0; list-style: none; }
-$ .st-relations li { padding: 7px 3px; border-block-start: 1px solid var(--va-grid); font: ${readingFace()}; }
-`);
-
+export const render = ({ alt, nodes, edges }) => edges.length ? layeredDiagram({ nodes, edges }) : alt.map(renderBlock).join('');
+export const styles = layeredStyles(id);
 export const examples = [
   relationExample(id, 'introductory', { caption: 'Who knows whose identity?', prompt: 'Literature, early secondary: make the relationships in the scene easy to read aloud.',
     parts: [['viola', 'Viola', 'Viola is disguised as Cesario.'], ['olivia', 'Olivia', 'Olivia takes Cesario to be a young man.'], ['orse', 'Orsino', 'Orsino sends Cesario to speak for him.']],

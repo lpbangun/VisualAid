@@ -1,7 +1,8 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { formatValue, axisName, escape } from '../../drawing.mjs';
 import { checkSequence, lesson, orderedLesson, sequenceOf } from '../../lib/process/evidence.mjs';
-import { bdi, visualStyles } from '../../lib/process/visual.mjs';
+import { diagram, link, part, stylesFor, svgPlot } from '../../lib/process/inspection.mjs';
+export { mount } from '../../lib/process/inspection.mjs';
 
 export const id = 'timeline';
 export const schema = object({ dataset: { ...identifier, description: 'Numeric time axis with an event entity at every sample; y gives its 1-based ordinal (unit 1).' }, links: list(identifier, 1, 11) });
@@ -17,64 +18,38 @@ export function compile({ dataset, links }, ctx) {
 export const fallback = ({ links }, { events }) => ({ sequence: events.map(e => e.id), links });
 
 export function render({ events, axis: clock }) {
-  const row = 82, height = events.length * row;
-  const min = events[0].time, span = events.at(-1).time - min;
-  const curves = events.map(({ time }, i) => {
-    const y = row * (.5 + (events.length - 1) * (time - min) / span), target = row * (i + .5);
-    return `<g class="tm-event" data-tm-plot="${i}"><path class="tm-leader" d="M 22 ${y} C 114 ${y}, 106 ${target}, 200 ${target}"/><path class="tm-tick" d="M 12 ${y} H 30"/></g>`;
+  const row=64, top=27, width=332, height=top+row*(events.length-1)+30;
+  const lo=events[0].time, hi=events.at(-1).time, span=hi-lo;
+  const y=v=>top+row*(events.length-1)*(v-lo)/span;
+  const raw=span/Math.min(8,events.length), base=10**Math.floor(Math.log10(raw));
+  const step=base*([1,2,2.5,5,10].find(n=>n>=raw/base)??10);
+  const first=Math.ceil(lo/step), last=Math.floor(hi/step);
+  const separated=events.every((event,i)=>i===0||y(event.time)-y(events[i-1].time)>=26);
+  const ticks=separated ? events.map(event=>event.time) : Array.from({length:last-first+1},(_,i)=>Number(((first+i)*step).toPrecision(10)));
+  if (y(ticks[0])-top>23) ticks.unshift(lo);
+  if (y(hi)-y(ticks.at(-1))>23) ticks.push(hi);
+  const tick=v=>`<path class="tm-axis" d="M64 ${y(v)}h7"/><text class="tm-tick" data-va-axis-label x="57" y="${y(v)}" text-anchor="end" dominant-baseline="central">${escape(formatValue(v))}</text>`;
+  const leaders=events.map((e,i)=>`<path class="tm-leader" ${link(i)} d="M71 ${y(e.time)} H84 L126 ${top+row*i} H135"/>`).join('');
+  const marks=events.map((e,i)=>{
+    const at=y(e.time), target=top+row*i, label=escape(formatValue(e.time,clock.unit));
+    return part(`<circle class="tm-event" cx="71" cy="${at}" r="5"/>`,i,e.label,[[clock.label,e.time,clock.unit],['Description',e.description],['Next',e.note]],{x:71,y:at,order:i})+
+      `<foreignObject x="135" y="${target-26}" width="193" height="52"><div class="tm-card" ${link(i)}><strong><bdi>${escape(e.label)}</bdi></strong><span>${label}</span></div></foreignObject>`;
   }).join('');
-  return `<div class="tm-sheet"><div class="tm-heading"><bdi>${escape(axisName(clock))}</bdi><span>Event log</span></div><div class="tm-figure">
-    <svg class="p-figure" viewBox="0 0 200 ${height}" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="tm-axis" d="M 22 ${row / 2} V ${height - row / 2}"/>${curves}</svg>
-    <ol class="tm-events">${events.map(({ time, label }, i) => `<li><button type="button" data-tm-event="${i}" hidden aria-pressed="false"><span class="tm-time">${bdi(formatValue(time, clock.unit))}</span><span>${bdi(label)}</span></button><div class="tm-static" data-tm-static><span class="tm-time">${bdi(formatValue(time, clock.unit))}</span><span>${bdi(label)}</span></div></li>`).join('')}</ol></div>
-    <div class="tm-detail" data-tm-detail hidden aria-live="polite"><strong></strong><p></p></div>
-    <ol class="tm-notes" data-tm-notes>${events.map(({ label, description, note }) => `<li><strong>${bdi(label)}</strong> — ${bdi(description)} ${bdi(note)}</li>`).join('')}</ol></div>`;
+  return diagram(`<div class="tm-title" data-va-axis-label>${escape(axisName(clock))}</div><svg ${svgPlot} data-va-proximity class="p-figure" viewBox="0 0 ${width} ${height}" aria-hidden="true"><path class="tm-axis" d="M71 ${top-6}V${height-18}"/>${ticks.map(tick).join('')}${leaders}${marks}</svg>`, 'Inspect events on the time axis','tm-figure');
 }
-export function mount(root, { events, axis }) {
-  const buttons = [...root.querySelectorAll('[data-tm-event]')], curves = [...root.querySelectorAll('[data-tm-plot]')];
-  const staticItems = [...root.querySelectorAll('[data-tm-static], [data-tm-notes]')];
-  const detail = root.querySelector('[data-tm-detail]');
-  const activate = i => {
-    const event = events[i];
-    buttons.forEach((b, at) => b.setAttribute('aria-pressed', String(at === i)));
-    curves.forEach((g, at) => g.classList.toggle('tm-active', at === i));
-    detail.firstElementChild.textContent = `${event.label} · ${event.time}${axis.unit === '1' ? '' : ` ${axis.unit}`}`;
-    detail.lastElementChild.textContent = `${event.description} ${event.note}`.trim();
-  };
-  const click = event => activate(Number(event.currentTarget.dataset.tmEvent));
-  buttons.forEach(b => { b.hidden = false; b.addEventListener('click', click); });
-  staticItems.forEach(item => { item.hidden = true; });
-  activate(0); detail.hidden = false;
-  return () => {
-    buttons.forEach(b => { b.hidden = true; b.setAttribute('aria-pressed', 'false'); b.removeEventListener('click', click); });
-    curves.forEach(g => g.classList.remove('tm-active'));
-    staticItems.forEach(item => { item.hidden = false; });
-    detail.hidden = true;
-    [...detail.children].forEach(child => { child.textContent = ''; });
-  };
-}
-export const styles = visualStyles(id, `
-& .tm-sheet { max-inline-size: 960px; margin-inline: auto; padding: clamp(8px, 2%, 18px); background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; }
-& .tm-heading { display: grid; grid-template-columns: 30% 1fr; font: 500 12px/1.35 'JetBrains Mono', monospace; color: var(--va-hue-ink); }
-& .tm-heading bdi { padding-inline-end: 8px; }
-& .tm-figure { display: grid; grid-template-columns: 30% minmax(0, 1fr); }
-& .tm-figure .p-figure { align-self: stretch; block-size: 100%; max-inline-size: none; overflow: hidden; }
-& :is(.tm-axis, .tm-tick, .tm-leader) { stroke: var(--va-rule); stroke-width: 1.5; fill: none; vector-effect: non-scaling-stroke; }
-& .tm-tick { stroke-width: 2.2; }
-& .tm-active :is(.tm-tick, .tm-leader) { stroke: var(--va-hue-ink); stroke-width: 2.5; }
-& .tm-active .tm-leader { stroke-dasharray: 8 4; }
-& :is(.tm-events, .tm-notes) { margin: 0; padding: 0; list-style: none; }
-& .tm-events { display: grid; grid-auto-rows: 1fr; }
-& .tm-events li { min-block-size: 58px; min-inline-size: 0; display: grid; align-items: center; padding-block: 3px; }
-& .tm-events button { transition: background-color 180ms ease, border-color 180ms ease; }
-@media (prefers-reduced-motion: reduce) { & .tm-events button { transition: none; } }
-& .tm-events :is(button, .tm-static) { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; min-block-size: 40px; padding: 6px 8px; text-align: start; border: 1px solid var(--va-rule); background: var(--va-paper); border-radius: 4px; font: 16px/1.3 'Source Serif 4', Georgia, serif; }
-& .tm-events button[aria-pressed='true'] { background: var(--va-hue-tint); border-inline-start: 3px solid var(--va-hue-mark); text-decoration: none; }
-& .tm-time { color: var(--va-hue-ink); font: 500 12px/1.35 'JetBrains Mono', monospace; }
-& :is(.tm-detail, .tm-notes) { margin-block-start: 8px; padding: 8px 10px; border-inline-start: 3px solid var(--va-hue-mark); background: var(--va-paper); font: 15px/1.45 'Source Serif 4', Georgia, serif; }
-& .tm-detail p { margin: 3px 0 0; }
-& .tm-notes li + li { margin-block-start: 5px; }
-@media (forced-colors: active) { & :is(.tm-axis, .tm-tick, .tm-leader) { stroke: currentColor; } }
-`);
+export const styles=stylesFor(id)+`
+[data-va-kind="timeline"] .tm-figure { max-inline-size:440px; }
+[data-va-kind="timeline"] .p-figure { display:block; inline-size:100%; block-size:auto; overflow:visible; }
+[data-va-kind="timeline"] .tm-title { font-weight:650; }
+[data-va-kind="timeline"] :is(.tm-axis,.tm-leader) { fill:none; stroke:var(--va-ink-2); stroke-width:1.5; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+[data-va-kind="timeline"] .tm-leader { stroke:var(--va-rule); stroke-width:1.2; stroke-dasharray:5 4; }
+[data-va-kind="timeline"] .tm-leader[data-va-linked] { stroke:var(--va-blue-mark); stroke-width:2; }
+[data-va-kind="timeline"] .tm-tick { fill:var(--va-ink-3); font:15px var(--va-sans); }
+[data-va-kind="timeline"] .tm-event { fill:var(--va-blue-mark); }
+[data-va-kind="timeline"] .tm-card { display:grid; align-content:center; block-size:100%; padding:0 9px; border:1px solid var(--va-rule); border-radius:6px; background:var(--va-paper); font:15px/1.16 var(--va-sans); overflow-wrap:anywhere; }
+[data-va-kind="timeline"] .tm-card span { margin-block-start:3px; color:var(--va-ink-3); }
+@media (forced-colors:active) { [data-va-kind="timeline"] .tm-event { fill:currentColor; } [data-va-kind="timeline"] :is(.tm-axis,.tm-leader) { stroke:currentColor; } }
+`;
 
 function example(level, caption, prompt, parts, notes, times, label, unit, extra) {
   const ids = Object.keys(parts), links = orderedLesson(ids, notes);

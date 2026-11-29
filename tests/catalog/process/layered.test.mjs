@@ -72,12 +72,30 @@ test('container headings only render when backed by a stage-name claim', () => {
   assert.match(JSON.stringify(result.alt), /Capture: Microphone/);
 });
 
+test('the furnace specimen has no collinear shared transition segment', () => {
+  const fixture=registeredKinds.find(k=>k.id==='state-machine').examples[1];
+  const { nodes,edges }=compile(fixture.brief,fixture.proposal).spec;
+  for (const compact of [false,true]) {
+    const { connections }=layoutGraph(nodes,edges,undefined,[],compact);
+    const segments = points => points.slice(1).map((last,i)=>[points[i],last]);
+    function overlap([[x,y],[u,v]],[[a,b],[c,d]]) {
+      if (x===u && a===c && x===a) return Math.min(Math.max(y,v),Math.max(b,d))-Math.max(Math.min(y,v),Math.min(b,d));
+      if (y===v && b===d && y===b) return Math.min(Math.max(x,u),Math.max(a,c))-Math.max(Math.min(x,u),Math.min(a,c));
+      return 0;
+    }
+    for(const [i,a] of connections.entries()) for(const b of connections.slice(i+1)) {
+      assert.ok(segments(a.points).every(p=>segments(b.points).every(q=>overlap(p,q)<=0)),`${a.edge.id} shares a segment with ${b.edge.id}`);
+    }
+  }
+});
+
 test('direct route labels are bound claims, not free writer text', () => {
   const pipeline = registeredKinds.find(k => k.id === 'pipeline');
   const example = structuredClone(pipeline.examples[0]);
   const result = compile(example.brief, example.proposal);
   assert.ok(result.ok);
-  assert.match(render(result), /dg-edge-label[^>]*><bdi>Mixed feed/);
+  assert.match(render(result), /class="dg-badge"[^>]*data-va-link="edge-0"[^>]*>1/);
+  assert.match(render(result), /class="diagram-key-row" data-va-link="edge-0"[^]*?<strong><bdi>Mixed feed<\/bdi>/);
   assert.match(result.alt[1].items[0], /Mixed feed/);
   example.proposal.fields.routes[0].label = 'unknown-claim';
   assert.equal(compile(example.brief, example.proposal).diagnostics.at(-1).path, '/fields/routes/0/label');

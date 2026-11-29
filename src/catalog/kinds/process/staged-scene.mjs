@@ -2,7 +2,9 @@ import { identifier, items, list, object, requireAt } from '../../contracts.mjs'
 import { escape } from '../../drawing.mjs';
 import { sequenceSchema } from '../../reference/sequence.mjs';
 import { checkSequence, describe, distinctNames, edgeText, lesson, orderedLesson, sequenceOf } from '../../lib/process/evidence.mjs';
-import { arrow, bdi, block, dash, key, labelLines, numbered, path, svg, text, title, visualStyles } from '../../lib/process/visual.mjs';
+import { arrow, bdi, block, labelLines, path, text, visualStyles } from '../../lib/process/visual.mjs';
+import { chip, diagram, link, palette, part, stylesFor, svgPlot } from '../../lib/process/inspection.mjs';
+import { canalLock, canalStyles } from '../../lib/process/canal-lock.mjs';
 
 export const id = 'staged-scene';
 const integer = (minimum, maximum) => ({ type: 'integer', minimum, maximum });
@@ -11,7 +13,9 @@ export const schema = object({
   relations: list(identifier, 0, 20),
   order: { ...sequenceSchema, description: 'Stage entities supply labels and notes. Links are directed from each stage to the next.' },
   focus: { ...list(list(identifier, 0, 12), 2, 12, false), description: 'One set of emphasized scene entity IDs per stage.' },
-});
+  lock: { ...object({ lower: identifier, chamber: identifier, upper: identifier, boat: identifier, lowerGate: identifier, upperGate: identifier }),
+    description: 'Optional canal-lock profile. Three ordered stages illustrate approach at the lower level, filling and exit at the upper level.' },
+}, ['parts','relations','order','focus']);
 
 export function compile(fields, ctx) {
   const seen = new Set();
@@ -44,9 +48,16 @@ export function compile(fields, ctx) {
     sets.add(key);
     return { ...step, focus, focusLabels: focus.map(id => byId.get(id).label) };
   });
-  const alt = [items(parts.map(describe), false), ...(relations.length ? [items(relations.map(edgeText), false)] : []),
-    items(stages.map((s, i) => `${describe(s)} ${s.focus.length ? `Emphasis: ${s.focusLabels.join(', ')}.` : 'Overview of all parts.'}${spec.edges[i] ? ` ${spec.edges[i]}` : ''}`))];
-  return { spec: { parts, relations, stages }, alt, diagnostics: [] };
+  let lock;
+  if (fields.lock) {
+    const { lower, chamber, upper } = fields.lock;
+    requireAt(stages.length===3 && new Set(Object.values(fields.lock)).size===6 && [lower,chamber,upper].every(id=>byId.get(id)?.shape==='channel'), '/fields/lock', 'Bind three distinct channels, a boat and two gates, with three ordered stages.');
+    lock={lower,chamber,upper};
+    for(const key of ['boat','lowerGate','upperGate']) lock[key]=ctx.entity(fields.lock[key],`/fields/lock/${key}`);
+  }
+  const alt = [items([...parts,...(lock?[lock.boat,lock.lowerGate,lock.upperGate]:[])].map(describe), false), ...(relations.length ? [items(relations.map(edgeText), false)] : []),
+    items(stages.map((s, i) => `${describe(s)}${lock?'':s.focus.length ? ` Focus: ${s.focusLabels.join(', ')}.` : ''}${spec.edges[i] ? ` ${spec.edges[i]}` : ''}`))];
+  return { spec: { parts, relations, stages, ...(lock?{lock}:{}) }, alt, diagnostics: [] };
 }
 export const fallback = ({ order }) => order;
 
@@ -67,50 +78,49 @@ function shape(p) {
   if (p.shape === 'diamond') return path(`M ${p.x} ${y} L ${x} ${p.y} L ${p.x + p.width} ${y} L ${x} ${p.y + p.height} Z`, 'p-part');
   return `<ellipse class="p-part" cx="${x}" cy="${y}" rx="${p.width / 2}" ry="${p.height / 2}"/>`;
 }
-export function render({ parts, relations, stages }, { hue }) {
-  const first = stages[0], get = new Map(parts.map(p => [p.id, p]));
-  const connectors = relations.filter(r => ['flow', 'linked'].includes(r.kind)).map(r => {
-    const a = get.get(r.from), b = get.get(r.to), [x, y] = center(a), [tx, ty] = center(b), dx = tx - x, dy = ty - y;
-    const horizontal = a.x + a.width < b.x || b.x + b.width < a.x;
-    const port = horizontal ? [Math.sign(dx), 0] : [0, Math.sign(dy)];
-    const [sx, sy] = endpoint(a, ...port), [ex, ey] = endpoint(b, -port[0], -port[1]);
-    const middle = horizontal ? (sx + ex) / 2 : (sy + ey) / 2;
-    const elbows = horizontal ? `H ${middle} V ${ey} H ${ex}` : `V ${middle} H ${ex} V ${ey}`;
-    return `<g>${title(edgeText(r))}<g ${r.kind === 'linked' ? dash(hue) : ''}>${path(`M ${sx} ${sy} ${elbows}`, 'p-quiet')}</g>${r.kind === 'flow' ? arrow(ex, ey, ...port) : ''}</g>`;
+export function render({ parts, relations, stages, lock }) {
+  const get = new Map(parts.map(p => [p.id, p]));
+  const connectors = relations.filter(r => ['flow','linked'].includes(r.kind)).map((r,i) => {
+    const a=get.get(r.from),b=get.get(r.to),[x,y]=center(a),[tx,ty]=center(b),dx=tx-x,dy=ty-y;
+    const [sx,sy]=endpoint(a,dx,dy),[ex,ey]=endpoint(b,-dx,-dy),key=`connect-${i}`;
+    return part(path(`M ${sx} ${sy} L ${ex} ${ey}`, 'p-quiet'),key,`${a.label} ${r.kind==='flow'?'→':'—'} ${b.label}`,[['Relation',r.text]],{x:(sx+ex)/2,y:(sy+ey)/2,route:[[sx,sy],[ex,ey]],order:parts.length+i})+
+      (r.kind==='flow'?`<g ${link(key)}>${arrow(ex,ey,dx,dy)}</g>`:'');
   }).join('');
-  // Larger components are painted first so inset parts remain visible regardless of proposal order.
-  const drawings = [...parts].sort((a, b) => b.width * b.height - a.width * a.height).map(p => {
-    const [x, y] = center(p), contains = relations.some(r => r.kind === 'inside' && r.to === p.id);
-    const candidates = labelLines(p.label, p.width * (p.shape === 'diamond' ? .55 : .9) - 8, 14);
-    const labels = (p.height >= 42 || candidates?.length === 1 ? candidates : null) || [parts.indexOf(p) + 1];
-    const baseline = contains ? p.y + 11 * labels.length : p.shape === 'channel' ? y + 3 : y;
-    return `<g data-scene-part="${p.id}"${first.focus.includes(p.id) ? ' class="p-active"' : ''}>${title(describe(p))}${shape(p)}${labels.map((label, i) => text(x, baseline + (i - (labels.length - 1) / 2) * 14, label, 'p-direct')).join('')}</g>`;
+  const drawings = [...parts].sort((a,b)=>b.width*b.height-a.width*a.height).map(p=>{
+    const [x,y]=center(p),i=parts.indexOf(p),contains=relations.some(r=>r.kind==='inside'&&r.to===p.id);
+    const labels=contains ? [i+1] : labelLines(p.label,p.width*(p.shape==='diamond'?.72:.92)-8,19) || [i+1];
+    const lines = labels.length>1 && p.height<58 ? [i+1]:labels;
+    return `<g data-scene-part="${p.id}"${stages[0].focus.includes(p.id)?' class="p-active"':''}>${part(shape(p),p.id,p.label,[['Description',p.description]],{x,y,order:i})}<g ${link(p.id)}>${lines.map((label,j)=>text(x,(contains?p.y+13:y)+(j-(lines.length-1)/2)*27,label,'p-direct')).join('')}</g></g>`;
   }).join('');
-  return `<div class="p-stage-deck"><form data-scene-control hidden>${segments('Stage', stages.map(({ label }, i) => [i, `${i + 1}. ${label}`]))}</form><div class="p-step-buttons va-segmented" data-scene-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>` +
-    svg(480, 260, drawings + connectors) +
-    `<ol class="p-scene-static" data-scene-static>${stages.map(s => `<li><strong>${bdi(s.label)}</strong> — ${bdi(s.description)} <span>${bdi(s.focus.length ? `Emphasis: ${s.focusLabels.join(', ')}.` : 'Overview of all parts.')}</span></li>`).join('')}</ol>` +
-    `<div class="p-scene-note" data-scene-note aria-live="polite" hidden><strong></strong><p></p><small></small></div>` + key(numbered(parts), 'Scene parts');
+  const renderScene=`<svg ${svgPlot} class="p-figure" viewBox="0 0 480 250" aria-hidden="true">${drawings}${connectors}</svg>`;
+  const controls=`<div class="p-stage-deck"><form data-scene-control hidden>${segments('Stage', stages.map(({label},i)=>[i,label]))}</form><div class="va-segmented" data-scene-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>`;
+  const frames=lock?stages.map((_,i)=>`<div data-canal-stage="${i}"${i?' hidden':''}>${canalLock(lock,parts,i)}</div>`).join(''):renderScene;
+  const keys=lock?'':`<ul class="diagram-key" aria-label="Scene parts">${parts.map((p,i)=>`<li class="diagram-key-row" ${link(p.id)}>${chip(palette(0,1),i+1)}${bdi(p.label)}</li>`).join('')}</ul>`;
+  return controls+diagram(frames+keys+`<ol class="p-scene-static" data-scene-static>${stages.map(s=>`<li><strong>${bdi(s.label)}</strong> — ${bdi(s.description)}</li>`).join('')}</ol>
+    <div class="p-scene-note" data-scene-note data-va-axis-label aria-live="polite" hidden><strong></strong><p></p></div>`, 'Inspect the scene parts', 'p-scene-diagram');
 }
 import { segments } from '../../lib/presentation.mjs';
 
-export function mount(root, spec) {
+export function mount(root, spec, runtime) {
   const control = root.querySelector('[data-scene-control]'), choices = [...control.querySelectorAll('input')];
   const selected = () => Number(control.querySelector('input:checked').value);
   const note = root.querySelector('[data-scene-note]'), summary = root.querySelector('[data-scene-static]');
   const navigation = root.querySelector('[data-scene-navigation]');
   const [previous, next] = navigation.querySelectorAll('button');
   const parts = Array.from(root.querySelectorAll('[data-scene-part]'));
-  if (!choices.length || !note || !summary || parts.length !== spec.parts.length) throw new TypeError('Missing staged scene markup or data.');
-  const [label, description, emphasis] = note.children;
+  const frames = [...root.querySelectorAll('[data-canal-stage]')];
+  if (!choices.length || !note || !summary) throw new TypeError('Missing staged scene markup or data.');
+  const [label, description] = note.children;
   function show() {
     const i = selected(), stage = spec.stages[i];
     if (!stage) return;
+    root.querySelector('[data-va-inspection]').dispatchEvent(new root.ownerDocument.defaultView.Event('va-inspection-reset'));
     parts.forEach(part => part.classList.toggle('p-active', stage.focus.includes(part.dataset.scenePart)));
+    frames.forEach((frame,i)=>{frame.hidden=i!==selected();});
     previous.disabled = i === 0;
     next.disabled = i === spec.stages.length - 1;
-    label.textContent = `${i + 1} / ${spec.stages.length} · ${stage.label}`;
+    label.textContent = stage.label;
     description.textContent = stage.description;
-    emphasis.textContent = stage.focus.length ? `Emphasis: ${stage.focusLabels.join(', ')}.` : 'Overview of all parts.';
   }
   const move = delta => {
     const choice = choices[Math.max(0, Math.min(spec.stages.length - 1, selected() + delta))];
@@ -121,9 +131,11 @@ export function mount(root, spec) {
   const back = () => move(-1), advance = () => move(1);
   choices[0].checked = true;
   show(); summary.hidden = true; control.hidden = false; note.hidden = false; navigation.hidden = false;
+  const dispose = runtime?.mountKind('flow',root,null);
   control.addEventListener('change', show);
   previous.addEventListener('click', back); next.addEventListener('click', advance);
   return () => {
+    dispose?.();
     control.removeEventListener('change', show);
     choices[0].checked = true; show();
     previous.removeEventListener('click', back); next.removeEventListener('click', advance);
@@ -132,18 +144,19 @@ export function mount(root, spec) {
     for (const child of note.children) child.textContent = '';
   };
 }
-export const styles = visualStyles(id, `
-& .p-figure { max-inline-size: 960px; }
-& .p-figure .p-direct { font: 500 19px 'Source Serif 4', Georgia, serif; }
+export const styles = stylesFor(id) + canalStyles + visualStyles(id, `
+& .p-scene-diagram, & .p-stage-deck { max-inline-size: 36rem; margin-inline:auto; }
+& .p-figure { max-inline-size: 35rem; }
+& .p-figure .p-direct { font: 650 20px var(--va-sans); }
 & .p-stage-deck:has([data-scene-control]:not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; border: 1px solid var(--va-grid); background: var(--va-paper-2); padding: 10px; border-radius: 8px; }
-& .p-stage-deck label { margin: 0; min-inline-size: 0; font: 500 12px/1.45 'JetBrains Mono', monospace; }
+& .p-stage-deck label { margin: 0; min-inline-size: 0; font: 500 14px/1.45 var(--va-sans); }
 & .p-stage-deck :is(button, select) { min-block-size: 36px; font: 14px/1.35 'Inter Tight', system-ui, sans-serif; }
 & .p-step-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
 & .p-part { fill: var(--va-paper-2); stroke: var(--va-rule); stroke-width: 1.7; stroke-linejoin: round; transition: fill 180ms ease; }
 @media (prefers-reduced-motion: reduce) { & .p-part { transition: none; } }
 & .p-active .p-part { fill: var(--va-hue-tint); stroke: var(--va-hue-mark); stroke-width: 3.2; stroke-dasharray: 9 5; }
-& .p-scene-note { border-inline-start: 3px solid var(--va-hue-mark); padding: 8px 10px; margin-block: .45rem 1rem; font: 16px/1.4 'Source Serif 4', Georgia, serif; background: var(--va-paper-2); }
-& .p-scene-note strong { font: 500 13px/1.4 'JetBrains Mono', monospace; color: var(--va-hue-ink); }
+& .p-scene-note { border-inline-start: 3px solid var(--va-blue-mark); padding: 8px 10px; margin-block: 5px 0; min-block-size:5em; background:var(--va-paper); }
+& .p-scene-note strong { font-weight:650; color:var(--va-blue-ink); }
 & .p-scene-note > p { margin-block: .15rem; }
 @media (forced-colors: active) {
   & .p-part, & .p-active .p-part { fill: var(--va-paper); stroke: currentColor; }
@@ -151,11 +164,11 @@ export const styles = visualStyles(id, `
 }
 `);
 
-function example(level, caption, prompt, parts, relations, steps, moves, focus) {
+function example(level, caption, prompt, parts, relations, steps, moves, focus, lock) {
   const order = Object.keys(steps), links = orderedLesson(order, moves);
-  return lesson(id, level, { caption, prompt, parts: { ...Object.fromEntries(Object.entries(parts).map(([name, [label, note]]) => [name, [label, note]])), ...steps }, links: [...relations, ...links],
+  return lesson(id, level, { caption, prompt, parts: { ...Object.fromEntries(Object.entries(parts).map(([name, [label, note]]) => [name, [label, note]])), ...steps, ...(lock?{ vessel:['Boat','The same boat travels uphill with the water.'], 'lower-gate':['Lower gate','This gate separates the lower reach from the chamber.'], 'upper-gate':['Upper gate','This gate separates the upper reach from the chamber.'] }: {}) }, links: [...relations, ...links],
     fields: { parts: Object.entries(parts).map(([entity, [, , shape, x, y, width, height]]) => ({ entity, shape, x, y, width, height })),
-      relations: relations.map(([id]) => id), order: sequenceOf(order, links), focus } });
+      relations: relations.map(([id]) => id), order: sequenceOf(order, links), focus, ...(lock?{lock}:{}) } });
 }
 export const examples = [
   example('introductory', 'Moving a boat through a canal lock', 'Keep the canal layout fixed and trace which area matters in each step of going uphill.', {
@@ -163,9 +176,11 @@ export const examples = [
     lock: ['Lock chamber', 'Water in the chamber can be raised or lowered.', 'channel', 181, 108, 124, 86],
     upper: ['Upper reach', 'The exit has the higher water level.', 'channel', 354, 62, 109, 56],
   }, [['enter','lower','lock','A boat enters the chamber at the lower level.'], ['exit','lock','upper','A boat leaves toward the upper reach after the chamber fills.']], {
-    approach: ['Approach', 'The boat waits in the lower reach until the chamber matches its level.'], lift: ['Raise', 'Once the boat is inside, the lower gate closes and the chamber fills.'],
-    leave: ['Leave', 'The upper gate opens when the two levels match.'],
-  }, ['The boat enters before filling begins.', 'The boat leaves only after filling.'], [['lower'], ['lock'], ['upper']]),
+    approach: ['Approach', 'The boat approaches from the lower reach. The chamber matches its level, the lower gate is open and the upper gate is closed.'],
+    lift: ['Raise', 'Both gates are closed while the chamber fills and the boat rises with the water.'],
+    leave: ['Leave', 'The lower gate stays closed. Once the levels match, the upper gate opens and the boat enters the upper reach.'],
+  }, ['The boat enters before filling begins.', 'The boat leaves only after filling.'], [['lower'], ['lock'], ['upper']],
+  { lower:'lower',chamber:'lock',upper:'upper',boat:'vessel',lowerGate:'lower-gate',upperGate:'upper-gate' }),
   example('advanced', 'A feedback loop holds a tank near its setpoint', 'Use the same layout in every stage to distinguish the water path from the measurement and control loop.', {
     reservoir: ['Process tank', 'The tank level is the controlled quantity.', 'rect', 316, 36, 145, 108], inlet: ['Inlet valve', 'Opening the valve increases inflow.', 'diamond', 140, 46, 112, 88],
     sensor: ['Level sensor', 'The transmitter measures the tank level.', 'ellipse', 327, 174, 126, 65], controller: ['Controller', 'The controller compares measured level with the setpoint.', 'rect', 130, 176, 131, 61],

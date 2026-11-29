@@ -36,5 +36,5 @@ export const examples = [
   example('introductory', { caption: 'Which trays met the savings goal?', prompt: 'Show which classes brought at least the target weight to a recycling drive.',
     category: 'Class', labels: ['Oak', 'Pine', 'Elm', 'Ash'], unit: 'kg', measure: 'Paper collected', series: [['paper', 'Weighed totals', [9, 12, 15, 11.5]]] }, [12, 16]),
   example('advanced', { caption: 'Sites above a dissolved-oxygen benchmark', prompt: 'Compare monitoring sites to the teaching dataset’s stage-one benchmark; keep an exact equality distinguishable.',
-    category: 'Station', labels: ['Inlet', 'North', 'Bend', 'Outlet', 'Weir', 'Marsh'], unit: 'mg/L', measure: 'Dissolved oxygen', series: [['sites', 'Morning readings', [7.8, 5.5, 6.2, 4.9, 8.45, 5.2]]] }, [5.5, 6.5]),
+    category: 'Station', labels: ['Inlet', 'North', 'Bend', 'Outlet', 'Weir', 'Marsh', 'Creek', 'Lock', 'Mill', 'Shoal'], unit: 'mg/L', measure: 'Dissolved oxygen', series: [['sites', 'Morning readings', [7.8, 5.5, 6.2, 4.9, 8.45, 5.2, 5.43, 6.05, 7.81, 6.45]]] }, [5.5, 6.5]),
 ];

@@ -26,6 +26,15 @@ test('all quantity kinds compile using static capability and keep equivalent fal
   }
 });
 
+test('each rounded comparison bar keeps its value, including the long negative bar on mobile', () => {
+  const result = run(fixture('bar',1));
+  const mobile = render(result).split('<div class="q-wide">')[0];
+  const values = [...mobile.matchAll(/class="q-value[^\"]*">([^<]+)</g)].map(m => Number(m[1]));
+  assert.deepEqual(values,result.spec.rows.map(r => r.values[0]));
+  assert.match(mobile,/q-value-on-blue">-2\.5</);
+  assert.match(mobile,/<path class="q-bar" d="M[^\"]+Q[^\"]+Z"/);
+});
+
 test('nice domains include signed values, expose zero, and retain narrow spreads near the source limit', () => {
   assert.deepEqual(nice([-3.12, 5.24], { zero: true }).ticks, [-4, -2, 0, 2, 4, 6]);
   assert.deepEqual(nice([0, 0], { integer: true, zero: true }).domain, [0, 1]);

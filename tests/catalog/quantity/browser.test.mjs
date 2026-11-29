@@ -27,9 +27,11 @@ test('quantity atlas fits narrow and wide notebooks and exposes details without 
       assert.equal(await page.locator('#quantity .q-wide > .q-chart:visible').count() > 0, width === 680);
       const groups = page.locator('#quantity .specimen > figure > [data-va-kind="grouped-bar"]').last();
       const chart = groups.locator('.q-chart:visible');
-      const bars = await chart.locator('.q-bar').evaluateAll(nodes => nodes.slice(0, 4).map(n => ({ x: n.x.baseVal.value, bottom: n.y.baseVal.value + n.height.baseVal.value })));
-      assert.ok(bars.every((b, i) => i === 0 || b.x > bars[i - 1].x));
-      assert.ok(bars.every(b => Math.abs(b.bottom - bars[0].bottom) < 0.001));
+      const bars = await chart.locator('.q-bar').evaluateAll(nodes => nodes.slice(0, 4).map(n => { const b = n.getBBox(); return { x:b.x, y:b.y, bottom:b.y+b.height }; }));
+      const sideBySide = bars.every((b, i) => i === 0 || b.x > bars[i - 1].x);
+      if (sideBySide) assert.ok(bars.every(b => Math.abs(b.bottom - bars[0].bottom) < 0.001));
+      else assert.ok(bars.every((b,i) => Math.abs(b.x - bars[0].x) < .001 && (!i || b.y>bars[i-1].y)));
+      assert.equal(await chart.locator('.q-value').count(), await chart.locator('.q-bar').count());
       const goal = chart.locator('.q-target').first();
       await chart.focus().catch(() => {});
       await goal.focus();
@@ -49,6 +51,8 @@ test('quantity atlas fits narrow and wide notebooks and exposes details without 
       assert.equal(await page.evaluate(() => document.activeElement.getAttribute('role')), 'region');
       for (const summary of await page.locator('#quantity .va-alt > summary').all()) await summary.click();
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      const denseHeat = page.locator('[data-va-kind="heatmap"] .q-chart:visible').last();
+      assert.equal(await denseHeat.locator('.q-heat-dot:visible').count(),0);
       await page.emulateMedia({ forcedColors: 'active' });
       assert.notEqual(await chart.locator('.q-bar').first().evaluate(n => getComputedStyle(n).stroke), 'none');
       const dots = page.locator('[data-va-kind="heatmap"] .q-chart:visible').last().locator('.q-heat-dot');

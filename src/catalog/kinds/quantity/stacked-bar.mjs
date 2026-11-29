@@ -22,7 +22,7 @@ export const examples = [
     category: 'Lunch box', labels: ['Box A', 'Box B', 'Box C'], measure: 'Portions', unit: 'portions',
     series: [['fruit', 'Fruit', [2, 4, 3]], ['sandwiches', 'Sandwiches', [4, 4, 2]]], fields: { datasets: ['fruit', 'sandwiches'] } }),
   dataExample(id, 'advanced', { caption: 'Municipal spending by service', prompt: 'Compare total appropriations while tracing each of four services across cities.',
-    category: 'City', labels: ['Ash', 'Bay', 'Cove', 'Dale'], measure: 'Appropriation', unit: 'million $',
-    series: [['transit', 'Transit', [32, 46, 29, 21]], ['utilities', 'Utilities', [21, 18, 27, 14]], ['parks', 'Parks', [10, 12, 9, 13]], ['libraries', 'Libraries', [8, 5, 10, 7]]],
+    category: 'City', labels: ['Ash', 'Bay', 'Cove', 'Dale', 'Easton', 'Ford', 'Glen', 'Haven'], measure: 'Appropriation', unit: 'million $',
+    series: [['transit', 'Transit', [32, 46, 29, 21, 38, 18, 25, 31]], ['utilities', 'Utilities', [21, 18, 27, 14, 28, 17, 21, 22]], ['parks', 'Parks', [10, 12, 9, 13, 8, 9, 6, 14]], ['libraries', 'Libraries', [8, 5, 10, 7, 9, 5, 8, 11]]],
     fields: { datasets: ['transit', 'utilities', 'parks', 'libraries'] } }),
 ];

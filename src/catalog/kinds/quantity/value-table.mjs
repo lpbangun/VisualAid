@@ -53,6 +53,6 @@ export const examples = [
   dataExample(id, 'introductory', { caption: 'The class plant survey', prompt: 'Make the exact leaf counts easy to find.', category: 'Plant',
     labels: ['Bean', 'Pea', 'Basil'], unit: 'leaves', measure: 'Leaf count', series: [['survey', 'Class survey', [5, 12, 8]]], fields: { datasets: ['survey'] } }),
   dataExample(id, 'advanced', { caption: 'Conductivity readings after dilution', prompt: 'Compare exact readings across runs at each uneven sample time.',
-    category: 'Elapsed time', x: [0, 0.5, 2, 4.5, 6, 10], xUnit: 'min', unit: 'µS/cm', measure: 'Conductivity',
-    series: [['run-a', 'Run A', [111.125, 106.45, 98.001, 95, 94.5, 93.0012]], ['run-b', 'Run B', [110.25, 105.312, 97.568, 94.67, 94.1, 92.5983]]], fields: { datasets: ['run-a', 'run-b'] } }),
+    category: 'Elapsed time', x: [0, .5, 1, 2, 3, 4.5, 6, 8, 10, 14, 18, 24], xUnit: 'min', unit: 'µS/cm', measure: 'Conductivity',
+    series: [['run-a', 'Run A', [111.125, 106.45, 102.2, 98.001, 96.4, 95, 94.5, 93.38, 93.0012, 92.79, 92.72, 92.71]], ['run-b', 'Run B', [110.25, 105.312, 101.4, 97.568, 95.8, 94.67, 94.1, 92.88, 92.5983, 92.31, 92.23, 92.23]]], fields: { datasets: ['run-a', 'run-b'] } }),
 ];

@@ -34,6 +34,6 @@ export const examples = [
   dataExample(id, 'introductory', { caption: 'Two ways to show distance to school', prompt: 'Compare a filled bar with a dot marking the same endpoint.',
     category: 'Route', labels: ['Park', 'Canal', 'Market'], unit: 'm', measure: 'Distance', series: [['walk', 'Distance to school', [550, 800, 625]]], fields: { dataset: 'walk' } }),
   dataExample(id, 'advanced', { caption: 'Signed budget changes in bars and dots', prompt: 'Show that a change keeps its sign when the visual form changes.',
-    category: 'Department', labels: ['Research', 'Teaching', 'Facilities'], unit: '%', measure: 'Budget change',
-    series: [['budget', 'Annual change', [-2.75, 6.5, 0]]], fields: { dataset: 'budget' } }),
+    category: 'Department', labels: ['Research', 'Teaching', 'Facilities', 'Library', 'IT', 'Housing', 'Advising', 'Transport'], unit: '%', measure: 'Budget change',
+    series: [['budget', 'Annual change', [-2.75, 6.5, 0, -0.8, 4.15, 1.2, 2.75, -1.35]]], fields: { dataset: 'budget' } }),
 ];

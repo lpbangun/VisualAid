@@ -8,6 +8,16 @@ export const text = (x, y, content, anchor = 'start', cls = '') => `<text x="${s
 export const textBox = (x, y, w, h, content, align = 'start') => `<foreignObject x="${x}" y="${y}" width="${w}" height="${h}"><div class="q-label-box q-label-${align}" xmlns="http://www.w3.org/1999/xhtml"><bdi>${e(content)}</bdi></div></foreignObject>`;
 export const line = (x, y, x2, y2, cls = '') => `<line x1="${size(x)}" y1="${size(y)}" x2="${size(x2)}" y2="${size(y2)}" class="${cls}"/>`;
 export const rect = (x, y, w, h, cls = '') => `<rect x="${size(x)}" y="${size(y)}" width="${Math.max(0, size(w))}" height="${Math.max(0, size(h))}" class="${cls}"/>`;
+// Square baseline, rounded data end. The radius is capped for short bars.
+export function barEnd(base, end, across, thickness, vertical = false, cls = 'q-bar', radius = 4) {
+  const direction = Math.sign(end - base), length = Math.abs(end - base);
+  const r = Math.min(radius, length, thickness / 2);
+  const at = (along, cross) => {
+    const a = size(base + direction * along), b = size(across + cross);
+    return vertical ? `${b} ${a}` : `${a} ${b}`;
+  };
+  return `<path class="${cls}" d="M${at(0,0)} L${at(length-r,0)} Q${at(length,0)} ${at(length,r)} L${at(length,thickness-r)} Q${at(length,thickness)} ${at(length-r,thickness)} L${at(0,thickness)}Z"/>`;
+}
 export const hueGroup = (h, body) => `<g data-va-hue="${h.id}">${body}</g>`;
 export const atMarker = (h, x, y, s = 12) => marker(h, { x: size(x - s / 2), y: size(y - s / 2), size: s });
 export const seriesKey = (hues, labels) => legend(hues.map((hue, i) => ({ hue, label: labels[i] })));
@@ -70,10 +80,11 @@ export function chartStyles(id, extra = '') {
 & .q-chart { width: 100%; height: auto; display: block; overflow: visible; direction: ltr; }
 & .q-chart text { fill: var(--va-ink-2); font: 13px 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 & .q-chart .va-axis text, & .q-chart .q-value { font: 12px 'JetBrains Mono', ui-monospace, monospace; }
+& .q-chart .q-value-inside { paint-order: stroke; stroke: var(--va-paper); stroke-width: 3px; stroke-linejoin: round; }
 & .q-chart .q-small { font-size: 12px; }
 & .q-chart .q-strong { font-weight: 550; }
 & .q-chart :is(.q-grid,.q-base,.va-axis path) { shape-rendering: crispEdges; vector-effect: non-scaling-stroke; }
-& .q-chart .q-axis-title { font-size: 13px; font-weight: 550; }
+& .q-chart .q-axis-title { font-size: 13px; font-weight: 400; }
 & .q-label-box { height: 100%; display: flex; align-items: center; font: 13px/1.12 'Inter Tight', system-ui, sans-serif; color: var(--va-ink-2); overflow-wrap: anywhere; }
 & .q-label-end { justify-content: end; text-align: end; }
 & .q-label-middle { justify-content: center; text-align: center; }

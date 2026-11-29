@@ -1,5 +1,6 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
+import { mathExpression } from '../../lib/space/math.mjs';
 import { compileExpression, marchingSquares, sampleGrid } from '../../expr/index.mjs';
 import { specimen } from '../../reference/examples.mjs';
 import { compile as compileContour } from './contour.mjs';
@@ -9,7 +10,15 @@ import { spatialStyles } from '../../lib/spatial/styles.mjs';
 export { mount } from '../../lib/spatial/mount.mjs';
 
 export const id = 'surface-3d';
-export const styles = spatialStyles(id);
+export const styles = spatialStyles(id) + `
+[data-va-kind="surface-3d"] .sp-height { display: grid; gap: .25rem; max-inline-size: 24rem; margin-block: .75rem; }
+[data-va-kind="surface-3d"] .sp-height svg { width: 100%; height: .75rem; display: block; }
+[data-va-kind="surface-3d"] .sp-height-ticks { position: relative; min-height: 1.2rem; font-size: .75rem; }
+[data-va-kind="surface-3d"] .sp-height-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+[data-va-kind="surface-3d"] .sp-height-ticks span:first-child { transform: none; }
+[data-va-kind="surface-3d"] .sp-height-ticks span:last-child { transform: translateX(-100%); }
+@media (forced-colors: active) { [data-va-kind="surface-3d"] .sp-isoline { stroke: currentColor; } }
+`;
 // The host supplies the literal expression and two numeric intervals as
 // checked claims. The writer chooses sampling density, not inputs or values.
 export const schema = object({ formula: identifier, xDomain: identifier, yDomain: identifier,
@@ -56,7 +65,7 @@ export function compile(fields,ctx) {
   const levels = flat ? [] : niceAxis(low,high,true).ticks.filter(n => n > low && n < high);
   const hole = finite.length < count*count;
   const alt = [paragraph(`z = ${formula}. x: ${labels[0]}, [${xDomain.join(', ')}]. y: ${labels[1]}, [${yDomain.join(', ')}]. z: ${labels[2]}.`),
-    paragraph(`Sampled minimum ${exact(low)}; sampled maximum ${exact(high)}. ${levels.length ? `Contour floor levels: ${levels.map(exact).join(', ')}.` : 'No contour levels.'} Values are sampled; lines and facets interpolate between samples.${hole ? ' Undefined samples are marked “Undefined”; cells touching them are left open.' : ''}`),
+    paragraph(`Sampled minimum ${exact(low)}; sampled maximum ${exact(high)}. ${levels.length ? `Contour floor levels: ${levels.map(exact).join(', ')}.` : 'No contour levels.'} Height runs from light (low) to dark (high). Thin lines on the surface trace equal heights. Values are sampled; lines and facets interpolate between samples.${hole ? ' Undefined samples are marked “Undefined”; cells touching them are left open.' : ''}`),
     paragraph(`In each row, heights are listed at these x positions, in order: ${grid.xs.map(exact).join(', ')}.`),
     table(['y','Sampled heights, in x order'],grid.ys.map((y,j) => [exact(y),grid.values[j].map(v => v === null ? 'Undefined' : exact(v)).join(', ')]))];
   const domains = { xDomain, yDomain };
@@ -86,6 +95,7 @@ export function render({formula,labels,grid,axes,levels,low,high,flat},ctx) {
     const n = [-dx*stretch/span(0,grid.xs[a],grid.xs[b]),-dy*stretch/span(1,grid.ys[c],grid.ys[d]),1];
     return n.map(v => v/Math.hypot(...n));
   }
+  const isoLevels = flat ? [] : Array.from({length:9},(_,i) => low+(high-low)*(i+1)/10);
   for (let j=1; j<grid.ys.length; j++) for (let i=1; i<grid.xs.length; i++) {
     const sites = [[i-1,j-1],[i,j-1],[i,j],[i-1,j]];
     const samples = sites.map(([a,b]) => [grid.xs[a],grid.ys[b],grid.values[b][a]]);
@@ -96,13 +106,30 @@ export function render({formula,labels,grid,axes,levels,low,high,flat},ctx) {
       const levels = indices.map(k => flat ? .5 : (samples[k][2]-low)/(high-low));
       scene.faces.push({ vertices, triangles:[vertices], group:-1, normals:indices.map(k => normalAt(...sites[k])), levels,
         level: levels.reduce((a,b) => a+b,0)/3 });
+      for (const level of isoLevels) {
+        const zs = indices.map(k => samples[k][2]);
+        const crossings = vertices.flatMap((a,m) => {
+          const k=(m+1)%3, b=vertices[k];
+          if ((zs[m]<level) === (zs[k]<level)) return [];
+          const t=(level-zs[m])/(zs[k]-zs[m]);
+          return [a.map((v,n) => v+(b[n]-v)*t)];
+        });
+        if (crossings.length === 2) scene.lines.push({vertices:crossings,type:'isoline'});
+      }
     }
   }
-  if (levels.length) for (const {segments} of marchingSquares(grid,levels).contours) for (const seg of segments) {
-    scene.lines.push({vertices:seg.map(([x,y]) => [normalize(x,axes[0],box[0]),normalize(y,axes[1],box[1]),floor]),type:'contour'});
+  if (levels.length) for (const {level,segments} of marchingSquares(grid,levels).contours) {
+    const paths = segments.map(seg => seg.map(([x,y]) => [normalize(x,axes[0],box[0]),normalize(y,axes[1],box[1]),floor]));
+    for (const vertices of paths) scene.lines.push({vertices,type:'contour'});
+    const sites = paths.flat().sort(([a,b],[c,d]) => a+b*.35-c-d*.35);
+    if (sites.length) scene.labels.push({p:sites[0],text:displayNumber(level),kind:'contour'});
   }
-  const accessory = `<p class="sp-formula"><bdi>z = ${escape(formula)}</bdi></p>`;
-  const legend = axisKey(labels) + `<p class="sp-axes-key"><strong>${levels.length ? 'Contour floor' : 'Sampled height'}</strong> ${levels.length ? levels.map(displayNumber).join(' · ') : displayNumber(low)}</p>`;
+  const accessory = `<p class="sp-formula">${mathExpression(compileExpression(formula,{variables:['x','y']}).program,'z')}</p>`;
+  const steps = Array.from({length:25},(_,i) => {
+    const f=i/24, rect = (fill,opacity=1) => `<rect x="${i*4}" width="4" height="8" fill="var(--va-hue-${fill})" opacity="${opacity.toFixed(3)}"/>`;
+    return rect('tint')+rect('mark',Math.min(1,.42+f*1.18))+rect('ink',Math.max(0,2*f-1)*.80);
+  }).join('');
+  const legend = axisKey(labels) + (flat ? `<p>Sampled height · ${displayNumber(low)}</p>` : `<div class="sp-height"><span>${escape(labels[2])} · Height scale</span><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">${steps}</svg><div class="sp-height-ticks">${[low,...levels.filter(z => (z-low)/(high-low)>.20 && (high-z)/(high-low)>.20),high].map(z => `<span style="left:${100*(z-low)/(high-low)}%">${displayNumber(+z.toPrecision(3))}</span>`).join('')}</div></div>`);
   return spatialFigure(scene,ctx,{title:'Fixed-angle surface above its contour floor',accessory,legend});
 }
 

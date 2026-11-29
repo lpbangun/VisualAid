@@ -78,7 +78,7 @@ export function mount(root, spec) {
     }`;
   const fragment = `
     precision mediump float;
-    uniform vec3 base, ink;
+    uniform vec3 base, ink, tint;
     uniform int mode, glyph;
     uniform float accent;
     varying float light, height;
@@ -93,9 +93,13 @@ export function mount(root, spec) {
           || (glyph == 4 && length(p) < 0.73);
         if (!keep) discard;
       }
-      float t = mode == 1 ? 0.03 + 0.22*(1.0-light) + accent
-              : mode == 2 ? 0.04 + 0.30*height + 0.65*(1.0-light) : 0.0;
-      gl_FragColor = vec4(mix(base,ink,t),1.0);
+      float t = mode == 1 ? 0.03 + 0.22*(1.0-light) + accent : 0.0;
+      vec3 paint = base;
+      if (mode == 2) {
+        paint = mix(tint,base,min(1.0,.42+height*1.18));
+        t = min(1.0,.12*(1.0-light) + max(0.0,2.0*height-1.0)*.80);
+      }
+      gl_FragColor = vec4(mix(paint,ink,t),1.0);
     }`;
   const rgb = hex => [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)/255);
   const paints = Object.fromEntries(Object.entries(data.palette).map(([k,v]) => [k,rgb(v)]));
@@ -112,11 +116,12 @@ export function mount(root, spec) {
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw new Error('Program unavailable');
     gl.useProgram(program);
-    u = Object.fromEntries('center right up eye scale dist near far pointSize base ink mode glyph accent'.split(' ').map(k => [k,gl.getUniformLocation(program,k)]));
+    u = Object.fromEntries('center right up eye scale dist near far pointSize base ink tint mode glyph accent'.split(' ').map(k => [k,gl.getUniformLocation(program,k)]));
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     gl.clearColor(...paints['paper-2'],1);
     gl.uniform3fv(u.center,data.center);
     gl.uniform3fv(u.ink,paints['family-ink']);
+    gl.uniform3fv(u.tint,paints['family-tint']);
     gpu = data.batches.map(b => {
       const buffer = gl.createBuffer(); buffers.push(buffer);
       gl.bindBuffer(gl.ARRAY_BUFFER,buffer);

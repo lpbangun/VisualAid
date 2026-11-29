@@ -148,7 +148,7 @@ export function labelMarks(entries, w, h, { obstacles = [], gap = 5, padding = 4
     return `<path class="space-leader" d="M${a.join(' ')}L${x} ${y}" stroke="var(--va-rule)" fill="none"/>${label(m.x + 1, m.y + font, m.label)}`;
   }).join('');
   const key = omitted.map(m => `${m.label}${m.position ? ` ${m.position}` : ' (see text alternative)'}`);
-  return { body, key };
+  return { body, key, boxes: placed };
 }
 
 export const tickObstacle = p => [{ x: 0, y: p.t, width: p.l - 4, height: p.b - p.t }, { x: 0, y: p.b + 3, width: p.w, height: p.h - p.b - 3 }];

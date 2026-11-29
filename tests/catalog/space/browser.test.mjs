@@ -49,7 +49,7 @@ test('offline space atlas at wide, notebook and mobile widths, with keyboard and
     assert.equal(await slider.evaluate(e => e === document.activeElement), true);
     assert.equal(await slider.evaluate(e => getComputedStyle(e).outlineWidth), '2px');
     await slider.press('Home');
-    assert.equal(await slider.getAttribute('aria-valuetext'), 'x = -3 · y = 5');
+    assert.equal(await slider.getAttribute('aria-valuetext'), 'x = −3 · y = 5');
     await slider.press('End');
     assert.equal(await slider.getAttribute('aria-valuetext'), 'x = 3 · y = 5');
     const last = await plot.evaluate(panel => {
@@ -62,7 +62,12 @@ test('offline space atlas at wide, notebook and mobile widths, with keyboard and
     const hit = plot.locator('[data-fn-hit]');
     const box = await hit.boundingBox();
     await page.mouse.move(box.x + box.width/2, box.y + box.height/2);
-    assert.equal(await slider.getAttribute('aria-valuetext'), 'x = 0 · y = -4');
+    assert.equal(await slider.getAttribute('aria-valuetext'), 'x = 0 · y = −4');
+    const advanced = page.locator('#space [data-va-kind="function-plot"] .space-narrow').last();
+    const linear = advanced.getByRole('button', {name:'Linear comparison'});
+    await linear.press('Enter');
+    assert.equal(await linear.getAttribute('aria-pressed'),'true');
+    assert.match(await advanced.locator('output').textContent(), /^x = [\d.]{1,5} · y = [\d.]{1,5}$/);
     await page.emulateMedia({ forcedColors: 'active' });
     const ring = page.locator('#space [data-va-kind="vector-field"] .space-narrow circle').first();
     assert.notEqual(await ring.evaluate(e => getComputedStyle(e).stroke), 'none');

@@ -9,6 +9,7 @@ const pointSize = 16;
 function linePaint(type, active) {
   if (type === 'grid') return ['rule', .55];
   if (type === 'contour') return ['family-ink', 1.15];
+  if (type === 'isoline') return ['family-tint', .7];
   if (type === 'route') return active ? ['family-ink', 2.6] : ['ink-3', 1.45];
   return ['ink-3', 1.1];
 }
@@ -45,20 +46,21 @@ export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], ac
     const active = live.has(index);
     const [paint,w] = linePaint(type,active);
     const d = `<path class="sp-${type}" d="${path(v)}" fill="none" stroke="${cssPaint(paint)}" stroke-width="${w}"${type === 'route' && !active ? ' stroke-dasharray="4 4"' : ''}/>`;
-    if (type === 'route') drawing.push([depth(v),d]);
+    if (type === 'route' || type === 'isoline') drawing.push([depth(v),d]);
     else (type === 'axis' ? axes : grid).push(d);
   }
   for (const f of scene.faces) {
     const n = normal(f.vertices);
     if (dot(n,eye) <= 0 && f.group !== -1) continue;
     const h = daylight(f.vertices), d = path(f.vertices,true), surface = f.group === -1;
-    const paint = surface ? 'family-mark' : 'family-tint';
-    const shade = surface ? .04 + .30*f.level + .65*(1-h) : .22*(1-h) + (marks.has(f.group) ? .33 : .03);
+    const paint = 'family-tint';
+    const shade = surface ? .12*(1-h) + Math.max(0,2*f.level-1)*.80 : .22*(1-h) + (marks.has(f.group) ? .33 : .03);
     // Stroke each surface facet with its own base paint to close subpixel
     // rasterization gaps. Only the shading differs between facet fills.
     const edge = surface ? ` stroke="${cssPaint(paint)}" stroke-width=".65"` : '';
     const stroke = !surface && f.seam ? ` stroke="var(--va-hue-ink)" stroke-width="${marks.has(f.group) ? 1.6 : .85}"` : '';
-    (f.backing ? backing : drawing).push([depth(f.vertices), `<path class="sp-face${surface ? ' sp-surface' : ''}" d="${d}" fill="${cssPaint(paint)}"${edge}/><path class="sp-shade" d="${d}" fill="var(--va-hue-ink)" fill-opacity="${fmt(shade)}"${stroke}/>`]);
+    const ramp = surface ? `<path d="${d}" fill="var(--va-hue-mark)" fill-opacity="${fmt(Math.min(1,.42+f.level*1.18))}"/>` : '';
+    (f.backing ? backing : drawing).push([depth(f.vertices), `<path class="sp-face${surface ? ' sp-surface' : ''}" d="${d}" fill="${cssPaint(paint)}"${edge}/>${ramp}<path class="sp-shade" d="${d}" fill="var(--va-hue-ink)" fill-opacity="${fmt(shade)}"${stroke}/>`]);
   }
   for (const pt of scene.points) {
     const [x,y] = project(pt.p);

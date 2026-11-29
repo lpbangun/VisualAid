@@ -31,7 +31,7 @@ test('all scene specimens fit at 680 and 320, with keyboard keys and forced-colo
           assert.ok(await figure.locator('.ev-copy > bdi').first().isVisible());
           assert.equal(await figure.locator('.ev-copy').count(), await figure.locator('.ev-terminal').count());
         } else {
-          const part = figure.locator('.scene-key summary').first();
+          const part = figure.locator('.scene-key summary, .s2-notes summary').first();
           assert.ok(await part.evaluate(e => e.getBoundingClientRect().width >= 24 && e.getBoundingClientRect().height >= 24));
           await part.focus();
           assert.equal(await part.evaluate(e => getComputedStyle(e).outlineWidth), '2px');
@@ -52,7 +52,10 @@ test('all scene specimens fit at 680 and 320, with keyboard keys and forced-colo
     for (const f of await page.locator(sceneFrames).all()) {
       const terminal = f.locator('.ev-terminal').first();
       if (await terminal.count()) assert.ok(await terminal.evaluate(e => getComputedStyle(e).fill === getComputedStyle(e).color));
-      else assert.ok(await f.locator('.scene-badge-edge').first().evaluate(e => getComputedStyle(e).stroke !== getComputedStyle(e).fill));
+      else {
+        const mark = f.locator('.scene-badge-edge, .s2-edge, .cut-bracket, .scene-bound').first();
+        assert.ok(await mark.evaluate(e => getComputedStyle(e).stroke !== getComputedStyle(e).fill));
+      }
     }
     assert.deepEqual(remote, []);
     console.log(`Scene screenshots: ${screenshots}`);

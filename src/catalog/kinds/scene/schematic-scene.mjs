@@ -1,12 +1,16 @@
-import { identifier, items, list, object, paragraph } from '../../contracts.mjs';
+import { identifier, items, list, object, paragraph, requireAt } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
 import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
-import { badge, bindNotes, bindParts, bindRelations, box, choice, composition, geometry, key, LIMIT, n, notesField, path, relationAlt, relationsFallback, relationsField, sceneExample, sceneStyles, shapeGroup, svg } from '../../lib/scene/core.mjs';
+import { badge, bindNotes, bindParts, bindRelations, box, choice, composition, geometry, key, LIMIT, n, notesField, path, point, relationAlt, relationsFallback, relationsField, sceneExample, sceneStyles, shapeGroup, svg } from '../../lib/scene/core.mjs';
+
+import { arrow2d, callouts, labelName, profileNames, sceneDescriptions, symbol2d, symbolStyles } from '../../lib/scene/symbols2d.mjs';
 
 export const id = 'schematic-scene';
 // Boxes are scene coordinates, not measurements. Omit all boxes for a simple keyed arrangement.
-const partSchema = object({ entity: identifier, box: box(24, 24), shape: choice('rect', 'ellipse') }, ['entity']);
-export const schema = object({ parts: list(partSchema, 1, LIMIT), relations: relationsField, notes: notesField }, ['parts']);
+const location = point(24, 24);
+const partSchema = object({ entity: identifier, box: box(24, 24), shape: choice('rect', 'ellipse'), symbol: choice(...profileNames), labelAt: location }, ['entity']);
+const trace = object({ relation: identifier, kind: choice('light-ray', 'flow', 'wire'), points: list(location, 2, 12, false) });
+export const schema = object({ parts: list(partSchema, 1, LIMIT), relations: relationsField, traces: list(trace, 1, 18), notes: notesField }, ['parts']);
 
 const right = a => a.x + a.width;
 const bottom = a => a.y + a.height;
@@ -17,7 +21,7 @@ function defaultBox(i, count) {
   return { x: (i % columns) * w + 1, y: Math.floor(i / columns) * 6 + 1, width: w - 2, height: h - 1 };
 }
 
-export function compile({ parts, relations = [], notes }, ctx) {
+export function compile({ parts, relations = [], traces = [], notes }, ctx) {
   const placed = bindParts(parts, ctx).map((p, i) => {
     const at = `/fields/parts/${i}/box`;
     geometry(!!p.box === !!parts[0].box, at, 'Place all parts or let the renderer place all of them.', 'Provide a box for every part, or omit every box.');
@@ -27,12 +31,37 @@ export function compile({ parts, relations = [], notes }, ctx) {
   });
   const links = bindRelations(relations, placed, ctx).map((r, i) => {
     const a = r.a.box, b = r.b.box;
-    const valid = r.kind === 'inside' ? r.b.shape === 'rect' && inside(a, b) : r.kind === 'above' ? bottom(a) <= b.y : separate(a, b);
+    const explicitlyTraced = traces.some(t => t.relation === r.id);
+    const valid = r.kind === 'inside' ? r.b.shape === 'rect' && inside(a, b) : r.kind === 'above' ? bottom(a) <= b.y : explicitlyTraced || separate(a, b);
     geometry(valid, `/fields/relations/${i}`, 'The drawn arrangement contradicts or obscures the bound relationship.', 'Use complete placement boxes. Fit inner parts within a rectangle; leave a gap for separated parts or connectors.');
     return { id: r.id, kind: r.kind, from: r.from, to: r.to, text: r.text, fromEntity: r.fromEntity, toEntity: r.toEntity };
   });
   const boundNotes = bindNotes(ctx, notes);
-  return { spec: { parts: placed, links, notes: boundNotes }, alt: [items(placed.map(p => `${p.label}: ${p.description}`)), ...relationAlt(links), ...boundNotes.map(paragraph)], diagnostics: [] };
+  const byId = new Map(placed.map(p => [p.id, p]));
+  const paths = traces.map((t, i) => {
+    const at = `/fields/traces/${i}`, edge = links.find(r => r.id === t.relation);
+    requireAt(edge && edge.kind === (t.kind === 'wire' ? 'linked' : 'flow'), `${at}/relation`, 'Trace a checked relationship with the matching route kind.');
+    const points = t.points.map(p => ({ ...p }));
+    const entry = ({ box }) => {
+      for (const [j, q] of points.slice(1).entries()) {
+        const a = points[j];
+        // Liang–Barsky intersection against the approved box.
+        let low = 0, high = 1;
+        for (const [origin, delta, min, max] of [[a.x,q.x-a.x,box.x,right(box)],[a.y,q.y-a.y,box.y,bottom(box)]]) {
+          if (delta === 0) { if (origin < min || origin > max) { low = Infinity; break; } }
+          else { const t0=(min-origin)/delta, t1=(max-origin)/delta; low=Math.max(low,Math.min(t0,t1)); high=Math.min(high,Math.max(t0,t1)); }
+        }
+        if (low <= high) return j + low;
+      }
+      return Infinity;
+    };
+    const from = entry(byId.get(edge.from)), to = entry(byId.get(edge.to));
+    geometry(points.slice(1).every((p,j)=>p.x!==points[j].x || p.y!==points[j].y) && Number.isFinite(from) && Number.isFinite(to) && (t.kind === 'wire' || from < to),
+      `${at}/points`, 'A route must touch both bound parts in the correct direction and have distinct consecutive points.', 'Move waypoints through the bound parts in relation order.');
+    return { ...t, points, text: edge.text };
+  });
+  return { spec: { parts: placed, links, paths, notes: boundNotes }, alt: [items(placed.map(p => `${p.label}${p.symbol ? ` (${labelName(p.symbol)})` : ''}: ${p.description}`)), ...relationAlt(links),
+    ...(paths.length ? [items(paths.map(t => `${labelName(t.kind)}: ${t.text} Path in diagram coordinates: ${t.points.map(p=>`(${p.x}, ${p.y})`).join(' → ')}`), false)] : []), ...boundNotes.map(paragraph)], diagnostics: [] };
 }
 
 const STEP = 13, PAD = 12;
@@ -45,18 +74,19 @@ function terminal(a, b) {
 }
 
 export function render(spec) {
-  const { parts, links, notes } = spec, byId = new Map(parts.map(p => [p.id, p]));
-  const height = PAD * 2 + STEP * Math.max(...parts.map(p => bottom(p.box)));
+  const { parts, links, notes, paths = [] } = spec, byId = new Map(parts.map(p => [p.id, p]));
+  const xy = p => [PAD + p.x * STEP, PAD + p.y * STEP];
+  const height = PAD * 2 + STEP * Math.max(...parts.map(p => Math.max(bottom(p.box) + (p.labelAt ? 0 : 2), p.labelAt?.y ?? 0)), ...paths.flatMap(t => t.points.map(p => p.y)));
   // Larger enclosures are painted first; keyed labels sit on a free part of their upper edge.
   const nested = parts.map((p, i) => ({ p, i })).sort((a, b) => b.p.box.width * b.p.box.height - a.p.box.width * a.p.box.height);
   const marks = nested.map(({ p, i }) => {
     const { x, y, width, height } = p.box, [cx, cy] = center(p.box);
     const enclosure = links.some(r => r.kind === 'inside' && r.to === p.id);
-    const body = p.shape === 'ellipse' ? `<ellipse class="scene-face" cx="${cx}" cy="${cy}" rx="${width * STEP / 2}" ry="${height * STEP / 2}"/>` :
+    const body = p.symbol ? symbol2d(p.symbol, ...xy(p.box), width * STEP, height * STEP) : p.shape === 'ellipse' ? `<ellipse class="scene-face" cx="${cx}" cy="${cy}" rx="${width * STEP / 2}" ry="${height * STEP / 2}"/>` :
       `<rect class="${enclosure ? 'scene-paper' : 'scene-face'}" x="${PAD + x * STEP}" y="${PAD + y * STEP}" width="${width * STEP}" height="${height * STEP}" rx="${enclosure ? 1 : 4}"/>`;
     return shapeGroup(i, p, body);
   }).join('');
-  const connections = links.filter(r => r.kind === 'linked' || r.kind === 'flow').map(r => {
+  const connections = links.filter(r => (r.kind === 'linked' || r.kind === 'flow') && !paths.some(t => t.relation === r.id)).map(r => {
     const a = byId.get(r.from), b = byId.get(r.to), [ax, ay] = center(a.box), [bx, by] = center(b.box);
     const horizontal = right(a.box) < b.box.x || right(b.box) < a.box.x;
     const toward = (p, cx, cy) => terminal(p, { box: { x: cx / STEP - PAD / STEP, y: cy / STEP - PAD / STEP, width: 0, height: 0 } });
@@ -67,32 +97,26 @@ export function render(spec) {
     const angle = horizontal ? (bx > ax ? 0 : 180) : (by > ay ? 90 : -90);
     return `<g><title>${escape(r.text)}</title>${path(d, r.kind === 'linked' ? 'scene-guide' : 'scene-edge')}${r.kind === 'flow' ? `<g transform="translate(${n(ex)} ${n(ey)}) rotate(${angle})">${path('M -8 -4 L 0 0 -8 4')}</g>` : ''}</g>`;
   }).join('');
-  const badges = parts.map((p, i) => {
-    const enclosure = links.some(r => r.kind === 'inside' && r.to === p.id);
-    const [x, y] = center(p.box), w = p.box.width * STEP, h = p.box.height * STEP;
-    const lines = p.label.split(' ').reduce((out, word) => {
-      const first = out.at(-1), proposed = first ? `${first} ${word}` : word;
-      if (proposed.length * 7.2 < w - 12) out[out.length - 1] = proposed;
-      else out.push(word);
-      return out;
-    }, ['']).filter(Boolean);
-    const label = (cx, cy, align = 'middle') => lines.map((text, j) => `<text class="sc-direct" x="${cx}" y="${cy + (j - (lines.length - 1) / 2) * 15}" text-anchor="${align}" dominant-baseline="central">${escape(text)}</text>`).join('');
-    if (enclosure) {
-      const start = PAD + p.box.x * STEP, top = PAD + p.box.y * STEP;
-      const named = lines.length === 1 && p.label.length * 7.2 < w - 36;
-      return badge(i, start + 14, top) + (named ? `<rect class="sc-backing" x="${start + 25}" y="${top - 9}" width="${p.label.length * 7.2 + 12}" height="18"/>${label(start + 30, top, 'start')}` : '');
-    }
-    return lines.length * 17 + 8 <= h && lines.every(s => s.length * 7.2 < w * (p.shape === 'ellipse' ? .82 : 1) - 10) ? label(x, y) : badge(i, x, y);
+  const rays = paths.map(t => {
+    const pts = t.points.map(xy), cls = t.kind === 'light-ray' ? 's2-ray' : t.kind === 'wire' ? 's2-edge' : 's2-flow';
+    const first = t.kind === 'light-ray' && pts.length > 2;
+    const arrows = first ? arrow2d(pts[1], pts[0], 6) : t.kind === 'wire' ? '' : arrow2d(pts.at(-1), pts.at(-2), 7);
+    return `<g data-scene-trace="${t.kind}"><title>${escape(t.text)}</title>${path(`M${pts.map(p=>p.join(' ')).join('L')}`, cls)}${arrows}</g>`;
   }).join('');
+  const width = 336;
+  const labels = parts.length > 8 ? { extra:0, markup: parts.map((p,i)=>badge(i,...center(p.box))).join('') } : callouts(parts.map(p => {
+    const b = p.box, at = p.labelAt ? xy(p.labelAt) : xy({x:b.x+b.width/2,y:b.y+b.height+1.25});
+    const [cx,cy] = center(b), [ax,ay] = at;
+    const anchor = [Math.max(PAD+b.x*STEP,Math.min(PAD+right(b)*STEP,ax)),Math.max(PAD+b.y*STEP,Math.min(PAD+bottom(b)*STEP,ay))];
+    return { label:p.label, at, anchor: ax===cx && ay===cy ? [cx,cy] : anchor };
+  }),width,height);
   const linksInWords = links.filter(r => ['flow', 'linked'].includes(r.kind)).map(r => `<li><strong><bdi>${escape(byId.get(r.from).label)}</bdi> ${r.kind === 'flow' ? '→' : '—'} <bdi>${escape(byId.get(r.to).label)}</bdi></strong><bdi>${escape(r.text)}</bdi></li>`).join('');
-  return composition(svg(336, height, marks + connections + badges), key(parts), notes) + (linksInWords ? `<ul class="sc-transfers" aria-label="Transfers">${linksInWords}</ul>` : '');
+  return composition(svg(width, height + labels.extra, marks + connections + rays + labels.markup), parts.length > 8 ? key(parts) : sceneDescriptions(parts), notes) + (linksInWords ? `<ul class="sc-transfers" aria-label="Transfers">${linksInWords}</ul>` : '');
 }
 
 export const fallback = relationsFallback;
-export const styles = sceneStyles(id, `
-[data-va-kind="${id}"] .scene-svg { max-inline-size: 780px; border: 1px solid var(--va-grid); border-radius: 8px; background: var(--va-paper-2); }
-[data-va-kind="${id}"] .sc-direct { fill: var(--va-ink); font: ${titleFace(14)}; }
-[data-va-kind="${id}"] .sc-backing { fill: var(--va-paper-2); }
+export const styles = symbolStyles(id) + sceneStyles(id, `
+[data-va-kind="${id}"] .scene-svg { max-inline-size: 860px; border: 1px solid var(--va-grid); border-radius: 8px; background: var(--va-paper-2); }
 [data-va-kind="${id}"] .scene-key summary { font: ${titleFace(16)}; }
 [data-va-kind="${id}"] .scene-key p { font: ${readingFace(14)}; }
 [data-va-kind="${id}"] .sc-transfers { padding: 0; margin: 8px 0; list-style: none; }
@@ -100,17 +124,20 @@ export const styles = sceneStyles(id, `
 [data-va-kind="${id}"] .sc-transfers strong { display: block; color: var(--va-hue-ink); font: ${labelFace()}; }
 `);
 
+const part = (entity,symbol,x,y,width,height,lx,ly) => ({entity,symbol,box:{x,y,width,height},labelAt:{x:lx,y:ly}});
+const route = (relation,kind,points) => ({relation,kind,points:points.map(([x,y])=>({x,y}))});
 export const examples = [
   sceneExample(id, 'introductory', {
-    caption: 'Where a beaver pond backs up', prompt: 'For a middle-school geography notebook, show how the dam holds a pond and where the downstream channel starts.',
-    parts: [['pond', 'Pond', 'Water pools on the upstream side of the dam.'], ['dam', 'Dam', 'The dam slows the stream and holds water back.'], ['channel', 'Downstream channel', 'Water that passes the dam flows into this channel.']],
-    links: [['pond-dam', 'linked', 'pond', 'dam', 'The dam holds the pond on its upstream side.'], ['dam-channel', 'flow', 'dam', 'channel', 'Water that passes the dam goes down the channel.']],
-    fields: { parts: [{ entity: 'pond', box: { x: 1, y: 1, width: 9, height: 7 }, shape: 'ellipse' }, { entity: 'dam', box: { x: 12, y: 1, width: 2, height: 7 } }, { entity: 'channel', box: { x: 17, y: 3, width: 6, height: 3 } }], relations: ['pond-dam', 'dam-channel'] },
+    caption: 'From a tank through a valve', prompt: 'Trace the path from the storage tank through the open valve into an outlet pipe.',
+    parts: [['tank', 'Storage tank', 'The vessel holds water above the outlet.'], ['valve', 'Open valve', 'The valve lets water pass from the tank.'], ['pipe', 'Outlet pipe', 'The pipe carries water away from the valve.']],
+    links: [['tank-valve', 'flow', 'tank', 'valve', 'Water leaves the tank and reaches the valve.'], ['valve-pipe', 'flow', 'valve', 'pipe', 'The open valve passes water into the outlet pipe.']],
+    fields: { parts: [part('tank','tank',1,2,7,8,4,12),part('valve','valve',10,4,5,4,12,2),part('pipe','pipe',16,4,7,4,19,10)], relations: ['tank-valve','valve-pipe'], traces: [route('tank-valve','flow',[[4,6],[9,6],[11,6]]),route('valve-pipe','flow',[[11,6],[17,6],[22,6]])] },
   }),
   sceneExample(id, 'advanced', {
     caption: 'A refracting telescope and its guide scope', prompt: 'For an undergraduate observing lab, distinguish the main optical path inside the tube from the separate guiding instrument.',
-    parts: [['tube', 'Main tube', 'The tube holds the objective and the focuser on a common axis.'], ['objective', 'Objective', 'The objective bends incoming light toward the focus.'], ['focuser', 'Focuser', 'The focuser positions the camera at the image plane.'], ['camera', 'Science camera', 'The camera records the focused image.'], ['guide', 'Guide scope', 'A separate small telescope tracks a guide star.']],
-    links: [['objective-in', 'inside', 'objective', 'tube', 'The objective sits at the entrance of the main tube.'], ['focuser-in', 'inside', 'focuser', 'tube', 'The focuser sits at the rear of the main tube.'], ['focus-light', 'flow', 'objective', 'focuser', 'Light travels from objective to focuser.'], ['record-light', 'flow', 'focuser', 'camera', 'The camera receives light from the focuser.'], ['guide-above', 'above', 'guide', 'tube', 'The guide scope is mounted above the main tube.']],
-    fields: { parts: [{ entity: 'tube', box: { x: 1, y: 6, width: 17, height: 8 } }, { entity: 'objective', shape: 'ellipse', box: { x: 3, y: 7, width: 2, height: 6 } }, { entity: 'focuser', box: { x: 13, y: 8, width: 4, height: 4 } }, { entity: 'camera', box: { x: 20, y: 7, width: 4, height: 6 } }, { entity: 'guide', box: { x: 6, y: 1, width: 8, height: 3 } }], relations: ['objective-in', 'focuser-in', 'focus-light', 'record-light', 'guide-above'] },
+    parts: [['tube', 'Main tube', 'The optical barrel holds the objective on the same axis as the detector.'], ['objective', 'Convex objective', 'Parallel on-axis rays bend at the converging lens and meet at a real focus.'], ['camera', 'Sensor at focus', 'The science camera is positioned so its detector is at the focal plane.'], ['guide', 'Guide scope', 'A separate small telescope tracks a guide star.']],
+    links: [['objective-in', 'inside', 'objective', 'tube', 'The objective sits at the entrance of the main tube.'], ['focus-light', 'flow', 'objective', 'camera', 'Parallel rays pass through the objective and converge on the camera detector.'], ['guide-above', 'above', 'guide', 'tube', 'The guide scope is mounted above the main tube.']],
+    notes: { optical: 'Side cutaway · rays and parts are schematic, not to scale.' },
+    fields: { parts: [part('tube','tube',3,6,17,10,12,20),part('objective','convex-lens',4,7,2,8,4,17),part('camera','sensor',19,8,5,6,20,17),part('guide','tube',7,2,10,3,12,1)], relations: ['objective-in','focus-light','guide-above'], notes: ['optical'], traces: [8,11,14].map(y=>route('focus-light','light-ray',[[0,y],[2,y],[5,y],[21,11]])) },
   }),
 ];

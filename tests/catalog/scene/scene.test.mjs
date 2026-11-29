@@ -59,6 +59,30 @@ for (const id of ['schematic-scene', 'plan-map', 'network-schematic']) {
   });
 }
 
+test('cutaway routes share a focus, require bound ends, and use direct names', () => {
+  const scene = sample('schematic-scene',1), result = compiled(scene);
+  assert.ok(result.ok);
+  assert.equal(result.spec.paths.length,3);
+  for (const {points} of result.spec.paths) assert.deepEqual(points.at(-1),{x:21,y:11});
+  const markup = render(result);
+  assert.match(markup,/data-scene-symbol="convex-lens"/);
+  assert.match(markup,/>Convex objective<\/text>/);
+  assert.doesNotMatch(markup,/class="scene-badge"/);
+  scene.proposal.fields.traces[0].points.reverse();
+  rejected(scene,'geometry-conflict','/fields/traces/0/points');
+  scene.proposal.fields.traces[0].points=[{x:0,y:0},{x:2,y:0}];
+  rejected(scene,'geometry-conflict','/fields/traces/0/points');
+});
+
+test('map calibration is bound to checked positive units', () => {
+  const plan=sample('plan-map',1), result=compiled(plan);
+  assert.equal(result.spec.distance,'40 m');
+  assert.match(render(result),/>40 m<\/text>/);
+  assert.doesNotMatch(render(result),/class="scene-badge"/);
+  plan.brief.claims.find(c=>c.id==='scale').text='40';
+  rejected(plan,'invalid-field','/fields/scale');
+});
+
 test('a measured cut face preserves exact thickness and checks source order', () => {
   const example = sample('cross-section', 1), result = compiled(example);
   assert.deepEqual(result.spec.layers.map(p => p.share), [40, 60, 150, 180, 60].map(v => v / 490));

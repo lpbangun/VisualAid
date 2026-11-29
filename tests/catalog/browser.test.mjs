@@ -17,7 +17,8 @@ test('offline catalog atlas reflows, mounts by keyboard and preserves forced-col
     await page.goto(atlas.href);
     assert.equal(await page.locator('section.family').count(), 8);
     assert.equal(await page.locator('.swatch').count(), 8);
-    assert.ok(await page.getByText('Not built', { exact: true }).count() > 0);
+    assert.equal(await page.getByRole('navigation', { name: 'Table of contents' }).locator('a[href^="#kind-"]').count(), 80);
+    assert.equal(await page.locator('section.kind').count(), 80);
     assert.equal(await page.locator('.specimen .prompt').count(), await page.locator('.specimen').count());
     await page.locator('.va-alt').evaluateAll(details => details.forEach(d => { d.open = true; }));
     const overflow = () => page.evaluate(() => ({

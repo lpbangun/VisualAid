@@ -50,11 +50,6 @@ const capabilityIds = new Set(catalog.capabilities.map(c => c.id));
 const kindIds = unique(catalog.kinds, 'kind');
 const kinds = new Map(catalog.kinds.map(k => [k.id, k]));
 const hues = new Map(catalog.hues.map(h => [h.id, h]));
-// The foundation work is scoped to Kind modules. Preserve the initial draft's
-// status cells outside that section and generate an exact status delta inside it.
-const draftStatus = new Map(Object.entries({ 'grouped-bar': 'new', flow: 'extend',
-  'layer-stack': 'new', 'comparison-matrix': 'new', 'side-by-side': 'new',
-  'annotated-text': 'new', 'view-toggle': 'new' }));
 
 const usedHues = new Set();
 for (const family of catalog.families) {
@@ -128,10 +123,7 @@ const tables = {
   capabilities: ['| Capability | Meaning | Kinds that need it |', '|---|---|---|',
     ...catalog.capabilities.map(c => `| \`${c.id}\` | ${c.means} | ${c.always ? 'all' : catalog.kinds.filter(k => k.requires.includes(c.id)).length} |`)].join('\n'),
   kinds: catalog.families.map(f => [`### ${f.name} (${f.hue})`, '', '| Kind | A2UI component | Answers | Needs | Falls back to | Status |', '|---|---|---|---|---|---|',
-    ...catalog.kinds.filter(k => k.family === f.id).map(k => `| ${k.name} | \`${component(k.id)}\` | ${k.answers} | ${k.requires.map(r => `\`${r}\``).join(', ') || 'none'} | ${kinds.has(k.fallback) ? kinds.get(k.fallback).name : k.fallback} | ${draftStatus.get(k.id) ?? k.status} |`)].join('\n')).join('\n\n'),
-  'module-status': ['| Kind | Draft status above | Current catalog status |', '|---|---|---|',
-    ...catalog.kinds.filter(k => draftStatus.has(k.id) && draftStatus.get(k.id) !== k.status)
-      .map(k => `| \`${k.id}\` | ${draftStatus.get(k.id)} | ${k.status} |`)].join('\n'),
+    ...catalog.kinds.filter(k => k.family === f.id).map(k => `| ${k.name} | \`${component(k.id)}\` | ${k.answers} | ${k.requires.map(r => `\`${r}\``).join(', ') || 'none'} | ${kinds.has(k.fallback) ? kinds.get(k.fallback).name : k.fallback} | ${k.status} |`)].join('\n')).join('\n\n'),
 };
 let doc = readFileSync(docPath, 'utf8'), next = doc;
 for (const [name, body] of Object.entries(tables)) {

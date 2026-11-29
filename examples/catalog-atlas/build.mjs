@@ -1,34 +1,58 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { assets, browserMountSource, catalog, compile, discover, kindStyles, registeredKinds, render, scriptJSON, tokens } from '../../src/catalog/index.mjs';
+import { assets, browserMountSource, catalog, createCatalogHost, discover, kindStyles, mountPolicy, registeredKinds, render, scriptJSON, tokens } from '../../src/catalog/index.mjs';
+import { offlineModuleGraph } from '../../scripts/catalog-browser.mjs';
 import { escape, lineStyle, marker } from '../../src/catalog/drawing.mjs';
 
 const capabilities = catalog.capabilities.map(c => c.id);
 const { kinds } = discover({ capabilities });
 const modules = new Map(registeredKinds.map(module => [module.id, module]));
-const mounts = [], instances = [];
+const instances = [];
+const graph = offlineModuleGraph();
+const runtime = graph.module('runtime.mjs');
+const live = graph.module('lib/probe/example-live.mjs');
+const expressions = kinds.filter(k => k.built && k.requires.includes('compute.expr'));
+const expressionImports = expressions.map((k, i) => `import * as e${i} from ${graph.module(`kinds/${k.family}/${k.id}.mjs`)};`).join('\n');
+const expressionModules = new Map(expressions.map((k, i) => [k.id, `e${i}`]));
+const mounts = kinds.filter(k => k.built).map(k => {
+  const module = expressionModules.get(k.id) ?? `{ mount: ${browserMountSource(k.id) ?? 'undefined'} }`;
+  return `[${scriptJSON(k.id)}, { family: ${scriptJSON(catalog.families.find(f => f.id === k.family))}, requires: ${scriptJSON(k.requires)}, module: ${module} }]`;
+});
 const palette = tokens.hues.map(hue => `<li class="swatch" data-va-hue="${hue.id}">${marker(hue)} <span>${escape(hue.id)}</span><svg aria-hidden="true" width="48" height="12" viewBox="0 0 48 12"><path d="M 1 6 H 47" stroke="var(--va-hue-mark)" stroke-width="2" stroke-dasharray="${lineStyle(hue)}"/></svg></li>`).join('');
-const familyNav = catalog.families.map(f => `<li><a href="#${f.id}">${escape(f.name)}</a></li>`).join('');
+const familyNav = catalog.families.map(f => `<li><a href="#${f.id}">${escape(f.name)}</a><ul>${kinds.filter(k => k.family === f.id).map(k => `<li><a href="#kind-${k.id}">${escape(k.name)}</a></li>`).join('')}</ul></li>`).join('');
+let failureCount = 0;
 const families = catalog.families.map((family, i) => {
   const entries = kinds.filter(k => k.family === family.id);
-  const unbuilt = entries.filter(k => !k.built);
-  return `<section class="family" id="${family.id}" data-va-hue="${family.hue}">
-    <header><p class="eyebrow">${String(i + 1).padStart(2, '0')} · Family</p><h2>${escape(family.name)}</h2><p>${escape(family.question)}</p></header>${entries.filter(k => k.built).map(k => `
-    <section class="kind"><h3>${escape(k.name)}</h3>
-      ${modules.get(k.id).examples.map(example => {
-        const options = { capabilities, ...(example.assets ? { assets: example.assets } : {}) };
-        const result = compile(example.brief, example.proposal, options);
-        if (!result.ok || result.kind !== k.id) throw new Error(`${k.id}/${example.level}: ${JSON.stringify(result.diagnostics)}`);
-        const source = browserMountSource(k.id);
-        if (source && !mounts.some(m => m[0] === k.id)) mounts.push([k.id, source]);
-        const index = source ? instances.push({ kind: k.id, spec: result.spec }) - 1 : null;
-        return `<article class="specimen"${source ? ` data-specimen="${index}"` : ''}>
-          <p class="eyebrow">${escape(example.level)}</p>${render(result)}
+  const failures = [];
+  const cards = entries.map(k => {
+    if (!k.built) { failures.push([k.name, 'Not built']); return `<span id="kind-${k.id}"></span>`; }
+    const specimens = modules.get(k.id).examples.map(example => {
+      const note = message => failures.push([`${k.name} / ${example.level}`, message]);
+      try {
+        const host = createCatalogHost(example.brief, { capabilities, assets: example.assets, evidence: example.evidence });
+        const result = host.compile(example.proposal);
+        if (!result.ok || result.kind !== k.id) { note(result.diagnostics.map(d => d.message).join(' ') || 'Wrong visual kind'); return ''; }
+        const html = render(result);
+        const { capabilities: declared } = mountPolicy(result);
+        const index = browserMountSource(k.id) ? instances.push({ kind: k.id, spec: result.spec, capabilities: declared }) - 1 : null;
+        try {
+          const fallback = host.compileFallback(example.proposal);
+          if (!fallback.ok || fallback.kind !== k.fallback) note(`Fallback: ${fallback.diagnostics.map(d => d.message).join(' ')}`);
+          else render(fallback);
+        } catch (error) { note(`Fallback: ${error.message}`); }
+        return `<article class="specimen"${index !== null ? ` data-specimen="${index}"` : ''}>
+          <p class="eyebrow">${escape(example.level)}</p>${example.imageFixture ? '<p>Offline stand-in · simulated image adapter and verdict</p>' : ''}${html}
           <details class="prompt"><summary>Writer prompt</summary><p>${escape(example.writerPrompt)}</p></details>
         </article>`;
-      }).join('')}
-    </section>`).join('')}${unbuilt.length ? `
-    <details class="unbuilt"${unbuilt.length === entries.length ? ' open' : ''}><summary>${unbuilt.length} not built</summary><ul>${unbuilt.map(k => `<li>${escape(k.name)} <span>Not built</span></li>`).join('')}</ul></details>` : ''}
+      } catch (error) { note(error.message); return ''; }
+    }).join('');
+    return `<section class="kind" id="kind-${k.id}"><h3>${escape(k.name)}</h3>${specimens}</section>`;
+  }).join('');
+  failureCount += failures.length;
+  return `<section class="family" id="${family.id}" data-va-hue="${family.hue}">
+    <header><p class="eyebrow">${String(i + 1).padStart(2, '0')} · Family</p><h2>${escape(family.name)}</h2><p>${escape(family.question)}</p></header>
+    ${failures.length ? `<details class="unbuilt" open><summary>${failures.length} not built or failing checks</summary><ul>${failures.map(([name, why]) => `<li>${escape(name)}: <span>${escape(why)}</span></li>`).join('')}</ul></details>` : ''}
+    ${cards}
   </section>`;
 }).join('');
 const html = `<!doctype html>
@@ -47,22 +71,26 @@ ${readFileSync(new URL('./atlas.css', import.meta.url), 'utf8')}
 <body>
 <main id="atlas">
   <header class="masthead"><p class="eyebrow">VisualAid · Catalog v${catalog.version}</p><h1>Catalog atlas</h1><p class="lead">Eight families, each for a different learner question.</p></header>
-  <nav aria-label="Families"><ul>${familyNav}</ul></nav>
+  <nav aria-label="Table of contents"><h2>Contents by family</h2><ul>${familyNav}</ul></nav>
   <section class="palette" aria-labelledby="palette-title"><h2 id="palette-title">Palette</h2><ul>${palette}</ul></section>
   ${families}
 </main>
 <script type="application/json" id="va-atlas-specs">${scriptJSON(instances)}</script>
-<script>(() => {
-  const mounts = new Map([${mounts.map(([id, source]) => `[${scriptJSON(id)}, ${source}]`).join(',')}]);
+<script type="importmap">${graph.map()}</script>
+<script type="module">
+  import { createMountRuntime } from ${runtime};
+  import { computeExampleLive } from ${live};
+  ${expressionImports}
+  const entries = new Map([${mounts.join(',')}]);
   const specimens = JSON.parse(document.getElementById('va-atlas-specs').textContent);
   for (const article of document.querySelectorAll('[data-specimen]')) {
-    const { kind, spec } = specimens[Number(article.dataset.specimen)];
-    mounts.get(kind)(article.querySelector('.va-visual'), spec);
+    const { kind, spec, capabilities } = specimens[Number(article.dataset.specimen)];
+    createMountRuntime({ entries, capabilities, computeLive: computeExampleLive }).mountKind(kind, article.querySelector('.va-visual'), spec);
   }
-})();</script>
+</script>
 </body>
 </html>
 `;
 const output = new URL('./index.html', import.meta.url);
-writeFileSync(output, html);
-console.log(fileURLToPath(output));
+writeFileSync(output, html.replace(/^[\t ]+$/gm, ''));
+console.log(`${fileURLToPath(output)} (${failureCount} not built or failing example checks)`);

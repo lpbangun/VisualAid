@@ -48,18 +48,22 @@ test('shared layout uses only generated palette tokens', () => {
   colorsInCss(readFileSync(new URL('../../examples/catalog-atlas/atlas.css', import.meta.url), 'utf8'));
 });
 
-for (const module of registeredKinds) test(`${module.id} conforms on every example`, () => {
-  const entry = entries.get(module.id);
+const modules = new Map(registeredKinds.map(module => [module.id, module]));
+for (const entry of entries.values()) test(`${entry.id} conforms on every example`, () => {
+  const module = modules.get(entry.id);
+  assert.ok(module, `${entry.id} has no module`);
+  assert.ok(entry.fallback === 'words' || modules.has(entry.fallback), `${entry.fallback} has no module`);
   assertSchema(entry.schema);
   assert.ok(entry.available);
   assert.ok(Array.isArray(module.examples) && module.examples.length >= 2);
   for (const level of ['introductory', 'advanced']) assert.ok(module.examples.some(e => e.level === level), `Missing ${level} example.`);
-  if (entry.requires.includes('render.interact')) assert.ok(browserMountSource(module.id));
-  for (const { level, writerPrompt, brief, proposal } of module.examples) {
+  if (entry.requires.includes('render.interact') || module.mount) assert.ok(browserMountSource(module.id));
+  for (const example of module.examples) {
+    const { level, writerPrompt, brief, proposal } = example;
     assert.ok(writerPrompt.trim(), `Missing writer prompt in ${level}`);
     assert.equal(proposal.kind, entry.id);
     validateFields(proposal.fields, entry.schema, '/fields');
-    const options = { capabilities };
+    const options = { capabilities, assets: example.assets, evidence: example.evidence };
     const result = compile(brief, proposal, options);
     assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
     assert.equal(result.kind, entry.id);

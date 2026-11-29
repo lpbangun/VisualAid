@@ -1,10 +1,13 @@
 import { escape } from '../../drawing.mjs';
+import { interfaceFace, labelFace, readingFace, titleFace } from './figure-type.mjs';
 
 const WIDTH = 960;
 const ordinal = i => String(i + 1).padStart(2, '0');
 const round = n => Math.round(n * 100) / 100;
 const key = (from, to) => `${from}/${to}`;
-const noteFits = (node, width) => width >= 228 && node.description?.length <= 128;
+const noteFits = (node, width) => !!node.description && (width >= 125 || node.description.length <= 66);
+const narrowWidth = 336;
+const captionOf = edge => edge.notes?.join(' · ') ?? edge.label ?? edge.text ?? '';
 const estimateLines = (text, width, size) => {
   // Conservative text estimate for an offline serif/sans fallback stack.
   let lines = 1, used = 0;
@@ -73,33 +76,53 @@ export function rankGraph(nodes, edges, fixedRanks, spine = []) {
 
 // Geometry in a 960-unit viewBox: every endpoint touches a rectangular port;
 // feedback and rank skips travel beyond the node field, not across later nodes.
-export function layoutGraph(nodes, edges, fixedRanks, spine) {
-  const { ranks, rankOf, feedback, crossings } = rankGraph(nodes, edges, fixedRanks, spine);
+export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false) {
+  const ranked = rankGraph(nodes, edges, fixedRanks, spine);
+  const ranks = compact ? ranked.ranks.flatMap(ids => {
+    const size = ids.length === 3 ? 3 : 2;
+    return Array.from({ length: Math.ceil(ids.length / size) }, (_, i) => ids.slice(i * size, (i + 1) * size));
+  }) : ranked.ranks;
+  const rankOf = new Map(ranks.flatMap((ids, rank) => ids.map(id => [id, rank])));
+  const { feedback, crossings } = ranked;
+  const sheetWidth = compact ? narrowWidth : WIDTH;
   const local = edges.filter(e => rankOf.get(e.to) === rankOf.get(e.from) + 1 && !feedback.has(e));
   const outer = edges.filter(e => !local.includes(e));
-  const gutter = outer.length ? 60 + Math.min(outer.length, 20) * 8 : 0;
-  const left = 42, right = WIDTH - 42 - gutter;
+  const pitch = compact ? 4 : 8;
+  const gutter = outer.length ? (compact ? 12 : 60) + outer.length * pitch : 0;
+  const left = compact ? 10 : 42, right = sheetWidth - left - gutter;
   const field = right - left;
-  const width = Math.min(318, (field / Math.max(...ranks.map(row => row.length))) - 14);
+  const maxColumns = Math.max(...ranks.map(row => row.length));
+  const width = n => Math.min(compact ? (n === 1 ? 222 : 156) : 318, field / (compact ? n : maxColumns) - (compact ? 8 : 14));
+  const fanBySource = new Map(), fans = [];
+  for (const e of local) {
+    if (!captionOf(e)) continue;
+    const k = JSON.stringify([e.from, e.kind, captionOf(e)]);
+    if (!fanBySource.has(k)) fanBySource.set(k, []);
+    fanBySource.get(k).push(e);
+  }
+  const shared = new Map();
+  for (const peers of fanBySource.values()) if (peers.length > 1) peers.forEach(e => shared.set(e, peers));
   const placed = new Map(), bands = [], gaps = [];
-  let y = 46 + (outer.length ? 16 : 0);
+  let y = (compact ? 30 : 46) + (outer.length ? (compact ? 8 : 16) : 0);
   const byId = new Map(nodes.map(node => [node.id, node]));
   for (const [i, ids] of ranks.entries()) {
-    const h = Math.max(88, ...ids.map(id => {
-      const node = byId.get(id), available = Math.max(22, width - 34);
+    const w = width(ids.length);
+    const h = Math.max(compact ? 55 : 88, ...ids.map(id => {
+      const node = byId.get(id), available = Math.max(22, w - (compact ? 15 : 34));
       if (!node.label) return 88;
-      const title = estimateLines(node.label, available, 22) * 25;
-      const note = noteFits(node, width) ? 5 + estimateLines(node.description, available, 16) * 20 : 0;
-      return 26 + title + note;
+      const title = estimateLines(node.label, available, compact ? 16 : 22) * (compact ? 20 : 27);
+      const note = noteFits(node, w) ? 4 + estimateLines(node.description, available, compact ? 13 : 16) * (compact ? 19 : 23) : 0;
+      return (compact ? 16 : 26) + title + note;
     }));
-    bands.push({ y, h });
+    bands.push({ y, h, rank: ranked.rankOf.get(ids[0]) });
     ids.forEach((id, j) => {
       const center = round(left + field * (j + .5) / ids.length);
-      placed.set(id, { x: center - width / 2, y, w: width, h, center });
+      placed.set(id, { x: center - w / 2, y, w, h, center });
     });
     const routes = local.filter(e => rankOf.get(e.from) === i);
     // Separate horizontal channels; stagger label anchors in the channel instead of stacking on arrow tips.
-    const space = Math.max(74, 24 + routes.length * 34);
+    const groups = new Set(routes.map(e => shared.get(e)?.[0] ?? e));
+    const space = Math.max(compact ? 60 : 78, (compact ? 30 : 28) + groups.size * (compact ? 29 : 36) + (routes.some(e => shared.has(e)) ? 18 : 0));
     gaps.push({ top: y + h, space, routes });
     y += h + space;
   }
@@ -107,17 +130,29 @@ export function layoutGraph(nodes, edges, fixedRanks, spine) {
   const port = (e, at, side, scope) => {
     const p = placed.get(e[at]);
     const other = at === 'from' ? 'to' : 'from';
-    const peers = scope.filter(r => r[at] === e[at]).sort((a, b) => placed.get(a[other]).center - placed.get(b[other]).center);
-    const offset = peers.length > 1 ? ((peers.indexOf(e) + 1) / (peers.length + 1) - .5) * (p.w - 24) : 0;
+    const group = r => at === 'from' ? shared.get(r)?.[0] ?? r : r;
+    const peers = [...new Set(scope.filter(r => r[at] === e[at]).map(group))].sort((a, b) => placed.get(a[other]).center - placed.get(b[other]).center);
+    const offset = peers.length > 1 ? ((peers.indexOf(group(e)) + 1) / (peers.length + 1) - .5) * (p.w - 24) : 0;
     return [round(p.center + offset), p.y + (side === 'bottom' ? p.h : 0)];
   };
   const connections = [];
-  for (const gap of gaps) for (const [i, e] of gap.routes.entries()) {
-    const [x, sy] = port(e, 'from', 'bottom', gap.routes);
-    const [u, ey] = port(e, 'to', 'top', gap.routes);
-    const turn = gap.top + 28 + i * 34;
-    const labelMid = Math.abs(x - u) > 130 ? (x + u) / 2 : u + (u > field * .69 ? -145 : 145);
-    connections.push({ edge: e, points: [[x, sy], [x, turn], [u, turn], [u, ey]], label: [labelMid, turn - 34], feedback: false });
+  for (const gap of gaps) {
+    const groups = [...new Set(gap.routes.map(e => shared.get(e)?.[0] ?? e))];
+    for (const [i, e] of groups.entries()) {
+      const [x, sy] = port(e, 'from', 'bottom', gap.routes);
+      const siblings = shared.get(e);
+      const turn = gap.top + (siblings ? (compact ? 42 : 40) : (compact ? 27 : 30)) + i * (compact ? 29 : 36);
+      if (siblings) {
+        const targets = siblings.map(r => port(r, 'to', 'top', gap.routes));
+        const columns = [x, ...targets.map(p => p[0])];
+        const fan = { edge: e, peers: siblings, points: [[x, sy], [x, turn]], bus: [[Math.min(...columns), turn], [Math.max(...columns), turn]] };
+        fans.push(fan);
+        siblings.forEach((edge, j) => connections.push({ edge, fan, points: [[targets[j][0], turn], targets[j]], feedback: false }));
+      } else {
+        const [u, ey] = port(e, 'to', 'top', gap.routes);
+        connections.push({ edge: e, points: [[x, sy], [x, turn], [u, turn], [u, ey]], feedback: false });
+      }
+    }
   }
   const above = new Map();
   for (const [i, e] of outer.entries()) {
@@ -127,16 +162,15 @@ export function layoutGraph(nodes, edges, fixedRanks, spine) {
     const x = round(Math.min(a.x + a.w - 10, sx + a.w * .32));
     const u = round(Math.min(b.x + b.w - 10, tx + b.w * .32));
     const sourceRank = rankOf.get(e.from), targetRank = rankOf.get(e.to);
-    const row = gaps[sourceRank], leg = row.top + row.space - 18 - 7 * (i % 5);
+    const row = gaps[sourceRank], leg = row.top + row.space - 11 - (compact ? 3 : 6) * (i % 5);
     const n = above.get(targetRank) ?? 0;
     above.set(targetRank, n + 1);
-    const approach = ty - 13 - 6 * (n % 5);
-    const rail = right + 24 + 8 * i;
-    connections.push({ edge: e, points: [[x, sy], [x, leg], [rail, leg], [rail, approach], [u, approach], [u, ty]],
-      label: [(right + x) / 2, leg + 4], feedback: feedback.has(e) });
+    const approach = ty - 11 - (compact ? 3 : 6) * (n % 5);
+    const rail = right + (compact ? 6 : 24) + pitch * i;
+    connections.push({ edge: e, points: [[x, sy], [x, leg], [rail, leg], [rail, approach], [u, approach], [u, ty]], feedback: feedback.has(e) });
   }
   const height = Math.max(y - gaps.at(-1).space + 42, ...connections.map(c => Math.max(...c.points.map(p => p[1])) + 42));
-  return { ranks, placed, bands, connections, height, crossings };
+  return { ranks, placed, bands, connections, fans, height, crossings, sheetWidth };
 }
 
 function edgeCaption(text) {
@@ -145,64 +179,82 @@ function edgeCaption(text) {
 }
 const transfer = (e, names) => `<span class="dg-destination">${e.kind === 'flow' ? '→' : '—'} <bdi>${escape(names.get(e.to))}</bdi></span><span class="dg-meaning"><bdi>${escape(e.label ? `${e.label} · ${e.text}` : e.text)}</bdi></span>`;
 
-export function layeredDiagram({ nodes, edges, stages, spine, label = 'Stage', directed = true, extra = '' }) {
+export function layeredDiagram({ nodes, edges, stages, spine, label = 'Stage', directed = true }) {
   const grouped = new Map();
   for (const edge of edges) {
     const id = key(edge.from, edge.to);
     if (!grouped.has(id)) grouped.set(id, { ...edge, notes: [] });
     grouped.get(id).notes.push(edge.label ?? edge.text);
   }
-  const { ranks, placed, bands, connections, height } = layoutGraph(nodes, [...grouped.values()], stages, spine);
   const byId = new Map(nodes.map(n => [n.id, n]));
   const names = new Map(nodes.map(n => [n.id, n.label]));
-  const groups = ranks.map((ids, i) => {
-    const { y, h } = bands[i];
-    return `<rect class="dg-band" x="14" y="${y - 36}" width="932" height="${h + 51}" rx="8"/><text class="dg-meta" x="30" y="${y - 13}">${escape(label)} ${ordinal(i)}</text>`;
-  }).join('');
-  const links = connections.map(({ points, edge, feedback }) => {
-    const [x, y] = points.at(-1);
-    return `<path class="dg-wire${feedback || edge.kind !== 'flow' ? ' dg-dashed' : ''}" d="${points.map((p, i) => `${i ? 'L' : 'M'} ${p.join(' ')}`).join(' ')}"/>${directed && edge.kind === 'flow' ? `<path class="dg-tip" d="M ${x} ${y} l -5 -10 h 10 Z"/>` : ''}`;
-  }).join('');
-  const blocks = ranks.flat().map(id => {
-    const { x, y, w, h } = placed.get(id), { label, description } = byId.get(id);
-    return `<g data-dg-node="${escape(id)}"><rect class="dg-block" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><path class="dg-accent" d="M ${x + 1} ${y + 9} v ${h - 18}"/><foreignObject x="${x + 12}" y="${y + 7}" width="${Math.max(0, w - 24)}" height="${h - 14}"><div class="dg-copy"><bdi>${escape(label)}</bdi>${noteFits({ description }, w) ? `<span><bdi>${escape(description)}</bdi></span>` : ''}</div></foreignObject></g>`;
-  }).join('');
-  // Place a backed name beside the route only if it avoids every other route segment and label.
-  const occupied = [], annotated = new Set();
-  const words = connections.map(c => {
-    const caption = edgeCaption(c.edge.notes.join(' · '));
-    if (!caption) return '';
-    const w = Math.min(286, Math.max(115, caption.length * 9 + 16));
-    const h = caption.length > 58 ? 72 : caption.length > 29 ? 52 : 28;
-    const [mx] = c.label, [x, turn] = c.points[1], [u] = c.points.at(-1);
-    const candidates = [[mx, turn - h - 5], [mx, turn + 5], ...[x, u].flatMap(port => [port - w / 2 - 9, port + w / 2 + 9].flatMap(m => [[m, turn - h / 2], [m, turn + 5], [m, turn - h - 5]]))];
+  const sheet = compact => {
+    const { ranks, placed, bands, connections, fans, height, sheetWidth } = layoutGraph(nodes, [...grouped.values()], stages, spine, compact);
+    const inset = compact ? 1 : 14, top = compact ? 22 : 36, pad = compact ? 7 : 12;
+    const groups = bands.map(({ y, h, rank }, i) => `<rect class="dg-band" x="${inset}" y="${y - top}" width="${sheetWidth - 2 * inset}" height="${h + top + 10}" rx="6"/>${rank === bands[i - 1]?.rank ? '' : `<text class="dg-meta" x="${inset + 8}" y="${y - (compact ? 7 : 13)}">${compact ? ordinal(rank) : `${escape(label)} ${ordinal(rank)}`}</text>`}`).join('');
+    const segments = [...fans.flatMap(f => [f.points, f.bus]), ...connections.map(c => c.points)];
+    const wire = (points, dashed, cls = '') => `<path class="dg-wire${dashed ? ' dg-dashed' : ''}${cls}" d="${points.map((p, i) => `${i ? 'L' : 'M'} ${p.join(' ')}`).join(' ')}"/>`;
+    const undirected = e => e.kind !== 'flow';
+    const trunk = fans.map(({ edge, points, bus }) => wire(points, undirected(edge), ' dg-trunk') + wire(bus, undirected(edge)) + `<circle class="dg-tip" cx="${points[1][0]}" cy="${points[1][1]}" r="3"/>`).join('');
+    const links = connections.map(({ points, edge, feedback }) => {
+      const [x, y] = points.at(-1), tip = compact ? 7 : 10;
+      return wire(points, feedback || undirected(edge)) + (directed && !undirected(edge) ? `<path class="dg-tip" d="M ${x} ${y} l -4 -${tip} h 8 Z"/>` : '');
+    }).join('');
+    const blocks = ranks.flat().map(id => {
+      const { x, y, w, h } = placed.get(id), node = byId.get(id);
+      return `<g data-dg-node="${escape(id)}"><rect class="dg-block" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/><path class="dg-accent" d="M ${x + 1} ${y + 8} v ${h - 16}"/><foreignObject x="${x + pad}" y="${y + 5}" width="${Math.max(0, w - 2 * pad)}" height="${h - 10}"><div class="dg-copy"><bdi>${escape(node.label)}</bdi>${noteFits(node, w) ? `<span><bdi>${escape(node.description)}</bdi></span>` : ''}</div></foreignObject></g>`;
+    }).join('');
+    // A label candidate is aligned to a particular segment, not to an edge's bounding box.
+    // If other routes are too close, report the full relationship next to the sheet instead.
+    const obstacles = [...placed.values(), ...bands.map(({ y }) => ({ x: inset + 6, y: y - top + 2, w: compact ? 20 : 112, h: compact ? 17 : 24 }))];
     const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
-    const spot = candidates.map(([cx, y]) => ({ x: round(cx - w / 2), y, w, h })).find(b => b.x >= 16 && b.x + w <= WIDTH - 16 && b.y >= 14 && b.y + h <= height - 6 &&
-      ![...occupied, ...placed.values(), ...bands.map(({ y }) => ({ x: 23, y: y - 33, w: 117, h: 26 }))].some(a => overlaps(a, b)) &&
-      !connections.some(r => r.points.slice(1).some(([x, y], i) => {
-        const [u, v] = r.points[i];
-        return overlaps(b, { x: Math.min(x, u) - 3, y: Math.min(y, v) - 3, w: Math.abs(x - u) + 6, h: Math.abs(y - v) + 6 });
-      })));
-    if (!spot) return '';
-    occupied.push(spot);
-    annotated.add(key(c.edge.from, c.edge.to));
-    return `<foreignObject x="${spot.x}" y="${spot.y}" width="${w}" height="${h}"><div class="dg-edge-label"><bdi>${escape(caption)}</bdi></div></foreignObject>`;
-  }).join('');
-  const remaining = edges.filter(e => !annotated.has(key(e.from, e.to)));
-  const edgeNotes = remaining.length ? `<ul class="dg-edge-notes" aria-label="Additional connections">${remaining.map(e => `<li><bdi>${escape(names.get(e.from))}</bdi> ${transfer(e, names)}</li>`).join('')}</ul>` : '';
-  const showSheet = Math.max(...ranks.map(row => row.length)) <= 5;
-  return `<div class="dg-shell${showSheet ? ' dg-has-sheet' : ''}"><svg class="dg-sheet" viewBox="0 0 ${WIDTH} ${height}" width="${WIDTH}" height="${height}" aria-hidden="true" focusable="false">${groups}${links}${blocks}${words}</svg>${edgeNotes}
-    <div class="dg-readable">${extra}${ranks.map((ids, i) => `<section class="dg-rank" aria-label="${escape(label)} ${i + 1}"><p class="dg-rank-title">${escape(label)} ${ordinal(i)}</p><div class="dg-grid">${ids.map(id => {
-      const n = byId.get(id), outgoing = edges.filter(e => e.from === id);
-      return `<article class="dg-card" data-dg-node="${escape(id)}"><h3><bdi>${escape(n.label)}</bdi></h3><p><bdi>${escape(n.description)}</bdi></p>${outgoing.length ? `<ul aria-label="Connections from ${escape(n.label)}">${outgoing.map(e => `<li>${transfer(e, names)}</li>`).join('')}</ul>` : ''}</article>`;
-    }).join('')}</div></section>`).join('')}</div></div>`;
+    const occupied = [], annotated = new Set();
+    const words = [...fans, ...connections.filter(c => !c.fan)].map(c => {
+      const caption = edgeCaption(captionOf(c.edge));
+      if (!caption) return '';
+      const size = compact ? 13 : 15, w = Math.min(compact ? 120 : 286, Math.max(42, [...caption].length * size * .63 + 13));
+      const h = 8 + estimateLines(caption, w - 12, size) * (compact ? 16 : 19);
+      const intervals = c.points.slice(1).map((p, i) => [c.points[i], p]);
+      const adjacent = intervals.flatMap(([[x, y], [u, v]]) => {
+        if (x === u && Math.abs(v - y) >= 15) {
+          return [.5, .32, .68].flatMap(t => [[x + 5, y + (v - y) * t - h / 2], [x - w - 5, y + (v - y) * t - h / 2]]);
+        }
+        if (y !== v || Math.abs(u - x) < 20) return [];
+        return [.5, .35, .65].flatMap(t => [[x + (u - x) * t - w / 2, y - h - 5], [x + (u - x) * t - w / 2, y + 5]]);
+      });
+      // A backed name may interrupt the middle of a long straight segment.
+      // It must not cover a junction, a bend, an arrowhead or another route.
+      const inline = intervals.flatMap(([[x, y], [u, v]], i) => {
+        if (x === u && Math.abs(v - y) >= h + 25) return [[x - w / 2, (y + v - h) / 2, i]];
+        if (y === v && Math.abs(u - x) >= w + 22) return [[(x + u - w) / 2, y - h / 2, i]];
+        return [];
+      });
+      const spot = [...adjacent, ...inline].map(([x, y, segment]) => ({ x: round(x), y: round(y), w, h, segment })).find(b => b.x >= inset + 2 && b.x + w <= sheetWidth - inset - 2 && b.y >= 8 && b.y + h <= height - 5 &&
+        ![...occupied, ...obstacles].some(a => overlaps(a, b)) && !segments.some(p => p.slice(1).some(([x, y], i) => {
+          if (p === c.points && i === b.segment) return false;
+          const [u, v] = p[i];
+          return overlaps(b, { x: Math.min(x, u) - 4, y: Math.min(y, v) - 4, w: Math.abs(x - u) + 8, h: Math.abs(y - v) + 8 });
+        })));
+      if (!spot) return '';
+      occupied.push(spot);
+      for (const e of c.peers ?? [c.edge]) annotated.add(key(e.from, e.to));
+      return `<foreignObject x="${spot.x}" y="${spot.y}" width="${round(w)}" height="${h}"><div class="dg-edge-label"><bdi>${escape(caption)}</bdi></div></foreignObject>`;
+    }).join('');
+    const remaining = edges.filter(e => !annotated.has(key(e.from, e.to)));
+    return `<div class="dg-variant dg-${compact ? 'compact' : 'wide'}">${compact ? `<p class="dg-sheet-key">${escape(label)} order</p>` : ''}<svg class="dg-sheet" viewBox="0 0 ${sheetWidth} ${height}" width="${sheetWidth}" height="${height}" aria-hidden="true" focusable="false">${groups}${trunk}${links}${blocks}${words}</svg>${remaining.length ? `<ul class="dg-edge-notes" aria-label="Additional connections">${remaining.map(e => `<li><bdi>${escape(names.get(e.from))}</bdi> ${transfer(e, names)}</li>`).join('')}</ul>` : ''}</div>`;
+  };
+  const maxColumns = Math.max(...rankGraph(nodes, [...grouped.values()], stages, spine).ranks.map(r => r.length));
+  return `<div class="dg-shell${maxColumns <= 5 ? ' dg-has-wide' : ''}">${sheet(true)}${maxColumns <= 5 ? sheet(false) : ''}</div>`;
 }
 
 export function layeredStyles(id) {
   const s = `[data-va-kind="${id}"]`;
   return `
 ${s} .dg-shell { container-type: inline-size; max-inline-size: 960px; margin-inline: auto; }
-${s} .dg-sheet { display: none; inline-size: 100%; block-size: auto; direction: ltr; }
+${s} .dg-sheet { display: block; inline-size: 100%; block-size: auto; direction: ltr; }
+${s} .dg-compact { max-inline-size: 490px; margin-inline: auto; }
+${s} .dg-wide { display: none; }
+${s} .dg-sheet-key { margin: 0 0 2px; font: ${labelFace()}; color: var(--va-hue-ink); }
 ${s} .dg-band { fill: var(--va-paper-2); stroke: var(--va-grid); }
 ${s} .dg-meta { fill: var(--va-muted); font: 15px 'JetBrains Mono', monospace; }
 ${s} .dg-wire { fill: none; stroke: var(--va-hue-ink); stroke-width: 2; stroke-linejoin: round; }
@@ -211,32 +263,27 @@ ${s} .dg-tip { fill: var(--va-hue-ink); }
 ${s} .dg-block { fill: var(--va-paper); stroke: var(--va-hue-mark); stroke-width: 1.5; }
 ${s} .dg-accent { stroke: var(--va-hue-mark); stroke-width: 4; }
 ${s} .dg-current .dg-block { fill: var(--va-hue-tint); stroke-width: 4; stroke-dasharray: 9 5; }
-${s} .dg-current.dg-card { background: var(--va-hue-tint); border-inline-start-width: 6px; }
-${s} .dg-copy { block-size: 100%; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-inline: 5px; gap: 5px; font: 500 22px/1.12 'Source Serif 4', Georgia, serif; }
-${s} .dg-copy span { color: var(--va-ink-3); font: 16px/1.25 'Inter Tight', system-ui, sans-serif; }
-${s} .dg-edge-label { display: grid; align-content: center; block-size: 100%; padding: 2px 6px; border: 1px solid var(--va-grid); border-radius: 4px; background: var(--va-paper); font: 16px/1.15 'Inter Tight', system-ui, sans-serif; }
-${s} .dg-readable { display: grid; gap: 12px; }
-${s} .dg-edge-notes { display: none; margin: 0; padding: 0; list-style: none; }
-${s} .dg-edge-notes li { padding: 6px 10px; border-block-start: 1px solid var(--va-grid); font: 13px/1.5 'Inter Tight', system-ui, sans-serif; }
-${s} .dg-edge-notes :is(.dg-destination, .dg-meaning) { display: inline; }
+${s} .dg-copy { block-size: 100%; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-inline: 3px; gap: 4px; font: ${titleFace(22)}; }
+${s} .dg-copy span { color: var(--va-ink-3); font: ${readingFace(16)}; }
+${s} .dg-edge-label { display: grid; align-content: center; block-size: 100%; padding: 2px 5px; border: 1px solid var(--va-grid); border-radius: 4px; background: var(--va-paper); font: ${interfaceFace(15)}; }
+${s} .dg-compact .dg-copy { padding-inline: 0; font: ${titleFace(16)}; }
+${s} .dg-compact .dg-copy span { font: ${readingFace(13)}; }
+${s} .dg-compact .dg-edge-label { font: ${interfaceFace(13)}; }
+${s} .dg-compact .dg-meta { font: ${labelFace(12)}; }
+${s} .dg-compact .dg-wire { stroke-width: 1.35; }
+${s} .dg-compact .dg-dashed { stroke-dasharray: 5 4; }
+${s} .dg-compact .dg-accent { stroke-width: 2.5; }
+${s} .dg-edge-notes { margin: 0; padding: 0; list-style: none; }
+${s} .dg-edge-notes li { padding: 6px 10px; border-block-start: 1px solid var(--va-grid); font: ${readingFace(14)}; }
 ${s} .dg-edge-notes .dg-meaning::before { content: ' · '; }
-${s} .dg-rank { background: var(--va-paper-2); padding: 10px; border: 1px solid var(--va-grid); border-radius: 8px; }
-${s} .dg-rank-title { margin: 0 0 8px; color: var(--va-hue-ink); font: 500 12px/1.4 'JetBrains Mono', monospace; }
-${s} .dg-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr)); }
-${s} .dg-card { min-inline-size: 0; padding: 10px; background: var(--va-paper); border: 1px solid var(--va-grid); border-inline-start: 3px solid var(--va-hue-mark); border-radius: 4px; }
-${s} .dg-card h3 { margin: 0; font: 500 18px/1.25 'Source Serif 4', Georgia, serif; }
-${s} .dg-card p { margin: 5px 0; font: 14px/1.4 'Inter Tight', system-ui, sans-serif; color: var(--va-ink-3); }
-${s} .dg-card ul { margin: 7px 0 0; padding: 0; list-style: none; }
-${s} .dg-card li { border-block-start: 1px solid var(--va-grid); padding-block: 6px; font: 13px/1.4 'Inter Tight', system-ui, sans-serif; }
-${s} .dg-destination { display: block; color: var(--va-hue-ink); font-weight: 600; }
+${s} .dg-destination { color: var(--va-hue-ink); font-weight: 600; }
 @container (min-width: 620px) {
-  ${s} .dg-has-sheet .dg-sheet { display: block; }
-  ${s} .dg-has-sheet .dg-readable { display: none; }
-  ${s} .dg-has-sheet .dg-edge-notes { display: block; }
+  ${s} .dg-has-wide .dg-wide { display: block; }
+  ${s} .dg-has-wide .dg-compact { display: none; }
 }
 @media (forced-colors: active) {
   ${s} :is(.dg-wire, .dg-block, .dg-accent) { stroke: currentColor; }
   ${s} :is(.dg-tip, .dg-meta) { fill: currentColor; }
-  ${s} :is(.dg-card, .dg-edge-label) { border-color: currentColor; }
+  ${s} .dg-edge-label { border-color: currentColor; }
 }`;
 }

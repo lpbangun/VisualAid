@@ -38,6 +38,24 @@ test('branch, merge, and return paths have orthogonal legs and meet node boundar
   }
 });
 
+test('wide and compact graphs keep every target and share one labelled trunk', () => {
+  const splits = ['b', 'c', 'd'].map(to => ({ ...edge('a', to), label: 'One shared payload' }));
+  const edges = [...splits, edge('b', 'e'), edge('d', 'e'), edge('e', 'a')];
+  for (const compact of [false, true]) {
+    const graph = layoutGraph(nodes, edges, [['a'], ['b', 'c', 'd'], ['e']], undefined, compact);
+    assert.equal(graph.fans.length, 1);
+    const [fan] = graph.fans;
+    assert.deepEqual(fan.peers, splits);
+    assert.equal(fan.points[0][1], graph.placed.get('a').y + graph.placed.get('a').h);
+    assert.equal(graph.connections.length, edges.length);
+    for (const { edge: branch, points } of graph.connections.filter(c => c.fan)) {
+      assert.equal(points[0][1], fan.bus[0][1]);
+      assert.equal(points.at(-1)[1], graph.placed.get(branch.to).y);
+    }
+    assert.equal(graph.sheetWidth, compact ? 336 : 960);
+  }
+});
+
 test('direct route labels are bound claims, not free writer text', () => {
   const pipeline = registeredKinds.find(k => k.id === 'pipeline');
   const example = structuredClone(pipeline.examples[0]);

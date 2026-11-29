@@ -1,6 +1,7 @@
 import { identifier, items, list, object, paragraph, requireAt } from '../../contracts.mjs';
 import { describe, distinctNames, lesson } from '../../lib/process/evidence.mjs';
-import { arrow, bdi, dash, dot, fits, flag, path, svg, text, title, visualStyles } from '../../lib/process/visual.mjs';
+import { arrow, bdi, dot, path, svg, visualStyles } from '../../lib/process/visual.mjs';
+import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
 
 export const id = 'routing';
 export const schema = object({ input: identifier, options: list(object({ relation: identifier,
@@ -24,27 +25,32 @@ export function fallback({ input }, { choices }) {
   const first = choices.find(c => c.selected);
   return { sequence: [input, first.id], links: [first.relation] };
 }
-export function render({ source, choices }, { hue }) {
-  const h = 30 * choices.length, mid = h / 2;
-  return `<div class="p-routing"><div class="p-input p-key-item" data-route-preview="0" tabindex="0"><span>Input</span><strong>${bdi(source.label)}</strong></div>` +
-    svg(120, h, dot(7, mid, 4, 'p-tip') + choices.map((c, i) => {
-      const y = 15 + 30 * i, d = `M 7 ${mid} C 52 ${mid} 66 ${y} 109 ${y}`;
-      return `<g>${title(c.note)}<g ${c.selected ? dash(hue) : 'stroke-dasharray="2 6"'}>${path(d, c.selected ? 'p-line' : 'p-quiet')}</g>${c.selected ? arrow(110, y, 1, 0) + flag(116, y, hue, 10) : dot(113, y, 3, 'p-paper')}</g>`;
-    }).join(''), true) + `<div class="p-options">${choices.map((c, i) => `<div class="p-key-item" data-route-preview="${i + 1}" tabindex="0"><span class="p-status" aria-hidden="true">${c.selected ? '✓' : '○'}</span><span><span class="p-sr">${c.selected ? 'Selected' : 'Not selected'}: </span>${bdi(c.label)}</span></div>`).join('')}</div>` +
-    `<div class="p-route-notes">${[source, ...choices].map((c, i) => `<div class="p-detail" data-route-note="${i}"><strong>${bdi(c.label)}: </strong>${bdi(i === 0 ? c.description : `${c.selected ? 'Selected' : 'Not selected'}. ${c.description} ${c.note}`)}</div>`).join('')}</div></div>`;
+export function render({ source, choices }) {
+  return `<div class="p-routing"><div class="p-input"><span>Input · ${choices.filter(c => c.selected).length} of ${choices.length} selected</span><h3>${bdi(source.label)}</h3><p>${bdi(source.description)}</p></div><ol>${choices.map((c, i) => {
+    const status = c.selected ? 'Selected' : 'Not selected';
+    const branch = `<g${c.selected ? '' : ' stroke-dasharray="3 4"'}>${path('M 3 18 H 48', c.selected ? 'p-line' : 'p-quiet')}</g>` + (c.selected ? dot(3, 18, 2.5, 'p-tip') + arrow(48, 18, 1, 0) : dot(46, 18, 2.5, 'p-paper'));
+    return `<li><div class="p-branch" aria-hidden="true">${svg(48, 36, branch)}</div><div data-route-preview="${i + 1}" class="p-choice${c.selected ? ' p-selected' : ''}" tabindex="0"><div class="p-choice-title"><h3>${bdi(c.label)}</h3><span class="p-status">${status}</span></div><p>${bdi(c.description)}</p><p class="p-route-explanation" data-route-note="${i + 1}">${bdi(c.note)}</p></div></li>`;
+  }).join('')}</ol></div>`;
 }
 export const styles = visualStyles(id, `
-& .p-routing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(3.2rem, 26%) minmax(0, 1.8fr); align-items: center; max-inline-size: 35rem; margin-inline: auto; }
-& .p-routing .p-figure { inline-size: 100%; block-size: 100%; min-block-size: 0; }
-& .p-routing :is(.p-line, .p-quiet, .p-paper) { vector-effect: non-scaling-stroke; }
-& .p-input { display: flex; flex-direction: column; align-items: flex-end; text-align: end; padding-inline-end: .28rem; }
-& .p-input > span:first-child { font-weight: 700; color: var(--va-hue-ink); font-size: .75rem; }
-& .p-options { display: grid; grid-auto-rows: minmax(2.4rem, 1fr); }
-& .p-options .p-key-item { align-content: center; line-height: 1.2; }
-& .p-status { font-weight: 700; color: var(--va-hue-ink); }
-& .p-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
-& .p-route-notes { grid-column: 1 / -1; font-size: .875rem; }
-${Array.from({ length: 11 }, (_, i) => `& .p-routing:has([data-route-preview="${i}"]:is(:hover, :focus), [data-route-note="${i}"]:hover) [data-route-note="${i}"] { display: block; }`).join('\n')}
+& .p-routing { max-inline-size: 960px; margin-inline: auto; }
+& .p-input, & .p-choice { padding: 9px 12px; border: 1px solid var(--va-rule); border-radius: 5px; background: var(--va-paper-2); }
+& .p-input { border-inline-start: 4px solid var(--va-hue-mark); }
+& .p-status, & .p-input > span { font: ${labelFace()}; color: var(--va-hue-ink); }
+& .p-routing h3 { margin: 2px 0; font: ${titleFace()}; }
+& .p-routing p { margin: 2px 0; font: ${readingFace()}; }
+& .p-routing ol { list-style: none; margin: 0; padding: 0; }
+& .p-routing li { display: grid; grid-template-columns: 44px minmax(0, 1fr); padding-block-start: 8px; }
+& .p-branch { position: relative; display: grid; align-items: center; }
+& .p-branch::before { content: ''; position: absolute; inset-block: -8px 0; inset-inline-start: 2.75px; border-inline-start: 1px solid var(--va-hue-ink); }
+& li:last-child .p-branch::before { inset-block-end: 50%; }
+& .p-branch svg { position: relative; }
+& .p-choice:is(:hover, :focus-visible) { border-color: var(--va-ink); }
+& .p-choice:is(:hover, :focus-visible) .p-route-explanation { text-decoration: underline; text-underline-offset: .16em; }
+& .p-choice-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
+& .p-selected { background: var(--va-hue-tint); border-inline-start: 4px solid var(--va-hue-mark); }
+& .p-routing .p-route-explanation { color: var(--va-ink-3); font-size: 14px; }
+@media (forced-colors: active) { & .p-branch::before, & .p-selected { border-color: currentColor; } }
 `);
 
 function example(level, caption, prompt, input, choices) {

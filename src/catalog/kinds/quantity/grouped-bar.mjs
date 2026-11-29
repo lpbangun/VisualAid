@@ -1,11 +1,13 @@
 import { identifier, list, object } from '../../contracts.mjs';
 import { dataExample } from '../../reference/examples.mjs';
-import { bindQuantity, plot } from '../../reference/quantity.mjs';
+import { align, bindSeries, result } from '../../lib/quantity/data.mjs';
+import { bars, barStyles } from '../../lib/quantity/bars.mjs';
 
 export const id = 'grouped-bar';
 export const schema = object({ datasets: list(identifier, 2, 4) });
-export const compile = ({ datasets }, ctx) => bindQuantity(datasets, ctx, true);
-export const render = plot;
+export const compile = ({ datasets }, ctx) => result(align(bindSeries(datasets, ctx), { kind: 'category' }));
+export const render = (spec, ctx) => bars(spec, ctx, 'group');
+export const styles = barStyles(id);
 export const fallback = ({ datasets }) => ({ datasets });
 
 export const examples = [

@@ -1,16 +1,21 @@
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 
 const modulePath = process.env.PLAYWRIGHT_MODULE || `${homedir()}/projects/Absolute Learning/node_modules/playwright/index.mjs`;
 const { chromium } = await import(pathToFileURL(modulePath));
-const out = new URL('./screenshots/round3-quantity/', import.meta.url);
+const out = new URL('./screenshots/fix-pass-1/', import.meta.url);
 mkdirSync(out, { recursive: true });
-const browser = await chromium.launch();
+// Crop the built gallery before loading it, not after mounting its dozens of
+// WebGL/media specimens. The Quantity DOM, runtime and CSS stay unchanged.
+const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
+const otherFamilies = html.indexOf('<section class="family" id="process"');
+const gallery = html.slice(0, otherFamilies) + html.slice(html.indexOf('</main>', otherFamilies));
+const browser = await chromium.launch({ args: ['--disable-gpu'] });
 try {
   for (const width of [1200, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 1400 }, deviceScaleFactor: 2, offline: true });
-    await page.goto(new URL('./index.html', import.meta.url).href);
+    await page.setContent(gallery);
     await page.locator('#atlas[data-ready]').waitFor();
     await page.evaluate(async () => {
       for (const font of ['14px "Inter Tight"','600 19px "Source Serif 4"']) {
@@ -27,17 +32,15 @@ try {
       await frame.scrollIntoViewIfNeeded();
       await frame.screenshot({ path: file('') });
       {
-        const chart = frame.locator('svg[data-va-plot]:visible');
-        if (!(await chart.count())) continue;
-        const points = await chart.evaluate(svg => [...svg.querySelectorAll('[data-va-datum]')].map(el => {
-          const r = el.getBoundingClientRect();
-          return [r.x + r.width / 2, r.y + r.height / 2];
-        }));
-        for (const i of [0, Math.floor(points.length * .68)]) {
-          await page.mouse.move(...points[i]);
-          if (!(await chart.locator('[data-va-focused]').count())) throw new Error(`Missed ${kind}/${level}/${width}/${i}`);
-          await frame.screenshot({ path: file(i === 0 ? '-inspect-a' : '-inspect-b') });
-        }
+        const targets = frame.locator('svg[data-va-plot]:visible [data-va-datum], .q-sheet [data-va-part-datum]');
+        const count = await targets.count();
+        if (!count) continue;
+        const target = targets.nth(Math.floor(count * .55));
+        await target.scrollIntoViewIfNeeded();
+        const b = await target.boundingBox();
+        await page.mouse.move(b.x+b.width/2,b.y+b.height/2);
+        if (!(await frame.locator('[data-va-focused]').count())) throw new Error(`Missed ${kind}/${level}/${width}`);
+        await frame.screenshot({ path: file('-inspect') });
         if (kind==='heatmap' && level==='advanced') {
           await page.mouse.move(0,0);
           await frame.locator('.q-heat-inspect summary').click();

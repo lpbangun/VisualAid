@@ -26,9 +26,9 @@ test('offline space atlas at wide, notebook and mobile widths, with keyboard and
       assert.equal(await frames.count(), 18);
       for (const [index, frame] of (await frames.all()).entries()) {
         const kind = await frame.locator('.va-visual').getAttribute('data-va-kind');
-        const svg = frame.locator('.space-svg:visible').first();
+        const svg = frame.locator('.pa-plot:visible').first();
         const view = await svg.getAttribute('viewBox');
-        assert.ok(view.startsWith(`0 0 ${{1200:960,680:560,320:288}[width]} `), `${kind} ${view}`);
+        assert.ok(view.startsWith(`0 0 ${{1200:760,680:540,320:304}[width]} `), `${kind} ${view}`);
         assert.equal(await frame.evaluate(el => el.scrollWidth <= el.clientWidth + 1), true, `${kind} ${width}`);
         const clipped = await svg.evaluate(el => [...el.querySelectorAll('text')].filter(t => {
           const b = t.getBoundingClientRect(), root = el.getBoundingClientRect();
@@ -41,35 +41,32 @@ test('offline space atlas at wide, notebook and mobile widths, with keyboard and
         await frame.getByText('Text alternative', { exact: true }).click();
       }
     }
-    const plot = page.locator('#space [data-va-kind="function-plot"] .space-narrow').first();
-    const slider = plot.getByRole('slider');
-    await slider.focus();
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Shift+Tab');
-    assert.equal(await slider.evaluate(e => e === document.activeElement), true);
-    assert.equal(await slider.evaluate(e => getComputedStyle(e).outlineWidth), '2px');
-    await slider.press('Home');
-    assert.equal(await slider.getAttribute('aria-valuetext'), 'x = −3 · y = 5');
-    await slider.press('End');
-    assert.equal(await slider.getAttribute('aria-valuetext'), 'x = 3 · y = 5');
-    const last = await plot.evaluate(panel => {
-      const dot = panel.querySelector('[data-fn-tracing] circle');
-      const hit = panel.querySelector('[data-fn-hit]');
-      const [l,t,w,h] = ['x','y','width','height'].map(name => Number(hit.getAttribute(name)));
-      return Math.hypot(+dot.getAttribute('cx') - (l+w), +dot.getAttribute('cy') - (t+h/12));
+    const host=page.locator('#space [data-va-kind="function-plot"] [data-va-inspection]').first();
+    await host.focus();
+    const bounds=await host.boundingBox();
+    await host.press('End');
+    assert.match(await host.locator('.va-inspect-tip').textContent(),/Quadratic/);
+    await host.press('Shift+ArrowRight');
+    const tracer=host.locator('.pa-plot:visible .va-inspect-ring');
+    const distance=await tracer.evaluate(dot=>{
+      const svg=dot.ownerSVGElement, path=svg.querySelector('[data-va-trace]');
+      const a=new DOMPoint(+dot.getAttribute('cx'),+dot.getAttribute('cy')).matrixTransform(svg.getScreenCTM());
+      const m=svg.getScreenCTM(), total=path.getTotalLength();
+      let best=Infinity;
+      for(let i=0;i<=total*10;i++){
+        const p=path.getPointAtLength(i/10).matrixTransform(m);
+        best=Math.min(best,Math.hypot(p.x-a.x,p.y-a.y));
+      }
+      return best;
     });
-    assert.ok(last < .25, `tracer differs by ${last} SVG units`);
-    const hit = plot.locator('[data-fn-hit]');
-    const box = await hit.boundingBox();
-    await page.mouse.move(box.x + box.width/2, box.y + box.height/2);
-    assert.equal(await slider.getAttribute('aria-valuetext'), 'x = 0 · y = −4');
-    const advanced = page.locator('#space [data-va-kind="function-plot"] .space-narrow').last();
-    const linear = advanced.getByRole('button', {name:'Linear comparison'});
-    await linear.press('Enter');
-    assert.equal(await linear.getAttribute('aria-pressed'),'true');
-    assert.match(await advanced.locator('output').textContent(), /^x = [\d.]{1,5} · y = [\d.]{1,5}$/);
+    assert.ok(distance<.25,`tracer differs by ${distance} CSS px`);
+    await host.press('Enter');
+    assert.ok(await host.getAttribute('data-va-pinned')!==null);
+    await host.press('Escape');
+    assert.equal(await host.locator('.va-inspect-ring').count(),0);
+    assert.deepEqual(await host.boundingBox(),bounds);
     await page.emulateMedia({ forcedColors: 'active' });
-    const ring = page.locator('#space [data-va-kind="vector-field"] .space-narrow circle').first();
+    const ring = page.locator('#space [data-va-kind="vector-field"] .pa-narrow circle').first();
     assert.notEqual(await ring.evaluate(e => getComputedStyle(e).stroke), 'none');
     if (shots) await page.locator('#space [data-va-kind="embedding-plot"]').last().screenshot({ path: join(shots, 'forced-320-embedding-advanced.png') });
     assert.deepEqual(errors, []);

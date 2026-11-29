@@ -5,7 +5,9 @@ import { closeTo, domainField, inside, orderedDomain, tuple } from '../../lib/sp
 import { formula, take } from '../../lib/space/curves.mjs';
 import { bind,point as atField } from '../../expr/expression.mjs';
 import { interval } from '../../expr/interval.mjs';
-import { arrow, detailKeys, dot, figure, label, n, padded, paint, plane, short, stylesFor } from '../../lib/space/figure.mjs';
+import { n, padded } from '../../lib/space/figure.mjs';
+import { boxAt, chart, coord, d, info, keyList, lineSample, num, partsFigure, partsStyles, placeLabels, point, stroke, text, vector } from '../../lib/spatial/parts.mjs';
+export { mount } from '../../lib/spatial/parts.mjs';
 import { bindVectors, vectorAlt, vectorDataField } from '../../lib/space/vectors.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
@@ -13,7 +15,7 @@ export const id = 'vector-field';
 export const schema = object({ datasets: vectorDataField, xDomain: domainField, yDomain: domainField, u: identifier, v: identifier,
   streamlines: {type:'boolean'}, columns: { type: 'integer', minimum: 3, maximum: 11 }, rows: { type: 'integer', minimum: 3, maximum: 9 },
 }, ['datasets', 'xDomain', 'yDomain', 'u', 'v']);
-export const styles = stylesFor(id);
+export const styles = partsStyles(id);
 export const fallback = ({ datasets }) => ({ datasets });
 
 export function compile({ datasets, xDomain, yDomain, u, v, columns = 7, rows = 5, streamlines = false }, ctx) {
@@ -67,34 +69,37 @@ function streamPaths(flow,xs,ys) {
   })).filter(path=>path.length>2);
 }
 
-export function render({ grid: { xs, ys, values }, axes, explanation, vectors, flow }) {
-  const streams = streamPaths(flow,xs,ys);
-  const max = Math.max(0, ...values.flat().map(g => g?.magnitude ?? 0));
-  const hasZeros = values.flat().some(g => g?.magnitude === 0), hasHoles = values.flat().some(g => g === null);
-  const point = g => `Components ${formatValue(tuple(g.u, g.v), axes[0].unit)}; magnitude ${formatValue(g.magnitude, axes[0].unit)}.`;
-  return figure(w => {
-    const p = plane(w, padded(xs, .10), padded(ys, .12), { equal: true, fit: true, xTitle:axisName(axes[2]), yTitle:axisName(axes[3]) });
-    const maxPx = Math.min(Math.abs(p.x(xs[1]) - p.x(xs[0])), Math.abs(p.y(ys[1]) - p.y(ys[0]))) * .78;
-    const arrows = ys.flatMap((y, j) => xs.map((x, i) => {
-      const g = values[j][i], [X, Y] = p.pos(x, y);
-      if (!g) return label(X, Y + 4, '×', 'middle');
-      if (!g.direction) return dot(X, Y, 3.2, paint(), 'var(--va-paper)');
-      const [u, v] = g.direction, radius = g.magnitude / max * maxPx / 2;
-      // Centering each glyph on a sample prevents neighboring shafts from
-      // meeting; a very short nonzero shaft remains a solid dot, not a ring.
-      if (radius < 1.4) return dot(X, Y, 1.25);
-      return arrow([n(X - u * radius), n(Y + v * radius)], [n(X + u * radius), n(Y - v * radius)], paint(), 'none', 1.7, 6);
-    })).join('');
-    const scale = max ? [max/2,max].map((v,i)=>{
-      const x=i ? w*.56 : w*.14, len=maxPx*(i ? 1 : .5);
-      return arrow([x,13],[x+len,13],paint(),'none',2,5)+label(x+len+6,17,formatValue(short(v),axes[0].unit));
-    }).join('') : '';
-    const paths=streams.map(path=>`<path class="space-mark" d="M${path.map(([x,y])=>p.pos(x,y).join(' ')).join('L')}" fill="none" stroke="var(--va-rule)" stroke-width=".85"/>`).join('');
-    return { h: p.h, body: p.frame + p.clip(paths) + arrows + scale };
-  }, { before: `<p class="space-meta">Magnitude scale · ${escape(axisName(axes[0]))}${flow ? ' · arrows and streamlines' : ''}</p>`, after: detailKeys([
-    { label: `Arrow length ∝ magnitude${hasZeros ? ' · ○ zero' : ''}${hasHoles ? ' · × undefined' : ''}`, detail: explanation },
-    ...vectors.map(v => ({ label: v.label, detail: `At ${formatValue(tuple(v.x, v.y), axes[2].unit)}. ${point(v)} ${v.note}` })),
-  ]) });
+export function render({ grid: { xs, ys, values }, axes, vectors, flow }) {
+  const streams=streamPaths(flow,xs,ys);
+  const max=Math.max(0,...values.flat().map(g=>g?.magnitude??0));
+  return partsFigure(w=>{
+    const small=w<400, p=chart(w,padded(xs,.17),padded(ys,.17),{equal:true,grid:false,xTitle:axisName(axes[2]),yTitle:axisName(axes[3]),h:small?300:450});
+    const gap=Math.min(Math.abs(p.x(xs[1])-p.x(xs[0])),Math.abs(p.y(ys[1])-p.y(ys[0])));
+    const maxPx=gap*(small?.82:.72), keys=[], badges=[];
+    const draw=(x,y,g,key,v)=>{
+      const xy=p.pos(x,y), [X,Y]=xy;
+      const hue='blue';
+      if (!g) return text(X,Y+4,'×');
+      const [u,t]=g.direction??[0,0],r=g.magnitude/max*maxPx/2||0;
+      const shape=!g.magnitude?point(...xy,hue,3.8,true):vector([n(X-u*r),n(Y+t*r)],[n(X+u*r),n(Y-t*r)],hue,'none',5);
+      if(v){ keys.push({key,name:v.label,badge:v.i+1}); badges.push({key,xy,name:String(v.i+1),cls:'pa-ordinal'}); }
+      return d(shape,key,xy,v?.label??`At ${coord(x,y)}`,[[axes[2].label,num(x),axes[2].unit],[axes[3].label,num(y),axes[3].unit],['Components',coord(g.u,g.v),axes[0].unit],['Magnitude',num(g.magnitude),axes[0].unit],...info(v?.note)],{hue,geometry:'stroke'});
+    };
+    const named=vectors.map((v,i)=>({...v,i,direction:v.magnitude?[v.u/v.magnitude,v.v/v.magnitude]:null}));
+    const same=(v,x,y)=>Math.abs(v.x-x)<1e-10&&Math.abs(v.y-y)<1e-10;
+    const arrows=ys.flatMap((y,j)=>xs.map((x,i)=>{
+      if (named.some(v=>same(v,x,y))) return '';
+      if(small&&((xs.length>7&&i%2)||(ys.length>7&&j%2))) return '';
+      return draw(x,y,values[j][i],j*xs.length+i);
+    })).join('')+named.map((v,i)=>draw(v.x,v.y,v,1000+i,v)).join('');
+    const paths=(small?[]:streams.filter((_,i)=>i%3===0)).map((path,i)=>{
+      const ps=path.map(([x,y])=>p.pos(x,y));
+      return d(stroke(ps,'blue','4 6',1.2),2000+i,ps[Math.floor(ps.length*.32)],`Streamline ${i+1}`,[['Direction','Tangent to the vector field']],{geometry:'stroke'});
+    }).join('');
+    const labels=placeLabels(w,p.h,badges,{obstacles:badges.map(e=>boxAt(e.xy,8)),limits:[5,33,w-5,p.b-4]});
+    const scale=max?`<ul class="pa-key"><li>${lineSample()}<bdi>${escape(formatValue(num(max),axes[0].unit))} at maximum arrow length</bdi></li></ul>`:'';
+    return {h:p.h,body:p.frame+paths+arrows+labels.body,top:scale,keys:keyList(keys)};
+  },{title:'Direction and magnitude at sampled positions'});
 }
 
 export const examples = [

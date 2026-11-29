@@ -5,7 +5,8 @@ import { bind } from '../../expr/expression.mjs';
 import { interval } from '../../expr/interval.mjs';
 import { closeTo, domainField, inside, numeric, orderedDomain } from '../../lib/space/data.mjs';
 import { chunks, formula, take } from '../../lib/space/curves.mjs';
-import { detailKeys, figure, labelMarks, paint, plane, stylesFor, tickObstacle } from '../../lib/space/figure.mjs';
+import { chart, d, keyList, mark, ink, num, partsFigure, partsStyles, mid } from '../../lib/spatial/parts.mjs';
+export { mount } from '../../lib/spatial/parts.mjs';
 import { mathExpression } from '../../lib/space/math.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
@@ -15,7 +16,7 @@ export const schema = object({
   datasets: { ...list(identifier, 2, 4), description: 'Aligned numeric transects, each titled with its numeric y position (e.g. 0 or -1.5).' },
   levels: { ...list({ type: 'number', minimum: -1e12, maximum: 1e12 }, 1, 8), description: 'Increasing display levels (not asserted measurements).' },
 });
-export const styles = stylesFor(id);
+export const styles = partsStyles(id);
 export const fallback = ({ datasets, yAxis }) => ({ datasets, rowAxis: yAxis });
 
 export function compile({ datasets, formula: claim, xDomain, yDomain, yAxis, levels }, ctx) {
@@ -67,25 +68,25 @@ export function render({ x, y, z, xDomain, yDomain, title, formula, lines, holeC
   const dense = continuous && levels.length ? sampleGrid(program, { xDomain, yDomain, xCount: 81, yCount: 81 }) : null;
   const contours = dense?.ok && marchingSquares(dense.grid, levels);
   const byLevel = new Map((contours?.contours ?? []).filter(o => o.segments.length).map(o => [o.level,o.segments]));
-  return figure(w => {
-    const p = plane(w, xDomain, yDomain, { equal: true, fit: true, xTitle: axisName(x), yTitle: axisName(y) });
-    const marks = [];
-    const art = lines.map(({ level, parts }, i) => {
-      const flat = parts.flat();
-      const segments = byLevel.get(level) ?? Array.from({ length:flat.length/4 }, (_,j) => [flat.slice(j*4,j*4+2),flat.slice(j*4+2,j*4+4)]);
-      const ps = segments.map(pair => pair.map(([x,y]) => p.pos(x,y)));
-      if (!ps.length) return '';
-      const at = ps[Math.round((.27 + .46 * (i % 2)) * (ps.length - 1))][0];
-      marks.push({ x: at[0], y: at[1], label: formatValue(level, z.unit), position: '(contour level)' });
-      const d = ps.map(([a, b]) => `M${a.join(' ')}L${b.join(' ')}`).join('');
-      return `<path class="space-mark" d="${d}" fill="none" stroke="${paint()}" stroke-width="${i === 0 ? 1.5 : 1.8}" data-level="${level}"/>`;
+  const signed=levels.some(level=>level<0)&&levels.some(level=>level>0);
+  return partsFigure(w=>{
+    const p=chart(w,xDomain,yDomain,{equal:true,grid:false,xTitle:axisName(x),yTitle:axisName(y),h:w<400?302:438});
+    const key=[];
+    const art=lines.map(({level,parts},i)=>{
+      const flat=parts.flat();
+      const segments=byLevel.get(level)??Array.from({length:flat.length/4},(_,j)=>[flat.slice(j*4,j*4+2),flat.slice(j*4+2,j*4+4)]);
+      if (!segments.length) { key.push({key:`missing-${i}`,name:`${formatValue(level,z.unit)} not traced`});return ''; }
+      const ps=segments.map(pair=>pair.map(a=>p.pos(...a)));
+      const hue=signed&&level<0?'magenta':'blue';
+      const magnitude=(signed?Math.abs(level)/Math.max(...levels.map(Math.abs)):i/Math.max(1,levels.length-1));
+      const shade=level===0&&signed?'var(--va-ink-2)':magnitude>.60?ink(hue):mark(hue);
+      const width=1.55+1.25*magnitude, dash=level<0&&signed?'5 3':'none';
+      const name=formatValue(num(level),z.unit);
+      key.push({key:i,name,icon:`<svg aria-hidden="true" width="28" height="12" viewBox="0 0 28 12"><path stroke="${shade}" stroke-width="${width}" stroke-dasharray="${dash}" d="M1 6H27"/></svg>`});
+      return d(`<path class="pa-mark" data-level="${level}" d="${ps.map(([a,b])=>`M${a.join(' ')}L${b.join(' ')}`).join(' ')}" stroke="${shade}" stroke-width="${width}" stroke-dasharray="${dash}" fill="none"/>`,i,mid(...ps[Math.round((.27+.46*(i%2))*(ps.length-1))]),`${z.label} ${name}`,[[z.label,num(level),z.unit]],{hue,geometry:'stroke'});
     }).join('');
-    const labels = labelMarks(marks, w, p.h, { obstacles: tickObstacle(p), gap: 8, underlineLeader: true });
-    return { h: p.h, key: labels.key, body: p.frame + p.clip(art) + labels.body };
-  }, { before: program ? `<p class="space-meta">${mathExpression(program,'z')}</p>` : '', after: detailKeys([
-    { label: 'Approximate isolines', detail: `${program ? '' : `${title}. `}Each line traces one level. For the same change in level, closer lines indicate more rapid change.${holeCount ? ` ${holeCount} undefined grid samples; neighboring cells are skipped.` : ''}` },
-    ...lines.filter(c => !c.parts.length).map(c => ({ label: `${formatValue(c.level, z.unit)} not traced`, detail: 'No unique line at this level was found on the sampled grid.' })),
-  ]) });
+    return {h:p.h,body:p.frame+art,top:keyList(key),keys:holeCount?`<p class="pa-key">${holeCount} undefined samples</p>`:''};
+  },{title,before:program?`<div class="pa-formulas">${mathExpression(program,'z')}</div>`:''});
 }
 
 const axis = (label, unit = '1') => ({ label, unit });

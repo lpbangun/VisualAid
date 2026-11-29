@@ -1,14 +1,16 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { formatValue } from '../../drawing.mjs';
 import { bindEdge, componentPair, edgeField, pairedPlane, pointIndex, pointsAlt, tuple } from '../../lib/space/data.mjs';
-import { dot, figure, labelMarks, line, meta, n, padded, paint, plane, short, stylesFor, tint } from '../../lib/space/figure.mjs';
+import { n } from '../../lib/space/figure.mjs';
+import { boxAt, colors, coord, d, info, keyList, mark, mid, num, obstaclesOn, partsFigure, partsStyles, placeLabels, point, stroke, text, tint } from '../../lib/spatial/parts.mjs';
+export { mount } from '../../lib/spatial/parts.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 import { checkPolygon } from './coordinate-plane.mjs';
 
 const angleField = object({ from: identifier, vertex: identifier, to: identifier });
 export const id = 'geometry-figure';
 export const schema = object({ datasets: componentPair, boundary: list(identifier, 3, 10), constructions: list(edgeField, 1, 10), lengths: list(edgeField, 1, 8), angles: list(angleField, 1, 6) }, ['datasets', 'boundary']);
-export const styles = stylesFor(id);
+export const styles = partsStyles(id);
 
 export function compile({ datasets, boundary, constructions = [], lengths = [], angles = [] }, ctx) {
   const data = pairedPlane(datasets, ctx), { points } = data;
@@ -38,36 +40,39 @@ export function compile({ datasets, boundary, constructions = [], lengths = [], 
 }
 
 export function render({ x, points, ends, edges, dimensions, arcs }) {
-  return figure(w => {
-    const p = plane(w, padded(points.map(o => o.x), .20), padded(points.map(o => o.y), .10), { equal: true, h: w < 400 ? 210 : 288 });
-    const ps = points.map(o => p.pos(o.x, o.y));
-    const marks = points.map((o, i) => ({ x: ps[i][0], y: ps[i][1], label: o.label, position: tuple(o.x, o.y) }));
-    const shape = `<polygon class="space-mark" points="${ends.map(i => ps[i].join(',')).join(' ')}" fill="${tint()}" stroke="${paint()}" stroke-width="2.4"/>`;
-    const constructions = edges.map(e => {
-      const a = ps[e.from], b = ps[e.to];
-      if (e.note) marks.push({ x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, label: e.note, position: `${points[e.from].label}–${points[e.to].label}` });
-      return line(a, b, 'var(--va-ink-3)', '5 4', 1.5);
+  return partsFigure(w=>{
+    const small=w<400,h=small?238:342,pad=small?55:94;
+    const xs=points.map(o=>o.x),ys=points.map(o=>o.y),mx=Math.min(...xs),my=Math.min(...ys),dx=Math.max(...xs)-mx,dy=Math.max(...ys)-my;
+    const s=Math.min((w-pad*2)/dx,(h-90)/dy);
+    const ps=points.map(o=>[n(w/2+(o.x-mx-dx/2)*s),n(h/2-(o.y-my-dy/2)*s)]);
+    const obstacles=ps.map(o=>boxAt(o)), labels=points.map((o,i)=>({key:i,xy:ps[i],name:o.label}));
+    const shape=`<polygon points="${ends.map(i=>ps[i].join(',')).join(' ')}" fill="${tint()}"/>`;
+    const paired=(a,b,e)=>(e.from===a&&e.to===b)||(e.from===b&&e.to===a);
+    const boundary=ends.map((from,i)=>({from,to:ends[(i+1)%ends.length]}));
+    const uniqueEdges=[...boundary,...edges.filter(e=>!boundary.some(b=>paired(b.from,b.to,e))),...dimensions.filter(e=>![...boundary,...edges].some(b=>paired(b.from,b.to,e)))];
+    const sides=uniqueEdges.map(({from,to},i)=>{
+      const a=ps[from],b=ps[to],m=mid(a,b),dim=dimensions.find(e=>paired(from,to,e)),edge=edges.find(e=>paired(from,to,e));
+      const name=`${points[from].label}–${points[to].label}`,key=100+i,hue=edge?'green':'blue';
+      const [u,v]=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(u,v)||1,off=[-24*v/l,24*u/l];
+      obstacles.push(...obstaclesOn(a,b));
+      if (dim||edge) labels.push({key,xy:m,name:dim?formatValue(num(dim.value),x.unit):edge.note||name,meaning:edge?.note||name,offsets:[[off[0],off[1]+5],[-off[0],-off[1]+5],[0,-14],[0,24]]});
+      return d(stroke([a,b],hue,edge?'9 5':'none'),key,m,edge?.note||name,[['Segment',name],...(dim?[['Length',num(dim.value),x.unit]]:[]),...info(dim?.note)],{hue,geometry:'stroke'});
     }).join('');
-    const measures = dimensions.map(e => {
-      const a = ps[e.from], b = ps[e.to], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-      const nx = d ? (b[1] - a[1]) * 4 / d : 0, ny = d ? (a[0] - b[0]) * 4 / d : 0;
-      marks.push({ x: mid[0], y: mid[1], label: formatValue(short(e.value), x.unit), position: `${points[e.from].label}–${points[e.to].label}` });
-      return line([n(mid[0] - nx), n(mid[1] - ny)], [n(mid[0] + nx), n(mid[1] + ny)], 'var(--va-ink-3)', 'none', 1.3);
+    const angles=arcs.map(({from,vertex,to,value,right},i)=>{
+      const [x,y]=ps[vertex],a=ps[from],b=ps[to];
+      const u=Math.atan2(a[1]-y,a[0]-x),v=Math.atan2(b[1]-y,b[0]-x),turn=Math.atan2(Math.sin(v-u),Math.cos(v-u));
+      const r=right?15:Math.min(small?35:55,Math.hypot(a[0]-x,a[1]-y)*.48,Math.hypot(b[0]-x,b[1]-y)*.48);
+      const local=(t,R=r)=>[n(x+Math.cos(t)*R),n(y+Math.sin(t)*R)], A=local(u),B=local(v),m=right?[A[0]+B[0]-x,A[1]+B[1]-y]:local(u+turn/2),key=200+i;
+      const path=right?`L${m.join(' ')}L${B.join(' ')}`:`A${n(r)} ${n(r)} 0 0 ${turn>0?1:0} ${B.join(' ')}`;
+      obstacles.push(...(right?[...obstaclesOn(A,m),...obstaclesOn(m,B)]:Array.from({length:13},(_,j)=>boxAt(local(u+turn*j/12),4))));
+      const name=`∠${[from,vertex,to].map(k=>points[k].label).join('')}`;
+      if (!right) labels.push({key,xy:m,name:`${num(value)}°`,meaning:name});
+      return d(`<path class="pa-mark" d="M${A.join(' ')}${path}" fill="none" stroke="${mark('violet')}" stroke-width="2"/>`,key,m,name,[['Angle',num(value),'°']],{hue:'violet',geometry:'stroke'});
     }).join('');
-    const angles = arcs.map(({ from, vertex, to, value, right }) => {
-      const [x, y] = ps[vertex], a = ps[from], b = ps[to];
-      const u = Math.atan2(a[1] - y, a[0] - x), v = Math.atan2(b[1] - y, b[0] - x);
-      const turn = Math.atan2(Math.sin(v - u), Math.cos(v - u)), radius = Math.min(20, Math.hypot(a[0] - x, a[1] - y) / 3, Math.hypot(b[0] - x, b[1] - y) / 3);
-      const local = (angle, r = radius) => [n(x + Math.cos(angle) * r), n(y + Math.sin(angle) * r)];
-      const U = local(u), V = local(v), M = local(u + turn / 2, radius + 8);
-      if (!right) marks.push({ x: M[0], y: M[1], label: `${short(value)}°`, position: `at ${points[vertex].label}` });
-      const path = right ? `L${n(U[0] + V[0] - x)} ${n(U[1] + V[1] - y)}L${V.join(' ')}` : `A${n(radius)} ${n(radius)} 0 0 ${turn > 0 ? 1 : 0} ${V.join(' ')}`;
-      return `<path class="space-mark" d="M${U.join(' ')}${path}" fill="none" stroke="var(--va-ink-3)" stroke-width="1.5"/>`;
-    }).join('');
-    const labels = labelMarks(marks, w, p.h, { gap: 8 });
-    return { h: p.h, key: labels.key, body: shape + constructions + measures + angles + ps.map(([x,y]) => dot(x, y, 3)).join('') + labels.body };
-  }, { before: meta('Construction', x.unit === '1' ? 'Unitless' : `Lengths in ${x.unit}`) });
+    const placed=placeLabels(w,h,labels,{obstacles});
+    const badges=placeLabels(w,h,placed.missed.map((e,i)=>({...e,name:String(i+1),cls:'pa-ordinal',offsets:undefined})),{obstacles:[...obstacles,...placed.boxes]});
+    return {h,body:shape+sides+angles+points.map((o,i)=>d(point(...ps[i]),i,ps[i],o.label,[['Position',coord(o.x,o.y),x.unit],...info(o.note)])).join('')+placed.body+badges.body+badges.missed.map(e=>text(e.xy[0],e.xy[1]-14,e.name,'middle',e.key,'pa-ordinal')).join(''),keys:keyList(placed.missed.map((e,i)=>({key:e.key,badge:i+1,name:e.meaning||e.name,value:e.meaning?e.name:''})))};
+  },{title:'Geometric construction'});
 }
 
 export const examples = [

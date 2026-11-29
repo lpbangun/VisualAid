@@ -1,14 +1,16 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { bindEdge, componentPair, edgeField, numericPlane, pairedPlane, pointIndex, pointsAlt, textOf, tuple } from '../../lib/space/data.mjs';
-import { line, paint, stylesFor, tint } from '../../lib/space/figure.mjs';
-import { plotPoints } from '../../lib/space/points.mjs';
+import { axisName } from '../../drawing.mjs';
+import { padded } from '../../lib/space/figure.mjs';
+import { chart, d, info, keyList, labelledPoints, lineSample, mark, mid, obstaclesOn, partsFigure, partsStyles, stroke, tint } from '../../lib/spatial/parts.mjs';
+export { mount } from '../../lib/spatial/parts.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
 const polygon = object({ vertices: list(identifier, 3, 10), claim: identifier });
 export const id = 'coordinate-plane';
 export const schema = object({ dataset: identifier, datasets: componentPair, segments: list(edgeField, 1, 16), polygons: list(polygon, 1, 3) }, []);
 export const fallback = ({ dataset, datasets }) => ({ datasets: datasets ?? [dataset] });
-export const styles = stylesFor(id);
+export const styles = partsStyles(id);
 
 export function compile({ dataset, datasets, segments = [], polygons = [] }, ctx) {
   requireAt(Boolean(dataset) !== Boolean(datasets), '/fields', 'Choose one numeric dataset or two categorical component datasets.');
@@ -42,13 +44,28 @@ export function checkPolygon(points, at) {
 }
 
 export function render(spec) {
-  return plotPoints(spec, {
-    title: spec.titles[0], equal: spec.x.unit === spec.y.unit,
-    back: (_, ps) => spec.faces.map(({ ends }) => `<polygon class="space-mark" points="${ends.map(i => ps[i].join(',')).join(' ')}" fill="${tint()}" stroke="${paint()}" stroke-width="2"/>`).join('') +
-      spec.edges.map(e => line(ps[e.from], ps[e.to], 'var(--va-ink-3)', '5 4')).join(''),
-    keys: [...spec.faces.map(p => ({ label: p.text, detail: `Boundary: ${p.ends.map(i => textOf(spec.points[i], i)).join(' → ')}` })),
-      ...spec.edges.filter(e => e.note).map(e => ({ label: `${textOf(spec.points[e.from], e.from)}–${textOf(spec.points[e.to], e.to)}`, detail: e.note }))],
-  });
+  const {points,faces,edges,x,y}=spec;
+  return partsFigure(w=>{
+    const p=chart(w,padded(points.map(o=>o.x),.18),padded(points.map(o=>o.y),.23),{xTitle:axisName(x),yTitle:axisName(y),equal:x.unit===y.unit});
+    const xy=points.map(o=>p.pos(o.x,o.y)), obstacles=[], keys=[];
+    const name=i=>textOf(points[i],i);
+    const shapes=faces.map(({ends,text},i)=>{
+      const ps=ends.map(k=>xy[k]), key=100+i;
+      for (const [j,a] of ps.entries()) obstacles.push(...obstaclesOn(a,ps[(j+1)%ps.length]));
+      const xy0=ps[0];
+      const anchor=mid(xy0,ps[1]);
+      keys.push({key,name:text,icon:lineSample()});
+      return d(`<polygon class="pa-mark" points="${ps.map(a=>a.join(',')).join(' ')}" stroke="${mark()}" stroke-width="2" fill="${tint()}"/>`,key,anchor,text,[['Boundary',ends.map(name).join(' → ')]],{geometry:'fill'});
+    });
+    const chords=edges.map((e,i)=>{
+      const a=xy[e.from],b=xy[e.to],key=200+i,label=`${name(e.from)}–${name(e.to)}`;
+      obstacles.push(...obstaclesOn(a,b));
+      keys.push({key,name:e.note||label,icon:lineSample('green','9 5')});
+      return d(stroke([a,b],'green','9 5'),key,mid(a,b),e.note||label,[['Ends',label],...info(e.note&&e.note!==label?e.note:'')],{hue:'green',geometry:'stroke'});
+    });
+    const labels=labelledPoints(p,points,{obstacles});
+    return {h:p.h,body:p.frame+shapes.join('')+chords.join('')+labels.body,top:keyList(keys),keys:keyList(labels.keys)};
+  },{title:spec.titles[0]});
 }
 
 export const examples = [

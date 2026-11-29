@@ -1,8 +1,9 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
-import { lineStyle, marker, seriesHues } from '../../drawing.mjs';
+import { axisName } from '../../drawing.mjs';
 import { bindEdge, componentPair, edgeField, numeric, pairedPlane, pointIndex, pointsAlt, tuple } from '../../lib/space/data.mjs';
-import { arrow, n, paint, stylesFor, tint } from '../../lib/space/figure.mjs';
-import { plotPoints } from '../../lib/space/points.mjs';
+import { padded } from '../../lib/space/figure.mjs';
+import { chart, coord, d, info, keyList, labelledPoints, lineSample, mark, mid, partsFigure, partsStyles, tint, vector } from '../../lib/spatial/parts.mjs';
+export { mount } from '../../lib/spatial/parts.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
 export const id = 'embedding-plot';
@@ -12,7 +13,7 @@ export const schema = object({ datasets: componentPair, clusters: list(cluster, 
   planes: { ...list(identifier, 1, 4), description: 'Alternatively, one named numeric X/Y dataset per group, with an entity at every point.' },
 }, []);
 export const fallback = ({ datasets, planes }) => ({ datasets: datasets ?? planes });
-export const styles = stylesFor(id);
+export const styles = partsStyles(id);
 
 function compilePlanes(planes, ctx) {
   const seen = new Set(), labels = new Set(), points = [], groups = [];
@@ -65,40 +66,27 @@ export function compile({ datasets, clusters = [], analogy, planes }, ctx) {
   return { spec: { ...data, groups, compare }, alt, diagnostics: [] };
 }
 
-function envelope(ps, p) {
-  const xs = ps.map(q => q[0]), ys = ps.map(q => q[1]);
-  const x = (Math.min(...xs) + Math.max(...xs)) / 2, y = (Math.min(...ys) + Math.max(...ys)) / 2;
-  const rx = Math.max(15, ...xs.map(v => Math.abs(v - x) * 1.47 + 10));
-  const ry = Math.max(15, ...ys.map(v => Math.abs(v - y) * 1.47 + 10));
-  return { x, y, rx, ry, anchorY: Math.max(p.t + 6, y - ry + 2) };
-}
-
-export function render(spec, { hue }) {
-  const { points, groups, compare } = spec;
-  const ungrouped = points.some((_, i) => !groups.some(g => g.indexes.includes(i)));
-  const separate = groups.length > 0 && ungrouped && groups.length < 4;
-  // The four-hue checked set includes teal, so even a two-cluster plot
-  // starts with its family hue without using an unchecked pair.
-  const colors = seriesHues(hue.id, 4, { scatter: true }).slice(0, Math.max(1, groups.length + Number(separate)));
-  return plotPoints(spec, {
-    title: 'Projected coordinates', grid: false, equal: spec.x.unit === spec.y.unit,
-    pointHues: points.map((_, i) => colors[groups.findIndex(g => g.indexes.includes(i))] ?? (separate ? colors[groups.length] : groups.length ? null : colors[0])),
-    back: (p, ps) => p.clip(groups.map((g, i) => {
-      const { x, y, rx, ry } = envelope(g.indexes.map(i => ps[i]), p), h = colors[i];
-      return `<ellipse class="space-mark" cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" fill="${tint(h)}" stroke="${paint(h)}" stroke-dasharray="${lineStyle(h)}" stroke-width="1.5"/>`;
-    }).join('')) + (compare ? compare.pairs.map(({ from, to }, i) => {
-      const a = ps[from], b = ps[to], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      const at = fraction => a.map((x, j) => n(x + (b[j] - x) * fraction));
-      const trim = d > 24 ? 8 / d : 0;
-      return arrow(at(trim), at(1 - trim), 'var(--va-ink)', i ? '4 4' : 'none', 1.9);
-    }).join('') : ''),
-    groupLabels: (p, ps) => groups.map(g => {
-      const box = envelope(g.indexes.map(i => ps[i]), p);
-      return { x: box.x, y: box.anchorY, label: g.label };
-    }),
-    keys: [...groups.map((g, i) => ({ label: g.label, icon: marker(colors[i], { size: 13 }), detail: `${g.indexes.map(i => points[i].label).join(', ')}. ${g.note}` })),
-      ...(compare ? [{ label: 'Analogy', detail: `${compare.pairs.map(e => `${points[e.from].label} → ${points[e.to].label}${e.note ? ` (${e.note})` : ''}`).join(' and ')}. ${compare.note}` }] : [])],
-  });
+export function render({points,groups,compare,x,y}) {
+  const colors=['blue','green','magenta','teal'], dashes=['none','9 5','5 3','1 5'];
+  return partsFigure(w=>{
+    const p=chart(w,padded(points.map(o=>o.x),.20),padded(points.map(o=>o.y),.24),{xTitle:axisName(x),yTitle:axisName(y),grid:false,equal:x.unit===y.unit});
+    const xy=points.map(o=>p.pos(o.x,o.y)), keys=[], groupOf=points.map((_,i)=>groups.findIndex(g=>g.indexes.includes(i)));
+    const hulls=groups.map((g,i)=>{
+      const ps=g.indexes.map(k=>xy[k]), hue=colors[i], key=100+i;
+      const lo=[Math.min(...ps.map(a=>a[0]))-15,Math.min(...ps.map(a=>a[1]))-16], hi=[Math.max(...ps.map(a=>a[0]))+15,Math.max(...ps.map(a=>a[1]))+16];
+      const box=`<rect class="pa-mark" x="${lo[0]}" y="${lo[1]}" width="${hi[0]-lo[0]}" height="${hi[1]-lo[1]}" rx="14" fill="${tint(hue)}" stroke="${mark(hue)}" stroke-width="1.5" stroke-dasharray="${dashes[i]}"/>`;
+      keys.push({key,name:g.label,icon:lineSample(hue,dashes[i])});
+      return d(box,key,mid(lo,hi,.5).map((a,j)=>j?a+9:a),g.label,[['Members',g.indexes.map(k=>points[k].label).join(', ')],...info(g.note)],{hue,geometry:'fill',series:i});
+    }).join('');
+    const arrows=(compare?.pairs??[]).map(({from,to,note},i)=>{
+      const a=xy[from],b=xy[to],length=Math.hypot(b[0]-a[0],b[1]-a[1]), trim=Math.min(.22,10/length);
+      const key=200+i,hue=colors[groupOf[from]]??'blue',name=`${points[from].label} → ${points[to].label}`;
+      keys.push({key,name,icon:lineSample(hue,dashes[i])});
+      return d(vector(mid(a,b,trim),mid(a,b,1-trim),hue,dashes[i]),key,mid(a,b,.36),name,[['Offset',coord(points[to].x-points[from].x,points[to].y-points[from].y)],...info(note||compare.note)],{hue,geometry:'stroke'});
+    }).join('');
+    const labels=labelledPoints(p,points,{numbered:groups.length>0,values:false,hues:groupOf.map(i=>colors[i]),groups:groupOf.map(i=>i<0?null:{i,name:groups[i].label})});
+    return {h:p.h,body:p.frame+hulls+arrows+labels.body,top:keyList(keys),keys:keyList(labels.keys)};
+  },{title:'Projected coordinates'});
 }
 
 export const examples = [

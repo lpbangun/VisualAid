@@ -14,12 +14,19 @@ export const spatialStyles = id => `
   isolation: isolate; border-radius: .45rem; background: var(--va-paper-2);
   border: 1px solid var(--va-grid);
 }
-[data-va-kind="${id}"] :is(.sp-static, .sp-canvas, .sp-labels) {
+[data-va-kind="${id}"] :is(.sp-static, .sp-canvas, .sp-labels, .sp-inspection) {
   display: block; inline-size: 100%; block-size: 100%; position: absolute; inset: 0; border-radius: inherit;
 }
 [data-va-kind="${id}"] .sp-canvas { touch-action: none; cursor: grab; }
 [data-va-kind="${id}"] .sp-canvas:active { cursor: grabbing; }
-[data-va-kind="${id}"] .sp-labels { pointer-events: none; overflow: hidden; }
+[data-va-kind="${id}"] :is(.sp-labels,.sp-inspection) { pointer-events: none; overflow: hidden; }
+[data-va-kind="${id}"] .sp-inspection [hidden] { display:none; }
+[data-va-kind="${id}"] .sp-layout { display:block; }
+[data-va-kind="${id}"] .sp-index { margin-block:6px; }
+[data-va-kind="${id}"] [data-va-key-focused] { text-decoration:underline; }
+[data-va-kind="${id}"] .va-inspect-status { height:92px; }
+[data-va-kind="${id}"] .va-inspect-docked { box-sizing:border-box; max-width:100%; max-height:92px; overflow:hidden; }
+[data-va-kind="${id}"] .va-inspect-stage { bottom:55px; }
 [data-va-kind="${id}"] .sp-overlay {
   position: absolute; font-size: .72rem; line-height: 1.1rem; min-inline-size: 1rem;
   text-align: center; white-space: nowrap; color: var(--va-ink); background: var(--va-paper-2);
@@ -42,7 +49,7 @@ export const spatialStyles = id => `
 [data-va-kind="${id}"] [data-sp-dense] .sp-key { flex-basis: 16rem; }
 [data-va-kind="${id}"] [data-sp-dense] .sp-index li { flex-basis: 7.5rem; }
 [data-va-kind="${id}"] [data-sp-dense] .sp-index :is(button,.sp-passive) { gap: .2rem; }
-[data-va-kind="${id}"] .sp-kicker {
+[data-va-kind="${id}"] .sp-kicker { display:none;
   color: var(--va-ink-3); font-size: .72rem; font-weight: 750; text-transform: uppercase; letter-spacing: .08em;
   margin: 0 0 .35rem;
 }
@@ -64,7 +71,8 @@ export const spatialStyles = id => `
   display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center;
 }
 [data-va-kind="${id}"] .sp-controls { margin-block-start: .55rem; color: var(--va-ink-3); }
-[data-va-kind="${id}"] .sp-controls span { flex: 1 1 12rem; font-size: .78rem; }
+[data-va-kind="${id}"] .sp-controls span { flex: 1 1 12rem; font-size: 14px; }
+[data-va-kind="${id}"] .sp-index .sp-passive { font-size:14px; }
 [data-va-kind="${id}"] .sp-states { margin-block-end: .8rem; border-block-end: 1px solid var(--va-grid); }
 [data-va-kind="${id}"] :is(.sp-state-buttons,.sp-index) button[aria-pressed="true"] {
   border-color: var(--va-hue-ink); background: var(--va-hue-tint);

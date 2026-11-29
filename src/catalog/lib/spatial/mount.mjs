@@ -1,5 +1,5 @@
 // This declaration is also the offline browser bundle: no external bindings.
-export function mount(root, spec) {
+export function mount(root, spec, runtime) {
   const spatial = root.querySelector('.spatial');
   const stage = spatial?.querySelector('.sp-stage');
   const svg = stage?.querySelector('.sp-static');
@@ -7,9 +7,20 @@ export function mount(root, spec) {
   const doc = root.ownerDocument, win = doc.defaultView;
   const data = JSON.parse(spatial.querySelector('[data-sp-buffers]').content.textContent);
   const canvas = doc.createElement('canvas');
+  const ns='http://www.w3.org/2000/svg', overlay=doc.createElementNS(ns,'svg');
+  overlay.classList.add('sp-inspection');
+  overlay.setAttribute('data-va-plot','xy'); overlay.setAttribute('data-va-projected','');
+  overlay.setAttribute('aria-label',svg.querySelector('title')?.textContent??'3D plot');
+  const probes=(data.probes??[]).map((p,i)=>{
+    const el=doc.createElementNS(ns,'circle');
+    el.dataset.vaDatum=JSON.stringify({key:i,order:i,series:0,x:0,y:0,name:p.name,hue:p.hue??'blue',rows:p.rows});
+    el.setAttribute('r',p.glyph?'6.5':'4');el.setAttribute('fill','transparent');
+    overlay.append(el);
+    return {...p,el};
+  });
+  let uninspect;
   canvas.className = 'sp-canvas';
-  canvas.tabIndex = 0;
-  canvas.setAttribute('aria-label', '3D view. Use arrow keys to orbit, plus and minus to zoom.');
+  canvas.setAttribute('aria-hidden','true');
   const labels = doc.createElement('div');
   labels.className = 'sp-labels';
   labels.setAttribute('aria-hidden', 'true');
@@ -25,9 +36,9 @@ export function mount(root, spec) {
   const controls = spatial.querySelector('.sp-controls'), reset = controls.querySelector('button');
   const detail = spatial.querySelector('[data-sp-detail]');
   const stateNote = spatial.querySelector('[data-sp-state-note]');
-  const passive = [...spatial.querySelectorAll('.sp-passive')];
+  const passive = [...spatial.querySelectorAll('.sp-states .sp-passive')];
   const isolate = spatial.hasAttribute('data-sp-isolate');
-  const liveElements = [canvas, labels, controls, ...parts, stateControls, stateNote, detail].filter(Boolean);
+  const liveElements = [canvas, labels, overlay, controls, ...parts, stateControls, stateNote, detail].filter(Boolean);
   let live = false;
   function show(value) {
     if (!value && live && liveElements.some(el => el.contains(doc.activeElement))) {
@@ -54,7 +65,7 @@ export function mount(root, spec) {
     win.cancelAnimationFrame(animation);
     show(false);
     release();
-    canvas.remove(); labels.remove();
+    uninspect?.(); canvas.remove(); labels.remove(); overlay.remove();
     parts.forEach(b => b.setAttribute('aria-pressed','false'));
     stateButtons.forEach((b,i) => b.setAttribute('aria-pressed',String(i === 0)));
     if (detail) detail.textContent = '';
@@ -138,9 +149,11 @@ export function mount(root, spec) {
     el.textContent = label.text;
     let leader;
     if (label.kind === 'key' || label.kind === 'point') {
+      el.dataset.vaInspectKey=label.index;
       leader = doc.createElement('span'); leader.className = 'sp-overlay-leader';
       labels.append(leader);
     }
+    if(label.kind==='tick'||label.kind==='axis') el.setAttribute('data-va-axis-label','');
     labels.append(el);
     return {el,leader};
   });
@@ -161,7 +174,7 @@ export function mount(root, spec) {
     const c = Math.cos(drawnYaw), s = Math.sin(drawnYaw), p = Math.sin(drawnPitch), q = Math.cos(drawnPitch);
     const right = [-s,c,0], up = [-c*p,-s*p,q], eye = [c*q,s*q,p];
     const initial = data.radius*5, dist = initial/drawnZoom;
-    const focal = data.zoom * 0.98 * initial;
+    const focal = data.zoom * 1.10 * initial;
     const sx = focal*2/data.width, sy = focal*2/data.height;
     for (const [name,values] of Object.entries({right,up,eye})) gl.uniform3fv(u[name],values);
     gl.uniform2f(u.scale,sx,sy);
@@ -198,7 +211,24 @@ export function mount(root, spec) {
       const d = dist - orthogonal(v,eye);
       return d > data.radius*.2 ? [(1+orthogonal(v,right)*sx/d)*w/2,(1-orthogonal(v,up)*sy/d)*h/2] : null;
     }
+    overlay.setAttribute('viewBox',`0 0 ${w} ${h}`);
+    const samplePositions=probes.map(p=>project(p.p));
+    probes.forEach(({el},i)=>{
+      const a=samplePositions[i];
+      el.toggleAttribute('hidden',!a||a[0]<4||a[0]>w-4||a[1]<4||a[1]>h-4);
+      if (!a) return;
+      el.setAttribute('cx',a[0]);el.setAttribute('cy',a[1]);el.dataset.vaAnchor=a.join(' ');
+    });
     const used = [];
+    if(probes.some(p=>!p.glyph)){
+      // Keep axis text outside conservative projected surface extents.
+      const rows=new Map();
+      for (const a of samplePositions.filter(Boolean)) {
+        const k=Math.floor(a[1]/16), current=rows.get(k)??[Infinity,-Infinity];
+        rows.set(k,[Math.min(current[0],a[0]),Math.max(current[1],a[0])]);
+      }
+      for (const [k,[left,right]] of rows) used.push([left-12,k*16-10,right-left+24,32]);
+    }
     if (spatial.hasAttribute('data-sp-dense')) {
       // Reserve point glyphs as well as the label boxes: a number for one
       // point must not obscure the mark of a neighbouring point.
@@ -215,15 +245,10 @@ export function mount(root, spec) {
       el.hidden = true;
       if (leader) leader.hidden = true;
       if (!point || (isolate && selected >= 0 && index !== selected)) continue;
-      const [x,y] = point, tw = Math.max(16,text.length*7.5), th = 20;
+      const [x,y] = point, tw = Math.max(16,text.length*8.5), th = 21;
       const slots = kind === 'key' || kind === 'point' ? [[10,-th-6],[-tw-10,-th-6],[10,8],[-tw-10,8],[-tw/2,-th-11],[11,-th/2],[-tw-11,-th/2],[-tw/2,11]] :
         [[-tw/2,2],[5,-th/2],[-tw-5,-th/2],[-tw/2,-th-3]];
-      if (kind === 'point') {
-        // Dense views can place a name in adjacent whitespace and retain the
-        // exact point as the leader anchor. Keep the search bounded per frame.
-        for (const reach of [27,46,69]) slots.push([reach,-th/2],[-tw-reach,-th/2],[-tw/2,reach],[-tw/2,-th-reach],
-          [reach,reach/2],[-tw-reach,reach/2],[reach,-th-reach/2],[-tw-reach,-th-reach/2]);
-      }
+      if (kind === 'point') slots.push([14,-th-10],[-tw-14,-th-10]);
       const slot = slots.map(([dx,dy]) => [x+dx,y+dy]).find(([a,b]) => a >= 0 && a+tw <= w && b >= 0 && b+th <= h &&
         !used.some(([px,py,pw,ph]) => a < px+pw+3 && a+tw+3 > px && b < py+ph+3 && b+th+3 > py));
       if (!slot) continue;
@@ -238,6 +263,7 @@ export function mount(root, spec) {
         leader.hidden = false;
       }
     }
+    spatial.dispatchEvent(new win.Event('va-inspect-project'));
   }
   function refreshDetail() {
     if (!detail) return;
@@ -257,8 +283,8 @@ export function mount(root, spec) {
     yaw += dx;
     pitch = Math.max(-1.45,Math.min(1.45,pitch+dy));
   }
-  on(canvas,'keydown',event => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
+  on(spatial,'keydown',event => {
+    if (event.target!==spatial || event.altKey || event.ctrlKey || event.metaKey || (event.key.startsWith('Arrow')&&!event.shiftKey)) return;
     switch (event.key) {
       case 'ArrowLeft': orbit(-.13,0); break;
       case 'ArrowRight': orbit(.13,0); break;
@@ -268,18 +294,18 @@ export function mount(root, spec) {
       case '-': case '−': changeZoom(1/1.13); break;
       default: return;
     }
-    event.preventDefault(); queue();
+    event.preventDefault(); event.stopImmediatePropagation(); queue();
   });
   on(canvas,'wheel',event => {
     // Keep notebook scrolling unless the learner has focused the viewport.
-    if (doc.activeElement !== canvas || event.ctrlKey) return;
+    if (doc.activeElement !== spatial || event.ctrlKey) return;
     event.preventDefault();
     const delta = event.deltaY * ([1,16,120][event.deltaMode] ?? 1);
     changeZoom(Math.exp(-Math.max(-100,Math.min(100,delta))*.003)); queue();
   },{passive:false});
   on(canvas,'pointerdown',event => {
     if (event.button !== 0 || pointers.size >= 2) return;
-    canvas.focus({preventScroll:true}); canvas.setPointerCapture(event.pointerId);
+    spatial.focus({preventScroll:true}); canvas.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId,[event.clientX,event.clientY]);
   });
   on(canvas,'pointermove',event => {
@@ -308,7 +334,10 @@ export function mount(root, spec) {
   on(media,'change',visibility);
   const observer = new win.ResizeObserver(draw);
   observer.observe(stage); clean.push(() => observer.disconnect());
-  stage.append(canvas,labels);
+  stage.append(canvas,labels,overlay);
+  // coordinate-plane re-exports the shared inspector. Use the existing
+  // trusted mount dispatcher so this function remains standalone offline.
+  uninspect=runtime?.mountKind('coordinate-plane',spatial,{});
   refreshState(); visibility();
   return stop;
 }

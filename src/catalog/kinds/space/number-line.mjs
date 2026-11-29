@@ -1,12 +1,14 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { axis, axisName, escape, formatValue, linearScale } from '../../drawing.mjs';
-import { arrow, dot, figure, labelMarks, line, meta, padded, paint, stylesFor, ticks } from '../../lib/space/figure.mjs';
+import { padded, ticks } from '../../lib/space/figure.mjs';
+import { colors, d, info, keyList, partsFigure, partsStyles, point, stroke, text, vector } from '../../lib/spatial/parts.mjs';
+export { mount } from '../../lib/spatial/parts.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
 export const id = 'number-line';
 export const schema = object({ dataset: identifier, intervals: { ...list(identifier, 1, 5), description: 'Claims containing interval notation, e.g. [-2, 3) or (0, ∞).' } }, ['dataset']);
 export const fallback = ({ dataset }) => ({ datasets: [dataset] });
-export const styles = stylesFor(id);
+export const styles = partsStyles(id);
 
 function intervalFrom(text, at) {
   const match = /^([[(])\s*(-∞|-?\d+(?:\.\d+)?)\s*,\s*(∞|-?\d+(?:\.\d+)?)\s*([\])])$/u.exec(text.replaceAll('−', '-'));
@@ -36,29 +38,31 @@ export function compile({ dataset, intervals = [] }, ctx) {
 }
 
 export function render({ axis: scaleAxis, title, points, bands }) {
-  const bounds = padded([...points.map(p => p.value), ...bands.flatMap(({ lo, hi }) => [lo, hi].filter(x => x !== null))], .20);
-  return figure(w => {
-    const l = 24, r = w - 24, y = 58 + bands.length * 38, x = linearScale(bounds, [l, r]);
-    const onAxis = bands.map(({lo,hi,left,right},i) => {
-      const a=lo===null?l:x(lo), b=hi===null?r:x(hi);
-      const track=y-3-7*i;
-      const end=(value,closed,p,direction) => value===null ? arrow([p+8*direction,track],[p,track],paint(),'none',2,5) :
-        dot(p,track,2.4,paint(),closed ? paint() : 'var(--va-paper)');
-      return line([a,track],[b,track],paint(),i ? '6 3' : 'none',2.5)+end(lo,left,a,1)+end(hi,right,b,-1);
-    }).join('');
-    const bodies = bands.map(({ text, lo, hi, left, right }, i) => {
-      const yy = 27 + i * 38, a = [lo === null ? l : x(lo), yy], b = [hi === null ? r : x(hi), yy];
-      const heads = [[a, lo, left, b], [b, hi, right, a]].map(([p, v, closed, other]) => v === null ?
-        arrow([p[0] + Math.sign(other[0] - p[0]) * 12, yy], p, paint(), 'none', 2.5) : dot(...p, 4.5, paint(), closed ? paint() : 'var(--va-paper)'));
-      return `<path d="M${a[0]} ${y}V${yy}H${b[0]}V${y}" fill="none" stroke="var(--va-rule)" stroke-dasharray="3 4"/>` + line(a, b, paint(), i ? '6 3' : 'none', 2.5) + heads.join('') + `<text x="${(a[0] + b[0]) / 2}" y="${yy - 10}" text-anchor="middle">${escape(text)}</text>`;
-    }).join('');
-    const labels = labelMarks(points.map((p, i) => ({ x: x(p.value), y: y + 39 + (i % 2) * 23, label: p.label, position: formatValue(p.value, scaleAxis.unit) })), w, y + 92, {
-      obstacles: [{ x: 0, y: 0, width: w, height: y+24 }], gap: 7,
+  const bounds = padded([...points.map(p => p.value), ...bands.flatMap(({ lo, hi }) => [lo, hi].filter(x => x !== null))], .18);
+  const unit = scaleAxis.unit;
+  return partsFigure(w => {
+    const l=18,r=w-18,x=linearScale(bounds,[l,r]), y=57+bands.length*42;
+    let body=text(l,19,axisName(scaleAxis),'start',undefined,'pa-axis-title');
+    for (const [i,b] of bands.entries()) {
+      const yy=58+i*42, a=b.lo===null?l:x(b.lo), z=b.hi===null?r:x(b.hi), mx=(a+z)/2;
+      const hue=colors[i], dash=['none','9 5','2 6','12 4 2 4','5 3'][i], k=i*3;
+      body+=d(stroke([[a,yy],[z,yy]],hue,dash,4),k,[mx,yy],b.text,[['Interval',b.text,unit]],{hue,geometry:'stroke',series:i});
+      body+=text(mx,yy-11,b.text,'middle',k,'pa-label');
+      for (const [j,at,value,closed,dir] of [[1,a,b.lo,b.left,1],[2,z,b.hi,b.right,-1]]) {
+        const name=j===1?'Left endpoint':'Right endpoint';
+        body+=d(value===null?vector([at+13*dir,yy],[at,yy],hue):point(at,yy,hue,4.5,!closed),k+j,[at,yy],`${b.text} · ${name.toLowerCase()}`,[['Value',value??(dir===1?'−∞':'∞'),value===null?undefined:unit],['Boundary',closed?'Included':'Excluded']],{hue,series:i});
+      }
+    }
+    body+=`<g transform="translate(${l} ${y})">${axis(v=>x(v)-l,ticks(bounds,w<400?5:8),{length:r-l})}</g>`;
+    const keys=points.map((p,i)=>{
+      const key=bands.length*3+i, xy=[x(p.value),y];
+      const contains=bands.filter(({lo,hi,left,right})=>(lo===null||p.value>lo||(left&&p.value===lo))&&(hi===null||p.value<hi||(right&&p.value===hi))).map(b=>b.text);
+      body+=d(point(...xy,p.value<0?'magenta':'blue'),key,xy,p.label,[[scaleAxis.label,p.value,unit],...info(p.note),...(bands.length?[['Inside',contains.join(', ')||'No shown intervals']]:[])],{hue:p.value<0?'magenta':'blue'});
+      body+=text(xy[0],y-13,String(i+1),'middle',key,'pa-ordinal');
+      return {key,badge:i+1,name:p.label,value:formatValue(p.value,unit)};
     });
-    return { h: y + 92, key: labels.key, body: bodies + onAxis +
-      `<g transform="translate(${l} ${y})">${axis(v => x(v) - l, ticks(bounds, w < 400 ? 5 : 8), { length: r - l })}</g>` +
-      points.map((p, i) => line([x(p.value), y + 39 + (i % 2) * 23], [x(p.value), y], 'var(--va-rule)', 'none', 1) + dot(x(p.value), y, 4)).join('') + labels.body };
-  }, { before: meta(axisName(scaleAxis), title) });
+    return {h:y+33,body,keys:keyList(keys)};
+  },{title});
 }
 
 export const examples = [

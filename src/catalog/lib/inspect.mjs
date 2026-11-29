@@ -68,10 +68,9 @@ export function mount(root) {
       return !el.hasAttribute('hidden') && el.getClientRects().length && win.getComputedStyle(el).visibility === 'visible';
     };
     const visible = () => plots.find(p => isVisible(p.surface) && p.order.some(r => isVisible(r.el)));
-    const suppliedLane = host.querySelector(':scope > [data-va-tip-lane]');
-    const fallbackLane = suppliedLane ? null : make('div', 'va-inspect-spare');
-    if (fallbackLane) { fallbackLane.dataset.vaTipLane = ''; host.append(fallbackLane); }
-    const lane = suppliedLane ?? fallbackLane;
+    const suppliedLane = [...host.querySelectorAll('[data-va-tip-lane]')].find(owns);
+    const media = host.classList.contains('im-figure');
+    const silent = host.hasAttribute('data-va-inspect-silent');
     const listen = (node, type, fn) => {
       node.addEventListener(type, fn);
       cleanup.push(() => node.removeEventListener(type, fn));
@@ -87,7 +86,8 @@ export function mount(root) {
     stage.setAttribute('aria-hidden', 'true');
     const readout = make('div', 'va-inspect-readout');
     readout.append(stage, status);
-    (fallbackLane ?? host).append(readout);
+    (suppliedLane ?? host).append(readout);
+    readout.hidden = silent;
     host.append(tip);
     const prior = new Map(['tabindex', 'role', 'aria-label', 'aria-description'].map(k => [k, host.getAttribute(k)]));
     host.tabIndex = 0;
@@ -122,7 +122,8 @@ export function mount(root) {
       overlay?.remove(); overlay = undefined;
       tip.hidden = true;
       tip.removeAttribute('data-va-docked');
-      readout.removeAttribute('data-va-tip-shown');
+      readout.removeAttribute('data-va-docked');
+      status.scrollTop = 0;
       status.textContent = '';
       stage.hidden = false;
       host.removeAttribute('data-va-pinned');
@@ -147,7 +148,7 @@ export function mount(root) {
       return true;
     };
     function place(r, p, anchor, avoid, marks) {
-      const origin = host.getBoundingClientRect(), reserve = lane.getBoundingClientRect();
+      const origin = host.getBoundingClientRect(), reserve = readout.getBoundingClientRect();
       const plotRect = (p.svg ?? p.surface).getBoundingClientRect();
       const bounds = { left:Math.max(origin.left,plotRect.left)+2, right:Math.min(origin.right,plotRect.right)-2,
         top:Math.max(origin.top,plotRect.top)+2, bottom:Math.min(reserve.top,plotRect.bottom)-2 };
@@ -170,7 +171,7 @@ export function mount(root) {
       let slot;
       // Eight local anchors; clamp only the cross-axis for cardinal positions.
       // A candidate with any overlap is ineligible, not merely penalized.
-      if (!suppliedLane && !p.surface.matches('canvas')) for (const width of ['', '205px']) {
+      if (!r.readoutOnly && !media && !p.surface.matches('canvas')) for (const width of ['', '205px']) {
         tip.style.inlineSize = width;
         const {width:w,height:h} = tip.getBoundingClientRect();
         if (w > bounds.right-bounds.left || h > bounds.bottom-bounds.top) continue;
@@ -193,22 +194,10 @@ export function mount(root) {
         tip.style.inlineSize = slot.width;
         tip.dataset.vaCaret = slot.side;
         tip.style.setProperty('--va-caret-at',`${slot.offset}px`);
-      } else {
-        tip.dataset.vaDocked = '';
-        tip.style.inlineSize = `${Math.min(496,reserve.width-4)}px`;
-        const {width,height} = tip.getBoundingClientRect();
-        const left = reserve.left+2, right = left+width;
-        // Absolutely-positioned controls can protrude into the start of a
-        // lane. Keep the dock inside it, clear of that protruding ink too.
-        const tops = [reserve.top+2, ...occupied.filter(b=>b.left<right && b.right>left && b.bottom>reserve.top).map(b=>b.bottom+4)].sort((a,b)=>a-b);
-        for (const top of tops) {
-          const box = {left,right,top,bottom:top+height};
-          if (contains(reserve,box) && !occupied.some(b=>overlaps(box,b))) { slot={box}; break; }
-        }
       }
       tip.hidden = !slot;
       host.toggleAttribute('data-va-status-only',!slot);
-      readout.toggleAttribute('data-va-tip-shown',!!slot);
+      readout.toggleAttribute('data-va-docked',!slot);
       if (!slot) return;
       tip.style.left = `${slot.box.left-origin.left-host.clientLeft}px`;
       tip.style.top = `${slot.box.top-origin.top-host.clientTop}px`;
@@ -302,8 +291,21 @@ export function mount(root) {
           if (!transform) continue;
           const matrix = ctm.inverse().multiply(transform);
           const attrs = Object.fromEntries([...el.attributes].filter(a => /^(d|points|cx|cy|r|rx|ry|x|y|width|height|x1|x2|y1|y2)$/.test(a.name)).map(a => [a.name, a.value]));
-          const arrow = el.getAttribute('marker-end');
-          overlay.append(shape(el.localName, { ...attrs, ...(arrow && cls === 'va-inspect-ring' ? {'marker-end':arrow} : {}), class: cls, transform: `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e} ${matrix.f})` }));
+          const transformAttr = `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e} ${matrix.f})`;
+          overlay.append(shape(el.localName, { ...attrs, class:cls, transform:transformAttr }));
+          if (cls === 'va-inspect-ring' && r.route) {
+            const css = win.getComputedStyle(el);
+            const original = shape(el.localName,{...attrs,transform:transformAttr,fill:'none',stroke:css.stroke,
+              'stroke-width':css.strokeWidth,'stroke-dasharray':css.strokeDasharray,'stroke-linecap':css.strokeLinecap,
+              'stroke-linejoin':css.strokeLinejoin,'vector-effect':css.vectorEffect});
+            if (el.hasAttribute('marker-end')) original.setAttribute('marker-end',el.getAttribute('marker-end'));
+            overlay.append(original);
+            for (const end of keyNodes.filter(k => linked(k,r) && k.matches('.dg-tip,.ring-tip,.ex-tip') && k.ownerSVGElement===p.svg)) {
+              const copy=end.cloneNode(true);
+              copy.removeAttribute('data-va-link'); copy.removeAttribute('data-va-linked');
+              overlay.append(copy);
+            }
+          }
         }
       }
       if (overlay && r.spotlight) {
@@ -311,7 +313,7 @@ export function mount(root) {
       }
       const head = make('div', 'va-inspect-heading');
       const swatch = make('span', 'va-inspect-swatch');
-      if (r.hue) swatch.dataset.vaHue = r.hue;
+      swatch.dataset.vaHue = media ? 'blue' : r.hue ?? 'blue';
       swatch.dataset.vaGlyph = r.glyph ?? 'square';
       head.append(swatch, make('bdi', '', r.name));
       const peers = p.together ? p.records.filter(q => q.x === r.x && q.series !== r.series) : [];
@@ -324,17 +326,20 @@ export function mount(root) {
         node.append(data);
         return node;
       };
-      const rows = (r.traceAt?.rows ?? r.rows).filter(v => String(v[1]) !== r.name || v[2]);
+      const rows = (r.traceAt?.rows ?? r.rows).filter(v => v[1] != null && v[1] !== '' && (String(v[1]) !== r.name || v[2]));
       const values = make('div','va-inspect-values');
       values.append(...rows.map(v => row(v[0], amount(v, '\u00a0'))));
       const comparisons = make('div','va-inspect-peers');
       comparisons.append(...compare.map(q => row(q.name, amount(q.rows[1], '\u00a0'))));
       tip.replaceChildren(head, values, ...(compare.length ? [comparisons] : []));
       const exact = [reading({ ...r, rows }), ...compare.map(q => `${q.name}: ${amount(q.rows[1])}`)].join(' · ');
-      if (status.textContent !== exact) status.textContent = exact;
+      if (status.textContent !== exact) { status.textContent = exact; status.scrollTop = 0; }
       stage.hidden = true;
-      tip.hidden = false;
-      place(r, p, anchor, avoid, marks);
+      tip.hidden = silent;
+      const visibleCopy = [r.el,...keyNodes.filter(el=>linked(el,r) && isVisible(el))].map(el=>
+        (el.innerText ?? el.textContent).replace(/\s+/g,' ').trim());
+      const repeats = compare.length===0 && rows.every(v=>visibleCopy.some(s=>s.includes(amount(v).replace(/\s+/g,' '))));
+      if (!silent) place(repeats ? {...r,readoutOnly:true} : r, p, anchor, avoid, marks);
     }
     // Interpolate on the rendered segment, never between disconnected paths.
     function tracePoint(r, local) {
@@ -360,7 +365,7 @@ export function mount(root) {
       if (direct || dedicated || !p.svg) {
         const target = e.target.closest('[data-va-datum], [data-va-part-datum]');
         const r = p.records.find(r => r.el === target);
-        if (r || direct || !p.svg) return r;
+        if (r || !p.svg || (direct && !p.svg.hasAttribute('data-va-proximity'))) return r;
         let nearest, best = 7;
         for (const r of p.records) if (r.route && isVisible(r.el)) {
           const m = r.el.getScreenCTM();
@@ -402,7 +407,7 @@ export function mount(root) {
         const limit = parts ? (at || r.geometry ? 12 : 24) : 40;
         const matches = hinted !== undefined && hinted !== false && keyOf(r) === hinted;
         if (!hit && !geometryHit && !matches && distance > limit) continue;
-        const score = (hit ? -1000 : geometryHit ? 12 : at ? 8 : 0) + (geometryHit ? Math.min(6, distance/30) : Math.hypot(dx * (p.axis === 'y' ? .01 : 1), dy * (p.axis === 'x' ? .01 : 1)));
+        const score = (hit ? -1000 - (r.hitRank ?? 0) : geometryHit ? 12 : at ? 8 : 0) + (geometryHit ? Math.min(6, distance/30) : Math.hypot(dx * (p.axis === 'y' ? .01 : 1), dy * (p.axis === 'x' ? .01 : 1)));
         // A mark's exact anchor wins over an enclosing region or tracer.
         const priority = parts && distance < 2 && !at && !hit ? distance - 20 : matches ? -12 : score;
         if (priority < best) { best = priority; nearest = r; if (at) r.traceAt = at; }
@@ -411,7 +416,8 @@ export function mount(root) {
     }
     function target(e) {
       if (!owns(e.target)) return [];
-      const hitPlots = plots.filter(p => p.surface.contains(e.target) && isVisible(p.surface));
+      const hitPlots = plots.filter(p => isVisible(p.surface) && (p.surface.contains(e.target) ||
+        (media && p.svg?.hasAttribute('data-va-proximity') && p.svg.parentElement.contains(e.target))));
       if (e.target.closest(keys)) for (const p of plots) {
         if (!hitPlots.includes(p) && isVisible(p.surface)) hitPlots.push(p);
       }
@@ -440,7 +446,10 @@ export function mount(root) {
       const [p, next] = target(e);
       cursor = e.pointerType === 'touch' ? undefined : { x: e.clientX, y: e.clientY };
       pinned = !!next && !(pinned && next === active);
-      if (pinned) show(p, next); else clear();
+      if (pinned) {
+        show(p,next);
+        if (media && e.pointerType === 'touch') readout.scrollIntoView({block:'nearest',behavior:'instant'});
+      } else clear();
     });
     listen(host, 'va-inspection-reset', () => { pinned = false; cursor = undefined; clear(); });
     if (parts) listen(host, 'va-inspect-project', () => {
@@ -497,7 +506,19 @@ export function mount(root) {
       if (dedicated || direct) next.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       show(entries.find(({ r }) => r === next).p, next);
     });
+    const visual = host.closest('.va-visual');
+    function alignReadout() {
+      if (!visual || !isVisible(host)) return;
+      const parent = readout.parentElement.getBoundingClientRect(), outer = visual.getBoundingClientRect();
+      const css = win.getComputedStyle(visual);
+      const left = outer.left + visual.clientLeft + parseFloat(css.paddingLeft);
+      const right = outer.right - (visual.offsetWidth - visual.clientWidth - visual.clientLeft) - parseFloat(css.paddingRight);
+      readout.style.marginLeft = `${left-parent.left}px`;
+      readout.style.width = `${right-left}px`;
+    }
+    alignReadout();
     const observer = new win.ResizeObserver(() => {
+      alignReadout();
       if (!active) return;
       const p = visible();
       if (isVisible(active.el) && isVisible(plot.surface)) show(plot, active);
@@ -510,7 +531,7 @@ export function mount(root) {
     });
     observer.observe(host);
     cleanup.push(() => {
-      observer.disconnect(); clear(); tip.remove(); readout.remove(); fallbackLane?.remove();
+      observer.disconnect(); clear(); tip.remove(); readout.remove();
       for (const [k, v] of prior) if (v === null) host.removeAttribute(k); else host.setAttribute(k, v);
     });
   }

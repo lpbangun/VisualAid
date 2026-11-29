@@ -56,7 +56,7 @@
 .va-frame button:disabled, .va-frame button[aria-disabled="true"] { color: var(--va-muted); background: var(--va-paper-3); cursor: default; }
 .va-frame .va-control-panel { padding: .85rem 1rem; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: .65rem; }
 :is(.va-frame, .va-controls) :is(textarea,input[type="text"],input[type="number"],input[type="search"])  { box-sizing: border-box; max-inline-size: 100%; min-block-size: 36px; font: inherit; color: var(--va-ink); background: var(--va-paper); border: 1px solid var(--va-rule); border-radius: .35rem; padding: .45rem .6rem; }
-.va-frame :is(textarea,input):focus-visible { outline: 2px solid var(--va-ink); outline-offset: 2px; }
+.va-frame :is(textarea,input):focus-visible { outline: 2px solid var(--va-blue-mark); outline-offset: 2px; box-shadow: 0 0 0 2px var(--va-paper); }
 .va-frame .va-control-enter { animation: va-control-enter 240ms ease-out both; }
 .va-option { position: relative; display: inline-flex; align-items: center; }
 .va-option input { position: absolute; opacity: 0; inset: 0; margin: 0; inline-size: 100%; block-size: 100%; cursor: pointer; }
@@ -87,7 +87,7 @@
 }
 .va-caption { display: block; font: 600 19px/1.3 var(--va-serif); margin-block: 8px 4px; }
 .va-visual { order: -1; min-inline-size: 0; padding: 16px; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 12px; }
-.va-visual:has(> [data-va-inspection]) { padding-block-end: 0; }
+.va-visual:has(> [data-va-inspection]) { padding-block-end: 12px; }
 .va-visual > svg { display: block; max-inline-size: 100%; block-size: auto; }
 .va-marker { flex: none; fill: var(--va-hue-mark); stroke: var(--va-hue-mark); }
 .va-alt > summary { color: var(--va-ink-2); cursor: pointer; width: fit-content; font-size: 14px; }
@@ -156,8 +156,8 @@
 .va-frame [data-va-inspection]:focus-visible { outline: 2px solid var(--va-blue-mark); outline-offset: 4px; border-radius: 6px; }
 .va-visual:has(> [data-va-inspection]:focus-visible) { outline:2px solid var(--va-blue-mark); outline-offset:-2px; }
 .va-visual > [data-va-inspection]:focus-visible { outline:none; }
-.va-frame :is([data-va-part-datum], [data-va-plot="dom"] [data-va-datum])[data-va-focused] {
-  outline: 2px solid var(--va-blue-mark); outline-offset: 2px; border-radius: 6px; box-shadow: 0 0 0 2px var(--va-paper);
+.va-frame [data-va-inspection] :is([data-va-part-datum][data-va-focused], [data-va-plot="dom"] [data-va-datum][data-va-focused], li[data-va-linked], li[data-va-key-focused]) {
+  outline:2px solid var(--va-blue-mark); outline-offset:-2px; box-shadow:inset 0 0 0 4px var(--va-paper); border-radius:4px; text-decoration:none;
 }
 .va-inspect-tip {
   position: absolute; z-index: 2; pointer-events: none;
@@ -183,13 +183,7 @@
 .va-inspect-tip[data-va-caret="bottom"]::after { bottom: -5px; border-left: 0; border-top: 0; }
 .va-inspect-tip[data-va-caret="left"]::after { left: -5px; border-right: 0; border-top: 0; }
 .va-inspect-tip[data-va-caret="right"]::after { right: -5px; border-left: 0; border-bottom: 0; }
-.va-inspect-tip[data-va-docked] { max-width: calc(100% - 4px); }
-.va-inspect-tip[data-va-docked] :is(.va-inspect-values,.va-inspect-peers) { display: flex; flex-wrap: wrap; gap: 2px 16px; }
-.va-inspect-tip[data-va-docked] .va-inspect-row { display: inline; }
-.va-inspect-tip[data-va-docked] .va-inspect-row > :first-child:not(:only-child)::after { content: ': '; }
-.va-inspect-tip[data-va-docked] .va-inspect-row > bdi { overflow-wrap: anywhere; white-space: normal; }
-[data-va-pinned] > .va-inspect-tip .va-inspect-heading::after { content: 'Pinned'; margin-inline-start: auto; color: var(--va-blue-ink); font-size: 14px; }
-[data-va-pinned] .va-inspect-ring { stroke-width: 3; }
+[data-va-pinned] .va-inspect-status::before { content:'Pinned · '; color:var(--va-blue-ink); font-weight:650; }
 .va-inspect-row { display: flex; justify-content: space-between; gap: 8px; }
 .va-inspect-row > :first-child { color: var(--va-ink-3); min-width: 0; }
 .va-inspect-row > :last-child { text-align: end; flex: 0 1 auto; min-width: 0; }
@@ -201,18 +195,13 @@
   font: 14px/18px var(--va-sans); font-variant-numeric: lining-nums tabular-nums;
   color: var(--va-ink-3); overflow: auto;
 }
-.va-inspect-readout { position: relative; padding-block: 6px 8px; min-block-size: 52px; }
-.va-inspect-readout .va-inspect-stage { inset-block-start: 6px; }
-.va-inspect-status { height: 38px; }
-.va-inspect-readout[data-va-tip-shown] .va-inspect-status { position:absolute; inset:0 auto auto 0; inline-size:1px; block-size:1px; clip-path:inset(50%); overflow:hidden; }
-.va-inspect-stage { position: absolute; inset: 0; }
-[data-va-tip-lane] { display: none; }
-[data-va-inspection]:has(> .va-inspect-tip) > [data-va-tip-lane] { display: block; height: var(--va-tip-space, 144px); }
-[data-va-inspection] > .va-inspect-spare { padding-block-start: 1px; }
-.q-responsive { --va-tip-space: 92px; }
-:is([data-va-kind="multi-line"], [data-va-kind="slope"]) .q-responsive { --va-tip-space: 120px; }
-:is([data-va-kind="timeline"], [data-va-kind="system-3d"], [data-va-kind="vector-field"], [data-va-kind="network-schematic"]) { --va-tip-space: 164px; }
-:is([data-va-kind="token-strip"], [data-va-kind="annotated-photo"]) { --va-tip-space: 112px; }
+.va-inspect-readout { position:relative; padding-block-start:8px; }
+.va-inspect-status { height:18px; overscroll-behavior:contain; scrollbar-width:thin; }
+.va-inspect-stage { position:absolute; inset:8px 0 0; pointer-events:none; }
+.va-frame math :is(mi, mn, mo) { font-family:var(--va-serif); }
+.va-frame math mi { font-style:italic; mathvariant:normal; }
+.va-frame [data-va-inspection] math [data-va-focused] { outline-offset:3px; box-shadow:0 0 0 3px var(--va-paper); border-radius:3px; }
+[data-va-tip-lane]:empty { display:none; }
 .va-inspect-overlay { pointer-events: none; }
 .va-inspect-overlay :is(.va-inspect-guide,.va-inspect-halo,.va-inspect-ring) { vector-effect: non-scaling-stroke; fill: none; }
 .va-inspect-guide { stroke: var(--va-rule); stroke-width: 1; stroke-dasharray: 5 4; }
@@ -223,7 +212,7 @@ svg .va-inspect-overlay .va-inspect-axis-value {
   font: 600 14px var(--va-sans); fill: var(--va-ink);
 }
 .va-inspect-axis-chip { fill: var(--va-paper); }
-@media (max-width: 450px) { .va-inspect-status { height: 54px; } .va-inspect-readout { min-block-size: 68px; } }
+@media (max-width:450px) { .va-inspect-status { height:54px; } }
 @media (forced-colors: active) {
   .va-inspect-ring, .va-inspect-guide { stroke: currentColor; }
   .va-inspect-halo { stroke: var(--va-paper); }

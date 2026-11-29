@@ -31,6 +31,8 @@ ${s} .va-img-pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
 ${s} .va-img-strip > li { min-width: 0; display: grid; grid-template-rows: auto auto auto 1fr auto; }
 ${s} .va-img-strip .va-img-canvas { align-self: start; }
 ${s} .va-img-frame-head { display: flex; gap: .45rem; align-items: center; margin-block-end: .25rem; min-height: 2rem; }
+${s} .va-img-frame-head span { flex: none; white-space: nowrap; }
+${s} .va-img-pair > li { grid-row: span 4; grid-template-rows: subgrid; row-gap: .2rem; }
 ${s} .va-img-next { padding-block-start: .35rem; border-block-start: 2px dashed var(--va-hue-mark); }
 ${s} :is(.va-img-split-labels,.va-img-split-credits) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
 ${s} .va-img-split-labels { font-weight: 700; margin-block-end: .3rem; }

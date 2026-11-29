@@ -27,11 +27,16 @@ export const render = ({ series }, { hue }) => strips(series,hue,(s,x,h,i,left,r
     const ticks=s.five.map((v,j)=>{
       const xx=x(v), inner=j>0 && j<4;
       const yy=j===1 ? mid-8 : j===3 ? mid+8 : mid;
-      return record(line(xx,yy-(inner?9:8),xx,yy+(inner?9:8),j===2?'q-median':'q-whisker'),xx,yy,i,s.title,h,[['Statistic',headers[j]],reading(s.y,v)]);
+      const positions=[lo,q1,middle,q3,hi];
+      const a = j ? (positions[j-1]+xx)/2 : xx-8;
+      const b = j<4 ? (xx+positions[j+1])/2 : xx+8;
+      return record(line(xx,yy-(inner?9:8),xx,yy+(inner?9:8),j===2?'q-median':'q-whisker'),xx,yy,i,s.title,h,
+        [['Statistic',headers[j]],reading(s.y,v)],{hit:[a,mid-15,b,mid+16],order:i*5+j,spotlight:true});
     }).join('');
     const anatomy=i===0 ? text(Math.max(left+29,Math.min(middle,right-28)),mid-33,'Median','middle','q-strong','data-va-axis-label=""') +
-      line(middle,mid-27,middle,mid-15,'q-drop')+text(Math.max(left+42,Math.min((q1+q3)/2,right-41)),mid+33,'Middle half','middle','q-ink','data-va-axis-label=""') : '';
-    return line(lo,mid,hi,mid,'q-whisker')+rect(q1,mid-14,q3-q1,28,'q-outline')+ticks+anatomy;
+      line(middle,mid-27,middle,mid-15,'q-drop')+text(Math.max(left+42,Math.min((q1+q3)/2,right-41)),mid+33,'Middle half','middle','q-strong','data-va-axis-label=""') : '';
+    const box=rect(q1,mid-14,q3-q1,28,'q-outline').replace('<rect ','<rect data-va-inspect-obstacle="" ');
+    return line(lo,mid,hi,mid,'q-whisker','data-va-inspect-obstacle=""')+box+ticks+anatomy;
   }};
 });
 export const examples = [

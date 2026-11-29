@@ -1,7 +1,7 @@
 export { mount } from '../../lib/inspect.mjs';
 import { identifier, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { hueById } from '../../tokens.mjs';
-import { axisName } from '../../drawing.mjs';
+import { axisName, formatValue } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { bindOne, exactFallback as fallback, individualAlt, result, rowLabel } from '../../lib/quantity/data.mjs';
 import { axisTitle, chartStyles, horizontalAxis, line, record, rect, responsive, svg, text, verticalAxis } from '../../lib/quantity/chart.mjs';
@@ -38,7 +38,7 @@ export const styles = chartStyles(id);
 export function render({ name, measurement, buckets }) {
   const hue=hueById.blue, count={label:'Count'};
   return responsive((w,narrow)=>{
-    const left=42,right=w-22,top=narrow ? 96 : 52,bottom=top+(narrow?183:219);
+    const left=42,right=w-22,top=44,bottom=top+(narrow?183:219);
     const y=verticalAxis(buckets.map(b=>b.count),left,right,top,bottom,{integer:true,zero:true,divisions:4});
     const domain=[buckets[0].from,buckets.at(-1).to];
     const ticks=[...buckets.filter((_,i)=>!narrow || buckets.length<=5 || i%2===0).map(b=>b.from),domain[1]];
@@ -46,7 +46,7 @@ export function render({ name, measurement, buckets }) {
     const marks=buckets.map((b,i)=>{
       const l=x.scale(b.from),r=x.scale(b.to),cy=y.scale(b.count),cx=(l+r)/2;
       const shape=b.count ? rect(l+.3,cy,r-l-.6,bottom-cy,'q-bar') : line(l+.3,bottom,r-.3,bottom,'q-base');
-      return record(shape,cx,cy,0,name,hue,[[measurement.label,range(b,i===buckets.length-1),measurement.unit],['Count',b.count]],{hit:[l,top-10,r,bottom+1]})+
+      return record(shape,cx,cy,0,name,hue,[['From',b.from,measurement.unit],[i===buckets.length-1?'Through':'Up to, not including',formatValue(b.to),measurement.unit],['Count',b.count]],{hit:[l,top-10,r,bottom+1]})+
         text(cx,cy-8,b.count,'middle','q-value');
     }).join('');
     return svg(w,bottom+54,`${name} · Count by ${axisName(measurement)}`,axisTitle(left,16,count)+y.markup+x.markup+marks+

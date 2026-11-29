@@ -29,34 +29,42 @@ export function compile({ dataset, mode = 'bar' }, ctx) {
 }
 export const styles = chartStyles(id, `
 & .q-part-key { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.55rem 1rem; list-style:none; padding:0; margin-block:0 .65rem; }
-& .q-part-key li { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.15rem .45rem; align-items:center; padding-block:.3rem; border-block-end:1px solid var(--va-grid); font-size:14px; }
-& .q-part-key .q-part-metrics { grid-column:2; display:flex; flex-wrap:wrap; gap:.15rem .55rem; font-variant-numeric:tabular-nums; }
-& .q-part-metrics > span { white-space:nowrap; color:var(--va-ink-3); }
+& .q-part-key li { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.15rem .45rem; grid-template-rows:auto 1fr; align-items:start; padding-block:.3rem; border-block-end:1px solid var(--va-grid); font-size:14px; }
+& .q-part-key .q-part-metrics { grid-column:2; display:grid; gap:.1rem; }
+& .q-part-metrics > span { color:var(--va-ink-3); }
+& .q-part-key:has(> :last-child:nth-child(4)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+& .q-cell-glyph .va-marker { fill:var(--va-paper); stroke:var(--va-paper); }
+& .q-cell-light .va-marker { fill:var(--va-ink); stroke:var(--va-ink); }
 `);
 export function render({ mode, name, total, unit, parts }, { hue }) {
   const hues = seriesHues(hue.id, parts.length);
   const label = `${name} · Total ${formatValue(total, unit)}`;
-  const rows = p => [['Part',p.value,unit],['Share',percent(p.share)],['Total',total,unit],...(mode==='grid'?[['Squares',p.cells]]:[])];
-  const legend = `<ul class="q-part-key">${parts.map((p,i)=>`<li>${atMarker(hues[i],8,8,16)}<bdi>${e(p.label)}</bdi><span class="q-part-metrics"><strong>${percent(p.share)}</strong><span>${e(formatValue(p.value,unit))}</span>${mode==='grid'?`<span>${p.cells} squares</span>`:''}</span></li>`).join('')}</ul>`;
+  const rows = p => [['Part',p.value,unit],['Share',percent(p.share)],['Total',total,unit]];
+  const labelFor = p => `${percent(p.share)} · ${formatValue(p.value,unit)}`;
+  const legend = `<ul class="q-part-key">${parts.map((p,i)=>`<li>${atMarker(hues[i],8,8,16)}<bdi>${e(p.label)}</bdi><span class="q-part-metrics"><strong>${e(labelFor(p))}</strong>${mode==='grid'?`<span>${p.cells} squares</span>`:''}</span></li>`).join('')}</ul>`;
   return responsive((w,narrow)=>{
     if (mode==='grid') {
-      const cell=narrow?20:25, left=(w-10*cell)/2;
+      const cell=narrow?26:35, left=(w-10*cell)/2;
       let i=0;
-      const cells=parts.map((p,s)=>hueGroup(hues[s],Array.from({length:p.cells},()=>{
+      const cells=parts.map((p,s)=>hueGroup(hues[s],Array.from({length:p.cells},(_,j)=>{
         const x=left+cell*(i%10),y=8+cell*Math.floor(i++/10), cx=x+cell/2,cy=y+cell/2;
-        return record(rect(x+1,y+1,cell-2,cell-2,'q-outline'),cx,cy,s,p.label,hues[s],rows(p),{hit:[x,y,x+cell,y+cell]})+atMarker(hues[s],cx,cy,9);
+        const h=hues[s], ink=['green','amber'].includes(h.id)?'q-cell-light':'q-cell-glyph';
+        return record(rect(x+1,y+1,cell-2,cell-2,'q-bar'),cx,cy,s,p.label,h,[...rows(p),['Square',`${j+1} of ${p.cells}`]],{hit:[x,y,x+cell,y+cell]})+
+          `<g class="${ink}" pointer-events="none">${atMarker(h,cx,cy,8)}</g>`;
       }).join(''))).join('');
       return legend+svg(w,10*cell+21,label,cells)+note('One square ≈ 1 percentage point (largest-remainder rounding).');
     }
+    const direct = parts.every(p=>fits(p.label,p.share*w-4) && fits(labelFor(p),p.share*w-4));
     let left=0;
     const segments=parts.map((p,i)=>{
       const width=p.share*w,cx=left+width/2,x=left+1,bw=Math.max(0,width-2);
       left+=width;
       const h=hues[i],mark=rect(x,42,bw,36,'q-bar');
-      return hueGroup(h,record(mark,cx,60,i,p.label,h,rows(p))+(fits(p.label,bw-5)?text(cx,32,p.label,'middle','q-strong q-ink','data-va-axis-label=""'):'')+
-        (fits(percent(p.share),bw-5)?text(cx,100,percent(p.share),'middle','q-value') : ''));
+      const ink=['green','amber'].includes(h.id)?'q-cell-light':'q-cell-glyph';
+      return hueGroup(h,record(mark,cx,60,i,p.label,h,rows(p))+(direct ? text(cx,32,p.label,'middle','q-strong q-ink')+
+        text(cx,100,labelFor(p),'middle','q-value') : bw >= 14 ? `<g class="${ink}" pointer-events="none">${atMarker(h,cx,60,12)}</g>` : ''));
     }).join('');
-    return legend+svg(w,111,label,segments);
+    return (direct?'':legend)+svg(w,direct?111:89,label,segments);
   });
 }
 export const examples = [

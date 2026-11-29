@@ -3,9 +3,9 @@ import { datum, inspectionPlot } from '../inspect.mjs';
 
 export const e = escape;
 export const size = n => Number(n.toFixed(4));
-export const text = (x, y, content, anchor = 'start', cls = '', extra = '') => `<text x="${size(x)}" y="${size(y)}" text-anchor="${anchor}" class="${cls}"${extra ? ` ${extra}` : ''}>${e(content)}</text>`;
+export const text = (x, y, content, anchor = 'start', cls = '', extra = '') => `<text x="${size(x)}" y="${size(y)}" text-anchor="${anchor}" class="${cls}"${extra ? ` ${extra}` : ''}>${e(String(content).replace(/^-(?=\d)/,'−'))}</text>`;
 export const textBox = (x, y, w, h, content, align = 'start') => `<foreignObject x="${x}" y="${y}" width="${w}" height="${h}" data-va-axis-label=""><div class="q-label-box q-label-${align}" xmlns="http://www.w3.org/1999/xhtml"><bdi>${e(content)}</bdi></div></foreignObject>`;
-export const line = (x, y, x2, y2, cls = '') => `<line x1="${size(x)}" y1="${size(y)}" x2="${size(x2)}" y2="${size(y2)}" class="${cls}"/>`;
+export const line = (x, y, x2, y2, cls = '', attrs = '') => `<line x1="${size(x)}" y1="${size(y)}" x2="${size(x2)}" y2="${size(y2)}" class="${cls}"${attrs ? ` ${attrs}` : ''}/>`;
 export const rect = (x, y, w, h, cls = '') => `<rect x="${size(x)}" y="${size(y)}" width="${Math.max(0, size(w))}" height="${Math.max(0, size(h))}" class="${cls}"/>`;
 export const hueGroup = (h, body) => `<g data-va-hue="${h.id}">${body}</g>`;
 export const atMarker = (h, x, y, s = 12) => marker(h, { x: size(x - s / 2), y: size(y - s / 2), size: s });
@@ -36,14 +36,15 @@ export function axisTitle(x, y, measure, anchor = 'start', max) {
 export const record = (mark, x, y, series, name, hue, rows, opts = {}) => datum(mark, { x, y, series, name, hue: hue.id, rows, ...opts });
 export const reading = (axis, v) => [axis.label, v, axis.unit];
 
-export function dot(x, y, index = 0) {
+export const dotGlyph = index => ['circle','square','diamond','triangle'][index % 4];
+export function dot(x, y, index = 0, scale = 1) {
   x = size(x); y = size(y);
-  const polygon = offsets => `<polygon class="q-dot-mark" points="${offsets.map(([dx,dy]) => `${x+dx},${y+dy}`).join(' ')}"/>`;
+  const polygon = offsets => `<polygon class="q-dot-mark" points="${offsets.map(([dx,dy]) => `${size(x+dx*scale)},${size(y+dy*scale)}`).join(' ')}"/>`;
   switch (index % 4) {
-    case 1: return `<rect class="q-dot-mark" x="${x-5}" y="${y-5}" width="10" height="10" rx="1"/>`;
+    case 1: return `<rect class="q-dot-mark" x="${x-5*scale}" y="${y-5*scale}" width="${10*scale}" height="${10*scale}" rx="1"/>`;
     case 2: return polygon([[0,-7],[7,0],[0,7],[-7,0]]);
     case 3: return polygon([[0,-7],[7,4],[-7,4]]);
-    default: return `<circle class="q-dot-mark" cx="${x}" cy="${y}" r="5.5"/>`;
+    default: return `<circle class="q-dot-mark" cx="${x}" cy="${y}" r="${5.5*scale}"/>`;
   }
 }
 
@@ -73,13 +74,13 @@ export function horizontalAxis(values, left, right, top, bottom, { grid = true, 
   const { domain, ticks } = explicit ? { domain: explicit, ticks: choose } : (tight ? tightAxis : nice)(values, opts);
   const scale = linearScale(domain, [left, right]);
   return { scale, ticks, markup: (grid ? ticks.map(t => line(scale(t), top, scale(t), bottom, opts.zero && t === 0 ? 'q-base' : 'q-grid')).join('') : '') +
-    `<g transform="translate(${left} ${bottom})">${axis(t => scale(t) - left, ticks, { length: right - left })}</g>` };
+    `<g transform="translate(${left} ${bottom})">${axis(t => scale(t) - left, ticks, { length: right - left }).replace(/>(-)(?=\d)/g,'>−')}</g>` };
 }
 export function verticalAxis(values, left, right, top, bottom, opts = {}) {
-  const { domain, ticks } = (opts.tight ? tightAxis : nice)(values, opts);
+  const { domain, ticks } = opts.domain ? {domain:opts.domain,ticks:opts.ticks} : (opts.tight ? tightAxis : nice)(values, opts);
   const scale = linearScale(domain, [bottom, top]);
-  return { scale, ticks, markup: ticks.map(t => line(left, scale(t), right, scale(t), opts.zero && t === 0 ? 'q-base' : 'q-grid')).join('') +
-    `<g transform="translate(${left} ${top})">${axis(t => scale(t) - top, ticks, { orientation: 'left', length: bottom - top })}</g>` };
+  return { scale, ticks, markup: ticks.filter(t=>!opts.skipBottom || t!==domain[0]).map(t => line(left, scale(t), right, scale(t), opts.zero && t === 0 ? 'q-base' : 'q-grid')).join('') +
+    `<g transform="translate(${left} ${top})">${axis(t => scale(t) - top, ticks, { orientation: 'left', length: bottom - top }).replace(/>(-)(?=\d)/g,'>−')}</g>` };
 }
 
 export function chartStyles(id, extra = '') {

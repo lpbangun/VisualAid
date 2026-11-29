@@ -12,22 +12,20 @@ export function compile({ dataset, headline, comparison }, ctx) {
   requireAt(d.rows[headline], '/fields/headline', 'Choose an existing headline row.');
   requireAt(d.rows[comparison] && comparison !== headline, '/fields/comparison', 'Choose an existing row distinct from the headline.');
   const a = d.rows[headline], b = d.rows[comparison];
-  const spec = { title: d.title, measure: axisName(d.y), current: { label: rowLabel(d, a), value: a.y }, baseline: { label: rowLabel(d, b), value: b.y },
+  const spec = { title: d.title, measure: axisName(d.y), label:d.y.label, current: { label: rowLabel(d, a), value: a.y }, baseline: { label: rowLabel(d, b), value: b.y },
     unit: d.y.unit, delta: round(a.y - b.y) };
   return result(spec, [paragraph(`${spec.title} · ${spec.measure}`), table(['Role', axisName(d.x), spec.measure],
     [['Headline', spec.current.label, formatValue(a.y, d.y.unit)], ['Comparison', spec.baseline.label, formatValue(b.y, d.y.unit)]]),
     paragraph(`Headline minus comparison: ${signed(spec.delta, deltaUnit(spec.unit))}${spec.unit === '%' ? ' (percentage points)' : ''}.`)]);
 }
-export function render({ title, measure, current, baseline, unit, delta }) {
-  const display = n => n && Math.abs(n) < .01 ? n : round(n,2);
-  const headline = display(current.value), change = display(delta);
-  return `<div class="q-stat"><header>${e(title)} · ${e(measure)}</header><div class="q-headline"><strong>${headline!==current.value?'≈ ':''}${e(formatValue(headline,unit))}</strong><bdi>${e(current.label)}</bdi></div><div class="q-comparison"><strong>${delta > 0 ? '↑' : delta < 0 ? '↓' : '—'} ${change!==delta?'≈ ':''}${e(signed(change,deltaUnit(unit)).replace(/^-/,'−'))}</strong> vs <bdi>${e(baseline.label)}</bdi> (${e(formatValue(baseline.value,unit))})</div></div>`;
+export function render({ title, measure, label, current, baseline, unit, delta }) {
+  return `<div class="q-stat"><header>${e(title)} · ${e(label ?? measure)}</header><div class="q-headline"><strong>${e(formatValue(current.value,unit))}</strong><bdi>${e(current.label)}</bdi></div><div class="q-comparison"><strong>${delta > 0 ? '↑' : delta < 0 ? '↓' : '—'} ${e(signed(delta,deltaUnit(unit)).replace(/^-/,'−'))}</strong> vs <bdi>${e(baseline.label)}</bdi> (${e(formatValue(baseline.value,unit))})</div></div>`;
 }
 export const styles = chartStyles(id, `
-& .q-stat { padding: 7px 8px; }
+& .q-stat { max-inline-size: 460px; margin-inline: auto; padding: 8px; }
 & .q-stat header { font-size: 15px; font-weight: 650; }
 & .q-headline { display: flex; flex-wrap: wrap; column-gap: .75rem; align-items: baseline; }
-& .q-headline strong { color: var(--va-hue-ink); font-size: 28px; line-height: 1.13; font-variant-numeric: tabular-nums; }
+& .q-headline strong { color: var(--va-hue-ink); font-size: 28px; line-height: 1.13; font-variant-numeric: proportional-nums lining-nums; }
 & .q-comparison { margin-block-start: .35rem; font-size: 15px; }
 @media (forced-colors: active) { & .q-stat { border-color: currentColor; } }
 `);

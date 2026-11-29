@@ -4,6 +4,8 @@ import { dataExample } from '../../reference/examples.mjs';
 import { renderBlock } from '../../frame.mjs';
 import { align, altOf, bindSeries, individualAlt, rowLabel, sameAxes, sameRows, seriesIds, withPointNames } from '../../lib/quantity/data.mjs';
 import { chartStyles } from '../../lib/quantity/chart.mjs';
+import { inspectPart } from '../../lib/inspect.mjs';
+export { mount } from '../../lib/inspect.mjs';
 import { exactSource, matrixAltBlocks, textTableAlt } from '../../lib/table-evidence.mjs';
 
 export const id = 'value-table';
@@ -41,25 +43,22 @@ export function compile(fields, ctx) {
 }
 
 const suffix = unit => !unit || unit === '1' ? '' : unit === '%' ? '%' : ` ${unit}`;
-export function measurementTable({headers,rows}, meta) {
+export function measurementTable({headers,rows}, meta, inspection = false, showUnits = true) {
   const column = i => i===0 ? meta.x : !meta.last || i===headers.length-1 ? meta.value : undefined;
   const numeric = (s,i) => {
     const unit = suffix(column(i));
     const value = unit && s.endsWith(unit) ? s.slice(0,-unit.length) : s;
     return /^(-?\d+)(\.\d+)?$/.test(value) && (i>0 && column(i) !== undefined || i===0 && meta.x !== undefined) ? value : null;
   };
-  const digits = headers.map((_,i)=>Math.max(0,...rows.map(r=>numeric(r[i],i)?.split('.')[1]?.length ?? 0)));
-  const shared = !meta.last && headers.length > 2 && suffix(meta.value);
+  const shared = showUnits && !meta.last && headers.length > 2 && suffix(meta.value);
   const header = headers.map((label,i)=>{
     const unit=column(i);
-    return (shared && i > 0) || !suffix(unit) || label.endsWith(`(${unit})`) ? label : `${label} (${unit})`;
+    return !showUnits || (shared && i > 0) || !suffix(unit) || label.endsWith(`(${unit})`) ? label : `${label} (${unit})`;
   });
-  return `<table class="va-table"><thead>${shared ? `<tr><td></td><th class="q-shared-unit" scope="colgroup" colspan="${headers.length-1}">${escape(meta.value)}</th></tr>` : ''}<tr>${header.map((s,i)=>`<th scope="col"${digits[i] || rows.some(r=>numeric(r[i],i)!==null) ? ' class="q-col-number"' : ''}><bdi>${escape(s)}</bdi></th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((s,i)=>{
+  return `<table class="va-table"><thead>${shared ? `<tr><td></td><th class="q-shared-unit" scope="colgroup" colspan="${headers.length-1}">${escape(meta.value)}</th></tr>` : ''}<tr>${header.map((s,i)=>`<th scope="col"${rows.some(r=>numeric(r[i],i)!==null) ? ' class="q-col-number"' : ''}><bdi>${escape(s)}</bdi></th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((s,i)=>{
     const tag=i?'td':'th', n=numeric(s,i);
-    if (n===null) return `<${tag}${i?'':' scope="row"'}><bdi>${escape(s)}</bdi></${tag}>`;
-    const [whole,frac='']=n.split('.');
-    const pad=digits[i]-frac.length;
-    return `<${tag}${i?'':' scope="row"'} class="q-decimal"><bdi>${whole}${frac ? `.${frac}` : ''}<span aria-hidden="true">${digits[i] && !frac ? '.' : ''}${'0'.repeat(pad)}</span></bdi></${tag}>`;
+    const part = inspection ? ` ${inspectPart({name:row[0],hue:'blue',rows:i ? [[headers[i],s]] : row.slice(1).map((v,j)=>[headers[j+1],v])})}` : '';
+    return `<${tag}${i?'':' scope="row"'}${n===null?'':' class="q-decimal"'}${part}><bdi>${escape(n ?? s)}</bdi></${tag}>`;
   }).join('')}</tr>`).join('')}</tbody></table>`;
 }
 export function render({ blocks, text, units = [] }) {
@@ -70,23 +69,26 @@ export function render({ blocks, text, units = [] }) {
       return renderBlock(block.type==='paragraph' && ending && block.text.endsWith(ending) ? {...block,text:block.text.slice(0,-ending.length)} : block);
     }
     const meta=units[i++];
-    return `<div class="q-sheet${text ? ' q-sheet-text' : ''}"${block.headers.length > 4 && !text ? ' tabindex="0" role="region" aria-label="Exact values; scroll across columns"' : ''}>${meta ? measurementTable(block,meta) : renderBlock(block)}</div>`;
+    return `<div class="q-table-inspection" data-va-inspection data-va-direct aria-label="Exact values"><div class="q-sheet${text ? ' q-sheet-text' : ''}"${block.headers.length > 4 ? ' tabindex="0" role="region" aria-label="Scroll across columns"' : ''}>${measurementTable(block,meta ?? {},true)}</div><div data-va-tip-lane></div></div>`;
   }).join('');
 }
 export const styles = chartStyles(id, `
-& .q-sheet { max-inline-size: 620px; overflow-x: auto; }
-& .q-sheet:not(:has(.q-col-number:first-child)) { max-inline-size: 460px; }
+& .q-table-inspection { max-inline-size: 620px; margin-inline: auto; --va-tip-space: 100px; }
+& .q-sheet { overflow-x: auto; }
+& .q-sheet .va-table { table-layout: fixed; }
+& .q-sheet[tabindex] .va-table { table-layout: auto; }
 & > p { font-weight: 650; font-size: 15px; }
 & .q-sheet .va-table { font-size: 14px; border-block-start: 2px solid var(--va-hue-ink); }
 & .q-sheet .va-table thead { background: var(--va-hue-tint); }
 & .q-sheet .va-table tbody tr:nth-child(even) { background: var(--va-paper-3); }
 & .q-sheet .va-table tbody th { font-weight: 600; }
-& .q-sheet:not(.q-sheet-text) .va-table :is(th, td):not(:first-child) { text-align: end; }
+& .q-sheet:not(.q-sheet-text) .va-table :is(th, td):not(:first-child) { text-align: center; }
 & .q-sheet .va-table :is(th, td) { padding: .5rem .55rem; }
 & .q-decimal bdi { white-space:nowrap; font-variant-numeric:tabular-nums; }
-& .q-sheet .va-table :is(.q-decimal,.q-col-number) { text-align:end; }
-& .q-sheet .va-table th.q-shared-unit { text-align:center; }
-& .q-decimal span { color:var(--va-ink-3); }
+& .q-sheet .va-table :is(.q-decimal:first-child,.q-col-number:first-child) { text-align:start; }
+& .q-sheet .va-table th.q-shared-unit { text-align:center; border-block-end-color:var(--va-rule); }
+& .q-sheet .va-table tr:has([data-va-focused]) { background:var(--va-blue-tint); }
+& .q-sheet .va-table [data-va-focused] { outline-offset:-2px; border-radius:0; box-shadow:none; }
 & .q-sheet[tabindex] :is(th, td) { white-space: nowrap; }
 `);
 export const examples = [

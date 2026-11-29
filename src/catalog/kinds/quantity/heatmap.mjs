@@ -63,7 +63,7 @@ export function render(spec) {
   const bins = v => min === max ? 2 : Math.min(4, Math.floor((v - min) / (max - min) * 5));
 
   const view = responsive((w, narrow) => {
-    const left = Math.min(narrow?82:128, Math.max(49,...vertical.map(s=>widthOf(s)+12))), right = w - 12, top = narrow && horizontal.length <= 6 && vertical.length <= 6 ? 79 : 39;
+    const left = Math.min(narrow?82:128, Math.max(49,...vertical.map(s=>widthOf(s)+12))), right = w - 12, top = 31;
     const cellW = (right - left) / horizontal.length;
     const cellH = Math.min(narrow ? 34 : 38, Math.max(3.2, (narrow ? 180 : 246) / vertical.length));
     const bottom = top + vertical.length * cellH;
@@ -82,7 +82,7 @@ export function render(spec) {
       const gap = compact ? 1 : 0;
       const cx=px+cellW/2, cy=py+cellH/2;
       return cell(px+gap,py+gap,cellW-gap*2,cellH-gap*2,value,bins,compact && texture==='auto'?'q-dot-dense':textureClass,mark=>
-        record(mark,cx,cy,i,y.label,hueById.blue,[[xLabel,horizontal[j]],[yLabel,vertical[i]],[y.label,value,y.unit]],{hit:[px,py,px+cellW,py+cellH]})) +
+        record(mark,cx,cy,i,`${vertical[i]} × ${horizontal[j]}`,hueById.blue,[[xLabel,horizontal[j]],[yLabel,vertical[i]],[y.label,value,y.unit]],{hit:[px,py,px+cellW,py+cellH],cell:[j,i],order:i*horizontal.length+j})) +
         (compact && texture!=='dots' && fits(formatValue(value),cellW-6) ? text(cx,cy+5,formatValue(value),'middle',`q-heat-number${bins(value)>=3?' q-heat-reverse':''}`) : '');
     }).join('')).join('');
     const labels = vertical.map((label, i) => yTicks.has(i) ? text(left - 6, top + (i + .5) * cellH + 4, yNumbered ? i + 1 : label, 'end', '', 'data-va-axis-label=""') : '').join('') +
@@ -93,9 +93,9 @@ export function render(spec) {
   });
   const steps = min === max ? [2] : [0,1,2,3,4];
   const marks = min === max ? [min] : [min, min/2+max/2, max];
-  const legend = `<div class="q-heat-key"><svg width="240" height="12" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true">${steps.map((v,i) => rect(i*240/steps.length,0,240/steps.length,12,'q-heat-tint') + rect(i*240/steps.length,0,240/steps.length,12,`q-heat-level q-heat-${v}`)).join('')}</svg><div class="q-heat-scale" aria-label="Colour scale for ${e(y.label)}">${marks.map(n => `<bdi>${e(formatValue(+n.toPrecision(6), y.unit))}</bdi>`).join('')}</div></div>`;
+  const legend = `<div class="q-heat-key"><svg width="240" height="12" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true">${steps.map((v,i) => rect(i*240/steps.length,0,240/steps.length,12,'q-heat-tint') + rect(i*240/steps.length,0,240/steps.length,12,`q-heat-level q-heat-${v}`)).join('')}</svg><div class="q-heat-scale" aria-label="Colour scale for ${e(y.label)}">${marks.map(n => `<bdi>${e(formatValue(+n.toPrecision(6), y.unit).replace(/^-(?=\d)/,'−'))}</bdi>`).join('')}</div></div>`;
   const dense = horizontal.length > 8 || vertical.length > 6;
-  const inspect = dense ? `<details class="q-heat-inspect"><summary>Inspect exact cells</summary><div role="region" aria-label="Exact cells; scroll across columns" tabindex="0">${measurementTable({headers:[yLabel,...horizontal],rows:vertical.map((label,i)=>[label,...horizontal.map((_,j)=>formatValue(cellValue(i,j),y.unit))])},{value:y.unit})}</div></details>` : '';
+  const inspect = dense ? `<details class="q-heat-inspect"><summary>Inspect exact cells</summary><p>Scroll for more rows and columns. Readings in ${e(y.unit)}.</p><div role="region" aria-label="Exact cells; scroll for more rows and columns" tabindex="0">${measurementTable({headers:[yLabel,...horizontal],rows:vertical.map((label,i)=>[label,...horizontal.map((_,j)=>formatValue(cellValue(i,j),y.unit))])},{value:y.unit},false,false)}</div></details>` : '';
   return `<div class="q-heat-meta"><strong>${e(axisName(y))}</strong>${legend}</div>` + view + inspect;
 }
 export const styles = chartStyles(id, `
@@ -104,8 +104,8 @@ export const styles = chartStyles(id, `
 & .q-heat-dot { pointer-events:none; }
 & .q-heat-tint { fill: var(--va-hue-tint); }
 & .q-heat-level { fill: var(--va-hue-ink); }
-& .q-heat-0 { opacity: 0; }
-& .q-heat-1 { opacity: .15; }
+& .q-heat-0 { opacity: .09; }
+& .q-heat-1 { opacity: .20; }
 & .q-heat-2 { opacity: .32; }
 & .q-heat-3 { fill: var(--va-hue-mark); }
 & .q-heat-dot { fill: var(--va-ink); }

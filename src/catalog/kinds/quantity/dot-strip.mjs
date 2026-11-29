@@ -3,7 +3,7 @@ import { object, paragraph } from '../../contracts.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { bindSeries, exactFallback as fallback, individualAlt, result, seriesIds, unaligned } from '../../lib/quantity/data.mjs';
 import { distributionStyles, strips } from '../../lib/quantity/distributions.mjs';
-import { dot, line, reading, record } from '../../lib/quantity/chart.mjs';
+import { dot, dotGlyph, line, reading, record } from '../../lib/quantity/chart.mjs';
 
 export const id = 'dot-strip';
 export const schema = object({ datasets: seriesIds(1) });
@@ -24,9 +24,9 @@ export const render = ({ series }, { hue }) => strips(series, hue, (s, x, h, i) 
   // Anchor columns at their first sample (never make close columns overlap).
   const med=x((sorted[(sorted.length-1)>>1].value+sorted[sorted.length>>1].value)/2);
   return {height:Math.max(...columns.map(c=>c.rows.length))*pitch+21,render:base=>
-    line(med,base+1,med,base+9,'q-median')+columns.map(c=>c.rows.map((row,j)=>{
+    line(med,base+1,med,base+9,'q-median','data-va-inspect-obstacle=""')+columns.map(c=>c.rows.map((row,j)=>{
       const py=base-6-j*pitch;
-      return record(dot(c.start,py),c.start,py,i,s.title,h,[reading(s.x,row.label),reading(s.y,row.value),...(row.name ? [['Observation',row.name]] : [])],{order:row.value});
+      return record(dot(c.start,py,i,.86),c.start,py,i,s.title,h,[reading(s.x,row.label),reading(s.y,row.value),...(row.name ? [['Observation',row.name]] : [])],{order:i*2_000_001+row.value,glyph:dotGlyph(i)});
     }).join('')).join('')};
 }, { dots: true });
 export const examples = [

@@ -297,13 +297,50 @@ This replaces today's single `VisualAid` component, which carries only a revisio
 
 ## Kind modules
 
-Each kind is one module, so kinds can be built and reviewed independently.
+Add `src/catalog/kinds/<family-id>/<kind-id>.mjs` and tests under `tests/catalog/<family-id>/`. Use the IDs in `src/catalog/catalog.v1.json`; the registry discovers modules by filename, so do not edit an import list. Missing modules are **not built**, even when the draft status above refers to an existing v1/v2 form. The current status lives in JSON; the following generated delta preserves the original status cells in the draft table outside this section.
 
-- Location: `src/catalog/kinds/<family>/<kind-id>.mjs`, with its tests in `tests/catalog/<family>/<kind-id>.test.mjs`. A kind's module and test are the only files its builder needs to touch.
-- A module exports its `id`, a JSON Schema for the writer's fields, a pure `compile` step that binds those fields to the host brief and returns the compiled spec with its text alternative and diagnostics, a `render` step that returns static markup from the spec and the tokens, and, for interactive kinds, a browser `mount`.
-- A module ships at least two examples, introductory and advanced, each with the writer prompt, the brief and the proposal. The atlas and the notebook assets are generated from these examples.
-- The registry in `src/catalog/index.mjs` loads the kinds listed in `catalog.v1.json`. A shared test runs against every registered kind: the schema is valid, compiling is deterministic, a text alternative exists, every colour in the output is a catalog token, and the declared fallback compiles from the same input.
-- Colour, type and frame come from shared tokens and a shared frame. A kind never defines its own colours.
+<!-- generated:module-status -->
+| Kind | Draft status above | Current catalog status |
+|---|---|---|
+| `grouped-bar` | new | shipped |
+| `flow` | extend | shipped |
+| `layer-stack` | new | shipped |
+| `comparison-matrix` | new | shipped |
+| `side-by-side` | new | shipped |
+| `annotated-text` | new | shipped |
+| `view-toggle` | new | shipped |
+<!-- /generated:module-status -->
+
+### Exports
+
+| Export | Signature and responsibilities |
+|---|---|
+| `id` | String: the catalog kind ID. |
+| `schema` | JSON Schema for the contents of `proposal.fields`, not the envelope. Use `object(properties, required?)`, `list(itemSchema, min, max, unique = true)` and `identifier` from `../../contracts.mjs`. The offline validator accepts closed typed records (`additionalProperties: false`), homogeneous arrays, strings, numbers, integers, booleans and null. It supports `required`, `minItems`/`maxItems`, `uniqueItems`, `pattern`, `minLength`/`maxLength`, `minimum`/`maximum`, scalar `enum`/`const`, and `title`/`description`. No `$ref`, combinators or extra keywords. |
+| `compile(fields, ctx)` | Synchronous and pure. Returns `{ spec, alt, diagnostics }`. `spec` is a plain JSON object, not markup. `alt` is a nonempty array of blocks: `paragraph(text)`, `items(strings, ordered = true)` or `table(headers, rows)` (equal-width rows of strings). Include all readable facts, units and relationships, not a summary. `diagnostics` is normally `[]`; nonfatal entries have `{ code, path, severity: 'warning' \| 'info', message, repair }`. For invalid combinations call `requireAt(test, path, message, { code, repair })` from `contracts.mjs`, pointing to the failing input with a JSON Pointer such as `/fields/datasets/1`. |
+| `render(spec, { family, hue, tokens, raster })` | Returns static inner HTML or SVG generated from **compiled** data. The registry wraps it in the family tag, caption and text disclosure. `escape(value)` from `../../drawing.mjs` escapes text and quoted attributes. No writer markup, code, URLs, inline events or A2UI. Use `raster(assetId)` for an admitted local raster, not a URL from the proposal. |
+| `fallback(fields, spec, targetId)` | Required when the declared fallback names another kind. Return that kind's `fields` using the **same brief**. Use the target's schema, not new facts or a second proposal. It may return `null` if an input cannot be adapted; examples must compile to their declared fallback. Omit this export when the fallback is `words`, which displays the bound alternative. |
+| `mount(root, spec)` | Required for `render.interact`. Export a self-contained `function mount` declaration: the offline atlas embeds its source, so it cannot close over imports or module bindings. `root` is the already-rendered `.va-visual` element. Attach scoped listeners and return `() => void` to remove them and restore the static view. Use native controls, visible focus, at least 24×24 CSS pixel targets, and respect reduced motion. The static render works before mount and without JS. See `probe/view-toggle.mjs`. |
+| `styles` | Optional trusted CSS string, scoped under `[data-va-kind="your-id"]`. `kindStyles()` collects these styles for a host or the atlas. Use only the catalog variables for paint; `currentColor` is useful for forced colours. Do not fetch resources or load fonts. |
+| `examples` | Array with at least one `{ level: 'introductory', writerPrompt, brief, proposal }` and one with `level: 'advanced'`. `brief` is a complete v2 brief; put any local v2 asset admissions in optional `example.assets`. Prompts give the source passage, level and learner objective; keep any fixture-only prose out of proposals. Examples feed the atlas and can be reused in notebook assets. |
+
+`ctx.task` exposes `{ id, need, dataset, asset, keep }`. Use `ctx.claim(id, path)` for claim text, `ctx.entity(id, path)` for `{ id, label, description }`, `ctx.relation(id, path)` for the relation plus `{ text, fromEntity, toEntity }`, and `ctx.dataset(id, path)` for a v2 dataset plus `title` and rows with an `object` (resolved entity or `null`). These lookups record bindings and reject unchecked factual evidence; values, units, category names and notes must come from them. Keep obligations and the primary dataset are checked by the registry. Choose layout, not new factual labels or values. For raster kinds, `ctx.asset(id, path, { kind?, basis?, adapt? })` resolves `{ id, kind, basis, provenance }` (no bytes) using the host's v2 `assets` admissions. A failed admission returns `null` and prevents display if that kind is selected, but not if a non-raster capability fallback is selected; build the text alternative from claims. Adaptation requires permission and the exact `{ sha256, width, height }` basis. See “Images” for lane-specific requirements beyond local admission.
+
+### Worked example: bar to exact values
+
+`quantity/bar.mjs` declares `schema = object({ dataset: identifier })`. The writer sends only references and choices:
+
+```json
+{"version":1,"task":"bar-introductory","kind":"bar","caption":"caption","fields":{"dataset":"minutes"}}
+```
+
+`compile` gets `ctx.dataset('minutes', '/fields/dataset')`, checks that its x axis is categorical, and derives bar geometry and a row for each exact value. `render` draws bars from a common zero baseline, retaining the direct names and figures. `fallback({ dataset })` returns `{ datasets: [dataset] }` for `value-table`. No fallback gets to introduce evidence. The registry keeps the original alternative and source bindings even if the new form is simpler. If a capability is absent, diagnostics name each visited fallback edge and any missing module. An unbuilt **requested** kind cannot be validated, so it returns `unbuilt-kind` rather than inventing a visual or prose.
+
+Hosts import `createCatalogHost(brief, { capabilities = [], reducedMotion = false, assets = [] } = {})` from `@visualaid/core/catalog`. `host.discover()` returns every kind and its `built`, `available`, `missing`, `reason` and `schema`; `discover(options)` is the brief-independent variant. The proposal version is the catalog's version (1), not the brief's version (2). `host.compile(proposal)` (or `compile(brief, proposal, options)`) returns a frozen `{ ok, version, audience, requestedKind, kind, caption, spec, alt, bindings, refs, media, revision, diagnostics }` on success; inspect `ok` and `diagnostics` before rendering. Invalid briefs or host options throw. Results and compiled HTML are host-only; send the writer discovery plus cleared inputs, not a compiled result. `render(result)` accepts only a successful result from the live registry instance. Load `@visualaid/core/catalog/tokens.css`, `@visualaid/core/catalog/frame.css` and `kindStyles()`; interactive hosts embed `browserMountSource(kind)` as trusted code, passing the rendered visual root and `spec` (use `scriptJSON(value)` for inline JSON). Host-authored A2UI transport is separate from this DOM contract.
+
+Use `drawing.mjs` for `linearScale`, `zeroDomain`, `axis`, `directLabels`, `legend`, `seriesHues`, `marker`, `lineStyle` and `formatValue`. Direct-label placement takes measured or conservative box dimensions in a shared coordinate space and returns `placed` and `omitted`; explain omissions in a visible key. Use at most four directly labelled series; `seriesHues(hue.id, count, { scatter: true })` uses the checked all-pairs sets rather than unrestricted hues. Read `tokens.mjs` for the token names; never define new colours. Inspect at 320 CSS pixels, in forced colours and with the keyboard.
+
+Run `node --test tests/catalog/*.test.mjs` (also run your family's tests) and `node scripts/catalog-check.mjs`. The shared conformance test covers schema validity, deterministic compilation/rendering, nonempty text alternatives, token use and the first declared fallback from the same example. Use `compileFallback(brief, proposal, options)` to force that first edge in tests, even for static kinds. Coordinate dependencies with the target builder if its entrypoint or compatible fields are not present yet; a words result does not count as a passing conformance check for a named target. Generate the standalone page with `node examples/catalog-atlas/build.mjs`, then open `examples/catalog-atlas/index.html` offline.
 
 ## Adapting to the learner
 

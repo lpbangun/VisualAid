@@ -48,7 +48,7 @@
 
   "kinds": [
     { "id": "bar",              "family": "quantity", "name": "Bar comparison",        "status": "shipped", "requires": [], "fallback": "value-table", "answers": "Which category is larger, and by how much?" },
-    { "id": "grouped-bar",      "family": "quantity", "name": "Grouped bars",          "status": "new", "requires": [], "fallback": "value-table", "answers": "How do two to four series compare within each category?" },
+    { "id": "grouped-bar",      "family": "quantity", "name": "Grouped bars",          "status": "shipped", "requires": [], "fallback": "value-table", "answers": "How do two to four series compare within each category?" },
     { "id": "stacked-bar",      "family": "quantity", "name": "Stacked bars",          "status": "new", "requires": [], "fallback": "value-table", "answers": "How do parts add up to each total?" },
     { "id": "part-whole",       "family": "quantity", "name": "Part of a whole",       "status": "new", "requires": [], "fallback": "value-table", "answers": "What share does each part take? One segmented bar or a 10 by 10 unit grid; never a pie." },
     { "id": "line",             "family": "quantity", "name": "Line over an ordered axis", "status": "shipped", "requires": [], "fallback": "value-table", "answers": "How does one quantity change?" },
@@ -65,7 +65,7 @@
     { "id": "stat",             "family": "quantity", "name": "Headline number",       "status": "new", "requires": [], "fallback": "words", "answers": "What is the one number that matters, with its unit and comparison?" },
     { "id": "value-table",      "family": "quantity", "name": "Exact-value table",     "status": "shipped", "requires": [], "fallback": "words", "answers": "What are the exact values?" },
 
-    { "id": "flow",             "family": "process", "name": "Step flow",              "status": "extend", "requires": [], "fallback": "ordered-list", "answers": "What are the steps in order?" },
+    { "id": "flow",             "family": "process", "name": "Step flow",              "status": "shipped", "requires": [], "fallback": "ordered-list", "answers": "What are the steps in order?" },
     { "id": "pipeline",         "family": "process", "name": "Pipeline with branches and loops", "status": "new", "requires": [], "fallback": "flow", "answers": "Where does the path split, merge or feed back?" },
     { "id": "cycle",            "family": "process", "name": "Cycle",                  "status": "new", "requires": [], "fallback": "flow", "answers": "What repeats, and where does it restart?" },
     { "id": "timeline",         "family": "process", "name": "Timeline",               "status": "new", "requires": [], "fallback": "ordered-list", "answers": "When did each thing happen, and how far apart?" },
@@ -78,14 +78,14 @@
 
     { "id": "concept-graph",    "family": "structure", "name": "Concept graph",        "status": "extend", "requires": [], "fallback": "relation-list", "answers": "Which ideas connect, and how?" },
     { "id": "tree",             "family": "structure", "name": "Hierarchy",            "status": "new", "requires": [], "fallback": "relation-list", "answers": "What contains or descends from what?" },
-    { "id": "layer-stack",      "family": "structure", "name": "Layer stack",          "status": "new", "requires": [], "fallback": "ordered-list", "answers": "What are the layers, and which ones differ?" },
+    { "id": "layer-stack",      "family": "structure", "name": "Layer stack",          "status": "shipped", "requires": [], "fallback": "ordered-list", "answers": "What are the layers, and which ones differ?" },
     { "id": "block-diagram",    "family": "structure", "name": "Block diagram",        "status": "new", "requires": [], "fallback": "relation-list", "answers": "What components make up the system and what passes between them?" },
     { "id": "set-diagram",      "family": "structure", "name": "Sets and overlap",     "status": "new", "requires": [], "fallback": "comparison-matrix", "answers": "What is shared and what is distinct? Two or three sets only." },
     { "id": "cell-grid",        "family": "structure", "name": "Cell grid",            "status": "new", "requires": [], "fallback": "value-table", "answers": "Which cells of a grid are in which state? Covers patch grids and lit-dot grids." },
     { "id": "split-diagram",    "family": "structure", "name": "Split and slice",      "status": "new", "requires": [], "fallback": "value-table", "answers": "How is one block divided into named portions? Covers tensor and parameter splits." },
     { "id": "lookup",           "family": "structure", "name": "Lookup",               "status": "new", "requires": [], "fallback": "value-table", "answers": "Which row does this key select, and what comes out?" },
-    { "id": "comparison-matrix","family": "structure", "name": "Comparison matrix",    "status": "new", "requires": [], "fallback": "value-table", "answers": "How do several things compare on the same attributes?" },
-    { "id": "side-by-side",     "family": "structure", "name": "Side by side",         "status": "new", "requires": [], "fallback": "comparison-matrix", "answers": "What is the one difference between two otherwise equal diagrams?" },
+    { "id": "comparison-matrix","family": "structure", "name": "Comparison matrix",    "status": "shipped", "requires": [], "fallback": "value-table", "answers": "How do several things compare on the same attributes?" },
+    { "id": "side-by-side",     "family": "structure", "name": "Side by side",         "status": "shipped", "requires": [], "fallback": "comparison-matrix", "answers": "What is the one difference between two otherwise equal diagrams?" },
     { "id": "relation-list",    "family": "structure", "name": "Relations in words",   "status": "shipped", "requires": [], "fallback": "words", "answers": "What are the relationships, in text?" },
 
     { "id": "source-photo",     "family": "image", "name": "Source photo",             "status": "shipped", "requires": ["image.display"], "fallback": "words", "answers": "What does the real thing look like?" },
@@ -99,7 +99,7 @@
     { "id": "image-grid",       "family": "image", "name": "Image cut into a grid",    "status": "new", "requires": ["image.display"], "fallback": "cell-grid", "answers": "How is an image divided into patches or tiles?" },
     { "id": "image-sequence",   "family": "image", "name": "Image sequence",           "status": "new", "requires": ["image.display"], "fallback": "ordered-list", "answers": "How does the appearance change across a few frames?" },
 
-    { "id": "annotated-text",   "family": "language", "name": "Annotated passage",     "status": "new", "requires": [], "fallback": "words", "answers": "Which words carry the idea, and what does each marked span mean?" },
+    { "id": "annotated-text",   "family": "language", "name": "Annotated passage",     "status": "shipped", "requires": [], "fallback": "words", "answers": "Which words carry the idea, and what does each marked span mean?" },
     { "id": "token-strip",      "family": "language", "name": "Segmented text",        "status": "new", "requires": [], "fallback": "value-table", "answers": "How is a string cut into pieces, and what type is each piece?" },
     { "id": "equation-breakdown","family": "language", "name": "Equation breakdown",   "status": "new", "requires": ["render.math"], "fallback": "value-table", "answers": "What does each term of the formula stand for?" },
     { "id": "worked-solution",  "family": "language", "name": "Worked solution",       "status": "new", "requires": [], "fallback": "ordered-list", "answers": "How does each line follow from the one before?" },
@@ -129,7 +129,7 @@
 
     { "id": "parameter-probe",  "family": "probe", "name": "Parameter probe",          "status": "new", "requires": ["render.interact"], "fallback": "small-multiples", "answers": "What happens to the picture as I move this value? One to three sliders bound to another kind." },
     { "id": "sampler",          "family": "probe", "name": "Sampler",                  "status": "new", "requires": ["render.interact"], "fallback": "threshold-bars", "answers": "What comes out when I draw from this distribution?" },
-    { "id": "view-toggle",      "family": "probe", "name": "View toggle",              "status": "new", "requires": ["render.interact"], "fallback": "side-by-side", "answers": "What is the same content in its other form?" },
+    { "id": "view-toggle",      "family": "probe", "name": "View toggle",              "status": "shipped", "requires": ["render.interact"], "fallback": "side-by-side", "answers": "What is the same content in its other form?" },
     { "id": "predict-reveal",   "family": "probe", "name": "Predict, then reveal",     "status": "shipped", "requires": ["render.interact"], "fallback": "words", "answers": "What do I expect, before I see it?" },
     { "id": "playback",         "family": "probe", "name": "Playback",                 "status": "new", "requires": ["render.interact", "render.motion"], "fallback": "staged-scene", "answers": "How does it unfold when played, paused and stepped?" },
     { "id": "live-input",       "family": "probe", "name": "Live input",               "status": "new", "requires": ["render.interact", "compute.live"], "fallback": "token-strip", "answers": "What does the system do with my own input?" },

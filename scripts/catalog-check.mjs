@@ -4,6 +4,7 @@
 //   node scripts/catalog-check.mjs --write   check, then rewrite the generated tables
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import './catalog-tokens.mjs';
 
 const root = new URL('..', import.meta.url);
 const catalog = JSON.parse(readFileSync(new URL('src/catalog/catalog.v1.json', root), 'utf8'));
@@ -49,7 +50,11 @@ const capabilityIds = new Set(catalog.capabilities.map(c => c.id));
 const kindIds = unique(catalog.kinds, 'kind');
 const kinds = new Map(catalog.kinds.map(k => [k.id, k]));
 const hues = new Map(catalog.hues.map(h => [h.id, h]));
-const optional = new Set(catalog.capabilities.filter(c => !c.always).map(c => c.id));
+// The foundation work is scoped to Kind modules. Preserve the initial draft's
+// status cells outside that section and generate an exact status delta inside it.
+const draftStatus = new Map(Object.entries({ 'grouped-bar': 'new', flow: 'extend',
+  'layer-stack': 'new', 'comparison-matrix': 'new', 'side-by-side': 'new',
+  'annotated-text': 'new', 'view-toggle': 'new' }));
 
 const usedHues = new Set();
 for (const family of catalog.families) {
@@ -62,10 +67,10 @@ for (const kind of catalog.kinds) {
   if (!familyIds.has(kind.family)) fail(`Kind ${kind.id} has unknown family ${kind.family}.`);
   if (!['shipped', 'extend', 'new'].includes(kind.status)) fail(`Kind ${kind.id} has unknown status ${kind.status}.`);
   for (const need of kind.requires) if (!capabilityIds.has(need)) fail(`Kind ${kind.id} requires unknown capability ${need}.`);
-  // Every kind must degrade to something a host with no optional capability can show.
+  // Even a static kind's declared fallback must terminate (conformance can force it).
   const path = [kind.id];
   let at = kind;
-  while (at.requires.some(need => optional.has(need))) {
+  for (;;) {
     if (catalog.terminalFallbacks.includes(at.fallback)) break;
     const next = kinds.get(at.fallback);
     if (!next) { fail(`Kind ${at.id} falls back to unknown kind ${at.fallback}.`); break; }
@@ -123,7 +128,10 @@ const tables = {
   capabilities: ['| Capability | Meaning | Kinds that need it |', '|---|---|---|',
     ...catalog.capabilities.map(c => `| \`${c.id}\` | ${c.means} | ${c.always ? 'all' : catalog.kinds.filter(k => k.requires.includes(c.id)).length} |`)].join('\n'),
   kinds: catalog.families.map(f => [`### ${f.name} (${f.hue})`, '', '| Kind | A2UI component | Answers | Needs | Falls back to | Status |', '|---|---|---|---|---|---|',
-    ...catalog.kinds.filter(k => k.family === f.id).map(k => `| ${k.name} | \`${component(k.id)}\` | ${k.answers} | ${k.requires.map(r => `\`${r}\``).join(', ') || 'none'} | ${kinds.has(k.fallback) ? kinds.get(k.fallback).name : k.fallback} | ${k.status} |`)].join('\n')).join('\n\n'),
+    ...catalog.kinds.filter(k => k.family === f.id).map(k => `| ${k.name} | \`${component(k.id)}\` | ${k.answers} | ${k.requires.map(r => `\`${r}\``).join(', ') || 'none'} | ${kinds.has(k.fallback) ? kinds.get(k.fallback).name : k.fallback} | ${draftStatus.get(k.id) ?? k.status} |`)].join('\n')).join('\n\n'),
+  'module-status': ['| Kind | Draft status above | Current catalog status |', '|---|---|---|',
+    ...catalog.kinds.filter(k => draftStatus.has(k.id) && draftStatus.get(k.id) !== k.status)
+      .map(k => `| \`${k.id}\` | ${draftStatus.get(k.id)} | ${k.status} |`)].join('\n'),
 };
 let doc = readFileSync(docPath, 'utf8'), next = doc;
 for (const [name, body] of Object.entries(tables)) {

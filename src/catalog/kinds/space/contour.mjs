@@ -13,7 +13,7 @@ export const schema = object({
   levels: { ...list({ type: 'number', minimum: -1e12, maximum: 1e12 }, 1, 8), description: 'Increasing display levels (not asserted measurements).' },
 });
 export const styles = stylesFor(id);
-export const fallback = ({ datasets }) => ({ datasets });
+export const fallback = ({ datasets, yAxis }) => ({ datasets, rowAxis: yAxis });
 
 export function compile({ datasets, formula: claim, xDomain, yDomain, yAxis, levels }, ctx) {
   orderedDomain(xDomain, '/fields/xDomain');
@@ -48,7 +48,8 @@ export function compile({ datasets, formula: claim, xDomain, yDomain, yAxis, lev
     ...chunks(grid.values.flatMap((row, j) => row.map((v, i) => [String(grid.xs[i]), String(grid.ys[j]), v === null ? 'Undefined' : String(v)])))
       .map(rows => table([axisName(x), axisName(y), axisName(z)], rows)),
     paragraph('Source transects:'),
-    table([axisName(x), axisName(y), axisName(z)], d.flatMap((d, i) => d.rows.map(r => [String(r.x), String(transects[i]), formatValue(r.y, z.unit)]))),
+    ...chunks(d.flatMap((d, i) => d.rows.map(r => [String(r.x), String(transects[i]), formatValue(r.y, z.unit)])))
+      .map(rows => table([axisName(x), axisName(y), axisName(z)], rows)),
   ];
   return { spec: { x, y, z, xDomain, yDomain, lines, title, holeCount }, alt, diagnostics: [] };
 }

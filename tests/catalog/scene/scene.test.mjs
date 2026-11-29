@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { compile, compileFallback, discover, registeredKinds, render } from '@visualaid/core/catalog';
+import { compile, compileFallback, registeredKinds, render } from '@visualaid/core/catalog';
 import { checkWires, drawWire } from '../../../src/catalog/lib/scene/circuit.mjs';
 
 const kinds = ['schematic-scene', 'cross-section', 'exploded-view', 'plan-map', 'network-schematic'];
@@ -40,15 +40,16 @@ for (const id of ['cross-section', 'exploded-view']) test(`${id} falls back to a
   }
 });
 
-const relationListBuilt = discover().kinds.find(k => k.id === 'relation-list').built;
 for (const id of ['schematic-scene', 'plan-map', 'network-schematic']) {
   test(`${id} maps to relation-list relationship IDs`, () => {
     for (const { proposal } of moduleFor(id).examples) {
       const fields = proposal.fields;
-      assert.deepEqual(moduleFor(id).fallback(fields), { relations: fields.relations ?? fields.wires.map(w => w.relation) });
+      assert.deepEqual(moduleFor(id).fallback(fields), {
+        relationships: fields.relations ?? fields.wires.map(w => w.relation), entities: (fields.parts ?? fields.marks).map(p => p.entity),
+      });
     }
   });
-  test(`${id} → relation-list: named fallback conformance`, { skip: !relationListBuilt && 'Pending: relation-list module from the Structure family.' }, () => {
+  test(`${id} → relation-list: named fallback conformance`, () => {
     for (const { brief, proposal } of moduleFor(id).examples) {
       const result = compile(brief, proposal), fallback = compileFallback(brief, proposal);
       assert.equal(fallback.ok, true, JSON.stringify(fallback.diagnostics));

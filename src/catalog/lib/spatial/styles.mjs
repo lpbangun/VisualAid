@@ -1,3 +1,5 @@
+import { keyRadius } from '../presentation.mjs';
+
 export const spatialStyles = id => `
 [data-va-kind="${id}"] .spatial {
   font-size: .86rem;
@@ -48,7 +50,7 @@ export const spatialStyles = id => `
 [data-va-kind="${id}"] .sp-index li { flex: 1 1 8rem; min-inline-size: 0; }
 [data-va-kind="${id}"] .sp-index :is(button,.sp-passive) {
   inline-size: 100%; display: flex; align-items: center; gap: .35rem;
-  text-align: start; padding: .28rem .4rem; border-radius: .25rem;
+  text-align: start; padding: .28rem .4rem; border-radius: ${keyRadius};
 }
 [data-va-kind="${id}"] .sp-index .sp-passive { background: var(--va-paper-2); }
 [data-va-kind="${id}"] .sp-ordinal {

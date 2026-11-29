@@ -3,13 +3,14 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
+import { familyAtlas } from '../image/atlas-fixture.mjs';
 
 const playwright = process.env.PLAYWRIGHT_MODULE;
 const screenshots = process.env.LANGUAGE_SCREENSHOTS;
-const atlas = new URL('../../../examples/catalog-atlas/index.html', import.meta.url);
 const kinds = ['token-strip', 'equation-breakdown', 'worked-solution', 'code-trace', 'analogy-map', 'definition-card'];
 
-test('language atlas reflows and works by keyboard without JavaScript', { skip: !playwright && 'Set PLAYWRIGHT_MODULE and generate the atlas first.' }, async () => {
+test('language atlas reflows and works by keyboard without JavaScript', { skip: !playwright && 'Set PLAYWRIGHT_MODULE and generate the atlas first.' }, async t => {
+  const atlas = await familyAtlas(t);
   const { chromium } = await import(pathToFileURL(playwright).href);
   const browser = await chromium.launch();
   try {
@@ -25,7 +26,8 @@ test('language atlas reflows and works by keyboard without JavaScript', { skip: 
       await camera.goto(atlas.href);
       await camera.addStyleTag({ content: '#atlas { width: 100%; max-width: none; padding-inline: 0; } #language, #language .specimen { padding-inline: 0; }' });
     }
-    const visual = kind => page.locator(`[data-va-kind="${kind}"]`);
+    const selector = kind => `#language .specimen > figure > [data-va-kind="${kind}"]`;
+    const visual = kind => page.locator(selector(kind));
     const overflow = () => page.evaluate(() => [...document.querySelectorAll('#language .va-frame, #language .va-visual')]
       .filter(e => e.scrollWidth - e.clientWidth > 1).map(e => e.closest('figure').querySelector('.va-caption').textContent));
     for (const width of [680, 320]) {
@@ -34,7 +36,7 @@ test('language atlas reflows and works by keyboard without JavaScript', { skip: 
       for (const kind of kinds) {
         assert.equal(await visual(kind).count(), 2, kind);
         if (camera) {
-          const frames = await camera.locator(`[data-va-kind="${kind}"]`).locator('..').all();
+          const frames = await camera.locator(selector(kind)).locator('..').all();
           for (const [i, frame] of frames.entries()) {
             assert.equal((await frame.boundingBox()).width, width);
             await frame.screenshot({ path: join(screenshots, `${kind}-${i}-${width}.png`), timeout: 5000 });

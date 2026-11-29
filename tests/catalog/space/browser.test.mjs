@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import test from 'node:test';
+import { familyAtlas } from '../image/atlas-fixture.mjs';
 
 const modulePath = process.env.PLAYWRIGHT_MODULE;
-test('offline space atlas at notebook and mobile widths, with keyboard and forced colours', { skip: !modulePath && 'Point PLAYWRIGHT_MODULE at the installed local Playwright.' }, async () => {
-  execFileSync(process.execPath, [fileURLToPath(new URL('../../../examples/catalog-atlas/build.mjs', import.meta.url))]);
+test('offline space atlas at notebook and mobile widths, with keyboard and forced colours', { skip: !modulePath && 'Point PLAYWRIGHT_MODULE at the installed local Playwright.' }, async t => {
+  const atlas = await familyAtlas(t);
   const { chromium } = await import(pathToFileURL(modulePath).href);
   const browser = await chromium.launch();
   const shots = process.env.SPACE_SCREENSHOTS;
@@ -17,12 +17,12 @@ test('offline space atlas at notebook and mobile widths, with keyboard and force
     const requests = [], errors = [];
     page.on('request', r => { if (!r.url().startsWith('file:')) requests.push(r.url()); });
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(new URL('../../../examples/catalog-atlas/index.html', import.meta.url).href);
+    await page.goto(atlas.href);
     for (const width of [680, 320]) {
       await page.setViewportSize({ width, height: 950 });
       // Simulate the exact notebook-column width, excluding the atlas page gutters.
       await page.addStyleTag({ content: 'main { padding-inline: 0 }' });
-      const frames = page.locator('#space .va-frame');
+      const frames = page.locator('#space .specimen > figure:has(> .va-visual:not([data-va-kind$="-3d"]))');
       assert.equal(await frames.count(), 18);
       for (const [index, frame] of (await frames.all()).entries()) {
         const kind = await frame.locator('.va-visual').getAttribute('data-va-kind');

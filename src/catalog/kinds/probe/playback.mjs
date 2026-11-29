@@ -1,19 +1,28 @@
 import { identifier, list, object, requireAt } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
+import { sequenceSchema } from '../../reference/sequence.mjs';
+import { checkSequence } from '../../lib/process/evidence.mjs';
+import { addStageOrder, keyedParts } from '../../lib/process/staged-fallback.mjs';
 import { bindPanels, compactPlots, rangeStyles, renderView, view, viewSchema } from '../../lib/probe/inner.mjs';
 
 export const id = 'playback';
 const frames = list(object({ label: identifier, view: viewSchema }), 2, 8);
-export const schema = object({ frames, intervalMs: { type: 'integer', minimum: 600, maximum: 6000 } }, ['frames']);
+export const schema = object({ frames, order: sequenceSchema, intervalMs: { type: 'integer', minimum: 600, maximum: 6000 } }, ['frames']);
 
-export function compile({ frames, intervalMs = 1600 }, ctx) {
+export function compile({ frames, order, intervalMs = 1600 }, ctx) {
   const bound = bindPanels(frames, ctx, '/fields/frames', (panel, bind, at) => bind.claim(panel.label, `${at}/label`));
   requireAt(new Set(bound.spec.panels.map(panel => panel.label)).size === frames.length, '/fields/frames', 'Use distinct step labels.');
+  if (order) {
+    const { spec } = checkSequence(order, ctx, '/fields/order');
+    requireAt(spec.steps.length === frames.length && spec.steps.every((step, i) => step.label === bound.spec.panels[i].label),
+      '/fields/order', 'Use one checked step per frame with the same labels in the same order.');
+  }
   return { ...bound, spec: { ...bound.spec, intervalMs } };
 }
-// Pending process/staged-scene module: a static, ordered sequence of labelled views.
-export const fallback = ({ frames }) => ({ frames });
+export const fallback = ({ order }) => order ? {
+  order, parts: keyedParts(order.sequence), relations: order.links, focus: order.sequence.map(id => [id]),
+} : null;
 
 function ruler(count) {
   const point = i => 12 + i * 256 / (count - 1);
@@ -114,7 +123,17 @@ ${scope} h3 > span { color: var(--va-hue-ink); min-inline-size: 1.3em; font-vari
 
 function example(level, caption, prompt, category, labels, unit, measure, series) {
   const sample = dataExample(id, level, { caption, prompt, category, labels, unit, measure, series, fields: {} });
-  sample.proposal.fields = { frames: series.map(([label]) => ({ label, view: view('bar', { dataset: label }) })) };
+  const { brief } = sample;
+  const claims = Object.fromEntries(brief.claims.map(({ id, text }) => [id, text]));
+  const steps = series.map(([label, , values]) => {
+    const note = `${label}-snapshot`;
+    claims[note] = values.map((value, i) => `${labels[i]}: ${value} ${unit === '1' ? '' : unit}`.trim()).join('; ');
+    return [label, note];
+  });
+  const order = addStageOrder(claims, brief.entities, brief.relationships, steps);
+  for (const [id, text] of Object.entries(claims)) if (!brief.claims.some(claim => claim.id === id)) brief.claims.push({ ...brief.claims[0], id, text });
+  sample.writerPrompt += `\n\nSnapshot order: ${order.links.map(id => claims[id]).join(' ')}`;
+  sample.proposal.fields = { frames: series.map(([label]) => ({ label, view: view('bar', { dataset: label }) })), order };
   return sample;
 }
 export const examples = [

@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import { browserMountSource, compile, registeredKinds, scriptJSON } from '../../../src/catalog/index.mjs';
 
+import { familyAtlas } from '../image/atlas-fixture.mjs';
+
 const playwright = process.env.PLAYWRIGHT_MODULE;
-const atlas = new URL('../../../examples/catalog-atlas/index.html',import.meta.url);
 const ids = ['model-3d','system-3d','surface-3d','scatter-3d'];
 const selector = ids.map(id => `[data-va-kind="${id}"]`).join(',');
 const config = { args:['--use-angle=swiftshader','--enable-unsafe-swiftshader'] };
@@ -55,8 +55,8 @@ async function inspect(page, label, takeShots) {
   }
 }
 
-test('Chromium draws every spatial kind, supports navigation, and keeps a static figure offline', { skip: !playwright && 'Set PLAYWRIGHT_MODULE to local Playwright.', timeout: 120000 }, async () => {
-  execFileSync(process.execPath,['examples/catalog-atlas/build.mjs']);
+test('Chromium draws every spatial kind, supports navigation, and keeps a static figure offline', { skip: !playwright && 'Set PLAYWRIGHT_MODULE to local Playwright.', timeout: 120000 }, async t => {
+  const atlas = await familyAtlas(t);
   if (process.env.SPATIAL_SCREENSHOTS) mkdirSync(process.env.SPATIAL_SCREENSHOTS,{recursive:true});
   const {chromium} = await import(pathToFileURL(playwright).href);
   const browser = await chromium.launch(config);
@@ -125,6 +125,8 @@ test('Chromium draws every spatial kind, supports navigation, and keeps a static
     assert.notEqual((await pixels(modelCanvas)).hash,beforePinch.hash);
 
     await page.emulateMedia({forcedColors:'active'});
+    // matchMedia fires asynchronously; wait for each mounted scene to switch.
+    for (const svg of await page.locator('.sp-static').all()) await svg.waitFor({ state: 'visible' });
     assert.equal(await page.locator('.sp-static:visible').count(),8);
     assert.equal(await page.locator('.sp-canvas:visible').count(),0);
     assert.ok(await page.locator('.sp-glyph').first().evaluate(e => getComputedStyle(e).fill === getComputedStyle(e).color));
@@ -136,6 +138,7 @@ test('Chromium draws every spatial kind, supports navigation, and keeps a static
     const {brief,proposal} = module.examples[0];
     const {spec} = compile(brief,proposal,{capabilities:['render.webgl','render.interact']});
     await page.emulateMedia({forcedColors:'none'});
+    await model.locator('.sp-canvas').waitFor({ state: 'visible' });
     await model.locator('.sp-canvas').evaluate(el => el.getContext('webgl').getExtension('WEBGL_lose_context').loseContext());
     await model.locator('.sp-static').waitFor({state:'visible'});
     const teardownPage = await browser.newPage({offline:true,javaScriptEnabled:true});

@@ -16,15 +16,18 @@ const resultOf = (id, i) => {
 };
 
 for (const [id, target] of [['sampler', 'threshold-bars'], ['playback', 'staged-scene'], ['live-input', 'token-strip']]) {
-  test(`Pending integration: ${id} → ${target} on both examples`, {
-    skip: !modules.has(target) && `${target} is not built on this branch`,
-  }, () => {
+  test(`${id} → ${target} on both examples`, () => {
     for (const { brief, proposal } of modules.get(id).examples) {
       const main = compile(brief, proposal, options);
       const plain = compileFallback(brief, proposal, options);
       assert.equal(plain.kind, target, JSON.stringify(plain.diagnostics));
       assert.deepEqual(plain.alt, main.alt);
       assert.deepEqual(plain.bindings, main.bindings);
+      assert.deepEqual(plain.refs, main.refs);
+      assert.match(render(plain), new RegExp(`data-va-kind="${target}"`));
+      if (id === 'sampler') assert.equal(plain.spec.cutoff, main.spec.cutoff);
+      if (id === 'playback') assert.deepEqual(plain.spec.stages.map(s => s.label), main.spec.panels.map(p => p.label));
+      if (id === 'live-input') assert.deepEqual(plain.spec.pieces.map(p => p.end), main.spec.tokens.map(p => p.end));
     }
   });
 }
@@ -113,16 +116,18 @@ test('sampler validates a discrete percent distribution and cannot draw a zero p
   assert.equal(compile(brief, proposal, options).diagnostics.at(-1).path, '/fields/dataset');
 });
 
-test('capability checks select fallbacks and preserve the alternatives even while targets are unbuilt', () => {
+test('capability checks select named fallbacks and preserve their alternatives', () => {
   const { brief, proposal } = example('playback');
   const result = compile(brief, proposal, { capabilities, reducedMotion: true });
-  const target = modules.has('staged-scene') ? 'staged-scene' : 'words';
-  assert.equal(result.kind, target);
+  assert.equal(result.kind, 'staged-scene');
+  const staticResult = compile(brief, proposal);
+  assert.equal(staticResult.kind, 'flow');
+  assert.deepEqual(staticResult.alt, result.alt);
   assert.deepEqual(result.alt, resultOf('playback').alt);
   assert.match(result.diagnostics.find(d => d.code === 'kind-fallback').message, /render\.motion/);
   const live = example('live-input');
   const result2 = compile(live.brief, live.proposal, { capabilities: ['render.interact'] });
-  assert.equal(result2.kind, modules.has('token-strip') ? 'token-strip' : 'words');
+  assert.equal(result2.kind, 'token-strip');
   assert.match(result2.diagnostics.find(d => d.code === 'kind-fallback').message, /compute\.live/);
   const prediction = example('predict-reveal');
   assert.equal(compile(prediction.brief, prediction.proposal).kind, 'words');

@@ -12,15 +12,18 @@ export const schema = object({
 });
 const describeRow = bits => [...bits].flatMap((bit, i) => bit === '1' ? [i + 1] : []).join(', ') || 'None';
 export function compile({ dataset, columns, states, mode }, ctx) {
-  const data = ctx.dataset(dataset, '/fields/dataset');
-  const width = ctx.claim(columns, '/fields/columns');
-  const labels = states.map((claim, i) => ctx.claim(claim, `/fields/states/${i}`));
-  requireAt(/^(?:[1-9]|1[0-6])$/.test(width), '/fields/columns', 'Bind a column-count claim containing one integer from 1 to 16.', { code: 'grid-width' });
-  requireAt(labels[0] !== labels[1], '/fields/states/1', 'Use distinct labels for the two states.', { code: 'grid-states' });
+  return compileGrid({ dataset, columns, states, mode }, ctx);
+}
+export function compileGrid({ dataset, columns, states, mode }, ctx, at = '/fields') {
+  const data = ctx.dataset(dataset, `${at}/dataset`);
+  const width = ctx.claim(columns, `${at}/columns`);
+  const labels = states.map((claim, i) => ctx.claim(claim, `${at}/states/${i}`));
+  requireAt(/^(?:[1-9]|1[0-6])$/.test(width), `${at}/columns`, 'Bind a column-count claim containing one integer from 1 to 16.', { code: 'grid-width' });
+  requireAt(labels[0] !== labels[1], `${at}/states/1`, 'Use distinct labels for the two states.', { code: 'grid-states' });
   const n = Number(width);
   requireAt(data.kind === 'numeric' && data.x.unit === '1' && data.y.unit === '1' && data.rows.every((r, i) => r.x === i + 1),
-    '/fields/dataset', 'Use dimensionless row numbers starting at 1 without gaps and dimensionless row masks.', { code: 'grid-rows' });
-  requireAt(data.rows.every(({ y }) => Number.isInteger(y) && y >= 0 && y < 2 ** n), '/fields/dataset',
+    `${at}/dataset`, 'Use dimensionless row numbers starting at 1 without gaps and dimensionless row masks.', { code: 'grid-rows' });
+  requireAt(data.rows.every(({ y }) => Number.isInteger(y) && y >= 0 && y < 2 ** n), `${at}/dataset`,
     'Each row mask must be a nonnegative integer that fits the checked column count.', { code: 'grid-mask' });
   const rows = data.rows.map(({ x, y }) => ({ row: x, mask: y, bits: y.toString(2).padStart(n, '0') }));
   const alt = [paragraph(`${data.title}: ${rows.length} rows × ${n} columns. Rows run top to bottom; columns run left to right. 0: ${labels[0]}; 1: ${labels[1]}.`),

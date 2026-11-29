@@ -1,6 +1,7 @@
 import { identifier, items, list, object, requireAt } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
 import { specimen } from '../../reference/examples.mjs';
+import { keyRadius } from '../presentation.mjs';
 
 export const LIMIT = 12;
 export const integer = (minimum, maximum) => ({ type: 'integer', minimum, maximum });
@@ -37,7 +38,13 @@ export function bindRelations(ids, parts, ctx) {
 
 export const relationAlt = relations => relations.length ? [items(relations.map(r => `${r.fromEntity.label} ${r.kind === 'flow' ? '→' : '—'} ${r.toEntity.label}: ${r.text}`), false)] : [];
 export const bindNotes = (ctx, ids = []) => ids.map((id, i) => ctx.claim(id, `/fields/notes/${i}`));
-export const relationsFallback = ({ relations }) => relations?.length ? { relations } : null;
+export function relationsFallback({ parts, marks, relations = [], wires }, spec) {
+  const entities = (parts ?? marks).map(part => part.entity);
+  const relationships = wires ? wires.map(wire => wire.relation) : relations;
+  const drawn = spec?.parts ?? spec?.placed;
+  if (relationships.length > 36 || (drawn && new Set(drawn.map(p => p.label)).size !== drawn.length)) return null;
+  return { relationships, entities };
+}
 
 export function sceneExample(kind, level, { caption, prompt, parts, links, fields, notes = {}, datasets = [], need = 'spatial' }) {
   const claims = { ...notes }, entities = [], relationships = [];
@@ -97,7 +104,7 @@ ${side ? `${s} .scene-key { grid-template-columns: 1fr; }` : ''}
 ${s} .scene-key summary { display: grid; grid-template-columns: 1.65rem minmax(0, 1fr) auto; align-items: baseline; gap: .35rem; cursor: pointer; width: 100%; padding: .2rem .35rem; font: 600 .87rem/1.35 system-ui, sans-serif; }
 ${s} .scene-key summary:hover, ${s} .scene-key summary:focus-visible { background: var(--va-paper-2); }
 ${s} .scene-key summary small { display: block; color: var(--va-ink-3); font-weight: 500; font-size: .76rem; }
-${s} .scene-key summary .scene-index { text-align: center; color: var(--va-hue-ink); border: 1px solid var(--va-hue-ink); border-radius: .25rem; }
+${s} .scene-key summary .scene-index { text-align: center; color: var(--va-hue-ink); border: 1px solid var(--va-hue-ink); border-radius: ${keyRadius}; }
 ${s} .scene-disclosure::after { content: '+'; color: var(--va-ink-3); }
 ${s} .scene-key details[open] .scene-disclosure::after { content: '−'; }
 ${s} .scene-key p { margin: .25rem .3rem .65rem 2.35rem; font-size: .85rem; line-height: 1.4; }

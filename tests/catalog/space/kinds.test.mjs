@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { catalog, compile, compileFallback, discover, registeredKinds, render } from '../../../src/catalog/index.mjs';
+import { catalog, compile, compileFallback, registeredKinds, render } from '../../../src/catalog/index.mjs';
 import { unpackSegments } from '../../../src/catalog/lib/space/curves.mjs';
 
 const options = { capabilities: ['compute.expr'] };
@@ -38,24 +38,18 @@ for (const kind of ids) test(`${kind}: both examples render deterministically wi
 
 for (const [kind, target, fields] of [
   ['function-plot', 'line', { dataset: 'samples' }],
-  ['contour', 'heatmap', { datasets: ['south', 'north'] }],
+  ['contour', 'heatmap', { datasets: ['south', 'north'], rowAxis: 'y' }],
 ]) {
   test(`${kind} → ${target}: first-edge adapter uses already checked datasets`, () => {
     const e = example(kind), original = good(compileExample(e));
     assert.deepEqual(byId[kind].fallback(e.proposal.fields, original.spec, target), fields);
-    if (!byId[target]) {
-      const degraded = good(compile(e.brief, e.proposal));
-      assert.equal(degraded.kind, 'words');
-      assert.ok(degraded.diagnostics.some(d => d.code === 'unbuilt-fallback' && d.message.includes(target)));
-      assert.deepEqual(degraded.alt, original.alt);
-    }
   });
-  const built = discover().kinds.find(k => k.id === target).built;
-  test(`pending cross-family conformance: ${kind} → ${target} renders both examples`, { skip: !built && `${target} is not built on this branch` }, () => {
+  test(`${kind} → ${target} renders both examples`, () => {
     for (const e of byId[kind].examples) {
       const fallback = good(compileFallback(e.brief, e.proposal, options));
       assert.equal(fallback.kind, target);
       assert.deepEqual(fallback.alt, good(compileExample(e)).alt);
+      assert.match(render(fallback), new RegExp(`data-va-kind="${target}"`));
     }
   });
 }

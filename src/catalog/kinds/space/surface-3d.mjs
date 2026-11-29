@@ -1,7 +1,8 @@
-import { identifier, object, paragraph, requireAt, table } from '../../contracts.mjs';
+import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
 import { compileExpression, marchingSquares, sampleGrid } from '../../expr/index.mjs';
 import { specimen } from '../../reference/examples.mjs';
+import { compile as compileContour } from './contour.mjs';
 import { addAxes, displayNumber, makeScene, niceAxis, normalize } from '../../lib/spatial/geometry.mjs';
 import { axisKey, spatialFigure } from '../../lib/spatial/figure.mjs';
 import { spatialStyles } from '../../lib/spatial/styles.mjs';
@@ -13,6 +14,7 @@ export const styles = spatialStyles(id);
 // checked claims. The writer chooses sampling density, not inputs or values.
 export const schema = object({ formula: identifier, xDomain: identifier, yDomain: identifier,
   xLabel: identifier, yLabel: identifier, zLabel: identifier,
+  transects: { ...list(identifier, 2, 4), description: 'Optional checked transects of the same surface, titled by their numeric y coordinates in increasing order.' },
   samples: { type: 'integer', minimum: 5, maximum: 27, description: 'Sample count per axis.' },
 }, ['formula','xDomain','yDomain','xLabel','yLabel','zLabel']);
 const number = '[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?';
@@ -57,12 +59,18 @@ export function compile(fields,ctx) {
     paragraph(`Sampled minimum ${exact(low)}; sampled maximum ${exact(high)}. ${levels.length ? `Contour floor levels: ${levels.map(exact).join(', ')}.` : 'No contour levels.'} Values are sampled; lines and facets interpolate between samples.${hole ? ' Undefined samples are marked “Undefined”; cells touching them are left open.' : ''}`),
     paragraph(`In each row, heights are listed at these x positions, in order: ${grid.xs.map(exact).join(', ')}.`),
     table(['y','Sampled heights, in x order'],grid.ys.map((y,j) => [exact(y),grid.values[j].map(v => v === null ? 'Undefined' : exact(v)).join(', ')]))];
-  return {spec:{formula,labels,grid,axes,levels,low,high,flat},alt,diagnostics:hole ? [{code:'surface-gap',path:'/fields/formula',severity:'info',message:'Some samples are undefined; the mesh leaves holes around them.',repair:'Use a narrower checked domain if a continuous patch is required.'}] : []};
+  const domains = { xDomain, yDomain };
+  if (fields.transects) {
+    const contour = compileContour(fallback(fields, { domains, levels, low }), ctx);
+    requireAt([contour.spec.x.label, contour.spec.y.label, contour.spec.z.label].every((label, i) => label === labels[i]),
+      '/fields/transects', 'Use transects that name the same axes as the surface.');
+  }
+  return {spec:{formula,labels,grid,axes,levels,low,high,flat,domains},alt,diagnostics:hole ? [{code:'surface-gap',path:'/fields/formula',severity:'info',message:'Some samples are undefined; the mesh leaves holes around them.',repair:'Use a narrower checked domain if a continuous patch is required.'}] : []};
 }
 
-// Pending contour's field contract: it must evaluate the same source-bound
-// formula over the same two intervals, not use a second writer expression.
-export function fallback(fields) { return { ...fields }; }
+export function fallback({ formula, yLabel, transects }, { domains, levels, low }) {
+  return transects ? { formula, yAxis: yLabel, datasets: transects, ...domains, levels: levels.length ? levels : [low] } : null;
+}
 
 export function render({formula,labels,grid,axes,levels,low,high,flat},ctx) {
   const scene = makeScene(-1.01,.58), box = [3.6,3,1.95];
@@ -86,16 +94,25 @@ export function render({formula,labels,grid,axes,levels,low,high,flat},ctx) {
   return spatialFigure(scene,ctx,{title:'Fixed-angle surface above its contour floor',accessory,legend});
 }
 
-function example(level,caption,prompt,formula,xDomain,yDomain,labels,samples) {
+function example(level,caption,prompt,formula,xDomain,yDomain,labels,samples,rows) {
   const claims = {formula,'x-domain':xDomain,'y-domain':yDomain,'x-measure':labels[0],'y-measure':labels[1],'z-measure':labels[2]};
-  const fields = {formula:'formula',xDomain:'x-domain',yDomain:'y-domain',xLabel:'x-measure',yLabel:'y-measure',zLabel:'z-measure',samples};
-  return specimen(id,level,{caption,prompt,need:'spatial',passage:`The model uses z = ${formula}. x is ${labels[0]} in ${xDomain}; y is ${labels[1]} in ${yDomain}; z is ${labels[2]}.`,claims,fields,keep:{claims:Object.keys(claims)}});
+  const datasets = rows.map(([y, ...zs], i) => {
+    const id = `transect-${i}`;
+    claims[id] = String(y);
+    return { id, claim: id, kind: 'numeric', x: { label: labels[0], unit: '1' }, y: { label: labels[2], unit: '1' },
+      rows: zs.map((y, j) => ({ x: j - 1, y })) };
+  });
+  const fields = {formula:'formula',xDomain:'x-domain',yDomain:'y-domain',xLabel:'x-measure',yLabel:'y-measure',zLabel:'z-measure',samples,
+    transects: datasets.map(d => d.id)};
+  const passage = `The model uses z = ${formula}. x is ${labels[0]} in ${xDomain}; y is ${labels[1]} in ${yDomain}; z is ${labels[2]}. ` +
+    `At x = −1, 0 and 1, the reference transects give: ${rows.map(([y, ...zs]) => `y = ${y}: ${zs.join(', ')}`).join('; ')}.`;
+  return specimen(id,level,{caption,prompt,need:'spatial',passage,claims,fields,datasets,keep:{claims:Object.keys(claims)}});
 }
 export const examples = [
   example('introductory','A bowl has a low point in every direction away from its centre',
     'Secondary-school mathematics. Show how the height increases away from the origin. Use the contour floor to connect the landscape to nested rings.',
-    'x^2 + y^2','[-2, 2]','[-2, 2]',['Horizontal position','Depth position','Height'],17),
+    'x^2 + y^2','[-2, 2]','[-2, 2]',['Horizontal position','Depth position','Height'],17,[[-1,2,1,2],[0,1,0,1],[1,2,1,2]]),
   example('advanced','A transition state is a saddle on the energy surface',
     'University physical chemistry. In a local model of a transition state, contrast descending motion on the reaction coordinate with rising energy on the transverse mode. This is a qualitative potential-energy model, not molecular data.',
-    '2*y^2 - x^2 + 0.15*x^4','[-3, 3]','[-2, 2]',['Reaction coordinate','Transverse mode','Relative energy (a.u.)'],27),
+    '2*y^2 - x^2 + 0.15*x^4','[-3, 3]','[-2, 2]',['Reaction coordinate','Transverse mode','Relative energy (a.u.)'],27,[[-1,1.15,2,1.15],[0,-.85,0,-.85],[1,1.15,2,1.15]]),
 ];

@@ -1,18 +1,19 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import { assets, browserMountSource, catalog, compile, kindStyles, registeredKinds, render, scriptJSON } from '@visualaid/core/catalog';
 
+import { familyAtlas } from '../image/atlas-fixture.mjs';
+
 const playwright = process.env.PLAYWRIGHT_MODULE;
-const atlas = new URL('../../../examples/catalog-atlas/index.html', import.meta.url);
+
 const screenshots = process.env.VA_PROBE_SCREENSHOTS;
 const capabilities = catalog.capabilities.map(({ id }) => id);
 const root = (page, kind, i = 0) => page.locator(`#probe .va-visual[data-va-kind="${kind}"]`).nth(i);
 
-async function load(page) {
+async function load(page, atlas) {
   await page.goto(atlas.href);
   assert.equal(await page.locator('#probe > .kind').count(), 7, 'Regenerate the atlas before running browser tests.');
 }
@@ -27,8 +28,8 @@ async function reflow(page) {
     .filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.querySelector('.va-caption').textContent)), []);
 }
 
-test('probe atlas: keyboard, replay, motion changes, reflow, forced colours and script-free content', { skip: !playwright && 'Set PLAYWRIGHT_MODULE to the local Playwright.' }, async () => {
-  if (!readFileSync(atlas, 'utf8').includes('data-va-kind="parameter-probe"')) execFileSync(process.execPath, ['examples/catalog-atlas/build.mjs']);
+test('probe atlas: keyboard, replay, motion changes, reflow, forced colours and script-free content', { skip: !playwright && 'Set PLAYWRIGHT_MODULE to the local Playwright.' }, async t => {
+  const atlas = await familyAtlas(t);
   const { chromium } = await import(pathToFileURL(playwright).href);
   const browser = await chromium.launch();
   try {
@@ -36,7 +37,7 @@ test('probe atlas: keyboard, replay, motion changes, reflow, forced colours and 
     const errors = [], remote = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('request', request => { if (/^https?:/.test(request.url())) remote.push(request.url()); });
-    await load(page);
+    await load(page, atlas);
     for (const width of [680, 320]) {
       await page.setViewportSize({ width, height: 900 });
       await reflow(page);
@@ -126,7 +127,7 @@ test('probe atlas: keyboard, replay, motion changes, reflow, forced colours and 
     assert.deepEqual(remote, []);
 
     const noJS = await browser.newPage({ javaScriptEnabled: false, offline: true, viewport: { width: 320, height: 800 } });
-    await load(noJS);
+    await load(noJS, atlas);
     assert.equal(await root(noJS, 'parameter-probe').getByRole('slider').count(), 0);
     assert.match(await root(noJS, 'parameter-probe').locator('[data-va-current]').textContent(), /20 cm/);
     assert.equal(await root(noJS, 'sampler').locator('[data-va-trail] li').count(), 8);

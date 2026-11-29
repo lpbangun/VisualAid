@@ -1,6 +1,7 @@
 import { identifier, items, list, object, paragraph, requireAt } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
 import { hueById, tokens } from '../../tokens.mjs';
+import { compileGrid as compileCellGrid, schema as cellGridSchema } from '../../kinds/structure/cell-grid.mjs';
 import { compileApprovedAnnotations, numberedTextKey, renderAnnotationKey, renderAnnotationOverlay } from '../../images/annotations.mjs';
 
 const int = (minimum, maximum) => ({ type: 'integer', minimum, maximum });
@@ -19,7 +20,8 @@ export const imageFramesSchema = (min, max, linked = false) => object({
   ...(linked ? { links: list(identifier, min - 1, max - 1) } : { comparison: identifier }),
 });
 export const gridSchema = object({ ...sourceFields, basis, rows: int(1, 8), columns: int(1, 8),
-  cells: list(object({ row: int(1, 8), column: int(1, 8), entity: identifier }), 1, 32) }, [...Object.keys(sourceFields), 'basis', 'rows', 'columns']);
+  cells: list(object({ row: int(1, 8), column: int(1, 8), entity: identifier }), 1, 32),
+  patchMap: object({ dataset: cellGridSchema.properties.dataset, columns: cellGridSchema.properties.columns, states: cellGridSchema.properties.states }) }, [...Object.keys(sourceFields), 'basis', 'rows', 'columns']);
 
 export const picture = (ref, lane = 'source') => ref && ({ id: ref.id, width: ref.basis.width, height: ref.basis.height, lane,
   ...(lane === 'generated' ? {} : { credit: { creator: ref.provenance.creator, licence: ref.provenance.displayRights.label, source: ref.provenance.sourceUrl } }),
@@ -147,6 +149,13 @@ export function compileGrid(fields, ctx) {
     seen.add(index);
     return { row, column, index, entity: ctx.entity(entity, `${path}/entity`) };
   }).sort((a, b) => a.index - b.index);
+  const patchMap = fields.patchMap && { ...fields.patchMap, mode: 'patch' };
+  if (patchMap) {
+    const { spec } = compileCellGrid(patchMap, ctx, '/fields/patchMap');
+    requireAt(spec.columns === columns && spec.rows.length === rows && spec.rows.every(({ row, bits }) =>
+      [...bits].every((bit, col) => (bit === '1') === seen.has((row - 1) * columns + col + 1))),
+    '/fields/patchMap', 'The checked row masks must match the grid dimensions and numbered tiles.');
+  }
   return finish({ media, description, rows, columns, key }, [...alt,
     paragraph(`${rows} ${rows === 1 ? 'row' : 'rows'} × ${columns} ${columns === 1 ? 'column' : 'columns'} = ${rows * columns} equal tiles. Read rows top to bottom, columns left to right.`),
     ...(key.length ? [items(key.map(c => `Tile ${c.index}, row ${c.row}, column ${c.column}: ${entityLine(c.entity)}`), false)] : [])]);

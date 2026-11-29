@@ -145,9 +145,15 @@ function gridExample(n) {
     entities.push({ id: entity, label: `${entity}-label`, description: `${entity}-note` });
     return { row, column, entity };
   });
+  const masks = Array.from({ length: rows }, (_, row) => cells.filter(c => c.row === row + 1)
+    .reduce((mask, c) => mask + 2 ** (columns - c.column), 0));
+  Object.assign(claims, { 'row-masks': 'Numbered patch map', 'column-count': String(columns), 'plain-patch': 'Unnumbered patch', 'named-patch': 'Numbered patch' });
+  const datasets = [{ id: 'row-masks', claim: 'row-masks', kind: 'numeric', x: { label: 'Row', unit: '1' },
+    y: { label: 'Row mask', unit: '1' }, rows: masks.map((y, i) => ({ x: i + 1, y })) }];
+  const patchMap = { dataset: 'row-masks', columns: 'column-count', states: ['plain-patch', 'named-patch'] };
   const example = specimen('image-grid', levelName[n], { caption, prompt: `${subject}: show an equal grid and identify the selected patches.`,
-    passage: `${description} Divide into ${rows} rows and ${columns} columns. ${annotations.map(a => a[3]).join(' ')}`, claims,
-    entities, fields: { asset: 'lesson-image', description: 'description', basis: data.basis, rows, columns, cells }, keep: { entities: entities.map(e => e.id) } });
+    passage: `${description} Divide into ${rows} rows and ${columns} columns. ${annotations.map(a => a[3]).join(' ')} From top to bottom, the row masks are ${masks.join(', ')}. In each mask, the leftmost column is the most significant bit, 0 means unnumbered and 1 means numbered.`, claims, datasets,
+    entities, fields: { asset: 'lesson-image', description: 'description', basis: data.basis, rows, columns, cells, patchMap }, keep: { entities: entities.map(e => e.id) } });
   example.assets = [data.input];
   return example;
 }

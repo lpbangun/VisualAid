@@ -1,19 +1,34 @@
-import { object } from '../../contracts.mjs';
+import { object, requireAt } from '../../contracts.mjs';
+import { sequenceSchema } from '../../reference/sequence.mjs';
+import { checkSequence } from '../../lib/process/evidence.mjs';
+import { keyedParts } from '../../lib/process/staged-fallback.mjs';
 import { box, cylinder, compileObject, connectionsSchema, objectExample, partsSchema, renderObject, statesSchema } from '../../lib/spatial/models.mjs';
 import { spatialStyles } from '../../lib/spatial/styles.mjs';
 export { mount } from '../../lib/spatial/mount.mjs';
 
 export const id = 'system-3d';
-export const schema = object({ parts: partsSchema, connections: { ...connectionsSchema, minItems: 1 }, states: statesSchema });
-export const compile = compileObject;
+export const schema = object({ parts: partsSchema, connections: { ...connectionsSchema, minItems: 1 }, states: statesSchema, order: sequenceSchema },
+  ['parts', 'connections', 'states']);
+export function compile(fields, ctx) {
+  const result = compileObject(fields, ctx);
+  if (fields.order) {
+    const { spec } = checkSequence(fields.order, ctx, '/fields/order');
+    requireAt(spec.steps.length === result.spec.states.length && spec.steps.every(({ label, description }, i) =>
+      label === result.spec.states[i].label && description === result.spec.states[i].note), '/fields/order',
+    'Bind stage entities that describe the same states in the same order.');
+  }
+  return result;
+}
 export const render = renderObject;
 export const styles = spatialStyles(id);
 
-// Assumed staged-scene schema. Stage references carry the highlights and live
-// routes; the registry keeps the original alternative, including inactive routes.
-export function fallback({ parts, connections, states }) {
-  return { entities: parts.map(p => p.entity), relations: connections.map(c => c.relation),
-    stages: states.map(({label,note,highlight,live}) => ({label,note,entities:highlight,relations:live})) };
+// Emphasis is shown by part, not by live wires. The unchanged source
+// alternative contains exactly which routes are live or inactive per state.
+export function fallback({ parts, connections, states, order }, spec) {
+  const focus = states.map(state => state.highlight);
+  if (!order || parts.length < 2 || new Set(spec.solids.map(p => p.label)).size < parts.length ||
+      focus.some((ids, i) => i && !ids.length) || new Set(focus.map(ids => [...ids].sort().join('/'))).size !== focus.length) return null;
+  return { parts: keyedParts(parts.map(p => p.entity)), relations: connections.filter((_, i) => spec.links[i].route).map(c => c.relation), order, focus };
 }
 
 export const examples = [

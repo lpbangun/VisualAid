@@ -1,5 +1,5 @@
 import { identifier, items, list, object, paragraph, requireAt } from '../../contracts.mjs';
-import { badge, bindLink, bindNotes, bindParts, choice, composition, geometry, key, line, LIMIT, notesField, point, sceneExample, sceneStyles, shapeGroup, svg, unique } from '../../lib/scene/core.mjs';
+import { badge, bindLink, bindNotes, bindParts, choice, composition, geometry, key, line, LIMIT, notesField, relationsFallback, point, sceneExample, sceneStyles, shapeGroup, svg, unique } from '../../lib/scene/core.mjs';
 import { checkWires, directions, drawSymbol, drawWire, orientation, ports, pos, same, STEP, PAD, symbols } from '../../lib/scene/circuit.mjs';
 
 export const id = 'network-schematic';
@@ -78,7 +78,7 @@ export function render({ parts, segments, crossing, notes }) {
 }
 
 // Relations-in-words fallback assumes a list of bound relationship IDs.
-export const fallback = ({ wires }) => ({ relations: wires.map(w => w.relation) });
+export const fallback = relationsFallback;
 export const styles = sceneStyles(id, `
 [data-va-kind="${id}"] .scene-svg { max-inline-size: 31rem; }
 [data-va-kind="${id}"] .scene-dot { fill: var(--va-ink-2); }

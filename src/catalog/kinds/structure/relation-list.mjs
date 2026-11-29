@@ -1,11 +1,12 @@
-import { object } from '../../contracts.mjs';
+import { object, requireAt } from '../../contracts.mjs';
 import { renderBlock } from '../../frame.mjs';
 import { scoped } from '../../lib/structure/presentation.mjs';
 import { bindRelations, entities, relationAlt, relationExample, relationships } from '../../lib/structure/relations.mjs';
 
 export const id = 'relation-list';
-export const schema = object({ relationships, entities }, ['relationships']);
+export const schema = object({ relationships: { ...relationships, minItems: 0, maxItems: 36 }, entities }, ['relationships']);
 export function compile(fields, ctx) {
+  requireAt(fields.relationships.length || fields.entities?.length, '/fields', 'Select at least one part or relationship.');
   const alt = relationAlt(bindRelations(fields, ctx));
   return { spec: { alt }, alt, diagnostics: [] };
 }

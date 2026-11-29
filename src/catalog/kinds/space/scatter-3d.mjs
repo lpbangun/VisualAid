@@ -40,9 +40,8 @@ export function compile({groups},ctx) {
   return { spec:{ axes,sets,key }, alt, diagnostics:[] };
 }
 
-// Assumed embedding-plot schema: list each checked numeric X/Y group dataset.
-// It can drop the third coordinate from the marks, but not from the text alt.
-export function fallback({groups}) { return { datasets: groups.map(g => g.plane) }; }
+// Project the original groups onto X/Y; the text retains all three axes.
+export function fallback({groups}) { return { planes: groups.map(g => g.plane) }; }
 
 export function render({axes,sets,key},ctx) {
   const scene = makeScene(-1.02,.53), box = [3.45,2.85,2.45];

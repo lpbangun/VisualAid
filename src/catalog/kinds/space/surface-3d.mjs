@@ -74,16 +74,28 @@ export function fallback({ formula, yLabel, transects }, { domains, levels, low 
 
 export function render({formula,labels,grid,axes,levels,low,high,flat},ctx) {
   const scene = makeScene(-1.01,.58), box = [3.6,3,1.95];
-  const floor = addAxes(scene,axes,box,{floorOffset:.67});
+  const floor = addAxes(scene,axes,box,{floorOffset:.50, boxFrame:true});
   const p = (x,y,z) => [x,y,z].map((v,i) => normalize(v,axes[i],box[i]));
-  const add = (vertices,z) => scene.faces.push({vertices,triangles:[vertices],group:-1,
-    level: flat ? .5 : (z-low)/(high-low)});
+  function normalAt(i,j) {
+    const z = grid.values[j][i];
+    const a = Math.max(0,i-1), b = Math.min(grid.xs.length-1,i+1), c = Math.max(0,j-1), d = Math.min(grid.ys.length-1,j+1);
+    const dx = (grid.values[j][b] ?? z) - (grid.values[j][a] ?? z);
+    const dy = (grid.values[d][i] ?? z) - (grid.values[c][i] ?? z);
+    const stretch = box[2]/(axes[2].domain[1]-axes[2].domain[0]);
+    const span = (i,low,high) => (high-low)*box[i]/(axes[i].domain[1]-axes[i].domain[0]);
+    const n = [-dx*stretch/span(0,grid.xs[a],grid.xs[b]),-dy*stretch/span(1,grid.ys[c],grid.ys[d]),1];
+    return n.map(v => v/Math.hypot(...n));
+  }
   for (let j=1; j<grid.ys.length; j++) for (let i=1; i<grid.xs.length; i++) {
-    const samples = [[i-1,j-1],[i,j-1],[i,j],[i-1,j]].map(([a,b]) => [grid.xs[a],grid.ys[b],grid.values[b][a]]);
+    const sites = [[i-1,j-1],[i,j-1],[i,j],[i-1,j]];
+    const samples = sites.map(([a,b]) => [grid.xs[a],grid.ys[b],grid.values[b][a]]);
     if (samples.some(v => v[2] === null)) continue;
     const verts = samples.map(v => p(...v));
     for (const indices of [[0,1,2],[0,2,3]]) {
-      add(indices.map(k => verts[k]),indices.reduce((s,k) => s+samples[k][2],0)/3);
+      const vertices = indices.map(k => verts[k]);
+      const levels = indices.map(k => flat ? .5 : (samples[k][2]-low)/(high-low));
+      scene.faces.push({ vertices, triangles:[vertices], group:-1, normals:indices.map(k => normalAt(...sites[k])), levels,
+        level: levels.reduce((a,b) => a+b,0)/3 });
     }
   }
   if (levels.length) for (const {segments} of marchingSquares(grid,levels).contours) for (const seg of segments) {

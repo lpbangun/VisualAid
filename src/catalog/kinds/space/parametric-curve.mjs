@@ -1,9 +1,10 @@
 import { identifier, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { axisName } from '../../drawing.mjs';
-import { evaluateExpression, sampleParametric } from '../../expr/index.mjs';
+import { compileExpression, evaluateExpression, sampleParametric } from '../../expr/index.mjs';
 import { axesAlt, closeTo, componentPair, domainField, orderedDomain, pairedPlane, pointsAlt } from '../../lib/space/data.mjs';
 import { curveBudget, curvePaths, directionOn, formula, gapAlt, gapKey, packSegments, samplesAlt, take } from '../../lib/space/curves.mjs';
-import { arrow, detailKeys, dot, figure, labelMarks, meta, padded, plane, stylesFor, tickObstacle } from '../../lib/space/figure.mjs';
+import { adaptiveTrace } from '../../lib/space/adaptive.mjs';
+import { arrow, detailKeys, dot, figure, labelMarks, padded, plane, stylesFor, tickObstacle } from '../../lib/space/figure.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
 export const id = 'parametric-curve';
@@ -20,39 +21,44 @@ export function compile({ datasets, xFormula, yFormula, domain }, ctx) {
   orderedDomain(domain, '/fields/domain');
   const u = formula(ctx, xFormula, '/fields/xFormula', ['t']), v = formula(ctx, yFormula, '/fields/yFormula', ['t']);
   const sample = take(sampleParametric(u.program, v.program, { domain, ...curveBudget }), '/fields/domain');
-  const times = data.points.map((p, i) => {
+  const checkpoints = data.points.map((p, i) => {
     const t = domain[0] + (domain[1] - domain[0]) * i / (data.points.length - 1);
     const x = evaluateExpression(u.program, { variables: { t } }), y = evaluateExpression(v.program, { variables: { t } });
     requireAt(x.ok && y.ok && closeTo(x.value, p.x) && closeTo(y.value, p.y), `/fields/datasets`, `Checkpoint ${i + 1} must match both formulas at t=${t} (within dataset precision).`);
-    return t;
+    return { t, x: x.value, y: y.value };
   });
+  const times = checkpoints.map(p => p.t);
   const segments = packSegments(sample.segments), breaks = sample.breaks;
-  return { spec: { ...data, times, segments, breaks, formulas: [u.text, v.text] }, alt: [axesAlt(data.x, data.y),
+  return { spec: { ...data, times, checkpoints, domain, segments, breaks, formulas: [u.text, v.text] }, alt: [axesAlt(data.x, data.y),
     paragraph(`x(t) = ${u.text}; y(t) = ${v.text}. Parameter t increases from ${domain[0]} to ${domain[1]}. Arrows show direction, not speed.`),
     pointsAlt(data), table(['Checkpoint', 't'], data.points.map((p, i) => [p.label, String(times[i])])),
     ...gapAlt(breaks, 't'), ...samplesAlt(segments, [axisName(data.x), axisName(data.y), 't']),
   ], diagnostics: [] };
 }
 
-export function render({ x, y, points, times, segments, breaks, formulas }) {
+export function render({ x, y, points, checkpoints, domain, segments, breaks, formulas }) {
+  const programs = formulas.map(s => compileExpression(s, { variables: ['t'] }).program);
   const pairs = segments.flat(3);
   const safe = v => Math.max(-1e12, Math.min(1e12, v));
   const bounds = c => padded([...pairs.map(p => safe(p[c])), ...points.map(p => c === 0 ? p.x : p.y)], .12);
   return figure(w => {
-    const p = plane(w, bounds(0), bounds(1), { equal: x.unit === y.unit });
+    const p = plane(w, bounds(0), bounds(1), { equal: x.unit === y.unit, xTitle: axisName(x), yTitle: axisName(y) });
+    const parts = adaptiveTrace(programs, 't', domain, p.pos, { knots: checkpoints.map(o => o.t) });
+    const trace = packSegments(parts.map(s => s.map(([x,y,t]) => ({x,y,t}))));
     const anchors = new Map();
-    for (const o of points) {
-      const position = `(${o.x}, ${o.y})`, existing = anchors.get(position);
-      if (existing) existing.label += ` / ${o.label}`;
-      else anchors.set(position, { x: p.x(o.x), y: p.y(o.y), label: o.label, position });
-    }
+    checkpoints.forEach((o,i) => {
+      const position = `(${points[i].x}, ${points[i].y})`, [x,y] = p.pos(o.x,o.y);
+      const key = `${Math.round(x)},${Math.round(y)}`, existing = anchors.get(key);
+      if (existing) existing.label += ` / ${points[i].label}`;
+      else anchors.set(key, { x, y, label: points[i].label, position });
+    });
     const labels = labelMarks([...anchors.values()], w, p.h, { obstacles: tickObstacle(p), gap: 7 });
-    const path = curvePaths(p, segments);
-    return { h: p.h, key: labels.key, body: p.frame + p.clip(path + directionOn(segments, p.pos).map(([a, b]) => arrow(a, b, 'var(--va-hue-ink)', 'none', 2, 7)).join('')) +
-      points.map(o => dot(...p.pos(o.x, o.y), 3.8, 'var(--va-hue-mark)', 'var(--va-paper)')).join('') + labels.body };
-  }, { before: meta(axisName(y), `Horizontal: ${axisName(x)}`), after: detailKeys([
+    const path = curvePaths(p, trace);
+    return { h: p.h, key: labels.key, body: p.frame + p.clip(path + directionOn(trace, p.pos).map(([a, b]) => arrow(a, b, 'var(--va-hue-ink)', 'none', 2, 7)).join('')) +
+      checkpoints.map(o => dot(...p.pos(o.x, o.y), 3.8, 'var(--va-hue-mark)', 'var(--va-paper)')).join('') + labels.body };
+  }, { after: detailKeys([
     { label: 'Increasing t →', detail: `x(t) = ${formulas[0]}; y(t) = ${formulas[1]}. Arrows show direction, not speed.` },
-    ...points.map((p, i) => ({ label: p.label, detail: `t = ${times[i]}; (${p.x}, ${p.y}). ${p.note}` })), ...gapKey(breaks, 't'),
+    ...points.map((p, i) => ({ label: p.label, detail: `t = ${checkpoints[i].t}; (${p.x}, ${p.y}). ${p.note}` })), ...gapKey(breaks, 't'),
   ]) });
 }
 

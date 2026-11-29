@@ -51,7 +51,7 @@ export function render({ grid: { xs, ys, values }, axes, explanation, vectors })
       if (radius < 1.4) return dot(X, Y, 1.25);
       return arrow([n(X - u * radius), n(Y + v * radius)], [n(X + u * radius), n(Y - v * radius)], paint(), 'none', 1.7, 6);
     })).join('');
-    const scale = max ? arrow([p.l + 2, 10], [p.l + 2 + maxPx, 10], paint(), 'none', 1.7, 6) + label(p.l + 10 + maxPx, 14, formatValue(short(max), axes[0].unit)) : '';
+    const scale = max ? arrow([p.l + 2, 15], [p.l + 2 + maxPx, 15], paint(), 'none', 2, 6) + label(p.l + 10 + maxPx, 19, formatValue(short(max), axes[0].unit)) : '';
     return { h: p.h, body: p.frame + arrows + scale };
   }, { before: meta(axisName(axes[3]), `Horizontal: ${axisName(axes[2])}`), after: detailKeys([
     { label: `Arrow length ∝ magnitude${hasZeros ? ' · ○ zero' : ''}${hasHoles ? ' · × undefined' : ''}`, detail: explanation },

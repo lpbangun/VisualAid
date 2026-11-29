@@ -15,6 +15,8 @@ export function mount(root, spec) {
   labels.setAttribute('aria-hidden', 'true');
   const media = win.matchMedia('(forced-colors: active)');
   let yaw = data.yaw, pitch = data.pitch, zoom = 1;
+  let drawnYaw = yaw, drawnPitch = pitch, drawnZoom = zoom, animation = 0;
+  const motion = win.matchMedia('(prefers-reduced-motion: reduce)');
   let selected = -1, preview = -1, state = 0, gl, program, gpu, u;
   const clean = [], shaders = [], buffers = [], pointers = new Map();
   const states = spec.states ?? [], key = spec.key ?? [];
@@ -49,6 +51,7 @@ export function mount(root, spec) {
   }
   function stop() {
     clean.splice(0).reverse().forEach(fn => fn());
+    win.cancelAnimationFrame(animation);
     show(false);
     release();
     canvas.remove(); labels.remove();
@@ -70,7 +73,7 @@ export function mount(root, spec) {
       gl_Position = vec4(dot(p,right)*scale.x,dot(p,up)*scale.y,
         z*(far+near)/(far-near) - 2.0*far*near/(far-near),z);
       gl_PointSize = pointSize;
-      light = max(0.0, dot(normal,vec3(-0.36,-0.48,0.8)));
+      light = max(0.0, dot(normal,vec3(-0.42,-0.56,0.71)));
       height = level;
     }`;
   const fragment = `
@@ -91,7 +94,7 @@ export function mount(root, spec) {
         if (!keep) discard;
       }
       float t = mode == 1 ? 0.03 + 0.22*(1.0-light) + accent
-              : mode == 2 ? 0.16 + 0.59*height + 0.19*(1.0-light) : 0.0;
+              : mode == 2 ? 0.04 + 0.30*height + 0.65*(1.0-light) : 0.0;
       gl_FragColor = vec4(mix(base,ink,t),1.0);
     }`;
   const rgb = hex => [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)/255);
@@ -138,18 +141,22 @@ export function mount(root, spec) {
   });
   const orthogonal = (a,b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
   function draw() {
+    animation = 0;
     if (!live || gl.isContextLost()) return;
+    const blend = (a,b) => motion.matches || Math.abs(a-b) < .001 ? b : a + .32*(b-a);
+    drawnYaw = blend(drawnYaw,yaw); drawnPitch = blend(drawnPitch,pitch); drawnZoom = blend(drawnZoom,zoom);
+    if (drawnYaw !== yaw || drawnPitch !== pitch || drawnZoom !== zoom) queue();
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
-    const pixelRatio = Math.min(2, win.devicePixelRatio || 1, 1600 / Math.max(w,h));
+    const pixelRatio = Math.min(2, win.devicePixelRatio || 1, 3200 / Math.max(w,h));
     const pw = Math.max(1,Math.round(w*pixelRatio)), ph = Math.max(1,Math.round(h*pixelRatio));
     if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
     gl.viewport(0,0,pw,ph);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    const c = Math.cos(yaw), s = Math.sin(yaw), p = Math.sin(pitch), q = Math.cos(pitch);
+    const c = Math.cos(drawnYaw), s = Math.sin(drawnYaw), p = Math.sin(drawnPitch), q = Math.cos(drawnPitch);
     const right = [-s,c,0], up = [-c*p,-s*p,q], eye = [c*q,s*q,p];
-    const initial = data.radius*5, dist = initial/zoom;
-    const focal = data.zoom * 0.91 * initial;
+    const initial = data.radius*5, dist = initial/drawnZoom;
+    const focal = data.zoom * 0.98 * initial;
     const sx = focal*2/data.width, sy = focal*2/data.height;
     for (const [name,values] of Object.entries({right,up,eye})) gl.uniform3fv(u[name],values);
     gl.uniform2f(u.scale,sx,sy);
@@ -233,9 +240,10 @@ export function mount(root, spec) {
     stateButtons.forEach((b,i) => b.setAttribute('aria-pressed',String(i === state)));
     stateNote.textContent = `${active.label} · ${active.note}`;
   }
+  function queue() { if (!animation) animation = win.requestAnimationFrame(draw); }
   function changeZoom(factor) { zoom = Math.max(.56,Math.min(2.55,zoom*factor)); }
   function orbit(dx,dy) {
-    yaw = (yaw+dx)%(2*Math.PI);
+    yaw += dx;
     pitch = Math.max(-1.45,Math.min(1.45,pitch+dy));
   }
   on(canvas,'keydown',event => {
@@ -249,14 +257,14 @@ export function mount(root, spec) {
       case '-': case '−': changeZoom(1/1.13); break;
       default: return;
     }
-    event.preventDefault(); draw();
+    event.preventDefault(); queue();
   });
   on(canvas,'wheel',event => {
     // Keep notebook scrolling unless the learner has focused the viewport.
     if (doc.activeElement !== canvas || event.ctrlKey) return;
     event.preventDefault();
     const delta = event.deltaY * ([1,16,120][event.deltaMode] ?? 1);
-    changeZoom(Math.exp(-Math.max(-100,Math.min(100,delta))*.003)); draw();
+    changeZoom(Math.exp(-Math.max(-100,Math.min(100,delta))*.003)); queue();
   },{passive:false});
   on(canvas,'pointerdown',event => {
     if (event.button !== 0 || pointers.size >= 2) return;
@@ -272,10 +280,10 @@ export function mount(root, spec) {
       const gap = pt => Math.max(6,Math.hypot(pt[0]-other[0],pt[1]-other[1]));
       changeZoom(gap(now)/gap(old));
     } else orbit((old[0]-now[0])*.01,(now[1]-old[1])*.01);
-    pointers.set(event.pointerId,now); draw();
+    pointers.set(event.pointerId,now); queue();
   });
   for (const event of ['pointerup','pointercancel','lostpointercapture']) on(canvas,event,e => pointers.delete(e.pointerId));
-  on(reset,'click',() => { yaw = data.yaw; pitch = data.pitch; zoom = 1; draw(); });
+  on(reset,'click',() => { yaw = data.yaw; pitch = data.pitch; zoom = 1; queue(); });
   stateButtons.forEach((b,i) => on(b,'click',() => { state = i; refreshState(); draw(); }));
   parts.forEach((b,i) => {
     on(b,'click',() => { selected = selected === i ? -1 : i; parts.forEach((p,j) => p.setAttribute('aria-pressed',String(j === selected))); refreshDetail(); draw(); });

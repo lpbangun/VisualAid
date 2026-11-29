@@ -72,7 +72,7 @@ test('function keeps separate paths around a pole and refuses a bridging line fa
   assert.ok(p.breaks.some(b => b.from <= 0 && b.to >= 0));
   const parts = unpackSegments(p.segments);
   assert.ok(parts.length >= 2 && parts.every(s => Math.sign(s[0][0]) === Math.sign(s.at(-1)[0])));
-  assert.equal((render(r).match(/class="space-mark space-curve"/g) ?? []).length, 2 * parts.filter(s => s.length > 1).length);
+  assert.equal((render(r).match(/class="space-mark space-curve"/g) ?? []).length, 3 * parts.filter(s => s.length > 1).length);
   assert.equal(byId[r.kind].fallback(e.proposal.fields, r.spec), null);
 });
 

@@ -53,7 +53,7 @@ export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], ac
     if (dot(n,eye) <= 0 && f.group !== -1) continue;
     const h = daylight(f.vertices), d = path(f.vertices,true), surface = f.group === -1;
     const paint = surface ? 'family-mark' : 'family-tint';
-    const shade = surface ? .16 + .59*f.level + .19*(1-h) : .22*(1-h) + (marks.has(f.group) ? .33 : .03);
+    const shade = surface ? .04 + .30*f.level + .65*(1-h) : .22*(1-h) + (marks.has(f.group) ? .33 : .03);
     // Stroke each surface facet with its own base paint to close subpixel
     // rasterization gaps. Only the shading differs between facet fills.
     const edge = surface ? ` stroke="${cssPaint(paint)}" stroke-width=".65"` : '';
@@ -89,7 +89,7 @@ export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], ac
     const n = normal(f.vertices);
     const props = f.group === -1 ? { surface: true } : { part: f.group };
     const level = f.level ?? 0;
-    for (const tri of f.triangles) put('mesh',tri.flatMap(p => [...p,...n,level]),props);
+    for (const tri of f.triangles) put('mesh',tri.flatMap((p,i) => [...p,...(f.normals?.[i] ?? n),f.levels?.[i] ?? level]),props);
     if (f.seam) f.vertices.forEach((a,i,v) => put('line',[...a,...v[(i+1)%v.length]], { paint: 'family-ink', part: f.group, edge: true }));
   }
   for (const { vertices: v, type, index } of scene.lines) {

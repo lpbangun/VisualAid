@@ -47,7 +47,7 @@ export function render({axes,sets,key},ctx) {
   const scene = makeScene(-1.02,.53), box = [3.45,2.85,2.45];
   const all = sets.flatMap(g => g.points);
   const limits = axes.map((_,i) => { const v = all.map(p => p.coords[i]); return niceAxis(Math.min(...v),Math.max(...v)); });
-  const floor = addAxes(scene,limits,box);
+  const floor = addAxes(scene,limits,box,{boxFrame:true});
   const hues = seriesHues(ctx.hue.id,sets.length,{scatter:true});
   let index = 0;
   const labelledKey = [];

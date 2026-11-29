@@ -65,10 +65,11 @@ export function directionOn(segments, projector) {
   }).sort((a, b) => b.total - a.total);
   const best = leaders[0];
   if (!best || best.total < 35) return [];
-  const at = value => {
-    const j = best.distance.findIndex(d => d >= value), a = best.path[j - 1], b = best.path[j];
-    const f = (value - best.distance[j - 1]) / (best.distance[j] - best.distance[j - 1]);
-    return a.map((x, i) => n(x + f * (b[i] - x)));
-  };
-  return [0.27, .67].map(f => [at(best.total * f - 9), at(best.total * f)]);
+  return [0.27, .67].map(f => {
+    const j = best.distance.findIndex(d => d >= best.total * f);
+    const b = best.path[j], a = best.path[j - 1];
+    const dx = b[0]-a[0], dy = b[1]-a[1], length = Math.hypot(dx,dy);
+    // Adjust only the arrow shaft length; its tip is an evaluated trace knot.
+    return [[n(b[0]-dx*9/length), n(b[1]-dy*9/length)], b];
+  });
 }

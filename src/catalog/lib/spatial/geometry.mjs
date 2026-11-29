@@ -93,12 +93,20 @@ export function makeScene(yaw = -.97, pitch = .61) {
   return { yaw, pitch, faces: [], lines: [], points: [], labels: [] };
 }
 
-export function addAxes(scene, axes, box, { floorOffset = 0 } = {}) {
+export function addAxes(scene, axes, box, { floorOffset = 0, boxFrame = false } = {}) {
   const [w,d,h] = box, floor = -h/2 - floorOffset;
   const origin = [-w/2,-d/2,floor], endX = [w/2,-d/2,floor], endY = [w/2,d/2,floor], endZ = [-w/2,-d/2,h/2];
   const line = (a,b,type='axis') => scene.lines.push({ vertices: [a,b], type });
   [ [origin,endX], [endX,endY], [origin,endZ] ].forEach(([a,b]) => line(a,b));
   line(endY,[-w/2,d/2,floor],'grid'); line([-w/2,d/2,floor],origin,'grid');
+  if (boxFrame) {
+    const corners = [origin,endX,endY,[-w/2,d/2,floor]];
+    const top = corners.map(([x,y]) => [x,y,h/2]);
+    top.forEach((p,i) => {
+      line(p, top[(i+1)%4], 'grid');
+      if (i !== 0) line(corners[i], p, 'grid');
+    });
+  }
   const names = ['x','y','z'];
   const anchor = (i,t) => i === 0 ? mix(origin,endX,t) : i === 1 ? mix(endX,endY,t) : mix([-w/2,-d/2,-h/2],endZ,t);
   const offset = [[0,-.085,0],[.085,0,0],[-.085,0,0]];

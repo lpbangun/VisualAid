@@ -1,9 +1,11 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
-import { axisName, lineStyle, marker, seriesHues } from '../../drawing.mjs';
-import { evaluateExpression, sampleFunction } from '../../expr/index.mjs';
+import { axisName, escape, lineStyle, marker, seriesHues } from '../../drawing.mjs';
+import { compileExpression, evaluateExpression, sampleFunction } from '../../expr/index.mjs';
 import { closeTo, domainField, inside, numeric, orderedDomain } from '../../lib/space/data.mjs';
 import { curveBudget, curvePaths, formula, gapAlt, gapKey, packSegments, samplesAlt, take, verifyTrace } from '../../lib/space/curves.mjs';
-import { detailKeys, dot, figure, labelMarks, meta, padded, paint, plane, short, stylesFor, tickObstacle } from '../../lib/space/figure.mjs';
+import { adaptiveTrace } from '../../lib/space/adaptive.mjs';
+import { rangeStyles } from '../../lib/presentation.mjs';
+import { detailKeys, dot, figure, labelMarks, padded, paint, plane, short, stylesFor, tickObstacle } from '../../lib/space/figure.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
 export const id = 'function-plot';
@@ -12,7 +14,17 @@ export const schema = object({
   curves: list(object({ formula: { ...identifier, description: 'Claim containing a closed expression in x, with no equation prefix.' }, name: identifier }), 1, 2),
   domain: domainField, yDomain: domainField,
 }, ['dataset', 'curves', 'domain']);
-export const styles = stylesFor(id);
+const scope = `[data-va-kind="${id}"]`;
+export const styles = stylesFor(id) + rangeStyles(scope) + `
+${scope} .fn-tracer { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .25rem .8rem; align-items: center; padding: .65rem .85rem; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: .5rem; font-size: .875rem; }
+${scope} .fn-tracer output { font: .83rem var(--va-mono); overflow-wrap: anywhere; grid-column: 1 / -1; }
+${scope} .fn-tracer select { max-inline-size: 9rem; min-block-size: 32px; color: var(--va-ink); background: var(--va-paper); border: 1px solid var(--va-rule); font: inherit; }
+${scope} .fn-tracer input { grid-column: 1 / -1; }
+${scope} .fn-formulas { list-style: none; padding-inline-start: 0; display: grid; gap: .35rem; margin-block: 0 .8rem; }
+${scope} .fn-formulas li { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; font-size: .875rem; }
+${scope} .fn-formulas bdi { font-family: var(--va-mono); }
+${scope} [data-fn-hit] { cursor: crosshair; }
+`;
 export const fallback = ({ dataset }, spec) => spec.safeLine ? { dataset } : null;
 
 function features(keyPoints) {
@@ -69,22 +81,73 @@ export function compile({ dataset, curves, domain, yDomain }, ctx) {
 
 export function render({ x, y, domain, ys, plots, omitted, clipped }, { hue }) {
   const colors = seriesHues(hue.id, plots.length);
+  const programs = plots.map(o => compileExpression(o.text, { variables: ['x'] }).program);
+  const formulas = `<ul class="fn-formulas">${plots.map((o,i) => `<li>${plots.length > 1 ? marker(colors[i], { size: 13 }) : ''}<span>${escape(o.label)}</span><bdi>${escape(o.text)}</bdi></li>`).join('')}</ul>`;
   return figure(w => {
-    const p = plane(w, domain, ys);
-    const marks = plots.flatMap((plot, i) => {
-      const segments = plot.segments.flat(3).filter(s => inside(s[1], ys));
-      const end = segments.at(-1);
+    const p = plane(w, domain, ys, { xTitle: axisName(x), yTitle: axisName(y) });
+    const traces = plots.map((o,i) => adaptiveTrace([programs[i]], 'x', domain, p.pos, { knots: o.marks.map(m => m.x), window: [ys] }));
+    const markCandidates = plots.flatMap((plot, i) => {
+      const end = traces[i].flat().filter(s => inside(s[1], ys)).at(-1);
       return [...plot.marks.filter(m => inside(m.y, ys)).map(m => ({ xy: p.pos(m.x, m.y), label: m.roles.join(' / '), pos: `(${short(m.x)}, ${short(m.y)})`, color: colors[i] })),
         ...(end && plots.length > 1 ? [{ xy: p.pos(end[0], end[1]), label: plot.label, pos: '', color: colors[i], series: true }] : [])];
     });
-    const labels = labelMarks(marks.map(m => ({ x: m.xy[0], y: m.xy[1], label: m.label, position: m.pos })), w, p.h, { obstacles: tickObstacle(p), gap: 7 });
-    const paths = plots.map((o, i) => curvePaths(p, o.segments, colors[i], i ? lineStyle(colors[i]) : 'none')).join('');
-    return { h: p.h, key: labels.key, body: p.frame + p.clip(paths) + marks.filter(m => !m.series).map(m => dot(...m.xy, 4, paint(m.color), 'var(--va-paper)')).join('') + labels.body };
-  }, { before: meta(axisName(y), `Horizontal: ${axisName(x)}`), after: detailKeys([
-    ...plots.map((o, i) => ({ label: o.label, icon: marker(colors[i], { size: 13 }), detail: `${o.text}${o.marks.length ? `. Approximate candidates: ${o.marks.map(m => `${m.roles.join(' / ')} (${short(m.x)}, ${short(m.y)})`).join('; ')}.` : ''}` })),
+    const marks = markCandidates.filter((m,i) => !markCandidates.slice(0,i).some(other => other.label === m.label && other.xy[0] === m.xy[0] && other.xy[1] === m.xy[1]));
+    const obstacles = [...tickObstacle(p), ...traces.flat(2).filter(([,y]) => inside(y,ys)).map(([x,y]) => ({ x:p.x(x)-1, y:p.y(y)-1, width:2, height:2 }))];
+    const labels = labelMarks(marks.map(m => ({ x: m.xy[0], y: m.xy[1], label: m.label, position: m.pos })), w, p.h, { obstacles, gap: 10 });
+    const paths = traces.map((s, i) => curvePaths(p, packSegments(s.map(part => part.map(([x,y]) => ({x,y})))), colors[i], i ? lineStyle(colors[i]) : 'none')).join('');
+    const samples = traces.map((s, i) => [...new Map([...s.flat(), ...plots[i].marks.map(m => [m.x, m.y])]
+      .filter(([,y]) => inside(y, ys)).map(([x,y]) => [x, [x,y,...p.pos(x,y)]] )).values()].sort((a,b) => a[0]-b[0]));
+    const controls = samples.some(s => s.length) ? `<div class="fn-tracer" hidden><label>Trace x <input type="range" min="0" step="1" aria-label="Position on the curve"></label>${plots.length > 1 ? `<select aria-label="Trace series">${plots.map((o,i) => samples[i].length ? `<option value="${i}">${escape(o.label)}</option>` : '').join('')}</select>` : ''}<output aria-live="off"></output><template>${escape(JSON.stringify(samples))}</template></div>` : '';
+    const traceUI = controls ? `<g hidden data-fn-tracing><line stroke="var(--va-rule)" stroke-dasharray="3 4" y2="${p.b}"/><circle class="space-mark" r="5" fill="var(--va-paper)" stroke="var(--va-ink)" stroke-width="2"/><rect data-fn-hit x="${p.l}" y="${p.t}" width="${p.r-p.l}" height="${p.b-p.t}" fill="transparent"/></g>` : '';
+    return { h: p.h, controls, key: labels.key, body: p.frame + p.clip(paths) + marks.filter(m => !m.series).map(m => dot(...m.xy, 4, paint(m.color), 'var(--va-paper)')).join('') + labels.body + traceUI };
+  }, { before: formulas, after: detailKeys([
     ...gapKey(plots.flatMap(p => p.breaks), 'x'),
     ...(clipped ? [{ label: 'Curve continues outside the plot window', detail: omitted ? `${omitted} key points are outside the window; see the exact values in the text alternative.` : 'See the exact sampled values in the text alternative.' }] : []),
   ]) });
+}
+
+// Standalone mount: the SVG, pointer and keyboard all select the same exact
+// evaluated samples. No screen-space interpolation across disconnected parts.
+export function mount(root) {
+  const cleanup = [...root.querySelectorAll('.fn-tracer')].map(control => {
+    const svg = control.previousElementSibling;
+    const group = svg.querySelector('[data-fn-tracing]');
+    const [guide, dot, hit] = group.children;
+    const input = control.querySelector('input'), select = control.querySelector('select'), output = control.querySelector('output');
+    const samples = JSON.parse(control.querySelector('template').content.textContent);
+    const active = () => samples[select ? Number(select.value) : 0];
+    function draw(report = false) {
+      const [x,y,px,py] = active()[input.valueAsNumber];
+      dot.setAttribute('cx',px); dot.setAttribute('cy',py);
+      guide.setAttribute('x1',px); guide.setAttribute('x2',px); guide.setAttribute('y1',py);
+      output.value = `x = ${x} · y = ${y}`;
+      if (report) input.setAttribute('aria-valuetext', output.value);
+      group.removeAttribute('hidden');
+    }
+    function reset() {
+      input.max = active().length-1; input.value = Math.floor(active().length/2); draw(true);
+    }
+    function key() { draw(true); }
+    function pointer(event) {
+      const matrix = svg.getScreenCTM();
+      if (!matrix) return;
+      const p = svg.createSVGPoint(); p.x = event.clientX; p.y = event.clientY;
+      const {x} = p.matrixTransform(matrix.inverse());
+      const list = active();
+      let lo = 0, hi = list.length-1;
+      while (hi-lo > 1) { const mid = (lo+hi)>>1; if (list[mid][2] <= x) lo = mid; else hi = mid; }
+      input.value = Math.abs(list[lo][2]-x) < Math.abs(list[hi][2]-x) ? lo : hi;
+      draw(true);
+    }
+    reset(); control.hidden = false;
+    input.addEventListener('input',key); select?.addEventListener('change',reset); hit.addEventListener('pointermove',pointer);
+    return () => {
+      input.removeEventListener('input',key); select?.removeEventListener('change',reset); hit.removeEventListener('pointermove',pointer);
+      if (select) select.selectedIndex = 0;
+      control.hidden = true; group.setAttribute('hidden','');
+    };
+  });
+  return () => cleanup.forEach(stop => stop());
 }
 
 const unitless = label => ({ label, unit: '1' });

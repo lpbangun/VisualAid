@@ -1,0 +1,237 @@
+{
+  "version": 2,
+  "id": "statistics-university",
+  "title": "A low base rate",
+  "objective": "Track joint counts through a conditional probability calculation.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Why are most positive flags false in this example despite high sensitivity and specificity?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "A low base rate",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "A low base rate",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "prior",
+      "text": "20 of 1000 parcels are defective.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "sum",
+      "text": "18 + 49 = 67 flags",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "posterior",
+      "text": "18/67 ≈ 26.9% of flags are true.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tp-label",
+      "text": "True flags",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tp-detail",
+      "text": "18 defective parcels are flagged.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "fp-label",
+      "text": "False flags",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "fp-detail",
+      "text": "49 good parcels are flagged.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "fn-label",
+      "text": "Misses",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "fn-detail",
+      "text": "2 defective parcels are not flagged.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tn-label",
+      "text": "Correct clears",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tn-detail",
+      "text": "931 good parcels are not flagged.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "flags-title",
+      "text": "Positive flags only",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "all-title",
+      "text": "Screening outcomes",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "tp",
+      "label": "tp-label",
+      "description": "tp-detail"
+    },
+    {
+      "id": "fp",
+      "label": "fp-label",
+      "description": "fp-detail"
+    },
+    {
+      "id": "fn",
+      "label": "fn-label",
+      "description": "fn-detail"
+    },
+    {
+      "id": "tn",
+      "label": "tn-label",
+      "description": "tn-detail"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "flags",
+      "claim": "flags-title",
+      "kind": "category",
+      "x": {
+        "label": "Outcome"
+      },
+      "y": {
+        "label": "Count",
+        "unit": "parcels"
+      },
+      "rows": [
+        {
+          "entity": "tp",
+          "y": 18
+        },
+        {
+          "entity": "fp",
+          "y": 49
+        }
+      ]
+    },
+    {
+      "id": "all",
+      "claim": "all-title",
+      "kind": "category",
+      "x": {
+        "label": "Outcome"
+      },
+      "y": {
+        "label": "Count",
+        "unit": "parcels"
+      },
+      "rows": [
+        {
+          "entity": "tp",
+          "y": 18
+        },
+        {
+          "entity": "fp",
+          "y": 49
+        },
+        {
+          "entity": "fn",
+          "y": 2
+        },
+        {
+          "entity": "tn",
+          "y": 931
+        }
+      ]
+    }
+  ]
+}

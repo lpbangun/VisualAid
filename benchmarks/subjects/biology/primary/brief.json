@@ -1,0 +1,188 @@
+{
+  "version": 2,
+  "id": "biology-primary",
+  "title": "From seed to seedling",
+  "objective": "Recognize the order and roles of early bean seedling parts.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Which part emerges first, and where do the shoot and early leaves appear?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "From seed to seedling",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "From seed to seedling",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "seed-label",
+      "text": "Swollen seed",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "seed-detail",
+      "text": "The bean takes up water.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "root-label",
+      "text": "Young root",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "root-detail",
+      "text": "The radicle emerges through the coat and extends down.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "shoot-label",
+      "text": "Shoot",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "shoot-detail",
+      "text": "The shoot grows upwards towards the light.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "leaves-label",
+      "text": "True leaves",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "leaves-detail",
+      "text": "The first true leaves develop after the initial emergence.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a-fact",
+      "text": "The young root emerges first.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b-fact",
+      "text": "The shoot grows upwards as the root extends.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "c-fact",
+      "text": "The first true leaves appear later.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "seed",
+      "label": "seed-label",
+      "description": "seed-detail"
+    },
+    {
+      "id": "root",
+      "label": "root-label",
+      "description": "root-detail"
+    },
+    {
+      "id": "shoot",
+      "label": "shoot-label",
+      "description": "shoot-detail"
+    },
+    {
+      "id": "leaves",
+      "label": "leaves-label",
+      "description": "leaves-detail"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "a",
+      "kind": "flow",
+      "from": "seed",
+      "to": "root",
+      "claim": "a-fact"
+    },
+    {
+      "id": "b",
+      "kind": "flow",
+      "from": "root",
+      "to": "shoot",
+      "claim": "b-fact"
+    },
+    {
+      "id": "c",
+      "kind": "flow",
+      "from": "shoot",
+      "to": "leaves",
+      "claim": "c-fact"
+    }
+  ],
+  "datasets": []
+}

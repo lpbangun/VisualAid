@@ -1,0 +1,183 @@
+{
+  "version": 2,
+  "id": "geometry-primary",
+  "title": "Same area, different fences",
+  "objective": "Separate counted area from counted boundary length.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Why do these gardens use the same number of square tiles but need different lengths of fence?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Same area, different fences",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Same area, different fences",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "area",
+      "text": "2 × 6 = 3 × 4 = 12 square units.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "long",
+      "text": "2 + 6 + 2 + 6 = 16 units.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "wide",
+      "text": "3 + 4 + 3 + 4 = 14 units.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "strip-label",
+      "text": "Long strip",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "strip-detail",
+      "text": "Two tiles by six tiles.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "compact-label",
+      "text": "Compact rectangle",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "compact-detail",
+      "text": "Three tiles by four tiles.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "fence-title",
+      "text": "Fence required",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "coverage-title",
+      "text": "Tiles used",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "strip",
+      "label": "strip-label",
+      "description": "strip-detail"
+    },
+    {
+      "id": "compact",
+      "label": "compact-label",
+      "description": "compact-detail"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "fence",
+      "claim": "fence-title",
+      "kind": "category",
+      "x": {
+        "label": "Garden"
+      },
+      "y": {
+        "label": "Fence",
+        "unit": "units"
+      },
+      "rows": [
+        {
+          "entity": "strip",
+          "y": 16
+        },
+        {
+          "entity": "compact",
+          "y": 14
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "claim": "coverage-title",
+      "kind": "category",
+      "x": {
+        "label": "Garden"
+      },
+      "y": {
+        "label": "Area",
+        "unit": "square units"
+      },
+      "rows": [
+        {
+          "entity": "strip",
+          "y": 12
+        },
+        {
+          "entity": "compact",
+          "y": 12
+        }
+      ]
+    }
+  ]
+}

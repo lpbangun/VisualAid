@@ -1,0 +1,158 @@
+{
+  "version": 2,
+  "id": "chemistry-primary",
+  "title": "Salt does not disappear",
+  "objective": "Trace matter between a visible solid and a solution.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Where is the salt after stirring, and how could it become visible again?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Salt does not disappear",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Salt does not disappear",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "keep",
+      "text": "The salt is still present in the clear solution.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "grains-label",
+      "text": "Solid grains",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "grains-detail",
+      "text": "Before stirring, the solid grains are visible.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "solution-label",
+      "text": "Salt solution",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "solution-detail",
+      "text": "Dissolved salt is present even when its grains cannot be seen.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "crystals-label",
+      "text": "Solid salt",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "crystals-detail",
+      "text": "After enough water evaporates, solid salt can form again.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "dissolve-fact",
+      "text": "The grains dissolve in the water.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "evaporate-fact",
+      "text": "Removing enough water by evaporation allows visible salt to return.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "grains",
+      "label": "grains-label",
+      "description": "grains-detail"
+    },
+    {
+      "id": "solution",
+      "label": "solution-label",
+      "description": "solution-detail"
+    },
+    {
+      "id": "crystals",
+      "label": "crystals-label",
+      "description": "crystals-detail"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "dissolve",
+      "kind": "flow",
+      "from": "grains",
+      "to": "solution",
+      "claim": "dissolve-fact"
+    },
+    {
+      "id": "evaporate",
+      "kind": "flow",
+      "from": "solution",
+      "to": "crystals",
+      "claim": "evaporate-fact"
+    }
+  ],
+  "datasets": []
+}

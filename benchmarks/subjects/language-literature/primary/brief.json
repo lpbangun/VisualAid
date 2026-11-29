@@ -1,0 +1,193 @@
+{
+  "version": 2,
+  "id": "language-literature-primary",
+  "title": "Who did what?",
+  "objective": "Find the naming and action parts without being distracted by extra detail.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Who did the chasing in the example, and which words tell us?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Who did what?",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Who did what?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "text",
+      "text": "The sleepy cat chased the ribbon under the table.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "subject",
+      "text": "The sleepy cat",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "action",
+      "text": "chased",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "object",
+      "text": "the ribbon",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "location",
+      "text": "under the table",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "what",
+      "text": "The cat does the chasing.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cat-label",
+      "text": "The sleepy cat",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cat-detail",
+      "text": "The naming part identifies the chaser.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "verb-label",
+      "text": "chased",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "verb-detail",
+      "text": "The action word tells what the cat did.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ribbon-label",
+      "text": "the ribbon",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ribbon-detail",
+      "text": "This names what is chased.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "place-label",
+      "text": "under the table",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "place-detail",
+      "text": "This names where the chasing happens.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "cat",
+      "label": "cat-label",
+      "description": "cat-detail"
+    },
+    {
+      "id": "verb",
+      "label": "verb-label",
+      "description": "verb-detail"
+    },
+    {
+      "id": "ribbon",
+      "label": "ribbon-label",
+      "description": "ribbon-detail"
+    },
+    {
+      "id": "place",
+      "label": "place-label",
+      "description": "place-detail"
+    }
+  ],
+  "relationships": [],
+  "datasets": []
+}

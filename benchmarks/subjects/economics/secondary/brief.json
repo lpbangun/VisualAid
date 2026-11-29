@@ -1,0 +1,153 @@
+{
+  "version": 2,
+  "id": "economics-secondary",
+  "title": "Interest on interest",
+  "objective": "Contrast simple and compound accumulation over the same intervals.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "At what point do the balances diverge, and which base makes that happen?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Interest on interest",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Interest on interest",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "base",
+      "text": "Compound interest in year two uses $110 as the base.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "split",
+      "text": "Balances first differ at year two: $120 versus $121.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "simple-title",
+      "text": "Simple interest",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "compound-title",
+      "text": "Compound interest",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "simple",
+      "claim": "simple-title",
+      "kind": "numeric",
+      "x": {
+        "label": "End of year",
+        "unit": "years"
+      },
+      "y": {
+        "label": "Balance",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 100
+        },
+        {
+          "x": 1,
+          "y": 110
+        },
+        {
+          "x": 2,
+          "y": 120
+        },
+        {
+          "x": 3,
+          "y": 130
+        },
+        {
+          "x": 4,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "compound",
+      "claim": "compound-title",
+      "kind": "numeric",
+      "x": {
+        "label": "End of year",
+        "unit": "years"
+      },
+      "y": {
+        "label": "Balance",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 100
+        },
+        {
+          "x": 1,
+          "y": 110
+        },
+        {
+          "x": 2,
+          "y": 121
+        },
+        {
+          "x": 3,
+          "y": 133.1
+        },
+        {
+          "x": 4,
+          "y": 146.41
+        }
+      ]
+    }
+  ]
+}

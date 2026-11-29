@@ -1,0 +1,188 @@
+{
+  "version": 2,
+  "id": "earth-science-university",
+  "title": "Reading an S-wave shadow",
+  "objective": "Link a material property to the absence of a direct wave path.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "What does a missing direct S arrival tell us about the outer core, and why is a P wave different?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Reading an S-wave shadow",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Reading an S-wave shadow",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "mantle-label",
+      "text": "Mantle",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "mantle-detail",
+      "text": "The surrounding mantle behaves as a solid for seismic waves.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "core-label",
+      "text": "Outer core",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "core-detail",
+      "text": "The outer core is liquid and lacks static shear rigidity.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "s-label",
+      "text": "S wave",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "s-detail",
+      "text": "A shear wave: transverse deformation.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "p-label",
+      "text": "P wave",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "p-detail",
+      "text": "A compressional wave: longitudinal deformation.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "sc-fact",
+      "text": "A direct S path cannot cross the liquid outer core.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "pc-fact",
+      "text": "A P wave can cross the core, with refraction at its boundary.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "mc-fact",
+      "text": "The mantle surrounds the outer core.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "mantle",
+      "label": "mantle-label",
+      "description": "mantle-detail"
+    },
+    {
+      "id": "core",
+      "label": "core-label",
+      "description": "core-detail"
+    },
+    {
+      "id": "s",
+      "label": "s-label",
+      "description": "s-detail"
+    },
+    {
+      "id": "p",
+      "label": "p-label",
+      "description": "p-detail"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "sc",
+      "kind": "linked",
+      "from": "s",
+      "to": "core",
+      "claim": "sc-fact"
+    },
+    {
+      "id": "pc",
+      "kind": "linked",
+      "from": "p",
+      "to": "core",
+      "claim": "pc-fact"
+    },
+    {
+      "id": "mc",
+      "kind": "inside",
+      "from": "core",
+      "to": "mantle",
+      "claim": "mc-fact"
+    }
+  ],
+  "datasets": []
+}

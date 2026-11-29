@@ -1,0 +1,38 @@
+{
+  "file": "stoma.jpg",
+  "id": "micrograph",
+  "kind": "photo",
+  "rights": {
+    "display": {
+      "status": "allow",
+      "evidence": "Wikimedia Commons file record reports CC BY 4.0; this local crop is attributed and identified as a crop."
+    },
+    "adaptation": {
+      "status": "allow",
+      "evidence": "Wikimedia Commons file record reports CC BY 4.0; this local crop is attributed and identified as a crop."
+    },
+    "modelIngestion": {
+      "status": "allow",
+      "evidence": "Wikimedia Commons file record reports CC BY 4.0; this local crop is attributed and identified as a crop."
+    }
+  },
+  "manifest": {
+    "version": 1,
+    "id": "micrograph",
+    "identity": "Zebrina pendula stomata, cropped",
+    "identityEvidence": "Wikimedia Commons file record reports CC BY 4.0; this local crop is attributed and identified as a crop.",
+    "creator": "Sydney Macek",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zebrina_pendula_stomata.jpg",
+    "bytesUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Zebrina_pendula_stomata.jpg/1920px-Zebrina_pendula_stomata.jpg",
+    "attribution": "Sydney Macek · CC BY 4.0 · cropped from the source image",
+    "mime": "image/jpeg",
+    "sha256": "18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d",
+    "displayRights": {
+      "basis": "CC-BY-4.0",
+      "evidenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "evidence": "Wikimedia Commons file record reports CC BY 4.0; this local crop is attributed and identified as a crop.",
+      "checkedOn": "2026-11-29"
+    },
+    "aiUse": "not-assessed"
+  }
+}

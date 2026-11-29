@@ -1,0 +1,227 @@
+{
+  "version": 2,
+  "id": "history-civics-primary",
+  "title": "A council decision",
+  "objective": "Distinguish proposing a rule, deciding it, and putting it into practice.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "What must happen before the new park rule takes effect in this story?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "A council decision",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "A council decision",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "idea-label",
+      "text": "Request",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "idea-detail",
+      "text": "Children ask for protection for the flowers.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "draft-label",
+      "text": "Proposal",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "draft-detail",
+      "text": "A councillor writes the park rule.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "hear-label",
+      "text": "Public comments",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "hear-detail",
+      "text": "Residents discuss the proposed rule.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "vote-label",
+      "text": "Council vote",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "vote-detail",
+      "text": "Councillors decide whether it passes.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "sign-label",
+      "text": "Signs",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "sign-detail",
+      "text": "Staff put up signs when the rule takes effect.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a-fact",
+      "text": "The request leads to a draft rule.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b-fact",
+      "text": "The draft is discussed at a meeting.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "c-fact",
+      "text": "Councillors vote after hearing comments.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "d-fact",
+      "text": "If the proposal passes, staff put up signs.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "idea",
+      "label": "idea-label",
+      "description": "idea-detail"
+    },
+    {
+      "id": "draft",
+      "label": "draft-label",
+      "description": "draft-detail"
+    },
+    {
+      "id": "hear",
+      "label": "hear-label",
+      "description": "hear-detail"
+    },
+    {
+      "id": "vote",
+      "label": "vote-label",
+      "description": "vote-detail"
+    },
+    {
+      "id": "sign",
+      "label": "sign-label",
+      "description": "sign-detail"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "a",
+      "kind": "flow",
+      "from": "idea",
+      "to": "draft",
+      "claim": "a-fact"
+    },
+    {
+      "id": "b",
+      "kind": "flow",
+      "from": "draft",
+      "to": "hear",
+      "claim": "b-fact"
+    },
+    {
+      "id": "c",
+      "kind": "flow",
+      "from": "hear",
+      "to": "vote",
+      "claim": "c-fact"
+    },
+    {
+      "id": "d",
+      "kind": "flow",
+      "from": "vote",
+      "to": "sign",
+      "claim": "d-fact"
+    }
+  ],
+  "datasets": []
+}

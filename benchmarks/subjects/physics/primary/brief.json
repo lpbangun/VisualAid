@@ -1,0 +1,183 @@
+{
+  "version": 2,
+  "id": "physics-primary",
+  "title": "One switch, one loop",
+  "objective": "Trace a closed electrical path through a cell and lamp.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "What changes in the loop when the switch opens, and why does the lamp go out?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "One switch, one loop",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "One switch, one loop",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "closed",
+      "text": "Closed switch: complete loop, lamp on.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "open",
+      "text": "Open switch: broken loop, lamp off.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cell-label",
+      "text": "Cell",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cell-detail",
+      "text": "The cell has two terminals.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "lamp-label",
+      "text": "Lamp",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "lamp-detail",
+      "text": "The lamp lights when the circuit is closed.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "switch-label",
+      "text": "Switch",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "switch-detail",
+      "text": "The switch can break the loop.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "feed-fact",
+      "text": "One cell terminal joins one lamp terminal.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "join-fact",
+      "text": "The other lamp terminal joins the switch.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "return-fact",
+      "text": "The other switch terminal joins the other cell terminal.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "cell",
+      "label": "cell-label",
+      "description": "cell-detail"
+    },
+    {
+      "id": "lamp",
+      "label": "lamp-label",
+      "description": "lamp-detail"
+    },
+    {
+      "id": "switch",
+      "label": "switch-label",
+      "description": "switch-detail"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "feed",
+      "kind": "linked",
+      "from": "cell",
+      "to": "lamp",
+      "claim": "feed-fact"
+    },
+    {
+      "id": "join",
+      "kind": "linked",
+      "from": "lamp",
+      "to": "switch",
+      "claim": "join-fact"
+    },
+    {
+      "id": "return",
+      "kind": "linked",
+      "from": "switch",
+      "to": "cell",
+      "claim": "return-fact"
+    }
+  ],
+  "datasets": []
+}

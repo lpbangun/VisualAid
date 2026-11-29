@@ -1,0 +1,185 @@
+{
+  "version": 2,
+  "id": "language-literature-secondary",
+  "title": "One sentence, two attachments",
+  "objective": "Distinguish a phrase modifying an action from one modifying a noun.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "How does the attachment of “with binoculars” change who has the binoculars?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "One sentence, two attachments",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "One sentence, two attachments",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "text",
+      "text": "I saw the ranger with binoculars.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "vp",
+      "text": "Using binoculars, I saw the ranger.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "np",
+      "text": "I saw the ranger who was carrying binoculars.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "both",
+      "text": "The same words allow two structures.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "seeing-label",
+      "text": "saw",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "seeing-detail",
+      "text": "The act of seeing.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ranger-label",
+      "text": "the ranger",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ranger-detail",
+      "text": "The person who was seen.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phrase-label",
+      "text": "with binoculars",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phrase-detail",
+      "text": "The phrase can modify either the act or the noun.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "instrument-fact",
+      "text": "With binoculars can name the instrument the speaker used.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "noun-fact",
+      "text": "With binoculars can identify a ranger who has them.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "seeing",
+      "label": "seeing-label",
+      "description": "seeing-detail"
+    },
+    {
+      "id": "ranger",
+      "label": "ranger-label",
+      "description": "ranger-detail"
+    },
+    {
+      "id": "phrase",
+      "label": "phrase-label",
+      "description": "phrase-detail"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "instrument",
+      "kind": "linked",
+      "from": "phrase",
+      "to": "seeing",
+      "claim": "instrument-fact"
+    },
+    {
+      "id": "noun",
+      "kind": "linked",
+      "from": "phrase",
+      "to": "ranger",
+      "claim": "noun-fact"
+    }
+  ],
+  "datasets": []
+}

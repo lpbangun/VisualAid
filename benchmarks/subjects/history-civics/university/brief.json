@@ -1,0 +1,185 @@
+{
+  "version": 2,
+  "id": "history-civics-university",
+  "title": "Two clocks for the Nineteenth Amendment",
+  "objective": "Distinguish congressional proposal, state ratification and official certification.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Which event crossed the ratification threshold, and how was certification different?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Two clocks for the Nineteenth Amendment",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Two clocks for the Nineteenth Amendment",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "june",
+      "text": "June 4, 1919",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "august",
+      "text": "August 18, 1920",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cert",
+      "text": "August 26, 1920",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "threshold",
+      "text": "36 of 48 states were required for ratification.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "proposal-label",
+      "text": "Proposal",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "proposal-detail",
+      "text": "Congress completed proposal on June 4, 1919.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tennessee-label",
+      "text": "Tennessee ratifies",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tennessee-detail",
+      "text": "Tennessee was the thirty-sixth state on August 18, 1920.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "certify-label",
+      "text": "Certification",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "certify-detail",
+      "text": "Certification on August 26 recorded the completed threshold.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a-fact",
+      "text": "Proposal was followed by state ratifications.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b-fact",
+      "text": "Certification followed the decisive ratification.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "proposal",
+      "label": "proposal-label",
+      "description": "proposal-detail"
+    },
+    {
+      "id": "tennessee",
+      "label": "tennessee-label",
+      "description": "tennessee-detail"
+    },
+    {
+      "id": "certify",
+      "label": "certify-label",
+      "description": "certify-detail"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "a",
+      "kind": "flow",
+      "from": "proposal",
+      "to": "tennessee",
+      "claim": "a-fact"
+    },
+    {
+      "id": "b",
+      "kind": "flow",
+      "from": "tennessee",
+      "to": "certify",
+      "claim": "b-fact"
+    }
+  ],
+  "datasets": []
+}

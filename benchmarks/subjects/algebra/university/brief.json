@@ -1,0 +1,192 @@
+{
+  "version": 2,
+  "id": "algebra-university",
+  "title": "A cusp and its secants",
+  "objective": "Connect unequal one-sided slopes to failure of differentiability.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Why does the origin of the absolute-value graph have no derivative?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "A cusp and its secants",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "A cusp and its secants",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "formula",
+      "text": "abs(x)",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "quotient",
+      "text": "The secant slope from the origin is |h|/h.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "left",
+      "text": "The left derivative is −1.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "right",
+      "text": "The right derivative is 1.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "answer",
+      "text": "The two-sided derivative does not exist.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "curve-title",
+      "text": "Absolute value",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "secants-title",
+      "text": "Secant slopes from the origin",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "curve",
+      "claim": "curve-title",
+      "kind": "numeric",
+      "x": {
+        "label": "x",
+        "unit": "1"
+      },
+      "y": {
+        "label": "f(x)",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "x": -2,
+          "y": 2
+        },
+        {
+          "x": -1,
+          "y": 1
+        },
+        {
+          "x": -0.5,
+          "y": 0.5
+        },
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "id": "secants",
+      "claim": "secants-title",
+      "kind": "numeric",
+      "x": {
+        "label": "h",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Slope",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "x": -2,
+          "y": -1
+        },
+        {
+          "x": -0.5,
+          "y": -1
+        },
+        {
+          "x": -0.25,
+          "y": -1
+        },
+        {
+          "x": 0.25,
+          "y": 1
+        },
+        {
+          "x": 0.5,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ]
+    }
+  ]
+}

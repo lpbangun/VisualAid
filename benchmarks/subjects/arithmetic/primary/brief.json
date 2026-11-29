@@ -1,0 +1,170 @@
+{
+  "version": 2,
+  "id": "arithmetic-primary",
+  "title": "Sharing one tray",
+  "objective": "Compare fractions of the same whole.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Who gets more of the tray, and how can you tell without counting unequal pieces?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Sharing one tray",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Sharing one tray",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "answer",
+      "text": "Ada gets one more eighth than Ben.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "whole",
+      "text": "One tray contains eight equal pieces.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ada-label",
+      "text": "Ada",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ada-detail",
+      "text": "Ada receives three eighths.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ben-label",
+      "text": "Ben",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ben-detail",
+      "text": "Ben receives two eighths.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "saved-label",
+      "text": "Saved",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "saved-detail",
+      "text": "Three eighths are saved.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "shares-title",
+      "text": "Shares of one tray",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "ada",
+      "label": "ada-label",
+      "description": "ada-detail"
+    },
+    {
+      "id": "ben",
+      "label": "ben-label",
+      "description": "ben-detail"
+    },
+    {
+      "id": "saved",
+      "label": "saved-label",
+      "description": "saved-detail"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "shares",
+      "claim": "shares-title",
+      "kind": "category",
+      "x": {
+        "label": "Share"
+      },
+      "y": {
+        "label": "Amount",
+        "unit": "eighths"
+      },
+      "rows": [
+        {
+          "entity": "ada",
+          "y": 3
+        },
+        {
+          "entity": "ben",
+          "y": 2
+        },
+        {
+          "entity": "saved",
+          "y": 3
+        }
+      ]
+    }
+  ]
+}

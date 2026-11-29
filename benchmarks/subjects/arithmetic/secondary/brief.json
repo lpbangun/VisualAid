@@ -1,0 +1,215 @@
+{
+  "version": 2,
+  "id": "arithmetic-secondary",
+  "title": "Comparing discounts",
+  "objective": "Distinguish a percentage of the original from the same percentage of a smaller base.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Do two 20% discounts equal one 40% discount, and where does the difference come from?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Comparing discounts",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Comparing discounts",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "first",
+      "text": "$100 × 0.8 = $80",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "second",
+      "text": "$80 × 0.8 = $64",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "single",
+      "text": "$100 × 0.6 = $60",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "contrast",
+      "text": "The second 20% discount subtracts $16, not $20.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "list-label",
+      "text": "List",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "list-detail",
+      "text": "The original price is $100.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "once-label",
+      "text": "After first 20%",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "once-detail",
+      "text": "The first reduction leaves $80.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "twice-label",
+      "text": "After second 20%",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "twice-detail",
+      "text": "The repeated offer leaves $64.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "one-label",
+      "text": "After single 40%",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "one-detail",
+      "text": "The single offer leaves $60.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "prices-title",
+      "text": "Prices under the two offers",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "list",
+      "label": "list-label",
+      "description": "list-detail"
+    },
+    {
+      "id": "once",
+      "label": "once-label",
+      "description": "once-detail"
+    },
+    {
+      "id": "twice",
+      "label": "twice-label",
+      "description": "twice-detail"
+    },
+    {
+      "id": "one",
+      "label": "one-label",
+      "description": "one-detail"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "prices",
+      "claim": "prices-title",
+      "kind": "category",
+      "x": {
+        "label": "Stage"
+      },
+      "y": {
+        "label": "Price",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "entity": "list",
+          "y": 100
+        },
+        {
+          "entity": "once",
+          "y": 80
+        },
+        {
+          "entity": "twice",
+          "y": 64
+        },
+        {
+          "entity": "one",
+          "y": 60
+        }
+      ]
+    }
+  ]
+}

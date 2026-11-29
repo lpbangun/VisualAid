@@ -15,7 +15,7 @@ const css = [readFileSync(new URL(assets.tokens), 'utf8'), readFileSync(new URL(
 const browserModule = process.env.PLAYWRIGHT_MODULE ?? `${homedir()}/projects/Absolute Learning/node_modules/playwright/index.mjs`;
 const { chromium } = await import(pathToFileURL(browserModule).href);
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
-const directory = new URL('../../../examples/diagram-craft/screenshots/', import.meta.url);
+const directory = new URL('../../../examples/catalog-atlas/screenshots/diagram-studies/', import.meta.url);
 mkdirSync(directory, { recursive: true });
 try {
   for (const width of [1200, 390]) {

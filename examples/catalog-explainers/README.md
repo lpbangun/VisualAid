@@ -18,6 +18,6 @@ The build reuses `examples/catalog-a2ui/bundle.mjs` and its already-admitted off
 
 ## Visual review
 
-`screenshots/` holds 42 individual 2× captures, one for each step at 1200 and 390 CSS px. The continuation, sampled interval, collision counts, catalyst and synchronized descent show changed states, not just defaults. See [the figure review](review.md) for the per-step changes and remaining weaknesses.
+[The atlas screenshot folder](../catalog-atlas/screenshots/explainers/) holds 42 individual 2× captures, one for each step at 1200 and 390 CSS px. The continuation, sampled interval, collision counts, catalyst and synchronized descent show changed states, not just defaults. See [the figure review](review.md) for the per-step changes and remaining weaknesses.
 
 The browser test exercises the offline A2UI client, keyboard actions and pointer drag, shared state, both directions of highlighting, reduced motion, 320px reflow and the no-script alternative. This is a Chromium check, not a cross-browser or assistive-technology audit.

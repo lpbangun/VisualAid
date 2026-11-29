@@ -4,7 +4,7 @@ import { homedir } from 'node:os';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE ?? `${homedir()}/projects/Absolute Learning/node_modules/playwright/index.mjs`));
-const out = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL('screenshots/', import.meta.url));
+const out = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL('../catalog-atlas/screenshots/explainers/', import.meta.url));
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ args: ['--no-sandbox'] });
 const slugs = ['how-a-language-model-reads', 'slopes-and-surfaces', 'reactions-and-rates'];

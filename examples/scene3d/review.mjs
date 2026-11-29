@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { assets, browserMountSource, compile, registeredKinds, render, scriptJSON } from '../../src/catalog/index.mjs';
 
 const ids=['system-3d','model-3d','exploded-view'].filter(id=>!process.env.SCENE3D_KIND || id===process.env.SCENE3D_KIND);
-const shots=resolve(process.env.SCENE3D_SHOTS ?? fileURLToPath(new URL('screenshots',import.meta.url)));
+const shots=resolve(process.env.SCENE3D_SHOTS ?? fileURLToPath(new URL('../catalog-atlas/screenshots/scene-states/',import.meta.url)));
 const playwright=process.env.PLAYWRIGHT_MODULE ?? join(process.env.HOME,'projects/Absolute Learning/node_modules/playwright/index.mjs');
 const {chromium}=await import(pathToFileURL(playwright).href);
 const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});

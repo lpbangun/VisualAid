@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import test from 'node:test';
 
 const modulePath = process.env.PLAYWRIGHT_MODULE;
 test('offline space atlas at notebook and mobile widths, with keyboard and forced colours', { skip: !modulePath && 'Point PLAYWRIGHT_MODULE at the installed local Playwright.' }, async () => {
-  const { chromium } = await import(pathToFileURL(modulePath));
+  execFileSync(process.execPath, [fileURLToPath(new URL('../../../examples/catalog-atlas/build.mjs', import.meta.url))]);
+  const { chromium } = await import(pathToFileURL(modulePath).href);
   const browser = await chromium.launch();
   const shots = process.env.SPACE_SCREENSHOTS;
   if (shots) await mkdir(shots, { recursive: true });

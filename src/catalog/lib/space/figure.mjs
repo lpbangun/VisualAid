@@ -102,7 +102,7 @@ export function plane(w, xDomain, yDomain, { equal = false, fit = false, grid = 
     `<g transform="translate(${l} ${b})">${axis(v => x(v) - l, xt, { length: dx })}</g>` +
     `<g transform="translate(${l} ${t})">${axis(v => y(v) - t, yt, { orientation: 'left', length: dy })}</g>` +
     (xTitle ? `<text class="space-axis-title" x="${n((l+r)/2)}" y="${h-8}" text-anchor="middle">${escape(xTitle)}</text>` : '') +
-    (yTitle ? `<text class="space-axis-title" transform="translate(15 ${n((t+b)/2)}) rotate(-90)" text-anchor="middle">${escape(yTitle)}</text>` : '');
+    (yTitle ? `<text class="space-axis-title" transform="translate(${fit ? Math.max(15, n(l-45)) : 15} ${n((t+b)/2)}) rotate(-90)" text-anchor="middle">${escape(yTitle)}</text>` : '');
   const clip = body => `<svg x="${l}" y="${t}" width="${dx}" height="${dy}" viewBox="${l} ${t} ${dx} ${dy}" overflow="hidden">${body}</svg>`;
   return { w, h, l, r, t, b, x, y, pos, frame, clip, xDomain, yDomain };
 }
@@ -126,7 +126,7 @@ export function label(x, y, value, anchor = 'start') {
 
 // Place semantic labels beside their anchors. Keep names and coordinates
 // visible below the plot when the direct label cannot fit.
-export function labelMarks(entries, w, h, { obstacles = [], gap = 5, padding = 4 } = {}) {
+export function labelMarks(entries, w, h, { obstacles = [], gap = 5, padding = 4, underlineLeader = false } = {}) {
   const font = w < 400 ? 13 : 16;
   const full = entries.map(m => ({ ...m, width: [...m.label].length * font * .64 + 4, height: font + 3 }));
   const placed = [];
@@ -143,7 +143,8 @@ export function labelMarks(entries, w, h, { obstacles = [], gap = 5, padding = 4
   const omitted = full.filter(m => !place(m));
 
   const body = placed.map(m => {
-    const a = m.anchor, x = Math.max(m.x, Math.min(a[0], m.x + m.width)), y = Math.max(m.y, Math.min(a[1], m.y + m.height));
+    const a = m.anchor, x = Math.max(m.x, Math.min(a[0], m.x + m.width));
+    const y = underlineLeader ? m.y + m.height : Math.max(m.y, Math.min(a[1], m.y + m.height));
     return `<path class="space-leader" d="M${a.join(' ')}L${x} ${y}" stroke="var(--va-rule)" fill="none"/>${label(m.x + 1, m.y + font, m.label)}`;
   }).join('');
   const key = omitted.map(m => `${m.label}${m.position ? ` ${m.position}` : ' (see text alternative)'}`);

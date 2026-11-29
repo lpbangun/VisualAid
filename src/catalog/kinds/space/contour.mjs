@@ -1,9 +1,11 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { axisName, formatValue } from '../../drawing.mjs';
-import { evaluateExpression, marchingSquares, sampleGrid } from '../../expr/index.mjs';
+import { compileExpression, evaluateExpression, marchingSquares, sampleGrid } from '../../expr/index.mjs';
+import { bind } from '../../expr/expression.mjs';
+import { interval } from '../../expr/interval.mjs';
 import { closeTo, domainField, inside, numeric, orderedDomain } from '../../lib/space/data.mjs';
 import { chunks, formula, take } from '../../lib/space/curves.mjs';
-import { detailKeys, figure, labelMarks, meta, paint, plane, stylesFor, tickObstacle } from '../../lib/space/figure.mjs';
+import { detailKeys, figure, labelMarks, paint, plane, stylesFor, tickObstacle } from '../../lib/space/figure.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
 export const id = 'contour';
@@ -51,24 +53,35 @@ export function compile({ datasets, formula: claim, xDomain, yDomain, yAxis, lev
     ...chunks(d.flatMap((d, i) => d.rows.map(r => [String(r.x), String(transects[i]), formatValue(r.y, z.unit)])))
       .map(rows => table([axisName(x), axisName(y), axisName(z)], rows)),
   ];
-  return { spec: { x, y, z, xDomain, yDomain, lines, title, holeCount }, alt, diagnostics: [] };
+  return { spec: { x, y, z, xDomain, yDomain, lines, title, formula: f.text, holeCount }, alt, diagnostics: [] };
 }
 
-export function render({ x, y, z, xDomain, yDomain, title, lines, holeCount }) {
+export function render({ x, y, z, xDomain, yDomain, title, formula, lines, holeCount }) {
+  // A dense display grid removes faceting without replacing the source
+  // transects or pretending that the contours are measurements. Retain the
+  // audited coarse path if the evaluator cannot certify the whole window.
+  const program = formula && compileExpression(formula, { variables: ['x','y'] }).program;
+  const continuous = program && Array.isArray(interval(bind(program, {}, {}, ['x','y']), [xDomain,yDomain]));
+  const levels = lines.filter(line => line.parts.length).map(line => line.level);
+  const dense = continuous && levels.length ? sampleGrid(program, { xDomain, yDomain, xCount: 81, yCount: 81 }) : null;
+  const contours = dense?.ok && marchingSquares(dense.grid, levels);
+  const byLevel = new Map((contours?.contours ?? []).filter(o => o.segments.length).map(o => [o.level,o.segments]));
   return figure(w => {
-    const p = plane(w, xDomain, yDomain, { equal: true, fit: true });
+    const p = plane(w, xDomain, yDomain, { equal: true, fit: true, xTitle: axisName(x), yTitle: axisName(y) });
     const marks = [];
     const art = lines.map(({ level, parts }, i) => {
-      const flat = parts.flat(), ps = Array.from({ length: flat.length / 4 }, (_, j) => [p.pos(flat[j * 4], flat[j * 4 + 1]), p.pos(flat[j * 4 + 2], flat[j * 4 + 3])]);
+      const flat = parts.flat();
+      const segments = byLevel.get(level) ?? Array.from({ length:flat.length/4 }, (_,j) => [flat.slice(j*4,j*4+2),flat.slice(j*4+2,j*4+4)]);
+      const ps = segments.map(pair => pair.map(([x,y]) => p.pos(x,y)));
       if (!ps.length) return '';
       const at = ps[Math.round((.27 + .46 * (i % 2)) * (ps.length - 1))][0];
       marks.push({ x: at[0], y: at[1], label: formatValue(level, z.unit), position: '(contour level)' });
       const d = ps.map(([a, b]) => `M${a.join(' ')}L${b.join(' ')}`).join('');
       return `<path class="space-mark" d="${d}" fill="none" stroke="${paint()}" stroke-width="${i === 0 ? 1.5 : 1.8}" data-level="${level}"/>`;
     }).join('');
-    const labels = labelMarks(marks, w, p.h, { obstacles: tickObstacle(p), gap: 6 });
+    const labels = labelMarks(marks, w, p.h, { obstacles: tickObstacle(p), gap: 8, underlineLeader: true });
     return { h: p.h, key: labels.key, body: p.frame + p.clip(art) + labels.body };
-  }, { before: meta(axisName(y), `Horizontal: ${axisName(x)}`), after: detailKeys([
+  }, { after: detailKeys([
     { label: 'Approximate isolines', detail: `${title}. Each line traces one level. For the same change in level, closer lines indicate more rapid change.${holeCount ? ` ${holeCount} undefined grid samples; neighboring cells are skipped.` : ''}` },
     ...lines.filter(c => !c.parts.length).map(c => ({ label: `${formatValue(c.level, z.unit)} not traced`, detail: 'No unique line at this level was found on the sampled grid.' })),
   ]) });

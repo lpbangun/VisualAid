@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assets, catalog, compile, kindStyles, registeredKinds, scriptJSON } from '../../src/catalog/index.mjs';
+import { assets, catalog, compile, kindStyles, rasterSource, registeredKinds, scriptJSON } from '../../src/catalog/index.mjs';
 import { escape } from '../../src/catalog/drawing.mjs';
 import { catalogs, createSlot } from '../../src/catalog/a2ui/index.mjs';
 import { dataExample, sequenceExample } from '../../src/catalog/reference/examples.mjs';
@@ -12,11 +12,12 @@ const read = url => readFileSync(url, 'utf8');
 const here = fileURLToPath(new URL('.', import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const entries = catalogs.flatMap(c => c.components);
-const generated = `${entries.map(({ family, kind }, i) =>
-  `import { render as r${i}${entries[i].requires.includes('render.interact') ? `, mount as m${i}` : ''} } from ${JSON.stringify(`../../src/catalog/kinds/${family}/${kind}.mjs`)};`).join('\n')}
+const modules = new Map(registeredKinds.map(module => [module.id, module]));
+const generated = `${entries.map(({ family, kind, requires }, i) =>
+  `import { render as r${i}${modules.get(kind).mount ? `, mount as m${i}` : ''}${requires.includes('compute.expr') ? `, compile as c${i}, schema as s${i}` : ''} } from ${JSON.stringify(`../../src/catalog/kinds/${family}/${kind}.mjs`)};`).join('\n')}
 import { run } from './notebook.mjs';
 run({ catalogs: ${scriptJSON(catalogs)}, families: ${scriptJSON(Object.fromEntries(catalog.families.map(f => [f.id, f])))},
-  renderers: {${entries.map(({ kind, requires }, i) => `${JSON.stringify(kind)}: {render:r${i}${requires.includes('render.interact') ? `, mount:m${i}` : ''}}`).join(',')}},
+  renderers: {${entries.map(({ kind, requires }, i) => `${JSON.stringify(kind)}: {render:r${i}${modules.get(kind).mount ? `, mount:m${i}` : ''}${requires.includes('compute.expr') ? `, compile:c${i}, schema:s${i}` : ''}}`).join(',')}},
 });`;
 const { script, notices, manifest } = await bundleClient(generated);
 
@@ -26,13 +27,11 @@ const specimens = new Map(registeredKinds.map(module => [module.id, module.examp
 const slots = new Map(), seals = Object.create(null);
 function add(id, examples, first, passage) {
   const rasters = Object.create(null);
-  const results = examples.map(({ brief, proposal, assets = [] }) => {
-    const result = compile(brief, proposal, { capabilities, assets });
+  const results = examples.map(({ brief, proposal, assets = [], evidence }) => {
+    const result = compile(brief, proposal, { capabilities, assets, evidence });
     if (!result.ok || result.kind !== proposal.kind) throw new Error(`${proposal.kind}: ${JSON.stringify(result.diagnostics)}`);
-    for (const { id, basis } of result.media) {
-      const bytes = assets.find(asset => asset.id === id)?.bytes;
-      if (!bytes || sha(bytes) !== basis.sha256) throw new Error(`No matching local bytes for asset ${id}.`);
-      const data = `data:${basis.mime};base64,${Buffer.from(bytes).toString('base64')}`;
+    for (const { id } of result.media) {
+      const data = rasterSource(result, id);
       if (rasters[id] && rasters[id] !== data) throw new Error(`Ambiguous raster ID in slot: ${id}`);
       rasters[id] = data;
     }
@@ -68,7 +67,7 @@ add('badge-layers', [badge]);
 const slotTitles = new Map([...reading.map(([id, title]) => [id, title]), ...entries.map(e => [e.kind, e.title])]);
 for (const [kind, example] of specimens) {
   const passage = example.writerPrompt.split(/\n\s*Source:\s*/i)[1]?.split(/\n\s*Propose /)[0] ?? example.brief.objective;
-  add(kind, [example], undefined, passage);
+  add(kind, [example], undefined, example.imageFixture ? `Offline stand-in with a simulated adapter verdict. ${passage}` : passage);
 }
 
 const css = [read(new URL(assets.tokens)), read(new URL(assets.frame)), kindStyles(), read(new URL('../../src/catalog/a2ui/client.css', import.meta.url)), read(join(here, 'notebook.css'))].join('\n');

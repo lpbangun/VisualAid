@@ -12,7 +12,7 @@ const sha = text => createHash('sha256').update(text).digest('hex');
 // Renderers can reuse the image annotation helpers. Only replace their exact
 // build-time catalog read; retain Node-only hashing as a trap, not a browser polyfill.
 const annotationPath = join(repo, 'src/catalog/images/annotations.mjs');
-const specPath = join(repo, 'src/spec.mjs');
+const cryptoOnly = new Set([join(repo, 'src/spec.mjs'), join(repo, 'src/catalog/lib/image/examples.mjs')]);
 const browserKindImports = { name: 'browser-kind-imports', setup(builder) {
   builder.onLoad({ filter: /\/annotations\.mjs$/ }, ({ path }) => {
     if (path !== annotationPath) return;
@@ -23,7 +23,7 @@ const browserKindImports = { name: 'browser-kind-imports', setup(builder) {
     return { contents: replaced };
   });
   builder.onResolve({ filter: /^node:crypto$/ }, ({ importer, path }) => {
-    if (importer === specPath) return { path, namespace: 'va-node-only' };
+    if (cryptoOnly.has(importer)) return { path, namespace: 'va-node-only' };
   });
   builder.onLoad({ filter: /^node:crypto$/, namespace: 'va-node-only' }, () => ({
     contents: 'export function createHash() { throw new Error("Node-only hash called by a browser renderer."); }',

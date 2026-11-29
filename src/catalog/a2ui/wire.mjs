@@ -7,7 +7,7 @@ export const revisionPattern = /^[a-f0-9]{64}$/;
 export const idPattern = /^[a-z][a-z0-9-]{0,47}$/;
 
 export function catalogGroup(requires) {
-  if (requires.includes('render.webgl')) return 'spatial';
   if (requires.includes('image.display')) return 'media';
+  if (requires.includes('render.webgl')) return 'spatial';
   return 'core'; // Other optional capabilities are enforced at host compile time.
 }

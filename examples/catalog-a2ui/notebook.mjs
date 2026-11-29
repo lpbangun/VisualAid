@@ -1,4 +1,5 @@
 import { createClient } from '../../src/catalog/a2ui/client.mjs';
+import { computeExampleLive } from '../../src/catalog/lib/probe/example-live.mjs';
 
 export async function run(registry) {
   const client = createClient(registry);
@@ -20,6 +21,7 @@ export async function run(registry) {
     target.replaceChildren();
     handles.set(id, await client.mount(target, batch, VISUALAID_SEALS[id], {
       raster: asset => Object.hasOwn(rasters, asset) ? rasters[asset] : null,
+      computeLive: computeExampleLive,
       onError: error => failed(id, error),
     }));
     closed.delete(id);

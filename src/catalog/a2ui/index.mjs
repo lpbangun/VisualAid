@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { catalog, discover, render } from '../index.mjs';
+import { catalog, discover, mountPolicy, render } from '../index.mjs';
 import { catalogGroup, idPattern, wireJSON } from './wire.mjs';
 
 // catalogId in v1 identifies the core catalog, not the common parent.
@@ -40,9 +40,16 @@ export function createSlot(surfaceId, compiled, { advertisedCatalogs, first } = 
     if (!entry) throw new TypeError('No Va component for a words result; use the registry’s text alternative directly.');
     if (!advertised.has(entry.catalogId)) throw new TypeError(`Client has not advertised ${entry.catalogId} for ${entry.kind}.`);
     if (seen.has(entry.kind)) throw new TypeError(`Duplicate alternate kind: ${entry.kind}.`);
+    const { capabilities, required } = mountPolicy(result);
+    for (const need of required.filter(need => !entry.requires.includes(need))) {
+      const group = catalogGroup([need]);
+      if (group !== 'core' && !advertised.has(catalogIds[group])) throw new TypeError(`Client has not advertised ${catalogIds[group]} for nested ${entry.kind}.`);
+    }
+    const optionalMount = capabilities.includes('render.interact') && !entry.requires.includes('render.interact');
+    const extra = [...new Set([...required.filter(need => !entry.requires.includes(need)), ...(optionalMount ? ['render.interact'] : [])])];
     seen.add(entry.kind);
     if (wireJSON(result.refs) !== wireJSON(results[0].refs)) throw new TypeError('Slot alternates must cite the same source evidence.');
-    return { entry, result };
+    return { entry, result, extra };
   });
   if (first !== undefined) {
     const index = variants.findIndex(({ entry }) => entry.kind === first);
@@ -50,10 +57,11 @@ export function createSlot(surfaceId, compiled, { advertisedCatalogs, first } = 
     variants.unshift(...variants.splice(index, 1));
   }
   const defaultId = variants[0].entry.catalogId;
-  const visuals = variants.map(({ entry, result }, i) => ({
+  const visuals = variants.map(({ entry, result, extra }, i) => ({
     id: variants.length === 1 ? 'root' : `visual${i + 1}`, component: entry.name,
     ...(entry.catalogId === defaultId ? {} : { '@catalogId': entry.catalogId }),
-    revision: result.revision, spec: { caption: result.caption, data: result.spec, assets: result.media.map(asset => asset.id) }, alt: result.alt,
+    revision: result.revision, spec: { caption: result.caption, data: result.spec, assets: result.media.map(asset => asset.id),
+      ...(extra.length && { capabilities: extra }) }, alt: result.alt,
   }));
   const components = visuals.length === 1 ? visuals : [{ id: 'root', component: 'Tabs',
     tabs: visuals.map((visual, i) => ({ title: variants[i].entry.title, child: visual.id })),

@@ -40,43 +40,42 @@ export function compile({ familiar, target, links, boundary, indexDataset, textT
 }
 export const fallback = indexFallback;
 
+import { reading, plate, inspectionStyles } from './inspection.mjs';
+export { mount } from './inspection.mjs';
+
 export function render({ left, right, pairs, limit }, { hue }) {
   const wire = `<svg class="analogy-wire" width="100%" height="24" viewBox="0 0 64 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path d="M4 12H60" stroke="var(--va-hue-mark)" stroke-width="2" stroke-dasharray="${lineStyle(hue)}" vector-effect="non-scaling-stroke"/>
     <path d="M4 7V17M60 7V17" stroke="var(--va-hue-mark)" stroke-width="2" vector-effect="non-scaling-stroke"/>
   </svg>`;
-  const rows = pairs.map(({ from, to, explanation }) => `<li><details>
-    <summary><bdi class="analogy-from">${escape(from.label)}</bdi>${wire}<bdi class="analogy-to">${escape(to.label)}</bdi></summary>
-    <div class="analogy-note"><p>${escape(from.description)}</p><p>${escape(to.description)}</p></div>
-  </details><p class="analogy-match">${escape(explanation)}</p></li>`).join('');
-  return `<div class="analogy-head"><div><small>Familiar</small><strong><bdi>${escape(left)}</bdi></strong></div><div><small>New idea</small><strong><bdi>${escape(right)}</bdi></strong></div></div>
+  const rows = pairs.map(({ from, to, explanation },i) => `<li><div class="analogy-row">
+    <div class="analogy-part" ${reading(`from-${i}`,from.label,from.description,'blue',`match-${i}`)}><strong>${escape(from.label)}</strong><p>${escape(from.description)}</p></div>
+    <div class="analogy-joint" ${reading(`wire-${i}`,`${from.label} ↔ ${to.label}`,explanation,'magenta',`match-${i}`)}>${wire}</div>
+    <div class="analogy-part analogy-to" ${reading(`to-${i}`,to.label,to.description,'magenta',`match-${i}`)}><strong>${escape(to.label)}</strong><p>${escape(to.description)}</p></div>
+    </div><p class="analogy-match" data-va-link="match-${i}">${escape(explanation)}</p></li>`).join('');
+  return plate('Inspect correspondences', `<div class="analogy-head"><div><small>Familiar</small><strong>${escape(left)}</strong></div><div><small>New idea</small><strong>${escape(right)}</strong></div></div>
     <ul class="analogy-pairs" role="list" aria-label="Correspondences">${rows}</ul>
-    ${limit ? `<details class="analogy-limit"><summary>Where the analogy stops</summary><p>${escape(limit)}</p></details>` : ''}`;
+    ${limit ? `<p class="analogy-limit" ${reading('limit','Where the analogy stops',limit)}><strong>Where the analogy stops.</strong> ${escape(limit)}</p>` : ''}`);
 }
 
 const scope = '[data-va-kind="analogy-map"]';
-export const styles = `
+export const styles = inspectionStyles(scope) + `
 ${scope} { --analogy-gap: 12%; }
-${scope} .analogy-head, ${scope} .analogy-pairs summary { display: grid; grid-template-columns: minmax(0, 1fr) var(--analogy-gap) minmax(0, 1fr); }
+${scope} .analogy-head, ${scope} .analogy-row { display: grid; grid-template-columns: minmax(0, 1fr) var(--analogy-gap) minmax(0, 1fr); }
 ${scope} .analogy-head > div { text-align: center; padding: .24rem .38rem .42rem; border-block-end: 2px solid var(--va-hue-mark); }
 ${scope} .analogy-head > div:last-child { grid-column: 3; }
 ${scope} .analogy-head :is(strong, small) { display: block; }
 ${scope} .analogy-head small { color: var(--va-hue-ink); font: ${labelFace()}; }
-${scope} .analogy-head strong { font: ${titleFace()}; }
-${scope} .analogy-pairs { padding: 0; margin: .2rem 0 .45rem; list-style: none; }
-${scope} .analogy-pairs summary { inline-size: 100%; align-items: center; cursor: pointer; padding: .13rem 0; }
-${scope} .analogy-pairs summary::-webkit-details-marker { display: none; }
-${scope} .analogy-pairs bdi { position: relative; display: block; min-inline-size: 0; text-align: center; background: var(--va-paper-2); padding: .42rem 1.02rem; border: 1px solid var(--va-rule); border-radius: 4px; font: ${titleFace(16)}; }
-${scope} .analogy-to::after { content: ''; position: absolute; inset: .8em .45em auto auto; inline-size: .42em; block-size: .42em; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(45deg); }
-${scope} details[open] .analogy-to::after { transform: rotate(225deg); inset-block-start: 1.05em; }
-${scope} .analogy-pairs details[open] bdi, ${scope} .analogy-pairs summary:is(:hover,:focus-visible) bdi { text-decoration: underline; background: var(--va-hue-tint); }
-${scope} .analogy-note { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font: ${readingFace(14)}; }
-${scope} .analogy-note p { margin: 4px 0; padding: 6px; background: var(--va-paper-2); }
-${scope} .analogy-pairs li { padding: 6px 0; border-block-end: 1px solid var(--va-grid); }
-${scope} .analogy-match { font: ${readingFace()}; text-align: center; }
-${scope} .analogy-limit p { font: ${readingFace()}; }
-${scope} .analogy-limit { margin-block-start: .4rem; font-size: .87rem; }
-${scope} .analogy-limit summary { cursor: pointer; }
+${scope} .analogy-head strong { font:650 17px var(--va-sans); }
+${scope} .analogy-head > div:first-child { border-color:var(--va-blue-mark); }
+${scope} .analogy-pairs { padding:0; margin:6px 0; list-style:none; }
+${scope} .analogy-part { padding:8px 10px; border:1px solid var(--va-blue-mark); border-radius:6px; background:var(--va-blue-tint); }
+${scope} .analogy-to { border-style:dashed; border-color:var(--va-magenta-mark); background:var(--va-magenta-tint); }
+${scope} .analogy-part p { margin:4px 0 0; }
+${scope} .analogy-joint { align-self:center; line-height:0; }
+${scope} .analogy-pairs li { padding:6px 0; border-bottom:1px solid var(--va-grid); }
+${scope} .analogy-match { text-align:center; }
+${scope} .analogy-limit { padding:8px; background:var(--va-paper-3); border-radius:6px; }
 @media (forced-colors: active) {
   ${scope} .analogy-wire path { stroke: currentColor; }
   ${scope} :is(.analogy-head > div, .analogy-note) { border-color: currentColor; }

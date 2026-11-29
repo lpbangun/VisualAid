@@ -1,3 +1,4 @@
+import { datum, inspectionPlot } from '../lib/inspect.mjs';
 import { gutterLayout } from './label-layout.mjs';
 import { createRequire } from 'node:module';
 import { exact, isId } from '../../spec.mjs';
@@ -166,8 +167,8 @@ export function renderAnnotationOverlay(input, width, height) {
 
 // Both the library figure and the judge composite use this exact geometry.
 export function renderMarginAnnotations(input, width, height, options = {}) {
-  const a = readBound(input).map(m => ({...m, at:geometryAnchor(m.geometry), label:m.entity.label}));
-  const layout = gutterLayout(a, width, height/width, options.heightLimit, options.widthLimit);
+  const a = readBound(input).map(m => ({...m, at:geometryAnchor(m.geometry), label:m.entity.label, preferred:options.preferred?.[m.entity.id]}));
+  const layout = gutterLayout(a, width, height/width, options.heightLimit, options.widthLimit, options.reader);
   const {raster:r, placed, skipped, viewportY:top, viewportHeight:fullHeight} = layout;
   const inkStroke = (shape, dashed = false) => shape(`stroke="${dark}" stroke-width="4"`) + shape(`stroke="${paper}" stroke-width="2.5"`) +
     shape(`stroke="${ink}" stroke-width="1.2"${dashed ? ` stroke-dasharray="${dash}"` : ''}`);
@@ -176,6 +177,19 @@ export function renderMarginAnnotations(input, width, height, options = {}) {
     const [[ax,ay],[ex,ey]] = segment;
     const shape = g.type === 'box' ? `<rect x="${r.x+g.x*r.w}" y="${r.y+g.y*r.h}" width="${g.width*r.w}" height="${g.height*r.h}"` :
       g.type === 'polygon' ? `<polygon points="${g.points.map(([x,y])=>`${r.x+x*r.w},${r.y+y*r.h}`).join(' ')}"` : null;
+    if (options.reader) {
+      const link = `data-va-link="${entity.id}"`;
+      const d = `M${ax} ${ay}L${ex} ${ey}`;
+      const glyph = datum(`<circle class="im-pin" cx="${ax}" cy="${ay}" r="3.4"/>`, { key:entity.id, x:ax, y:ay, order:number, series:0, name:entity.label, hue:'amber', rows:[['',entity.description]] });
+      if (shape) {
+        const area = g.type === 'box' ? g.width*g.height : Infinity;
+        targets.push({ area, svg:`${shape} ${link} class="im-region-hit"/>` });
+      }
+      const x = box.x+box.w/2, y = box.y+box.h/2-17*(lines.length-1)/2;
+      layers.push(`<path class="im-leader im-casing" d="${d}"/><path class="im-leader" d="${d}"/><path class="im-leader-hit" ${link} d="${d}"/>`);
+      labels.push(glyph + `<g ${link} class="im-label"${options.reader === 'keyed' ? ' data-va-numbered=""' : ''}><rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="6"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${lines.map((line,i)=>`<tspan x="${x}" dy="${i?17:0}">${escapeText(line)}</tspan>`).join('')}</text></g>`);
+      continue;
+    }
     const data = `data-va-part="${entity.id}"`;
     const outline = shape && type !== 'pin' && g.type !== 'point' && (type !== 'callout' || options.outlines);
     const stroke = inkStroke(extra => `<path d="M${ax} ${ay} L${ex} ${ey}" ${extra}/>`);
@@ -195,7 +209,8 @@ export function renderMarginAnnotations(input, width, height, options = {}) {
   }
   // Numbered groups keep their stable source order, independent of which gutter they use.
   const missing = skipped.length ? `<ul class="va-img-unplotted">${skipped.map(m=>`<li>${escapeText(m.entity.label)} (see part notes)</li>`).join('')}</ul>` : '';
-  return {layout, raster:{...r,y:r.y-top}, missing, fullHeight, svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${fullHeight}" viewBox="0 ${top} ${width} ${fullHeight}" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">${layers.join('')}${targets.sort((a,b)=>b.area-a.area).map(t=>t.svg).join('')}${labels.join('')}</svg>`};
+  const regions = targets.sort((a,b)=>b.area-a.area).map(t=>t.svg).join('');
+  return {layout, raster:{...r,y:r.y-top}, missing, fullHeight, svg:`<svg ${options.reader ? inspectionPlot() : ''} xmlns="http://www.w3.org/2000/svg" width="${width}" height="${fullHeight}" viewBox="0 ${top} ${width} ${fullHeight}" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">${options.reader ? regions+layers.join('') : layers.join('')+regions}${labels.join('')}</svg>`};
 }
 
 /** The native disclosure is the keyboard-operable counterpart to each hotspot.

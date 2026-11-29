@@ -3,6 +3,8 @@ import { escape, marker } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { bindPanels, compactPlots, renderView, view, viewSchema } from '../../lib/probe/inner.mjs';
 
+import { probePlotStyles } from '../../lib/probe/plot.mjs';
+
 export const id = 'small-multiples';
 export const setting = object({ label: identifier, value: { type: 'number', minimum: -1e6, maximum: 1e6 } });
 export const datasetList = list(identifier, 1, 4);
@@ -30,15 +32,19 @@ export function render({ panels }, ctx) {
   return `<div class="va-multiples" data-va-panel-count="${panels.length}">${panels.map(panel => `<section class="va-multiple">
     <h3>${marker(ctx.hue)} <bdi>${escape(panel.label)}</bdi></h3>${renderView(shared ? {...panel,spec:{...panel.spec,domainValues:values}} : panel, ctx)}</section>`).join('')}</div>`;
 }
+export function mount(root, {panels}, runtime) {
+  const cleanups = [...root.querySelectorAll('.va-multiple > .va-probe-inner')].map((node,i)=>runtime?.mountKind?.(panels[i].kind,node,panels[i].spec));
+  return () => cleanups.forEach(fn=>fn?.());
+}
 export const fallback = ({ datasets }) => datasets ? { datasets } : null;
 const scope = '[data-va-kind="small-multiples"]';
-export const styles = compactPlots(scope) + `
+export const styles = probePlotStyles(id) + compactPlots(scope) + `
 ${scope} { container-type: inline-size; }
-${scope} .va-multiples { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .9rem; }
+${scope} .va-multiples { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap: .9rem; }
 ${scope} .va-multiple { min-inline-size: 0; border-block-start: 2px solid var(--va-hue-mark); background: var(--va-paper-2); padding: .75rem; }
-${scope} h3 { display: flex; align-items: baseline; gap: .4em; font: 700 .95rem/1.35 system-ui,sans-serif; margin: 0 0 .65rem; }
+${scope} h3 { display: flex; align-items: baseline; gap: .4em; font:650 17px/1.35 var(--va-sans); margin: 0 0 .65rem; }
 ${scope} .va-observation-label { font-size: .8rem; gap: .16em; }
-@container (min-width: 33rem) {
+@container (min-width: 62rem) {
   ${scope} [data-va-panel-count="3"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 `;

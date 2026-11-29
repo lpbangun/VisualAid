@@ -3,7 +3,8 @@ import { escape, lineStyle, marker, seriesHues } from '../../drawing.mjs';
 import { specimen } from '../../reference/examples.mjs';
 import { checkedIndex, checkedTextRows, exampleIndex, indexFallback } from '../../lib/language/evidence.mjs';
 import { withTextTable } from '../../lib/table-evidence.mjs';
-import { labelFace, readingFace } from '../../lib/process/figure-type.mjs';
+import { reading, plate, inspectionStyles } from './inspection.mjs';
+export { mount } from './inspection.mjs';
 
 export const id = 'token-strip';
 export const schema = object({
@@ -55,45 +56,33 @@ export function compile({ passage, segments, indexDataset, textTable }, ctx) {
 export const fallback = indexFallback;
 
 export function render({ pieces, types }, { hue }) {
-  const hues = seriesHues(hue.id, types.length);
-  const key = types.map(({ label, description }, i) => `<li data-token-type="${i}" data-va-hue="${hues[i].id}"><details><summary>${marker(hues[i])}<bdi>${escape(label)}</bdi></summary><p>${escape(description)}</p></details></li>`).join('');
+  const hues = seriesHues('blue', types.length);
+  const key = types.map(({ label, description }, i) => `<li data-va-link="type-${i}" data-va-hue="${hues[i].id}"><strong>${marker(hues[i])}<bdi>${escape(label)}</bdi></strong><p>${escape(description)}</p></li>`).join('');
   const strip = pieces.map(({ display, start, end, type }, i) => {
-    const h = hues[type];
-    const note = `${types[type].label}; positions ${start}–${end}`;
-    return `<li data-token-type="${type}" data-va-hue="${h.id}"><div class="token-piece" data-token-piece="${i}" role="group" tabindex="0" aria-label="Piece ${i + 1}: ${escape(display)}. ${escape(note)}.">
+    const h = hues[type], space = display === '␠';
+    return `<li data-va-hue="${h.id}" class="token-piece${space ? ' token-space' : ''}" ${reading(`piece-${i}`,`Piece ${i+1} · ${space ? 'Space' : display}`, [['Type',types[type].label],['Positions',`${start}–${end}`]],h.id,`type-${type}`)}>
       <svg class="token-rule" width="100%" height="4" aria-hidden="true" focusable="false"><path d="M0 2H1200" fill="none" stroke="var(--va-hue-mark)" stroke-width="2" stroke-dasharray="${lineStyle(h)}"/></svg>
-      <span class="token-id" aria-hidden="true">${String(i + 1).padStart(2, '0')}${marker(h, { size: 13 })}</span><bdi aria-hidden="true">${escape(display)}</bdi><span class="token-offset" aria-hidden="true">${start}–${end}</span>
-    </div></li>`;
+      <bdi>${space ? 'Space' : escape(display)}</bdi><span class="token-offset">${start}–${end}</span>
+    </li>`;
   }).join('');
-  return `<ol class="token-strip" role="list" aria-label="String pieces in order">${strip}</ol><ul class="token-key" role="list" aria-label="Segment type key">${key}</ul>
-    ${pieces.some(p => p.display.includes('␠')) ? '<p class="token-notation">␠ marks a space.</p>' : ''}${pieces.some(p => p.display.includes('\\u{')) ? '<p class="token-notation">\\u{…} marks a Unicode code point.</p>' : ''}<div class="token-inspect" aria-hidden="true">${pieces.map(({ start, end, type }, i) => `<p data-token-note="${i}">Piece ${i + 1} · ${escape(types[type].label)} · positions ${start}–${end}</p>`).join('')}</div>`;
+  return plate('Inspect text pieces',`<ol class="token-strip" role="list" aria-label="String pieces in order">${strip}</ol><ul class="token-key" role="list" aria-label="Segment type key">${key}</ul>${pieces.some(p => p.display.includes('\\u{')) ? '<p class="token-notation">\\u{…} marks a Unicode code point.</p>' : ''}`);
 }
 
 const scope = '[data-va-kind="token-strip"]';
-export const styles = `
-${scope} :is(.token-strip, .token-key) { padding: 0; margin: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; }
-${scope} .token-strip { background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; padding: 10px; gap: 5px; }
-${scope} .token-strip > li { min-inline-size: 0; max-inline-size: 100%; }
-${scope} .token-offset { font: ${labelFace()}; border-block-start: 1px solid var(--va-rule); color: var(--va-ink-3); }
-${scope} .token-piece { position: relative; display: grid; gap: .14rem; min-inline-size: 5.8ch; padding: .42rem .52rem .3rem; border: 1px solid var(--va-hue-mark); background: var(--va-hue-tint); }
-${scope} .token-rule { position: absolute; inset: 0 0 auto; pointer-events: none; }
-${scope} .token-rule path { stroke: var(--va-hue-mark); }
-${scope} .token-piece > bdi { font: ${labelFace(17)}; }
-${scope} .token-id { display: flex; gap: .3rem; justify-content: space-between; align-items: center; font: ${labelFace()}; color: var(--va-ink-3); }
-${scope} .token-key { margin-block-start: .8rem; gap: .25rem .75rem; }
-${scope} .token-key > li { flex: 0 1 auto; max-inline-size: 100%; }
-${scope} .token-key summary { cursor: pointer; padding: .15rem .25rem; font-size: .85rem; }
-${scope} .token-key summary svg { vertical-align: -.18em; margin-inline: .12em .33em; }
-${scope} .token-key p { font: ${readingFace(14)}; margin: .2rem .25rem .35rem; }
-${scope} :is(.token-notation, .token-inspect p) { color: var(--va-ink-3); font-size: .8rem; margin-block-end: 0; }
-${scope} .token-inspect p { display: none; }
-${Array.from({ length: 16 }, (_, i) => `${scope}:has(.token-piece[data-token-piece="${i}"]:is(:hover, :focus-visible)) .token-inspect [data-token-note="${i}"] { display: block; }`).join('\n')}
-${Array.from({ length: 4 }, (_, i) => `${scope}:has(.token-strip [data-token-type="${i}"] .token-piece:is(:hover, :focus-visible)) .token-key [data-token-type="${i}"] summary,
-${scope}:has(.token-key [data-token-type="${i}"] summary:is(:hover, :focus-visible)) .token-strip [data-token-type="${i}"] bdi { text-decoration: underline; text-underline-offset: .18em; }`).join('\n')}
-@media (forced-colors: active) {
-  ${scope} .token-piece { border-color: currentColor; }
-  ${scope} .token-rule path { stroke: currentColor; }
-}`;
+export const styles = inspectionStyles(scope) + `
+${scope} :is(.token-strip,.token-key) { margin:0; padding:0; list-style:none; }
+${scope} .token-strip { display:flex; flex-wrap:wrap; gap:5px; }
+${scope} .token-piece { position:relative; display:grid; padding:9px 9px 5px; gap:4px; min-inline-size:48px; max-inline-size:100%; border:1px solid var(--va-hue-mark); border-radius:4px; background:var(--va-hue-tint); }
+${scope} .token-rule { position:absolute; inset:0 0 auto; pointer-events:none; }
+${scope} .token-space { background:var(--va-paper-3); }
+${scope} .token-piece bdi { font:650 17px var(--va-sans); }
+${scope} .token-offset { font:14px var(--va-sans); color:var(--va-ink-3); }
+${scope} .token-key { margin-block-start:12px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:8px 12px; }
+${scope} .token-key > li { border-top:1px solid var(--va-grid); padding:8px 4px; }
+${scope} .token-key strong { display:flex; align-items:center; gap:6px; }
+${scope} .token-key p { margin:4px 0; }
+@media (forced-colors:active) { ${scope} .token-rule path { stroke:currentColor; } }
+`;
 
 function example(level, caption, prompt, pieces, types) {
   const claims = { string: pieces.map(([text]) => text).join('') };

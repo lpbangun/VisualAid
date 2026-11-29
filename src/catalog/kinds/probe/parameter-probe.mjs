@@ -4,6 +4,8 @@ import { dataExample } from '../../reference/examples.mjs';
 import { bindView, compactPlots, decodeView, rangeStyles, renderView, view, viewSchema } from '../../lib/probe/inner.mjs';
 import { datasetList } from './small-multiples.mjs';
 
+import { probePlotStyles } from '../../lib/probe/plot.mjs';
+
 export const id = 'parameter-probe';
 const number = { type: 'number', minimum: -1e6, maximum: 1e6 };
 const parameter = object({ label: identifier, pointer: { type: 'string', minLength: 2, maxLength: 180, pattern: '^(?:/(?:[^~/]|~[01])+)+$',
@@ -123,6 +125,7 @@ export function mount(root, spec, runtime) {
   function outputsFor(values) {
     values.forEach((value,i) => {
       const k=spec.knobs[i]; outputs[i].value=k.display[k.ticks.indexOf(value)];
+      inputs[i].closest('label').querySelectorAll('.va-tick').forEach((tick,j)=>tick.toggleAttribute('data-current',k.ticks[j]===value));
       inputs[i].setAttribute('aria-valuetext',`${outputs[i].value}${value===k.initial ? ', default' : ''}`);
     });
   }
@@ -134,7 +137,7 @@ export function mount(root, spec, runtime) {
     const values = inputs.map(input => input.valueAsNumber);
     const next = spec.panels.findIndex(p => p.values.every((value, i) => value === values[i]));
     if (next < 0 || next === at) return;
-    const previous = spec.panels[at].spec;
+    const previous = spec.panels[spec.initial].spec;
     dispose?.();
     at = next;
     panel.replaceChildren(templates[at].content.cloneNode(true));
@@ -145,11 +148,14 @@ export function mount(root, spec, runtime) {
     const current = spec.panels[at].spec;
     const old = new Map(previous.rows?.map(r => [r.label,r.values]) ?? []);
     const changed = current.rows?.flatMap(({label,values},i) => Array.isArray(values) ? values.flatMap((v,j) => old.get(label)?.[j] !== v ? [`${i}:${j}`] : []) : []) ?? [];
-    panel.querySelectorAll('[data-q-datum]').forEach(node => { if (changed.includes(node.dataset.qDatum)) node.classList.add('q-changed'); });
+    panel.querySelectorAll('[data-va-datum]').forEach(node => {
+      const {order,series}=JSON.parse(node.dataset.vaDatum);
+      if (changed.includes(`${order}:${series}`)) node.classList.add('probe-changed');
+    });
     const cutoffChanged = Number.isFinite(current.cutoff) && previous.cutoff !== current.cutoff;
     if (cutoffChanged) panel.querySelectorAll('.q-limit').forEach(node => node.classList.add('q-limit-changed'));
-    changeNote.hidden = false;
-    changeNote.textContent = changed.length ? `${changed.length} changed ${changed.length === 1 ? 'bar' : 'bars'} · outlined on the chart` :
+    changeNote.hidden = !changed.length && !cutoffChanged;
+    changeNote.textContent = changed.length ? `${changed.length} ${changed.length === 1 ? 'bar differs' : 'bars differ'} from the default setting` :
       cutoffChanged ? `Cutoff moved from ${previous.cutoff} to ${current.cutoff}` : 'Chart updated';
     outputsFor(values);
     status.textContent = spec.panels[at].label;
@@ -165,19 +171,21 @@ export function mount(root, spec, runtime) {
     status.textContent = spec.panels[spec.initial].label;
     changeNote.hidden = true; changeNote.textContent = '';
     outputsFor(spec.knobs.map(k => k.initial));
+    controls.querySelectorAll('[data-current]').forEach(el=>el.removeAttribute('data-current'));
     inputs.forEach((input, i) => { input.value = String(spec.knobs[i].initial); input.removeAttribute('aria-valuetext'); });
   };
 }
 
 const scope = '[data-va-kind="parameter-probe"]';
-export const styles = rangeStyles(scope) + compactPlots(scope) + `
+export const styles = probePlotStyles(id) + rangeStyles(scope) + compactPlots(scope) + `
 ${scope} .va-knobs { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .85rem 1.25rem; padding: .8rem 1rem; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: .5rem; }
 ${scope} label { display: grid; min-inline-size: 0; gap: .1rem; }
 ${scope} label span { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; font-size: .88rem; font-weight: 500; }
-${scope} output { color: var(--va-hue-ink); font: 500 1.25rem/1.1 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
-${scope} .va-ends .va-tick { display: grid; justify-items: center; gap: .05rem; font-size: .76rem; }
+${scope} output { color: var(--va-hue-ink); font:650 17px/1.3 var(--va-sans); font-variant-numeric: tabular-nums; }
+${scope} .va-ends .va-tick { display: grid; justify-items: center; gap: .05rem; font-size:14px; }
 ${scope} .va-tick::before { content: ''; display:block; block-size:.35rem; border-inline-start:1px solid var(--va-rule); }
-${scope} .va-tick:has(small) { color:var(--va-hue-ink); font-weight:650; }
+${scope} [data-current] { color:var(--va-blue-ink); font-weight:650; }
+${scope} .va-tick small { font-size:14px; }
 ${scope} [data-va-change] { font-size:.85rem; color:var(--va-ink-3); }
 ${scope} .q-chart .q-limit.q-limit-changed { stroke-width:3; }
 ${scope} .va-ends, ${scope} .va-setting { color: var(--va-ink-3); font-size: .84rem; }

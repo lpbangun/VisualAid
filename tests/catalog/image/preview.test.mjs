@@ -58,29 +58,20 @@ test('offline image preview: each example at 680 and 320, keyboard, no script an
       }
     }
     const hotspot = page.locator('#hotspot-photo-advanced');
-    const summaries = hotspot.locator('details[data-hotspot-note] summary');
-    await summaries.first().focus();
-    assert.equal(await summaries.first().evaluate(e => e.matches(':focus-visible') && e.getBoundingClientRect().height >= 24), true);
-    await page.keyboard.press('Enter');
-    assert.equal(await hotspot.locator('details[data-hotspot-note][open]').count(), 1);
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Space');
-    assert.equal(await hotspot.locator('details[data-hotspot-note][open]').count(), 1);
-    assert.equal(await summaries.nth(1).evaluate(e => e.parentElement.open), true);
-    const label = hotspot.locator('svg:visible g[data-hotspot]').first();
-    const part = await label.getAttribute('data-va-part');
-    const corresponding = hotspot.locator(`[data-va-note][data-va-part="${part}"] summary`);
-    if (await corresponding.evaluate(e => e.parentElement.open)) await corresponding.press('Enter');
+    const host = hotspot.locator('[data-va-inspection]');
+    await host.press('Home');
+    const pin = hotspot.locator('.im-pin[data-va-focused]');
+    assert.equal(await pin.count(), 1);
+    assert.equal(await host.evaluate(e=>e.matches(':focus-visible')), true);
+    await host.press('ArrowRight');
+    await host.press('Enter');
+    assert.notEqual(await host.getAttribute('data-va-pinned'), null);
+    await host.press('Escape');
+    const label = hotspot.locator('svg:visible .im-label').first();
+    const part = await label.getAttribute('data-va-link');
     await label.click();
-    assert.equal(await corresponding.evaluate(e => e.parentElement.open && document.activeElement === e), true);
-    const outline = hotspot.locator(`svg:visible .va-img-mark[data-va-part="${part}"] .va-img-outline`);
-    if (await outline.count()) {
-      assert.equal(await outline.evaluate(e => getComputedStyle(e).visibility), 'visible');
-      await corresponding.evaluate(e => e.blur());
-      await page.mouse.move(0,0);
-      assert.equal(await outline.evaluate(e => getComputedStyle(e).visibility), 'hidden');
-    }
-    assert.equal(await page.locator('#hotspot-photo-introductory details[data-hotspot-note][open]').count(), 0);
+    assert.equal(await hotspot.locator(`.im-key [data-va-link="${part}"][data-va-linked]`).count(), 1);
+    assert.equal(await page.locator('#hotspot-photo-introductory [data-va-focused]').count(), 0);
     const before = page.locator('#before-after-advanced');
     const slider = before.getByRole('slider', { name: 'Image divider' });
     await slider.press('End');
@@ -92,8 +83,8 @@ test('offline image preview: each example at 680 and 320, keyboard, no script an
     assert.equal(await before.getByRole('slider').count(), 0);
     assert.equal(await before.locator('[data-img-strip]').isVisible(), true);
     await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
-    const grid = page.locator('#image-grid-advanced .va-img-gridlines path');
-    assert.notEqual(await grid.first().evaluate(e => getComputedStyle(e).stroke), await grid.last().evaluate(e => getComputedStyle(e).stroke));
+    const grid = page.locator('#image-grid-advanced .im-tile').first();
+    assert.notEqual(await grid.evaluate(e => getComputedStyle(e).stroke), 'none');
     await page.locator('.va-alt').evaluateAll(ds => ds.forEach(d => { d.open = true; }));
     await checkReflow();
     const noScript = await browser.newPage({ javaScriptEnabled: false, offline: true, viewport: { width: 320, height: 800 } });

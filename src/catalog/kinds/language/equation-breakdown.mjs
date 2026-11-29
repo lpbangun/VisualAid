@@ -1,9 +1,11 @@
+import { reading, plate, inspectionStyles } from './inspection.mjs';
+export { mount } from './inspection.mjs';
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
 import { specimen } from '../../reference/examples.mjs';
 import { checkedIndex, checkedTextRows, exampleIndex, indexFallback, orderedIndex } from '../../lib/language/evidence.mjs';
 import { withTextTable } from '../../lib/table-evidence.mjs';
-import { drawFormula, notation, parseFormula, termLimit, typesetStep } from '../../lib/language/math-layout.mjs';
+import { notation, parseFormula, termLimit, typesetStep } from '../../lib/language/math-layout.mjs';
 
 export const id = 'equation-breakdown';
 export const schema = object({
@@ -33,47 +35,45 @@ export function compile({ formula, annotations, indexDataset, textTable }, ctx) 
 }
 export const fallback = indexFallback;
 
-export function render(spec) {
-  return `<div class="eq-formula" dir="ltr" role="group" aria-label="Equation: ${escape(spec.source)}">${drawFormula(spec)}</div>
-    <ul class="eq-key" role="list" aria-label="Term annotations">${spec.terms.map(({ label, description }, i) =>
-    `<li data-eq-term="${i}"><details><summary aria-label="${escape(label)}"><span>${typesetStep(label)}</span></summary><p>${escape(description)}</p></details></li>`).join('')}</ul>
-    <div class="eq-inspect" aria-hidden="true">${spec.terms.map(({ label, description }, i) =>
-    `<p data-eq-term="${i}"><bdi>${escape(label)}</bdi> — ${escape(description)}</p>`).join('')}</div>`;
+// Render the checked AST as one MathML expression. The browser stretches
+// roots and lays out nested fraction rules using the same math metrics.
+function draw(nodes, index, terms, marked = true) {
+  const n = nodes[index];
+  const get = k => draw(nodes,n[k],terms,marked);
+  const wrap = (tag, body) => `<${tag}>${body}</${tag}>`;
+  const op = text => wrap('mo',escape(text));
+  switch (n.type) {
+    case 'literal': return wrap(/^\d/.test(n.text) ? 'mn' : 'mi', escape(n.text));
+    case 'term': {
+      const term = terms[n.index];
+      return marked ? `<mrow ${reading(`term-${n.index}`,term.label.replace(/_([0-9])/g,(_,digit)=>'₀₁₂₃₄₅₆₇₈₉'[digit]),term.description,'blue',`meaning-${n.index}`)}>${get('body')}</mrow>` : get('body');
+    }
+    case 'sum': return wrap('mrow',get('first') + n.rest.map(({op:s,body})=>op(s)+draw(nodes,body,terms,marked)).join(''));
+    case 'unary': return wrap('mrow',op(n.op)+get('body'));
+    case 'product': return wrap('mrow',get('left')+op(n.op)+get('right'));
+    case 'group': return wrap('mrow',op('(')+get('body')+op(')'));
+    case 'sub': case 'sup': return wrap(n.type === 'sub' ? 'msub' : 'msup',get('base')+get('script'));
+    case 'frac': return wrap('mfrac',get('numerator')+get('denominator'));
+    case 'root': return wrap('msqrt',get('body'));
+    default: throw new TypeError('Unknown math node');
+  }
+}
+
+export function render({ nodes, sides, terms }) {
+  const expression = `<math display="block" class="eq-formula">${draw(nodes,sides[0],terms)}<mo>=</mo>${draw(nodes,sides[1],terms)}</math>`;
+  const key = `<dl class="eq-key" aria-label="Term meanings">${terms.map(({label,description},i)=>`<div data-va-link="meaning-${i}"><dt>${typesetStep(label)}</dt><dd>${escape(description)}</dd></div>`).join('')}</dl>`;
+  return plate('Inspect equation terms',expression+key);
 }
 
 const scope = '[data-va-kind="equation-breakdown"]';
-export const styles = `
-${scope} .eq-formula { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .3em; padding: .8em .25em; border: 1px solid var(--va-rule); border-radius: 8px; background: var(--va-paper-2); font: clamp(1.4rem, 4vw, 2.35rem)/1.35 'Source Serif 4', Georgia, serif; }
-${scope} .eq-formula span { min-inline-size: 0; max-inline-size: 100%; }
-${scope} :is(.eq-formula, .eq-key) [data-eq-term] { border-radius: .15rem; }
-${scope} .eq-term { display: inline-block; min-block-size: 24px; min-inline-size: 24px !important; text-align: center; border-block-end: 1px dashed var(--va-hue-mark); }
-${scope} .eq-symbol { font-style: italic; }
-${scope} .eq-operator { margin-inline: .26em; }
-${scope} :is(.eq-sum, .eq-rhs, .eq-product) { display: inline-flex; flex-wrap: wrap; align-items: baseline; }
-${scope} .eq-unary { display: inline-block; }
-${scope} :is(.eq-high, .eq-low, .eq-group) { display: inline-block; }
-${scope} :is(sup, sub) { font-size: .69em; line-height: 1; }
-${scope} .eq-fraction { display: inline-grid; grid-template-columns: minmax(0, 1fr); text-align: center; padding-inline: .11em; }
-/* The first row supplies a baseline at the fraction bar, not at its numerator. */
-${scope} .eq-axis { grid-area: 1 / 1; align-self: end; justify-self: start; visibility: hidden; inline-size: 0; line-height: 0; }
-${scope} .eq-numerator { grid-area: 1 / 1; padding: 0 .25em .12em; border-block-end: 2px solid var(--va-ink); }
-${scope} .eq-denominator { grid-area: 2 / 1; padding: .19em .25em 0; }
-${scope} .eq-root { display: inline-grid; grid-template-columns: .66em minmax(0, 1fr); align-items: stretch; vertical-align: middle; }
-${scope} .eq-root svg { inline-size: 100%; block-size: 100%; min-block-size: 1em; color: var(--va-ink); }
-${scope} .eq-radicand { border-block-start: 2px solid var(--va-ink); padding-inline: .11em .2em; }
-${scope} .eq-key { display: flex; flex-wrap: wrap; gap: .35rem .55rem; padding: 0; list-style: none; margin-block: .65rem 0; }
-${scope} .eq-key summary { cursor: pointer; min-block-size: 32px; padding: .23rem .55rem; border: 1px solid var(--va-rule); border-radius: 4px; line-height: 1.45; }
-${scope} .eq-key summary span { font: 500 16px/1.4 'Source Serif 4', Georgia, serif; }
-${scope} .eq-key math { font-size: inherit; }
-${scope} .eq-key details[open] summary { background: var(--va-hue-tint); border-color: var(--va-hue-ink); }
-${scope} .eq-key p { margin: .3rem .2rem; font: 15px/1.45 'Source Serif 4', Georgia, serif; max-inline-size: 24em; }
-${scope} .eq-inspect p { display: none; margin: .45rem 0 0; font-size: .86rem; }
-${Array.from({ length: termLimit }, (_, i) => `${scope}:has(.eq-term[data-eq-term="${i}"]:is(:hover, :focus-visible)) .eq-key [data-eq-term="${i}"] summary,
-${scope}:has(.eq-key [data-eq-term="${i}"] :is(summary:hover, summary:focus-visible, details[open])) .eq-term[data-eq-term="${i}"] { background: var(--va-hue-tint); text-decoration: underline; text-underline-offset: .16em; }
-${scope}:has(.eq-term[data-eq-term="${i}"]:is(:hover, :focus-visible)) .eq-inspect [data-eq-term="${i}"] { display: block; }`).join('\n')}
-@media (forced-colors: active) {
-  ${scope} :is(.eq-term, .eq-formula, .eq-numerator, .eq-radicand, .eq-key summary) { border-color: currentColor; }
-}`;
+export const styles = inspectionStyles(scope) + `
+${scope} .eq-formula { font-size: clamp(28px, 5vw, 44px); padding:16px 4px; margin:0 0 12px; background:var(--va-paper); border:1px solid var(--va-grid); border-radius:8px; overflow:auto; }
+${scope} .eq-formula [data-va-part-datum] { cursor:default; }
+${scope} .eq-key { margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:8px 16px; }
+${scope} .eq-key > div { display:grid; grid-template-columns:minmax(52px,auto) minmax(0,1fr); align-items:start; gap:10px; padding:8px 4px; border-top:1px solid var(--va-grid); }
+${scope} .eq-key dt { font-size:19px; color:var(--va-blue-ink); }
+${scope} .eq-key dd { margin:0; }
+`;
 
 function example(level, caption, prompt, formula, meanings) {
   const claims = { formula }, entities = meanings.map(([label, description], i) => {

@@ -5,6 +5,7 @@ import { identifier, object, paragraph, requireAt } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
 import { rejectMarkup, validateFields } from '../../schema.mjs';
 import { hueById } from '../../tokens.mjs';
+import { probePlot } from './plot.mjs';
 
 // A single level keeps recursive proposals and repeated sampling bounded.
 const composites = new Set(['parameter-probe', 'small-multiples', 'playback', 'predict-reveal']);
@@ -56,11 +57,12 @@ export function bindView(recipe, ctx, at) {
     diagnostics: compiled.diagnostics.map(d => ({ ...d, path: rebase(d.path) })) };
 }
 
-export function renderView({ kind, spec }, ctx) {
+export function renderView({ kind, spec, label }, ctx) {
   if (ctx.renderKind) return ctx.renderKind(kind, spec);
   const { family, module } = entries.get(kind);
   const paint = ['quantity','space'].includes(family.id) ? 'blue' : family.hue;
-  return `<div class="va-probe-inner" data-va-kind="${escape(kind)}" data-va-hue="${paint}">${module.render(spec, { ...ctx, family, hue: hueById[paint] })}</div>`;
+  const body = kind === 'bar' && (spec.domainValues || label) ? probePlot(spec,{panel:label}) : module.render(spec, { ...ctx, family, hue: hueById[paint] });
+  return `<div class="va-probe-inner" data-va-kind="${escape(kind)}" data-va-hue="${paint}">${body}</div>`;
 }
 
 export function bindPanels(panels, ctx, at, heading) {

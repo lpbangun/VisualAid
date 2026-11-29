@@ -1,6 +1,7 @@
+import { reading, plate, inspectionStyles } from './inspection.mjs';
+export { mount } from './inspection.mjs';
 import { identifier, items, list, object, paragraph, requireAt } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
-import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
 import { specimen } from '../../reference/examples.mjs';
 
 export const id = 'annotated-text';
@@ -25,22 +26,20 @@ export function render({ text, spans }) {
   let at = 0;
   const passage = spans.map((s, i) => {
     const leading = escape(text.slice(at, s.start)); at = s.end;
-    return `${leading}<span data-annotation="${i}" tabindex="0" aria-label="${escape(`${s.label}, note ${i + 1}: ${s.description}`)}"><mark>${escape(s.label)}</mark><sup aria-hidden="true">${i + 1}</sup></span>`;
+    return `${leading}<mark ${reading(`note-${i}`,s.label,s.description)}>${escape(s.label)}<sup aria-hidden="true">${i+1}</sup></mark>`;
   }).join('') + escape(text.slice(at));
-  return `<div class="an-sheet"><blockquote class="va-passage" dir="auto">${passage}</blockquote><ol class="an-notes" aria-label="Reading notes">${spans.map((s, i) => `<li data-note="${i}"><span aria-hidden="true">${i + 1}</span><div><strong><bdi>${escape(s.label)}</bdi></strong><p><bdi>${escape(s.description)}</bdi></p></div></li>`).join('')}</ol></div>`;
+  return plate('Inspect reading notes',`<blockquote class="an-passage" dir="auto">${passage}</blockquote><ol class="an-notes" aria-label="Reading notes">${spans.map((s,i)=>`<li data-va-link="note-${i}"><span aria-hidden="true">${i+1}</span><div><strong>${escape(s.label)}</strong><p>${escape(s.description)}</p></div></li>`).join('')}</ol>`);
 }
 const scope = '[data-va-kind="annotated-text"]';
-export const styles = `
-${scope} .an-sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 12px; align-items: start; }
-${scope} .va-passage { background: var(--va-paper-2); border: 1px solid var(--va-grid); border-inline-start: 3px solid var(--va-hue-mark); border-radius: 6px; padding: 12px; font: ${readingFace(20)}; line-height: 1.8; }
-${scope} [data-annotation] { display: inline-block; min-inline-size: 24px; min-block-size: 24px; }
-${scope} .va-passage sup { font: ${labelFace()}; }
-${scope} .an-notes { padding: 0; margin: 0; list-style: none; }
-${scope} .an-notes li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 7px; border-block-start: 1px solid var(--va-grid); padding: 8px 6px; }
-${scope} .an-notes li > span { font: ${labelFace()}; color: var(--va-hue-ink); }
-${scope} .an-notes strong { font: ${titleFace(16)}; }
-${scope} .an-notes p { font: ${readingFace(14)}; margin: 2px 0 0; }
-${Array.from({ length: 12 }, (_, i) => `${scope}:has([data-annotation="${i}"]:is(:hover,:focus-visible)) [data-note="${i}"] { background: var(--va-hue-tint); border-color: var(--va-hue-mark); }`).join('\n')}`;
+export const styles = inspectionStyles(scope) + `
+${scope} .an-passage { margin:0 0 12px; padding:12px 16px; border-inline-start:3px solid var(--va-blue-mark); background:var(--va-paper); font:17px/1.85 var(--va-sans); }
+${scope} mark { background:var(--va-blue-tint); color:var(--va-ink); border-bottom:1px dashed var(--va-blue-mark); box-decoration-break:clone; }
+${scope} mark sup { font:650 14px/1 var(--va-sans); color:var(--va-blue-ink); margin-inline-start:.16em; vertical-align:.27em; }
+${scope} .an-notes { padding:0; margin:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:8px 16px; }
+${scope} .an-notes li { display:grid; grid-template-columns:1.5rem 1fr; gap:7px; border-top:1px solid var(--va-grid); padding:8px 6px; }
+${scope} .an-notes li > span { font-weight:650; color:var(--va-blue-ink); }
+${scope} .an-notes p { margin:2px 0 0; }
+`;
 function example(level, caption, prompt, passage, annotations) {
   const claims = { passage }, entities = annotations.map(([label, description], i) => {
     claims[`span-${i}`] = label; claims[`note-${i}`] = description;

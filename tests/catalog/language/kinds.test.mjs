@@ -26,8 +26,9 @@ test('token strip preserves segments, offsets and reusable non-colour identities
   assert.equal(result.alt[0].text, 'r2 := r1 + 0x10');
   assert.deepEqual(result.alt[2].rows.at(-1), ['9', '0x10', 'Literal', '11–15']);
   const html = render(result);
-  assert.deepEqual([...html.matchAll(/data-token-type="(\d)" data-va-hue="(\w+)"/g)].slice(-4).map(m => m[2]), ['magenta', 'orange', 'teal', 'red']);
-  assert.match(html, /stroke-dasharray="14 6"/);
+  assert.deepEqual([...html.matchAll(/data-va-link="type-\d" data-va-hue="(\w+)"/g)].map(m => m[1]), ['blue', 'green', 'violet', 'amber']);
+  assert.match(html, /stroke-dasharray="9 5"/);
+  assert.match(html, /class="token-piece token-space"[^>]+>\s*<svg[^]*?<bdi>Space<\/bdi>/);
   ex.proposal.fields.segments.pop();
   rejects(ex, 'segment-coverage', '/fields/segments');
 });
@@ -55,7 +56,7 @@ test('math is source-bound and lays out fractions, indices, powers and roots wit
   assert.deepEqual(fallback.bindings, primary.bindings);
   assert.deepEqual(fallback.refs, primary.refs);
   const html = render(primary);
-  for (const selector of ['eq-fraction', 'eq-root', '<sub>', '<sup>']) assert.ok(html.includes(selector), selector);
+  for (const selector of ['<mfrac>', '<msqrt>', '<msub>', '<msup>']) assert.ok(html.includes(selector), selector);
   assert.deepEqual(primary.spec.terms.map(t => t.label), ['Δt', 'Δt_0', '1', 'v', 'c']);
   assert.equal(primary.alt[0].text, 'Δt = Δt_0 / sqrt(1 - v^2/c^2)');
   ex.proposal.fields.annotations.reverse();
@@ -107,7 +108,7 @@ test('code trace reads exact values from aligned rows and marks each changed cel
   assert.deepEqual(r.spec.lines[1].cells, [
     { text: '2', changed: false }, { text: '4', changed: false }, { text: '8', changed: false }, { text: '6', changed: true },
   ]);
-  assert.match(render(r), /Δ.*32/);
+  assert.match(render(r), /trace-change[^>]+&quot;Before&quot;,&quot;8&quot;[^>]+&quot;After&quot;,&quot;32&quot;[^>]+>.*<bdi>32<\/bdi>/);
   assert.match(JSON.stringify(r.alt), /M2 \+= delta \* \(10 - mean\).*32/);
   ex.brief.datasets[1].rows.pop();
   rejects(ex, 'dataset-mismatch', '/fields/datasets');

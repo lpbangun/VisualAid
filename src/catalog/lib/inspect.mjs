@@ -123,7 +123,7 @@ export function mount(root) {
     }
     function place(r, p, anchor, avoid) {
       const bounds = host.getBoundingClientRect();
-      const mark = (r.traceDot ?? r.el).getBoundingClientRect();
+      const mark = r.el.getBoundingClientRect();
       const expanded = cursor ? { left: cursor.x - 9, right: cursor.x + 9, top: cursor.y - 9, bottom: cursor.y + 9 } : null;
       const near = p.records.filter(q=>q!==r && !q.el.hasAttribute('hidden')).map(q=>[q, q.el.getBoundingClientRect()]);
       if(parts) for(const el of host.querySelectorAll('[data-va-inspect-obstacle]')) near.push([el,el.getBoundingClientRect()]);
@@ -131,7 +131,8 @@ export function mount(root) {
         Math.hypot(a.x+a.width/2-anchor.x,a.y+a.height/2-anchor.y) - Math.hypot(b.x+b.width/2-anchor.x,b.y+b.height/2-anchor.y)).slice(0,2).map(([q])=>q));
       const hard = 2_000_000;
       const padded = (b,n)=>({left:b.left-n,right:b.right+n,top:b.top-n,bottom:b.bottom+n});
-      const hardBoxes = [padded(mark,6),status.getBoundingClientRect(), ...avoid, ...(expanded ? [expanded] : [])];
+      const controls = parts ? [...host.querySelectorAll('button,summary,input,output')].map(el=>el.getBoundingClientRect()).filter(b=>b.width&&b.height) : [];
+      const hardBoxes = [padded(mark,6),status.getBoundingClientRect(), ...avoid, ...controls, ...(expanded ? [expanded] : [])];
       const marks = [...near.map(([q,b])=>[b, 16 + 3*Number(neighbours.has(q))]),
         ...[...p.svg.querySelectorAll('.q-value, .q-heat-number')].map(el=>[el.getBoundingClientRect(), 2])];
       const occupied = [...hardBoxes.map(b=>[b,hard]), ...marks];
@@ -230,7 +231,14 @@ export function mount(root) {
       const compare = peers.length && peers.length < 4 ? peers : [];
       const row = (key, value) => {
         const node = make('div', 'va-inspect-row');
-        node.append(make('bdi', '', key), make('bdi', /^[+−-]?\d|^\[/.test(value) ? 'va-inspect-number' : '', value));
+        const title = make('bdi', '', key);
+        const data = make('bdi', /^[+−-]?\d|^\[/.test(value) ? 'va-inspect-number' : '', value);
+        if (parts) {
+          title.style.minWidth = 'min-content';
+          data.style.minWidth = '0';
+          data.style.overflowWrap = 'anywhere';
+        }
+        node.append(title,data);
         return node;
       };
       const rows = r.traceAt?.rows ?? r.rows;

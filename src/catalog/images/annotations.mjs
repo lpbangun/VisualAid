@@ -225,7 +225,8 @@ export function renderMarginAnnotations(input, width, height) {
   const margin = rows => rows.reduce((sum,r) => sum + r.depth, 0);
   const offset = margin(t), fullHeight = offset + height + margin(b);
   const inkStroke = (shape, dashed = false) => `${shape(`stroke="${dark}" stroke-width="5"`)}${shape(`stroke="${paper}" stroke-width="3"`)}${shape(`stroke="${ink}" stroke-width="1.25"${dashed ? ` stroke-dasharray="${dash}"` : ''}`)}`;
-  let leaders = '', labels = '';
+  let leaders = '';
+  const labels = [];
   for (const [rows, before] of [[t,true],[b,false]]) {
     let y = before ? offset : offset + height;
     for (const {items, depth} of rows) {
@@ -243,14 +244,15 @@ export function renderMarginAnnotations(input, width, height) {
         }
         leaders += `<circle data-va-anchor="${entity.id}" cx="${ax}" cy="${ay}" r="3.5" fill="${paper}" stroke="${dark}" stroke-width="1.5"/>`;
         const lineY = before ? ly - 4 - 18 * (words.length - 1) : ly + 14;
-        labels += `<g data-entity="${entity.id}"${type === 'hotspot' ? ` data-hotspot="${number}"` : ''}>` +
+        labels[number] = `<g data-entity="${entity.id}"${type === 'hotspot' ? ` data-hotspot="${number}"` : ''}>` +
+          (type === 'hotspot' ? `<rect x="${lx-cell/2+2}" y="${lineY-19}" width="${cell-4}" height="${Math.max(26, 18 * words.length + 8)}" opacity="0"/>` : '') +
           `<text x="${lx}" y="${lineY}" fill="${dark}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="650">` +
           words.map((word,j) => `<tspan x="${lx}" dy="${j ? 18 : 0}">${escapeText(word)}</tspan>`).join('') + '</text></g>';
       });
       y += before ? -depth : depth;
     }
   }
-  return {offset, fullHeight, svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${fullHeight}" viewBox="0 0 ${width} ${fullHeight}" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">${leaders}${labels}</svg>`};
+  return {offset, fullHeight, svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${fullHeight}" viewBox="0 0 ${width} ${fullHeight}" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">${leaders}${labels.join('')}</svg>`};
 }
 
 /** The native disclosure is the keyboard-operable counterpart to each hotspot.

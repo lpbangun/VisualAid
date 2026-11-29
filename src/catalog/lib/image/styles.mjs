@@ -9,7 +9,7 @@ ${s} .va-img-canvas, ${s} .va-img-split { position: relative; isolation: isolate
 ${s} :is(.va-img-canvas,.va-img-split) { max-inline-size: var(--va-img-limit); margin-inline: auto; }
 ${s} .va-img-annotation-stage { container-type: inline-size; }
 ${s} .va-img-annotated { position: relative; padding-top: var(--va-img-depth); }
-${s} .va-img-annotated > img { position: absolute; top: var(--va-img-offset); width: 100%; height: auto; }
+${s} .va-img-annotated > img { position: absolute; top: 0; margin-block-start: var(--va-img-offset); width: 100%; height: auto; }
 ${s} .va-img-annotated > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; forced-color-adjust: none; }
 ${s} :is(.va-img-overlay-medium,.va-img-overlay-wide) { display: none; }
 @container (min-width: 360px) {

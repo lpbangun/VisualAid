@@ -1,5 +1,6 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
-import { formatValue } from '../../drawing.mjs';
+import { escape, formatValue } from '../../drawing.mjs';
+import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
 import { badge, bindNotes, bindParts, bindRelations, choice, composition, key, line, n, notesField, path, relationAlt, relationsField, sceneExample, sceneStyles, shapeGroup, svg } from '../../lib/scene/core.mjs';
 import { checkStack, stackFallback } from '../../lib/scene/stack.mjs';
 
@@ -51,7 +52,7 @@ function texture(type, x, y, w, h) {
 }
 
 export function render({ layers, notes, scaleText }) {
-  const x = 41, top = 39, w = 168, depth = 24, height = Math.max(116, layers.length * 27);
+  const x = 24, top = 34, w = 151, depth = 22, height = Math.max(140, layers.length * 40);
   let y = top;
   const bands = [], callouts = [];
   const cap = path(`M ${x} ${top} l ${depth} -16 h ${w} l -${depth} 16 Z`, 'scene-shade');
@@ -60,19 +61,23 @@ export function render({ layers, notes, scaleText }) {
     const side = path(`M ${x + w} ${n(y)} l ${depth} -16 v ${n(h)} l -${depth} 16 Z`, 'scene-shade');
     const face = `<rect class="scene-face" x="${x}" y="${n(y)}" width="${w}" height="${n(h)}"/>`;
     bands.push(shapeGroup(i, p, side + face + texture(p.texture, x, y, w, h)));
-    callouts.push(path(`M ${x + w + depth} ${n(cy - 16)} H 247 L 272 ${n(label - 6)} H 279`, 'scene-leader') + badge(i, 291, label - 6));
+    callouts.push(path(`M ${x + w + depth} ${n(cy - 16)} C 213 ${n(cy - 16)}, 211 ${n(label - 5)}, 226 ${n(label - 5)}`, 'scene-leader') + badge(i, 237, label - 5) + `<foreignObject x="251" y="${n(label - 23)}" width="141" height="36"><div class="cut-label"><bdi>${escape(p.label)}</bdi>${p.value ? `<span>${escape(p.value)}</span>` : ''}</div></foreignObject>`);
     y += h;
   });
   // A bracket, not an invented numeric scale, identifies the complete cut face.
-  const bracket = path(`M 31 ${top} H 23 V ${top + height} H 31`, 'scene-leader');
+  const bracket = path(`M 19 ${top} H 11 V ${top + height} H 19`, 'scene-leader');
   const legend = key(layers, { label: 'Layers from the top', format: p => ({ description: p.description, tag: p.value }) });
-  return composition(svg(320, top + height + 12, cap + bands.join('') + bracket + callouts.join('')), legend, [scaleText, ...notes]);
+  return composition(svg(398, top + height + 11, cap + bands.join('') + bracket + callouts.join('')), legend, [scaleText, ...notes]);
 }
 
 export const fallback = stackFallback;
-export const styles = sceneStyles(id, `[data-va-kind="${id}"] .scene-svg { max-inline-size: 24rem; }
+export const styles = sceneStyles(id, `[data-va-kind="${id}"] .scene-svg { max-inline-size: 690px; padding: 6px; border: 1px solid var(--va-grid); border-radius: 8px; background: var(--va-paper-2); }
+[data-va-kind="${id}"] .cut-label { display: flex; flex-direction: column; justify-content: center; min-block-size: 100%; font: ${titleFace(15)}; }
+[data-va-kind="${id}"] .cut-label span { color: var(--va-hue-ink); font: ${labelFace(13)}; }
+[data-va-kind="${id}"] .scene-key summary { font: ${titleFace(16)}; }
+[data-va-kind="${id}"] .scene-key p { font: ${readingFace(14)}; }
 [data-va-kind="${id}"] .scene-grain { fill: var(--va-hue-ink); }
-@media (forced-colors: active) { [data-va-kind="${id}"] .scene-grain { fill: currentColor; } }`, { side: true });
+@media (forced-colors: active) { [data-va-kind="${id}"] .scene-grain { fill: currentColor; } }`);
 
 const leaf = [['upper', 'Upper epidermis', 'A protective surface layer lies on the light-facing side.'], ['palisade', 'Palisade mesophyll', 'Closely packed cells capture light.'], ['spongy', 'Spongy mesophyll', 'Open air spaces let gases move between cells.'], ['lower', 'Lower epidermis', 'Stomata in this surface allow gas exchange.']];
 const pavement = [['wearing', 'Wearing course', 'Dense asphalt takes direct tyre contact.'], ['binder', 'Binder course', 'Coarser asphalt distributes load into the base.'], ['base', 'Crushed-stone base', 'Compacted aggregate carries load across a wider area.'], ['subbase', 'Granular subbase', 'A lower aggregate layer supports the base.'], ['soil', 'Prepared subgrade', 'The compacted soil below supports the pavement. The diagram shows only the top of this soil.']];

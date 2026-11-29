@@ -1,5 +1,6 @@
 import { identifier, items, list, object, paragraph } from '../../contracts.mjs';
 import { escape } from '../../drawing.mjs';
+import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
 import { badge, bindNotes, bindParts, bindRelations, box, choice, composition, geometry, key, line, LIMIT, n, notesField, path, relationAlt, relationsFallback, relationsField, sceneExample, sceneStyles, shapeGroup, svg } from '../../lib/scene/core.mjs';
 
 export const id = 'schematic-scene';
@@ -56,20 +57,34 @@ export function render(spec) {
     return shapeGroup(i, p, body);
   }).join('');
   const connections = links.filter(r => r.kind === 'linked' || r.kind === 'flow').map(r => {
-    const a = byId.get(r.from), b = byId.get(r.to), [sx, sy] = terminal(a, b), [ex, ey] = terminal(b, a);
-    const angle = Math.atan2(ey - sy, ex - sx) * 180 / Math.PI;
-    return `<g><title>${escape(r.text)}</title>${line(sx, sy, ex, ey, 'scene-edge')}${r.kind === 'flow' ? `<g transform="translate(${n(ex)} ${n(ey)}) rotate(${n(angle)})">${path('M -8 -4 L 0 0 -8 4')}</g>` : ''}</g>`;
+    const a = byId.get(r.from), b = byId.get(r.to), [ax, ay] = center(a.box), [bx, by] = center(b.box);
+    const horizontal = right(a.box) < b.box.x || right(b.box) < a.box.x;
+    const toward = (p, cx, cy) => terminal(p, { box: { x: cx / STEP - PAD / STEP, y: cy / STEP - PAD / STEP, width: 0, height: 0 } });
+    const [sx, sy] = toward(a, horizontal ? bx : ax, horizontal ? ay : by);
+    const [ex, ey] = toward(b, horizontal ? ax : bx, horizontal ? by : ay);
+    const m = horizontal ? (sx + ex) / 2 : (sy + ey) / 2;
+    const d = `M ${sx} ${sy} ${horizontal ? `H ${m} V ${ey} H ${ex}` : `V ${m} H ${ex} V ${ey}`}`;
+    const angle = horizontal ? (bx > ax ? 0 : 180) : (by > ay ? 90 : -90);
+    return `<g><title>${escape(r.text)}</title>${path(d, r.kind === 'linked' ? 'scene-guide' : 'scene-edge')}${r.kind === 'flow' ? `<g transform="translate(${n(ex)} ${n(ey)}) rotate(${angle})">${path('M -8 -4 L 0 0 -8 4')}</g>` : ''}</g>`;
   }).join('');
   const badges = parts.map((p, i) => {
     const enclosure = links.some(r => r.kind === 'inside' && r.to === p.id);
     const [x, y] = center(p.box);
     return enclosure ? badge(i, PAD + p.box.x * STEP + 14, PAD + p.box.y * STEP) : badge(i, x, y);
   }).join('');
-  return composition(svg(336, height, marks + connections + badges), key(parts), notes);
+  const linksInWords = links.filter(r => ['flow', 'linked'].includes(r.kind)).map(r => `<li><strong><bdi>${escape(byId.get(r.from).label)}</bdi> ${r.kind === 'flow' ? '→' : '—'} <bdi>${escape(byId.get(r.to).label)}</bdi></strong><bdi>${escape(r.text)}</bdi></li>`).join('');
+  return composition(svg(336, height, marks + connections + badges), key(parts), notes) + (linksInWords ? `<ul class="sc-transfers" aria-label="Transfers">${linksInWords}</ul>` : '');
 }
 
 export const fallback = relationsFallback;
-export const styles = sceneStyles(id, `[data-va-kind="${id}"] .scene-svg { max-inline-size: 29rem; }`);
+export const styles = sceneStyles(id, `
+[data-va-kind="${id}"] .scene-svg { max-inline-size: 780px; border: 1px solid var(--va-grid); border-radius: 8px; background: var(--va-paper-2); }
+[data-va-kind="${id}"] .scene-key summary { font: ${titleFace(16)}; }
+[data-va-kind="${id}"] .scene-key p { font: ${readingFace(14)}; }
+[data-va-kind="${id}"] .sc-transfers { padding: 0; margin: 8px 0; list-style: none; }
+[data-va-kind="${id}"] .sc-transfers li { font: ${readingFace(14)}; padding: 5px 7px; border-block-start: 1px solid var(--va-grid); }
+[data-va-kind="${id}"] .sc-transfers strong { display: block; color: var(--va-hue-ink); font: ${labelFace()}; }
+`);
 
 export const examples = [
   sceneExample(id, 'introductory', {

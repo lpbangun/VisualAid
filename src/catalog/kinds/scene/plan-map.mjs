@@ -1,6 +1,8 @@
 import { identifier, list, object, paragraph, table } from '../../contracts.mjs';
 import { badge, bindNotes, bindParts, bindRelations, box, choice, composition, geometry, key, line, LIMIT, notesField, path, point, relationAlt, relationsFallback, relationsField, sceneExample, sceneStyles, shapeGroup, svg, title } from '../../lib/scene/core.mjs';
 
+import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
+
 export const id = 'plan-map';
 const X = 16, Y = 10, gridPoint = point(X, Y), STEP = 18, PAD = 20;
 const area = ['building', 'area', 'water'];
@@ -44,7 +46,7 @@ export function compile({ marks, relations, north, notes }, ctx) {
 export function render({ placed, orientation, notes }) {
   const mapWidth = X * STEP + 2 * PAD, height = Y * STEP + 2 * PAD;
   const map = `<rect class="scene-bound" x="${PAD}" y="${PAD}" width="${X * STEP}" height="${Y * STEP}" rx="2"/>`;
-  const compass = orientation ? `<g transform="translate(329 25)">${title(0, 0, 'N', 'middle')}${path('M 0 8 V 29 M -4 15 L 0 8 4 15', 'scene-edge')}</g>` : '';
+  const compass = orientation ? `<g transform="translate(${mapWidth + 2} 25)">${title(0, 0, 'N', 'middle')}${path('M 0 8 V 29 M -4 15 L 0 8 4 15', 'scene-edge')}</g>` : '';
   const features = placed.map((p, i) => {
     let z = 2, body;
     if (p.box) {
@@ -77,7 +79,10 @@ export function render({ placed, orientation, notes }) {
 
 export const fallback = relationsFallback;
 export const styles = sceneStyles(id, `
-[data-va-kind="${id}"] .scene-svg { max-inline-size: 31rem; }
+[data-va-kind="${id}"] .scene-svg { max-inline-size: 760px; border: 1px solid var(--va-grid); background: var(--va-paper-2); border-radius: 8px; }
+[data-va-kind="${id}"] .scene-key summary { font: ${titleFace(17)}; border: 1px solid var(--va-grid); border-radius: 4px; }
+[data-va-kind="${id}"] .scene-key small, [data-va-kind="${id}"] .scene-badge text { font: ${labelFace()}; }
+[data-va-kind="${id}"] :is(.scene-note,.scene-key p) { font: ${readingFace(15)}; }
 [data-va-kind="${id}"] .scene-bound { fill: var(--va-paper-2); stroke: var(--va-rule); }
 [data-va-kind="${id}"] .scene-water { fill: var(--va-paper); stroke: var(--va-ink-2); stroke-width: 1.5; }
 [data-va-kind="${id}"] .scene-region { fill: var(--va-hue-tint); stroke: var(--va-hue-ink); stroke-dasharray: 5 3; stroke-width: 1.5; }

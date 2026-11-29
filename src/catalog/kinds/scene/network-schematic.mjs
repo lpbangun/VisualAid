@@ -1,4 +1,6 @@
 import { identifier, items, list, object, paragraph, requireAt } from '../../contracts.mjs';
+import { escape } from '../../drawing.mjs';
+import { labelFace, readingFace, titleFace } from '../../lib/process/figure-type.mjs';
 import { badge, bindLink, bindNotes, bindParts, choice, composition, geometry, key, line, LIMIT, notesField, relationsFallback, point, sceneExample, sceneStyles, shapeGroup, svg, unique } from '../../lib/scene/core.mjs';
 import { checkWires, directions, drawSymbol, drawWire, orientation, ports, pos, same, STEP, PAD, symbols } from '../../lib/scene/circuit.mjs';
 
@@ -74,13 +76,20 @@ export function render({ parts, segments, crossing, notes }) {
     return line(x + (kx - x) * start / d, y + (ky - y) * start / d, kx, ky) + badge(i, kx, ky);
   }).join('');
   const drawing = svg(width, height, `<g transform="translate(${-left * STEP} ${-top * STEP})">${layout}${callouts}</g>`);
-  return composition(drawing, key(parts, { label: 'Circuit symbol key', format: p => ({ description: description(p), tag: p.state ? p.state === 'open' ? 'Open' : 'Closed' : '' }) }), [...(crossing ? [crossing] : []), ...notes]);
+  const states = parts.filter(p => p.state);
+  const stateBand = states.length ? `<div class="circuit-status"><span>Switch positions</span><ul>${states.map(p => `<li><bdi>${escape(p.label)}</bdi> · ${p.state === 'open' ? 'Open' : 'Closed'}</li>`).join('')}</ul></div>` : '';
+  return stateBand + composition(drawing, key(parts, { label: 'Circuit symbol key', format: p => ({ description: description(p), tag: p.state ? p.state === 'open' ? 'Open' : 'Closed' : '' }) }), [...(crossing ? [crossing] : []), ...notes]);
 }
 
 // Relations-in-words fallback assumes a list of bound relationship IDs.
 export const fallback = relationsFallback;
 export const styles = sceneStyles(id, `
-[data-va-kind="${id}"] .scene-svg { max-inline-size: 31rem; }
+[data-va-kind="${id}"] .scene-svg { max-inline-size: 740px; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; }
+[data-va-kind="${id}"] .circuit-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-block-end: 8px; border-inline-start: 3px solid var(--va-hue-mark); padding: 6px 9px; background: var(--va-hue-tint); }
+[data-va-kind="${id}"] .circuit-status > span { font: ${labelFace()}; color: var(--va-hue-ink); }
+[data-va-kind="${id}"] .circuit-status ul { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; gap: 4px 12px; font: ${readingFace()}; }
+[data-va-kind="${id}"] .scene-key summary { font: ${titleFace(16)}; }
+[data-va-kind="${id}"] :is(.scene-note,.scene-key p) { font: ${readingFace(14)}; }
 [data-va-kind="${id}"] .scene-dot { fill: var(--va-ink-2); }
 @media (forced-colors: active) {
   [data-va-kind="${id}"] .scene-dot { fill: currentColor; }

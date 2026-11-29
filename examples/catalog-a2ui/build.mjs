@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assets, catalog, compile, kindStyles, rasterSource, registeredKinds, scriptJSON } from '../../src/catalog/index.mjs';
+import { fontNotice, inlineFrame } from '../../src/catalog/fonts/inline.mjs';
 import { escape } from '../../src/catalog/drawing.mjs';
 import { catalogs, createSlot } from '../../src/catalog/a2ui/index.mjs';
 import { dataExample, sequenceExample } from '../../src/catalog/reference/examples.mjs';
@@ -75,13 +76,13 @@ for (const [kind, example] of specimens) {
   add(kind, [example], undefined, example.imageFixture ? `Offline stand-in with a simulated adapter verdict. ${passage}` : passage);
 }
 
-const css = [read(new URL(assets.tokens)), read(new URL(assets.frame)), kindStyles(), read(new URL('../../src/catalog/a2ui/client.css', import.meta.url)), read(join(here, 'notebook.css'))].join('\n');
+const css = [read(new URL(assets.tokens)), inlineFrame(new URL(assets.frame)), kindStyles(), read(new URL('../../src/catalog/a2ui/client.css', import.meta.url)), read(join(here, 'notebook.css'))].join('\n');
 const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Reading the evidence · VisualAid</title>
 <style>${css}</style>
 </head>
@@ -124,6 +125,6 @@ const html = `<!doctype html>
 const out = resolve(process.argv[2] ?? join(here, 'output'));
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'index.html'), html);
-writeFileSync(join(out, 'notices.txt'), notices);
+writeFileSync(join(out, 'notices.txt'), `${notices}\n${fontNotice}`);
 writeFileSync(join(out, 'manifest.json'), JSON.stringify({ ...manifest, htmlSha256: sha(html) }, null, 2) + '\n');
 console.log(join(out, 'index.html'));

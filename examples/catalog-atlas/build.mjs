@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { assets, browserMountSource, catalog, createCatalogHost, discover, kindStyles, mountPolicy, rasterSource, registeredKinds, render, scriptJSON, tokens } from '../../src/catalog/index.mjs';
+import { fontNotice, inlineFrame } from '../../src/catalog/fonts/inline.mjs';
 import { offlineModuleGraph } from '../../scripts/catalog-browser.mjs';
 import { escape, lineStyle, marker } from '../../src/catalog/drawing.mjs';
 import { extraImageExamples, realImageExamples } from '../catalog-images/specimens.mjs';
@@ -87,9 +88,10 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VisualAid · Catalog atlas</title>
+<!-- ${fontNotice} -->
 <style>
 ${readFileSync(new URL(assets.tokens), 'utf8')}
-${readFileSync(new URL(assets.frame), 'utf8')}
+${inlineFrame(new URL(assets.frame))}
 ${kindStyles()}
 ${readFileSync(new URL('./atlas.css', import.meta.url), 'utf8')}
 </style>

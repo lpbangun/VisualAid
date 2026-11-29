@@ -1,0 +1,355 @@
+# VisualAid catalog v1 (draft)
+
+This is the target vocabulary for VisualAid: every kind of visual a writer may ask for, what a host must be able to do to show it, how it is coloured, and how it travels over A2UI into a notebook. It is a specification. Most kinds are not built yet; the `Status` column says which.
+
+The source of truth is `src/catalog/catalog.v1.json`. The tables in this file are generated from it. Run `node scripts/catalog-check.mjs` to check the catalog and the colour rules, and add `--write` to refresh the tables after an edit.
+
+## The bar
+
+Three references set the granularity and the level of interaction.
+
+- **gemma.ai visual guide to Gemma 4** (`gemma.ai/tutorials/visual-guides/gemma-4/`). Forty static figures in one article, each a specific diagram type: layer stacks, side-by-side stacks, a sequence strip with a sliding window, vector rotation, patch grids, tensor splits, lookup tables, routing diagrams, an embedding-space plot, a spectrogram. This sets how fine the catalog must be. "Chart" and "scene" are not enough.
+- **gemma.ai "How LLMs work"** (`gemma.ai/learn/how-llms-work/`). Five chapters that alternate prose with live demos: a tokenizer that colours text by token type, a point cloud with analogy arrows, sliders that reshape a probability distribution with a cutoff line, a sample button, view toggles, and stepped playback. This sets the interaction bar, covered by the Probe family.
+- **How It's Wired** (`how-its-wired.vercel.app`). A navigable 3D model of a home distribution board whose parts can be switched and tripped. This sets the 3D bar: a physical system with states, as well as mathematical surfaces.
+
+## Who writes what
+
+The division of labour does not change from v2.
+
+1. The **writer** (an agent role inside the host product) reads the passage and the learner's level, and returns a data-only proposal that names a kind from this catalog and fills its fields. It never writes markup, SVG or A2UI.
+2. **VisualAid** checks the proposal against the kind's schema, the source evidence and the host's declared capabilities, and compiles it. If the host lacks a capability, VisualAid follows the kind's fallback instead of failing.
+3. The **host** wraps the compiled result in A2UI messages and renders it with the VisualAid components registered in its A2UI client.
+
+## Families
+
+Eight families, one per question a learner can have. Each family owns one hue, one line style and one glyph, so a visual's family is recognisable at a glance and never by colour alone.
+
+<!-- generated:families -->
+| Family | Hue | The learner's question | Kinds |
+|---|---|---|---|
+| Quantity | blue | How much, how many, how does it compare or change? | 17 |
+| Process and time | green | What happens, in what order, and what triggers what? | 10 |
+| Structure | violet | What are the parts and how are they related? | 11 |
+| Image | amber | What does it look like, and where on it is the thing? | 10 |
+| Language and notation | magenta | What does this text, symbol or expression say, piece by piece? | 7 |
+| Scene and model | orange | How is a physical thing or place arranged, and how does it behave? | 7 |
+| Space and function | teal | How do position, shape and a mathematical relationship behave? | 11 |
+| Probe | red | What happens if I change this? | 7 |
+<!-- /generated:families -->
+
+## Kinds
+
+`shipped` means the current library can produce it. `extend` means a narrower version exists. `new` means nothing exists yet.
+
+<!-- generated:kinds -->
+### Quantity (blue)
+
+| Kind | A2UI component | Answers | Needs | Falls back to | Status |
+|---|---|---|---|---|---|
+| Bar comparison | `VaBar` | Which category is larger, and by how much? | none | Exact-value table | shipped |
+| Grouped bars | `VaGroupedBar` | How do two to four series compare within each category? | none | Exact-value table | new |
+| Stacked bars | `VaStackedBar` | How do parts add up to each total? | none | Exact-value table | new |
+| Part of a whole | `VaPartWhole` | What share does each part take? One segmented bar or a 10 by 10 unit grid; never a pie. | none | Exact-value table | new |
+| Line over an ordered axis | `VaLine` | How does one quantity change? | none | Exact-value table | shipped |
+| Multiple lines | `VaMultiLine` | How do two to four series change against each other? | none | Exact-value table | new |
+| Area | `VaArea` | How does an accumulated amount change? | none | Line over an ordered axis | new |
+| Slope (before and after) | `VaSlope` | Which items rose and which fell between two moments? | none | Exact-value table | new |
+| Scatter | `VaScatter` | Do two measures move together? | none | Exact-value table | new |
+| Histogram | `VaHistogram` | How are values spread out? | none | Exact-value table | new |
+| Dot strip | `VaDotStrip` | Where does each individual value sit? | none | Exact-value table | new |
+| Box summary | `VaBox` | How do the middle and spread of groups compare? | none | Exact-value table | new |
+| Heatmap | `VaHeatmap` | Where in a two-way grid is a quantity high or low? Covers spectrograms and attention weights. | none | Exact-value table | new |
+| Bars with a cutoff | `VaThresholdBars` | Which values fall on each side of a threshold? | none | Bar comparison | new |
+| Banded spectrum | `VaBandedBars` | How do many small values group into named bands? | none | Bar comparison | new |
+| Headline number | `VaStat` | What is the one number that matters, with its unit and comparison? | none | words | new |
+| Exact-value table | `VaValueTable` | What are the exact values? | none | words | shipped |
+
+### Process and time (green)
+
+| Kind | A2UI component | Answers | Needs | Falls back to | Status |
+|---|---|---|---|---|---|
+| Step flow | `VaFlow` | What are the steps in order? | none | Ordered steps in words | extend |
+| Pipeline with branches and loops | `VaPipeline` | Where does the path split, merge or feed back? | none | Step flow | new |
+| Cycle | `VaCycle` | What repeats, and where does it restart? | none | Step flow | new |
+| Timeline | `VaTimeline` | When did each thing happen, and how far apart? | none | Ordered steps in words | new |
+| Sequence strip with a window | `VaSequenceStrip` | Which items in a row are in view at this step? | none | Ordered steps in words | new |
+| Staged scene | `VaStagedScene` | What changes at each stage of the same picture? | `render.interact` | Step flow | shipped |
+| State diagram | `VaStateMachine` | What states exist and what moves between them? | none | Exact-value table | new |
+| Exchange between actors | `VaExchange` | Who sends what to whom, in order? | none | Ordered steps in words | new |
+| Routing (one to few of many) | `VaRouting` | Which few of many options are chosen for this input? | none | Step flow | new |
+| Ordered steps in words | `VaOrderedList` | What are the steps, in text? | none | words | shipped |
+
+### Structure (violet)
+
+| Kind | A2UI component | Answers | Needs | Falls back to | Status |
+|---|---|---|---|---|---|
+| Concept graph | `VaConceptGraph` | Which ideas connect, and how? | none | Relations in words | extend |
+| Hierarchy | `VaTree` | What contains or descends from what? | none | Relations in words | new |
+| Layer stack | `VaLayerStack` | What are the layers, and which ones differ? | none | Ordered steps in words | new |
+| Block diagram | `VaBlockDiagram` | What components make up the system and what passes between them? | none | Relations in words | new |
+| Sets and overlap | `VaSetDiagram` | What is shared and what is distinct? Two or three sets only. | none | Comparison matrix | new |
+| Cell grid | `VaCellGrid` | Which cells of a grid are in which state? Covers patch grids and lit-dot grids. | none | Exact-value table | new |
+| Split and slice | `VaSplitDiagram` | How is one block divided into named portions? Covers tensor and parameter splits. | none | Exact-value table | new |
+| Lookup | `VaLookup` | Which row does this key select, and what comes out? | none | Exact-value table | new |
+| Comparison matrix | `VaComparisonMatrix` | How do several things compare on the same attributes? | none | Exact-value table | new |
+| Side by side | `VaSideBySide` | What is the one difference between two otherwise equal diagrams? | none | Comparison matrix | new |
+| Relations in words | `VaRelationList` | What are the relationships, in text? | none | words | shipped |
+
+### Image (amber)
+
+| Kind | A2UI component | Answers | Needs | Falls back to | Status |
+|---|---|---|---|---|---|
+| Source photo | `VaSourcePhoto` | What does the real thing look like? | `image.display` | words | shipped |
+| Photo found for the passage | `VaSourcedPhoto` | What does the real thing look like, when the lesson supplied no photo? | `image.display`, `image.search`, `image.evaluate` | Generated illustration | new |
+| Annotated photo | `VaAnnotatedPhoto` | Where on the photo is each feature? Pins, outlined regions, callouts and a numbered key. | `image.display` | Source photo | extend |
+| Photo with hotspots | `VaHotspotPhoto` | What is this part? The learner opens one feature at a time. | `image.display`, `render.interact` | Annotated photo | new |
+| Generated illustration | `VaGeneratedIllustration` | What might it look like? Labelled as generated; never evidence. | `image.display`, `image.generate`, `image.evaluate` | Schematic scene | extend |
+| Annotated generated illustration | `VaAnnotatedIllustration` | Which part of the picture is which? Labels are drawn by the renderer, never inside the image. | `image.display`, `image.generate`, `image.evaluate` | Schematic scene | new |
+| Before and after | `VaBeforeAfter` | What changed between two images of the same frame? | `image.display`, `render.interact` | Image pair | new |
+| Image pair | `VaImagePair` | How do two images differ, shown next to each other? | `image.display` | words | new |
+| Image cut into a grid | `VaImageGrid` | How is an image divided into patches or tiles? | `image.display` | Cell grid | new |
+| Image sequence | `VaImageSequence` | How does the appearance change across a few frames? | `image.display` | Ordered steps in words | new |
+
+### Language and notation (magenta)
+
+| Kind | A2UI component | Answers | Needs | Falls back to | Status |
+|---|---|---|---|---|---|
+| Annotated passage | `VaAnnotatedText` | Which words carry the idea, and what does each marked span mean? | none | words | new |
+| Segmented text | `VaTokenStrip` | How is a string cut into pieces, and what type is each piece? | none | Exact-value table | new |
+| Equation breakdown | `VaEquationBreakdown` | What does each term of the formula stand for? | `render.math` | Exact-value table | new |
+| Worked solution | `VaWorkedSolution` | How does each line follow from the one before? | none | Ordered steps in words | new |
+| Code trace | `VaCodeTrace` | What does each line do to the values? | none | Exact-value table | new |
+| Analogy map | `VaAnalogyMap` | Which part of the familiar thing matches which part of the new one? | none | Comparison matrix | new |
+| Definition with example and non-example | `VaDefinitionCard` | What counts as this term and what does not? | none | words | new |
+
+### Scene and model (orange)
+
+| Kind | A2UI component | Answers | Needs | Falls back to | Status |
+|---|---|---|---|---|---|
+| Schematic scene | `VaSchematicScene` | How are the parts arranged and joined? | none | Relations in words | shipped |
+| Cross-section | `VaCrossSection` | What is inside, layer by layer? | none | Schematic scene | new |
+| Exploded parts | `VaExplodedView` | What are the parts and how do they fit together? | none | Schematic scene | new |
+| Plan or map | `VaPlanMap` | Where are things relative to each other on the ground? | none | Relations in words | new |
+| Circuit or network schematic | `VaNetworkSchematic` | What is wired to what, using the field's standard symbols? | none | Relations in words | new |
+| 3D model | `VaModel3d` | How is the object built in three dimensions? The learner orbits, zooms and isolates parts. | `render.webgl`, `render.interact` | Exploded parts | new |
+| 3D system with states | `VaSystem3d` | What does the system do when a part is switched? The home distribution board example. | `render.webgl`, `render.interact` | Staged scene | new |
+
+### Space and function (teal)
+
+| Kind | A2UI component | Answers | Needs | Falls back to | Status |
+|---|---|---|---|---|---|
+| Number line | `VaNumberLine` | Where do values and intervals sit relative to each other? | none | Exact-value table | new |
+| Coordinate plane | `VaCoordinatePlane` | Where are these points, segments and shapes? | none | Exact-value table | new |
+| Geometry figure | `VaGeometryFigure` | What are the lengths, angles and constructions in this figure? | none | words | new |
+| Function plot | `VaFunctionPlot` | What shape does this function make, and where are its key points? | `compute.expr` | Line over an ordered axis | new |
+| Parametric curve | `VaParametricCurve` | What path does a point trace as the parameter runs? | `compute.expr` | Coordinate plane | new |
+| Vector diagram | `VaVectorDiagram` | How do these arrows add, scale or rotate? | none | Exact-value table | new |
+| Vector field | `VaVectorField` | Which way and how strongly does the field point at each place? | `compute.expr` | Vector diagram | new |
+| Labelled point cloud | `VaEmbeddingPlot` | Which items sit near each other, and what direction separates the groups? | none | Comparison matrix | new |
+| Contour map | `VaContour` | Where is a two-input function high, low or flat? | `compute.expr` | Heatmap | new |
+| 3D surface | `VaSurface3d` | What does a two-input function look like as a landscape? | `compute.expr`, `render.webgl`, `render.interact` | Contour map | new |
+| 3D point cloud | `VaScatter3d` | How are points arranged when three measures matter? | `render.webgl`, `render.interact` | Labelled point cloud | new |
+
+### Probe (red)
+
+| Kind | A2UI component | Answers | Needs | Falls back to | Status |
+|---|---|---|---|---|---|
+| Parameter probe | `VaParameterProbe` | What happens to the picture as I move this value? One to three sliders bound to another kind. | `render.interact` | Small multiples | new |
+| Sampler | `VaSampler` | What comes out when I draw from this distribution? | `render.interact` | Bars with a cutoff | new |
+| View toggle | `VaViewToggle` | What is the same content in its other form? | `render.interact` | Side by side | new |
+| Predict, then reveal | `VaPredictReveal` | What do I expect, before I see it? | `render.interact` | words | shipped |
+| Playback | `VaPlayback` | How does it unfold when played, paused and stepped? | `render.interact`, `render.motion` | Staged scene | new |
+| Live input | `VaLiveInput` | What does the system do with my own input? | `render.interact`, `compute.live` | Segmented text | new |
+| Small multiples | `VaSmallMultiples` | How does the picture look at three or four fixed settings? The static form of a probe. | none | Exact-value table | new |
+<!-- /generated:kinds -->
+
+## Capabilities
+
+A host declares what it can do when it creates the explainer host. The writer sees the declared list through `discover()` and should only propose kinds the host can show. The compiler enforces it either way.
+
+<!-- generated:capabilities -->
+| Capability | Meaning | Kinds that need it |
+|---|---|---|
+| `render.svg` | Static SVG and DOM. Every host has this. | all |
+| `render.interact` | Pointer and keyboard interaction: hover, focus, select, drag, sliders. | 13 |
+| `render.motion` | Timed animation and playback. Off when the learner prefers reduced motion. | 1 |
+| `render.webgl` | WebGL 3D with camera navigation. | 4 |
+| `render.math` | Typeset mathematics. | 1 |
+| `compute.expr` | Trusted evaluator for a closed expression grammar. No arbitrary code. | 5 |
+| `compute.live` | Host function that recomputes a view from learner input, e.g. a tokenizer. | 1 |
+| `image.display` | Show an admitted raster with attribution. | 10 |
+| `image.search` | Find openly licensed photos and return bytes, creator, licence and source URL. | 1 |
+| `image.generate` | Text-to-image through the agent runtime, in a named house style. | 2 |
+| `image.evaluate` | Automatic check that a generated or found image is fit to show, and where its named parts are. | 3 |
+| `learner.modality` | Host can rank the alternates in a slot by the learner's observed modality preference. | 0 |
+<!-- /generated:capabilities -->
+
+Rules:
+
+- A capability is declared by trusted host code. A proposal can never grant one.
+- Every kind names a fallback. Following fallbacks from any kind always ends at a kind that needs no optional capability, or at words. The check script enforces this.
+- A fallback keeps the same source evidence and the same text alternative. Only the form changes.
+- `render.motion` is treated as absent when the learner prefers reduced motion.
+- Over A2UI, capabilities map to catalogs. A client advertises the catalogs it supports, and the host only sends components from those (see "A2UI").
+
+## Images
+
+Images come from three lanes. The lane is always visible to the learner.
+
+| Lane | Kinds | Where the pixels come from | Label shown | May carry facts |
+|---|---|---|---|---|
+| Source | `source-photo`, `annotated-photo`, `hotspot-photo` | The lesson's own approved material | Creator, licence, source | Yes |
+| Sourced | `sourced-photo`, then the annotation kinds | `image.search`, limited to openly licensed collections | Creator, licence, source, "found for this passage" | Yes, after the rights and source checks pass |
+| Generated | `generated-illustration`, `annotated-illustration` | `image.generate`, through the agent runtime | "Generated illustration" | No |
+
+Rules for sourced photos:
+
+- The search adapter returns bytes, creator, licence, source URL and a content hash. VisualAid keeps the existing licence allowlist and refuses anything outside it.
+- Bytes are fetched by the host, checked and stored. The learner's browser never loads a third-party URL.
+- Attribution is rendered by the component and cannot be omitted.
+
+Rules for generated images:
+
+- A generated image illustrates. It is never evidence for a claim, and a claim that appears beside it must still resolve to source evidence.
+- The prompt asks for no text, numbers or labels inside the image. All labels, pins and callouts are drawn by the renderer from checked data.
+- The style comes from a named house style supplied by the host, so generated images match the rest of the page.
+- Generation happens at reading time or ahead of time, for every generated kind including annotated ones. No human inspects the image. The image evaluator below decides whether it is shown.
+- Without `image.generate` or `image.evaluate`, the kind falls back to a schematic scene. There is no paid fallback.
+
+### Image evaluator
+
+Every generated image, and every photo returned by `image.search`, passes a small automatic evaluator before a learner sees it. The evaluator is the `image.evaluate` capability: deterministic checks in VisualAid plus one call to a vision model supplied by the host.
+
+| Check | How | Applies to |
+|---|---|---|
+| Decodes, expected size and aspect, not blank or near-uniform | Deterministic | All |
+| Contains no text, numbers or labels | Vision model | Generated |
+| Shows the requested subject, with every named part visible | Vision model, against the subject brief | All |
+| Matches the named house style | Vision model, against the style description | Generated |
+| Suitable for learners | Vision model | All |
+| Each part to be annotated is located, with a position | Vision model returns a point or box per named part | Annotated kinds |
+| Licence is on the allowlist and attribution is complete | Deterministic | Sourced |
+
+- The evaluator returns pass or fail with a one-line reason per check. The verdict is stored with the image hash.
+- On a fail, the image is regenerated once with the reasons added to the prompt. A second fail uses the kind's fallback.
+- Annotation positions come from the evaluator's located parts, never from the image generator. A part that cannot be located drops that annotation; if fewer than half remain, the image fails.
+- The evaluator judges whether an image is fit to show. It does not make the image evidence.
+
+Annotation (`annotated-photo`, `hotspot-photo`, `annotated-illustration`) extends today's point pins with three marks: an outlined region (polygon or box in image fractions), a callout (a label joined to a point or region by a leader line), and a hotspot (a region that opens a short note). Each annotation binds to an entity, appears in the numbered text key, and is limited to twelve per image.
+
+## Colour and accessibility
+
+The palette is eight hues in a fixed cyclic order. It was chosen by search and is enforced by the check script: every neighbouring pair in the cycle stays distinguishable under red-green colour blindness, and every value meets WCAG 2.2 AA contrast on all three paper surfaces.
+
+<!-- generated:palette -->
+| Hue | Mark | Text ink | Tint | Mark on paper-3 | Ink on paper-3 | Ink on tint | Line style | Glyph |
+|---|---|---|---|---|---|---|---|---|
+| blue | `#2563eb` | `#1a4ab3` | `#e1f1ff` | 4.61 | 7.00 | 6.82 | solid | square |
+| green | `#548c03` | `#345a01` | `#e8f5df` | 3.65 | 7.18 | 7.11 | 9 5 | chevron |
+| violet | `#8151db` | `#603ba6` | `#f2ebff` | 4.53 | 7.00 | 6.77 | 2 6 | diamond |
+| amber | `#a77f19` | `#664c0b` | `#f8efde` | 3.29 | 7.19 | 7.06 | 12 4 2 4 | frame |
+| magenta | `#950e4f` | `#950e4f` | `#ffe7ef` | 7.63 | 7.63 | 7.31 | 5 3 | bar |
+| orange | `#cf6f19` | `#7e410b` | `#ffebde` | 3.15 | 7.07 | 6.87 | 14 6 | hexagon |
+| teal | `#1f93b8` | `#0e586f` | `#e1f4fc` | 3.16 | 7.08 | 7.01 | 1 5 | circle |
+| red | `#b00d10` | `#a40b0e` | `#ffe7e2` | 6.43 | 7.11 | 6.75 | 8 3 2 3 2 3 | triangle |
+<!-- /generated:palette -->
+
+Each hue has three steps with fixed jobs:
+
+- **Mark** fills bars, strokes lines and outlines shapes. At least 3:1 against every paper surface and against its own tint.
+- **Text ink** is used when text itself is coloured, such as a family tag or a series label. At least 4.5:1.
+- **Tint** fills regions and bands behind marks and text.
+
+How colour is assigned:
+
+- **Family identity.** The frame tag, the glyph and the first series of a visual use its family hue. A chart is blue, a process is green, an annotated photo is amber.
+- **More than one series.** Start at the family hue and walk forward in the cycle. Because neighbours in the cycle are checked, any starting point is safe. Four series is the limit; beyond that, split into small multiples.
+- **Marks that can land anywhere** (scatter, point clouds, maps). Use the checked three-hue set (blue, magenta, orange) or four-hue set (blue, green, magenta, teal), each with a different marker shape.
+- **Magnitude.** One hue, light to dark. Never a rainbow.
+- **Right and wrong.** Never signalled by hue. Use an icon and a word. Red is a family colour here, not an error colour.
+- **Text.** Body labels, axis text and values use the neutral inks. Colour sits on the mark next to the text.
+
+Accessibility rules that apply to every kind (WCAG 2.2 AA is the minimum):
+
+- Text contrast at least 4.5:1; marks, lines that carry meaning and focus rings at least 3:1. Grid lines are decorative and never carry meaning.
+- No meaning by colour alone. Each hue is paired with its own line style and glyph, and series are labelled directly.
+- Every visual has a text alternative of equal content: a value table, a relation list, ordered steps or a description.
+- Every interaction works by keyboard with a visible focus ring, and targets are at least 24 by 24 CSS pixels. 3D views have keyboard camera controls and a "reset view" control.
+- Motion stops under reduced-motion and is never needed to understand the content.
+- Layout reflows at 320 CSS pixels wide, and forced-colours mode keeps marks visible through line style and glyph.
+
+Not in v1: a dark theme. The host product is light only. The token structure allows a second set of steps later.
+
+The current atlas fails two of these rules: it uses a single hue, and five pale lines and tints sit below 3:1. Both are fixed by adopting these tokens.
+
+## A2UI
+
+- One A2UI component per kind, named `Va` plus the kind in Pascal case (`VaGroupedBar`, `VaAnnotatedPhoto`). Specific components are easier to validate and to review than one component with a mode switch.
+- Components are grouped into catalogs by what the client must be able to do, so a client advertises support by catalog:
+  - `core` covers kinds that need only `render.svg` or `render.interact`.
+  - `media` covers kinds that need `image.display`.
+  - `spatial` covers kinds that need `render.webgl`.
+- Each component takes `revision` (the compiled visual it must match), `spec` (the compiled, source-bound data for that kind) and `alt` (the text alternative). Raster images are referenced by asset id and served by the host.
+- Layout around a visual uses the A2UI basic components: `Column`, `Text`, `Button`, `Tabs`, `Slider`.
+- The host authors every A2UI message. A2UI written by a model is never processed.
+
+This replaces today's single `VisualAid` component, which carries only a revision and receives its content through a side channel.
+
+## Kind modules
+
+Each kind is one module, so kinds can be built and reviewed independently.
+
+- Location: `src/catalog/kinds/<family>/<kind-id>.mjs`, with its tests in `tests/catalog/<family>/<kind-id>.test.mjs`. A kind's module and test are the only files its builder needs to touch.
+- A module exports its `id`, a JSON Schema for the writer's fields, a pure `compile` step that binds those fields to the host brief and returns the compiled spec with its text alternative and diagnostics, a `render` step that returns static markup from the spec and the tokens, and, for interactive kinds, a browser `mount`.
+- A module ships at least two examples, introductory and advanced, each with the writer prompt, the brief and the proposal. The atlas and the notebook assets are generated from these examples.
+- The registry in `src/catalog/index.mjs` loads the kinds listed in `catalog.v1.json`. A shared test runs against every registered kind: the schema is valid, compiling is deterministic, a text alternative exists, every colour in the output is a catalog token, and the declared fallback compiles from the same input.
+- Colour, type and frame come from shared tokens and a shared frame. A kind never defines its own colours.
+
+## Adapting to the learner
+
+A place in a notebook where a visual can appear is a **slot**. The writer may author up to three alternates for a slot, each a different kind answering the same question from the same evidence, for example a function plot, a value table and a worked solution. The host picks one at reading time using `learner.modality`, and the learner can switch between them. Learner data stays in the host: it is never written into author records and never sent to the writer.
+
+## Notebook assets
+
+"Enough assets" means every kind in this catalog appears at least once in a real notebook, across subjects and levels, with the prompt that produced it. Each asset is one folder:
+
+| File | Content |
+|---|---|
+| `prompt.md` | The writer-facing prompt: passage, learner level, objective |
+| `brief.json` | The host brief: claims, evidence, datasets, assets |
+| `proposal.json` | The writer's data-only proposal naming a kind |
+| `a2ui.json` | The host-authored A2UI messages |
+| `alt.md` | The text alternative |
+
+Planned notebooks, eight visuals each, at an introductory and an advanced level:
+
+| Notebook | Subject | Families it exercises |
+|---|---|---|
+| How a language model reads | Computing | Language, Structure, Probe, Quantity |
+| Power in the home | Physics | Scene (3D), Process, Probe |
+| Slopes and surfaces | Mathematics | Space, Language, Probe |
+| Inside a leaf | Biology | Image, Scene, Process |
+| A city through a century | History | Image, Process, Quantity |
+| Reading a poem closely | Literature | Language, Structure |
+| Prices and choices | Economics | Quantity, Space, Structure |
+| Reactions and rates | Chemistry | Process, Quantity, Scene |
+
+## Build order
+
+1. **Tokens.** Put the palette into the v2 theme model (eight hues, three steps each) and extend the theme validator to check marks at 3:1 and the cycle under colour-blindness simulation.
+2. **Atlas from the library.** Regenerate the notebook atlas by calling the library, so it shows what the library can produce.
+3. **Static families.** Quantity, Structure, Process and Language kinds. These need only SVG.
+4. **Images.** Region, callout and hotspot annotation; the search adapter; live and authored generation.
+5. **Space and Probe.** The expression evaluator, function plots, sliders and playback.
+6. **3D.** The `spatial` catalog.
+7. **Notebook assets and A2UI catalogs**, then wiring into the host product.
+
+## Decided
+
+- **Catalog id.** The catalog is addressed under the project's GitHub repository, `https://github.com/lpbangun/VisualAid/catalogs/core/v1`.
+- **No human inspection of generated images.** The image evaluator replaces it.
+
+## Open decisions
+
+- **3D library and expression evaluator.** Not chosen. Both must be vendored and work offline.
+- **Dark theme.** Out of scope until the host product has one.

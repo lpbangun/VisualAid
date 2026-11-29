@@ -8,7 +8,7 @@ export function specimen(kind, level, { caption, prompt, need = 'other', passage
     claims: Object.entries({ caption, ...claims }).map(([id, text]) => ({ id, text, scope: 'source-backed', sources: [source.id], modelInput: 'allow' })),
     entities, relationships, datasets,
   };
-  return { level, writerPrompt: `${level === 'introductory' ? 'Introductory' : 'Advanced'} learner. ${prompt}\n\nSource: ${passage}\n\nPropose a ${kind} using only bindings from this brief.`,
+  return { level, writerPrompt: `${level === 'introductory' ? 'Introductory' : 'Advanced'} learner. ${prompt}\n\nSource: ${passage}\n\nPropose kind “${kind}” using only bindings from this brief.`,
     brief, proposal: { version: 1, task: id, kind, caption: 'caption', fields } };
 }
 

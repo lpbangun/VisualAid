@@ -13,8 +13,8 @@ const families = catalog.families.map((family, i) => {
   const entries = kinds.filter(k => k.family === family.id);
   const unbuilt = entries.filter(k => !k.built);
   return `<section class="family" id="${family.id}" data-va-hue="${family.hue}">
-    <header><p class="eyebrow">${String(i + 1).padStart(2, '0')} · Family</p><h2>${escape(family.name)}</h2><p>${escape(family.question)}</p></header>
-    ${entries.filter(k => k.built).map(k => `<section class="kind"><h3>${escape(k.name)}</h3>
+    <header><p class="eyebrow">${String(i + 1).padStart(2, '0')} · Family</p><h2>${escape(family.name)}</h2><p>${escape(family.question)}</p></header>${entries.filter(k => k.built).map(k => `
+    <section class="kind"><h3>${escape(k.name)}</h3>
       ${modules.get(k.id).examples.map(example => {
         const options = { capabilities, ...(example.assets ? { assets: example.assets } : {}) };
         const result = compile(example.brief, example.proposal, options);
@@ -27,8 +27,8 @@ const families = catalog.families.map((family, i) => {
           <details class="prompt"><summary>Writer prompt</summary><p>${escape(example.writerPrompt)}</p></details>
         </article>`;
       }).join('')}
-    </section>`).join('')}
-    ${unbuilt.length ? `<details class="unbuilt"${unbuilt.length === entries.length ? ' open' : ''}><summary>${unbuilt.length} not built</summary><ul>${unbuilt.map(k => `<li>${escape(k.name)} <span>Not built</span></li>`).join('')}</ul></details>` : ''}
+    </section>`).join('')}${unbuilt.length ? `
+    <details class="unbuilt"${unbuilt.length === entries.length ? ' open' : ''}><summary>${unbuilt.length} not built</summary><ul>${unbuilt.map(k => `<li>${escape(k.name)} <span>Not built</span></li>`).join('')}</ul></details>` : ''}
   </section>`;
 }).join('');
 const html = `<!doctype html>

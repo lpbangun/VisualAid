@@ -18,8 +18,8 @@ export function bindSequence({ sequence, links }, ctx, kinds) {
 }
 export function renderSequence(spec, stack = false) {
   return `<ol role="list" class="${stack ? 'va-stack' : 'va-flow'}">${spec.steps.map(({ label, description }, i) => `<li>
-    <div class="va-step"><span class="va-step-index">${i + 1}.</span><div><strong><bdi>${escape(label)}</bdi></strong><br><bdi>${escape(description)}</bdi></div></div>
-    ${i < spec.edges.length ? `<div class="va-connector">${stack ? '' : '<span class="va-connector-arrow" aria-hidden="true">↓</span>'}<bdi>${escape(spec.edges[i])}</bdi></div>` : ''}
+    <div class="va-step"><span class="va-step-index">${i + 1}.</span><div><strong><bdi>${escape(label)}</bdi></strong><br><bdi>${escape(description)}</bdi></div></div>${i < spec.edges.length ? `
+    <div class="va-connector">${stack ? '' : '<span class="va-connector-arrow" aria-hidden="true">↓</span>'}<bdi>${escape(spec.edges[i])}</bdi></div>` : ''}
   </li>`).join('')}</ol>`;
 }
 export const renderOrdered = spec => spec.alt.map(renderBlock).join('');

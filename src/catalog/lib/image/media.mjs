@@ -110,11 +110,17 @@ export function renderPhoto({ media, description, annotations }, { raster }, int
   const art = rasterImage(media, raster);
   const overlays = annotations?.length ? widths.map((width, size) => {
     const cap = displayWidth(media) * width / (widths[size+1] ?? 1280);
-    const {svg, raster:r, fullHeight, missing} = renderMarginAnnotations(annotations, width, ratio * width,
-      {outlines:annotations.length >= 6, heightLimit:ratio>1.06 && width>420 ? 520 : Infinity, widthLimit:cap});
-    const percent = n => `${100*n/width}%`;
-    const ink = svg.replace(/"(#[a-f\d]{6})"/gi, (raw, hex) => overlayTokens.has(hex) ? `"var(${overlayTokens.get(hex)})"` : raw);
-    return `<div class="va-img-overlay-${size}"><div class="va-img-annotated" style="--va-img-offset:${percent(r.y)};--va-img-x:${percent(r.x)};--va-img-width:${percent(r.w)};--va-img-depth:${percent(fullHeight)}">${art}${ink}</div>${missing}</div>`;
+    // Repeat the same specimen with fewer labels per panel on phones rather
+    // than reducing the view of the part to a tiny central patch.
+    const groups = width < 365 && annotations.length >= 6 ? Array.from({length:Math.ceil(annotations.length/4)},(_,i)=>annotations.slice(i*4,(i+1)*4)) : [annotations];
+    const panels = groups.map((group,index) => {
+      const {svg, raster:r, fullHeight, missing} = renderMarginAnnotations(group, width, ratio * width,
+        {outlines:annotations.length >= 6, heightLimit:ratio>1.06 && width>420 ? 520 : Infinity, widthLimit:cap});
+      const percent = n => `${100*n/width}%`;
+      const ink = svg.replace(/"(#[a-f\d]{6})"/gi, (raw, hex) => overlayTokens.has(hex) ? `"var(${overlayTokens.get(hex)})"` : raw);
+      return `${groups.length > 1 ? `<p class="va-img-panel-label">Parts · view ${index+1} of ${groups.length}</p>` : ''}<div class="va-img-annotated" style="--va-img-offset:${percent(r.y)};--va-img-x:${percent(r.x)};--va-img-width:${percent(r.w)};--va-img-depth:${percent(fullHeight)}">${art}${ink}</div>${missing}`;
+    }).join('');
+    return `<div class="va-img-overlay-${size}">${panels}</div>`;
   }).join('') : '';
   const figure = overlays ? `<div class="va-img-annotation-stage" dir="ltr">${overlays}${interactive ? '<div class="va-img-part-detail" data-va-detail hidden></div>' : ''}</div>` : canvas(media, raster);
   return `<div class="va-img-plate" style="--va-img-limit:${overlays ? 1300 : Math.min(displayWidth(media), ratio > 1.06 ? 460 : Infinity)}px">${figure}${creditLine(media)}` +

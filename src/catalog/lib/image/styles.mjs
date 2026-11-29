@@ -24,6 +24,7 @@ ${s} .va-img-key [data-va-note] { padding:.25rem .45rem; }
 ${s} .va-img-key strong { display:inline-flex; align-items:center; min-height:24px; }
 ${s} .va-img-key strong:focus-visible { ${focusRing} }
 ${s} .va-img-part-detail { position:absolute; z-index:1; pointer-events:none; box-sizing:border-box; max-width:min(17rem, 92%); border:1px solid var(--va-hue-ink); border-inline-start:3px solid var(--va-hue-mark); background:var(--va-paper); color:var(--va-ink); padding:.45rem .6rem; font-size:.875rem; }
+${s} .va-img-panel-label { margin:.7rem 0 .2rem; padding-block-start:.45rem; border-block-start:1px solid var(--va-grid); color:var(--va-hue-ink); font-size:.8rem; font-weight:650; }
 ${s} .va-img-unplotted { margin:.25rem 0; color:var(--va-muted); font-size:.85rem; }
 ${s} .va-img-canvas::after, ${s} .va-img-split::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--va-rule); pointer-events: none; }
 ${s} .va-img-canvas > img, ${s} .va-img-split img { display: block; width: 100%; height: auto; }

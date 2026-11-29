@@ -1,5 +1,26 @@
 # Diagram screenshot review
 
+## Third-round review
+
+48 Chromium captures, both example levels for each affected kind at 1200 and 390 CSS pixels, device scale factor 2. Reviewed the captures individually using cropped/scaled copies and inspected the telescope, cycle and map defect areas in the original captures as well. The three handed-off 3D kinds, exchange, flow, definition card, and equation breakdown were not re-shot or changed in this round.
+
+| Kind | Result and visual check |
+| --- | --- |
+| Schematic scene | Tank, valve, and pipe in the introductory drawing; telescope cutaway, convex objective, sensor, and separate guide scope in the advanced drawing. Checked that three incoming rays stay visible and converge on the sensor. Moved the objective label off the lower ray and replaced the duplicate numbered key with named notes. |
+| Cross-section | Bracket ticks line up with the actual layer boundaries, including the thin measured surface courses. Moved the cut-face heading above the extrusion and removed the numbered labels. Rock and soil textures are visible in the pavement specimen; the library also accepts water, air, and metal. |
+| Plan/map | Checked distance bars and north arrows in both figures. On the first advanced phone pass station names hid their markers or fell into the scale footer. Revised label anchors and reserved point-marker space; on the final proof both station diamonds and their short leaders remain visible. |
+| Cycle | The four- and six-phase examples now have clockwise arcs. On the first phone pass long captions covered nodes or cut through the ring. Placement now avoids both rectangles and the arc. All example transitions are written on or beside their arc. |
+| Ordered list | Numbered rail and actual current-step state, with keyboard Previous/Next. Kept both buttons together after first seeing them split across phone rows. Static output retains every step. |
+| Relation list | Mini node-link overview beside the full text at 1200px and above it at 390px. Both specimens retain named nodes; the advanced one distinguishes dashed associations and directed flows. |
+| Routing | Advanced fixture has a checked 0–1 score bar per expert; only selected routes get score-driven widths. The parcel example stays categorical and shows no invented scores. |
+| Block diagram | Removed generated stage headings. The attention fan-out still has one label on its shared trunk. Optional checked stage names, when supplied, go in the band and the text alternative. |
+| Pipeline | Removed the generated headings, keeping branch and return geometry. Optional checked rank names are supported. |
+| Concept graph | Removed generic group headings; checked the shadow hub and both policy-rate paths remain visible. |
+| Tree | Removed generated level headings; checked parent links at both widths. |
+| State machine | Removed generated rank headings; checked the current-state highlight and feedback routes remain visible. |
+
+The map scale is drawn only for an admitted distance claim; uncalibrated maps say “Not to scale.” Physical trajectories are authored layout data, checked against their bound endpoint boxes; the library does not perform optical ray tracing or infer material or distance. Dense user-authored diagrams can still put names or explanations in adjacent reading text where they cannot fit safely on a route.
+
 ## Lead review follow-up
 
 128 captures cover the 32 in-scope kinds, both example levels, at 1200 and 390 CSS pixels, device scale factor 2. I opened each figure individually, using scaled copies for the pass across all captures and full-size originals for problem areas. The 12 earlier 3D captures were not replaced. The screenshot command is `node tests/catalog/process/review-diagrams.mjs`.

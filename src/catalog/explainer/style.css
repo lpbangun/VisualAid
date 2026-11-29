@@ -1,8 +1,8 @@
 /* Refined Monograph: editorial serif, interface sans, structural mono. */
-.gx-lesson{--gx-serif:var(--va-serif);--gx-sans:var(--va-sans);--gx-mono:var(--va-mono);color:var(--va-ink);font:16px/1.55 var(--gx-sans);max-width:1200px;margin-inline:auto;padding-inline:clamp(14px,3vw,36px);box-sizing:border-box}
+.gx-lesson{--gx-serif:var(--va-serif);--gx-sans:var(--va-sans);--gx-mono:var(--va-sans);color:var(--va-ink);font:16px/1.55 var(--gx-sans);max-width:1200px;margin-inline:auto;padding-inline:clamp(14px,3vw,36px);box-sizing:border-box}
 .gx-lesson *, .gx-lesson *::before, .gx-lesson *::after{box-sizing:border-box}
 .gx-hero{padding-block:clamp(40px,7vw,88px) clamp(32px,5vw,56px);border-bottom:1px solid var(--va-grid)}
-.gx-kicker{font:500 11px/1.35 var(--gx-mono);text-transform:uppercase;letter-spacing:.12em;color:var(--va-hue-ink,var(--va-blue-ink));display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.gx-kicker{font:500 14px/1.35 var(--gx-sans);color:var(--va-hue-ink,var(--va-blue-ink));display:flex;align-items:center;gap:8px;margin:0 0 12px}
 .gx-kicker span{width:24px;border-top:2px solid currentColor}
 .gx-hero h1{font:400 clamp(42px,7vw,84px)/.99 var(--gx-serif);letter-spacing:-.045em;margin:16px 0 24px;max-width:13ch;text-wrap:balance}
 .gx-hero>p:last-child{max-width:57ch;margin:0;color:var(--va-ink-3);font-size:clamp(16px,2vw,20px)}
@@ -18,9 +18,9 @@
 .gx-copy sup a:hover,.gx-copy sup a:focus-visible{background:var(--va-blue-tint)}
 .gx-try{margin-top:28px;padding:14px 16px;border-left:3px solid var(--va-hue-mark);background:var(--va-paper-2);border-radius:0 6px 6px 0}
 .gx-try span{display:block;font:500 11px var(--gx-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--va-hue-ink);margin-bottom:5px}.gx-try p{margin:0;font:400 17px/1.5 var(--gx-serif)}
-.gx-figure-column{position:sticky;top:88px;min-width:0}.gx-figure,.gx-native .va-frame{margin:0;border:1px solid var(--va-grid);border-radius:12px;background:var(--va-paper-2);box-shadow:0 2px 0 var(--va-paper-3);overflow:hidden}
-.gx-figure>figcaption{display:flex;justify-content:space-between;gap:8px;padding:11px 16px;border-bottom:1px solid var(--va-grid);background:var(--va-paper);font:500 11px/1.3 var(--gx-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--va-ink-3)}
-.gx-figure>figcaption span:first-child{color:var(--va-hue-ink)}.gx-stage{padding:16px}.gx-native-fallback{padding:16px}.gx-native-fallback figcaption{margin:-16px -16px 12px}
+.gx-figure-column{position:sticky;top:88px;min-width:0}
+.gx-native-fallback{margin:0;padding:16px;border:1px solid var(--va-grid);border-radius:12px;background:var(--va-paper-2)}
+.gx-native-fallback figcaption{font:600 19px/1.3 var(--va-serif);margin-bottom:8px}
 .gx-native .va-flow .va-step{border-radius:7px;border-color:var(--va-grid);border-left:3px solid var(--va-green-mark);background:var(--va-paper);padding:11px 12px}.gx-native .va-flow .va-step-index{font:600 14px var(--gx-mono);align-self:start;padding:2px 5px;background:var(--va-green-tint);border-radius:4px}.gx-native .va-flow .va-connector{padding:7px 0 7px 20px;font-size:.88em}.gx-native .va-a2ui-view>.va-visual{overflow:visible}
 .gx-controls{display:grid;gap:10px;margin-bottom:12px}.gx-controls-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:8px 20px}
 .gx-slider,.gx-field{display:grid;gap:5px;color:var(--va-ink-2);font-size:13px;font-weight:650}.gx-slider>span{display:flex;gap:4px;align-items:center;justify-content:space-between}.gx-slider output{font:600 12px var(--gx-mono);white-space:nowrap;color:var(--va-hue-ink);background:var(--va-hue-tint);border-radius:4px;padding:2px 6px}
@@ -35,16 +35,16 @@
 .gx-lesson :focus-visible{outline:2px solid var(--va-blue-ink);outline-offset:2px}
 .gx-copy button.gx-key{display:inline;padding:0 2px;color:var(--va-hue-ink);background:none;border:0;border-radius:3px;text-decoration:underline dotted;text-underline-offset:3px;font:inherit;min-height:24px}
 .gx-copy button.gx-key.gx-linked{background:var(--va-hue-tint);text-decoration:underline solid}
-.gx-surface{padding:4px;background:var(--va-paper);border:1px solid var(--va-grid);border-radius:8px;min-width:0;overflow:hidden}
+.gx-surface{min-width:0}
 .gx-live{display:block;margin-top:8px;color:var(--va-ink-2);font:600 13px/1.45 var(--gx-mono);overflow-wrap:anywhere}
-.gx-alt{border-top:1px solid var(--va-grid);margin-top:12px;padding-top:4px;color:var(--va-ink-2);font-size:13px;overflow-wrap:anywhere}.gx-alt summary{cursor:pointer;min-height:32px;padding:5px 0;color:var(--va-ink-3);font-weight:600}.gx-alt p{margin:8px 0}
-.gx-alt .va-table{border-collapse:collapse;width:100%;font-size:12px;table-layout:fixed}.gx-alt .va-table :is(th,td){padding:5px;border-bottom:1px solid var(--va-grid);text-align:start;vertical-align:top;overflow-wrap:anywhere}.gx-alt .va-table thead{background:var(--va-paper-3)}
+.gx-alt{color:var(--va-ink-2);font:14px/1.5 var(--va-sans);overflow-wrap:anywhere}.gx-alt summary{cursor:pointer;width:fit-content}.gx-alt p{margin:8px 0}
+.gx-alt .va-table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed}.gx-alt .va-table :is(th,td){padding:5px;border-bottom:1px solid var(--va-grid);text-align:start;vertical-align:top;overflow-wrap:anywhere}.gx-alt .va-table thead{background:var(--va-paper-3)}
 .gx-tokens{list-style:none;display:flex;gap:5px;flex-wrap:wrap;padding:8px;margin:0;min-height:64px}.gx-tokens .gx-space{min-width:32px;padding-inline:4px}
 .gx-token{display:grid;justify-items:center;align-content:center;gap:3px;border:1px solid var(--va-hue-mark);border-radius:5px;min-width:44px;max-width:100%;padding:4px 7px;background:var(--va-hue-tint);color:var(--va-hue-ink);overflow-wrap:anywhere}
 .gx-token bdi{font:600 16px var(--gx-mono);max-width:100%}.gx-token small{font:500 10px var(--gx-mono)}.gx-token:is(.gx-space,.gx-symbol,.gx-unknown){background:var(--va-paper-2);color:var(--va-ink-3);border-color:var(--va-rule)}.gx-token.gx-space{border-style:dashed}.gx-token.gx-unknown{border-style:dotted}.gx-token.gx-linked{outline:2px solid var(--va-hue-ink);outline-offset:1px}
 .gx-plot{width:100%;height:auto;display:block;overflow:hidden}.gx-plot text{fill:var(--va-ink-2);font:600 16px var(--gx-sans)}.gx-plot text.tick,.gx-plot text.ring-label{font:500 16px var(--gx-mono)}.gx-plot text.note{font:600 15px var(--gx-sans);paint-order:stroke;stroke:var(--va-paper);stroke-width:4px;stroke-linejoin:round}
 .gx-plot :is(line,path,circle,rect){vector-effect:non-scaling-stroke}.gx-plot :is(.grid,.axis,.curve,.probe,.reference,.guide,.ring,.route){fill:none;stroke-linecap:round;stroke-linejoin:round}
-.gx-plot .grid{stroke:var(--va-grid);stroke-width:1}.gx-plot .axis{stroke:var(--va-rule);stroke-width:1.25}.gx-plot .curve{stroke:var(--va-hue-mark);stroke-width:2.5}
+.gx-plot .grid{stroke:var(--va-grid);stroke-width:1}.gx-plot .axis{stroke:var(--va-ink-2);stroke-width:1.5}.gx-plot .curve{stroke:var(--va-hue-mark);stroke-width:2.5}
 .gx-plot .probe{stroke:var(--va-red-mark);stroke-width:2;stroke-dasharray:var(--va-red-dash)}.gx-plot .guide{stroke:var(--va-rule);stroke-width:1.4;stroke-dasharray:3 4}
 .gx-plot .probe-head,.gx-plot .gradient-arrow{stroke:var(--va-red-ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}.gx-plot .point{fill:var(--va-paper);stroke:var(--va-red-mark);stroke-width:3}.gx-plot .point-second{fill:var(--va-paper);stroke:var(--va-red-mark);stroke-width:1.6}.gx-plot .no-hit{pointer-events:none}
 .gx-plot .grab-area{fill:var(--va-red-tint);stroke:var(--va-red-ink);stroke-width:1;cursor:grab;touch-action:none}.gx-plot .grab-area:active{cursor:grabbing}
@@ -86,5 +86,5 @@ va-guided-explainer>.va-a2ui-view>.va-frame>.va-visual{padding:0;overflow:visibl
 @media(forced-colors:active){.gx-plot :is(.em-hull,.calc-fill,.rate-fill,.energy-fill,.ring,.rise-run){fill:Canvas}.gx-plot .em-hull{stroke-width:1;stroke-dasharray:4 4}.gx-plot :is(.em-label,.em-group){fill:CanvasText;stroke:Canvas}.gx-plot :is(.em-marker,.rx-a,.rx-b,.rx-p,.rx-bin,.measure-dot){fill:CanvasText}.gx-plot :is(.gx-hit,.em-hit){stroke:none}.gx-plot .route-under{stroke:Canvas}}
 @media(max-height:850px){.gx-figure-column:has(.gx-alt[open]){position:static}}
 @media(max-width:800px){.gx-step{grid-template-columns:minmax(0,1fr);padding:36px 0 48px;gap:24px;min-height:0}.gx-copy{padding-top:0}.gx-copy h2{margin-bottom:16px}.gx-copy>p:not(.gx-kicker){line-height:1.65}.gx-try{margin-top:20px}.gx-figure-column{position:static}}
-@media(max-width:480px){.gx-progress{align-items:start;flex-direction:column;gap:5px}.gx-progress>div:first-child{display:flex;align-items:baseline;gap:8px}.gx-progress-title{margin:0}.gx-index a{min-width:29px;min-height:32px}.gx-progress-title{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.gx-progress>div:first-child{width:100%}.gx-step{scroll-margin-top:82px}.gx-stage{padding:12px}.gx-controls-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gx-controls-grid>.gx-slider:only-child{grid-column:1/-1}.gx-slider>span{align-items:start}.gx-figure>figcaption{padding-inline:12px}.gx-bar-row{gap:6px}}
+@media(max-width:480px){.gx-progress{align-items:start;flex-direction:column;gap:5px}.gx-progress>div:first-child{display:flex;align-items:baseline;gap:8px}.gx-progress-title{margin:0}.gx-index a{min-width:29px;min-height:32px}.gx-progress-title{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.gx-progress>div:first-child{width:100%}.gx-step{scroll-margin-top:82px}.gx-stage{padding:16px}.gx-controls-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gx-controls-grid>.gx-slider:only-child{grid-column:1/-1}.gx-slider>span{align-items:start}.gx-bar-row{gap:6px}}
 @media(forced-colors:active){.gx-plot :is(line,path,circle,rect){stroke:CanvasText}.gx-plot .grid{stroke:GrayText}.gx-plot :is(.mesh,.floor,.particle,.point,.point-second,.grab-area,.box-wall){fill:Canvas}.gx-plot .particle.contact{fill:CanvasText}.gx-plot text{fill:CanvasText}.gx-plot :is(.ring-label,.node-label){stroke:Canvas}.gx-bar-track i,.gx-switch input::before{forced-color-adjust:none;background:CanvasText}.gx-index a[aria-current],.gx-lesson button[aria-pressed=true]{outline:2px solid SelectedItem}}

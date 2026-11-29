@@ -3,6 +3,7 @@ import { hueById } from '../../tokens.mjs';
 import { paragraph, table } from '../../contracts.mjs';
 import { renderBlock } from '../../frame.mjs';
 import { tickStrip } from '../../lib/presentation.mjs';
+import { mount as mountInspector } from '../../lib/inspect.mjs';
 export { e };
 export const f = (v, n = 2) => Number(v.toFixed(n));
 export const button = (text, action, attrs = '') => `<button type="button" data-action="${action}" ${attrs}>${text}</button>`;
@@ -55,13 +56,45 @@ export function sync(root, key, value, formatted = value) {
   if (number?.dataset.unit && input) input.setAttribute('aria-valuetext', `${formatted} ${number.dataset.unit}`);
 }
 export const panel = (controls, chart, status, alt, footer = '') => ({
-  html: `<div class="gx-controls">${controls}</div>${surface(slot('chart', chart))}${live('status', status)}${footer}<details class="gx-alt"><summary>Figure data &amp; text alternative</summary>${slot('alt', renderAlt(alt))}</details>`,
+  html: `<div class="gx-controls">${controls}</div>${surface(slot('chart', chart))}${live('status', status)}${footer}<details class="gx-alt"><summary>Text alternative</summary>${slot('alt', renderAlt(alt))}</details>`,
   alt,
 });
 
 export function wire(root, ctx, draw, { actions = {}, input = {}, change = {}, drag, dragFocus = 'x', keys } = {}) {
   const abort = new AbortController(), options = { signal: abort.signal };
-  const redraw = () => { draw(); ctx.highlight(); };
+  const chart = root.querySelector('[data-output="chart"]');
+  let previous, disposeInspection;
+  const redraw = () => {
+    draw();
+    if (chart.firstElementChild !== previous) {
+      const restoreFocus = chart === chart.ownerDocument.activeElement;
+      disposeInspection?.();
+      previous = chart.firstElementChild;
+      chart.setAttribute('data-va-inspection', '');
+      chart.setAttribute('data-va-direct', '');
+      chart.setAttribute('aria-label', 'Inspect figure');
+      const nodes = [...chart.querySelectorAll('[data-link]:not(button):not(.gx-pin), .rx-bin')];
+      nodes.forEach((el, i) => {
+        const group = el.dataset.link;
+        const name = el.querySelector('bdi, text, span')?.textContent?.trim() || el.getAttribute('aria-label') || group?.replaceAll('-', ' ') || `Bin ${i+1}`;
+        const value = el.querySelector('small,strong')?.textContent?.trim();
+        const r = { key:String(i), group, name, hue:'blue', rows:value ? [['',value]] : [], order:i };
+        const svg = el.ownerSVGElement;
+        if (svg) {
+          const box = el.getBBox();
+          const m = svg.getScreenCTM()?.inverse().multiply(el.getScreenCTM());
+          if (!m) return;
+          const p = new DOMPoint(box.x+box.width/2,box.y+box.height/2).matrixTransform(m);
+          [r.x,r.y] = [p.x,p.y];
+          svg.dataset.vaPlot = 'xy';
+          el.dataset.vaDatum = JSON.stringify(r);
+        } else el.dataset.vaPartDatum = JSON.stringify(r);
+      });
+      disposeInspection = mountInspector(chart);
+      if (restoreFocus) chart.focus({ preventScroll:true });
+    }
+    ctx.highlight();
+  };
   root.addEventListener('click', ev => {
     const key = ev.target.closest('[data-action]')?.dataset.action;
     if (key) actions[key.split(':')[0]]?.(key.split(':').slice(1).join(':'));
@@ -91,5 +124,5 @@ export function wire(root, ctx, draw, { actions = {}, input = {}, change = {}, d
   }
   const off = ctx.subscribe(redraw);
   redraw();
-  return () => { off(); abort.abort(); };
+  return () => { disposeInspection?.(); off(); abort.abort(); };
 }

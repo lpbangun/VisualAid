@@ -68,21 +68,23 @@ function registration({ name, tagName }) {
           const child = session.renderEntries.get(id);
           if (!child) throw new TypeError('Child kind is not registered in an advertised catalog.');
           const { family } = child;
-          return `<div class="va-probe-inner" data-va-kind="${escape(id)}" data-va-hue="${family.hue}">${child.module.render(data,
-            { family, hue: hueById[family.hue], tokens, raster, renderKind })}</div>`;
+          return `<div class="va-probe-inner" data-va-kind="${escape(id)}" data-va-hue="blue">${child.module.render(data,
+            { family, hue: hueById.blue, tokens, raster, renderKind })}</div>`;
         };
-        const visual = renderer.render(spec.data, { family, hue: hueById[family.hue], tokens, raster, renderKind });
+        const visual = renderer.render(spec.data, { family, hue: hueById.blue, tokens, raster, renderKind });
         if (typeof visual !== 'string' || !visual.trim()) throw new Error('Invalid kind renderer output.');
         // Only registry-generated markup reaches this sink; no message field is HTML.
         container.innerHTML = renderFrame({ family, kind, caption: spec.caption, visual, alt });
         const root = container.querySelector('.va-visual');
-        root.tabIndex = 0;
-        root.setAttribute('role', 'region');
-        root.setAttribute('aria-label', spec.caption);
         if (session.interactive) {
           const runtime = createMountRuntime({ entries: session.renderEntries, capabilities: [...requires, ...(spec.capabilities ?? [])],
             computeLive: session.computeLive, reducedMotion: session.reducedMotion, raster });
           this.cleanup = runtime.mountKind(kind, root, spec.data);
+        }
+        if (!root.querySelector('[data-va-inspection][tabindex="0"]')) {
+          root.tabIndex = 0;
+          root.setAttribute('role', 'region');
+          root.setAttribute('aria-label', spec.caption);
         }
         this.identity = identity;
       } catch (error) {

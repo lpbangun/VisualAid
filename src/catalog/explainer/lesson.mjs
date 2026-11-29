@@ -16,11 +16,15 @@ function prose(spec, step, row, rowIndex) {
   return trailing && citations ? `<p>${html}${e(tail.slice(0, -trailing.length))}<span class="gx-cited">${e(trailing)}${citations}</span></p>` :
     `<p>${html}${e(tail)}${citations}</p>`;
 }
-function stageFigure(spec, step, i) {
+function stageFigure(spec, step) {
   const stage = stages[step.stage];
-  return `<figure class="gx-figure${spec.visual ? '' : ' gx-words'}${spec.interactive ? '' : ' gx-inert'}" data-va-hue="${stage.hue}" data-stage="${step.stage}" aria-labelledby="${spec.id}-${step.id}-title">
-    <figcaption><span><span aria-hidden="true">${stage.glyph}</span> ${stage.family}</span><span>Figure ${number(i + 1)}</span></figcaption>
-    <div class="gx-stage">${stage.render(spec.models, spec.defaults).html.replace('<details class="gx-alt">', `<details class="gx-alt"${spec.visual ? '' : ' open'}>`)}</div>
+  const html = stage.render(spec.models, spec.defaults).html;
+  const altAt = html.indexOf('<details class="gx-alt">');
+  return `<figure class="va-frame gx-figure${spec.visual ? '' : ' gx-words'}${spec.interactive ? '' : ' gx-inert'}" data-va-hue="${stage.hue}" data-stage="${step.stage}" aria-labelledby="${spec.id}-${step.id}-title">
+    <figcaption><strong class="va-caption">${e(step.title)}</strong></figcaption>
+    <div class="va-family"><span aria-hidden="true">${stage.glyph}</span> ${stage.family}</div>
+    <div class="va-visual gx-stage" data-va-hue="blue">${html.slice(0,altAt)}</div>
+    ${html.slice(altAt).replace('<details class="gx-alt">', `<details class="gx-alt"${spec.visual ? '' : ' open'}>`)}
   </figure>`;
 }
 export function renderLesson(spec, { staticView = false, child } = {}) {
@@ -32,7 +36,7 @@ export function renderLesson(spec, { staticView = false, child } = {}) {
     <nav class="gx-progress" aria-label="Lesson steps"><div><span class="gx-position">Step <b>01</b> / ${number(count)}</span><span class="gx-progress-title">${e(spec.steps[0].title)}</span></div><div class="gx-index">${nav}<span class="gx-nav-tip" aria-hidden="true" hidden></span></div></nav>
     ${spec.steps.map((step, i) => {
       const stage = stages[step.stage];
-      const figures = step.stage ? stageFigure(spec, step, i) : `<div class="gx-native" data-figure-link="figure" data-catalog-slot="${e(step.id)}">
+      const figures = step.stage ? stageFigure(spec, step) : `<div class="gx-native" data-figure-link="figure" data-catalog-slot="${e(step.id)}">
         ${child ? child(step.id) : `<figure class="gx-figure gx-native-fallback"><figcaption>${e(step.caption)}</figcaption>${step.alt.map(renderBlock).join('')}</figure>`}</div>`;
       return `<section class="gx-step" id="${e(prefix + step.id)}" data-step="${e(step.id)}" aria-labelledby="${spec.id}-${step.id}-title" data-va-hue="${stage?.hue ?? 'green'}">
         <div class="gx-copy"><p class="gx-kicker"><span></span> Step ${number(i + 1)}</p><h2 id="${spec.id}-${step.id}-title" tabindex="-1">${e(step.title)}</h2>
@@ -95,7 +99,7 @@ export function mountLesson(root, spec, { mountChild, childError = console.error
     const highlight = spec.interactive ? connect(section, signal) : () => {};
     if (s.stage) {
       if (!spec.visual) section.querySelector('details').open = true;
-      if (spec.interactive) cleanup.push(stages[s.stage].mount(section.querySelector('.gx-stage'), spec.models, {
+      if (spec.interactive) cleanup.push(stages[s.stage].mount(section.querySelector('.gx-figure'), spec.models, {
         get state() { return state; }, set, highlight, reducedMotion: !spec.motion,
         subscribe(fn) {
           const keys = stages[s.stage].params;

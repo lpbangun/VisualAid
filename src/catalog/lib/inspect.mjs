@@ -31,7 +31,7 @@ export function mount(root) {
     return el;
   };
   const amount = ([, value, unit], space = ' ') => `${value}${!unit || unit === '1' ? '' : unit === '%' ? '%' : `${space}${unit}`}`;
-  const reading = (r, includeName = true) => [includeName ? r.name : null, ...r.rows.map(row => `${row[0]}: ${amount(row)}`)].filter(Boolean).join(' · ');
+  const reading = r => [r.name, ...r.rows.map(row => row[0] ? `${row[0]}: ${amount(row)}` : amount(row))].filter(Boolean).join(' · ');
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const overlaps = (a, b, pad = 0) => a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
   const point = (m, x, y) => ({ x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f });
@@ -60,7 +60,10 @@ export function mount(root) {
     if (!plots.some(p => p.records.length)) continue;
     const isVisible = el => !el.hasAttribute('hidden') && el.getClientRects().length && getComputedStyle(el).visibility === 'visible';
     const visible = () => plots.find(p => isVisible(p.surface) && p.order.some(r => isVisible(r.el)));
-    const lane = host.querySelector('[data-va-tip-lane]');
+    const suppliedLane = host.querySelector(':scope > [data-va-tip-lane]');
+    const fallbackLane = !suppliedLane && (dedicated || parts) ? make('div', 'va-inspect-spare') : null;
+    if (fallbackLane) { fallbackLane.dataset.vaTipLane = ''; fallbackLane.setAttribute('aria-hidden', 'true'); host.append(fallbackLane); }
+    const lane = suppliedLane ?? fallbackLane;
     const listen = (node, type, fn) => {
       node.addEventListener(type, fn);
       cleanup.push(() => node.removeEventListener(type, fn));
@@ -141,9 +144,10 @@ export function mount(root) {
       return best;
     }
     function place(r, p, anchor, avoid) {
+      tip.style.maxInlineSize = '';
       const origin = host.getBoundingClientRect();
-      const bounds = lane?.getBoundingClientRect() ?? origin;
-      const mark = r.el.getBoundingClientRect();
+      const mark = markBounds(p, r);
+      const reserve = lane?.getBoundingClientRect();
       const expanded = cursor ? { left: cursor.x - 9, right: cursor.x + 9, top: cursor.y - 9, bottom: cursor.y + 9 } : null;
       const near = p.records.filter(q=>q!==r && isVisible(q.el)).map(q=>[q, q.el.getBoundingClientRect()]);
       for(const el of host.querySelectorAll('[data-va-inspect-obstacle]')) near.push([el,el.getBoundingClientRect()]);
@@ -152,11 +156,11 @@ export function mount(root) {
       const hard = 2_000_000;
       const padded = (b,n)=>({left:b.left-n,right:b.right+n,top:b.top-n,bottom:b.bottom+n});
       const controls = [...host.querySelectorAll('button,summary,input,output')].map(el=>el.getBoundingClientRect()).filter(b=>b.width&&b.height);
-      const hardBoxes = [padded(mark,6),status.getBoundingClientRect(), ...avoid, ...controls, ...(expanded ? [expanded] : [])];
+      const hardBoxes = [padded(mark,6),readout.getBoundingClientRect(), ...avoid, ...controls, ...(expanded ? [expanded] : [])];
       const marks = [...near.map(([q,b])=>[b, 16 + 3*Number(neighbours.has(q))]),
         ...[...(p.svg ?? host).querySelectorAll('.q-value, .q-heat-number')].map(el=>[el.getBoundingClientRect(), 2])];
       const occupied = [...hardBoxes.map(b=>[b,hard]), ...marks];
-      function find(limit) {
+      function find(bounds, limit) {
         const { width: w, height: h } = tip.getBoundingClientRect();
         const left = Math.ceil(bounds.left + 2), right = Math.floor(bounds.right - w - 2), top = Math.ceil(bounds.top + 2), bottom = Math.floor(bounds.bottom - h - 2);
         if (left > right || top > bottom) return null;
@@ -166,6 +170,7 @@ export function mount(root) {
         const options = [[cx, above], [cx, below], [west, cy], [east, cy], [west, anchor.y - h - gap], [east, anchor.y - h - gap],
           [left, above], [right, above], [left, below], [right, below], [west, top], [east, top], [west, bottom], [east, bottom],
           [left, top], [right, top], [left, bottom], [right, bottom]];
+        options.sort(([x,y],[a,b]) => Math.hypot(x+w/2-anchor.x,y+h/2-anchor.y) - Math.hypot(a+w/2-anchor.x,b+h/2-anchor.y));
         const preferred = options.find(([x,y])=>x>=left && x<=right && y>=top && y<=bottom &&
           !occupied.some(([b])=>overlaps({left:x,right:x+w,top:y,bottom:y+h},b)));
         return preferred ? [...preferred,0] : sweep(occupied,[left,right,top,bottom],w,h,anchor,limit);
@@ -173,15 +178,36 @@ export function mount(root) {
       let slot, bestWidth;
       for (const width of ['', '220px', '185px', '155px']) {
         tip.style.inlineSize = width;
-        const next = find(slot ? slot[2]-1 : hard-1);
+        // Photograph lanes intentionally keep every pixel unobscured. Other
+        // figures seek local space first, narrowing before moving to a lane.
+        const bounds = suppliedLane ? reserve : fallbackLane ? { ...origin.toJSON(), bottom: reserve.top } : origin;
+        const next = find(bounds, slot ? slot[2]-1 : hard-1);
         if (next) { slot=next; bestWidth=width; }
         if (slot?.[2]===0) break;
+      }
+      if (!slot && reserve) {
+        bestWidth = `${Math.min(460, reserve.width - 4)}px`;
+        tip.style.inlineSize = bestWidth;
+        tip.style.maxInlineSize = bestWidth;
+        const { width, height } = tip.getBoundingClientRect();
+        const left = clamp(anchor.x - width / 2, reserve.left + 2, reserve.right - width - 2);
+        const box = { left, right: left + width, top: reserve.top + 1, bottom: reserve.top + 1 + height };
+        if (box.bottom <= reserve.bottom && !overlaps(box, mark, 2) && !(expanded && overlaps(box, expanded))) slot = [left, box.top];
       }
       if (!slot) { tip.hidden = true; host.setAttribute('data-va-status-only',''); return; }
       host.removeAttribute('data-va-status-only');
       tip.style.inlineSize = bestWidth;
       tip.style.left = `${slot[0] - origin.left - host.clientLeft}px`;
       tip.style.top = `${slot[1] - origin.top - host.clientTop}px`;
+    }
+    function markBounds(p, r) {
+      const box = r.el.dataset.vaOutline?.split(' ').map(Number);
+      const m = box && p.svg?.getScreenCTM();
+      if (!m) return r.el.getBoundingClientRect();
+      const [x,y,w,h] = box;
+      const corners = [point(m,x,y),point(m,x+w,y),point(m,x+w,y+h),point(m,x,y+h)];
+      return { left: Math.min(...corners.map(q=>q.x)), top: Math.min(...corners.map(q=>q.y)),
+        right: Math.max(...corners.map(q=>q.x)), bottom: Math.max(...corners.map(q=>q.y)) };
     }
     function show(p, r) {
       if (!isVisible(r.el)) return;
@@ -227,6 +253,9 @@ export function mount(root) {
         const { x, y } = r.traceAt;
         overlay.append(shape('circle', { cx: x, cy: y, r: 5, class: 'va-inspect-halo' }));
         overlay.append(shape('circle', { cx: x, cy: y, r: 5, class: 'va-inspect-ring' }));
+      } else if (overlay && r.el.dataset.vaOutline) {
+        const [x,y,width,height] = r.el.dataset.vaOutline.split(' ').map(Number);
+        for (const cls of ['va-inspect-halo', 'va-inspect-ring']) overlay.append(shape('rect', { x,y,width,height,rx:4,class:cls }));
       } else if (overlay) {
         const shapes = r.el.localName === 'g' ? [...r.el.querySelectorAll('path, line, polyline, polygon, circle, ellipse, rect')] : [r.el];
         for (const cls of ['va-inspect-halo', 'va-inspect-ring']) for (const el of shapes) {
@@ -245,12 +274,13 @@ export function mount(root) {
       const compare = peers.length && peers.length < 4 ? peers : [];
       const row = (key, value) => {
         const node = make('div', 'va-inspect-row');
-        const title = make('bdi', '', key);
-        const data = make('bdi', /^[+−-]?\d|^\[/.test(value) ? 'va-inspect-number' : '', value);
-        node.append(title, data);
+        const title = key && make('bdi', '', key);
+        const data = make('bdi', /^[+−-]?\d|^[[(]/.test(value) ? 'va-inspect-number' : '', value);
+        if (title) node.append(title);
+        node.append(data);
         return node;
       };
-      const rows = r.traceAt?.rows ?? r.rows;
+      const rows = (r.traceAt?.rows ?? r.rows).filter(v => String(v[1]) !== r.name || v[2]);
       tip.replaceChildren(head, ...rows.map(v => row(v[0], amount(v, '\u00a0'))), ...compare.map(q => row(q.name, amount(q.rows[1], '\u00a0'))));
       const exact = [reading({ ...r, rows }), ...compare.map(q => `${q.name}: ${amount(q.rows[1])}`)].join(' · ');
       if (status.textContent !== exact) status.textContent = exact;
@@ -345,13 +375,17 @@ export function mount(root) {
     }
     let down;
     listen(host, 'pointerdown', e => { down = e.target.matches('canvas') ? [e.clientX, e.clientY] : null; });
-    listen(host, 'pointermove', e => {
+    function move(e) {
       if (pinned || e.pointerType === 'touch' || (e.target.matches('canvas') && e.buttons)) return;
       const [p, next] = target(e);
       if (!next) { if (active && cursor) clear(); cursor = undefined; return; }
       cursor = { x: e.clientX, y: e.clientY };
       if (next !== active || next.traceAt || tip.hidden || overlaps(tip.getBoundingClientRect(), {left:cursor.x-9,right:cursor.x+9,top:cursor.y-9,bottom:cursor.y+9})) show(p, next);
-    });
+    }
+    listen(host, 'pointermove', move);
+    // Explicit surface dispatches do not bubble; trusted hosts can still
+    // exercise the same geometry without going through an ancestor.
+    for (const { surface } of plots) if (surface !== host) listen(surface, 'pointermove', e => { if (!e.bubbles) move(e); });
     listen(host, 'pointerleave', () => { if (!pinned && cursor) clear(); cursor = undefined; });
     listen(host, 'click', e => {
       if (e.button !== 0 || (down && Math.hypot(down[0]-e.clientX,down[1]-e.clientY)>5)) return;
@@ -421,7 +455,7 @@ export function mount(root) {
     });
     observer.observe(host);
     cleanup.push(() => {
-      observer.disconnect(); clear(); tip.remove(); readout.remove();
+      observer.disconnect(); clear(); tip.remove(); readout.remove(); fallbackLane?.remove();
       for (const [k, v] of prior) if (v === null) host.removeAttribute(k); else host.setAttribute(k, v);
     });
   }

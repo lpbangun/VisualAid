@@ -5,11 +5,9 @@ export const formatValue = (value, unit = '1') => `${Object.is(value, -0) ? 0 : 
 export const axisName = ({ label, unit }) => unit && unit !== '1' ? `${label} (${unit})` : label;
 
 export function seriesHues(familyHue, count, { scatter = false } = {}) {
-  const start = tokens.hues.findIndex(h => h.id === familyHue);
-  if (start < 0 || !Number.isInteger(count) || count < 1 || count > 4) throw new RangeError('Use a family hue and one to four series.');
+  if (!Object.hasOwn(hueById, familyHue) || !Number.isInteger(count) || count < 1 || count > 4) throw new RangeError('Use a family hue and one to four series.');
   const checked = scatter && count > 1 ? tokens.allPairsSets[Math.max(count, 3)] : null;
-  const offset = checked?.includes(familyHue) ? checked.indexOf(familyHue) : 0;
-  return Array.from({ length: count }, (_, i) => checked ? hueById[checked[(offset + i) % checked.length]] : tokens.hues[(start + i) % tokens.hues.length]);
+  return Array.from({ length: count }, (_, i) => checked ? hueById[checked[i]] : tokens.hues[i]);
 }
 export const lineStyle = hue => hue.dash === 'solid' ? 'none' : hue.dash;
 

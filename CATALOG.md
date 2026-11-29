@@ -22,7 +22,7 @@ The division of labour does not change from v2.
 
 ## Families
 
-Eight families, one per question a learner can have. Each family owns one hue, one line style and one glyph, so a visual's family is recognisable at a glance and never by colour alone.
+Eight families, one per question a learner can have. A quiet family marker above each canvas pairs a catalog glyph and hue with the family name. Data marks use a separate colour rule.
 
 <!-- generated:families -->
 | Family | Hue | The learner's question | Kinds |
@@ -266,8 +266,9 @@ Each hue has three steps with fixed jobs:
 
 How colour is assigned:
 
-- **Family identity.** The frame tag, the glyph and the first series of a visual use its family hue. A chart is blue, a process is green, an annotated photo is amber.
-- **More than one series.** Start at the family hue and walk forward in the cycle. Because neighbours in the cycle are checked, any starting point is safe. Four series is the limit; beyond that, split into small multiples.
+- **Family identity.** The family marker, not the data, uses the family hue and glyph.
+- **One series.** Use the blue accent family (mark, dark ink and tint), regardless of family.
+- **Multiple categories or series.** Start at blue and follow the fixed catalog order (or the checked set below for freely positioned marks). Assign each hue and redundant glyph or dash to its entity before ordering the drawing so colour does not change with rank. Use direct labels when they fit; otherwise put the key above the plot. Use two labelled, redundantly marked hues for signed or threshold-split data. Four series is the limit; beyond that, split into small multiples.
 - **Marks that can land anywhere** (scatter, point clouds, maps). Use the checked three-hue set (blue, magenta, orange) or four-hue set (blue, green, magenta, teal), each with a different marker shape.
 - **Magnitude.** One hue, light to dark. Never a rainbow.
 - **Right and wrong.** Never signalled by hue. Use an icon and a word. Red is a family colour here, not an error colour.
@@ -345,7 +346,7 @@ Use `render(result)` on a successful result from this registry. Load the catalog
 
 Composite kinds use `lib/probe/inner.mjs` to bind a one-level child with `bindView(recipe, ctx, path)`, render with `renderView(child, options)`, and call `runtime.mountKind(child.kind, childRoot, child.spec)` after inserting the child markup. Dispose of the child before replacing it or clearing the parent. `bindView` validates the named schema, rebases bindings to the parent, and records capabilities. For an expression child, preserve `child.replay` in each slider grid panel. The mount dispatcher reuses those exact recipes to recompile against the source values already bound for each setting. `runtime.recompile(replay)` is also available to a trusted mount; it cannot discover new source values, run arbitrary code or compile a new proposal.
 
-Language and Image can opt into direct inspection with `data-va-direct` on the inspection wrapper. Use `inspectPart({ key, name, hue, rows, group? })` for DOM/MathML marks, and add `key` to SVG datum records. `data-va-link="key"` routes another hit surface (a leader, region, or text key entry) to the same record, or to the first visible match of a group. Draw the DOM focus ring with `[data-va-focused]` and link feedback with `[data-va-linked]`. For picture features and prose, reserve a `data-va-tip-lane` outside the marks; its size must not depend on the selected record. Keyboard inspection remains one stop per wrapper; native controls such as disclosures and sliders remain separate stops.
+Language and Image can opt into direct inspection with `data-va-direct` on the inspection wrapper. Use `inspectPart({ key, name, hue, rows, group? })` for DOM/MathML marks, and add `key` to SVG datum records. `data-va-link="key"` routes another hit surface (a leader, region, or text key entry) to the same record, or to the first visible match of a group. The frame supplies the DOM focus ring on `[data-va-focused]`; use `[data-va-linked]` for secondary visual feedback. For picture features and prose, reserve a `data-va-tip-lane` outside the marks; its size must not depend on the selected record. Keyboard inspection remains one stop per wrapper; native controls such as disclosures and sliders remain separate stops.
 
 For `compute.live`, the host supplies `computeLive(input, context)` as a trusted mount callback. A kind calls `runtime.computeLive(input, context)` only from a learner event; it gets bounded JSON synchronously or a promise of bounded JSON. Render its strings via text nodes, validate the returned data shape, handle failure/stale responses and clean up on unmount. Without the callback the learner gets the complete static render. The learner's input is not source evidence or author data.
 
@@ -377,7 +378,7 @@ Exploded view remains a capability-free axial diagram. With `render.interact` it
 
 Space and Scene use an opt-in part inspector. Render a stable numbered key when a label cannot fit beside its mark, and attach the same key ID to the SVG mark, badge and key row. Scene symbols can group several SVG shapes into one part, but routes remain separate records. On canvas/WebGL, project anchors from the same camera as the pixels and update them after orbit, isolation and state changes. The controls use Shift + arrows for orbit so the plain arrow keys can inspect parts. Geometrically coincident checkpoints can share one marker and report every matching parameter value. Function and parametric tracers project onto a segment of the rendered curve; numeric readings interpolate within that segment only. Shift + Left/Right steps along the selected curve. No interpolation joins disconnected runs.
 
-If there is no empty overlay position, the part inspector uses a fixed reading lane below the key rather than covering the active mark. Visual rings on the WebGL scenes indicate the projected anchor or conduit, not a pixel-exact outline of a solid. Surface readouts are at sampled coordinates, not a fresh expression evaluation at every pixel.
+The inspector tries a legal overlay position next to the focused part before using a reserved lane. WebGL scene solids supply the screen-space bounding box of their visible projected geometry when available; conduits use the projected path, and point samples use a point ring. A bounding box is not a pixel-exact silhouette. Surface readouts are at sampled coordinates, not a fresh expression evaluation at every pixel.
 
 ## Guided explainers
 

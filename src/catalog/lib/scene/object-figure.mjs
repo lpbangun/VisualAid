@@ -58,9 +58,6 @@ ${s} .va3-live-key > li {min-height:25px;display:inline-flex;align-items:center;
 ${s} .va3-live-key [data-va-key-focused] {text-decoration:underline;text-underline-offset:3px;}
 ${s} .va3-live-key [data-running="inactive"] {color:var(--va-ink-3);}
 ${s} .va3-live-key [data-running="inactive"]::after {content:'Inactive';border:1px dashed var(--va-rule);border-radius:6px;padding:0 4px;}
-${s} .va3 .va-inspect-status {height:92px;}
-${s} .va3 .va-inspect-stage {bottom:55px;}
-${s} .va3 .va-inspect-docked {box-sizing:border-box;max-width:100%;max-height:92px;overflow:hidden;}
 ${s} .va3 .va3-badge {font:650 15px 'Inter Tight',sans-serif;fill:var(--va-ink);paint-order:stroke;stroke:var(--va-paper-2);stroke-width:4;stroke-linejoin:round;}
 ${s} .va3 [hidden], ${s} [hidden] { display:none !important; }
 ${s} .va3 .sp-stage { position:relative; isolation:isolate; aspect-ratio:1.62; background:var(--va-paper-3); border:1px solid var(--va-grid); border-radius:.65rem; overflow:hidden; }

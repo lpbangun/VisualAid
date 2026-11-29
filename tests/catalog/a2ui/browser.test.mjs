@@ -56,7 +56,13 @@ test('offline notebook mounts every registry kind in the official client and sup
   const visual = drawing.locator('[data-va-kind="bar"]');
   await visual.waitFor();
   await page.keyboard.press('Tab');
-  assert.equal(await visual.evaluate(el => document.activeElement === el && el.matches(':focus-visible')), true);
+  const inspector = visual.locator('[data-va-inspection]');
+  assert.equal(await inspector.evaluate(el => document.activeElement === el && el.matches(':focus-visible')), true);
+  assert.equal(await visual.getAttribute('tabindex'), null);
+  await page.keyboard.press('Home');
+  assert.equal(await inspector.locator('[data-va-focused]').count(), 1);
+  await page.keyboard.press('Escape');
+  assert.equal(await inspector.locator('[data-va-focused]').count(), 0);
   await drawing.getByText('Text alternative', { exact: true }).focus();
   await page.keyboard.press('Enter');
   assert.match(await drawing.locator('.va-alt[open]').textContent(), /25 min/);

@@ -144,9 +144,6 @@ ${s} .pa-key li svg {flex:none;}
 ${s} .pa-value {font-weight:600;color:var(--va-ink);}
 ${s} .pa-index {display:grid;place-items:center;flex:none;width:22px;height:22px;border:1px solid var(--va-rule);border-radius:6px;font-variant-numeric:tabular-nums;}
 ${s} .pa-host [data-va-key-focused] {text-decoration:underline;text-underline-offset:3px;}
-${s} .pa-host .va-inspect-status {height:92px;margin-block-end:0;}
-${s} .pa-host .va-inspect-stage {top:auto;bottom:50px;}
-${s} .pa-host .va-inspect-docked {box-sizing:border-box;max-width:100%;max-height:92px;overflow:hidden;}
 ${s} .pa-formulas {display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;margin:0 auto 8px;max-width:840px;font-size:17px;}
 ${s} .pa-formulas > span {display:inline-flex;gap:8px;align-items:center;}
 ${s} .pa-formulas math {font-family:'Source Serif 4',serif;font-size:22px;}

@@ -18,7 +18,7 @@ export function renderFrame({ family, kind, caption, visual, alt, plain = false 
   return `<figure class="va-frame" data-va-hue="${family.hue}">
   <figcaption><strong class="va-caption"><bdi>${escape(caption)}</bdi></strong></figcaption>
   <div class="va-family">${marker(hueById[family.hue], { size: 12 })} ${escape(family.name)}</div>
-  ${plain ? '' : `<div class="va-visual" data-va-kind="${escape(kind)}">${visual}</div>`}
+  ${plain ? '' : `<div class="va-visual" data-va-hue="blue" data-va-kind="${escape(kind)}">${visual}</div>`}
   <details class="va-alt"${plain ? ' open' : ''}><summary>Text alternative</summary>${alternative}</details>
 </figure>`;
 }

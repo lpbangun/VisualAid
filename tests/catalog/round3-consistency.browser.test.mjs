@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
+import test from 'node:test';
+import { catalog } from '../../src/catalog/index.mjs';
+
+const playwright = process.env.PLAYWRIGHT_MODULE;
+const atlas = new URL('../../examples/catalog-atlas/index.html', import.meta.url);
+const overlapExceptions = {};
+
+test('the built atlas shares inspection and legible labels across families', { skip: !playwright, timeout: 180_000 }, async () => {
+  const { chromium } = await import(pathToFileURL(playwright).href);
+  const browser = await chromium.launch();
+  const issues = [];
+  let signature;
+  try {
+    for (const width of [1200, 390]) {
+      const page = await browser.newPage({ viewport: { width, height: 2000 }, deviceScaleFactor: 2, offline: true });
+      page.on('pageerror', error => issues.push(`${width}: ${error.message}`));
+      await page.goto(atlas.href);
+      await page.waitForSelector('#atlas[data-ready]');
+      await page.addStyleTag({ content: '.family-nav { position: static !important; }' });
+      await page.evaluate(() => document.fonts.ready);
+      for (const { id } of catalog.kinds) {
+        const result = await page.evaluate(({ id, width, overlapExceptions }) => {
+          const issues = [], styles = new Set();
+          const visible = el => el.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true });
+          const rect = el => el.getBoundingClientRect();
+          const intersects = (r, s, n = 0) => Math.min(r.right,s.right)-Math.max(r.left,s.left)>n && Math.min(r.bottom,s.bottom)-Math.max(r.top,s.top)>n;
+          const figures = [...document.querySelectorAll(`#kind-${id} .specimen > figure`)];
+          for (const level of ['introductory', 'advanced']) {
+            if (!figures.some(f => f.parentElement.dataset.level === level)) issues.push(`${id}/${level}/${width}: missing figure`);
+          }
+          for (const f of figures) {
+            const specimen = `${id}/${f.parentElement.dataset.level}/${width}`;
+            f.scrollIntoView({ block: 'start' });
+            const small = new Set();
+            const text = document.createTreeWalker(f, NodeFilter.SHOW_TEXT);
+            for (let node; (node = text.nextNode());) {
+              const el = node.parentElement;
+              if (!node.textContent.trim() || !visible(el) || el.closest('title,desc,style,script,option,.va-probe-sr')) continue;
+              const range = document.createRange();
+              range.selectNode(node);
+              const r = range.getBoundingClientRect();
+              if (r.width <= 1 || r.height <= 1) continue;
+              const m = el.getScreenCTM?.() ?? el.closest('svg')?.getScreenCTM();
+              const px = parseFloat(getComputedStyle(el).fontSize) * (m ? Math.hypot(m.c, m.d) : 1);
+              if (px < 12.49) small.add(`${node.textContent.trim().slice(0, 50)} (${px.toFixed(2)}px)`);
+            }
+            if (small.size) issues.push(`${specimen}: small text ${[...small].join(', ')}`);
+            for (const svg of f.querySelectorAll('svg')) {
+              if (!visible(svg)) continue;
+              const texts = [...svg.querySelectorAll('text')].filter(el => el.ownerSVGElement === svg && visible(el)).map(el => [el.textContent.trim(), rect(el)]);
+              texts.forEach(([a, r], i) => texts.slice(i+1).forEach(([b, s]) => {
+                const pair = `${a} × ${b}`;
+                if (intersects(r, s, 1) && !overlapExceptions[specimen]?.includes(pair)) issues.push(`${specimen}: overlap ${pair}`);
+              }));
+            }
+            const parts = [...f.querySelectorAll('[data-va-datum], [data-va-part-datum]')].filter(el => {
+              const r = rect(el);
+              return (r.width || r.height) && visible(el) && el.closest('[data-va-inspection]')?.querySelector(':scope > .va-inspect-tip');
+            });
+            const count = Math.min(parts.length, 12);
+            for (let i = 0; i < count; i++) {
+              const el = parts[Math.floor(i * parts.length / count)];
+              const host = el.closest('[data-va-inspection]');
+              host.dispatchEvent(new PointerEvent('pointerleave'));
+              const data = JSON.parse(el.dataset.vaDatum ?? el.dataset.vaPartDatum);
+              const center = () => {
+                if (el.ownerSVGElement && (data.route || data.geometry === 'stroke' || el.hasAttribute('data-va-trace'))) {
+                  // A bent stroke's box centre is often empty. Use the middle
+                  // along its length, or the authored representative point for a group.
+                  const m = el.getScreenCTM();
+                  if (el.getTotalLength) {
+                    const p = el.getPointAtLength(el.getTotalLength()/2).matrixTransform(m);
+                    return [p.x, p.y];
+                  }
+                  const p = new DOMPoint(data.x,data.y).matrixTransform(el.ownerSVGElement.getScreenCTM());
+                  return [p.x, p.y];
+                }
+                const r = rect(el);
+                return [r.x+r.width/2,r.y+r.height/2];
+              }; 
+              let [x,y] = center();
+              if (y < 4 || y > innerHeight-4 || x < 4 || x > innerWidth-4) { el.scrollIntoView({block:'center',inline:'center'}); [x,y] = center(); }
+              const { name } = data;
+              const original = JSON.stringify(rect(f));
+              // Browser hit-test the actual painted centre, including non-scaling
+              // strokes, clipped elements, and the projected canvas surface.
+              document.elementFromPoint(x,y)?.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:x,clientY:y,pointerType:'mouse'}));
+              const active = host.querySelector('[data-va-focused]');
+              const tip = host.querySelector(':scope > .va-inspect-tip');
+              const css = getComputedStyle(tip);
+              styles.add(JSON.stringify([css.fontFamily,css.fontSize,css.fontWeight,css.lineHeight,css.border,css.borderRadius,css.backgroundColor,css.boxShadow]));
+              if (!active || tip.hidden || intersects(rect(active),rect(tip))) issues.push(`${specimen}: ${name}: ${!active ? 'no hit' : tip.hidden ? 'no tooltip' : 'tooltip covers focus'}`);
+              if (JSON.stringify(rect(f)) !== original) issues.push(`${specimen}: inspection changed figure bounds`);
+            }
+          }
+          return { issues, styles: [...styles] };
+        }, { id, width, overlapExceptions });
+        issues.push(...result.issues);
+        for (const style of result.styles) {
+          signature ??= style;
+          if (signature !== style) issues.push(`${id}/${width}: tooltip style differs: ${style}`);
+        }
+      }
+      await page.close();
+    }
+  } finally { await browser.close(); }
+  assert.equal(issues.length, 0, `${issues.length} consistency findings:\n${issues.join('\n')}`);
+});

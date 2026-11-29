@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { compile, createCatalogHost, discover, registeredKinds, render, scriptJSON } from '@visualaid/core/catalog';
 import { assertSchema } from '../../src/catalog/schema.mjs';
+import { tokens } from '../../src/catalog/tokens.mjs';
 import { axis, directLabels, formatValue, lineStyle, linearScale, marker, seriesHues, zeroDomain } from '../../src/catalog/drawing.mjs';
 
 const example = (kind, index = 0) => structuredClone(registeredKinds.find(k => k.id === kind).examples[index]);
@@ -96,11 +97,13 @@ test('drawing helpers preserve sign, precision, hue assignment and label priorit
   assert.match(axis(scale, [0], { length: 100, unit: 'm' }), /translate\(25 0\).*0 m/);
   assert.equal(formatValue(-0.000001, '°C'), '-0.000001 °C');
   assert.equal(formatValue(-0, '%'), '0%');
-  assert.deepEqual(seriesHues('red', 4).map(h => h.id), ['red', 'blue', 'green', 'violet']);
+  assert.deepEqual(seriesHues('red', 4).map(h => h.id), ['blue', 'green', 'violet', 'amber']);
+  assert.deepEqual(seriesHues('red', 1).map(h => h.id), ['blue']);
   assert.deepEqual(seriesHues('violet', 3, { scatter: true }).map(h => h.id), ['blue', 'magenta', 'orange']);
-  assert.deepEqual(seriesHues('teal', 4, { scatter: true }).map(h => h.id), ['teal', 'blue', 'green', 'magenta']);
+  assert.deepEqual(seriesHues('teal', 4, { scatter: true }).map(h => h.id), ['blue', 'green', 'magenta', 'teal']);
   assert.equal(lineStyle(seriesHues('blue', 1)[0]), 'none');
-  const hues = [...seriesHues('blue', 4), ...seriesHues('magenta', 4)];
+  assert.deepEqual(seriesHues('blue', 4), seriesHues('magenta', 4));
+  const hues = tokens.hues;
   assert.equal(new Set(hues.map(h => marker(h).split('viewBox')[1])).size, 8);
   const labels = [{ id: 1, x: 20, y: 15, width: 20, height: 15 }, { id: 2, x: 20, y: 15, width: 20, height: 15 }];
   const result = directLabels(labels, { width: 45, height: 25 });

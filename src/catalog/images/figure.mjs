@@ -88,14 +88,6 @@ ${s} .im-picture::after { content:''; position:absolute; inset:0; border:1px sol
 ${s} .im-credit { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.5rem; margin:8px 0 0; color:var(--va-ink-3); font:14px/1.45 var(--va-sans); }
 ${s} .im-credit strong { color:var(--va-ink); font-weight:650; }
 ${s} .im-credit a { color:var(--va-blue-ink); display:inline-flex; align-items:center; min-height:24px; text-underline-offset:.2em; }
-${s} .im-inspection-lane { position:relative; height:0; }
-${s} [data-va-inspection][tabindex] > .im-inspection-lane { height:87px; margin-top:10px; }
-${s} .im-inspection-lane .va-inspect-stage { inset-block:0 auto; padding:6px 0; }
-${s} .im-inspection-lane .va-inspect-status { position:absolute; inset:0; height:100%; margin:0; }
-${s} [data-va-inspection]:not([data-va-status-only]) .va-inspect-status { clip-path:inset(50%); }
-${s} .va-inspect-tip { box-shadow:none; max-inline-size:100%; }
-${s} .va-inspect-row > bdi:empty { display:none; }
-${s} .va-inspect-row:has(> bdi:empty) > :last-child { text-align:start; }
 ${s} .im-annotation-stage { container-type:inline-size; }
 ${s} .im-annotation-stage > div { display:none; }
 ${[0,345,395,455,520,590,680,780,880,990].map((w,i,a) => `@container (width >= ${w}px)${a[i+1] ? ` and (width < ${a[i+1]}px)` : ''} { ${s} .im-overlay-${i} { display:block !important; } }`).join('\n')}
@@ -120,7 +112,6 @@ ${s} .im-key > li { border-top:1px solid var(--va-grid); padding:8px; }
 ${s} .im-key p { margin:4px 0 0; color:var(--va-ink-3); }
 [data-va-kind="hotspot-photo"]${s} [tabindex] .im-key p { display:none; }
 ${s} .im-key [data-va-linked], ${s} .im-transition[data-va-focused] { background:var(--va-hue-tint); }
-${s} [data-va-part-datum][data-va-focused] { outline:2px solid var(--va-blue-mark); outline-offset:3px; border-radius:8px; }
 ${s} .im-badge { display:inline-grid; place-items:center; min-width:24px; min-height:24px; padding:0 4px; border:1px solid var(--va-hue-ink); border-radius:6px; background:var(--va-paper); color:var(--va-ink); font:650 14px var(--va-sans); }
 ${s} .im-strip { grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); align-items:start; }
 ${s} .im-strip > li { min-width:0; display:grid; gap:4px; }

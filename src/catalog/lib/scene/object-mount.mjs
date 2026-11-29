@@ -427,7 +427,7 @@ export function mount(root, spec, runtime) {
         }
         if (!target) continue;
         const cost = score + distance * .4;
-        if (cost < best) { best=cost; chosen={q,b,target}; }
+        if (cost < best) { best=cost; chosen={q,b,target,box}; }
       }
       // Occluded parts remain addressable from the picker and static key.
       if (!chosen) continue;
@@ -947,6 +947,11 @@ export function mount(root, spec, runtime) {
         const visible=(selected===null||selected===i)&&!!(l||selected===i)&&at[0]>4&&at[1]>4&&at[0]<w-4&&at[1]<h-4;
         dot.toggleAttribute('hidden',!visible); line.toggleAttribute('hidden',!visible||!l);badge.toggleAttribute('hidden',!visible||!l);
         dot.setAttribute('cx',at[0]);dot.setAttribute('cy',at[1]);dot.dataset.vaAnchor=at.slice(0,2).join(' ');
+        const box=l?.box ?? bounds(groups[i].vertices.map(v=>cam.project(add(v,offset(i,slide)))));
+        const left=clamp(box.min[0],1,w-1), right=clamp(box.max[0],1,w-1);
+        const top=clamp(box.min[1],1,h-1), bottom=clamp(box.max[1],1,h-1);
+        if (right>left && bottom>top) dot.dataset.vaOutline=[left,top,right-left,bottom-top].join(' ');
+        else delete dot.dataset.vaOutline;
         dot.dataset.vaReading=JSON.stringify([['Part',spec.solids[i].description],...(operative(i)?[['State',s?.highlight.includes(i)?'Active':'Inactive']]:[])]);
         if(l){
           line.setAttribute('d',`M${l.b[0]} ${l.b[1]}L${at[0]} ${at[1]}`);

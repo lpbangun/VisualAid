@@ -209,7 +209,7 @@ export function render(result) {
   const plain = result.kind === 'words';
   const family = families.get(kinds.get(plain ? result.requestedKind : result.kind).family);
   const raster = id => rasterSource(result, id);
-  const visual = plain ? '' : modules.get(result.kind).module.render(result.spec, freeze({ family, hue: hueById[family.hue], tokens, raster }));
+  const visual = plain ? '' : modules.get(result.kind).module.render(result.spec, freeze({ family, hue: hueById.blue, tokens, raster }));
   if (typeof visual !== 'string' || (!plain && !visual.trim())) throw new TypeError(`Invalid renderer output from ${result.kind}`);
   return renderFrame({ family, kind: result.kind, caption: result.caption, visual, alt: result.alt, plain });
 }

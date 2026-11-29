@@ -25,9 +25,6 @@ export const spatialStyles = id => `
 [data-va-kind="${id}"] .sp-layout { display:block; }
 [data-va-kind="${id}"] .sp-index { margin-block:6px; }
 [data-va-kind="${id}"] [data-va-key-focused] { text-decoration:underline; }
-[data-va-kind="${id}"] .va-inspect-status { height:92px; }
-[data-va-kind="${id}"] .va-inspect-docked { box-sizing:border-box; max-width:100%; max-height:92px; overflow:hidden; }
-[data-va-kind="${id}"] .va-inspect-stage { bottom:55px; }
 [data-va-kind="${id}"] .sp-overlay {
   position: absolute; font-size: 14px; line-height: 20px; min-inline-size: 1rem;
   text-align: center; white-space: nowrap; color: var(--va-ink); background: var(--va-paper-2);
@@ -44,7 +41,7 @@ export const spatialStyles = id => `
 [data-va-kind="${id}"] .sp-point-text { font-size:14px; fill:var(--va-ink); stroke:var(--va-paper-2); stroke-width:3px; paint-order:stroke; }
 [data-va-kind="${id}"] .sp-point-label { font-size:14px; pointer-events:auto; }
 [data-va-kind="${id}"] .sp-index li { overflow-wrap:anywhere; }
-[data-va-kind="${id}"] .sp-key-text { font-size: 12px; font-weight: 700; fill: var(--va-ink); }
+[data-va-kind="${id}"] .sp-key-text { font-size: 14px; font-weight: 700; fill: var(--va-ink); }
 [data-va-kind="${id}"] :is(.sp-axis, .sp-route, .sp-contour, .sp-leader, .sp-badge) { vector-effect: non-scaling-stroke; }
 [data-va-kind="${id}"] .sp-key { flex: 1 1 8.5rem; min-inline-size: 0; }
 [data-va-kind="${id}"] [data-sp-dense] .sp-canvas-column { flex-basis: 21rem; }

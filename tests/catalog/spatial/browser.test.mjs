@@ -45,7 +45,7 @@ async function inspect(page, label, takeShots) {
       const frame = page.locator(`figure:has(> [data-va-kind="${id}"])`).nth(i);
       assert.equal(await frame.evaluate(el => el.getBoundingClientRect().width),width);
       const stage = await frame.locator('.sp-stage').boundingBox();
-      const ratio = id.endsWith('-3d') && ['model-3d','system-3d'].includes(id) ? (width === 320 ? 1/1.12 : 1.62) : 1.4;
+      const ratio = id.endsWith('-3d') && ['model-3d','system-3d'].includes(id) ? (width === 320 ? 1/.88 : 1.62) : 1.4;
       assert.ok(Math.abs(stage.width/stage.height-ratio) < .02,`${id} lost the figure aspect ratio`);
       assert.equal(await frame.locator('.sp-static').isVisible(),label === 'static');
       if (takeShots && process.env.SPATIAL_SCREENSHOTS) await frame.screenshot({path:join(process.env.SPATIAL_SCREENSHOTS,`${id}-${level}-${width}-${label}.png`)});
@@ -76,9 +76,13 @@ test('Chromium draws every spatial kind, supports navigation, and keeps a static
       const start = await pixels(canvas);
       assert.equal(start.error,0);
       assert.ok(start.different > 75,`${id} has only ${start.different} painted pixels`);
-      await canvas.focus();
-      assert.equal(await canvas.evaluate(e => getComputedStyle(e).outlineWidth),'2px');
-      await page.keyboard.press('ArrowRight');
+      const inspector = figure.locator('[data-va-inspection]');
+      await inspector.focus();
+      assert.equal(await inspector.evaluate(e => getComputedStyle(e).outlineWidth),'3px');
+      await page.keyboard.press('Home');
+      assert.equal(await inspector.locator('[data-va-focused]').count(),1);
+      await page.keyboard.press('Escape');
+      await page.keyboard.press('Shift+ArrowRight');
       assert.notEqual((await pixels(canvas)).hash,start.hash,`${id} did not orbit by keyboard`);
       await page.keyboard.press('Equal');
       const zoom = await pixels(canvas);
@@ -89,16 +93,18 @@ test('Chromium draws every spatial kind, supports navigation, and keeps a static
     }
 
     const model = page.locator('[data-va-kind="model-3d"]').first();
-    const part = model.getByRole('button',{name:/Shaft/});
+    const picker = model.locator('[data-va3-parts]');
+    const summary = picker.locator('summary');
+    const part = picker.getByRole('button',{name:/Shaft/});
     const modelCanvas = model.locator('canvas');
     const whole = await pixels(modelCanvas);
-    await part.focus();
+    await summary.press('Enter');
+    await part.press('Space');
     assert.match(await model.locator('[data-sp-detail]').textContent(),/round shaft/);
-    await page.keyboard.press('Space');
-    assert.equal(await part.getAttribute('aria-pressed'),'true');
     assert.notEqual((await pixels(modelCanvas)).hash,whole.hash);
-    await page.keyboard.press('Space');
-    assert.equal(await part.getAttribute('aria-pressed'),'false');
+    await summary.press('Enter');
+    await picker.getByRole('button',{name:'All parts',exact:true}).press('Space');
+    assert.deepEqual(await pixels(modelCanvas),whole);
 
     const system = page.locator('[data-va-kind="system-3d"]').first();
     const systemCanvas = system.locator('canvas');

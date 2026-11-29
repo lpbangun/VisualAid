@@ -90,8 +90,8 @@ export function fallback({ view: base, parameters, datasets }) {
 }
 
 export function render({ knobs, panels, initial }, ctx) {
-  // The offline mount has no compiler or binding context. Cache only trusted
-  // render output for grid points already recompiled against the brief above.
+  // Pre-render the bound grid for static hosts. On interactive hosts the
+  // mount dispatcher recompiles expression children from each panel's replay.
   return `<div class="va-knobs" data-va-knobs hidden>${knobs.map(({ label, min, max, step, initial }) => `<label>
     <span><bdi>${escape(label)}</bdi><output aria-hidden="true">${initial}</output></span>
     <input type="range" aria-label="${escape(label)}" min="${min}" max="${max}" step="${step}" value="${initial}">

@@ -53,21 +53,22 @@ function split(text, pattern) {
   return result;
 }
 const countLabel = count => `${count} ${count === 1 ? 'segment' : 'segments'}`;
+const tokenOf = raw => describe(raw, classes.find(type => new RegExp(type.pattern, 'u').test(raw)) ?? classes.at(-1));
+export const tokenize = (text, mode) => split(text.slice(0, maxLength), patterns[mode]).map(tokenOf);
 
 export function compile({ passage, mode, types }, ctx) {
   const text = ctx.claim(passage, '/fields/passage');
   requireAt(text.length <= maxLength, '/fields/passage', `Use a source example no longer than ${maxLength} characters.`);
   const pattern = patterns[mode] ?? null, rule = rules[mode];
   let end = 0;
-  const tokens = split(text, pattern).map(raw => ({ ...describe(raw,
-    classes.find(type => new RegExp(type.pattern, 'u').test(raw)) ?? classes.at(-1)), end: end += Array.from(raw).length }));
+  const tokens = split(text, pattern).map(raw => ({ ...tokenOf(raw), end: end += Array.from(raw).length }));
   const typeNames = [...new Set(tokens.map(({ name }) => name.toLowerCase()))];
   const definitions = types ? typeNames.map(key => {
     const type = ctx.entity(types[key], `/fields/types/${key}`);
     requireAt(type.label.toLowerCase() === key, `/fields/types/${key}`, `Bind the checked ${key} label.`);
     return type;
   }) : [];
-  return { spec: { text, tokens, maxLength, pattern, rule, classes, whitespace, invisible }, diagnostics: [], alt: [paragraph(rule), paragraph(text),
+  return { spec: { text, tokens, maxLength, mode, pattern, rule, classes, whitespace, invisible }, diagnostics: [], alt: [paragraph(rule), paragraph(text),
     ...(definitions.length ? [paragraph(definitions.map(({ label, description }) => `${label}: ${description}`).join(' '))] : []),
     paragraph(countLabel(tokens.length)), ...Array.from({ length: Math.ceil(tokens.length / 32) }, (_, group) =>
       table(['Position', 'Segment', 'Type'], tokens.slice(32 * group, 32 * (group + 1)).map(({ display, name }, i) => [String(32 * group + i + 1), display, name])))] };
@@ -85,14 +86,15 @@ export function render({ text, tokens, maxLength, rule }) {
     <p class="va-live-legend">W Word · N Number · S Space · P Symbol</p>`;
 }
 
-export function mount(root, spec) {
+export function mount(root, spec, runtime) {
   const controls = root.querySelector('[data-va-live-editor]');
   const input = controls.querySelector('textarea');
   const reset = controls.querySelector('button');
   const count = root.querySelector('.va-live-count');
   const strip = root.querySelector('.va-live-strip');
   const initial = [...strip.childNodes], initialCount = count.textContent;
-  const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
+  const hostCompute = runtime?.computeLive;
+  const segmenter = hostCompute ? null : new Intl.Segmenter('en', { granularity: 'grapheme' });
   const pieces = text => {
     const graphemes = [...segmenter.segment(text)];
     if (!spec.pattern) return graphemes.map(({ segment }) => segment);
@@ -111,11 +113,17 @@ export function mount(root, spec) {
   };
   const hidden = new RegExp(spec.invisible, 'u');
   const classes = spec.classes.map(rule => ({ ...rule, test: new RegExp(rule.pattern, 'u') }));
-  function show() {
-    const tokens = pieces(input.value.slice(0, spec.maxLength));
-    const nodes = tokens.map((raw) => {
-      const { code, name } = classes.find(type => type.test.test(raw)) ?? classes.at(-1);
-      const display = [...raw].map(c => spec.whitespace[c] ?? (code === 'S' || hidden.test(c) ? `U+${c.codePointAt(0).toString(16).toUpperCase()}` : c)).join('');
+  const local = text => pieces(text).map(raw => {
+    const { code, name } = classes.find(type => type.test.test(raw)) ?? classes.at(-1);
+    const display = [...raw].map(c => spec.whitespace[c] ?? (code === 'S' || hidden.test(c) ? `U+${c.codePointAt(0).toString(16).toUpperCase()}` : c)).join('');
+    return { code, name, display };
+  });
+  const valid = tokens => Array.isArray(tokens) && tokens.length <= spec.maxLength && tokens.every(token =>
+    token && typeof token === 'object' && !Array.isArray(token) && Object.keys(token).length === 3 &&
+    classes.some(type => type.code === token.code && type.name === token.name) &&
+    typeof token.display === 'string' && token.display.length > 0 && token.display.length <= spec.maxLength * 8);
+  function paint(tokens) {
+    const nodes = tokens.map(({ code, name, display }) => {
       const li = root.ownerDocument.createElement('li');
       li.dataset.type = code; li.tabIndex = 0; li.title = name;
       const badge = root.ownerDocument.createElement('span');
@@ -128,15 +136,39 @@ export function mount(root, spec) {
     strip.replaceChildren(...nodes);
     count.textContent = tokens.length ? `${tokens.length} ${tokens.length === 1 ? 'segment' : 'segments'}` : 'No segments';
   }
-  function restore() { input.value = spec.text; show(); }
+  let version = 0;
+  function show() {
+    const changed = ++version;
+    const text = input.value.slice(0, spec.maxLength);
+    const fail = () => {
+      if (changed !== version) return;
+      strip.replaceChildren();
+      count.textContent = 'Could not segment this text. Edit it or reset to the example.';
+    };
+    const receive = tokens => {
+      if (changed !== version) return;
+      if (valid(tokens)) paint(tokens); else fail();
+    };
+    try {
+      const answer = hostCompute ? hostCompute(text, { mode: spec.mode }) : local(text);
+      if (answer instanceof Promise) {
+        strip.replaceChildren(); count.textContent = 'Segmenting text…';
+        answer.then(receive, fail);
+      } else receive(answer);
+    } catch { fail(); }
+  }
+  function restore() {
+    version++;
+    input.value = spec.text;
+    strip.replaceChildren(...initial); count.textContent = initialCount;
+  }
   input.addEventListener('input', show);
   reset.addEventListener('click', restore);
   controls.hidden = false;
   return () => {
     input.removeEventListener('input', show);
     reset.removeEventListener('click', restore);
-    controls.hidden = true; input.value = spec.text;
-    strip.replaceChildren(...initial); count.textContent = initialCount;
+    controls.hidden = true; restore();
   };
 }
 

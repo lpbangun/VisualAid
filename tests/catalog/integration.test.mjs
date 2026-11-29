@@ -202,6 +202,55 @@ test('Chromium runs expression replay on a keyboard slider and routes notebook m
     assert.equal(await page.locator('body').getAttribute('data-sampled'), '-4');
     assert.match(await page.locator('[data-va-setting]').textContent(), /-4/);
 
+    const live = example('live-input');
+    const liveResult = compile(live.brief, live.proposal, { capabilities });
+    const livePage = join(work, 'live.html');
+    writeFileSync(livePage, `<!doctype html><meta charset="utf-8">${render(liveResult)}
+      <script type="importmap">${graph.map()}</script>
+      <script type="module">
+        import { createMountRuntime } from ${runtimeModule};
+        const entries = new Map([['live-input', { requires: ['render.interact', 'compute.live'], module: { mount: ${browserMountSource('live-input')} } }]]);
+        window.calls = [];
+        window.pending = {};
+        const root = document.querySelector('.va-visual');
+        const spec = ${scriptJSON(liveResult.spec)};
+        const capabilities = ['render.interact', 'compute.live'];
+        createMountRuntime({ entries, capabilities }).mountKind('live-input', root, spec);
+        window.wasStatic = root.querySelector('[data-va-live-editor]').hidden;
+        window.cleanup = createMountRuntime({ entries, capabilities, computeLive(input, context) {
+          calls.push([input, context]);
+          return new Promise((resolve, reject) => { pending[input] = { resolve, reject }; });
+        } }).mountKind('live-input', root, spec);
+      </script>`);
+    await page.goto(pathToFileURL(livePage).href);
+    const input = page.getByRole('textbox', { name: 'Try your own text' });
+    await input.waitFor();
+    assert.deepEqual(await page.evaluate(() => [wasStatic, calls]), [true, []]);
+    await input.fill('first');
+    await input.fill('second');
+    assert.deepEqual(await page.evaluate(() => calls), ['first', 'second'].map(text => [text, { mode: 'words', kind: 'live-input' }]));
+    const strip = page.locator('.va-live-strip');
+    await page.evaluate(() => {
+      pending.second.resolve([{ code: 'P', name: 'Symbol', display: '<b>trusted reply as literal text</b>' }]);
+      pending.first.resolve([{ code: 'W', name: 'Word', display: 'stale reply' }]);
+    });
+    assert.match(await strip.textContent(), /<b>trusted reply as literal text<\/b>/);
+    assert.equal(await strip.locator('b').count(), 0);
+    assert.doesNotMatch(await strip.textContent(), /stale/);
+    await input.fill('invalid');
+    await page.evaluate(() => pending.invalid.resolve([{ code: 'X', name: 'Unknown', display: 'invalid' }]));
+    assert.match(await page.getByRole('status').textContent(), /Could not segment/);
+    await input.fill('rejected');
+    await page.evaluate(() => pending.rejected.reject(new Error('offline test')));
+    assert.match(await page.getByRole('status').textContent(), /Could not segment/);
+    await input.fill('unmounted');
+    await page.evaluate(() => {
+      cleanup();
+      pending.unmounted.resolve([{ code: 'W', name: 'Word', display: 'late reply' }]);
+    });
+    assert.equal(await input.isVisible(), false);
+    assert.doesNotMatch(await strip.textContent(), /late reply/);
+
     execFileSync(process.execPath, ['examples/catalog-a2ui/build.mjs', work]);
     await page.goto(pathToFileURL(join(work, 'index.html')).href);
     const data = JSON.parse(await page.locator('#notebook-data').textContent());

@@ -51,7 +51,7 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
     const zero = a.scale(0);
     const limitX = threshold ? a.scale(cutoff) : 0;
     const limit = threshold ? line(limitX,top-7,limitX,bottom,'q-limit') + text(limitX,35+titleOffset,`Cutoff ${formatValue(cutoff, cutoffUnit)}`,limitX > w*.58 ? 'end' : 'middle','q-strong','data-va-axis-label=""') : '';
-    const headings = (bands ?? []).map((b,i) => hueGroup(bandHues[i],text(gutter-10,starts[b.start]-8,b.label,'end','q-strong q-ink','data-va-axis-label=""'))).join('');
+    const headings = (bands ?? []).map((b,i) => hueGroup(bandHues[i],text(0,starts[b.start]-8,b.label,'start','q-strong q-ink','data-va-axis-label=""'))).join('');
     const marks = rows.map((row,i)=> {
       const cy = starts[i]+rowSize[i]/2;
       let total=0;

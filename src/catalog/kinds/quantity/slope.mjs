@@ -47,6 +47,6 @@ export const examples = [
     category: 'Seedling', labels: ['Bean', 'Pea', 'Corn'], measure: 'Height', unit: 'cm',
     series: [['day-1', 'Day 1', [6, 4, 8]], ['day-7', 'Day 7', [11, 12, 10]]], fields: { datasets: ['day-1', 'day-7'] } }),
   dataExample(id, 'advanced', { caption: 'Turnout shifted across wards', prompt: 'Distinguish increases, decreases and a tie across two local elections; compare changes in percentage points.',
-    category: 'Ward', labels: ['Northeast', 'Station', 'Heights', 'Civic', 'West Bank'], measure: 'Voter turnout', unit: '%',
-    series: [['old', '2018', [63, 53, 51, 49, 45]], ['new', '2022', [55, 59, 52, 49, 57]]], fields: { datasets: ['old', 'new'] } }),
+    category: 'Ward', labels: ['Northeast', 'Station', 'Civic', 'West Bank'], measure: 'Voter turnout', unit: '%',
+    series: [['old', '2018', [63, 53, 49, 45]], ['new', '2022', [55, 59, 49, 57]]], fields: { datasets: ['old', 'new'] } }),
 ];

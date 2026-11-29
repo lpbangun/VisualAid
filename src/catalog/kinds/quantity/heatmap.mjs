@@ -117,7 +117,7 @@ export const styles = chartStyles(id, `
 & .q-heat-key svg { display: block; inline-size: 100%; }
 & .q-heat-scale { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; margin-top: .25rem; }
 & .q-dot-dense { display: none; }
-@container (width < 825px) { & .q-wide .q-dot-auto { display: none; } }
+@container (width < 825px) { & :is(.q-wide,.q-full) .q-dot-auto { display: none; } }
 & + .va-alt > table, & .q-heat-inspect > div { display: block; max-width: 100%; overflow: auto; }
 & + .va-alt :is(th, td), & .q-heat-inspect :is(th, td) { white-space: nowrap; font-size: 14px; }
 & .q-heat-inspect { font-size: 14px; }

@@ -1,116 +1,84 @@
-import { axisName, formatValue, lineStyle, seriesHues } from '../../drawing.mjs';
+import { axisName, formatValue, seriesHues } from '../../drawing.mjs';
+import { hueById } from '../../tokens.mjs';
 import { round } from './data.mjs';
-import { barEnd, chartStyles, e, fits, horizontalAxis, hueGroup, line, rect, responsive, seriesKey, svg, target, text, textBox, verticalAxis, title, widthOf } from './chart.mjs';
+import { atMarker, axisTitle, chartStyles, horizontalAxis, hueGroup, line, record, reading, rect, responsive, seriesKey, svg, text, textBox, titleLines, verticalAxis, widthOf } from './chart.mjs';
+export { bars } from './legacy-bars.mjs';
+import { barStyles as probeStyles } from './legacy-bars.mjs';
 
-export const barStyles = id => chartStyles(id, `
-& .q-chart .q-value-on-blue { fill: var(--va-paper); stroke: none; }
-@media (forced-colors: active) { & .q-chart .q-value-on-blue { fill: currentColor; } }
-& .q-chart .q-limit { stroke: var(--va-ink); stroke-width: 1.5; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; }
-& .q-chart .q-zero-bar { stroke: var(--va-hue-mark); stroke-width: 2; vector-effect: non-scaling-stroke; }
-& .q-chart .q-stack-part { fill: var(--va-hue-tint); stroke: var(--va-hue-mark); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-& .q-ghost { fill: none; stroke: var(--va-rule); stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
-& .q-changed .q-bar { stroke: var(--va-ink); }
-& .q-series-order { font-size: .82rem; color: var(--va-ink-3); }
-@media (forced-colors: active) { & .q-chart :is(.q-zero-bar,.q-stack-part) { stroke: currentColor; } }
-@media (forced-colors: active) { & .q-chart .q-limit { stroke: currentColor; } }
+export const barStyles = id => ['view-toggle', 'sampler'].includes(id) ? probeStyles(id) : chartStyles(id, `
+& .q-chart .q-limit { stroke: var(--va-ink); stroke-width: 1.5; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+& .q-chart .q-value-paper { fill: var(--va-paper); }
+& .q-chart .q-baseline-mark { stroke: var(--va-hue-ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+@media (forced-colors: active) { & .q-chart :is(.q-limit,.q-baseline-mark) { stroke: currentColor; } & .q-chart .q-value-paper { fill: currentColor; } }
 `);
 
-export function bars(spec, { hue }, mode = 'single') {
-  const { x, y, series, rows, cutoff, cutoffUnit = '1', bands, domainValues = [], ghost, emphasize = [], headline = false } = spec;
+export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, bands }, { hue }, mode = 'single') {
+  const stack = mode === 'stack', group = mode === 'group';
   const hues = seriesHues(hue.id, series.length);
-  const displayValues = mode === 'stack' ? rows.map(r => round(r.values.reduce((a, b) => a + b, 0))) : rows.flatMap(r => r.values);
-  const values = [...displayValues, ...domainValues, ...(cutoff === undefined ? [] : [cutoff])];
-  const label = `${axisName(y)} by ${axisName(x)}`;
-  const read = i => {
-    const row = rows[i];
-    return `${row.label} · ${row.values.map((v, j) => `${series.length > 1 ? `${series[j]}: ` : ''}${formatValue(v, y.unit)}`).join(' · ')}` +
-      (mode === 'stack' ? ` · Total: ${formatValue(displayValues[i], y.unit)}` : '') +
-      (cutoff === undefined ? '' : ` · ${row.values[0] < cutoff ? 'Below cutoff' : row.values[0] > cutoff ? 'Above cutoff' : 'At cutoff'}`) +
-      (bands ? ` · ${bands.find(b => i >= b.start && i < b.end).label}` : '');
-  };
-  function horizontal(w, narrow) {
-    const signed = values.some(v=>v<0) && values.some(v=>v>0);
-    const left = narrow ? (signed ? Math.min(88, Math.max(62, ...rows.map(r=>widthOf(r.label)+12))) : 88) : Math.min(190, Math.max(110, ...rows.map(r => widthOf(r.label) + 14))), right = w - (narrow ? 32 : 58);
-    const steps = rows.map(r => Math.max(mode === 'group' ? 20 * series.length + 5 : 30, Math.ceil(widthOf(r.label) / (left - 18)) * 17));
-    const top = cutoff === undefined ? 8 : 30, bottom = top + steps.reduce((a,b) => a+b, 0);
-    const starts = steps.map((_,i) => top + steps.slice(0,i).reduce((a,b) => a+b, 0));
-    const a = horizontalAxis(values, left, right, top, bottom, { zero: true, divisions: narrow ? 3 : 6 });
-    const body = rows.map((row, i) => {
-      const cy = starts[i] + steps[i] / 2;
-      let sum = 0;
-      const marks = row.values.map((v, j) => {
-        const begin = sum;
-        if (mode === 'stack') sum = round(sum + v);
-        const end = mode === 'stack' ? sum : v, p = a.scale(begin), q = a.scale(end);
-        const h = mode === 'group' ? 16 : 20, y0 = cy - h / 2 + (mode === 'group' ? (j - (series.length - 1) / 2) * 20 : 0);
-        const past = ghost?.[i]?.[j];
-        const previous = Number.isFinite(past) && past !== v ? barEnd(p,a.scale(past),y0-3,h+6,false,'q-ghost') : '';
-        const b = mode === 'dot' ? `<circle cx="${q}" cy="${y0+h/2}" r="4" fill="var(--va-hue-mark)" stroke="var(--va-hue-ink)"/>` : v === 0 ? (mode === 'stack' ? '' : line(q, y0, q, y0+h, 'q-zero-bar')) :
-          mode === 'stack' ? barEnd(Math.min(p+1,(p+q)/2), Math.max(q-1,(p+q)/2), y0,h,false,'q-stack-part',j === series.length-1 ? 4 : 0) : barEnd(p,q,y0,h);
-        const exact = formatValue(v), negative = v < 0;
-        const space = negative ? q-left : w-q;
-        const cutoffX = cutoff === undefined ? null : a.scale(cutoff);
-        const clashes = cutoffX !== null && (negative ? cutoffX < q-4 && cutoffX > q-8-widthOf(exact,12) : cutoffX > q+4 && cutoffX < q+8+widthOf(exact,12));
-        const unfit = clashes || !fits(exact, space-6, 12);
-        const inside = unfit && fits(exact,Math.abs(p-q)-8,12);
-        const anchor = negative !== inside ? 'end' : 'start';
-        const bridge = unfit && !inside && !clashes && negative && signed;
-        const lx = inside ? q + (negative ? 5 : -5) : clashes ? cutoffX+(negative ? -5 : 5) : bridge ? p+6 : unfit && negative ? left+1 : unfit ? w-1 : q + (negative ? -5 : 5);
-        const tone = inside && hues[j].id === 'blue' && mode !== 'dot' ? ' q-value-on-blue' : unfit && !bridge ? ' q-value-inside' : '';
-        const label = text(lx,y0+h/2+4,exact,bridge ? 'start' : unfit && !inside && !clashes ? (negative ? 'start' : 'end') : anchor,`q-value${tone}`);
-        return hueGroup(hues[j], `<g data-q-datum="${i}:${j}" class="${emphasize.includes(i) ? 'q-changed' : ''}">${b}${previous}` + (mode !== 'stack' ? label : fits(exact,q-p-5,12) ? text((q+p)/2,cy+4,exact,'middle','q-value') : '') + '</g>');
+  const totals = rows.map(r => round(r.values.reduce((a, b) => a + b, 0)));
+  const values = [...(stack ? totals : rows.flatMap(r => r.values)), ...(cutoff === undefined ? [] : [cutoff])];
+  const negative = values.some(v => v < 0), threshold = cutoff !== undefined;
+  const bandHues = bands ? seriesHues(hue.id, bands.length) : [];
+  const signHue = hueById.magenta;
+  const measure = `${axisName(y)} by ${axisName(x)}`;
+  const bandIndex = i => bands?.findIndex(b => i >= b.start && i < b.end);
+  const paint = (v, i, j) => (threshold ? v < cutoff : v < 0) ? signHue : bands ? bandHues[bandIndex(i)] : hues[j];
+  const describe = (i, j, v) => [reading(x, rows[i].label), reading(y, v), ...(stack ? [reading({ label: 'Total', unit: y.unit }, totals[i])] : []),
+    ...(threshold ? [['Benchmark', cutoff, cutoffUnit], ['Result', v < cutoff ? 'Below' : v > cutoff ? 'Above' : 'At']] : []),
+    ...(bands ? [['Band', bands[bandIndex(i)].label]] : [])];
+  return responsive((w, narrow) => {
+    if (bands && !negative && w >= 560) {
+      const left = 42, right = w - 14, top = 70, bottom = top + 204, step = (right-left)/rows.length;
+      const a = verticalAxis(values, left, right, top, bottom, { zero: true, divisions: 4 });
+      const headings = bands.map((b, j) => hueGroup(bandHues[j], text((b.start+b.end)*step/2+left,46,b.label,'middle','q-strong q-ink') + line(left+b.start*step+4,56,left+b.end*step-4,56,'q-edge'))).join('');
+      const marks = rows.map(({ label, values: [v] }, i) => {
+        const start = left + step * i, cx = start + step/2, q = a.scale(v), h = paint(v,i,0), bw = step*.66;
+        const mark = v ? rect(cx-bw/2,q,bw,bottom-q,'q-bar') : line(cx-bw/2,q,cx+bw/2,q,'q-baseline-mark');
+        return hueGroup(h, record(mark,cx,q,bandIndex(i),bands[bandIndex(i)].label,h,describe(i,0,v),{ hit:[start,top-7,start+step,bottom+1] }) +
+          text(cx,q-8,formatValue(v),'middle','q-value') + text(cx,bottom+22,label,'middle','','data-va-axis-label=""'));
       }).join('');
-      const name = textBox(0, starts[i], left-10, steps[i], row.label, 'end');
-      const value = displayValues[i];
-      return name + marks + (mode === 'stack' ? text(Math.min(w-2,a.scale(value)+5),cy+4,formatValue(value),'start','q-value') : '');
-    }).join('');
-    const limit = cutoff === undefined ? '' : `<g>${line(a.scale(cutoff), top, a.scale(cutoff), bottom, 'q-limit')}${text(a.scale(cutoff), 15, `Cutoff ${formatValue(cutoff, cutoffUnit)}`, a.scale(cutoff) > w / 2 ? 'end' : 'start', 'q-small q-strong')}</g>`;
-    const measure = axisName(y);
-    const titleW = Math.min(w - 8, Math.max(110, widthOf(measure)+14));
-    const titleX = Math.max(4,Math.min(w-titleW-4,(left+right-titleW)/2));
-    const titleH = Math.max(18, Math.ceil(widthOf(measure) / titleW) * 18);
-    return svg(w, bottom + 32 + titleH, label, a.markup + limit + body + textBox(titleX, bottom+30, titleW, titleH, measure, 'middle') + rows.map((_, i) => target({ x: 1, y: starts[i], w: w - 2, h: steps[i] }, read(i), w, 0)).join(''));
-  }
-  function vertical(w, narrow) {
-    const left = narrow ? 39 : 60, right = w - 12, measureName = axisName(y);
-    const titleH = Math.ceil(widthOf(measureName)/(w-14))*17;
-    const step = (right-left)/rows.length;
-    const barWidth = Math.min(mode === 'group' ? 32 : 38, step * .86 / series.length);
-    const longValue = rows.some(r => r.values.some(v => !fits(formatValue(v),barWidth-2,12)));
-    if (!bands && (longValue || rows.length > 6 || rows.some(r => !fits(r.label,step-5)))) return horizontal(w, narrow);
-    const valueHead = longValue ? Math.max(...rows.map(r => widthOf(formatValue(r.values[0]),12)))+3 : 15;
-    const top = titleH + (bands ? 27 : 2) + valueHead, bottom = top + (narrow ? 146 : 240);
-    const a = verticalAxis(values, left, right, top, bottom, { zero: true, divisions: 5 });
-    const tickStride = bands && rows.some(r => !fits(r.label, step - 2, 12)) ? Math.ceil(Math.max(...rows.map(r => widthOf(r.label,12) + 4)) / step) : 1;
-    const longBands = bands?.some(b => !fits(b.label, step * (b.end - b.start) - 5, 12));
-    const bandBG = (bands ?? []).map((band, i) => {
-      const start = left + step * band.start, width = step * (band.end - band.start), center = start + width / 2;
-      return (i % 2 === 0 ? rect(start, top, width, bottom - top, 'q-tint') : '') +
-        line(start + 2, top-valueHead-6, start + width - 2, top-valueHead-6, 'q-edge') + (!longBands ? text(center, top-valueHead-14, band.label, 'middle', 'q-small q-strong') : '');
-    }).join('');
-    const body = rows.map((row, i) => {
-      const center = left + (i + .5) * step;
-      const marks = row.values.map((v, j) => {
-        const cx = center + (j - (series.length - 1) / 2) * barWidth, p = a.scale(0), q = a.scale(v);
-        const exact = formatValue(v);
-        const ly = q+(v < 0 ? 14 : -5);
-        const value = longValue ? `<g transform="translate(${cx} ${q+(v < 0 ? 4 : -4)}) rotate(-90)">${text(0,4,exact,v < 0 ? 'end' : 'start','q-value')}</g>` : text(cx,ly,exact,'middle','q-value');
-        return hueGroup(hues[j], `<g data-q-datum="${i}:${j}">` + (v !== 0 ? barEnd(p,q,cx-barWidth/2,barWidth,true) : line(cx-barWidth/3,q,cx+barWidth/3,q,'q-zero-bar')) + value +
-          (series.length > 1 && v !== 0 && barWidth >= 10 ? line(cx - barWidth / 2 + 1, q, cx + barWidth / 2 - 1, q, 'q-edge').replace('/>', ` stroke-dasharray="${lineStyle(hues[j])}"/>`) : '') + '</g>');
-      }).join('');
-      return `<g>${step < 25 ? title(read(i)) : ''}${marks}${i % tickStride === 0 ? text(center, bottom + 22, row.label, 'middle', bands ? 'q-small' : '') : ''}</g>`;
-    }).join('');
-    const itemsPerTarget = Math.ceil(25 / step);
-    const focus = [];
-    for (let i = 0; i < rows.length; i += itemsPerTarget) {
-      const n = Math.min(itemsPerTarget, rows.length - i);
-      if (n * step < 24 && focus.length) break;
-      focus.push(target({ x: left + i * step, y: top - 2, w: n * step, h: bottom - top + 27 },
-        rows.slice(i, i + n).map((_, j) => read(i + j)).join(' / '), w, 0));
+      return svg(w,bottom+53,measure,axisTitle(left,16,y)+headings+a.markup+marks+axisTitle((left+right)/2,bottom+47,x,'middle')+line(left,bottom,right,bottom,'q-base'),{axis:'x'});
     }
-    return svg(w, bottom + 34, label, textBox(7, 0, w-14, titleH, measureName) + bandBG + a.markup + body + focus.join('')) +
-      (longBands ? `<p class="q-note">${bands.map(b => `${e(b.label)} · ${e(rows[b.start].label)}–${e(rows[b.end-1].label)}`).join(' / ')}</p>` : '');
-  }
-  return (headline ? `<p class="q-note">${e(axisName(y))}</p>` : '') + responsive(mode === 'group' || bands ? vertical : horizontal) + (series.length > 1 ?
-    `<div class="q-series-order">${mode === 'stack' ? 'Stack' : 'Series'} order</div>` + seriesKey(hues, series) : '');
+    const gutter = Math.min(narrow ? 94 : 174, Math.max(48, ...rows.map(r => widthOf(r.label)+17)));
+    const headroom = Math.max(33, ...values.map(v=>widthOf(formatValue(v))+11));
+    const titleOffset = (titleLines(y,w-5).length-1)*18;
+    const left = gutter + (negative ? Math.min(66, headroom) : 0), right = w - Math.min(76, headroom), top = (threshold ? 53 : 38)+titleOffset;
+    const extraTail = narrow && rows.length < 5 ? (threshold ? 109 : stack ? 94 : 80) : 0;
+    const rowSize = rows.map(r => Math.max(group ? series.length * 24 + 9 : 39, Math.ceil(widthOf(r.label)/(gutter-10))*16+8));
+    let bottom = top;
+    const starts = rowSize.map((step,i) => { if (bands?.some(b=>b.start===i)) bottom += 29; const result=bottom; bottom+=step; return result; });
+    const a = horizontalAxis(values,left,right,top,bottom,{zero:true,divisions:narrow ? 3 : 5});
+    const zero = a.scale(0);
+    const limitX = threshold ? a.scale(cutoff) : 0;
+    const limit = threshold ? line(limitX,top-7,limitX,bottom,'q-limit') + text(limitX,35+titleOffset,`Cutoff ${formatValue(cutoff, cutoffUnit)}`,limitX > w*.58 ? 'end' : 'middle','q-strong','data-va-axis-label=""') : '';
+    const headings = (bands ?? []).map((b,i) => hueGroup(bandHues[i],text(gutter-10,starts[b.start]-8,b.label,'end','q-strong q-ink','data-va-axis-label=""'))).join('');
+    const marks = rows.map((row,i)=> {
+      const cy = starts[i]+rowSize[i]/2;
+      let total=0;
+      const parts = row.values.map((v,j) => {
+        const h = paint(v,i,j), p=a.scale(total), q=a.scale(stack ? total=round(total+v) : v);
+        const yy = cy + (group ? (j-(series.length-1)/2)*24 : 0), height=group ? 15 : 23;
+        const gap = stack && j > 0 ? Math.min(2, (q-p)/2) : 0;
+        const mark = !v ? line(q,yy-height/2,q,yy+height/2,'q-baseline-mark') : rect(Math.min(p+gap,q),yy-height/2,Math.abs(q-p)-gap,height,'q-bar');
+        const hit = stack ? [p,starts[i],q,starts[i]+rowSize[i]] : [0,group ? yy-12 : starts[i],w,group ? yy+12 : starts[i]+rowSize[i]];
+        const data = record(mark,q,yy,series.length > 1 ? j : bands ? bandIndex(i) : 0,bands ? bands[bandIndex(i)].label : series[j],h,describe(i,j,v),{hit,order:i});
+        const exact = formatValue(v), span = Math.abs(q-p);
+        const glyph = group ? atMarker(h, gutter - 3, yy, 12) : '';
+        let label = '';
+        if (!stack) {
+          const crosses = threshold && v >= 0 && q+5 <= limitX+3 && q+7+widthOf(exact) > limitX-2;
+          const inside = crosses && span > widthOf(exact)+12;
+          label = text(inside ? q-6 : crosses ? limitX+7 : q+(v<0?-7:7),yy+5,exact,inside || v<0?'end':'start',inside?'q-value q-value-paper':'q-value');
+        } else if (span > widthOf(exact)+9 && ['blue','magenta'].includes(h.id)) {
+          label = text((p+q)/2,yy+5,exact,'middle','q-value q-value-paper');
+        } else if (span > widthOf(exact)+9) {
+          label = text((p+q)/2,yy+5,exact,'middle','q-value');
+        }
+        return hueGroup(h,data+glyph+label);
+      }).join('');
+      return textBox(0,starts[i],gutter-(group ? 16 : 9),rowSize[i],row.label,'end')+parts+(stack ? text(a.scale(totals[i])+7,cy+5,formatValue(totals[i]),'start','q-value'):'');
+    }).join('');
+    const key = group || stack ? seriesKey(hues,series) : '';
+    return key + svg(w,bottom+33+extraTail,measure,axisTitle(0,16,y,'start',w-5)+a.markup+limit+headings+marks,{axis:stack?'xy':'y'});
+  });
 }

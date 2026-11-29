@@ -1,29 +1,30 @@
-import { axisName, formatValue } from '../../drawing.mjs';
-import { axesHead, chartStyles, horizontalAxis, line, responsive, svg, target, textBox, widthOf } from './chart.mjs';
+import { axisName, seriesHues } from '../../drawing.mjs';
+import { atMarker, axisTitle, chartStyles, horizontalAxis, hueGroup, line, responsive, svg, textBox, widthOf } from './chart.mjs';
 
-export const distributionStyles = chartStyles;
-export function strips(series, mark, describe, { rows = () => 46, extraValues = [] } = {}) {
+export const distributionStyles = (id, css = '') => chartStyles(id, `
+& .q-whisker { stroke: var(--va-hue-ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+& .q-median { stroke: var(--va-hue-ink); stroke-width: 3; vector-effect: non-scaling-stroke; }
+& .q-drop { stroke: var(--va-rule); stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+@media (forced-colors: active) { & .q-chart :is(.q-whisker,.q-median,.q-drop) { stroke: currentColor; } }
+` + css);
+export function strips(series, hue, mark) {
   const measure = series[0].y;
-  const values = [...series.flatMap(s => s.rows.map(r => r.value)), ...extraValues];
-  return axesHead(measure) + responsive((w, narrow) => {
-    const left = narrow ? 82 : 146, right = w - (narrow ? 26 : 38), top = 5;
-    const a = horizontalAxis(values, left, right, top, top + 20, { divisions: narrow ? 2 : 6 });
-    const tracks = series.map(s => mark(s, a.scale, narrow));
-    const tracksH = tracks.map((t, i) => Math.max(rows(t, narrow, series[i]), 17 * Math.ceil(widthOf(series[i].title) / (left - 9)) + 8));
-    const bottom = tracksH.reduce((a, h) => a + h, top);
-    const axis = horizontalAxis(values, left, right, top, bottom, { divisions: narrow ? 2 : 6 });
-    let y = top;
-    const highlights = [];
-    const body = series.map((s, i) => {
-      const h = tracksH[i], middle = y + h / 2;
-      const out = textBox(0, y, left-9, h, s.title, 'end') +
-        line(left, middle, right, middle, 'q-grid') + `<g transform="translate(0 ${middle})">${tracks[i].markup}</g>`;
-      highlights.push(target({ x: 1, y, w: w - 2, h }, describe(s), w, bottom + 25));
-      y += h;
-      return out;
-    }).join('');
-    return svg(w, bottom + (narrow ? 83 : 60), axisName(measure), axis.markup + body + highlights.join(''));
+  const values = series.flatMap(s => s.rows.map(r => r.value));
+  const hues = seriesHues(hue.id,series.length);
+  return responsive((w,narrow) => {
+    const left = Math.min(narrow?108:170, Math.max(83,...series.map(s=>widthOf(s.title)+23))), right = w-23, top=narrow && series.length===1 ? 110 : 56;
+    const opts = { divisions:narrow ? 3 : 6 };
+    const {scale} = horizontalAxis(values,left,right,top,top+20,opts);
+    const tracks = series.map((s,i)=>mark(s,scale,hues[i],i,left,right));
+    const heights = tracks.map((t,i)=>Math.max(52,t.height ?? 0,Math.ceil(widthOf(series[i].title)/(left-27))*16+14));
+    const bottom = top+heights.reduce((a,b)=>a+b,0);
+    const axis = horizontalAxis(values,left,right,top,bottom,opts);
+    let y=top;
+    return svg(w,bottom+34,axisName(measure),axisTitle(0,16,measure)+axis.markup+tracks.map((t,i)=>{
+      const h=heights[i], mid=y+h/2;
+      const content=textBox(0,y,left-24,h,series[i].title,'end')+atMarker(hues[i],left-14,mid,11)+hueGroup(hues[i],line(left,mid,right,mid,'q-grid')+t.render(mid));
+      y+=h;
+      return content;
+    }).join(''));
   });
 }
-
-export const sampleValue = (s, row) => formatValue(row.value, s.y.unit);

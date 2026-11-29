@@ -1,8 +1,9 @@
+export { mount } from '../../lib/inspect.mjs';
 import { identifier, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { formatValue } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { align, altOf, bindOne, result, rowIndex, rowLabel, sameAxis } from '../../lib/quantity/data.mjs';
-import { bars, barStyles } from '../../lib/quantity/bars.mjs';
+import { comparison, barStyles } from '../../lib/quantity/bars.mjs';
 
 export const id = 'threshold-bars';
 export const schema = object({ dataset: identifier, cutoff: object({ dataset: identifier, row: rowIndex }) });
@@ -20,7 +21,7 @@ export function compile({ dataset, cutoff }, ctx) {
     paragraph(`Cutoff: ${formatValue(limit, spec.y.unit)} (${thresholds.title} · ${cutoffLabel}).`),
     table([...raw.headers, 'Relative to cutoff'], raw.rows.map((r, i) => [...r, spec.rows[i].values[0] < limit ? 'Below' : spec.rows[i].values[0] > limit ? 'Above' : 'At cutoff']))]);
 }
-export const render = (spec, ctx) => bars(spec, ctx);
+export const render = (spec, ctx) => comparison(spec, ctx);
 export const styles = barStyles(id);
 
 function example(level, options, standards) {

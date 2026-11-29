@@ -1,8 +1,9 @@
+export { mount } from '../../lib/inspect.mjs';
 import { identifier, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { formatValue, seriesHues } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { bindOne, exactFallback as fallback, requireKind, result, round } from '../../lib/quantity/data.mjs';
-import { atMarker, chartStyles, e, fits, hueGroup, note, rect, responsive, svg, target, text } from '../../lib/quantity/chart.mjs';
+import { atMarker, chartStyles, e, fits, hueGroup, note, rect, record, responsive, svg, text } from '../../lib/quantity/chart.mjs';
 
 export const id = 'part-whole';
 export const schema = object({ dataset: identifier, mode: { type: 'string', enum: ['bar', 'grid'] } }, ['dataset']);
@@ -27,36 +28,36 @@ export function compile({ dataset, mode = 'bar' }, ctx) {
   return result({ mode, name: d.title, total, unit: d.y.unit, parts }, alt);
 }
 export const styles = chartStyles(id, `
-& .q-part-key { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.55rem 1rem; list-style:none; padding:0; margin-block:.65rem 0; }
-& .q-part-key li { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.15rem .45rem; align-items:center; padding-block:.3rem; border-block-start:1px solid var(--va-grid); font-size:.85rem; }
+& .q-part-key { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.55rem 1rem; list-style:none; padding:0; margin-block:0 .65rem; }
+& .q-part-key li { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.15rem .45rem; align-items:center; padding-block:.3rem; border-block-end:1px solid var(--va-grid); font-size:14px; }
 & .q-part-key .q-part-metrics { grid-column:2; display:flex; flex-wrap:wrap; gap:.15rem .55rem; font-variant-numeric:tabular-nums; }
 & .q-part-metrics > span { white-space:nowrap; color:var(--va-ink-3); }
 `);
 export function render({ mode, name, total, unit, parts }, { hue }) {
   const hues = seriesHues(hue.id, parts.length);
   const label = `${name} · Total ${formatValue(total, unit)}`;
-  const describe = p => `${p.label}: ${formatValue(p.value, unit)} of ${formatValue(total, unit)} · ${percent(p.share)}${mode === 'grid' ? ` · ${p.cells} squares` : ''}`;
-  const draw = responsive((w, narrow) => {
-    if (mode === 'grid') {
-      const cell = narrow ? 18 : 25, left = (w - 10 * cell) / 2;
-      let i = 0;
-      return svg(w, 10 * cell + 10, label, parts.map((p, s) => hueGroup(hues[s], Array.from({ length: p.cells }, () => {
-        const x = left + cell * (i % 10), y = 5 + cell * Math.floor(i++ / 10);
-        return rect(x + 1, y + 1, cell - 2, cell - 2, 'q-outline') + atMarker(hues[s], x + cell / 2, y + cell / 2, 8);
-      }).join(''))).join(''));
+  const rows = p => [['Part',p.value,unit],['Share',percent(p.share)],['Total',total,unit],...(mode==='grid'?[['Squares',p.cells]]:[])];
+  const legend = `<ul class="q-part-key">${parts.map((p,i)=>`<li>${atMarker(hues[i],8,8,16)}<bdi>${e(p.label)}</bdi><span class="q-part-metrics"><strong>${percent(p.share)}</strong><span>${e(formatValue(p.value,unit))}</span>${mode==='grid'?`<span>${p.cells} squares</span>`:''}</span></li>`).join('')}</ul>`;
+  return responsive((w,narrow)=>{
+    if (mode==='grid') {
+      const cell=narrow?20:25, left=(w-10*cell)/2;
+      let i=0;
+      const cells=parts.map((p,s)=>hueGroup(hues[s],Array.from({length:p.cells},()=>{
+        const x=left+cell*(i%10),y=8+cell*Math.floor(i++/10), cx=x+cell/2,cy=y+cell/2;
+        return record(rect(x+1,y+1,cell-2,cell-2,'q-outline'),cx,cy,s,p.label,hues[s],rows(p),{hit:[x,y,x+cell,y+cell]})+atMarker(hues[s],cx,cy,9);
+      }).join(''))).join('');
+      return legend+svg(w,10*cell+21,label,cells)+note('One square ≈ 1 percentage point (largest-remainder rounding).');
     }
-    let left = 2;
-    const marks = parts.map((p, i) => {
-      const width = p.share * (w - 4), center = left + width / 2;
-      const out = rect(left + 1, 4, Math.max(0, width - 2), 34, 'q-outline') +
-        (fits(p.label, width - 8) ? text(center, 25, p.label, 'middle', 'q-small') : '') +
-        (fits(percent(p.share), width - 6, 12) ? text(center, 57, percent(p.share), 'middle', 'q-value') : '');
-      left += width;
-      return hueGroup(hues[i], out);
-    });
-    return svg(w, 62, label, marks.join(''));
+    let left=0;
+    const segments=parts.map((p,i)=>{
+      const width=p.share*w,cx=left+width/2,x=left+1,bw=Math.max(0,width-2);
+      left+=width;
+      const h=hues[i],mark=rect(x,42,bw,36,'q-bar');
+      return hueGroup(h,record(mark,cx,60,i,p.label,h,rows(p))+(fits(p.label,bw-5)?text(cx,32,p.label,'middle','q-strong q-ink','data-va-axis-label=""'):'')+
+        (fits(percent(p.share),bw-5)?text(cx,100,percent(p.share),'middle','q-value') : ''));
+    }).join('');
+    return legend+svg(w,111,label,segments);
   });
-  return `${note(`Total · ${formatValue(total, unit)}`)}${draw}<ul class="q-part-key">${parts.map((p, i) => `<li tabindex="0" title="${e(describe(p))}" aria-label="${e(describe(p))}">${atMarker(hues[i], 8, 8, 16)}<bdi>${e(p.label)}</bdi><span class="q-part-metrics"><strong>${percent(p.share)}</strong><span>${e(formatValue(p.value, unit))}</span>${mode === 'grid' ? `<span>${p.cells} squares</span>` : ''}</span></li>`).join('')}</ul>${mode === 'grid' ? note(gridNote) : ''}`;
 }
 export const examples = [
   dataExample(id, 'introductory', { caption: 'Which surface covers most of the schoolyard?', prompt: 'Show each surface as part of the same measured area.',

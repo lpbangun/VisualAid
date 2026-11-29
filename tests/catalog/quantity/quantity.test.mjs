@@ -26,13 +26,13 @@ test('all quantity kinds compile using static capability and keep equivalent fal
   }
 });
 
-test('each rounded comparison bar keeps its value, including the long negative bar on mobile', () => {
+test('each signed comparison bar keeps its value, including the long negative bar on mobile', () => {
   const result = run(fixture('bar',1));
   const mobile = render(result).split('<div class="q-wide">')[0];
   const values = [...mobile.matchAll(/class="q-value[^\"]*">([^<]+)</g)].map(m => Number(m[1]));
   assert.deepEqual(values,result.spec.rows.map(r => r.values[0]));
-  assert.match(mobile,/q-value-on-blue">-2\.5</);
-  assert.match(mobile,/<path class="q-bar" d="M[^\"]+Q[^\"]+Z"/);
+  assert.match(mobile,/data-va-hue="magenta"[^>]*><rect[^>]*class="q-bar"/);
+  assert.match(mobile,/data-va-hue="blue"[^>]*><rect[^>]*class="q-bar"/);
 });
 
 test('nice domains include signed values, expose zero, and retain narrow spreads near the source limit', () => {
@@ -87,7 +87,7 @@ test('distribution summaries preserve raw observations and correctly handle incl
   const b = run(fixture('box'));
   assert.deepEqual(b.spec.series[0].five, [9, 11, 12, 16, 20]);
   const dots = render(run(fixture('dot-strip')));
-  assert.equal([...dots.matchAll(/class="q-dot-mark"/g)].length, 12); // six observations per responsive view
+  assert.equal([...dots.matchAll(/class="q-dot-mark"/g)].length, 18); // six observations per responsive view
 });
 
 test('threshold, bands and stat bind evidence rather than accepting writer-supplied values', () => {
@@ -115,7 +115,7 @@ test('heatmap binds every cell in the dense spectrogram and attention preserves 
   assert.equal(r.alt.at(-1).headers.length, 45);
   const html = render(r);
   assert.match(html, /Inspect exact cells/);
-  assert.equal([...html.matchAll(/class="q-heat-tint"/g)].length, 44 * 16 * 2 + 5);
+  assert.equal([...html.matchAll(/class="q-heat-tint"/g)].length, 44 * 16 * 3 + 5);
   const attention = fixture('heatmap');
   const a = run(attention), alt = compileFallback(attention.brief, attention.proposal, { evidence: attention.evidence });
   assert.deepEqual(a.bindings.matrices, ['attention']);

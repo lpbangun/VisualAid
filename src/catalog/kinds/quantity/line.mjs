@@ -1,3 +1,4 @@
+export { mount } from '../../lib/inspect.mjs';
 import { identifier, object, paragraph } from '../../contracts.mjs';
 import { bindOne, exactFallback, individualAlt, requireKind, result, unaligned } from '../../lib/quantity/data.mjs';
 import { dataExample } from '../../reference/examples.mjs';

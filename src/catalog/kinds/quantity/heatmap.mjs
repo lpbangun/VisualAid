@@ -1,9 +1,11 @@
+export { mount } from '../../lib/inspect.mjs';
 import { identifier, object, paragraph, requireAt } from '../../contracts.mjs';
+import { hueById } from '../../tokens.mjs';
 import { axisName, formatValue } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { renderBlock } from '../../frame.mjs';
 import { align, bindSeries, result, seriesIds } from '../../lib/quantity/data.mjs';
-import { axesHead, chartStyles, e, fits, key, note, rect, responsive, size, svg, target, text, title } from '../../lib/quantity/chart.mjs';
+import { axisTitle, chartStyles, e, fits, key, note, rect, record, responsive, size, svg, text, widthOf } from '../../lib/quantity/chart.mjs';
 import { matrixAlt } from './value-table.mjs';
 import { exactSource, matrixAltBlocks } from '../../lib/table-evidence.mjs';
 
@@ -39,13 +41,14 @@ export function compile(fields, ctx) {
   return result({ ...spec, seriesAxis, orientation, texture }, [paragraph(ramp), ...matrixAlt(spec, orientation === 'columns', seriesAxis)]);
 }
 
-const cell = (x, y, w, h, v, bins, textureClass) => {
+const cell = (x, y, w, h, v, bins, textureClass, mark) => {
   const bin = bins(v), r = Math.min(w, h) * [.065, .135, .205, .285, .375][bin];
-  return rect(x, y, w, h, 'q-heat-tint') + rect(x, y, w, h, `q-heat-level q-heat-${bin}`) +
+  return rect(x, y, w, h, 'q-heat-tint') + mark(rect(x, y, w, h, `q-heat-level q-heat-${bin}`)) +
     `<circle class="q-heat-dot q-dot-${bin} ${textureClass}" cx="${size(x + w / 2)}" cy="${size(y + h / 2)}" r="${size(r)}"/>`;
 };
 const sampled = (length, limit) => {
   const count = Math.min(length, Math.max(2, limit));
+  if (count === 1) return new Set([0]);
   return new Set(Array.from({ length: count }, (_, i) => Math.round(i * (length - 1) / (count - 1))));
 };
 export function render(spec) {
@@ -59,31 +62,34 @@ export function render(spec) {
   const xLabel = transpose ? seriesAxis : axisName(x), yLabel = transpose ? axisName(x) : seriesAxis;
   const values = rows.flatMap(r => r.values), min = Math.min(...values), max = Math.max(...values);
   const bins = v => min === max ? 2 : Math.min(4, Math.floor((v - min) / (max - min) * 5));
-  const reading = (i, j) => `${yLabel}: ${vertical[i]} · ${xLabel}: ${horizontal[j]} · ${formatValue(cellValue(i, j), y.unit)}`;
+
   const view = responsive((w, narrow) => {
-    const left = narrow ? 48 : 85, right = w - 7, top = 8;
+    const left = Math.min(narrow?82:128, Math.max(49,...vertical.map(s=>widthOf(s)+12))), right = w - 12, top = 39;
     const cellW = (right - left) / horizontal.length;
-    const cellH = Math.min(narrow ? 34 : 38, Math.max(3.2, (narrow ? 150 : 214) / vertical.length));
+    const cellH = Math.min(narrow ? 34 : 38, Math.max(3.2, (narrow ? 180 : 246) / vertical.length));
     const bottom = top + vertical.length * cellH;
-    const compact = cellW >= 25 && cellH >= 25;
+    const compact = cellW >= 38 && cellH >= 29;
     const xLimit = Math.min(10, Math.floor((right - left) / (narrow ? 39 : 51)));
     const xStride = Math.ceil(horizontal.length / xLimit);
     const xTicks = horizontal.every(s => /^-?\d+(?:\.\d+)?$/.test(s)) ? new Set(horizontal.flatMap((_,j) => j % xStride ? [] : [j])) : sampled(horizontal.length, xLimit);
     const stride = Math.max(1, Math.ceil(20 / cellH));
     const yTicks = new Set(vertical.flatMap((_,i) => (risingVertical ? vertical.length-1-i : i) % stride === (risingVertical ? stride-1 : 0) ? [i] : []));
     const textureClass = texture === 'dots' ? 'q-dot-always' : texture === 'none' || Math.min(cellW,cellH) * (narrow ? 1 : 1.6) < 14 ? 'q-dot-dense' : 'q-dot-auto';
-    const xNumbered = [...xTicks].some(j => !fits(horizontal[j], (right - left) / xTicks.size - 5, 11));
-    const yNumbered = [...yTicks].some(i => !fits(vertical[i], left - 9, 11));
+    const xNumbered = [...xTicks].some(j => !fits(horizontal[j], (right - left) / xTicks.size - 5, 14));
+    const yNumbered = [...yTicks].some(i => !fits(vertical[i], left - 9, 14));
     const marks = vertical.map((_, i) => horizontal.map((_, j) => {
       const px = left + j * cellW, py = top + i * cellH;
       const value = cellValue(i, j);
       const gap = compact ? 1 : 0;
-      return `<g>${title(reading(i, j))}${cell(px + gap, py + gap, cellW - gap * 2, cellH - gap * 2, value, bins, textureClass)}</g>`;
+      const cx=px+cellW/2, cy=py+cellH/2;
+      return cell(px+gap,py+gap,cellW-gap*2,cellH-gap*2,value,bins,compact && texture==='auto'?'q-dot-dense':textureClass,mark=>
+        record(mark,cx,cy,i,y.label,hueById.blue,[[xLabel,horizontal[j]],[yLabel,vertical[i]],[y.label,value,y.unit]],{hit:[px,py,px+cellW,py+cellH]})) +
+        (compact && texture!=='dots' && fits(formatValue(value),cellW-6) ? text(cx,cy+5,formatValue(value),'middle',`q-heat-number${bins(value)>=3?' q-heat-reverse':''}`) : '');
     }).join('')).join('');
-    const labels = vertical.map((label, i) => yTicks.has(i) ? text(left - 6, top + (i + .5) * cellH + 4, yNumbered ? i + 1 : label, 'end', 'q-small') : '').join('') +
-      horizontal.map((label, j) => xTicks.has(j) ? text(left + (j + .5) * cellW, bottom + 15, xNumbered ? j + 1 : label, j === 0 && cellW < 24 ? 'start' : j === horizontal.length - 1 && cellW < 24 ? 'end' : 'middle', 'q-small') : '').join('');
-    const focus = compact ? vertical.map((_, i) => horizontal.map((_, j) => target({ x: left + j * cellW, y: top + i * cellH, w: cellW, h: cellH }, reading(i, j), w, bottom + 22)).join('')).join('') : '';
-    return svg(w, bottom + (compact ? 57 : 22), `${axisName(y)}: ${yLabel} by ${xLabel}`, marks + rect(left, top, right - left, bottom - top, 'q-edge') + labels + focus) +
+    const labels = vertical.map((label, i) => yTicks.has(i) ? text(left - 6, top + (i + .5) * cellH + 4, yNumbered ? i + 1 : label, 'end', '', 'data-va-axis-label=""') : '').join('') +
+      horizontal.map((label, j) => xTicks.has(j) ? text(left + (j + .5) * cellW, bottom + 15, xNumbered ? j + 1 : label, j === 0 && cellW < 24 ? 'start' : j === horizontal.length - 1 && cellW < 24 ? 'end' : 'middle', '', 'data-va-axis-label=""') : '').join('');
+    return svg(w,bottom+54,`${axisName(y)}: ${yLabel} by ${xLabel}`,axisTitle(0,16,{label:yLabel})+marks+rect(left,top,right-left,bottom-top,'q-edge')+labels+
+      axisTitle((left+right)/2,bottom+45,{label:xLabel},'middle')) +
       (yNumbered ? note(`${yLabel} labels`) + key(vertical) : '') + (xNumbered ? note(`${xLabel} labels`) + key(horizontal) : '');
   });
   const steps = min === max ? [2] : [0,1,2,3,4];
@@ -91,9 +97,12 @@ export function render(spec) {
   const legend = `<div class="q-heat-key"><svg width="240" height="12" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true">${steps.map((v,i) => rect(i*240/steps.length,0,240/steps.length,12,'q-heat-tint') + rect(i*240/steps.length,0,240/steps.length,12,`q-heat-level q-heat-${v}`)).join('')}</svg><div class="q-heat-scale" aria-label="Colour scale for ${e(y.label)}">${marks.map(n => `<bdi>${e(formatValue(+n.toPrecision(6), y.unit))}</bdi>`).join('')}</div></div>`;
   const dense = horizontal.length > 8 || vertical.length > 6;
   const inspect = dense ? `<details class="q-heat-inspect"><summary>Inspect exact cells</summary><div role="region" aria-label="Exact cells; scroll across columns" tabindex="0">${renderBlock((exact ?? matrixAlt(spec, false, seriesAxis))[1])}</div></details>` : '';
-  return axesHead({ label: `${risingVertical ? '↑' : '↓'} ${yLabel}` }, { label: `→ ${xLabel}` }) + view + `<div class="q-heat-meta"><strong>${e(axisName(y))}</strong>${legend}</div>` + note(texture === 'dots' ? ramp : 'Darker cells indicate higher values. Open the table for exact readings.') + inspect;
+  return `<div class="q-heat-meta"><strong>${e(axisName(y))}</strong>${legend}</div>` + view + inspect;
 }
 export const styles = chartStyles(id, `
+& .q-chart .q-heat-number { fill:var(--va-ink); font-weight:600; }
+& .q-chart .q-heat-reverse { fill:var(--va-paper); }
+& .q-heat-dot { pointer-events:none; }
 & .q-heat-tint { fill: var(--va-hue-tint); }
 & .q-heat-level { fill: var(--va-hue-ink); }
 & .q-heat-0 { opacity: 0; }
@@ -102,15 +111,16 @@ export const styles = chartStyles(id, `
 & .q-heat-3 { fill: var(--va-hue-mark); }
 & .q-heat-dot { fill: var(--va-ink); }
 & :is(.q-dot-3, .q-dot-4) { fill: var(--va-paper); }
-& .q-heat-meta { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .35rem 1rem; align-items: start; font-size: .85rem; }
-& .q-heat-meta strong { font-weight: 500; }
+& .q-heat-meta { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .35rem 1rem; align-items: start; font-size: 14px; }
+& .q-heat-meta { max-width:750px; margin:0 auto 14px; }
+& .q-heat-meta strong { font-weight: 650; }
 & .q-heat-key svg { display: block; inline-size: 100%; }
 & .q-heat-scale { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; margin-top: .25rem; }
 & .q-dot-dense { display: none; }
 @container (width < 825px) { & .q-wide .q-dot-auto { display: none; } }
 & + .va-alt > table, & .q-heat-inspect > div { display: block; max-width: 100%; overflow: auto; }
-& + .va-alt :is(th, td), & .q-heat-inspect :is(th, td) { white-space: nowrap; font-size: .85rem; }
-& .q-heat-inspect { font-size: .85rem; }
+& + .va-alt :is(th, td), & .q-heat-inspect :is(th, td) { white-space: nowrap; font-size: 14px; }
+& .q-heat-inspect { font-size: 14px; }
 & .q-heat-inspect > div { max-height: 19rem; }
 & .q-heat-inspect thead { position: sticky; top: 0; }
 @media (forced-colors: active) {

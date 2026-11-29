@@ -1,8 +1,9 @@
+export { mount } from '../../lib/inspect.mjs';
 import { object, paragraph, table } from '../../contracts.mjs';
 import { formatValue } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { bindSeries, exactFallback as fallback, individualAlt, result, round, seriesIds, unaligned } from '../../lib/quantity/data.mjs';
-import { line, rect } from '../../lib/quantity/chart.mjs';
+import { line, rect, record, reading, text } from '../../lib/quantity/chart.mjs';
 import { distributionStyles, strips } from '../../lib/quantity/distributions.mjs';
 
 export const id = 'box';
@@ -20,16 +21,24 @@ export function compile({ datasets }, ctx) {
   return result({ series }, [paragraph(method), table(['Group', ...headers], series.map(s => [s.title, ...s.five.map(v => formatValue(v, s.y.unit))])), ...series.flatMap(individualAlt)]);
 }
 export const styles = distributionStyles(id);
-export const render = ({ series }) => strips(series, (s, x) => {
-  const [lo, q1, middle, q3, hi] = s.five.map(x);
-  return { markup: line(lo, 0, hi, 0, 'q-edge') + line(lo, -7, lo, 7, 'q-edge') + line(hi, -7, hi, 7, 'q-edge') +
-    rect(q1, -12, q3 - q1, 24, 'q-outline') + line(middle, -12, middle, 12, 'q-trace') };
-}, s => `${s.title} · ${s.five.map((v, i) => `${headers[i]} ${formatValue(v, s.y.unit)}`).join(' · ')}`) + `<p class="q-note">${method}</p>`;
+export const render = ({ series }, { hue }) => strips(series,hue,(s,x,h,i,left,right)=>{
+  const [lo,q1,middle,q3,hi]=s.five.map(x);
+  return {height:i===0 ? 80 : 60,render:mid=>{
+    const ticks=s.five.map((v,j)=>{
+      const xx=x(v), inner=j>0 && j<4;
+      const yy=j===1 ? mid-8 : j===3 ? mid+8 : mid;
+      return record(line(xx,yy-(inner?9:8),xx,yy+(inner?9:8),j===2?'q-median':'q-whisker'),xx,yy,i,s.title,h,[['Statistic',headers[j]],reading(s.y,v)]);
+    }).join('');
+    const anatomy=i===0 ? text(Math.max(left+29,Math.min(middle,right-28)),mid-33,'Median','middle','q-strong','data-va-axis-label=""') +
+      line(middle,mid-27,middle,mid-15,'q-drop')+text(Math.max(left+42,Math.min((q1+q3)/2,right-41)),mid+33,'Middle half','middle','q-ink','data-va-axis-label=""') : '';
+    return line(lo,mid,hi,mid,'q-whisker')+rect(q1,mid-14,q3-q1,28,'q-outline')+ticks+anatomy;
+  }};
+});
 export const examples = [
   dataExample(id, 'introductory', { caption: 'How spread out are the quiz scores?', prompt: 'Show the middle half and the full span of scores.', category: 'Student', labels: ['A', 'B', 'C', 'D', 'E', 'F', 'G'],
     unit: 'points', measure: 'Quiz score', series: [['quiz', 'Quiz scores', [9, 11, 12, 12, 15, 16, 20]]], fields: { datasets: ['quiz'] } }),
   dataExample(id, 'advanced', { caption: 'Recovery time across three habitat treatments', prompt: 'Compare central recovery time and dispersion. Identify the treatment with the longest upper whisker.',
     category: 'Plot', x: Array.from({ length: 11 }, (_, i) => i + 1), xUnit: '1', unit: 'days', measure: 'Recovery time',
-    series: [['seed', 'Reseeded', [18, 20, 20, 21, 23, 24, 25, 26, 28, 31, 38]], ['mulch', 'Mulched', [15, 16, 18, 21, 21, 22, 23, 23, 25, 27, 28]],
+    series: [['seed', 'Reseeded', [15, 19, 21, 22, 24, 26, 27, 28, 30, 34, 41]], ['mulch', 'Mulched', [12, 15, 17, 19, 20, 22, 24, 25, 27, 28, 32]],
       ['control', 'Untreated', [19, 22, 22, 25, 26, 28, 33, 35, 37, 42, 62]]], fields: { datasets: ['seed', 'mulch', 'control'] } }),
 ];

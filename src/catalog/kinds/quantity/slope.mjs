@@ -1,8 +1,11 @@
+export { mount } from '../../lib/inspect.mjs';
 import { object, table } from '../../contracts.mjs';
-import { formatValue, seriesHues } from '../../drawing.mjs';
+import { axisName, lineStyle, seriesHues } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { align, altOf, bindSeries, exactFallback as fallback, result, round, seriesIds, signed } from '../../lib/quantity/data.mjs';
-import { atMarker, axesHead, chartStyles, e, fits, hueGroup, line, responsive, svg, text, title, verticalAxis } from '../../lib/quantity/chart.mjs';
+import { axisTitle, dot, hueGroup, line, reading, record, responsive, seriesKey, svg, text, verticalAxis, widthOf } from '../../lib/quantity/chart.mjs';
+
+import { endLabels, xyStyles } from '../../lib/quantity/xy.mjs';
 
 export const id = 'slope';
 export const schema = object({ datasets: seriesIds(2, 2) });
@@ -15,48 +18,35 @@ export function compile({ datasets }, ctx) {
   const trend = r => r.change === 0 ? 'No change' : r.change > 0 ? 'Rose' : 'Fell';
   return result({ ...spec, rows }, [measure, table([...raw.headers, 'Change', 'Direction'], raw.rows.map((r, i) => [...r, signed(rows[i].change, changeUnit(spec.y.unit)), trend(rows[i])]))]);
 }
-export const styles = chartStyles(id, `
-& .q-slopes { list-style: none; padding: 0; margin-block: .5rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .3rem .5rem; }
-& .q-slopes li { min-height: 24px; font-size: .85rem; }
-& .q-slopes li:is(:hover, :focus-visible) { background: var(--va-paper-2); }
-& .q-slopes li span { display: none; }
-& .q-slopes li:is(:hover, :focus-visible) span { display: inline; }
-`);
+export const styles = xyStyles(id);
 export function render({ x, y, rows, series }, { hue }) {
-  const hues = seriesHues(hue.id, Math.min(rows.length, 4));
-  const hueOf = i => rows.length <= 4 ? hues[i] : hues[0];
-  const detail = r => `${formatValue(r.values[0], y.unit)} → ${formatValue(r.values[1], y.unit)} · ${signed(r.change, changeUnit(y.unit))}`;
-  return axesHead(y, x) + responsive((w, narrow) => {
-    const top = 42, bottom = Math.max(narrow ? 178 : 248, top + (rows.length - 1) * 15), left = narrow ? 39 : 59, before = narrow ? 63 : 137, after = narrow ? 151 : 396;
-    const shortHeadings = series.every(s => fits(s, narrow ? 92 : 178));
-    const a = verticalAxis(rows.flatMap(r => r.values), left, after, top, bottom, { divisions: 4 });
-    const names = rows.map(r => fits(r.label, w - after - 15, 12));
-    const labelY = new Map();
-    const ranked = rows.map((r, i) => [a.scale(r.values[1]), i]).sort(([a], [b]) => a - b);
-    ranked.forEach(([p, i], order) => {
-      // A simple vertical sweep and end constraint for nonoverlapping endpoints.
-      const step = rows.length > 10 ? 12 : 15;
-      const end = Math.min(bottom + 9 - (ranked.length - 1 - order) * step, Math.max(p, order ? labelY.get(ranked[order - 1][1]) + step : top - 3));
-      labelY.set(i, end);
-    });
-    return svg(w, bottom + 19, `${y.label}: ${series[0]} versus ${series[1]}`, a.markup +
-      line(before, top - 7, before, bottom, 'q-grid') + line(after, top - 7, after, bottom, 'q-grid') +
-      text(before, 23, shortHeadings ? series[0] : '①', 'middle', 'q-strong') +
-      text(after, 23, shortHeadings ? series[1] : '②', 'middle', 'q-strong') +
-      rows.map((r, i) => {
-        const h = hueOf(i), [a0, a1] = r.values.map(a.scale);
-        const dash = rows.length <= 4 ? (h.dash === 'solid' ? 'none' : h.dash) : ['none', '9 5', '2 4', '9 4 2 4'][i % 4];
-        return hueGroup(h, title(`${r.label}: ${detail(r)}`) + `<path d="M ${before} ${a0} L ${after} ${a1}" class="q-trace" stroke-dasharray="${dash}"/>` + atMarker(h, before, a0) + atMarker(h, after, a1));
-      }).join('') + rows.map((r, i) => (names[i] ? line(after, a.scale(r.values[1]), after + 11, labelY.get(i), 'q-base') +
-        text(after + 13, labelY.get(i) + 4, r.label, 'start', 'q-small') : '')).join('')) +
-      (shortHeadings ? '' : `<div class="q-head"><bdi>① ${e(series[0])}</bdi><bdi>② ${e(series[1])}</bdi></div>`);
-  }) + `<ol class="q-slopes">${rows.map(r => `<li tabindex="0" aria-label="${e(`${r.label}: ${detail(r)}`)}"><bdi>${e(r.label)}</bdi> <strong>${r.change > 0 ? '↑' : r.change < 0 ? '↓' : '—'} ${e(signed(r.change, changeUnit(y.unit)))}</strong><span> · <bdi>${e(formatValue(r.values[0], y.unit))} → ${e(formatValue(r.values[1], y.unit))}</bdi></span></li>`).join('')}</ol>`;
+  const palette = seriesHues(hue.id,4);
+  const hues = rows.map((_,i)=>palette[i%palette.length]);
+  return responsive((w,narrow)=>{
+    const left=narrow?44:57, top=44, bottom=top+Math.max(narrow?204:254,rows.length*20);
+    const reserve=Math.max(...rows.map(r=>widthOf(r.label)))+19;
+    const direct=reserve < w*.44;
+    const right=w-(direct?reserve:20), start=left+24;
+    const a=verticalAxis(rows.flatMap(r=>r.values),left,right,top,bottom,{divisions:5});
+    const ends=rows.map((r,i)=>({x:right,y:a.scale(r.values[1]),name:r.label,h:hues[i]}));
+    const marks=rows.map((r,i)=>{
+      const h=hues[i], [before,after]=r.values.map(a.scale);
+      const trace=`<path d="M ${start} ${before} L ${right} ${after}" class="q-trace" stroke-dasharray="${lineStyle(h)}"/>`;
+      return hueGroup(h,trace+r.values.map((v,j)=>{
+        const xx=j?right:start, yy=a.scale(v);
+        return record(dot(xx,yy,i),xx,yy,i,r.label,h,[reading({label:x.label},series[j]),reading(y,v),['Change',signed(r.change,changeUnit(y.unit))]]);
+      }).join(''));
+    }).join('');
+    return (!direct ? seriesKey(hues,rows.map(r=>r.label)):'')+svg(w,bottom+38,`${axisName(y)} by ${axisName(x)}`,axisTitle(left,16,y)+a.markup+
+      line(left,bottom,right,bottom,'q-axis')+series.map((s,j)=>text(j?right:start,bottom+24,s,'middle','q-strong','data-va-axis-label=""')).join('')+
+      marks+(direct?endLabels(ends,right,top,bottom):''),{axis:'x',crosshair:[left,bottom,top],together:true});
+  });
 }
 export const examples = [
   dataExample(id, 'introductory', { caption: 'Which seedlings reached closer to the light?', prompt: 'Compare heights at two observations for the same three seedlings.',
     category: 'Seedling', labels: ['Bean', 'Pea', 'Corn'], measure: 'Height', unit: 'cm',
     series: [['day-1', 'Day 1', [6, 4, 8]], ['day-7', 'Day 7', [11, 12, 10]]], fields: { datasets: ['day-1', 'day-7'] } }),
   dataExample(id, 'advanced', { caption: 'Turnout shifted across wards', prompt: 'Distinguish increases, decreases and a tie across two local elections; compare changes in percentage points.',
-    category: 'Ward', labels: ['Northeast', 'Station', 'Heights', 'Civic', 'West Bank', 'West Gate'], measure: 'Voter turnout', unit: '%',
-    series: [['old', '2018', [63, 53, 51, 49, 47, 42]], ['new', '2022', [55, 59, 54, 49, 53, 48]]], fields: { datasets: ['old', 'new'] } }),
+    category: 'Ward', labels: ['Northeast', 'Station', 'Heights', 'Civic', 'West Bank'], measure: 'Voter turnout', unit: '%',
+    series: [['old', '2018', [63, 53, 51, 49, 45]], ['new', '2022', [55, 59, 52, 49, 57]]], fields: { datasets: ['old', 'new'] } }),
 ];

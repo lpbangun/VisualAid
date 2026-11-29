@@ -1,8 +1,10 @@
+export { mount } from '../../lib/inspect.mjs';
 import { identifier, object, paragraph, requireAt, table } from '../../contracts.mjs';
+import { hueById } from '../../tokens.mjs';
 import { axisName } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { bindOne, exactFallback as fallback, individualAlt, result, rowLabel } from '../../lib/quantity/data.mjs';
-import { barEnd, chartStyles, horizontalAxis, note, rect, responsive, svg, target, text, title, verticalAxis } from '../../lib/quantity/chart.mjs';
+import { axisTitle, chartStyles, horizontalAxis, line, record, rect, responsive, svg, text, verticalAxis } from '../../lib/quantity/chart.mjs';
 
 export const id = 'histogram';
 export const schema = object({ dataset: identifier, bins: { type: 'integer', minimum: 2, maximum: 8, description: 'Number of equal-width bins over the source observations (dataset y values).' } }, ['dataset']);
@@ -16,34 +18,40 @@ export function compile({ dataset, bins = 5 }, ctx) {
   const observations = d.rows.map(r => Math.round(r.y * 1e6));
   const low = Math.min(...observations), high = Math.max(...observations);
   const count = low === high ? 1 : bins;
-  const span = Math.max(1, Math.ceil((high - low) / count));
-  const buckets = Array.from({ length: count }, (_, i) => ({ from: (low + i * span) / 1e6, to: (low + (i + 1) * span) / 1e6, count: 0 }));
-  observations.forEach(v => buckets[Math.min(count - 1, Math.floor((v - low) / span))].count++);
+  const rough = Math.max(1, (high - low) / count);
+  const base = 10 ** Math.floor(Math.log10(rough));
+  let span = Math.ceil(base * [1, 2, 2.5, 5, 10].find(step => step * base >= rough));
+  let start = Math.floor(low / span) * span;
+  while (start + count * span < high) {
+    const next = span + 1;
+    const magnitude = 10 ** Math.floor(Math.log10(next));
+    span = Math.ceil(magnitude * [1, 2, 2.5, 5, 10].find(step => step * magnitude >= next));
+    start = Math.floor(low / span) * span;
+  }
+  const buckets = Array.from({ length: count }, (_, i) => ({ from: (start + i * span) / 1e6, to: (start + (i + 1) * span) / 1e6, count: 0 }));
+  observations.forEach(v => buckets[Math.min(count - 1, Math.floor((v - start) / span))].count++);
   return result({ name: d.title, measurement: d.y, buckets }, [paragraph(`${d.title} · ${axisName(d.y)}. ${policy}`),
     table(['Interval', 'Count'], buckets.map((b, i) => [range(b, i === count - 1), String(b.count)])),
     ...individualAlt({ ...d, rows: d.rows.map(r => ({ label: rowLabel(d, r), value: r.y, name: r.x !== undefined ? r.object?.label : undefined })) })]);
 }
 export const styles = chartStyles(id);
 export function render({ name, measurement, buckets }) {
-  return responsive((w, narrow) => {
-    const left = narrow ? 37 : 52, right = w - (narrow ? 46 : 53), top = 38, bottom = narrow ? 156 : 221;
-    const y = verticalAxis(buckets.map(b => b.count), left, right, top, bottom, { integer: true, zero: true });
-    const x = horizontalAxis([buckets[0].from, buckets.at(-1).to], left, right, top, bottom, { divisions: narrow ? 2 : 5 });
-    const marks = buckets.map(b => {
-      const l = x.scale(b.from), r = x.scale(b.to), cy = y.scale(b.count);
-      return (b.count ? barEnd(bottom,cy,l,r-l,true) : '') + text((l + r) / 2, cy - 5, b.count, 'middle', 'q-value');
+  const hue=hueById.blue, count={label:'Count'};
+  return responsive((w,narrow)=>{
+    const left=42,right=w-22,top=52,bottom=top+(narrow?183:219);
+    const y=verticalAxis(buckets.map(b=>b.count),left,right,top,bottom,{integer:true,zero:true,divisions:4});
+    const domain=[buckets[0].from,buckets.at(-1).to];
+    const ticks=[...buckets.filter((_,i)=>!narrow || buckets.length<=5 || i%2===0).map(b=>b.from),domain[1]];
+    const x=horizontalAxis(domain,left,right,top,bottom,{grid:false,domain,ticks});
+    const marks=buckets.map((b,i)=>{
+      const l=x.scale(b.from),r=x.scale(b.to),cy=y.scale(b.count),cx=(l+r)/2;
+      const shape=b.count ? rect(l+.3,cy,r-l-.6,bottom-cy,'q-bar') : line(l+.3,bottom,r-.3,bottom,'q-base');
+      return record(shape,cx,cy,0,name,hue,[[measurement.label,range(b,i===buckets.length-1),measurement.unit],['Count',b.count]],{hit:[l,top-10,r,bottom+1]})+
+        text(cx,cy-8,b.count,'middle','q-value');
     }).join('');
-    const inspection = [];
-    const label = (b, i) => `${range(b, i === buckets.length - 1)}${measurement.unit === '1' ? '' : ` ${measurement.unit}`} · ${b.count} ${b.count === 1 ? 'observation' : 'observations'}`;
-    const minimum = Math.ceil(25 / (x.scale(buckets[0].to) - x.scale(buckets[0].from)));
-    for (let i = 0; i < buckets.length; i += minimum) {
-      const slice = buckets.slice(i, i + minimum), l = x.scale(slice[0].from), r = x.scale(slice.at(-1).to);
-      const readings = slice.map((b, j) => label(b, i + j)).join(' / ');
-      inspection.push(r - l >= 24 ? target({ x: l, y: top, w: r - l, h: bottom - top }, readings, w, 0) :
-        `<g>${title(readings)}${rect(l, top, r - l, bottom - top, 'q-hit')}</g>`);
-    }
-    return svg(w, bottom + 48, `${name} · Count by ${axisName(measurement)}`, x.markup + y.markup + marks + text(left,15,'Count','start','q-axis-title') + text((left+right)/2,bottom+42,axisName(measurement),'middle','q-axis-title') + inspection.join(''));
-  }) + note(policy);
+    return svg(w,bottom+54,`${name} · Count by ${axisName(measurement)}`,axisTitle(left,16,count)+y.markup+x.markup+marks+
+      line(left,bottom,right,bottom,'q-base')+axisTitle((left+right)/2,bottom+46,measurement,'middle'),{axis:'x'});
+  });
 }
 export const examples = [
   dataExample(id, 'introductory', { caption: 'How long were the class jumps?', prompt: 'Group the jump distances into intervals and find the most common interval.', category: 'Trial', x: [1, 2, 3, 4, 5, 6, 7, 8, 9], xUnit: '1',

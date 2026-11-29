@@ -1,8 +1,9 @@
+export { mount } from '../../lib/inspect.mjs';
 import { object, requireAt, table } from '../../contracts.mjs';
 import { formatValue } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { align, altOf, bindSeries, exactFallback as fallback, result, round, seriesIds } from '../../lib/quantity/data.mjs';
-import { bars, barStyles } from '../../lib/quantity/bars.mjs';
+import { comparison, barStyles } from '../../lib/quantity/bars.mjs';
 
 export const id = 'stacked-bar';
 export const schema = object({ datasets: seriesIds() });
@@ -15,7 +16,7 @@ export function compile({ datasets }, ctx) {
   return result(spec, [measure, table([...original.headers, 'Total'], original.rows.map((row, i) => [...row,
     formatValue(round(spec.rows[i].values.reduce((a, v) => a + v, 0)), spec.y.unit)]))]);
 }
-export const render = (spec, ctx) => bars(spec, ctx, 'stack');
+export const render = (spec, ctx) => comparison(spec, ctx, 'stack');
 export const styles = barStyles(id);
 export const examples = [
   dataExample(id, 'introductory', { caption: 'What fills each lunch box?', prompt: 'Compare total food portions and see how fruit and sandwiches contribute.',

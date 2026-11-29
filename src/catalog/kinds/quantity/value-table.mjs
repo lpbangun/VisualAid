@@ -75,10 +75,10 @@ export function render({ blocks, text, units = [] }) {
 }
 export const styles = chartStyles(id, `
 & .q-sheet { max-inline-size: 100%; overflow-x: auto; }
-& .va-visual > p { font-weight: 650; font-size: .9rem; }
-& .q-sheet .va-table { font-size: .86rem; border-block-start: 2px solid var(--va-hue-ink); }
+& > p { font-weight: 650; font-size: 15px; }
+& .q-sheet .va-table { font-size: 14px; border-block-start: 2px solid var(--va-hue-ink); }
 & .q-sheet .va-table thead { background: var(--va-hue-tint); }
-& .q-sheet .va-table tbody tr:nth-child(even) { background: var(--va-paper-2); }
+& .q-sheet .va-table tbody tr:nth-child(even) { background: var(--va-paper-3); }
 & .q-sheet .va-table tbody th { font-weight: 600; }
 & .q-sheet:not(.q-sheet-text) .va-table :is(th, td):not(:first-child) { text-align: end; }
 & .q-sheet .va-table :is(th, td) { padding: .5rem .55rem; }

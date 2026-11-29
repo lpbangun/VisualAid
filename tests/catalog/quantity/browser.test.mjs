@@ -32,17 +32,9 @@ test('quantity atlas fits narrow and wide notebooks and exposes details without 
       if (sideBySide) assert.ok(bars.every(b => Math.abs(b.bottom - bars[0].bottom) < 0.001));
       else assert.ok(bars.every((b,i) => Math.abs(b.x - bars[0].x) < .001 && (!i || b.y>bars[i-1].y)));
       assert.equal(await chart.locator('.q-value').count(), await chart.locator('.q-bar').count());
-      const goal = chart.locator('.q-target').first();
-      await chart.focus().catch(() => {});
-      await goal.focus();
-      assert.ok(await goal.locator('.q-tip').isVisible());
-      assert.match(await goal.locator('.q-tip').textContent(), /Central · 2021: 71%/);
-      assert.ok(await goal.locator('.q-hit').evaluate(hit => {
-        const rect = hit.getBoundingClientRect();
-        return rect.width >= 24 && rect.height >= 24 && getComputedStyle(hit).stroke !== 'none';
-      }));
-      await page.keyboard.press('Tab');
-      assert.match(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), /Harbor/);
+      assert.equal(await groups.locator('[tabindex]').count(), 0);
+      assert.equal(await groups.locator('.va-inspect-tip').count(), 0);
+      assert.match(await chart.locator('[data-va-datum]').first().getAttribute('data-va-datum'), /Central.*71/);
       const threshold = page.locator('[data-va-kind="threshold-bars"] .q-chart:visible').last();
       const overlapsCutoff = await threshold.evaluate(svg => {
         const x = svg.querySelector('.q-limit').getBoundingClientRect().left;

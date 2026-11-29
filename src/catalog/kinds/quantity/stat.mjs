@@ -20,11 +20,11 @@ export function compile({ dataset, headline, comparison }, ctx) {
 }
 export const render = ({ title, measure, current, baseline, unit, delta }) => `<div class="q-stat"><header>${e(title)} · ${e(measure)}</header><div class="q-headline"><strong>${e(formatValue(current.value, unit))}</strong><bdi>${e(current.label)}</bdi></div><div class="q-comparison"><strong>${delta > 0 ? '↑' : delta < 0 ? '↓' : '—'} ${e(signed(delta, deltaUnit(unit)))}</strong> vs <bdi>${e(baseline.label)}</bdi> (${e(formatValue(baseline.value, unit))})</div></div>`;
 export const styles = chartStyles(id, `
-& .q-stat { border-inline-start: 5px solid var(--va-hue-mark); padding: .85rem 1rem; background: var(--va-hue-tint); }
-& .q-stat header { font-size: .87rem; font-weight: 650; }
+& .q-stat { padding: 7px 8px; }
+& .q-stat header { font-size: 15px; font-weight: 650; }
 & .q-headline { display: flex; flex-wrap: wrap; column-gap: .75rem; align-items: baseline; }
-& .q-headline strong { color: var(--va-hue-ink); font-size: clamp(2.35rem, 8vw, 3.6rem); letter-spacing: -.055em; line-height: 1.13; font-variant-numeric: tabular-nums; }
-& .q-comparison { margin-block-start: .35rem; font-size: .9rem; }
+& .q-headline strong { color: var(--va-hue-ink); font-size: 28px; line-height: 1.13; font-variant-numeric: tabular-nums; }
+& .q-comparison { margin-block-start: .35rem; font-size: 15px; }
 @media (forced-colors: active) { & .q-stat { border-color: currentColor; } }
 `);
 export const examples = [

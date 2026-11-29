@@ -1,8 +1,9 @@
+export { mount } from '../../lib/inspect.mjs';
 import { identifier, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { axisName, formatValue } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { align, bindOne, result, sameAxes, seriesIds } from '../../lib/quantity/data.mjs';
-import { bars, barStyles } from '../../lib/quantity/bars.mjs';
+import { comparison, barStyles } from '../../lib/quantity/bars.mjs';
 
 export const id = 'banded-bars';
 export const schema = object({ dataset: identifier, bands: seriesIds(2, 4) });
@@ -25,7 +26,7 @@ export function compile({ dataset, bands }, ctx) {
   return result(spec, [paragraph(`${spec.series[0]} · ${axisName(spec.y)}`), table(['Band', spec.x.label, axisName(spec.y)],
     spec.bands.flatMap(b => spec.rows.slice(b.start, b.end).map(r => [b.label, r.label, formatValue(r.values[0], spec.y.unit)])))]);
 }
-export const render = (spec, ctx) => bars(spec, ctx);
+export const render = (spec, ctx) => comparison(spec, ctx);
 export const styles = barStyles(id);
 function example(level, options, slices) {
   const e = dataExample(id, level, { ...options, fields: { dataset: options.series[0][0], bands: slices.map((_, i) => `band-${i}`) } });

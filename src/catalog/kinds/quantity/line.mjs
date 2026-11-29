@@ -16,7 +16,7 @@ export const styles = xyStyles(id);
 export { exactFallback as fallback };
 
 export const examples = [
-  dataExample(id, 'introductory', { caption: 'A melting ice cube warms the water', prompt: 'Trace the measured water temperature and spot where the rate of warming slows.',
+  dataExample(id, 'introductory', { caption: 'How the ice-water mixture warmed', prompt: 'Trace the measured water temperature and spot where the rate of warming slows.',
     category: 'Elapsed time', x: [0, 2, 4, 6, 8, 10], xUnit: 'min', measure: 'Water temperature', unit: '°C',
     series: [['water', 'Ice-water mixture', [0, 0, 1, 4, 6, 7]]], fields: { dataset: 'water' } }),
   dataExample(id, 'advanced', { caption: 'Recession and recovery at uneven sample dates', prompt: 'Show the change in output and preserve the real gaps between observations.',

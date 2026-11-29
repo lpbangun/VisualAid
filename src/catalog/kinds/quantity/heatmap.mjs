@@ -34,11 +34,13 @@ export function render(spec) {
   const transpose = orientation === 'columns';
   const axisValues = rows.map(r => r.x === undefined ? r.label : formatValue(r.x));
   const horizontal = transpose ? series : axisValues;
-  const vertical = transpose ? axisValues : series;
+  const risingVertical = transpose && rows[0].x !== undefined;
+  const vertical = transpose ? (risingVertical ? axisValues.slice().reverse() : axisValues) : series;
+  const cellValue = (i, j) => transpose ? rows[risingVertical ? rows.length - 1 - i : i].values[j] : rows[j].values[i];
   const xLabel = transpose ? seriesAxis : axisName(x), yLabel = transpose ? axisName(x) : seriesAxis;
   const values = rows.flatMap(r => r.values), min = Math.min(...values), max = Math.max(...values);
   const bins = v => min === max ? 2 : Math.min(4, Math.floor((v - min) / (max - min) * 5));
-  const reading = (i, j) => `${yLabel}: ${vertical[i]} · ${xLabel}: ${horizontal[j]} · ${formatValue(transpose ? rows[i].values[j] : rows[j].values[i], y.unit)}`;
+  const reading = (i, j) => `${yLabel}: ${vertical[i]} · ${xLabel}: ${horizontal[j]} · ${formatValue(cellValue(i, j), y.unit)}`;
   const view = responsive((w, narrow) => {
     const left = narrow ? 48 : 85, right = w - 7, top = 8;
     const cellW = (right - left) / horizontal.length;
@@ -51,7 +53,7 @@ export function render(spec) {
     const yNumbered = [...yTicks].some(i => !fits(vertical[i], left - 9, 11));
     const marks = vertical.map((_, i) => horizontal.map((_, j) => {
       const px = left + j * cellW, py = top + i * cellH;
-      const value = transpose ? rows[i].values[j] : rows[j].values[i];
+      const value = cellValue(i, j);
       const gap = compact ? 1 : 0;
       return `<g>${title(reading(i, j))}${cell(px + gap, py + gap, cellW - gap * 2, cellH - gap * 2, value, bins)}</g>`;
     }).join('')).join('');
@@ -65,7 +67,7 @@ export function render(spec) {
   const legend = `<div class="q-heat-key"><bdi>${e(formatValue(min, y.unit))}</bdi><svg width="${scale.length * 24}" height="18" viewBox="0 0 ${scale.length * 24} 18" aria-hidden="true">${scale.map((v, i) => cell(i * 24 + 1, 1, 22, 16, v, bins)).join('')}</svg>${min === max ? '' : `<bdi>${e(formatValue(max, y.unit))}</bdi>`}</div>`;
   const dense = horizontal.length > 8 || vertical.length > 6;
   const inspect = dense ? `<details class="q-heat-inspect"><summary>Inspect exact cells</summary><div role="region" aria-label="Exact cells; scroll across columns" tabindex="0">${renderBlock(matrixAlt(spec, false, seriesAxis)[1])}</div></details>` : '';
-  return axesHead({ label: `↓ ${yLabel}` }, { label: `→ ${xLabel}` }) + view + `<div class="q-heat-meta"><strong>${e(axisName(y))}</strong>${legend}</div>` + note(ramp) + inspect;
+  return axesHead({ label: `${risingVertical ? '↑' : '↓'} ${yLabel}` }, { label: `→ ${xLabel}` }) + view + `<div class="q-heat-meta"><strong>${e(axisName(y))}</strong>${legend}</div>` + note(ramp) + inspect;
 }
 export const styles = chartStyles(id, `
 & .q-heat-tint { fill: var(--va-hue-tint); }

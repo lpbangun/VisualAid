@@ -65,7 +65,7 @@ export function render({ title, columns, columnLabels, mode, labels, rows }) {
   const key = labels.map((label, i) => `<li>${svg(18, 18, cell(mode, i === 1, 0, 0, 18))}${text(label)}</li>`).join('');
   const axisKey = (labels, name) => labels?.some((label,i) => label != null && label !== String(i+1)) ? `<p data-va-axis-label><strong>${name}:</strong> ${labels.map((label,i) => `${i+1} ${text(label ?? i+1)}`).join(' · ')}</p>` : '';
   return diagram(`<div class="st-grid-key"><ul aria-label="Cell states" data-va-axis-label>${key}</ul>${axisKey(rows.map(r=>r.label),'Rows')}${axisKey(columnLabels,'Columns')}</div>
-    <div class="st-grid-drawing" style="max-inline-size:${Math.max(256, Math.min(width*1.34,560))}px">${drawing}</div>`, title, 'st-grid-layout');
+    <div class="st-grid-drawing" style="max-inline-size:${Math.max(256, Math.min(width * 1.85,560))}px">${drawing}</div>`, title, 'st-grid-layout');
 }
 export const fallback = ({ matrix, dataset }) => matrix ? { matrix } : { datasets: [dataset] };
 export const styles = stylesFor(id) + common(id) + scoped(id, `

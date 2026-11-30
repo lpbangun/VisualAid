@@ -85,7 +85,7 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {s
   const local = edges.filter(e => rankOf.get(e.to) === rankOf.get(e.from) + 1 && !feedback.has(e));
   const outer = edges.filter(e => !local.includes(e));
   const sidePorts = states && ranks.every(rank=>rank.length===1);
-  const pitch = sidePorts ? 30 : compact ? 9 : 16;
+  const pitch = sidePorts ? 32 : compact ? 9 : 16;
   const gutter = outer.length ? (compact ? 22 : 48) + outer.length * (sidePorts ? 9 : pitch) : 0;
   const left = sidePorts ? (compact ? 67 : 210) : compact ? 10 : 42;
   const right = sidePorts ? sheetWidth-left : sheetWidth-left-gutter;
@@ -107,7 +107,7 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {s
   for (const [i, ids] of ranks.entries()) {
     const w = width(ids.length);
     const h = Math.max(sidePorts && outer.length>=3 ? 76 : compact ? 48 : 54, ...ids.map(id => {
-      const available = Math.max(22, w - (compact ? 22 : 48));
+      const available = Math.max(22, w - (compact ? 28 : 48));
       return 15 + estimateLines(byId.get(id).label || '', available, compact ? 16 : 20) * (compact ? 20 : 24);
     }));
     bands.push({ y, h, rank: ranked.rankOf.get(ids[0]) });
@@ -162,7 +162,10 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {s
         siblings.forEach((edge, j) => connections.push({ edge, fan, points: [[targets[j][0], turn], targets[j]], feedback: false }));
       } else {
         const [u, ey] = port(e, 'to', 'top');
-        connections.push({ edge: e, points: [[x, sy], [x, turn], [u, turn], [u, ey]], feedback: false });
+        // With only two ranks the sorted ports already preserve planar
+        // order; sloping the direct links removes the interleaved elbows.
+        const points = ranks.length===2 && !crossings && !shared.size ? [[x,sy],[u,ey]] : [[x, sy], [x, turn], [u, turn], [u, ey]];
+        connections.push({ edge: e, points, feedback: false });
       }
     }
   }
@@ -180,7 +183,9 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {s
         const [x,y]=extent(other);
         return n+Number(a<x && x<b && b<y || x<a && a<y && y<b);
       },0);
-      const side = lanes[1].length===0 || (lanes[0].length>=2 || conflicts(lanes[1])<=conflicts(lanes[0])) ? 1 : 0;
+      const cost = lane => 5*conflicts(lane) + lane.filter(other =>
+        feedback.has(e) !== feedback.has(other) && [e.from,e.to].some(id => id===other.from || id===other.to)).length*3 + lane.length;
+      const side = cost(lanes[0]) < cost(lanes[1]) ? 0 : 1;
       lanes[side].push(e);
     }
   }

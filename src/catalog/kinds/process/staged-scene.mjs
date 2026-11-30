@@ -3,7 +3,7 @@ import { escape } from '../../drawing.mjs';
 import { sequenceSchema } from '../../reference/sequence.mjs';
 import { checkSequence, describe, distinctNames, edgeText, lesson, orderedLesson, sequenceOf } from '../../lib/process/evidence.mjs';
 import { arrow, bdi, block, path, text, visualStyles } from '../../lib/process/visual.mjs';
-import { chip, diagram, link, palette, part, stylesFor, svgPlot } from '../../lib/process/inspection.mjs';
+import { diagram, link, part, stylesFor, svgPlot } from '../../lib/process/inspection.mjs';
 import { widthOf } from '../../lib/quantity/chart.mjs';
 import { canalLock, canalStyles } from '../../lib/process/canal-lock.mjs';
 
@@ -81,11 +81,12 @@ function shape(p) {
 }
 export function render({ parts, relations, stages, lock }) {
   const get = new Map(parts.map(p => [p.id, p]));
+  const tips = [];
   const connectors = relations.filter(r => ['flow','linked'].includes(r.kind)).map((r,i) => {
     const a=get.get(r.from),b=get.get(r.to),[x,y]=center(a),[tx,ty]=center(b),dx=tx-x,dy=ty-y;
     const [sx,sy]=endpoint(a,dx,dy),[ex,ey]=endpoint(b,-dx,-dy),key=`connect-${i}`;
-    return part(`<path class="p-connector" data-va-hue="blue" d="M ${sx} ${sy} L ${ex} ${ey}"${r.kind==='linked'?' stroke-dasharray="6 4"':''}/>`,key,`${a.label} ${r.kind==='flow'?'→':'—'} ${b.label}`,[['Relation',r.text]],{x:(sx+ex)/2,y:(sy+ey)/2,route:[[sx,sy],[ex,ey]],order:parts.length+i})+
-      (r.kind==='flow'?`<g ${link(key)}>${arrow(ex,ey,dx,dy,'p-connector-tip')}</g>`:'');
+    if (r.kind==='flow') tips.push(`<g ${link(key)}>${arrow(ex,ey,dx,dy,'p-connector-tip')}</g>`);
+    return part(`<path class="p-connector" data-va-hue="blue" d="M ${sx} ${sy} L ${ex} ${ey}"${r.kind==='linked'?' stroke-dasharray="6 4"':''}/>`,key,`${a.label} ${r.kind==='flow'?'→':'—'} ${b.label}`,[['',r.text]],{x:(sx+ex)/2,y:(sy+ey)/2,route:[[sx,sy],[ex,ey]],order:parts.length+i,readoutOnly:true});
   }).join('');
   const drawings = [...parts].sort((a,b)=>b.width*b.height-a.width*a.height).map(p=>{
     const [x,y]=center(p),i=parts.indexOf(p),contains=relations.some(r=>r.kind==='inside'&&r.to===p.id);
@@ -94,18 +95,17 @@ export function render({ parts, relations, stages, lock }) {
     const wrap=words.slice(1).map((_,j)=>[words.slice(0,j+1).join(' '),words.slice(j+1).join(' ')]);
     const labels=contains ? [i+1] : [[p.label],...wrap].find(lines=>lines.every(line=>widthOf(line,19)<=available)) ?? [i+1];
     const lines = labels.length>1 && p.height<53 ? [i+1]:labels;
-    const outline=p.shape==='diamond' ? ` data-va-outline="${p.x-5} ${p.y-5} ${p.width+10} ${p.height+10}"` : '';
-    const geometry=shape(p).replace(/^<[a-z]+/, tag=>tag+outline);
-    return `<g data-scene-part="${p.id}"${stages[0].focus.includes(p.id)?' class="p-active"':''}>${part(geometry,p.id,p.label,[['Description',p.description]],{x,y,order:i})}<g ${link(p.id)}>${lines.map((label,j)=>text(x,(contains?p.y+13:y)+(j-(lines.length-1)/2)*23,String(label),'p-direct')).join('')}</g></g>`;
+    const geometry=p.shape==='diamond' ? shape(p).replace('<path', '<path data-va-ring-expand') : shape(p);
+    return `<g data-scene-part="${p.id}"${stages[0].focus.includes(p.id)?' class="p-active"':''}>${part(geometry,p.id,p.label,[['',p.description]],{x,y,order:i,readoutOnly:true})}<g ${link(p.id)}>${lines.map((label,j)=>text(x,(contains?p.y+13:y)+(j-(lines.length-1)/2)*23,String(label),'p-direct')).join('')}</g></g>`;
   }).join('');
   // Keep the authored coordinate system (including inspector anchors) while
   // trimming unused rows. Both the crop and its clearance stay fixed by stage.
   const top = Math.max(0, Math.min(...parts.map(p => p.y)) - 22);
   const bottom = Math.min(260, Math.max(...parts.map(p => p.y + p.height)) + 22);
-  const renderScene=`<svg ${svgPlot} class="p-figure" viewBox="0 ${top} 480 ${bottom-top}" aria-hidden="true">${connectors}${drawings}</svg>`;
+  const renderScene=`<svg ${svgPlot} class="p-figure" viewBox="0 ${top} 480 ${bottom-top}" aria-hidden="true">${connectors}${drawings}<g data-va-arrowheads>${tips.join('')}</g></svg>`;
   const controls=`<div class="p-stage-deck"><form data-scene-control hidden>${segments('Stage', stages.map(({label},i)=>[i,label]))}</form><div class="va-segmented" data-scene-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>`;
   const frames=lock?stages.map((_,i)=>`<div data-canal-stage="${i}"${i?' hidden':''}>${canalLock(lock,parts,i)}</div>`).join(''):renderScene;
-  const keys=lock?'':`<ul class="diagram-key" aria-label="Scene parts">${parts.map((p,i)=>`<li class="diagram-key-row" ${link(p.id)}>${chip(palette(0,1),i+1)}${bdi(p.label)}</li>`).join('')}</ul>`;
+  const keys=lock?'':`<ul class="diagram-key" aria-label="Scene parts">${parts.map((p,i)=>`<li class="diagram-key-row" ${link(p.id)}>${p.shape==='diamond'?'◇ ':p.shape==='ellipse'?'○ ':''}${bdi(p.label)}</li>`).join('')}</ul>`;
   return controls+diagram(frames+`<div data-va-tip-lane></div>`+keys+`<ol class="p-scene-static" data-scene-static>${stages.map(s=>`<li><strong>${bdi(s.label)}</strong> — ${bdi(s.description)}</li>`).join('')}</ol>
     <div class="p-scene-note" data-scene-note data-va-axis-label aria-live="polite" hidden><strong></strong><p></p></div>`, 'Inspect the scene parts', 'p-scene-diagram');
 }
@@ -156,8 +156,10 @@ export function mount(root, spec, runtime) {
 }
 export const styles = stylesFor(id) + canalStyles + visualStyles(id, `
 & .p-scene-diagram, & .p-stage-deck { max-inline-size: 36rem; margin-inline:auto; }
-& .p-figure { max-inline-size: 35rem; }
-& .p-figure .p-direct { font: 650 19px var(--va-sans); }
+& .p-figure { max-inline-size: 31rem; }
+& .p-figure.canal-lock { max-inline-size: 28rem; }
+& .p-figure .p-direct { font: 600 19px var(--va-sans); }
+@media (min-width: 600px) { & .p-figure .p-direct { font-size:17px; } }
 & .p-connector { fill:none; stroke:var(--va-blue-ink); stroke-width:2; stroke-linecap:round; vector-effect:non-scaling-stroke; pointer-events:stroke; }
 & .p-connector-tip { fill:var(--va-blue-ink); }
 & .p-stage-deck:has([data-scene-control]:not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-block: 0 10px; }

@@ -54,7 +54,7 @@ export function render({ sets, regions }) {
   const contours = circles.map(([x,y],i)=>{
     const [ax,ay] = (sets.length===2 ? [[38,88],[242,88]] : [[29,85],[251,85],[140,217]])[i];
     const set = sets[i], hue = hues[i];
-    return part(`<circle class="st-ring" data-va-hue="${hue.id}" cx="${x}" cy="${y}" r="67" stroke-dasharray="${lineStyle(hue)}"/>`, `set-${i}`, set.name, [['Set',set.letter],['Members',regions.filter(r=>r.mask&(1<<i)).reduce((n,r)=>n+r.members.length,0)]], {x:ax,y:ay,hit:[ax-3,ay-3,ax+3,ay+3],order:i,hue:hue.id});
+    return part(`<circle class="st-ring" data-va-hue="${hue.id}" cx="${x}" cy="${y}" r="67" stroke-dasharray="${lineStyle(hue)}"/>`, `set-${i}`, set.name, [['Set',set.letter],['Count',regions.filter(r=>r.mask&(1<<i)).reduce((n,r)=>n+r.members.length,0)]], {x:ax,y:ay,hit:[ax-3,ay-3,ax+3,ay+3],order:i,hue:hue.id,geometry:'stroke',readoutOnly:true});
   }).join('');
   const figure = svg(280,height,fill+contours+labels).replace('<svg ',`<svg ${svgPlot} `);
   const key=sets.map(({letter,name},i)=>`<li class="diagram-key-row" ${link(`set-${i}`)} data-va-hue="${hues[i].id}">${glyph(hues[i])}${text(`${letter} · ${name}`)}</li>`).join('');
@@ -67,16 +67,16 @@ export const fallback = ({ datasets }) => ({ datasets });
 export const styles = stylesFor(id) + common(id) + scoped(id, `
 $ .diagram-inspection { max-inline-size:43rem; }
 $ .st-sets { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:12px; align-items:center; }
-$ .st-svg { max-inline-size:340px; }
+$ .st-svg { max-inline-size:340px; outline:1px solid var(--va-grid); border-radius:6px; }
 $ .st-svg-label { font:650 15px var(--va-sans); }
 $ .st-region { fill:var(--va-hue-tint); }
 $ .st-region-0 { fill:var(--va-paper); }
 $ .st-region-2 { fill:var(--va-paper-3); }
-$ .st-region-3 { fill:var(--va-magenta-tint); }
+$ .st-region-3 { fill:var(--va-paper-3); }
 $ .st-ring { fill:none; stroke:var(--va-hue-mark); stroke-width:2; stroke-linecap:round; pointer-events:stroke; }
 $ :is(.st-set-key,.st-region-grid) { list-style:none; padding:0; margin:0; }
 $ .st-set-key, $ .st-region-code { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
-$ .st-region-code { min-inline-size:5.1em; flex:none; }
+$ .st-region-code { inline-size:6.6rem; flex:none; }
 $ .st-area-note { color:var(--va-ink-3); }
 @media (forced-colors:active) { $ .st-ring { stroke:currentColor; } }
 `);

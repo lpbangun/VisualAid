@@ -28,10 +28,11 @@ export function compareViews({ series, rows, x, y }) {
   const hueFor=(v,i)=> min<0 && series.length===1 ? palette(v<0?1:0) : palette(i,series.length);
   const guides=ticks.map(v=>`<i class="cmp-gridline" style="left:${position(v)}%" aria-hidden="true"></i>`).join('');
   const axis=`<div class="cmp-axis" data-va-axis-label>${ticks.map(v=>`<span style="left:${position(v)}%">${escape(formatValue(v).replace(/^-/, '−'))}</span>`).join('')}</div>`;
-  return diagram(`<div ${domPlot} class="cmp-panels">${['Bars','Dots'].map((view,p)=>`<section><h3 data-va-axis-label>${view} <span>${text(axisName(y))}</span></h3>${series.length>1?`<div class="cmp-legend" data-va-axis-label>${series.map((label,i)=>`<span>${glyph(palette(i,series.length))} ${text(label)}</span>`).join('')}</div>`:''}${axis}
+  const signKey = min<0 && series.length===1 ? `<ul class="cmp-legend cmp-sign-key" aria-label="Sign key"><li data-va-hue="green">${glyph(palette(1))} Negative</li><li data-va-hue="blue">${glyph(palette(0))} Positive</li><li><span class="cmp-zero-key" aria-hidden="true"></span> Zero</li></ul>` : '';
+  return diagram(`${signKey}<div ${domPlot} class="cmp-panels">${['Bars','Dots'].map((view,p)=>`<section><h3 data-va-axis-label>${view} <span>${text(axisName(y))}</span></h3>${series.length>1?`<div class="cmp-legend" data-va-axis-label>${series.map((label,i)=>`<span>${glyph(palette(i,series.length))} ${text(label)}</span>`).join('')}</div>`:''}${axis}
     ${rows.map(({label,values},r)=>`<div class="cmp-group"><strong data-va-axis-label>${text(label)}</strong>${values.map((v,i)=>{
       const hue=hueFor(v,i), left=Math.min(position(0),position(v)), width=Math.abs(position(v)-position(0)), key=`${p}-${r}-${i}`;
-      const mark=part(`<span class="cmp-mark ${p?'cmp-dot':'cmp-bar'}" data-va-hue="${hue.id}" style="left:${p?position(v):left}%;${p?'':`width:${width}%`}"></span>`,key,series.length===1?label:`${label} · ${series[i]}`,[[y.label,v,y.unit]],{series:r,order:p*series.length+i,hue:hue.id,readoutOnly:true});
+      const mark=part(`<span class="cmp-mark ${p?'cmp-dot':v===0?'cmp-zero-mark':'cmp-bar'}" data-va-hue="${hue.id}"${v===0?' data-va-zero':''} style="left:${p?position(v):left}%;${p?'':`width:${width}%`}"></span>`,key,series.length===1?label:`${label} · ${series[i]}`,[['',v,y.unit]],{series:r,order:p*series.length+i,hue:hue.id,glyph:p?'circle':'square',neutral:v===0,readoutOnly:true});
       return `<div class="cmp-measure"><span class="cmp-track">${guides}<i style="left:${position(0)}%" aria-hidden="true"></i>${mark}</span><span ${link(key)} class="cmp-printed">${escape(formatValue(v,y.unit).replace(/^-/, '−'))}</span></div>`;
     }).join('')}</div>`).join('')}</section>`).join('')}</div>`, 'Compare the bar and dot views','cmp-diagram');
 }
@@ -62,10 +63,15 @@ $ .cmp-track { position:relative; height:24px; }
 $ .cmp-track i { position:absolute; inset-block:0; border-inline-start:1.5px solid var(--va-ink-2); }
 $ .cmp-mark { position:absolute; top:50%; translate:0 -50%; block-size:14px; background:var(--va-hue-mark); }
 $ .cmp-track .cmp-gridline { border-color:var(--va-grid); }
+$ .cmp-sign-key { list-style:none; padding:0; margin:0 0 10px; font-size:14px; }
+$ .cmp-zero-key { display:inline-block; inline-size:10px; block-size:5px; border-block-start:2px solid var(--va-ink-2); }
+$ .cmp-zero-mark { min-inline-size:12px; block-size:3px; translate:-50% -50%; }
+$ .cmp-mark[data-va-zero] { background:var(--va-ink-2); }
 $ .cmp-bar { min-inline-size:3px; }
 $ .cmp-dot { inline-size:12px; block-size:12px; border-radius:50%; translate:-50% -50%; }
 $ .cmp-printed { justify-self:end; padding-inline-start:3px; text-align:end; overflow-wrap:anywhere; font-weight:600; }
 $ [data-va-plot="dom"] .cmp-mark[data-va-focused] { outline:2px solid var(--va-blue-mark); outline-offset:3px; box-shadow:0 0 0 3px var(--va-paper); }
 $ [data-va-plot="dom"] .cmp-dot[data-va-focused] { border-radius:50%; }
+$ [data-va-plot="dom"] td[data-va-focused] { outline-offset:-3px; }
 @media (forced-colors:active) { $ :is(.cmp-mark,.cmp-meter i) { background:currentColor; } }
 `);

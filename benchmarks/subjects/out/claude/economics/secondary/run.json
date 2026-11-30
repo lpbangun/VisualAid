@@ -1,0 +1,170 @@
+{
+  "format": 2,
+  "cell": "economics/secondary",
+  "fingerprint": "8ce125dce948e9f7d76ca841cbe2eb4c5ddb05006469916a953674aff30d59b3",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the simple and compound balance lines share the same path through year one at $110, then separate at year two ($120 versus $121). The highlighted year-one-to-year-two interval shows that the compound line's year-two step is built on the $110 base.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"split\",\"fields\":{\"datasets\":[\"simple\",\"compound\"],\"events\":[{\"label\":\"split\",\"row\":2,\"series\":1}],\"band\":{\"label\":\"base\",\"from\":1,\"through\":2}}}},{\"readerMustSee\":\"The reader must see each year's simple and compound bars side by side on a shared zero baseline. The pairs are equal at years zero and one ($110 each), and year two is the first pair where they differ ($120 versus $121), because compound interest grows from the $110 base.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"base\",\"fields\":{\"datasets\":[\"simple\",\"compound\"]}}},{\"readerMustSee\":\"The reader must see the compound account's year-two balance of $121 shown against its year-one balance of $110. The $110 is the base that year-two compound interest is applied to, and year two is where the balances first diverge.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"stat\",\"caption\":\"base\",\"fields\":{\"dataset\":\"compound\",\"headline\":2,\"comparison\":1}}}]}",
+      "elapsedMs": 14089
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"simple\",\"compound\"],\"events\":[{\"label\":\"base\",\"row\":1,\"series\":1},{\"label\":\"split\",\"row\":2,\"series\":1}]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"simple\",\"compound\"]}}]",
+      "elapsedMs": 9257
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"value-table\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"simple\",\"compound\"]}}]\n```",
+      "elapsedMs": 3961
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "multi-line",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "simple",
+              "compound"
+            ],
+            "events": [
+              {
+                "label": "base",
+                "row": 1,
+                "series": 1
+              },
+              {
+                "label": "split",
+                "row": 2,
+                "series": 1
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "multi-line",
+        "kind": "multi-line",
+        "revision": "0f0e4f9c2c32a3c79d78d3cf42fb3fc237cf631dac46e268cc66b07477bd89b9",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "grouped-bar",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "simple",
+              "compound"
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "grouped-bar",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "encoding-mismatch",
+            "path": "/fields/datasets/0",
+            "message": "Choose a categorical dataset.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "value-table",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "simple",
+              "compound"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "value-table",
+        "kind": "value-table",
+        "revision": "51e641ad0e0a3b6f85f5a6fe292aa3242ddd2dbfa0f4a667124ca5f9657bd4cf",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "stat",
+        "kind": "stat",
+        "revision": "ec1952187dfb65ee5a6a76e64964ffb9df594dfb09533eada4d5d5d9b5a9e1a9",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "stat",
+          "caption": "base",
+          "fields": {
+            "dataset": "compound",
+            "headline": 2,
+            "comparison": 1
+          }
+        },
+        "turn": 3,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"stat\",\"caption\":\"base\",\"fields\":{\"dataset\":\"compound\",\"headline\":2,\"comparison\":1}}}]",
+    "elapsedMs": 13029
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "revised"
+    }
+  ]
+}

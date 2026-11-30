@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "897774e5144263a5c877d7505891ce6cf45934029d9cb1f49e83320953f4e0b6",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":0,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The Blue block (4 wedges) is clearly the largest, but the Yellow block shows only a large \\\"3\\\" (its legend number), which a primary learner could read as 3 wedges next to Green's \\\"3 wedges\\\". The bar also merges each colour into one solid block, so the eight equal wedges that make each spin outcome equally likely are never shown.\"}",
+  "elapsedMs": 7382
+}

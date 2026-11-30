@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "76b0b80006d90aa565b7e7f4bd15aa17fdcec32e8db340376ddeb2e4ff0516d7",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The unconnected points correctly show altitude rising 10 m every 20 m up to 40 m, then every 60 m from 40 to 160 m, so the steeper early stretch can be worked out from the spacing. However, no line joins the points, nothing marks the two stretches, and the 1/2 versus 1/6 gradients, the three-times comparison and the closer contour spacing are not shown, so the learner has to work out the answer.\"}",
+  "elapsedMs": 7571
+}

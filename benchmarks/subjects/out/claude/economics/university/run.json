@@ -1,0 +1,166 @@
+{
+  "format": 2,
+  "cell": "economics/university",
+  "fingerprint": "d4558610263f6600348daee4f46b80c4f382e7a79294318993ce78a0e97cf305",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that the supply-plus-tax line (12+0.5x) crosses demand (24−x) at Q = 8 and a buyer price of $16, while supply (6+0.5x) gives a seller price of $10 at that same quantity. The vertical $6 gap at Q = 8 is the tax wedge. The no-tax crossing at Q = 12 and $12 shows that buyers' price rose $4 and sellers' price fell $2.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"demand\",\"curves\":[{\"formula\":\"demand\",\"name\":\"demand-title\"},{\"formula\":\"supply\",\"name\":\"supply-title\"},{\"formula\":\"shifted\",\"name\":\"tax-inclusive-title\"}],\"domain\":[0,16],\"yDomain\":[0,24]}}},{\"readerMustSee\":\"The reader must see two matched paths from the same $12 no-tax price. Buyers pay $12 before the tax and $16 after it, a $4 rise. Sellers receive $12 before and $10 after, a $2 fall. The steeper buyer path shows that buyers bear the larger share of the $6 tax.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"slope\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"buyers\",\"sellers\"]}}}]}",
+      "elapsedMs": 9298
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"demand\",\"curves\":[{\"formula\":\"demand\",\"name\":\"demand-title\"},{\"formula\":\"supply\",\"name\":\"supply-title\"},{\"formula\":\"shifted\",\"name\":\"tax-inclusive-title\"}],\"domain\":[0,16],\"yDomain\":[0,24]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"burden\",\"fields\":{\"datasets\":[\"buyers\",\"sellers\"]}}]",
+      "elapsedMs": 7462
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "demand",
+            "curves": [
+              {
+                "formula": "demand",
+                "name": "demand-title"
+              },
+              {
+                "formula": "supply",
+                "name": "supply-title"
+              },
+              {
+                "formula": "shifted",
+                "name": "tax-inclusive-title"
+              }
+            ],
+            "domain": [
+              0,
+              16
+            ],
+            "yDomain": [
+              0,
+              24
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "fb85c188b5b96b71a15df86a24a8af052ddc67f439b86162c7236bda620b42e9",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "a16eb24c86dc8f0d890212527245d7d30b4827261279fe42e0aee29b04536d9c",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "wedge",
+          "fields": {
+            "dataset": "demand",
+            "curves": [
+              {
+                "formula": "demand",
+                "name": "demand-title"
+              },
+              {
+                "formula": "supply",
+                "name": "supply-title"
+              },
+              {
+                "formula": "shifted",
+                "name": "tax-inclusive-title"
+              }
+            ],
+            "domain": [
+              0,
+              16
+            ],
+            "yDomain": [
+              0,
+              24
+            ]
+          }
+        },
+        "turn": 2,
+        "selfCheck": true
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "grouped-bar",
+          "caption": "burden",
+          "fields": {
+            "datasets": [
+              "buyers",
+              "sellers"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "grouped-bar",
+        "kind": "grouped-bar",
+        "revision": "44e74584d936abb585fa4d9aa2b3f34394a13fe781a47012ccace0ba737860a3",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"wedge\",\"fields\":{\"dataset\":\"demand\",\"curves\":[{\"formula\":\"demand\",\"name\":\"demand-title\"},{\"formula\":\"supply\",\"name\":\"supply-title\"},{\"formula\":\"shifted\",\"name\":\"tax-inclusive-title\"}],\"domain\":[0,16],\"yDomain\":[0,24]}}},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 8360
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "revised"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "fingerprint": "1874bf02fd814c2596c97927b3298a172d317372e477cd8c26014b5a1b5d7a5b",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"Arrows correctly show West Brook and East Brook joining at the diamond, then flowing down through the channel into the Lake. However, the fork and Bigger Stream are labelled only '3' and '4', so the learner has to check a legend. Those numbers also clash with the stage buttons, where '3. Bigger Stream' differs from node 3 (the fork), which may confuse primary learners.\",\"better_kind\":\"flow\"}",
+  "elapsedMs": 6402,
+  "earlier": [
+    {
+      "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"Arrows clearly show West Brook and East Brook both flowing into one diamond, then down a single channel into the Lake, but the fork and stream are labeled only '3' and '4'; those numbers match the bottom key ('3 Fork', '4 Bigger Stream') but clash with the stage tabs ('2. Fork', '3. Bigger Stream'), which could confuse a primary learner.\",\"better_kind\":\"flow-diagram\"}",
+      "elapsedMs": 7110
+    }
+  ]
+}

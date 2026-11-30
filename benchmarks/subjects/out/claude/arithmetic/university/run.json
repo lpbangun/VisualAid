@@ -1,0 +1,138 @@
+{
+  "format": 2,
+  "cell": "arithmetic/university",
+  "fingerprint": "f059328064b55384932282ac10763923365f756aecaa935f56f2d99f4e85f4a6",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that, for each of the four exact amounts, the ties-to-even bar points down at 2.45 and 3.45 and up at 2.55 and 3.55, so its signed errors cancel. Beside each one, the ties-up bar points up every time. Both bars in every pair have the same height (0.05 dollars), so absolute error is equal while signed direction differs.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"zero\",\"fields\":{\"datasets\":[\"even\",\"higher\"]}}},{\"readerMustSee\":\"The reader must see each method's four signed errors as dots on one signed-error scale with a zero reference. The ties-to-even dots split evenly, two at -0.05 and two at +0.05, so they balance to a zero total. All four ties-up dots stack at +0.05 on the same side of zero, so they accumulate to a positive bias.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"dot-strip\",\"caption\":\"up\",\"fields\":{\"datasets\":[\"even\",\"higher\"]}}},{\"readerMustSee\":\"The reader must see the exact signed error in dollars for each amount under each method, keyed by exact amount. Summing a column checks the totals: ties-to-even gives -0.05 + 0.05 - 0.05 + 0.05 = 0.00, and ties-up gives four times +0.05 = 0.20. Every entry has magnitude 0.05 in both columns.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"value-table\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"even\",\"higher\"]}}}]}",
+      "elapsedMs": 14053
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"even\",\"higher\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"dot-strip\",\"caption\":\"zero\",\"fields\":{\"datasets\":[\"even\",\"higher\"]}}]",
+      "elapsedMs": 8593
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"value-table\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"even\",\"higher\"]}}]",
+      "elapsedMs": 5552
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "grouped-bar",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "even",
+              "higher"
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "grouped-bar",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "encoding-mismatch",
+            "path": "/fields/datasets/0",
+            "message": "Choose a categorical dataset.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "value-table",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "even",
+              "higher"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "value-table",
+        "kind": "value-table",
+        "revision": "437dcdcdc8107035e26d5d9be4a4cd0313b95ac95af05f5ca49891b07095cab2",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "dot-strip",
+          "caption": "zero",
+          "fields": {
+            "datasets": [
+              "even",
+              "higher"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "dot-strip",
+        "kind": "dot-strip",
+        "revision": "0f10a4df26323314233136f02329d80182218454b6ac56b8de63846b255b676d",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 7349
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

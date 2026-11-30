@@ -1,0 +1,101 @@
+{
+  "format": 2,
+  "cell": "arithmetic/secondary",
+  "fingerprint": "8c503a38d3c381e98827282426adc2b35fa2d30b8b85a8f8e7b32b650e652016",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see, on one zero-based price scale, that the repeated-discount bar ends at $64 while the single 40% bar stops lower at $60. Two 20% discounts therefore do not equal one 40% discount. The drop from $80 to $64 is smaller than the drop from $100 to $80 because the second 20% is taken from $80.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"bar\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"prices\"}}},{\"readerMustSee\":\"The reader must see the four prices as points on one dollar axis. The first 20% step covers 100 to 80, and the second 20% step covers only 80 to 64, a shorter span because its base shrank to $80. As a result, the repeated-offer point at 64 sits to the right of the single-offer point at 60.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"number-line\",\"caption\":\"contrast\",\"fields\":{\"dataset\":\"prices\"}}}]}\n```",
+      "elapsedMs": 10550
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"bar\",\"caption\":\"prices-title\",\"fields\":{\"dataset\":\"prices\"}},{\"version\":1,\"task\":\"answer\",\"kind\":\"number-line\",\"caption\":\"contrast\",\"fields\":{\"dataset\":\"prices\"}}]",
+      "elapsedMs": 6673
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "bar",
+          "caption": "prices-title",
+          "fields": {
+            "dataset": "prices"
+          }
+        },
+        "ok": true,
+        "requestedKind": "bar",
+        "kind": "bar",
+        "revision": "c65e2708f77aedd46a4cec57ef897d63291169a6704b087eae3910c71d2b8cec",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "number-line",
+          "caption": "contrast",
+          "fields": {
+            "dataset": "prices"
+          }
+        },
+        "ok": true,
+        "requestedKind": "number-line",
+        "kind": "number-line",
+        "revision": "f2b420401f918bcaefd1b2a9d38dc5004d4aab26d50dfc284f0287868fd71628",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 9503
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

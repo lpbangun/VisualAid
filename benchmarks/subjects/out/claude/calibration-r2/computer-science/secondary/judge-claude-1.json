@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "fingerprint": "7788737015a2389b727db0e8ab848f740f23366d52a8711d8f6d5304fe88e2d7",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The first view shows only four labelled step boxes (Save 3 → Move 7 → Move 5 → Fill gap). It never shows the list 2, 5, 7, 3, the array slots or the gap moving, and there is no visible comparison showing that the scan stops at 2 because 2 is not greater than 3, so the reason for stopping is missing.\",\"better_kind\":\"cell-grid\"}",
+  "elapsedMs": 3744,
+  "earlier": [
+    {
+      "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The first view only shows four step boxes in a row (Save 3 → Move 7 → Move 5 → Fill gap), with no array positions, values 2, 5, 7, 3, gap or comparison against 2, so the learner can't see which slots shift or why the scan stops at 2 (because 2 is no greater than 3).\",\"better_kind\":\"array-trace\"}",
+      "elapsedMs": 5110
+    }
+  ]
+}

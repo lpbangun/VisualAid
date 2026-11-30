@@ -1,0 +1,277 @@
+{
+  "format": 2,
+  "cell": "geometry/secondary",
+  "fingerprint": "bc8b876901fba8c17f498ed7a18fd28a02c62c6708fcd27c9ebd6987b5886bbb",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the small triangle OAB (area 4 × 3 ÷ 2 = 6) inside the enlarged triangle OA′B′ (area 12 × 9 ÷ 2 = 54) on the same axes. The hypotenuses AB and A′B′ are drawn alongside for contrast, so the two shaded regions show nine copies' worth of area while each side only triples.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"coordinate-plane\",\"caption\":\"caption\",\"fields\":{\"polygons\":[{\"vertices\":[\"o\",\"a\",\"b\"],\"claim\":\"small\"},{\"vertices\":[\"o\",\"ap\",\"bp\"],\"claim\":\"large\"}],\"segments\":[{\"from\":\"a\",\"to\":\"b\",\"claim\":\"ab-fact\"},{\"from\":\"ap\",\"to\":\"bp\",\"claim\":\"apbp-fact\"}]}}},{\"readerMustSee\":\"The reader must see the two separate stretches by three. The base runs from OA to OA′ along the horizontal axis, and the height runs from OB to OB′ along the vertical axis. Because both independent dimensions triple, the enlarged triangle's area scale is 3 × 3 = 9.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"coordinate-plane\",\"caption\":\"caption\",\"fields\":{\"segments\":[{\"from\":\"o\",\"to\":\"a\",\"claim\":\"oa-fact\"},{\"from\":\"o\",\"to\":\"ap\",\"claim\":\"oap-fact\"},{\"from\":\"o\",\"to\":\"b\",\"claim\":\"ob-fact\"},{\"from\":\"o\",\"to\":\"bp\",\"claim\":\"obp-fact\"}],\"polygons\":[{\"vertices\":[\"o\",\"ap\",\"bp\"],\"claim\":\"ratio\"}]}}}]}",
+      "elapsedMs": 14158
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"coordinate-plane\",\"caption\":\"caption\",\"fields\":{\"polygons\":[{\"vertices\":[\"o\",\"a\",\"b\"],\"claim\":\"small\"},{\"vertices\":[\"o\",\"ap\",\"bp\"],\"claim\":\"large\"}],\"segments\":[{\"from\":\"o\",\"to\":\"a\",\"claim\":\"oa-fact\"},{\"from\":\"o\",\"to\":\"b\",\"claim\":\"ob-fact\"},{\"from\":\"o\",\"to\":\"ap\",\"claim\":\"oap-fact\"},{\"from\":\"o\",\"to\":\"bp\",\"claim\":\"obp-fact\"}]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"coordinate-plane\",\"caption\":\"caption\",\"fields\":{\"segments\":[{\"from\":\"o\",\"to\":\"a\",\"claim\":\"oa-fact\"},{\"from\":\"o\",\"to\":\"ap\",\"claim\":\"oap-fact\"},{\"from\":\"o\",\"to\":\"b\",\"claim\":\"ob-fact\"},{\"from\":\"o\",\"to\":\"bp\",\"claim\":\"obp-fact\"},{\"from\":\"a\",\"to\":\"b\",\"claim\":\"ab-fact\"},{\"from\":\"ap\",\"to\":\"bp\",\"claim\":\"apbp-fact\"}],\"polygons\":[{\"vertices\":[\"o\",\"ap\",\"bp\"],\"claim\":\"ratio\"}]}}]",
+      "elapsedMs": 10519
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"relation-list\",\"caption\":\"ratio\",\"fields\":{\"relationships\":[\"oa\",\"oap\",\"ob\",\"obp\"],\"entities\":[\"o\",\"a\",\"ap\",\"b\",\"bp\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"ratio\",\"fields\":{\"relationships\":[\"oa\",\"ob\",\"ab\",\"oap\",\"obp\",\"apbp\"],\"entities\":[\"o\",\"a\",\"b\",\"ap\",\"bp\"]}}]",
+      "elapsedMs": 13337
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "coordinate-plane",
+          "caption": "caption",
+          "fields": {
+            "polygons": [
+              {
+                "vertices": [
+                  "o",
+                  "a",
+                  "b"
+                ],
+                "claim": "small"
+              },
+              {
+                "vertices": [
+                  "o",
+                  "ap",
+                  "bp"
+                ],
+                "claim": "large"
+              }
+            ],
+            "segments": [
+              {
+                "from": "o",
+                "to": "a",
+                "claim": "oa-fact"
+              },
+              {
+                "from": "o",
+                "to": "b",
+                "claim": "ob-fact"
+              },
+              {
+                "from": "o",
+                "to": "ap",
+                "claim": "oap-fact"
+              },
+              {
+                "from": "o",
+                "to": "bp",
+                "claim": "obp-fact"
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "coordinate-plane",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields",
+            "message": "Choose one numeric dataset or two categorical component datasets.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "relation-list",
+          "caption": "ratio",
+          "fields": {
+            "relationships": [
+              "oa",
+              "oap",
+              "ob",
+              "obp"
+            ],
+            "entities": [
+              "o",
+              "a",
+              "ap",
+              "b",
+              "bp"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "relation-list",
+        "kind": "relation-list",
+        "revision": "f267ef85496e1686efb549cbf82c6c013803e46693790bf82922150c576dc896",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "coordinate-plane",
+          "caption": "caption",
+          "fields": {
+            "segments": [
+              {
+                "from": "o",
+                "to": "a",
+                "claim": "oa-fact"
+              },
+              {
+                "from": "o",
+                "to": "ap",
+                "claim": "oap-fact"
+              },
+              {
+                "from": "o",
+                "to": "b",
+                "claim": "ob-fact"
+              },
+              {
+                "from": "o",
+                "to": "bp",
+                "claim": "obp-fact"
+              },
+              {
+                "from": "a",
+                "to": "b",
+                "claim": "ab-fact"
+              },
+              {
+                "from": "ap",
+                "to": "bp",
+                "claim": "apbp-fact"
+              }
+            ],
+            "polygons": [
+              {
+                "vertices": [
+                  "o",
+                  "ap",
+                  "bp"
+                ],
+                "claim": "ratio"
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "coordinate-plane",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields",
+            "message": "Choose one numeric dataset or two categorical component datasets.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "ratio",
+          "fields": {
+            "relationships": [
+              "oa",
+              "ob",
+              "ab",
+              "oap",
+              "obp",
+              "apbp"
+            ],
+            "entities": [
+              "o",
+              "a",
+              "b",
+              "ap",
+              "bp"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "600e23feec1fcf9e2bc24559a37a07e9f2cea51123cbe82a7290237680fc232c",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "```json\n[\n  {\n    \"slot\": 1,\n    \"action\": \"revise\",\n    \"proposal\": {\n      \"version\": 1,\n      \"task\": \"answer\",\n      \"kind\": \"coordinate-plane\",\n      \"caption\": \"ratio\",\n      \"fields\": {\n        \"polygons\": [\n          { \"vertices\": [\"o\", \"a\", \"b\"], \"claim\": \"small\" },\n          { \"vertices\": [\"o\", \"ap\", \"bp\"], \"claim\": \"large\" }\n        ]\n      }\n    }\n  },\n  {\n    \"slot\": 2,\n    \"action\": \"revise\",\n    \"proposal\": {\n      \"version\": 1,\n      \"task\": \"answer\",\n      \"kind\": \"coordinate-plane\",\n      \"caption\": \"ratio\",\n      \"fields\": {\n        \"segments\": [\n          { \"from\": \"o\", \"to\": \"a\", \"claim\": \"oa-fact\" },\n          { \"from\": \"o\", \"to\": \"ap\", \"claim\": \"oap-fact\" },\n          { \"from\": \"o\", \"to\": \"b\", \"claim\": \"ob-fact\" },\n          { \"from\": \"o\", \"to\": \"bp\", \"claim\": \"obp-fact\" }\n        ]\n      }\n    }\n  }\n]\n```",
+    "elapsedMs": 11403
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "rejected",
+      "diagnostics": [
+        {
+          "code": "invalid-field",
+          "path": "/fields",
+          "message": "Choose one numeric dataset or two categorical component datasets.",
+          "repair": "Use the discovered schema and the current host brief.",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "status": "rejected",
+      "diagnostics": [
+        {
+          "code": "invalid-field",
+          "path": "/fields",
+          "message": "Choose one numeric dataset or two categorical component datasets.",
+          "repair": "Use the discovered schema and the current host brief.",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}

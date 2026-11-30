@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "fingerprint": "02195d34264f3d7643fc73d911335dab38f6aa6d7a898cdd820c96ba8fdaabf1",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The dot strip places both medians at 6 and shows Class B's dots (1, 3, 9, 11) spread much wider than Class A's (4–8), but it does not mark the quartiles or the middle-half span, so the learner has to work out the 3-minute versus 8-minute IQRs from the raw points.\",\"better_kind\":\"box\"}",
+  "elapsedMs": 6351,
+  "earlier": [
+    {
+      "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The dot strip correctly plots both classes on one 0–12 axis, so the shared middle dot at 6 and Class B's wider spread (1–11 compared with 4–8) are easy to see. However, it does not mark the quartiles (4.5/7.5 and 2/10) or the middle-half spans, so learners must work out the interquartile ranges themselves.\",\"better_kind\":\"box-plot\"}",
+      "elapsedMs": 5035
+    }
+  ]
+}

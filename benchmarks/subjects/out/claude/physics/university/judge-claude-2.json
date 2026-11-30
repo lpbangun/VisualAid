@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "de30f347d131a4f176c4e1f6f0912c33b44e1903e7a748316fc6ecbf68d6d686",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":2,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The line clearly flattens as it nears the 10 V top gridline, and an open marker at t/tau = 1 sits near 6.3 V, but the marker has no tau label on the plot, there is no 10 V asymptote or drawn gap, and the 63.2% gap closure is only a caption, so the learner has to infer how the gap shrinks by the same factor each tau; the straight 0–1 segment also hides the curve's highest early slope.\",\"better_kind\":\"line\"}",
+  "elapsedMs": 11870
+}

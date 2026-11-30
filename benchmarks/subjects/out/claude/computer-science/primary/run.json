@@ -1,0 +1,159 @@
+{
+  "format": 2,
+  "cell": "computer-science/primary",
+  "fingerprint": "6dbbb3dfff32e1915fdddd0813f3796a8334fa7930d17a2256cd8a2d3fa7c052",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that every card from the start of the row up to the middle card (2, 4, 6 and 8) falls on the low side of the cutoff at 8, so none can be 12. Only 10, 12 and 14 sit above the cutoff, and that is possible only because the bars rise in order.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"threshold-bars\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"cards\",\"cutoff\":{\"dataset\":\"cards\",\"row\":3}}}},{\"readerMustSee\":\"The reader must see the steadily rising row of cards by position. The middle card (8) is marked at position 4, and a band covers positions 5, 6 and 7 as the only cards left after 8 is checked. Card 12 is marked inside that band at position 6, so positions 1 to 4 were ruled out in one step.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"cards\",\"events\":[{\"label\":\"start\",\"row\":3},{\"label\":\"finish\",\"row\":5}],\"band\":{\"label\":\"narrow\",\"from\":4,\"through\":6}}}}]}",
+      "elapsedMs": 17760
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"threshold-bars\",\"caption\":\"narrow\",\"fields\":{\"dataset\":\"cards\",\"cutoff\":{\"dataset\":\"cards\",\"row\":3}}},{\"version\":1,\"task\":\"answer\",\"kind\":\"stat\",\"caption\":\"finish\",\"fields\":{\"dataset\":\"cards\",\"headline\":5,\"comparison\":3}}]",
+      "elapsedMs": 13226
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"narrow\",\"fields\":{\"dataset\":\"cards\",\"events\":[{\"label\":\"start\",\"row\":3},{\"label\":\"finish\",\"row\":5}],\"band\":{\"label\":\"narrow\",\"from\":4,\"through\":6}}}]",
+      "elapsedMs": 6392
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "threshold-bars",
+          "caption": "narrow",
+          "fields": {
+            "dataset": "cards",
+            "cutoff": {
+              "dataset": "cards",
+              "row": 3
+            }
+          }
+        },
+        "ok": false,
+        "requestedKind": "threshold-bars",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "encoding-mismatch",
+            "path": "/fields/dataset",
+            "message": "Choose a categorical dataset.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "narrow",
+          "fields": {
+            "dataset": "cards",
+            "events": [
+              {
+                "label": "start",
+                "row": 3
+              },
+              {
+                "label": "finish",
+                "row": 5
+              }
+            ],
+            "band": {
+              "label": "narrow",
+              "from": 4,
+              "through": 6
+            }
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "a5386cfd75f47016e5699d90778935dadd37f1d9204d53745697f007cf659ff9",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "stat",
+          "caption": "finish",
+          "fields": {
+            "dataset": "cards",
+            "headline": 5,
+            "comparison": 3
+          }
+        },
+        "ok": true,
+        "requestedKind": "stat",
+        "kind": "stat",
+        "revision": "4f58c7f8c5b879871ee4c4fe0d982fd6d5bbf51c4cb0f4e7d4a3e55a93472659",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"threshold-bars\",\"caption\":\"start\",\"fields\":{\"dataset\":\"cards\",\"cutoff\":{\"dataset\":\"cards\",\"row\":3}}}}]",
+    "elapsedMs": 12573
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "rejected",
+      "diagnostics": [
+        {
+          "code": "encoding-mismatch",
+          "path": "/fields/dataset",
+          "message": "Choose a categorical dataset.",
+          "repair": "Use the discovered schema and the current host brief.",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}

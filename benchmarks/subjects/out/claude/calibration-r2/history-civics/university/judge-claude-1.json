@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "641c76dba7048e79ad598f5156d57baca6aa5262c227bb845666a16109f2b3ce",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The clear three-step flow shows Tennessee as the thirty-sixth state on August 18, 1920, followed by the August 26 certification that 'recorded the completed threshold', but it never shows the 36-of-48 requirement and doesn't say directly that certification was not another ratification, so the learner has to infer why Tennessee's vote was decisive.\"}",
+  "elapsedMs": 7717
+}

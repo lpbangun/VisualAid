@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "692d03c6a3c59037932c059c43a926c06f264bec328fe481ea9cf207f4819764",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"Dashed links run from the 'Narrator’s grammar' box (she, would leave) and the 'Mara’s idiom' box (Of course, just) into the 'Combined sentence' box, which makes the combination easy to see, but the second link's label is pushed into a footnote below the graph, the first label overlaps the panel edge, and the actual sentence is never shown with these cues marked.\"}",
+  "elapsedMs": 4543
+}

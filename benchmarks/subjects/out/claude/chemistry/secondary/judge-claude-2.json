@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "802d516a69f1d6f5e1812d248d99a6e0bb8b209074502e8ecf280592749b0b35",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The caption states the answer and the figure shows a large '4 molecules H₂O', but it leaves out the before counts, the 2 leftover H₂ and the 2-H₂-plus-1-O₂ reaction groups, so the learner can't see why oxygen runs out, and the line '+4 molecules vs O₂ (0 molecules)' subtracts one species from another, which means nothing chemically.\"}",
+  "elapsedMs": 7098
+}

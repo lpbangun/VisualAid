@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "f35c8bae4f8db07ca0f656b687f514719fcfc6305b8d39824d3023478e6e5a01",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The Y-shaped channels hint that West Brook and East Brook converge toward the Fork, Bigger Stream and Lake, but there are no direction arrows, both brooks and the Bigger Stream stop short of the Fork marker, and large label boxes cover the channels, so a primary learner cannot see that water flows downhill through one joined path to the lake.\"}",
+  "elapsedMs": 7720
+}

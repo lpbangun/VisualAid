@@ -1,0 +1,126 @@
+{
+  "format": 2,
+  "cell": "biology/university",
+  "fingerprint": "a5022983b262255932d01477d1956cfb1a19d814d3659d3585260fadc4484ee0",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the curve 12*x/(2+x) rise steeply below Km = 2 mmol/L and flatten toward 12 µmol/min above it. Doubling substrate from 1 to 2 mmol/L adds 2 µmol/min. Doubling from 4 to 8 mmol/L adds only 1.6 µmol/min, even though that addition of substrate is larger.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"rates\",\"curves\":[{\"formula\":\"expr\",\"name\":\"rates-title\"}],\"domain\":[0,22],\"yDomain\":[0,12]}}},{\"readerMustSee\":\"The reader must see that within the band up to Km = 2 mmol/L (rows 0–2), each step in substrate gives a large rise in rate. Beyond Km, the steps from 4 to 8 to 10 to 22 mmol/L give shrinking rises. By 22 mmol/L the rate is 11 µmol/min, approaching the 12 µmol/min limit.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"rates\",\"band\":{\"label\":\"km\",\"from\":0,\"through\":2},\"events\":[{\"label\":\"limit\",\"row\":6}]}}}]}",
+      "elapsedMs": 14251
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"rates\",\"curves\":[{\"formula\":\"expr\",\"name\":\"rates-title\"}],\"domain\":[0,22],\"yDomain\":[0,12]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"rates\",\"events\":[{\"label\":\"km\",\"row\":2}],\"band\":{\"label\":\"limit\",\"from\":4,\"through\":6}}}]",
+      "elapsedMs": 11953
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "rates",
+            "curves": [
+              {
+                "formula": "expr",
+                "name": "rates-title"
+              }
+            ],
+            "domain": [
+              0,
+              22
+            ],
+            "yDomain": [
+              0,
+              12
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "76cd8951d8646fbea59a334e3e18538dd871ee017661ec8992bdb9a881fda79a",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "rates",
+            "events": [
+              {
+                "label": "km",
+                "row": 2
+              }
+            ],
+            "band": {
+              "label": "limit",
+              "from": 4,
+              "through": 6
+            }
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "cc2cb2253084d2e419e4716d5b38903c347664fdd46ea78290b0fdb84bcef6ef",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 15576
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

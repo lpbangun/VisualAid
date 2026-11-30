@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "f79eb5a5926adae547febc3d479ae93f4745a94e192a3644b58672761f037c99",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The figure is a clear chain of boxes (Save 3 → Move 7 → Move 5 → Fill gap) that shows 7 and 5 shifting, but it never shows the list positions or the comparisons (7>3, 5>3, 2 is not >3), so the reason the scan stops at 2 is missing.\"}",
+  "elapsedMs": 6236
+}

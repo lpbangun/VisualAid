@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "da504d762bafcecacb026bf48e1f7b2c421b0029bc8017351495286302a6b3d4",
+  "raw": "{\"answers_question\":0,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The figure shows O, A, A′, B and B′ as abstract boxes joined by tangled dashed lines, plus lists of coordinates and side names, but it never shows the 4×3 and 12×9 rectangles, the areas 6 and 54, or the 3 × 3 = 9 area scale, so the learner cannot see why the area becomes nine times as large.\"}",
+  "elapsedMs": 6732
+}

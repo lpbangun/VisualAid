@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "cell": "history-civics/secondary",
+  "fingerprint": "e34f76f50a3e8148598e9ae917c50ecd462d10ddab4af807099e69aaf59e18a2",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that the Congress route and the convention route both end at the same proposed amendment. That proposal must then pass a separate ratification stage before the amendment takes effect.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"block-diagram\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\",\"c\",\"d\"],\"stages\":[[\"houses\",\"convention\"],[\"proposal\"],[\"ratify\"],[\"effect\"]]}}},{\"readerMustSee\":\"The reader must see that a proposed amendment is a non-example of being part of the Constitution. It is not yet part of the Constitution, while ratification by three fourths of the states is what makes an amendment take effect.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"definition-card\",\"caption\":\"caption\",\"fields\":{\"term\":\"effect\",\"examples\":[\"ratify\"],\"nonExamples\":[\"proposal\"]}}}]}",
+      "elapsedMs": 11184
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "block-diagram",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "stages": [
+              [
+                "houses",
+                "convention"
+              ],
+              [
+                "proposal"
+              ],
+              [
+                "ratify"
+              ],
+              [
+                "effect"
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "block-diagram",
+        "kind": "block-diagram",
+        "revision": "ce9aa8735ea544c0f769ed0c0a376454b4b01e72df8a44eb581a10291a19fe06",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "definition-card",
+          "caption": "caption",
+          "fields": {
+            "term": "effect",
+            "examples": [
+              "ratify"
+            ],
+            "nonExamples": [
+              "proposal"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "definition-card",
+        "kind": "definition-card",
+        "revision": "6b06bf5a6fc74a073876db4fdfeebdb82f468446d974dc1fcc4a40c76e4d161f",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 7639
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

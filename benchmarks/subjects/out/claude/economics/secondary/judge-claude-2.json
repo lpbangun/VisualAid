@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "49f70a4e7eb834369042836002c066ff7a99a2730df9903f0eb69d7874d36c6c",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The figure shows only the compound balance of 121 $ at year 2, up 11 $ from 110 $ at year 1, with no simple-interest series, so the divergence (120 vs 121 at year two) can't be seen; only the caption states the $110 base.\"}",
+  "elapsedMs": 5197
+}

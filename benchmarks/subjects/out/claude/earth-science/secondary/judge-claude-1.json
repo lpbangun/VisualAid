@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "ea1187e717329eca84f182f7ee80c973208fc357b976ba47a213a9f69e68aa10",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The profile correctly shows the steeper 0–40 m segment (shaded, labelled 1/2) beside the shallower segment labelled 1/6, but it never shows the contour-spacing part of the question: the 10 m crossings at 20 and 40 m versus 100 and 160 m are only implied by the gridlines, and the 'Late gradient' label sits over the line.\"}",
+  "elapsedMs": 8753
+}

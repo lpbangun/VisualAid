@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "2ba8d46a0f48493b19352ee71004e5ab3d0b8e55f884dcb20be2a06f0439f6fe",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"Arrows show the order 1→2→3→4 (diamond)→Signs, so a learner can see that the vote comes before the signs, but the nodes show numbers that must be matched to the legend below, nothing marks the vote as needing to pass before signs go up, no labels separate proposing, deciding and putting the rule into practice, and the first view highlights only the Request step.\"}",
+  "elapsedMs": 8801
+}

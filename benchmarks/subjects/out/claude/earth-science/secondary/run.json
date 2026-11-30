@@ -1,0 +1,154 @@
+{
+  "format": 2,
+  "cell": "earth-science/secondary",
+  "fingerprint": "0895a4f66e3ab29847c6e10cb1a38871befdb2a8aa607d168b8dcfd55f408693",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see that the profile line rises more steeply over 0–40 m (10 m up per 20 m across, gradient 1/2) than over 40–160 m (10 m up per 60 m across, gradient 1/6). The later stretch is higher but gentler. So with a 10 m contour interval, crossings would be closer together on the first stretch.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"profile\",\"band\":{\"label\":\"first\",\"from\":0,\"through\":2},\"events\":[{\"label\":\"interpret\",\"row\":2},{\"label\":\"later\",\"row\":4}]}}},{\"readerMustSee\":\"The reader must see the exact surveyed altitudes and distances. From these they predict which stretch is steeper. The reveal then gives 10/20 = 1/2 for the early stretch against 10/60 = 1/6 for the later one, which is three times as steep. Each 10 m rise takes only 20 m across early but 60 m later, which is why contours would sit closer early.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"predict-reveal\",\"caption\":\"caption\",\"fields\":{\"question\":\"caption\",\"choices\":[\"first\",\"later\"],\"answerChoice\":\"first\",\"explanation\":\"interpret\",\"view\":{\"kind\":\"value-table\",\"fieldsJson\":\"{\\\"datasets\\\":[\\\"profile\\\"]}\"}}}}]}\n```",
+      "elapsedMs": 15125
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"profile\",\"band\":{\"label\":\"first\",\"from\":0,\"through\":2},\"events\":[{\"label\":\"later\",\"row\":4},{\"label\":\"interpret\",\"row\":2}]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"number-line\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"profile\"}}]\n```",
+      "elapsedMs": 7572
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"predict-reveal\",\"caption\":\"caption\",\"fields\":{\"question\":\"caption\",\"choices\":[\"first\",\"later\"],\"answerChoice\":\"first\",\"explanation\":\"interpret\",\"view\":{\"kind\":\"scatter\",\"fieldsJson\":\"{\\\"datasets\\\":[\\\"profile\\\"]}\"}}}]",
+      "elapsedMs": 9958
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "profile",
+            "band": {
+              "label": "first",
+              "from": 0,
+              "through": 2
+            },
+            "events": [
+              {
+                "label": "later",
+                "row": 4
+              },
+              {
+                "label": "interpret",
+                "row": 2
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "58b6462f1089e0455ec151d4d2eab6d73d47109342f40b4b312c847592079d84",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "number-line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "profile"
+          }
+        },
+        "ok": false,
+        "requestedKind": "number-line",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields/dataset",
+            "message": "Use a categorical dataset of named positions.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "predict-reveal",
+          "caption": "caption",
+          "fields": {
+            "question": "caption",
+            "choices": [
+              "first",
+              "later"
+            ],
+            "answerChoice": "first",
+            "explanation": "interpret",
+            "view": {
+              "kind": "scatter",
+              "fieldsJson": "{\"datasets\":[\"profile\"]}"
+            }
+          }
+        },
+        "ok": true,
+        "requestedKind": "predict-reveal",
+        "kind": "predict-reveal",
+        "revision": "cf2bdd1dcb992b4bd8b75890eaba2fb07c519d9468d90fdb2c976674b5b17a9c",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"profile\",\"band\":{\"label\":\"first\",\"from\":0,\"through\":2},\"events\":[{\"label\":\"interpret\",\"row\":2},{\"label\":\"later\",\"row\":3}]}},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 13655
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "invalid-response"
+    },
+    {
+      "slot": 2,
+      "status": "invalid-response"
+    }
+  ]
+}

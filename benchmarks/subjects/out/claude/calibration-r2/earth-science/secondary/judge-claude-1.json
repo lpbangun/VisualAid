@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "99e5dc09be7972959aed4fe83bd2aa4735729b543c24510c4fbfd53429b9244b",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The profile correctly shows a steeper shaded 0–40 m stretch labelled 1/2 against a shallower later stretch labelled 1/6, but it never shows contour crossings bunching closer together or states the three-times comparison, and the 'Late gradient' label sits on top of the line.\"}",
+  "elapsedMs": 7712
+}

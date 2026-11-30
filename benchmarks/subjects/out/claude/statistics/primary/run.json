@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "cell": "statistics/primary",
+  "fingerprint": "380224344b078e017ac68e34cde165a04332ba4ca9d086273d048ae0aa8e85e2",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see one whole of eight equal units, with four of them blue, three green and one yellow. Because the units are the same size, blue holds half of the spinner's chances, without any spinning.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"answer\",\"fields\":{\"dataset\":\"wedges\",\"mode\":\"grid\"}}},{\"readerMustSee\":\"The reader must see the blue bar rise to 4 wedges, above green at 3 and yellow at 1, on one shared zero baseline. Counting equal wedges, not colour names, ranks blue as the most likely colour.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"bar\",\"caption\":\"answer\",\"fields\":{\"dataset\":\"wedges\"}}}]}",
+      "elapsedMs": 10038
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "answer",
+          "fields": {
+            "dataset": "wedges",
+            "mode": "grid"
+          }
+        },
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "d8b5952fed4ac1c5cdd1620fb1ae351bfdd5f9906c7ca339f91b540fbd7982f3",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "split-diagram",
+        "kind": "split-diagram",
+        "revision": "6d39ac1f464dc758732ff48d786241e74a4ac782ad1e2b4dfe4af1d30203a95e",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "split-diagram",
+          "caption": "answer",
+          "fields": {
+            "dataset": "wedges"
+          }
+        },
+        "turn": 1,
+        "selfCheck": true
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "bar",
+          "caption": "answer",
+          "fields": {
+            "dataset": "wedges"
+          }
+        },
+        "ok": true,
+        "requestedKind": "bar",
+        "kind": "bar",
+        "revision": "27160f1d26543e80e455390d7d81628e0dd24e201618d4a42165ec4e3cde8d38",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"split-diagram\",\"caption\":\"answer\",\"fields\":{\"dataset\":\"wedges\"}}},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 8400
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "revised"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

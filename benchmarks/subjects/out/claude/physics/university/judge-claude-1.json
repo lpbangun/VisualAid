@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "95d7abb797ea657f3a7ba3d8d4e1da085b14e034369828bec51d53c85e4e96f9",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The correct 10(1−exp(−x)) curve is clearly drawn and visibly flattens as it nears 10 V. However, nothing marks x = 1 as 63.2% of the way to 10 V, no 10 V asymptote or source-to-capacitor gap is shown, and the only highlighted point is the trace marker at x = 2.03. That leaves out the requested link between one time constant and the gap shrinking by the same factor each tau.\"}",
+  "elapsedMs": 7728
+}

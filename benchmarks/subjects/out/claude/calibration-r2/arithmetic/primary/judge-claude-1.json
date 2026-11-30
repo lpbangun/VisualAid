@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "aa2818afc88a75dbd7cf299f8e53a6c374776f9839e85750a92f1e4f6fab9f99",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":2,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The single tray bar correctly shows Ada's segment as longer than Ben's and as long as Saved, but it does not split the tray into eight equal pieces, so a learner cannot see the extra eighth or why equal pieces make counting fair, and the main labels use percentages like 37.5% that are too hard for primary level.\"}",
+  "elapsedMs": 10477
+}

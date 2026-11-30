@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "ea0658f509f46d4e68935df523d86950aef0c145d0363911951ecde2b2d78848",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The ties-to-even panel shows two points at -0.05 and two at +0.05, but neither panel shows the signed totals ($0.00 vs $0.20) or the equal 0.05 absolute error, the connecting lines falsely suggest readings between entries (crossing zero at 3.0), and the ties-up panel's zoomed 0.045–0.055 axis has no zero baseline, so the two methods can't be compared directly.\"}",
+  "elapsedMs": 7872
+}

@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "eccf95ea24bf36b3a3ed9dcd7bec5bd3680d1381e290d01c0e617321bd93faff",
+  "raw": "{\"answers_question\":0,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The map clearly shows the Cell–Lamp–Switch loop with dashed links, but it shows only one state: there is no open switch, no visible gap in the loop and no lamp on/off contrast, so the learner cannot see what changes when the switch opens or why the lamp goes out.\"}",
+  "elapsedMs": 6293
+}

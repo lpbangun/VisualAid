@@ -1,0 +1,192 @@
+{
+  "format": 2,
+  "cell": "earth-science/primary",
+  "fingerprint": "584892803774fd869ce2d779ceade952eac5beaa2104f3a171b8ddcb523bf563",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see that the West Brook and the East Brook start on opposite sides of the hill, both point into the same fork, and only one Bigger Stream leaves the fork and runs to the lake. Two separate paths become one path.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"wf\",\"ef\",\"fs\",\"sl\"],\"entities\":[\"west\",\"east\",\"fork\",\"stream\",\"lake\"]}}},{\"readerMustSee\":\"The reader must see, seen from above, the West Brook coming from the west side and the East Brook coming from the east side, both ending at the same fork point. From that fork, one Bigger Stream carries the water on to the lake.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"plan-map\",\"caption\":\"caption\",\"fields\":{\"marks\":[{\"entity\":\"west\",\"kind\":\"river\",\"waypoints\":[{\"x\":1,\"y\":1},{\"x\":4,\"y\":3},{\"x\":8,\"y\":5}]},{\"entity\":\"east\",\"kind\":\"river\",\"waypoints\":[{\"x\":15,\"y\":1},{\"x\":12,\"y\":3},{\"x\":8,\"y\":5}]},{\"entity\":\"fork\",\"kind\":\"point\",\"at\":{\"x\":8,\"y\":5}},{\"entity\":\"stream\",\"kind\":\"river\",\"waypoints\":[{\"x\":8,\"y\":5},{\"x\":8,\"y\":8}]},{\"entity\":\"lake\",\"kind\":\"water\",\"box\":{\"x\":6,\"y\":8,\"width\":4,\"height\":2}}],\"relations\":[\"wf\",\"ef\",\"fs\",\"sl\"]}}},{\"readerMustSee\":\"The reader must see one picture that stays in place while each step lights up in turn: first both brooks, then the fork where they meet, then the Bigger Stream leaving the fork, then the lake where it empties. Water from either slope ends at the same lake.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"west\",\"shape\":\"channel\",\"x\":20,\"y\":20,\"width\":140,\"height\":40},{\"entity\":\"east\",\"shape\":\"channel\",\"x\":290,\"y\":20,\"width\":140,\"height\":40},{\"entity\":\"fork\",\"shape\":\"diamond\",\"x\":195,\"y\":75,\"width\":60,\"height\":50},{\"entity\":\"stream\",\"shape\":\"channel\",\"x\":200,\"y\":135,\"width\":50,\"height\":40},{\"entity\":\"lake\",\"shape\":\"ellipse\",\"x\":150,\"y\":182,\"width\":150,\"height\":44}],\"relations\":[\"wf\",\"ef\",\"fs\",\"sl\"],\"order\":{\"sequence\":[\"west\",\"fork\",\"stream\",\"lake\"],\"links\":[\"wf\",\"fs\",\"sl\"]},\"focus\":[[\"west\",\"east\"],[\"west\",\"east\",\"fork\"],[\"fork\",\"stream\"],[\"stream\",\"lake\"]]}}}]}\n```",
+      "elapsedMs": 22263
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"wf\",\"ef\",\"fs\",\"sl\"],\"entities\":[\"west\",\"east\",\"fork\",\"stream\",\"lake\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"plan-map\",\"caption\":\"caption\",\"fields\":{\"marks\":[{\"entity\":\"west\",\"kind\":\"river\",\"waypoints\":[{\"x\":1,\"y\":1},{\"x\":4,\"y\":3},{\"x\":8,\"y\":5}]},{\"entity\":\"east\",\"kind\":\"river\",\"waypoints\":[{\"x\":15,\"y\":1},{\"x\":12,\"y\":3},{\"x\":8,\"y\":5}]},{\"entity\":\"fork\",\"kind\":\"point\",\"at\":{\"x\":8,\"y\":5}},{\"entity\":\"stream\",\"kind\":\"river\",\"waypoints\":[{\"x\":8,\"y\":5},{\"x\":8,\"y\":7},{\"x\":8,\"y\":8}]},{\"entity\":\"lake\",\"kind\":\"water\",\"box\":{\"x\":6,\"y\":8,\"width\":4,\"height\":2}}],\"relations\":[\"wf\",\"ef\",\"fs\",\"sl\"]}}]",
+      "elapsedMs": 8110
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "wf",
+              "ef",
+              "fs",
+              "sl"
+            ],
+            "entities": [
+              "west",
+              "east",
+              "fork",
+              "stream",
+              "lake"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "864a44e722fe60834ebf5b615336ae905f295876920beeef57991bd295b25654",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "plan-map",
+          "caption": "caption",
+          "fields": {
+            "marks": [
+              {
+                "entity": "west",
+                "kind": "river",
+                "waypoints": [
+                  {
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "x": 4,
+                    "y": 3
+                  },
+                  {
+                    "x": 8,
+                    "y": 5
+                  }
+                ]
+              },
+              {
+                "entity": "east",
+                "kind": "river",
+                "waypoints": [
+                  {
+                    "x": 15,
+                    "y": 1
+                  },
+                  {
+                    "x": 12,
+                    "y": 3
+                  },
+                  {
+                    "x": 8,
+                    "y": 5
+                  }
+                ]
+              },
+              {
+                "entity": "fork",
+                "kind": "point",
+                "at": {
+                  "x": 8,
+                  "y": 5
+                }
+              },
+              {
+                "entity": "stream",
+                "kind": "river",
+                "waypoints": [
+                  {
+                    "x": 8,
+                    "y": 5
+                  },
+                  {
+                    "x": 8,
+                    "y": 7
+                  },
+                  {
+                    "x": 8,
+                    "y": 8
+                  }
+                ]
+              },
+              {
+                "entity": "lake",
+                "kind": "water",
+                "box": {
+                  "x": 6,
+                  "y": 8,
+                  "width": 4,
+                  "height": 2
+                }
+              }
+            ],
+            "relations": [
+              "wf",
+              "ef",
+              "fs",
+              "sl"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "plan-map",
+        "kind": "plan-map",
+        "revision": "e3897d6eda6a7d2b72660a0f300e5aea4747d91535741e6c8b2a4522f0aafbaf",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 4078
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

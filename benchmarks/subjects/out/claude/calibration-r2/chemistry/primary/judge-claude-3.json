@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "d8f850a92a7f1fcf1e1b666263d715c291f0e2d23f7fc0391b6f9541c9787a6a",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"Arrows lead from 'Solid grains' to 'Salt solution' (labelled 'The grains dissolve in the water') and on to 'Solid salt' (labelled with water removed by evaporation), so the salt's path is clear, but it uses only text boxes and shows no cup, grains or water, which makes it wordy and abstract for primary learners.\"}",
+  "elapsedMs": 6615
+}

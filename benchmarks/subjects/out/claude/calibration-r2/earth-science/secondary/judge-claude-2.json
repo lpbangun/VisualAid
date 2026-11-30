@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "2c7510deb7e1f6d4721350eeeb1ee19c7a2ed57472b3fd59bb1b096bff20ed13",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The five points are plotted correctly and are tighter between 0 and 40 m than between 40 and 160 m, but no line joins them, the 1/2 and 1/6 gradients are not labeled, and no contour crossings show closer spacing on the steeper stretch, so the learner has to work out both parts of the answer.\"}",
+  "elapsedMs": 6385
+}

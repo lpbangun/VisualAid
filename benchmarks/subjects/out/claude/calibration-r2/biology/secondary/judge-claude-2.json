@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "8e448a109fe9484798268c194537e3b346975ff79dff70b3e59e2bf0515a2e21",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The 'Stomatal pore' marker sits on the central slit of the green paired structure and the 'Guard cells' marker sits right next to it on one flanking cell, so the location is shown, but the small dot markers and blurry, colour-saturated micrograph mean the learner must infer that both paired cells border the narrow opening.\"}",
+  "elapsedMs": 6543
+}

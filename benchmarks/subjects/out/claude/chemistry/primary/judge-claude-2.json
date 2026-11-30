@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "ed46b179a68679af032a4889c1e0a571beab4cd13a2f6dfb5fcfd4d4ecf5999c",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":0,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The scene shows an abstract orange ellipse, an industrial-style tank with wavy lines and an orange box joined by unlabeled arrows, but it never shows salt inside the clear solution or water leaving by evaporation, so only the text notes below the scene answer the question.\"}",
+  "elapsedMs": 6378
+}

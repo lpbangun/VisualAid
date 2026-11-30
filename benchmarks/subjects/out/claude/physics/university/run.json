@@ -1,0 +1,158 @@
+{
+  "format": 2,
+  "cell": "physics/university",
+  "fingerprint": "0bfa38239f91f24ec13462600d067e9cba2e16879bda8d44bbe4093f6e050feb",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that the voltage rises steeply at first and then flattens as it approaches 10 V. The marker at t/tau = 1 sits at about 6.321 V, and over the later intervals (t/tau 1 to 5) each step adds less voltage, so the curve bends over instead of climbing in a straight line.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"slope\",\"fields\":{\"dataset\":\"charging\",\"events\":[{\"label\":\"tau\",\"row\":1}],\"band\":{\"label\":\"slope\",\"from\":1,\"through\":5}}}},{\"readerMustSee\":\"The reader must see that one time constant brings the capacitor to 6.321 V, closing about 63.2% of the 10 V gap. Comparing it with 8.647 V at t/tau = 2 shows that the second tau closes about 63.2% of the smaller remaining gap (3.679 V down to 1.353 V), so the voltage gained per tau shrinks.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"stat\",\"caption\":\"tau\",\"fields\":{\"dataset\":\"charging\",\"headline\":1,\"comparison\":2}}}]}",
+      "elapsedMs": 16211
+    },
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"function-plot\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"charging\",\n      \"curves\": [\n        {\n          \"formula\": \"formula\",\n          \"name\": \"charging-title\"\n        }\n      ],\n      \"domain\": [0, 5],\n      \"yDomain\": [0, 10]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"charging\",\n      \"events\": [\n        {\n          \"label\": \"tau\",\n          \"row\": 1\n        }\n      ],\n      \"band\": {\n        \"label\": \"slope\",\n        \"from\": 1,\n        \"through\": 5\n      }\n    }\n  }\n]\n```",
+      "elapsedMs": 12324
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "charging",
+            "curves": [
+              {
+                "formula": "formula",
+                "name": "charging-title"
+              }
+            ],
+            "domain": [
+              0,
+              5
+            ],
+            "yDomain": [
+              0,
+              10
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "6289e2851d9614049268a55d3f47beb493f1b5a0a1729dc0768777590819c32b",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "acdbba0317483b182961627f84419eb46cd93724846579dd5a9a5ed2d4bc0878",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "slope",
+          "fields": {
+            "dataset": "charging",
+            "curves": [
+              {
+                "formula": "formula",
+                "name": "charging-title"
+              }
+            ],
+            "domain": [
+              0,
+              5
+            ],
+            "yDomain": [
+              0,
+              10
+            ]
+          }
+        },
+        "turn": 2,
+        "selfCheck": true
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "charging",
+            "events": [
+              {
+                "label": "tau",
+                "row": 1
+              }
+            ],
+            "band": {
+              "label": "slope",
+              "from": 1,
+              "through": 5
+            }
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "f6853222fbfdf86c039d5c746829160360728d7b3997a55ea4df5f8e23e88e6c",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "```json\n[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"slope\",\"fields\":{\"dataset\":\"charging\",\"curves\":[{\"formula\":\"formula\",\"name\":\"charging-title\"}],\"domain\":[0,5],\"yDomain\":[0,10]}}},{\"slot\":2,\"action\":\"confirm\"}]\n```",
+    "elapsedMs": 19616
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "revised"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

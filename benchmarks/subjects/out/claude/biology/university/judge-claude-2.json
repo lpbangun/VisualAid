@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "ecd0088b0a36c0e65d40c601f5d01c04fe5384800b8bedfadbaea3b60a122686",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":2,\"correct_and_not_misleading\":1,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The curve rises steeply up to the marked Km point (2 mmol/L, 6 µmol/min) and flattens across the shaded 8–22 mmol/L band, so the smaller gain at high substrate can be seen. However, the 1→2 and 4→8 doubling gains are not highlighted, no line marks the 12 µmol/min limit even though the band is labeled 'tends to 12', the long Km label runs across the band, and the note calls the model outputs 'measured points'.\"}",
+  "elapsedMs": 7132
+}

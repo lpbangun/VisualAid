@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "37e267a8016b7eb4570aa0c7a7dd4d991cc6e047373da2485d203a5a5e6e6add",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":0,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":0,\"verdict\":\"weak\",\"reason\":\"Each label sits under its shape, so 'Shoot' covers the seed ellipse and 'True leaves' covers the shoot bar, which makes the parts easy to misidentify. The drawing also doesn't show that the root emerges first, because that order appears only in the text notes below the scene.\"}",
+  "elapsedMs": 8106
+}

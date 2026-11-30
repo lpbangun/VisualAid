@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "b70f58af98786597e7252a993dc0431acdd7b4ddcf4ba42ff4af49f529a1487e",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":0,\"verdict\":\"weak\",\"reason\":\"The Y-shaped channels show the West and East Brooks meeting and one stream reaching the Lake, but there are no direction arrows or downhill cue to show water flowing into the fork, so the map could be read as one stream splitting in two; the Fork label also sits below the Lake, and its leader line runs through the Lake, while the Bigger Stream label covers its channel.\"}",
+  "elapsedMs": 7472
+}

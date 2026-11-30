@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "5cf3650b877bf8c45a4f38996280308bcd93d3f6bc6bb6cea28ecc913eb4440a",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The first view shows the order Solid grains → Salt solution → Solid salt, but the arrows have no labels. The only caption is stage 1's 'Before stirring, the solid grains are visible.' So the learner cannot see that the salt is still in the clear solution or that evaporating water brings it back.\"}",
+  "elapsedMs": 6685
+}

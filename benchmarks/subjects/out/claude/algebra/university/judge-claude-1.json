@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "c1f67c9417d4be74daa69f2f917bf64e9ae9530d4ea232a49a7f442817cdb694",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The plot shows only the V-shaped graph of y = abs(x), with no secant lines, no labeled one-sided slopes of −1 and 1, and none of the secant-slope data, so the learner has to work out the unequal slopes from the corner alone; the 'Intercepts (0, 0)' label also covers the cusp, which is the point the question asks about.\"}",
+  "elapsedMs": 7347
+}

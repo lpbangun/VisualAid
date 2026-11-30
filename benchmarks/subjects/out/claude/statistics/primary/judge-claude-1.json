@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "6fe23d965eb7c74fce2b6a7a97d140de289492f06abcef119c06f44b39487ce0",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The 4:3:1 split bar and headline make it clear that Blue has the largest share of 8 wedges, but it combines the wedges into colour blocks instead of showing eight equal wedges, so the equally-likely-wedge idea is only implied; its lavender and grey fills don't match the Blue and Green labels, and Yellow appears only as '#3' with a separate key.\"}",
+  "elapsedMs": 8402
+}

@@ -1,0 +1,182 @@
+{
+  "format": 2,
+  "cell": "geometry/university",
+  "fingerprint": "397da0fe3f21901f7dbcf817c0aff3f850350eef3dedd89a54999d46654f6190",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the counterclockwise unit square o, e, one, f become the parallelogram o, u, u + v, v. That image has base 2 and height 1, so its area doubles. Its vertices, listed in the same order, now run clockwise because v points below the base, so orientation reverses and det = −2.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"coordinate-plane\",\"caption\":\"caption\",\"fields\":{\"segments\":[{\"from\":\"o\",\"to\":\"e\"},{\"from\":\"e\",\"to\":\"one\"},{\"from\":\"one\",\"to\":\"f\"},{\"from\":\"f\",\"to\":\"o\"},{\"from\":\"o\",\"to\":\"u\",\"claim\":\"ou-fact\"},{\"from\":\"o\",\"to\":\"v\",\"claim\":\"ov-fact\"},{\"from\":\"u\",\"to\":\"w\",\"claim\":\"uw-fact\"},{\"from\":\"v\",\"to\":\"w\",\"claim\":\"vw-fact\"}],\"polygons\":[{\"vertices\":[\"o\",\"u\",\"w\",\"v\"],\"claim\":\"area\"}]}}},{\"readerMustSee\":\"The reader must see each side of the mapped parallelogram with its checked meaning. The base o→u runs right at twice the original length, and o→v points below that base. The opposite sides are parallel to these two vectors. Together these facts show that the area doubles and the vertex order turns from counterclockwise to clockwise.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"relation-list\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"ou\",\"ov\",\"uw\",\"vw\"],\"entities\":[\"o\",\"u\",\"v\",\"w\"]}}}]}",
+      "elapsedMs": 20375
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"coordinate-plane\",\"caption\":\"caption\",\"fields\":{\"polygons\":[{\"vertices\":[\"o\",\"e\",\"one\",\"f\"],\"claim\":\"det\"},{\"vertices\":[\"o\",\"u\",\"w\",\"v\"],\"claim\":\"area\"}]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"relation-list\",\"caption\":\"area\",\"fields\":{\"relationships\":[\"ou\",\"ov\",\"uw\",\"vw\"],\"entities\":[\"o\",\"u\",\"w\",\"v\"]}}]",
+      "elapsedMs": 10221
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"area\",\"fields\":{\"relationships\":[\"ou\",\"uw\",\"vw\",\"ov\"],\"entities\":[\"o\",\"e\",\"one\",\"f\",\"u\",\"w\",\"v\"]}}]\n```",
+      "elapsedMs": 10848
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "coordinate-plane",
+          "caption": "caption",
+          "fields": {
+            "polygons": [
+              {
+                "vertices": [
+                  "o",
+                  "e",
+                  "one",
+                  "f"
+                ],
+                "claim": "det"
+              },
+              {
+                "vertices": [
+                  "o",
+                  "u",
+                  "w",
+                  "v"
+                ],
+                "claim": "area"
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "coordinate-plane",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields",
+            "message": "Choose one numeric dataset or two categorical component datasets.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "area",
+          "fields": {
+            "relationships": [
+              "ou",
+              "uw",
+              "vw",
+              "ov"
+            ],
+            "entities": [
+              "o",
+              "e",
+              "one",
+              "f",
+              "u",
+              "w",
+              "v"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "66d546428350661ff1459310394732829e54d536998fd8c39598abe4c49c4886",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "relation-list",
+          "caption": "area",
+          "fields": {
+            "relationships": [
+              "ou",
+              "ov",
+              "uw",
+              "vw"
+            ],
+            "entities": [
+              "o",
+              "u",
+              "w",
+              "v"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "relation-list",
+        "kind": "relation-list",
+        "revision": "186e86fc0dfaee7efcf5cb54906577d134e2378048a571d67bb9a8e47ea8d274",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"coordinate-plane\",\"caption\":\"area\",\"fields\":{\"segments\":[{\"from\":\"o\",\"to\":\"e\"},{\"from\":\"e\",\"to\":\"one\"},{\"from\":\"one\",\"to\":\"f\"},{\"from\":\"f\",\"to\":\"o\"},{\"from\":\"o\",\"to\":\"u\",\"claim\":\"ou-fact\"},{\"from\":\"o\",\"to\":\"v\",\"claim\":\"ov-fact\"},{\"from\":\"u\",\"to\":\"w\",\"claim\":\"uw-fact\"},{\"from\":\"v\",\"to\":\"w\",\"claim\":\"vw-fact\"}],\"polygons\":[{\"vertices\":[\"o\",\"u\",\"w\",\"v\"],\"claim\":\"det\"}]}}},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 13353
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "rejected",
+      "diagnostics": [
+        {
+          "code": "invalid-field",
+          "path": "/fields",
+          "message": "Choose one numeric dataset or two categorical component datasets.",
+          "repair": "Use the discovered schema and the current host brief.",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

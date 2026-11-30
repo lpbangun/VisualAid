@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "aa331e4dc79280f851314ea61ee6a8a693493d91285de4b58065c5361ff5f9c4",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The single bar clearly shows Blue as the largest part (50%, 4 of 8 wedges), but it merges the wedges into colour blocks, so the eight equal wedges that make the outcomes equally likely can't be seen; it also uses percentages like 37.5% for primary learners and draws Yellow in purple.\"}",
+  "elapsedMs": 7505
+}

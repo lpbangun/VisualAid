@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "19137a3c1910b6eb9cbc95f694c6704b42d8cc22e4fb5002725ff6660d133ba9",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The chart shows the two lines overlapping through year 1 at $110 and first separating at year 2 ($121 vs $120), but the $110 base appears only in the caption below the chart, the unlabelled ring at year 1 doesn't explain it, and the year-two annotation text runs across both lines.\"}",
+  "elapsedMs": 6451
+}

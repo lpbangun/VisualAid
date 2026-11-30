@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "11a239bc5601c5a5da994df5e441c7a3929ef92305879da018f83e202de01cf0",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":0,\"right_kind_for_job\":0,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The figure shows one big number, '4' for 'Beds: 1', and a cryptic '↑ +3 vs 0 (1)', so only a single +3 step is visible and the input-output pattern is missing. The fixed entrance tile only appears inside the 'Total = 3 × beds + 1' heading and is never labelled as the part that stays the same, which leaves a primary learner to work out both parts.\"}",
+  "elapsedMs": 7317
+}

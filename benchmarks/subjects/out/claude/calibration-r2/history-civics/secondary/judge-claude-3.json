@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "9bd43fe44e9aeedc82cec6e6be81a355defa89280fca0b17beb19cd8a3c080a4",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"Arrows show routes 1 and 2 joining at 3 (Proposed amendment), which leads to 4 (Ratification) and then 5 (Amendment takes effect), so proposal is visibly a separate earlier stage. But the boxes show only numbers, so the learner has to decode them from the legend, and the opening view does not show that three fourths of the states must ratify or that a proposal is not yet part of the Constitution.\"}",
+  "elapsedMs": 7865
+}

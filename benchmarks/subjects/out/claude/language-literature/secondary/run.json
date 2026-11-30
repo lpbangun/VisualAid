@@ -1,0 +1,114 @@
+{
+  "format": 2,
+  "cell": "language-literature/secondary",
+  "fingerprint": "0b139d8eb96e40f3d87fe4240b360de157a9cba19ddf5fd12c29e832e0a3584e",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that the single phrase “with binoculars” links to two different parts of the sentence. Linked to “saw”, it names the instrument the speaker used, so the speaker has the binoculars. Linked to “the ranger”, it identifies a ranger who has them, so the ranger has the binoculars.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"instrument\",\"noun\"],\"entities\":[\"phrase\",\"seeing\",\"ranger\"]}}},{\"readerMustSee\":\"The reader must see that the words of “I saw the ranger with binoculars.” stay in the same order. The phrase span “with binoculars” can group with either the act span “saw” or the noun span “the ranger”. That grouping, not a change in the words, decides who has the binoculars.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-text\",\"caption\":\"caption\",\"fields\":{\"passage\":\"text\",\"annotations\":[\"seeing\",\"ranger\",\"phrase\"]}}}]}",
+      "elapsedMs": 11206
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"both\",\"fields\":{\"relationships\":[\"instrument\",\"noun\"],\"entities\":[\"phrase\",\"seeing\",\"ranger\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-text\",\"caption\":\"caption\",\"fields\":{\"passage\":\"text\",\"annotations\":[\"seeing\",\"ranger\",\"phrase\"]}}]",
+      "elapsedMs": 6389
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "both",
+          "fields": {
+            "relationships": [
+              "instrument",
+              "noun"
+            ],
+            "entities": [
+              "phrase",
+              "seeing",
+              "ranger"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "1fb990cdb82c32e75dc5ef197c1e6369008dc40cd07615efffc21dbb5c6cf84d",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-text",
+          "caption": "caption",
+          "fields": {
+            "passage": "text",
+            "annotations": [
+              "seeing",
+              "ranger",
+              "phrase"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "annotated-text",
+        "kind": "annotated-text",
+        "revision": "1542947ad486c735ad2e8377e5540026a46fdb7e81a7eae7d5819c4918e82a67",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 11009
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

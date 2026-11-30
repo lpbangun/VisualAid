@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "6fd34e935fcc9a4969944bc720052ff570a1d3ad902602fdd70cb2d5a89b64c2",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The grouped bars correctly show which naive calls repeat (F(1)=5, F(0)=3, F(2)=3, F(3)=2) and that each argument is computed once when memoized (all green bars = 1), but they don't show the overlapping call-tree branches or the shared cached state the objective asks learners to contrast.\"}",
+  "elapsedMs": 6965
+}

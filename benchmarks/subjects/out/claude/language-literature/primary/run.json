@@ -1,0 +1,153 @@
+{
+  "format": 2,
+  "cell": "language-literature/primary",
+  "fingerprint": "f819547c06bcba2f2576eec35c820eb563b3b4d8ff41664bf5165d0b085e89c4",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that the action word chased is highlighted in the sentence, and that the highlighted span just before it, The sleepy cat, names the chaser. The ribbon is a separate highlight after the action, naming what is chased, not who chased.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-text\",\"caption\":\"what\",\"fields\":{\"passage\":\"text\",\"annotations\":[\"cat\",\"verb\",\"ribbon\",\"place\"]}}},{\"readerMustSee\":\"The reader must see the sentence cut, in reading order, into four labelled pieces: The sleepy cat (the naming part, before the action), chased (the action word), the ribbon (what is chased) and under the table (where). The chaser is the piece that comes before chased.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"token-strip\",\"caption\":\"what\",\"fields\":{\"passage\":\"text\",\"segments\":[{\"end\":14,\"type\":\"cat\"},{\"end\":21,\"type\":\"verb\"},{\"end\":32,\"type\":\"ribbon\"},{\"end\":49,\"type\":\"place\"}]}}}]}",
+      "elapsedMs": 12065
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-text\",\"caption\":\"what\",\"fields\":{\"passage\":\"text\",\"annotations\":[\"cat\",\"verb\",\"ribbon\",\"place\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"token-strip\",\"caption\":\"caption\",\"fields\":{\"passage\":\"text\",\"segments\":[{\"end\":14,\"type\":\"cat\"},{\"end\":21,\"type\":\"verb\"},{\"end\":32,\"type\":\"ribbon\"},{\"end\":49,\"type\":\"place\"}]}}]",
+      "elapsedMs": 7281
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-text",
+          "caption": "what",
+          "fields": {
+            "passage": "text",
+            "annotations": [
+              "cat",
+              "verb",
+              "ribbon",
+              "place"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "annotated-text",
+        "kind": "annotated-text",
+        "revision": "0265b57db7eca62dc093aee2c5e9eb76eca1f155cbd1dd86727b3566d0c1afc9",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "token-strip",
+          "caption": "caption",
+          "fields": {
+            "passage": "text",
+            "segments": [
+              {
+                "end": 14,
+                "type": "cat"
+              },
+              {
+                "end": 21,
+                "type": "verb"
+              },
+              {
+                "end": 32,
+                "type": "ribbon"
+              },
+              {
+                "end": 49,
+                "type": "place"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "token-strip",
+        "kind": "token-strip",
+        "revision": "f01994dc0167ed07f579ec8b2303bd369e833ae2cfacdcc5cb26a769453bda31",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "predict-reveal",
+        "kind": "predict-reveal",
+        "revision": "029efa10a8ac8cb6f50aea41baa7662c81b3fd2d2f32351268868a7870d59d39",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "predict-reveal",
+          "caption": "what",
+          "fields": {
+            "question": "caption",
+            "choices": [
+              "subject",
+              "object"
+            ],
+            "answerChoice": "subject",
+            "explanation": "what",
+            "view": {
+              "kind": "token-strip",
+              "fieldsJson": "{\"passage\":\"text\",\"segments\":[{\"end\":14,\"type\":\"cat\"},{\"end\":21,\"type\":\"verb\"},{\"end\":32,\"type\":\"ribbon\"},{\"end\":49,\"type\":\"place\"}]}"
+            }
+          }
+        },
+        "turn": 2,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "```json\n[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"predict-reveal\",\"caption\":\"what\",\"fields\":{\"question\":\"caption\",\"choices\":[\"subject\",\"object\"],\"answerChoice\":\"subject\",\"explanation\":\"what\",\"view\":{\"kind\":\"token-strip\",\"fieldsJson\":\"{\\\"passage\\\":\\\"text\\\",\\\"segments\\\":[{\\\"end\\\":14,\\\"type\\\":\\\"cat\\\"},{\\\"end\\\":21,\\\"type\\\":\\\"verb\\\"},{\\\"end\\\":32,\\\"type\\\":\\\"ribbon\\\"},{\\\"end\\\":49,\\\"type\\\":\\\"place\\\"}]}\"}}}}]\n```",
+    "elapsedMs": 10695
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "revised"
+    }
+  ]
+}

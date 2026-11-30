@@ -1,0 +1,187 @@
+{
+  "format": 2,
+  "cell": "geometry/primary",
+  "fingerprint": "533141e75ca91fc4964ac79d927b87490e6e0925563a84a866ee5c781c7785c1",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see that both gardens are 12 square units of area, while their fence lengths differ: 16 units for the long strip and 14 units for the compact rectangle. Area and fence sit in separate aligned columns, measured in different units.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"comparison-matrix\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"coverage\",\"fence\"]}}},{\"readerMustSee\":\"The reader must see, from a shared zero baseline in each garden's group, that the tiles-used bars match while the fence bars differ. The long strip's fence bar is taller than the compact rectangle's.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"coverage\",\"fence\"]}}}]}\n```",
+      "elapsedMs": 11729
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"comparison-matrix\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"coverage\",\"fence\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"coverage\",\"fence\"]}}]",
+      "elapsedMs": 6291
+    },
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"playback\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"frames\": [\n        {\n          \"label\": \"coverage-title\",\n          \"view\": {\n            \"kind\": \"bar\",\n            \"fieldsJson\": \"{\\\"dataset\\\":\\\"coverage\\\"}\"\n          }\n        },\n        {\n          \"label\": \"fence-title\",\n          \"view\": {\n            \"kind\": \"bar\",\n            \"fieldsJson\": \"{\\\"dataset\\\":\\\"fence\\\"}\"\n          }\n        }\n      ],\n      \"intervalMs\": 3000\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"value-table\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"coverage\", \"fence\"]\n    }\n  }\n]\n```",
+      "elapsedMs": 11789
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "comparison-matrix",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "coverage",
+              "fence"
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "comparison-matrix",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "dataset-mismatch",
+            "path": "/fields/datasets",
+            "message": "Choose datasets with the same axes, measure, units and row keys.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "playback",
+          "caption": "caption",
+          "fields": {
+            "frames": [
+              {
+                "label": "coverage-title",
+                "view": {
+                  "kind": "bar",
+                  "fieldsJson": "{\"dataset\":\"coverage\"}"
+                }
+              },
+              {
+                "label": "fence-title",
+                "view": {
+                  "kind": "bar",
+                  "fieldsJson": "{\"dataset\":\"fence\"}"
+                }
+              }
+            ],
+            "intervalMs": 3000
+          }
+        },
+        "ok": true,
+        "requestedKind": "playback",
+        "kind": "playback",
+        "revision": "ae38496c8ce5e1c8ff7637436952a02b35b1c8c5fdf591887c0b9f9d09610e75",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "grouped-bar",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "coverage",
+              "fence"
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "grouped-bar",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "dataset-mismatch",
+            "path": "/fields/datasets/1",
+            "message": "Choose series with the same axes, units and row keys.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "value-table",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "coverage",
+              "fence"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "value-table",
+        "kind": "value-table",
+        "revision": "d5778e3e8bf7fafac70c203008000c8e5fe6bc29dbe476a6c209c8c1c760314c",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"comparison-matrix\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"coverage\",\"fence\"]}}}]",
+    "elapsedMs": 8914
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "rejected",
+      "diagnostics": [
+        {
+          "code": "dataset-mismatch",
+          "path": "/fields/datasets",
+          "message": "Choose datasets with the same axes, measure, units and row keys.",
+          "repair": "Use the discovered schema and the current host brief.",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}

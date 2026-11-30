@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "1753079ee7c6bdee2ce410ffc7adebdced18cf7fe2e5fc9278117ea7e58dc905",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The two bar panels correctly show equal areas (12 and 12) and unequal fences (16 and 14), but they never show the 2×6 and 3×4 tile layouts or that the fence follows only the outside edges, so a primary learner sees what differs but not why.\"}",
+  "elapsedMs": 5936
+}

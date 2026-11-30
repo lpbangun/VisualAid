@@ -1,0 +1,155 @@
+{
+  "format": 2,
+  "cell": "earth-science/university",
+  "fingerprint": "8e5b0f5f30f13cf2bdcbc9580b02c7a099f186c8eb1467a0c0f10b075242951d",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see, in a depth-ordered cut through the Earth, the liquid outer core inside the solid mantle. The notes state that a direct S path cannot cross the outer core because the core lacks static shear rigidity, while a P wave crosses it and refracts at its boundary.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"cross-section\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"mantle\",\"texture\":\"rock\"},{\"entity\":\"core\",\"texture\":\"dots\"}],\"relations\":[\"mc\"],\"notes\":[\"mantle-detail\",\"core-detail\",\"sc-fact\",\"pc-fact\"]}}},{\"readerMustSee\":\"The reader must see that the two wave types differ by deformation: the S wave is transverse shear and the P wave is longitudinal compression. They must see each wave's separate link to the outer core: the S link is blocked because the core cannot carry shear, and the P link crosses with refraction. The core sits inside the mantle.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"sc\",\"pc\",\"mc\"],\"entities\":[\"s\",\"p\",\"core\",\"mantle\"]}}}]}",
+      "elapsedMs": 10422
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"cross-section\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"mantle\",\"texture\":\"rock\"},{\"entity\":\"core\",\"texture\":\"water\"}],\"relations\":[\"mc\"],\"notes\":[\"core-detail\",\"mantle-detail\",\"sc-fact\",\"pc-fact\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"sc\",\"pc\",\"mc\"],\"entities\":[\"s\",\"p\",\"core\",\"mantle\"]}}]",
+      "elapsedMs": 5343
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "cross-section",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "mantle",
+                "texture": "rock"
+              },
+              {
+                "entity": "core",
+                "texture": "water"
+              }
+            ],
+            "relations": [
+              "mc"
+            ],
+            "notes": [
+              "core-detail",
+              "mantle-detail",
+              "sc-fact",
+              "pc-fact"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "cross-section",
+        "kind": "cross-section",
+        "revision": "40450affe23ba233cb43ac4ab686f394a11fd7959af883decdef22e172328091",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "sc",
+              "pc",
+              "mc"
+            ],
+            "entities": [
+              "s",
+              "p",
+              "core",
+              "mantle"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "d3566c35e7bc351185eb00fa379361ee1c19e126f0edebed5d29e2e937ff4fef",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "a28f55b1b1ccf8d1a977c25534b2dd57eaaa5efe1ecacae20ed772b1788142f9",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "sc",
+              "pc"
+            ],
+            "entities": [
+              "s",
+              "p",
+              "core"
+            ]
+          }
+        },
+        "turn": 2,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"sc\",\"pc\"],\"entities\":[\"s\",\"p\",\"core\"]}}}]",
+    "elapsedMs": 7317
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "revised"
+    }
+  ]
+}

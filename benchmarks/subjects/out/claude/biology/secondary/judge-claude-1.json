@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "106ba5545f8e30fa0930c3f506a8c10d44f1f0508b31c6ad275a5dc9b06e154b",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The figure pins the central slit as 'Stomatal pore' and a nearby point as 'Guard cells', so a learner can find one pore and see roughly where the bordering cells are, but only one point marks the pair, the paired cells around the slit are not outlined, the surrounding pavement cells are unlabelled, and the pore's leader line runs alongside the dark microscope pointer, so seeing that the pore lies between the two guard cells takes some inference.\"}",
+  "elapsedMs": 9305
+}

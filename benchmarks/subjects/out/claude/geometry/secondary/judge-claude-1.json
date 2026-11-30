@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "ac5c53ac466733306a3bea8b1b9d6763022071ba6f4ab90994795061c2923986",
+  "raw": "{\"answers_question\":0,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The figure only links O to the A, A′, B and B′ boxes with tangled dashed lines and lists coordinates, so it never shows the triangles, the 4×3 vs 12×9 rectangles, or both dimensions tripling to make 9× the area; that leaves the title 'Area scale = 3 × 3 = 9' unexplained.\",\"better_kind\":\"coordinate-plane\"}",
+  "elapsedMs": 4345
+}

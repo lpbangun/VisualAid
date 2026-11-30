@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "33f149b6c74f4060aa33bad0da616b782ca1b297a270e9147fa5337bb0a036c7",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The figure underlines and numbers the right cues: 'Of course' and 'just' for Mara, and 'she' and 'would leave' for the narrator's grammar. But all four spans use the same pink style, the notes just repeat two shared sentences, the past-tense 'arrived' isn't marked, and nothing shows the missing quotation marks or 'Mara thought that', so the learner has to work out from the note text how the two layers fit together.\"}",
+  "elapsedMs": 6826
+}

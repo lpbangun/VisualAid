@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "a219077b9d25fd7fd19eb2606b965078e837c73eddd6b65e293bed8e9cfc48d1",
+  "raw": "{\"answers_question\":0,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The first view only shows a lookup chain, Key 0 → Row 1 → Output 1, above a bare Beds/Tiles table (0→1, 1→4, 2→7…), so the learner can't see the fixed entrance tile or the +3 tiles each new bed adds. The slider showing '1' while the key reads 0 beds is also confusing.\"}",
+  "elapsedMs": 4729
+}

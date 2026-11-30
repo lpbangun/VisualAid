@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "ab4de98396c2acc827c454ad665c3d337e82b29072ef8761a18386c6dd355c09",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The plot correctly draws the curve y = 8·2^(−x/2) on gridlines at 2-minute spacing, but it never marks the half-life steps (8→4→2→1→0.5), the shrinking drops of 4, 2, 1 and 0.5 mmol/L, or the straight log₂ line with slope −0.5, so the learner has to infer the contrast from the curve's shape, and the only marked points are the y-intercept and a trace point at (4, 2).\"}",
+  "elapsedMs": 9051
+}

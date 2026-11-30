@@ -1,0 +1,131 @@
+{
+  "format": 2,
+  "cell": "statistics/university",
+  "fingerprint": "a48da9dc78866716b9abf76cd5e9248a7b5626033f5c91b73bc2b71b4fe257d4",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that when the denominator is restricted to the 67 positive flags, 49 equal units are false flags and only 18 are true flags. Most flags are therefore false, at 18/67 ≈ 26.9% true.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"flags\",\"mode\":\"grid\"}}},{\"readerMustSee\":\"The reader must see the 1000-parcel pool split into true flags (18), false flags (49), misses (2) and correct clears (931). Good parcels dominate the pool, so even the small share of them that get flagged (49) outnumbers all the true flags drawn from the tiny defective group (18).\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"split-diagram\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"all\"}}}]}",
+      "elapsedMs": 10578
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"posterior\",\"fields\":{\"dataset\":\"flags\",\"mode\":\"bar\"}},{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"prior\",\"fields\":{\"dataset\":\"all\",\"mode\":\"grid\"}}]",
+      "elapsedMs": 7827
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"split-diagram\",\"caption\":\"prior\",\"fields\":{\"dataset\":\"all\"}}]",
+      "elapsedMs": 6855
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "posterior",
+          "fields": {
+            "dataset": "flags",
+            "mode": "bar"
+          }
+        },
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "c965b8aa37d0ccd9da3019eec3990f796f573b47dc6702b515bddccaa66600b0",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "prior",
+          "fields": {
+            "dataset": "all",
+            "mode": "grid"
+          }
+        },
+        "ok": false,
+        "requestedKind": "part-whole",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "duplicate-kind",
+            "path": "/kind",
+            "severity": "error",
+            "message": "This kind already succeeded in another slot.",
+            "repair": "Choose a different kind."
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "split-diagram",
+          "caption": "prior",
+          "fields": {
+            "dataset": "all"
+          }
+        },
+        "ok": true,
+        "requestedKind": "split-diagram",
+        "kind": "split-diagram",
+        "revision": "796d311629a39c9deff2f5ff27a8d2a4452b7f8be602ebf6dcb409be006be170",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 9863
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

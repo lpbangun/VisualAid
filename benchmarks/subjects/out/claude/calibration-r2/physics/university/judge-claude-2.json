@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "94b1b521679fa207ea946eccc0f2f768d7237dba2dd3a351be02efab27527154",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The curve marks tau with an open circle at about 6.3 V and shows the slope flattening, but there is no labeled 10 V asymptote and no gap bar, so the shrinking gap to 10 V and the 63.2% fraction are never drawn; that fact appears only in a footnote, and the blue band labeled 'slope' fills the area under the curve instead of showing the remaining gap.\"}",
+  "elapsedMs": 10236
+}

@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "a990ef6b0b5edb99e0279b0dadfdcab7d85c58b3d42221bd7bab83b53d53d8ff",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The bar clearly shows that most of the 67 flags are false (18 true, 26.87%; 49 false, 73.13%), but it never shows why: there is no 20 vs 980 base rate and no link from 5% of 980 good parcels to the 49 false flags, so the prevalence relation the question asks about is missing.\"}",
+  "elapsedMs": 6596
+}

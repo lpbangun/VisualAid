@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "3ad20d3b843868a114c8d748edffa0fb8694f6f159351782bffb8c048e7ee6c6",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The arrows show the story in order, Request → Proposal → Public comments → Council vote → Signs, and the last arrow says 'If the proposal passes, staff put up signs', so the steps before the rule takes effect are clear; however, the steps are not labelled as proposing, deciding and putting into practice, and a concept graph is a looser fit than a simple process diagram for this straight sequence.\"}",
+  "elapsedMs": 8250
+}

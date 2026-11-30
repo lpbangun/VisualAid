@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "a0d54f89e24188519bdcb811c3d1e8c5b94d617a7ee7fccbc459015c30d71f91",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The numbered arrows clearly show Request → Proposal → Public comments → Council vote → Signs, and the link \\\"If the proposal passes, staff put up signs\\\" shows that the vote must pass first. However, nothing marks the vote as the deciding step that separates proposing from putting the rule into practice, and the figure has no branch for a failed vote and does not show the passing condition.\"}",
+  "elapsedMs": 6841
+}

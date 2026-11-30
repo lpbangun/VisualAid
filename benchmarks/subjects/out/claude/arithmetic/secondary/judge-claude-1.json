@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "a9b993e358cd09bfa76d5ca565b5d659fc08f31a2ab074f6f0836c767e764a25",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The bars correctly show a final price of 64 after two 20% discounts and 60 after one 40% discount, so the learner can see the discounts are not equal, but the chart never shows that the second reduction is $16 because it comes off the smaller $80 base; also, putting both offers in one same-colour sequence makes the single 40% bar look like a step after 64.\"}",
+  "elapsedMs": 8437
+}

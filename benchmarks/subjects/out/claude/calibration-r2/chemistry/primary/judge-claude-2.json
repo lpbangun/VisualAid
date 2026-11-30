@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "0849f46d4e74ffb918432ef4022ff6b70132280cb41a8b8edada38a737a2b6e0",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":0,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The three containers are identical tanks with the same wavy water lines: none shows grains, salt hidden in the solution, a lower water level or solid salt forming. The arrows have no 'dissolve' or 'evaporate' labels, and the 'Solid salt' label covers part of the third tank, so the answer appears only in the notes below the picture.\",\"better_kind\":\"schematic-scene\"}",
+  "elapsedMs": 5879
+}

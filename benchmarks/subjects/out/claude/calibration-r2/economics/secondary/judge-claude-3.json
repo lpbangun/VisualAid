@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "2f720e932217eba184242e172b569154cf6ef5fa2fd3a01ecf9f60b5bf1c8cee",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The scatter shows the maroon compound marker sitting just above the blue simple marker at year 2 ($121 vs $120), but the markers overlap so the gap is hard to see, and nothing in the figure shows that compound interest is calculated on the $110 balance, so the question of which base causes the split goes unanswered.\"}",
+  "elapsedMs": 7863
+}

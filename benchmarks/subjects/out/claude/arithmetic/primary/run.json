@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "cell": "arithmetic/primary",
+  "fingerprint": "ed4ca9ae2ace4dadaf07bee964494f4a3b89c0a871e9a57fa65613e672fc10c9",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see one tray split into eight equal pieces, with Ada's three pieces and Ben's two pieces as parts of that same whole. Because every piece is the same size, Ada's share visibly covers one more equal piece than Ben's.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"shares\",\"mode\":\"grid\"}}},{\"readerMustSee\":\"The reader must see Ada's amount, three eighths, as the headline value, with Ben's two eighths beside it in the same unit. That shows Ada gets one more eighth because both amounts are counted in same-size eighths of one tray.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"stat\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"shares\",\"headline\":0,\"comparison\":1}}}]}",
+      "elapsedMs": 7194
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "caption",
+          "fields": {
+            "dataset": "shares",
+            "mode": "grid"
+          }
+        },
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "4e9c283f72ce615d1e72de60254affad5dbf4fd68d530871f3aedac27f442bb8",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "73f0c8b0047bd922d91e0db20aa8e14f75f7babe22e2a7081b5c0aedbc35e960",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "caption",
+          "fields": {
+            "dataset": "shares",
+            "mode": "bar"
+          }
+        },
+        "turn": 1,
+        "selfCheck": true
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "stat",
+          "caption": "caption",
+          "fields": {
+            "dataset": "shares",
+            "headline": 0,
+            "comparison": 1
+          }
+        },
+        "ok": true,
+        "requestedKind": "stat",
+        "kind": "stat",
+        "revision": "96af2536dbd359ded45340453aa3b3151288aec6b05987ecdff2cb43dcc28273",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"shares\",\"mode\":\"bar\"}}},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 4673
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "revised"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

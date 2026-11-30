@@ -131,4 +131,10 @@ One-based references into `space/findings.json`. A record with multiple complain
 | Image 10 | Removed the unregistered pictures from the swipe comparator; they are still available side by side. |
 | Image 19–20, 25–26, 30, 34 | Partial. Credit order and author/licence/source grouping are standardized in the changed cases; exact caption alignment, choice of note affordance, equal picture heights and focus treatment are not all closed. |
 
-Earlier audit dispositions otherwise stand. No assertion was removed. In particular, the consistency suite still checks at both widths, but a pass is not proof of every interaction in these tables.
+Earlier audit dispositions otherwise stand. No assertion was removed. In particular, the consistency suite still checks at both widths, but a pass is not proof of every interaction in these tables. The final reread found 54 Scene records (3 blockers, 37 majors, 14 minors) and 66 Space records (4 blockers, 48 majors, 14 minors).
+
+### Verification
+
+- `PLAYWRIGHT_MODULE="$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs" node --test --test-reporter=tap --test-concurrency=2 tests/catalog/*.test.mjs tests/catalog/*/*.test.mjs` — 352 passed, 0 failed, 0 cancelled, 0 skipped. This run used the committed sources and regenerated offline hosts (`6a096b8`). The media atlas, phone diagram inspection, shared atlas inspection, and spatial Chromium tests all passed.
+- `node --test tests/*.test.mjs` — 103 passed, 0 failed, 0 skipped.
+- `node scripts/catalog-check.mjs` — passed, including the palette check.

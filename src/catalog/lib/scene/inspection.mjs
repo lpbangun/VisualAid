@@ -69,6 +69,6 @@ ${s} .pa-scene-face {fill:var(--va-blue-tint);stroke:var(--va-blue-mark);stroke-
 ${s} .pa-scene-meta {font-size:14px;margin-block:4px 8px;color:var(--va-ink-3);}
 `;
 }
-export const sceneKeys = (entries, callouts) => keyList(entries.map(({key,name,value},i)=>({key,name,value,badge:callouts===undefined||callouts.includes(`data-va-scene-number="${key}"`)?i+1:null})),'scene-plate-key');
+export const sceneKeys = (entries, callouts) => keyList(entries.map(({key,name,value},i)=>({key,name,value,badge:callouts===undefined||callouts.includes(`data-va-scene-number="${key}"`)?i+1:undefined})),'scene-plate-key');
 export const noteLine = note => note ? `<p class="pa-scene-meta">${escape(note)}</p>` : '';
 export { boxAt, obstaclesOn };

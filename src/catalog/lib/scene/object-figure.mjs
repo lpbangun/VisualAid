@@ -73,6 +73,7 @@ ${s} .va3-canvas { touch-action:none; cursor:grab; }
 ${s} .va3-canvas:active { cursor:grabbing; }
 ${s} .va3-canvas:focus-visible { outline:2px solid var(--va-blue-mark); outline-offset:-4px; }
 ${s} .va3-leaders, ${s} .va3-labels { pointer-events:none; }
+${s} .va3 [data-va-callout-layer] [data-va-inspect-key] { pointer-events:visiblePainted; cursor:pointer; }
 ${s} .va3-leader { fill:none; stroke:var(--va-ink-3); stroke-width:1.25; vector-effect:non-scaling-stroke; }
 ${s} .va3-dot { fill:var(--va-paper); stroke:var(--va-ink-2); stroke-width:1.2; vector-effect:non-scaling-stroke; }
 ${s} :is(.va3-direction,.va3-arrow-halo) { fill:none; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }

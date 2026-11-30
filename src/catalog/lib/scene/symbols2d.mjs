@@ -78,7 +78,7 @@ export function symbolStyles(id) {
 ${s} :is(.s2-edge,.s2-face,.s2-paper,.s2-glass,.s2-leader,.s2-guide,.s2-ray,.s2-flow) { fill:none; stroke:var(--va-ink-2); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
 ${s} .s2-face { fill:var(--va-hue-tint); }
 ${s} .s2-paper, ${s} .s2-back { fill:var(--va-paper); }
-${s} .s2-glass { fill:var(--va-hue-tint,var(--va-teal-tint)); }
+${s} .s2-glass { fill:var(--va-teal-tint); }
 ${s} [data-va-edge-only] :is(.s2-face,.s2-glass,.s2-paper,.scene-face) {stroke:var(--va-hue-mark);fill:var(--va-hue-tint);vector-effect:non-scaling-stroke;}
 ${s} .s2-guide { stroke:var(--va-muted); stroke-dasharray:5 4; }
 ${s} .s2-leader { stroke:var(--va-muted); stroke-width:1; }

@@ -404,11 +404,16 @@ export function mount(root, spec, runtime) {
       const [x,y]=a;
       const ys=[box.min[1]-14-bh,box.max[1]+14, y-bh*.5,y-bh-16,y+16,8,h-bh-8,36,h-bh-36];
       const xs=[x-bw*.5,box.min[0]-15-bw,box.max[0]+15,x-bw-28,x+28,8,w-bw-8,(w-bw)/2];
+      // Give dense phone models side slots and two full bands above/below.
+      if (small) {
+        for(let u=8;u+bw<w-8;u+=24) xs.push(u);
+        for(let v=8;v+bh<h-8;v+=28) ys.push(v);
+      }
       let best=Infinity, chosen;
       const candidates = [];
       for(const y0 of ys) for(const x0 of xs) {
         const q=[clamp(x0,6,Math.max(6,w-bw-6)),clamp(y0,6,Math.max(6,h-bh-6)),bw,bh];
-        if (!mask.clear(q,5) || boxes.some(r=>overlap(q,r,5))) continue;
+        if (!mask.clear(q,5) || boxes.some(r=>overlap(q,r,5)) || leaders.some(([c,d])=>obscures(q,c,d))) continue;
         const center=[q[0]+bw*.5,q[1]+bh*.5];
         const v=[x-center[0],y-center[1]];
         const k=1/Math.max(Math.abs(v[0])/(bw/2),Math.abs(v[1])/(bh/2));
@@ -803,7 +808,8 @@ export function mount(root, spec, runtime) {
         partLife[i],item.node.route && spec.states.length ? (item.node.p.shape==='wire'?2:1) : 0)));
       plumbing.forEach((item,i)=>{ if(item) {
         const l=spec.links[i];
-        addPass(item,-1,selected===null ? 0 : (l.from===selected || l.to===selected ? .55 : .92),linkLife[i],item.node.route ? (l.conduit==='wire'?2:1) : 0);
+        const inactive=spec.states.length ? .43*(1-linkLife[i]) : 0;
+        addPass(item,-1,selected===null ? inactive : (l.from===selected || l.to===selected ? .55 : .92),linkLife[i],item.node.route ? (l.conduit==='wire'?2:1) : 0);
       } });
       // Inverted hull silhouettes are slightly expanded in world space, so
       // they stay close to a pixel at every zoom and do not trace tessellation.
@@ -915,7 +921,9 @@ export function mount(root, spec, runtime) {
     line.setAttribute('class','va3-leader'); dot.setAttribute('r','4'); dot.setAttribute('class','va3-dot');
     badge.setAttribute('class','va3-badge');badge.setAttribute('text-anchor','middle');badge.textContent=label;
     dot.dataset.vaDatum=JSON.stringify({key:i,order:i,series:0,x:0,y:0,name:label,rows:[['Part',description]],hue:names[i]==='neutral'?'blue':names[i]});
-    callout.append(backing,badge);calloutLayer.append(line,dot,callout);return {line,dot,badge,backing,callout};
+    callout.append(backing,badge);calloutLayer.append(line,dot,callout);
+    on(callout,'click',()=>select(selected===i?null:i));
+    return {line,dot,badge,backing,callout};
   });
   const wireMarks=spec.links.flatMap((link,i)=>{
     if(!link.route?.length) return [];

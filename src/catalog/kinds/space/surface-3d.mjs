@@ -102,7 +102,7 @@ export function render({formula,labels,grid,axes,levels,low,high,flat},ctx) {
     const coords=[grid.xs[i],grid.ys[j],grid.values[j][i]];
     if (coords[2]!==null) {
       const readable=coords.map(v=>displayNumber(+v.toPrecision(3)));
-      scene.probes.push({p:p(...coords),name:`Surface at (${readable[0]}, ${readable[1]})`,rows:[[labels[2],readable[2]]]});
+      scene.probes.push({p:p(...coords),name:'Surface sample',rows:labels.map((label,j)=>[label,readable[j]])});
     }
   }
   for (let j=1; j<grid.ys.length; j++) for (let i=1; i<grid.xs.length; i++) {
@@ -156,7 +156,7 @@ function example(level,caption,prompt,formula,xDomain,yDomain,labels,samples,row
   return specimen(id,level,{caption,prompt,need:'spatial',passage,claims,fields,datasets,keep:{claims:Object.keys(claims)}});
 }
 export const examples = [
-  example('introductory','A bowl has a low point in every direction away from its centre',
+  example('introductory','The bowl rises in every direction away from its centre',
     'Secondary-school mathematics. Show how the height increases away from the origin. Use the contour floor to connect the landscape to nested rings.',
     'x^2 + y^2','[-2, 2]','[-2, 2]',['Horizontal position','Depth position','Height'],17,[[-1,2,1,2],[0,1,0,1],[1,2,1,2]]),
   example('advanced','A transition state is a saddle on the energy surface',

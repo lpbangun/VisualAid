@@ -16,7 +16,11 @@ export const schema = object({
   datasets: { ...list(identifier, 2, 4), description: 'Aligned numeric transects, each titled with its numeric y position (e.g. 0 or -1.5).' },
   levels: { ...list({ type: 'number', minimum: -1e12, maximum: 1e12 }, 1, 8), description: 'Increasing display levels (not asserted measurements).' },
 });
-export const styles = partsStyles(id);
+export const styles = partsStyles(id)+`
+[data-va-kind="contour"] .pa-contour-level {font-weight:650;paint-order:stroke;stroke:var(--va-paper-2);stroke-width:7px;stroke-linejoin:round;}
+[data-va-kind="contour"] .pa-host .pa-contour-level[data-va-key-focused] {outline:none;}
+[data-va-kind="contour"] .pa-formulas, [data-va-kind="contour"] .pa-layout > .pa-key {justify-content:center;}
+`;
 export const fallback = ({ datasets, yAxis }) => ({ datasets, rowAxis: yAxis });
 
 export function compile({ datasets, formula: claim, xDomain, yDomain, yAxis, levels }, ctx) {
@@ -112,9 +116,9 @@ export function render({ x, y, z, xDomain, yDomain, title, formula, lines, holeC
       const name=formatValue(num(level),z.unit);
       key.push({key:i,name,icon:`<svg aria-hidden="true" width="28" height="12" viewBox="0 0 28 12"><path stroke="${shade}" stroke-width="${width}" stroke-dasharray="${dash}" d="M1 6H27"/></svg>`});
       const anchor=Math.round((.27+.46*(i%2))*(ps.length-1)), xy=mid(...ps[anchor]);
-      labels.push({key:i,xy,name,offsets:[[0,5],[16,-8],[-16,-8],[0,25]]});
+      labels.push({key:i,xy,name,traceAnchor:true,cls:'pa-contour-level',offsets:[[0,5]]});
       const trace={axes:[[x.label,x.unit],[y.label,y.unit],[z.label,z.unit]], segments:segments.map((pair,j)=>pair.map(([x,y],k)=>[...ps[j][k],x,y,level]))};
-      return d(`<path class="pa-mark" data-level="${level}" d="${joinIsoline(ps)}" stroke="${shade}" stroke-width="${width}" stroke-dasharray="${dash}" fill="none"/>`,i,xy,`${z.label} ${name}`,[[z.label,num(level),z.unit]],{hue,geometry:'stroke',trace});
+      return d(`<path class="pa-mark" data-level="${level}" d="${joinIsoline(ps)}" stroke="${shade}" stroke-width="${width}" stroke-dasharray="${dash}" fill="none"/>`,i,xy,'Contour',[[z.label,num(level),z.unit]],{hue,geometry:'stroke',trace});
     }).join('');
     const direct=placeLabels(w,p.h,labels,{limits:[p.l+5,p.t+5,p.r-5,p.b-5]});
     return {h:p.h,body:p.frame+art+direct.body,top:keyList(key),keys:holeCount?`<p class="pa-key">${holeCount} undefined samples</p>`:''};

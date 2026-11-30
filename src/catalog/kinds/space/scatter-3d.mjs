@@ -55,7 +55,7 @@ export function render({axes,sets,key},ctx) {
     const {id,glyph:shape} = hues[g], glyph=shape==='bar'?'capsule':shape, paint = `${id}-mark`;
     points.forEach(({coords,label,description}) => {
       const p = coords.map((v,i) => normalize(v,limits[i],box[i]));
-      const rows = [...coords.map((v,i)=>[axes[i].label,v,axes[i].unit]),['Group',group],['',description]];
+      const rows = [...coords.map((v,i)=>[axes[i].label,v,axes[i].unit]),['Group',group]];
       scene.lines.push({type:'stem',vertices:[[p[0],p[1],floor],p]});
       scene.points.push({p,paint,glyph,index,hue:id,rows,name:label});
       scene.labels.push({p,text:label,kind:'point',index});

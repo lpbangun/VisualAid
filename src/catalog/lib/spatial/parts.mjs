@@ -18,7 +18,7 @@ export const vector = ([x,y], [u,v], hue, dash = 'none', head = 8) => {
 };
 export const point = (x,y,hue,r=5,open=false) => `<circle class="pa-mark" cx="${x}" cy="${y}" r="${r}" fill="${open?'var(--va-paper-2)':mark(hue)}" stroke="${mark(hue)}" stroke-width="1.5"/>`;
 export const glyph = (x,y,hue,i=0) => {
-  const paths = [`M${x-5} ${y-5}h10v10h-10Z`, `M${x-6} ${y+5}l6 -11 6 11Z`, `M${x-6} ${y}l6 -6 6 6 -6 6Z`, `M${x-6} ${y-3}h12v6h-12Z`];
+  const paths = [`M${x-5} ${y-5}h10v10h-10Z`, `M${x-6} ${y+6}l6 -12 6 12Z`, `M${x-6} ${y}l6 -6 6 6 -6 6Z`, `M${x-6} ${y-3}h12v6h-12Z`];
   return `<path class="pa-mark" fill="${mark(hue)}" d="${paths[i%4]}"/>`;
 };
 export const text = (x,y,label,anchor='middle', key, cls='') => `<text class="${cls}" x="${n(x)}" y="${n(y)}" text-anchor="${anchor}"${key === undefined ? '' : ` data-va-inspect-key="${key}"`}>${escape(label)}</text>`;
@@ -37,7 +37,11 @@ export function partsFigure(draw, { title, before='' }={}) {
 }
 
 export function chart(w, xd, yd, { xTitle='', yTitle='', h=w<400?246:w<600?325:410, equal=false, grid=true, xTicks, yTicks }={}) {
-  let l=46,r=w-16,t=yTitle?44:16,b=h-(xTitle?51:33);
+  const yCandidates=yTicks??ticks(yd,w<400?4:6);
+  const xCandidates=xTicks??ticks(xd,w<400?4:7);
+  const tickWidth=v=>num(v).length*(w<400?8:9);
+  let l=Math.max(46,15+Math.max(0,...yCandidates.map(tickWidth))),
+    r=w-Math.max(16,2+Math.ceil(tickWidth(xCandidates.at(-1)??0)/2)),t=yTitle?44:16,b=h-(xTitle?51:33);
   if (equal) {
     const dx=xd[1]-xd[0],dy=yd[1]-yd[0], s=Math.min((r-l)/dx,(b-t)/dy);
     const cx=(l+r)/2,cy=(t+b)/2;
@@ -45,9 +49,9 @@ export function chart(w, xd, yd, { xTitle='', yTitle='', h=w<400?246:w<600?325:4
   }
   const xs=linearScale(xd,[l,r]), ys=linearScale(yd,[b,t]);
   const x=v=>n(xs(v)),y=v=>n(ys(v)), pos=(a,b)=>[x(a),y(b)];
-  const tx=xTicks??ticks(xd,w<400?4:7).filter(v=>x(v)>14&&x(v)<w-14),ty=(yTicks??ticks(yd,w<400?4:6)).filter((v,i,a)=>!i||Math.abs(y(v)-y(a[i-1]))>=20);
+  const tx=xCandidates.filter(v=>x(v)>tickWidth(v)/2&&x(v)<w-tickWidth(v)/2),ty=yCandidates.filter((v,i,a)=>!i||Math.abs(y(v)-y(a[i-1]))>=20);
   const frame = (grid ? `<path class="pa-grid" d="${ty.map(k=>`M${l} ${y(k)}H${r}`).join(' ')}"/>` : '') +
-    `<g transform="translate(${l} ${b})">${axis(k=>x(k)-l, tx, {length:r-l,format:num})}</g><g transform="translate(${l} ${t})">${axis(k=>y(k)-t,ty,{length:b-t,orientation:'left',format:num})}</g>` +
+    `<g transform="translate(${l} ${b})">${axis(k=>x(k)-l, tx, {length:r-l,format:num})}</g><g transform="translate(${l} ${t})">${axis(k=>y(k)-t,ty,{length:b-t,orientation:'left',format:num,tickSize:10})}</g>` +
     (yTitle ? text(Math.max(8,l),19,yTitle,'start',undefined,'pa-axis-title') : '') + (xTitle ? text((l+r)/2,h-7,xTitle,'middle',undefined,'pa-axis-title') : '');
   return {x,y,pos,frame,l,r,t,b,h,w,xd,yd};
 }
@@ -73,7 +77,8 @@ export function placeLabels(w,h,items,{obstacles=[],limits=[5,4,w-5,h-4],maxDist
       const start=mid([x,y],end,Math.min(1,6/(Math.hypot(end[0]-x,end[1]-y)||1)));
       out.push(`<path d="M${start.join(' ')}L${end.join(' ')}" fill="none" stroke="var(--va-rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>`);
     }
-    out.push(text(place.x,place.y,a.name,'middle',a.key,a.cls??'pa-label'));
+    const label=text(place.x,place.y,a.name,'middle',a.key,a.cls??'pa-label');
+    out.push(a.traceAnchor ? label.replace('<text ',`<text data-va-trace-anchor="${x} ${y}" `) : label);
   }
   return {body:out.join(''),missed,boxes};
 }
@@ -109,7 +114,7 @@ export const curveRecord = (key, color, name, axes, segments, dash='none') => {
   return d(shape,key,anchor,name,axes.map(([axis,unit],i)=>[axis,num(anchor[i+2]),unit]),{hue:color,trace:{axes,segments}});
 };
 
-export function labelledPoints(p, points, { hues=[], groups=[], obstacles=[], values=true, offsets, keyValues=false, leaders=false }={}) {
+export function labelledPoints(p, points, { hues=[], groups=[], obstacles=[], values=true, offsets, keyValues=false, leaders=false, pointNotes = true }={}) {
   const ps=points.map(o=>p.pos(o.x,o.y));
   const entries=points.map((o,i)=>({key:i,xy:ps[i],name:o.label??`Point ${i+1}`,value:coord(o.x,o.y),offsets:offsets?.[i]}));
   const axisGutter={left:0,right:p.l+2,top:p.t-9,bottom:p.b+4};
@@ -119,7 +124,7 @@ export function labelledPoints(p, points, { hues=[], groups=[], obstacles=[], va
   const short = placeLabels(p.w,p.h,entries.filter(e=>misses.has(e.key)),{obstacles:[...avoid,...named.boxes],limits:[4,23,p.w-4,p.b-3],maxDistance:55});
   return {body:entries.map(({key,xy,name,value})=>{
     const h=hues[key]??'blue', g=groups[key];
-    return d(g?glyph(...xy,h,g.i):point(...xy,h),key,xy,name,[['Position',value],...(g?[['Group',g.name]]:[]),...info(points[key].note??points[key].description)],{hue:h,series:g?.i});
+    return d(g?glyph(...xy,h,g.i):point(...xy,h),key,xy,name,[['Position',value],...(g?[['Group',g.name]]:[]),...info(pointNotes ? points[key].note??points[key].description : '')],{hue:h,series:g?.i});
   }).join('')+named.body+short.body,keys:entries.filter(e=>keyValues || (values ? misses.has(e.key) : short.missed.some(m=>m.key===e.key))).map(e=>({...e,value:e.value,icon:groups[e.key] ? `<svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true">${glyph(0,0,hues[e.key],groups[e.key].i)}</svg>` : ''}))};
 }
 

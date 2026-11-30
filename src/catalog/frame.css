@@ -215,7 +215,7 @@
 }
 .va-inspect-stage { color: var(--va-ink-3); }
 .va-inspect-status-name { font-weight: 650; }
-.va-inspect-status > .va-inspect-swatch { display:inline-block; inline-size:10px; margin-inline-end:6px; vertical-align:1px; }
+.va-inspect-status > .va-inspect-swatch:not([hidden]) { display:inline-block; inline-size:10px; margin-inline-end:6px; vertical-align:1px; }
 .va-inspect-panel:has(.va-inspect-pin:not([hidden])) { padding-inline-end: 36px; }
 .va-inspect-pin:not([hidden]) {
   position:absolute; inset-block-start: 10px; inset-inline-end: 16px;

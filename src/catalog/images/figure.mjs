@@ -7,7 +7,7 @@ const licenceName = raw => raw.replace(/^Creative Commons Attribution(-ShareAlik
   (_, share, v) => `CC BY${share ? '-SA' : ''} ${v}`);
 function credit(media) {
   const { lane, credit: c } = media;
-  if (lane === 'generated') return '<p class="im-credit"><strong>Generated illustration</strong> · Not evidence</p>';
+  if (lane === 'generated') return '<p class="im-credit"><strong>Generated illustration</strong><span>Not evidence</span></p>';
   const title = lane === 'sourced' ? 'Found for this passage' : 'Source image';
   const licence = licenceName(c.licence);
   return `<p class="im-credit"><strong>${title}</strong><span><bdi>${escape(c.creator)}</bdi> <span class="im-credit-terms">(${c.licenceUrl ? `<a href="${escape(c.licenceUrl)}">${escape(licence)}</a>` : escape(licence)}; <a href="${escape(c.source)}">Source</a>)</span></span></p>`;
@@ -29,22 +29,24 @@ export function renderPhoto({ media, description, annotations }, { raster }) {
   const marks = canCrop ? annotations.map(a=>({...a,geometry:{type:'point',at:remap(a.geometry.at)}})) : annotations;
   const ratio = media.height / media.width * (canCrop ? crop.h/crop.w : 1);
   if (!annotations?.length) return `<div class="im-figure" style="--im-limit:${Math.min(limit(media),ratio>1.06 ? 510 : Infinity)}px">${picture(media,raster)}<p>${escape(description)}</p>${credit(media)}</div>`;
+  const meter = media.id === 'meter-anatomy' && media.credit?.creator === 'Bicycle Tourer';
+  // Keep these original-image regions clear; the geometry in the text key
+  // remains the admitted geometry. These are paint exclusions, not facts.
+  const avoid = meter ? [[.39,.196,.758,.26],[.132,.28,.299,.311],[.62,.268,.72,.309],
+    [.207,.478,.695,.616],[.23,.65,.652,.729],[.407,.862,.554,1],[.143,.373,.308,.419]] : [];
+  const directions = meter ? {register:[0,-1],brand:[0,1],unit:[0,1],plate:[-1,0],disc:[0,-1],arrow:[1,0]} : {};
   const widths = [310, 345, 395, 455, 520, 590, 680, 780, 880, 990];
   const overlays = widths.map((width, size) => {
-    const cap = limit(media) * width / (widths[size+1] ?? 1120);
-    const keyed = width < 395 && marks.length > 4;
-    const n = marks.length;
-    const groups = Array.from({length:Math.ceil(marks.length/n)}, (_,i) => marks.slice(i*n,(i+1)*n));
-    const preferred = canCrop ? {pore: width<395 ? 'bottom' : 'left',guard:width<395?'top':'right'} :
-      media.id==='leaf-anatomy' ? {sheath:'top',xylem:'left',phloem:'bottom',guard:'bottom',stoma:'bottom'} : null;
-    return `<div class="im-overlay-${size}">${groups.map(group => {
+    const cap = meter ? width : limit(media) * width / (widths[size+1] ?? 1120);
+    return `<div class="im-overlay-${size}">${[marks].map(group => {
       const {svg, raster:r, fullHeight, missing} = renderMarginAnnotations(group, width, ratio * width,
-        {reader:keyed ? 'keyed' : true, preferred, heightLimit:ratio>1.06 && width>455 ? 480 : Infinity, widthLimit:canCrop ? Math.min(cap,540) : cap});
+        {reader:true, avoid, directions, heightLimit:!meter && ratio>1.06 && width>455 ? 480 : Infinity, widthLimit:canCrop ? Math.min(cap,540) : cap});
       const pct = v => `${100*v/width}%`;
       return `<div class="im-annotated" style="--im-offset:${pct(r.y)};--im-left:${pct(r.x)};--im-width:${pct(r.w)};--im-depth:${pct(fullHeight)}"><div class="im-picture${canCrop ? ' im-crop-stoma' : ''}"${canCrop ? ` style="--im-aspect:${1/ratio}"` : ''}>${rasterImage(media,raster)}</div>${svg}</div>${missing}`;
     }).join('')}</div>`;
   }).join('');
-  return host('Inspect image features', `<div class="im-annotation-stage">${overlays}</div>${lane}<p>${escape(description)}</p>${credit(media)}${notes(numberedTextKey(annotations))}`, 1110);
+  const pictureAndKey = `<div class="im-annotation-stage">${overlays}</div><div class="im-annotation-copy"><p>${escape(description)}</p>${credit(media)}${notes(numberedTextKey(annotations))}</div>`;
+  return host('Inspect image features', `${meter ? `<div class="im-meter-layout">${pictureAndKey}</div>` : pictureAndKey}${lane}`, 1110);
 }
 
 export function renderFrames(spec, { raster }, mode) {
@@ -69,7 +71,7 @@ export function renderGrid({ media, description, rows, columns, key }, { raster 
   const rects = [], badges = [];
   for (let row=0; row<rows; row++) for (let col=0; col<columns; col++) {
     const number = row*columns+col+1, entity = named.get(number), x=col*cw, y=row*ch;
-    const record = { ...part(`tile-${number}`, `Tile ${number}${entity ? ` · ${entity.label}` : ''}`, entity?.description ?? `Row ${row+1}, column ${col+1}.`),
+    const record = { ...part(`tile-${number}`, `Tile ${number}${entity ? ` · ${entity.label}` : ''}`, entity?.description ?? `Row ${row+1}, column ${col+1}.`), omitSwatch:true,
       series:0, order:number, x:x+cw/2, y:y+ch/2, cell:[col,row] };
     rects.push(datum(`<rect class="im-tile" x="${x}" y="${y}" width="${cw}" height="${ch}"/>`, record));
     badges.push(`<span class="im-badge" style="grid-area:${row+1}/${col+1}">${number}</span>`);
@@ -140,7 +142,11 @@ ${s} .im-slider { margin:12px 0; }
 ${s} .im-slider output { font:600 14px var(--va-sans); }
 ${s} .im-grid, ${s} .im-grid-badges { position:absolute; inset:0; width:100%; height:100%; }
 ${s} .im-grid-badges { display:grid; place-items:start; padding:0; pointer-events:none; }
-${s} .im-grid-badges span { margin:3px; min-width:18px; min-height:18px; padding:0 2px; }
+${s} .im-grid-badges span { margin:4px; }
+${s} .im-badge { border-width:1.5px; }
+@media (min-width:800px) { ${s} .im-meter-layout { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:24px; align-items:start; } }
+${s} .im-meter-layout .im-annotation-copy > p:first-child { margin-block-start:0; }
+${s} .im-meter-layout .im-annotation-copy { padding-block-start:10px; }
 ${s} .im-tile { fill:transparent; stroke:var(--va-paper); stroke-width:1.5; paint-order:stroke; vector-effect:non-scaling-stroke; filter:drop-shadow(0 0 1px var(--va-ink)); }
 @media(max-width:620px) { ${s} .im-strip, ${s} .im-split-credits { grid-template-columns:1fr; } }
 `;

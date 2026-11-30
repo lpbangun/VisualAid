@@ -7,35 +7,33 @@ const playwright = process.env.PLAYWRIGHT_MODULE;
 const atlas = new URL('../../../examples/catalog-atlas/index.html',import.meta.url);
 const out = new URL('../../../examples/catalog-atlas/screenshots/round3-media/',import.meta.url);
 const kinds = '[data-va-datum]:visible,[data-va-part-datum]:visible';
-const intersects = (a,b) => b && Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x) > 0.5 && Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y)>0.5;
-
 async function examine(page, figure, info) {
-  const findings = [];
-  const marks = await figure.locator('[data-va-datum],[data-va-part-datum]').elementHandles();
-  let visible = 0;
-  for (const [i,part] of marks.entries()) {
-    const geometry = await part.evaluate(el=>{
-      const b = el.getBoundingClientRect();
-      if (!(b.width || b.height)) return null;
-      el.scrollIntoView({block:'center',inline:'nearest'});
-      return {box:el.getBoundingClientRect().toJSON(),initial:el.closest('figure').getBoundingClientRect().toJSON()};
-    });
-    if (!geometry) continue;
-    visible++;
-    const {box:b, initial} = geometry;
-    await page.mouse.move(b.x+b.width/2,b.y+b.height/2);
-    const state = await part.evaluate(el=>{
+  // Route pointer probes through Chromium's painted hit surface. A single
+  // evaluation per specimen avoids several protocol round trips per mark.
+  const findings = await figure.evaluate(f => {
+    const intersects = (a,b) => b && Math.min(a.right,b.right)-Math.max(a.left,b.left)>.5 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>.5;
+    const issues = [];
+    const marks = [...f.querySelectorAll('[data-va-datum],[data-va-part-datum]')];
+    let visible = 0;
+    for (const [i,el] of marks.entries()) {
+      const b0=el.getBoundingClientRect();
+      if (!(b0.width || b0.height)) continue;
+      visible++;
       const host=el.closest('[data-va-inspection]');
+      host.dispatchEvent(new PointerEvent('pointerleave'));
+      el.scrollIntoView({block:'center',inline:'nearest'});
+      const b=el.getBoundingClientRect(), initial=f.getBoundingClientRect();
+      const x=b.x+b.width/2, y=b.y+b.height/2;
+      document.elementFromPoint(x,y)?.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:x,clientY:y,pointerType:'mouse'}));
       const popup=host.querySelector(':scope > .va-inspect-tip:not([hidden])') ?? host.querySelector('.va-inspect-status');
-      return {focused:el.hasAttribute('data-va-focused'), title:JSON.parse(el.dataset.vaPartDatum ?? el.dataset.vaDatum).name,
-        tip:popup?.getBoundingClientRect().toJSON(), after:el.closest('figure').getBoundingClientRect().toJSON()};
-    });
-    if (!state.focused) findings.push(`wrong focus on mark ${i}: ${state.title}`);
-    else if (!state.tip || intersects(b,state.tip)) findings.push(`readout overlaps mark ${i}`);
-    if (['width','height','x','y'].some(key=>Math.abs(state.after[key]-initial[key])>.25)) findings.push(`hover shifted figure at mark ${i}`);
-  }
-  await Promise.all(marks.map(mark=>mark.dispose()));
-  if (!visible) findings.push('no inspectable parts');
+      const after=f.getBoundingClientRect();
+      if (!el.hasAttribute('data-va-focused')) issues.push(`wrong focus on mark ${i}: ${JSON.parse(el.dataset.vaPartDatum ?? el.dataset.vaDatum).name}`);
+      else if (!popup || intersects(b,popup.getBoundingClientRect())) issues.push(`readout overlaps mark ${i}`);
+      if (['width','height','x','y'].some(key=>Math.abs(after[key]-initial[key])>.25)) issues.push(`hover shifted figure at mark ${i}`);
+    }
+    if (!visible) issues.push('no inspectable parts');
+    return issues;
+  });
   return findings.map(s=>`${info}: ${s}`);
 }
 
@@ -60,7 +58,7 @@ async function staticOverlaps(figure) {
   });
 }
 
-test('media atlas: every marked part, non-intersecting readouts and stable layout at both widths',{skip:!playwright && 'Set PLAYWRIGHT_MODULE', timeout:360_000}, async()=>{
+for (const family of ['image','language','probe']) test(`${family} atlas: every marked part, non-intersecting readouts and stable layout at both widths`,{skip:!playwright && 'Set PLAYWRIGHT_MODULE', timeout:180_000}, async()=>{
   const { chromium } = await import(pathToFileURL(playwright).href);
   const browser = await chromium.launch();
   const failures=[];
@@ -68,13 +66,14 @@ test('media atlas: every marked part, non-intersecting readouts and stable layou
     if(process.env.VA_MEDIA_CAPTURE) await mkdir(out,{recursive:true});
     for (const width of [1200,390]) {
       const page=await browser.newPage({viewport:{width,height:1100},deviceScaleFactor:2});
+      page.setDefaultTimeout(15_000);
       page.on('pageerror',error=>failures.push(String(error)));
       await page.route(/^https?:/,r=>r.abort());
       await page.goto(atlas.href);
       await page.waitForSelector('#atlas[data-ready]');
       await page.addStyleTag({content:'.family-nav{position:static!important}'});
       await page.evaluate(()=>document.fonts.ready);
-      const articles=await page.locator(':is(#image,#language,#probe) .specimen').all();
+      const articles=await page.locator(`#${family} .specimen`).all();
       const seen = new Map();
       for (const article of articles) {
         const id=await article.locator('.va-visual').getAttribute('data-va-kind');
@@ -97,10 +96,10 @@ test('media atlas: every marked part, non-intersecting readouts and stable layou
           continue;
         }
         if (id==='predict-reveal') {
-          await figure.locator('[data-va-choice]').first().click();
-          await figure.locator('[data-va-reveal]').click();
+          await figure.locator('[data-va-choice]').first().press('Enter');
+          await figure.locator('[data-va-reveal]').press('Enter');
         }
-        if (id==='playback') await figure.locator('[data-va-step]').click();
+        if (id==='playback') await figure.locator('[data-va-step]').press('Enter');
         if (['source-photo','sourced-photo','generated-illustration','image-pair','image-sequence'].includes(id)) {
           assert.equal(await figure.locator('[data-va-inspection]').count(),0,label);
           continue;
@@ -115,7 +114,7 @@ test('media atlas: every marked part, non-intersecting readouts and stable layou
           await save(suffix);
         }
         if (id==='view-toggle') {
-          await figure.getByRole('button',{name:'Dots',exact:true}).click();
+          await figure.getByRole('button',{name:'Dots',exact:true}).press('Enter');
           failures.push(...await examine(page,figure,label+' (dots)'));
         }
         const hosts=await figure.locator('[data-va-inspection][tabindex="0"]:visible').all();

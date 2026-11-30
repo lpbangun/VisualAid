@@ -46,7 +46,7 @@ export function dot(x, y, index = 0, scale = 1) {
   switch (index % 4) {
     case 1: return `<rect class="q-dot-mark" x="${x-5*scale}" y="${y-5*scale}" width="${10*scale}" height="${10*scale}" rx="1"/>`;
     case 2: return polygon([[0,-7],[7,0],[0,7],[-7,0]]);
-    case 3: return polygon([[0,-7],[7,4],[-7,4]]);
+    case 3: return polygon([[0,-6],[7,6],[-7,6]]);
     default: return `<circle class="q-dot-mark" cx="${x}" cy="${y}" r="${5.5*scale}"/>`;
   }
 }
@@ -83,7 +83,7 @@ export function verticalAxis(values, left, right, top, bottom, opts = {}) {
   const { domain, ticks } = opts.domain ? {domain:opts.domain,ticks:opts.ticks} : (opts.tight ? tightAxis : nice)(values, opts);
   const scale = linearScale(domain, [bottom, top]);
   return { scale, ticks, markup: ticks.filter(t=>!opts.skipBottom || t!==domain[0]).map(t => line(left, scale(t), right, scale(t), opts.zero && t === 0 ? 'q-base' : 'q-grid')).join('') +
-    `<g transform="translate(${left} ${top})">${axis(t => scale(t) - top, ticks, { orientation: 'left', length: bottom - top }).replace(/>(-)(?=\d)/g,'>−')}</g>` };
+    `<g transform="translate(${left} ${top})">${axis(t => scale(t) - top, ticks, { orientation: 'left', length: bottom - top, tickSize: 9 }).replace(/>(-)(?=\d)/g,'>−')}</g>` };
 }
 
 export function chartStyles(id, extra = '') {

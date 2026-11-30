@@ -173,17 +173,26 @@ function renderNumberedPlate(input,width,height,options) {
   const used=[], leaders=[], pins=[], regions=[];
   const clamp=(v,lo,hi)=>Math.min(Math.max(v,lo),hi);
   const marks=readBound(input);
-  const targets=marks.map(({geometry})=>{const [u,v]=geometryAnchor(geometry); return [u*w,v*h];});
-  for (const {entity,number,geometry:g} of marks) {
-    const [u,v]=geometryAnchor(g), ax=x0+u*w, ay=v*h, link=`data-va-link="${entity.id}"`;
+  const keepClear=(options.avoid??[]).map(([x,y,u,v])=>[x*w,y*h,u*w,v*h]);
+  const anchorFor = ({entity,geometry:g}) => {
+    const [x,y]=geometryAnchor(g), [dx,dy]=options.directions?.[entity.id]??[0,0];
+    return [x+(g.type==='box'?dx*g.width/2:0), y+(g.type==='box'?dy*g.height/2:0)];
+  };
+  const targets=marks.map(m=>{const [u,v]=anchorFor(m); return [u*w,v*h];});
+  const distance = (x,y,[l,t,r,b]) => Math.hypot(x-clamp(x,l,r),y-clamp(y,t,b));
+  for (const [i,{entity,number,geometry:g}] of marks.entries()) {
+    const [ax,ay]=targets[i], link=`data-va-link="${entity.id}"`;
+    const direction=options.directions?.[entity.id];
     let pick, best=Infinity;
-    for (let ring=2;ring<=10;ring++) for (let step=0;step<16;step++) {
-      const a=step*Math.PI/8, x=clamp(ax+ring*10*Math.cos(a),x0+r+1,x0+w-r-1), y=clamp(ay+ring*10*Math.sin(a),r+1,h-r-1);
+    for (const radius of [32,36,41,46,50,58,68,80]) for (let step=0;step<32;step++) {
+      const a=step*Math.PI/16, x=clamp(ax+radius*Math.cos(a),x0+r+1,x0+w-r-1), y=clamp(ay+radius*Math.sin(a),r+1,h-r-1);
       const d=Math.hypot(x-ax,y-ay);
-      if (d<r+7 || used.some(([u,v])=>Math.hypot(u-x,v-y)<2*r+8) || targets.some(([u,v])=>Math.hypot(u-x,v-y)<r+6)) continue;
+      if (d<r+7 || used.some(([u,v])=>Math.hypot(u-x,v-y)<2*r+6) || targets.some(([u,v])=>Math.hypot(u-x,v-y)<r+6)) continue;
+      if (keepClear.some(box=>distance(x,y,box)<r+4 || Array.from({length:24},(_,j)=>(j+1)/24)
+        .some(t=>distance(ax+t*(x-ax),ay+t*(y-ay),box)<2))) continue;
       const box=g.type==='box' ? [g.x*w,g.y*h,(g.x+g.width)*w,(g.y+g.height)*h] : null;
-      const covers=box && Math.hypot(x-clamp(x,box[0],box[2]),y-clamp(y,box[1],box[3]))<r+3;
-      const score=d+(covers?180:0);
+      const covers=box && distance(x,y,box)<r+3;
+      const score=d+(covers?180:0)+(direction ? 18*(1-(direction[0]*(x-ax)+direction[1]*(y-ay))/d) : 0);
       if(score>=best) continue;
       pick=[x,y]; best=score;
     }

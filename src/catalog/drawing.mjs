@@ -40,12 +40,12 @@ export function linearScale([min, max], [start, end]) {
 }
 
 // SVG axes take explicitly chosen ticks. Tick labels need space outside `length`.
-export function axis(scale, ticks, { orientation = 'bottom', length, unit = '1', tickSize = 5, labelOffset = 20 } = {}) {
+export function axis(scale, ticks, { orientation = 'bottom', length, unit = '1', tickSize = 5, labelOffset = 20, format = value => formatValue(value, unit) } = {}) {
   if (!['bottom', 'left'].includes(orientation) || !Number.isFinite(length) || length <= 0 || !ticks.every(Number.isFinite)) throw new TypeError('Invalid axis.');
   const bottom = orientation === 'bottom';
   return `<g class="va-axis"><path d="M 0 0 ${bottom ? 'H' : 'V'} ${length}"/>${ticks.map(value => {
     const pos = scale(value);
-    return `<g transform="translate(${bottom ? `${pos} 0` : `0 ${pos}`})"><path d="M 0 0 ${bottom ? `V ${tickSize}` : `H ${-tickSize}`}"/><text ${bottom ? `y="${labelOffset}" text-anchor="middle"` : `x="${-tickSize - 3}" dy=".32em" text-anchor="end"`}>${escape(formatValue(value, unit))}</text></g>`;
+    return `<g transform="translate(${bottom ? `${pos} 0` : `0 ${pos}`})"><path d="M 0 0 ${bottom ? `V ${tickSize}` : `H ${-tickSize}`}"/><text ${bottom ? `y="${labelOffset}" text-anchor="middle"` : `x="${-tickSize - 3}" dy=".32em" text-anchor="end"`}>${escape(format(value))}</text></g>`;
   }).join('')}</g>`;
 }
 

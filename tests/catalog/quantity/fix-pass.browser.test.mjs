@@ -66,11 +66,19 @@ test('heatmap arrows track columns and rows; coincident scatter samples stay ind
     assert.equal(await shared.count(),2);
     const records=await shared.evaluateAll(list=>list.map(el=>JSON.parse(el.dataset.vaDatum)));
     assert.deepEqual(records[0].rows.slice(0,2),records[1].rows.slice(0,2));
-    assert.notDeepEqual(records.map(r=>[r.x,r.y])[0],records.map(r=>[r.x,r.y])[1]);
-    for (let i=0;i<records.length;i++) {
-      const b=await shared.nth(i).boundingBox(); await page.mouse.move(b.x+b.width/2,b.y+b.height/2);
-      assert.equal(await shared.nth(i).getAttribute('data-va-focused'),'');
-      assert.match(await page.locator('.va-inspect-status').textContent(),/2 observations.*Sand, Loam/s);
+    assert.deepEqual(records.map(r=>[r.x,r.y])[0],records.map(r=>[r.x,r.y])[1]);
+    const badge=page.locator('svg[data-va-plot]:visible .q-scatter-count');
+    assert.equal(await badge.textContent(),'×2');
+    await badge.hover();
+    assert.match(await page.locator('.va-inspect-status').textContent(),/2 observations.*Sand, Loam/s);
+    await page.locator('[data-va-inspection]').focus();
+    await page.keyboard.press('Home');
+    const visited=new Set();
+    for (let i=0;i<3;i++) {
+      const r=await selected();
+      if (r.x===records[0].x && r.y===records[0].y) visited.add(r.name);
+      await page.keyboard.press('ArrowRight');
     }
+    assert.deepEqual([...visited],['Sand','Loam']);
   } finally { await browser.close(); }
 });

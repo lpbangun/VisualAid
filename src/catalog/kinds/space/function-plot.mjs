@@ -102,7 +102,7 @@ export function render({ x, y, domain, ys, plots, clipped }) {
       if (existing) existing.note+=` · ${note}`;
       else features.push({...m,x:xValue,y:yValue,label,note,hue:colors[i]});
     }
-    const labels=labelledPoints(p,features,{hues:features.map(m=>m.hue),obstacles:traces.flat(2).map(([x,y])=>({left:x-3,right:x+3,top:y-3,bottom:y+3}))});
+    const labels=labelledPoints(p,features,{pointNotes:false,hues:features.map(m=>m.hue),obstacles:traces.flat(2).map(([x,y])=>({left:x-3,right:x+3,top:y-3,bottom:y+3}))});
     return {h:p.h,body:p.frame+paths.join('')+labels.body,keys:keyList(labels.keys)+(clipped?'<p class="pa-key">Some curve values lie outside the window.</p>':'')};
   },{before:formulas,title:'Function curves and numerical features'});
 }

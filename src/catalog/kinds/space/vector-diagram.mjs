@@ -48,11 +48,14 @@ export function compile({ datasets, operations = [] }, ctx) {
 export function render({ vectors, axes, unit }) {
   const dashes=['none','9 5','2 6','12 4 2 4','5 3','14 6','1 5','8 3 2 3 2 3'];
   return partsFigure(w=>{
-    const p=chart(w,padded(vectors.flatMap(v=>[v.x,v.tipX]),.21),padded(vectors.flatMap(v=>[v.y,v.tipY]),.20),{equal:true,h:w<400?330:530,xTitle:axisName(axes[0]),yTitle:axisName(axes[1]),grid:false});
+    const xd=padded(vectors.flatMap(v=>[v.x,v.tipX]),.21), yd=padded(vectors.flatMap(v=>[v.y,v.tipY]),.20);
+    const h=w<400?322:530, aspect=(w-62)/(h-95);
+    // A wider coordinate window fills the plot without changing the slope,
+    // length ratios, or the true position of any head or tail.
+    const dx=Math.max(xd[1]-xd[0],(yd[1]-yd[0])*aspect), xMid=(xd[0]+xd[1])/2;
+    const p=chart(w,[xMid-dx/2,xMid+dx/2],yd,{equal:true,h,xTitle:axisName(axes[0]),yTitle:axisName(axes[1]),grid:false});
     const entries=vectors.map((v,i)=>{
-      const a=p.pos(v.x,v.y),end=p.pos(v.tipX,v.tipY),distance=Math.hypot(end[0]-a[0],end[1]-a[1]);
-      const same=vectors.slice(0,i).some(o=>o.tipX===v.tipX&&o.tipY===v.tipY);
-      const b=mid(end,a,same&&distance>30?9/distance:0);
+      const a=p.pos(v.x,v.y),b=p.pos(v.tipX,v.tipY);
       const [u,t]=[b[0]-a[0],b[1]-a[1]],len=Math.hypot(u,t)||1;
       const hue=colors[i%colors.length],dash=dashes[i%dashes.length],xy=mid(a,b), value=formatValue(num(v.magnitude),unit);
       const reach=20+Math.abs(t/len)*(v.label.length*3+12);
@@ -61,7 +64,7 @@ export function render({ vectors, axes, unit }) {
     });
     const obstacles=entries.flatMap(e=>obstaclesOn(e.a,e.b,5));
     const limits=[5,31,w-5,p.b-5];
-    const labels=placeLabels(w,p.h,entries,{obstacles,limits,maxDistance:62});
+    const labels=placeLabels(w,p.h,entries,{obstacles,limits,maxDistance:84,leaders:true});
     return {h:p.h,body:p.frame+entries.map(e=>e.datum).join('')+labels.body, keys:keyList(labels.missed.map(e=>({key:e.key,name:e.name,icon:lineSample(e.hue,e.dash)})))};
   },{title:'Vector displacements'});
 }

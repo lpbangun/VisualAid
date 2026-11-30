@@ -264,7 +264,7 @@ export function mount(root) {
       removeOverlay();
       if (p.svg) {
         overlay = shape('g', { class: 'va-inspect-overlay', 'aria-hidden': 'true' });
-        p.svg.insertBefore(overlay, p.svg.querySelector(':scope > [data-va-arrowheads]'));
+        p.svg.insertBefore(overlay, p.svg.querySelector(':scope > :is([data-va-arrowheads], .q-event, .q-scatter-count)'));
       }
       const avoid = [...host.querySelectorAll(`${obstacleSelector}, [data-va-inspect-obstacle]:not(line,polyline)`)]
         .filter(isVisible).map(el => el.matches('img,canvas') ? visibleMediaBox(el) : el.getBoundingClientRect()).filter(hasArea);
@@ -303,9 +303,9 @@ export function mount(root) {
         addValue(r.rows[1],left-7*px,y+5*px,'end','y');
       }
       if (r.traceAt) {
-        const { x, y } = r.traceAt;
-        overlay.append(shape('circle', { cx: x, cy: y, r: 5, class: 'va-inspect-halo' }));
-        overlay.append(shape('circle', { cx: x, cy: y, r: 5, class: 'va-inspect-ring' }));
+        const { x, y, labelRadius = 5 } = r.traceAt;
+        overlay.append(shape('circle', { cx: x, cy: y, r: labelRadius, class: 'va-inspect-halo' }));
+        overlay.append(shape('circle', { cx: x, cy: y, r: labelRadius, class: 'va-inspect-ring' }));
       } else if (overlay && r.el.dataset.vaSilhouette) {
         for (const cls of ['va-inspect-halo', 'va-inspect-ring']) overlay.append(shape('path', {d:r.el.dataset.vaSilhouette,class:cls,'stroke-linecap':'round'}));
       } else if (overlay && (r.route || r.geometry === 'stroke' || r.el.classList.contains('scene-component'))) {
@@ -365,11 +365,18 @@ export function mount(root) {
           ringLayer.append(shape(el.localName, { ...attrs, class:cls, transform:`${transformAttr}${attrs.transform ? ` ${attrs.transform}` : ''}` }));
         }
       }
+      if (overlay && r.el.classList.contains('q-scatter-point')) {
+        const ownMark = r.el.cloneNode(false), style = win.getComputedStyle(r.el);
+        for (const key of [...ownMark.attributes]) if (key.name.startsWith('data-va-')) ownMark.removeAttribute(key.name);
+        Object.assign(ownMark.style,{fill:style.fill,fillOpacity:'1',pointerEvents:'none'});
+        overlay.append(ownMark);
+      }
       if (overlay && r.spotlight) {
         overlay.append(shape('circle',{cx:r.x,cy:r.y,r:4,class:'va-inspect-spotlight'}));
       }
       const head = make('div', 'va-inspect-heading');
       const swatch = make('span', 'va-inspect-swatch');
+      swatch.hidden = !!r.omitSwatch;
       swatch.dataset.vaHue = media ? 'blue' : r.hue ?? 'blue';
       swatch.toggleAttribute('data-va-neutral', !!r.neutral);
       swatch.dataset.vaGlyph = media ? 'pin' : r.glyph ?? ({green:'chevron',violet:'diamond',amber:'frame',magenta:'bar',orange:'hexagon',teal:'circle',red:'triangle'}[r.hue] ?? 'square');
@@ -457,7 +464,13 @@ export function mount(root) {
       const linkedRecord = fromKey && owns(fromKey) && p.records.find(r=>linked(fromKey,r) && isVisible(r.el));
       if (linkedRecord && !(media && fromKey.matches('.im-region-hit'))) {
         if (p.svg && fromKey.ownerSVGElement===p.svg && linkedRecord.el.hasAttribute('data-va-trace')) {
-          linkedRecord.traceAt = tracePoint(linkedRecord, point(p.svg.getScreenCTM().inverse(), e.clientX, e.clientY));
+          const anchor = fromKey.dataset.vaTraceAnchor?.split(' ').map(Number);
+          linkedRecord.traceAt = tracePoint(linkedRecord, anchor ? {x:anchor[0],y:anchor[1]} :
+            point(p.svg.getScreenCTM().inverse(), e.clientX, e.clientY));
+          if (anchor && linkedRecord.traceAt) {
+            const b=fromKey.getBBox();
+            linkedRecord.traceAt.labelRadius=Math.max(12,Math.hypot(b.width/2,b.height/2)+4);
+          }
         }
         return linkedRecord;
       }

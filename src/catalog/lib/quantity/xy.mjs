@@ -5,6 +5,8 @@ export const xyStyles = id => chartStyles(id, `
 & .q-chart .q-event { fill: var(--va-ink); paint-order: stroke; stroke: var(--va-paper-2); stroke-width: 4px; stroke-linejoin: round; }
 & .q-chart .q-leader { stroke: var(--va-rule); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
 & .q-chart .q-period { fill: var(--va-hue-tint); }
+& .q-chart .q-scatter-point { fill-opacity: .94; }
+& .q-chart .q-scatter-count { fill: var(--va-ink); font-weight: 650; paint-order: stroke; stroke: var(--va-paper-2); stroke-width: 5; stroke-linejoin: round; }
 `);
 export const straightGuide = 'Straight segments guide the eye between measured points; they are not additional readings.';
 export const areaGuide = 'Shading shows height from zero. Straight edges guide the eye between recorded amounts.';
@@ -28,7 +30,7 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
     const left = narrow ? 49 : 63, top = (sharedAxes?.period ?? !!period) ? 62 : 38;
     const names = sharedAxes?.names ?? series.map(s=>s.title);
     const labelSpace = Math.max(...names.map(s => widthOf(s))) + (narrow ? 25 : 18);
-    const direct = !scatter && labelSpace <= w*((sharedAxes?.multiple ?? series.length>1) ? .38 : .41);
+    const direct = !scatter && !narrow && labelSpace <= w*((sharedAxes?.multiple ?? series.length>1) ? .38 : .41);
     const right = w - (direct ? labelSpace : 21), bottom = top + (narrow ? 215 : 264);
     const scatterScale = (values, divisions) => {
       const lo = Math.min(...values), hi = Math.max(...values);
@@ -45,23 +47,11 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
     const vy = verticalAxis(valuesY,left,right,top,bottom,{zero,divisions:5,skipBottom:true,
       ...(scatter ? scatterScale(valuesY,5) : zero ? {} : lineScale)});
     const sx = vx.scale, sy = vy.scale;
-    const traces = [], markers = [], fills = [], ends = [], coincident = new Map(), drawn = [];
-    let displaced=false;
-    const scatterPoint = (x,y) => {
-      // Keep exact values in the record; spread only marks whose ink would
-      // cover a neighbour. Keep every painted center independently pickable.
-      const offsets=[0,-20,20,-34,34,-48,48];
-      for (const dx of offsets) for (const dy of [0,-20,20,-34,34]) {
-        const u=x+dx,v=y+dy;
-        if (u<left-1 || u>right+3 || v<top-2 || v>bottom+1 || drawn.some(([a,b])=>Math.hypot(a-u,b-v)<12)) continue;
-        drawn.push([u,v]); displaced ||= dx!==0 || dy!==0; return [u,v];
-      }
-      drawn.push([x,y]); return [x,y];
-    };
-    if (scatter) series.forEach((s,i) => s.rows.forEach(r => {
+    const traces = [], markers = [], fills = [], ends = [], coincident = new Map(), markCenters = [];
+    if (scatter) series.forEach((s,i) => s.rows.forEach((r,j) => {
       const k = `${r.x},${r.value}`;
-      if (!coincident.has(k)) coincident.set(k,[]);
-      coincident.get(k).push({i,name:s.title,observation:r.name});
+      if (!coincident.has(k)) coincident.set(k,{ x:sx(r.x), y:sy(r.value), records:[] });
+      coincident.get(k).records.push({key:`sample-${i}-${j}`,name:s.title});
     }));
     const obstacles = [{x:0,y:0,width:left-8,height:bottom},{x:0,y:0,width:right,height:top-5}];
     series.forEach((s,i) => {
@@ -76,15 +66,17 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
           for (let k=0;k<=steps;k++) obstacles.push({x:x0+(x1-x0)*k/steps-3,y:y0+(y1-y0)*k/steps-3,width:6,height:6});
         }
       }
-      data.forEach(([x0,y0],j) => {
-        const r=s.rows[j], shared=coincident.get(`${r.x},${r.value}`) ?? [];
-        const [px,py] = scatter ? scatterPoint(x0,y0) : [x0,y0];
+      data.forEach(([px,py],j) => {
+        const r=s.rows[j], shared=coincident.get(`${r.x},${r.value}`)?.records ?? [];
         obstacles.push({x:px-6,y:py-6,width:12,height:12});
-        const mark = dot(px,py,i,narrow && !scatter && series.length>2 ? .95 : 1);
-        const leader=px!==x0 || py!==y0 ? line(x0,y0,px,py,'q-leader','data-va-inspect-obstacle=""') : '';
-        markers.push({layer:[1,0,3,2][i%4],leader,ink:hueGroup(h,record(mark,px,py,i,s.title,h,[reading(x,r.x),reading(y,r.value),
+        markCenters.push([px,py]);
+        // Draw a broad shape first, then smaller shapes. Keep every sample
+        // at its checked coordinates, even when its ink overlaps a peer.
+        const mark = dot(px,py,i,scatter ? [1.05,.96,.94,.90][i] : narrow && series.length>2 ? .95 : 1)
+          .replace('class="q-dot-mark"',`data-va-ring-expand="" class="q-dot-mark${scatter?' q-scatter-point':''}"`);
+        markers.push({layer:[1,0,3,2][i%4],ink:hueGroup(h,record(mark,px,py,i,s.title,h,[reading(x,r.x),reading(y,r.value),
           ...(r.name ? [['Observation',r.name]] : []), ...(shared.length>1 ? [[`${shared.length} observations`,shared.map(a=>a.name).join(', ')]] : [])],
-          {glyph:dotGlyph(i),axisX:x0,axisY:y0}))});
+          {glyph:dotGlyph(i),key:`sample-${i}-${j}`}))});
       });
       ends.push({h,x:endX,y:endY,name:s.title});
     });
@@ -92,30 +84,41 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
     const shade = period ? rect(bandLeft,top,bandRight-bandLeft,bottom-top,'q-period') +
       text(Math.max(left+widthOf(period.name)/2,Math.min(right-widthOf(period.name)/2,(bandLeft+bandRight)/2)),top-12,period.name,'middle','q-ink','data-va-axis-label=""') : '';
     const candidates = events.map(o => ({ x:sx(o.x), y:sy(o.value), width:widthOf(o.name)+5, height:19, label:o.name, sample:formatValue(o.x,x.unit) }));
-    const layout = directLabels(candidates,{width:direct ? right : w-1,height:bottom+1,gap:14,clearance:3,diagonal:true,obstacles});
-    const placed = [...layout.placed];
-    // If eight local anchors are busy, search the plot in rings around the
-    // sample. Keep events within the plot rather than demoting them to notes.
-    const omitted = [];
-    for (const o of layout.omitted) {
-      let fit;
+    const path = ({x,y,anchor,width,height}) => {
+      const [ax,ay]=anchor, tx=Math.max(x-2,Math.min(ax,x+width)),ty=Math.max(y-2,Math.min(ay,y+height));
+      const length=Math.hypot(tx-ax,ty-ay)||1;
+      return [ax+(tx-ax)*7/length,ay+(ty-ay)*7/length,tx,ty];
+    };
+    const clearLeader = o => {
+      const [a,b,c,d]=path(o), u=c-a, v=d-b;
+      return markCenters.every(([x,y])=>{
+        if (Math.hypot(x-o.anchor[0],y-o.anchor[1])<.01) return true;
+        const t=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v||1)));
+        return Math.hypot(x-a-t*u,y-b-t*v)>=8;
+      });
+    };
+    const placed = [], omitted = [];
+    for (const o of candidates) {
+      const {placed:[local]} = directLabels([o],{width:direct ? right : w-1,height:bottom+1,gap:14,clearance:3,diagonal:true,obstacles:[...obstacles,...placed]});
+      let fit = local && clearLeader(local) ? local : null;
       for (let radius=20;radius<=160 && !fit;radius+=5) for (let i=0;i<24;i++) {
         const x0=o.x+Math.cos(i*Math.PI/12)*radius, y0=o.y+Math.sin(i*Math.PI/12)*radius;
         const x=Math.min(right-o.width,Math.max(left+5,x0-o.width/2)), y=y0-o.height/2;
         if(y<top || y+o.height>bottom || [...obstacles,...placed].some(b=>x<b.x+b.width+3 && x+o.width>b.x-3 && y<b.y+b.height+3 && y+o.height>b.y-3)) continue;
-        fit={...o,x,y,anchor:[o.x,o.y]}; break;
+        const candidate={...o,x,y,anchor:[o.x,o.y]};
+        if (clearLeader(candidate)) { fit=candidate; break; }
       }
       if (fit) placed.push(fit); else omitted.push(o);
     }
-    const annotated = placed.map(o => {
-      const [x,y]=o.anchor, tx=Math.max(o.x-2,Math.min(x,o.x+o.width)),ty=Math.max(o.y-2,Math.min(y,o.y+o.height));
-      const length=Math.hypot(tx-x,ty-y)||1;
-      return line(x+(tx-x)*7/length,y+(ty-y)*7/length,tx,ty,'q-leader','data-va-inspect-obstacle=""')+text(o.x,o.y+14,o.label,'start','q-event','data-va-axis-label=""');
-    }).join('');
+    const annotated = placed.map(o => line(...path(o),'q-leader','data-va-inspect-obstacle=""')+
+      text(o.x,o.y+14,o.label,'start','q-event','data-va-axis-label=""')).join('');
+    const ties=[...coincident.values()].filter(t=>t.records.length>1);
+    const badges=directLabels(ties.map(({x,y,records})=>({x,y,width:25,height:16,label:`×${records.length}`,key:records[0].key})),
+      {width:w-2,height:bottom,gap:8,clearance:1,diagonal:true,obstacles}).placed.map(o=>
+      text(o.x,o.y+13,o.label,'start','q-scatter-count',`data-va-link="${o.key}" aria-label="${o.label.slice(1)} observations here"`)).join('');
     const legend = !direct && (series.length > 1 || !scatter) ? dotKey(hues,series.map(s=>s.title)) : '';
     return legend + svg(w,bottom+55,`${axisName(y)} by ${axisName(x)}`,axisTitle(left,17,y)+axisTitle((left+right)/2,bottom+46,x,'middle')+shade+fills.join('')+vx.markup+vy.markup+
-      traces.join('')+markers.map(m=>m.leader).join('')+markers.sort((a,b)=>b.layer-a.layer).map(m=>m.ink).join('')+annotated+(direct ? endLabels(ends,right,top,bottom) : ''),{axis:scatter || series.length > 1 ? 'xy' : 'x',crosshair:[left,bottom,...(!scatter ? [top] : [])],together:!scatter}) +
-      (omitted.length ? note(omitted.map(o=>`${o.sample}: ${o.label}`).join(' · ')) : '') +
-      (displaced ? note('Short leaders show where adjacent observations were separated for legibility.') : '');
+      traces.join('')+markers.sort((a,b)=>scatter ? a.layer-b.layer : b.layer-a.layer).map(m=>m.ink).join('')+annotated+badges+(direct ? endLabels(ends,right,top,bottom) : ''),{axis:scatter || series.length > 1 ? 'xy' : 'x',crosshair:[left,bottom,...(!scatter ? [top] : [])],together:!scatter}) +
+      (omitted.length ? note(omitted.map(o=>`${o.sample}: ${o.label}`).join(' · ')) : '');
   });
 }

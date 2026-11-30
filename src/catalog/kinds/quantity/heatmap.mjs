@@ -82,11 +82,11 @@ export function render(spec) {
       const gap = compact ? 1 : 0;
       const cx=px+cellW/2, cy=py+cellH/2;
       return cell(px+gap,py+gap,cellW-gap*2,cellH-gap*2,value,bins,compact && texture==='auto'?'q-dot-dense':textureClass,mark=>
-        record(mark,cx,cy,i,' ',hueById.blue,[reading(transpose?{label:seriesAxis}:x,horizontal[j]),reading(transpose?x:{label:seriesAxis},vertical[i]),[y.label,value,y.unit]],{hit:[px,py,px+cellW,py+cellH],cell:[j,i],order:i*horizontal.length+j})) +
+        record(mark,cx,cy,i,y.label,hueById.blue,[reading(transpose?{label:seriesAxis}:x,horizontal[j]),reading(transpose?x:{label:seriesAxis},vertical[i]),['Cell value',value,y.unit]],{hit:[px,py,px+cellW,py+cellH],cell:[j,i],order:i*horizontal.length+j,omitSwatch:true})) +
         (compact && texture!=='dots' && fits(formatValue(value),cellW-6) ? text(cx,cy+5,formatValue(value),'middle',`q-heat-number${bins(value)>=3?' q-heat-reverse':''}`) : '');
     }).join('')).join('');
     const labels = vertical.map((label, i) => yTicks.has(i) ? text(left - 6, top + (i + .5) * cellH + 4, yNumbered ? i + 1 : label, 'end', '', 'data-va-axis-label=""') : '').join('') +
-      horizontal.map((label, j) => xTicks.has(j) ? text(left + (j + .5) * cellW, bottom + 15, xNumbered ? j + 1 : label, j === 0 && cellW < 24 ? 'start' : j === horizontal.length - 1 && cellW < 24 ? 'end' : 'middle', '', 'data-va-axis-label=""') : '').join('');
+      horizontal.map((label, j) => xTicks.has(j) ? text(left + (j + .5) * cellW, bottom + 15, xNumbered ? j + 1 : label, 'middle', '', 'data-va-axis-label=""') : '').join('');
     return svg(w,bottom+54,`${axisName(y)}: ${yLabel} by ${xLabel}`,axisTitle(0,16,{label:yLabel})+marks+rect(left,top,right-left,bottom-top,'q-edge')+labels+
       axisTitle((left+right)/2,bottom+45,{label:xLabel},'middle')) +
       (yNumbered ? note(`${yLabel} labels`) + key(vertical) : '') + (xNumbered ? note(`${xLabel} labels`) + key(horizontal) : '');
@@ -121,7 +121,6 @@ export const styles = chartStyles(id, `
 & .q-heat-inspect table { width: max-content; min-width:100%; table-layout:auto; }
 & .q-heat-inspect .q-decimal, & .q-heat-inspect .q-col-number { text-align:end; }
 & .q-heat-inspect .q-shared-unit { text-align:start; }
-& .q-heat-inspect .q-decimal span { visibility:hidden; }
 & + .va-alt :is(th, td), & .q-heat-inspect :is(th, td) { white-space: nowrap; font-size: 14px; }
 & .q-heat-inspect { font-size: 14px; }
 & .q-heat-inspect > div { max-height: 19rem; }

@@ -62,7 +62,7 @@ export function render({ pieces, types }, { hue }) {
     const h = hues[type], space = display === '␠';
     return `<li data-va-hue="${h.id}" class="token-piece${space ? ' token-space' : ''}" ${reading(`piece-${i}`,`Piece ${i+1} · ${space ? 'Space' : display}`, [['Type',types[type].label],['Positions',`${start}–${end}`]],h.id,`type-${type}`)}>
       <svg class="token-rule" width="100%" height="4" aria-hidden="true" focusable="false"><path d="M0 2H1200" fill="none" stroke="var(--va-hue-mark)" stroke-width="2" stroke-dasharray="${lineStyle(h)}"/></svg>
-      <bdi>${space ? 'Space' : escape(display)}</bdi><span class="token-offset">${start}–${end}</span>
+      <bdi>${space ? 'Space' : /^0x[\da-f]+$/i.test(display) ? `<code>${escape(display)}</code>` : escape(display)}</bdi><span class="token-offset">${start}–${end}</span>
     </li>`;
   }).join('');
   return plate('Inspect text pieces',`<ol class="token-strip" role="list" aria-label="String pieces in order">${strip}</ol><ul class="token-key" role="list" aria-label="Segment type key">${key}</ul>${pieces.some(p => p.display.includes('\\u{')) ? '<p class="token-notation">\\u{…} marks a Unicode code point.</p>' : ''}`);
@@ -76,6 +76,7 @@ ${scope} .token-piece { position:relative; display:grid; padding:9px 9px 5px; ga
 ${scope} .token-rule { position:absolute; inset:0 0 auto; pointer-events:none; }
 ${scope} .token-space { background:var(--va-paper-3); }
 ${scope} .token-piece bdi { font:650 17px var(--va-sans); }
+${scope} .token-piece code { font-variant-ligatures:none; font-feature-settings:'calt' 0; }
 ${scope} .token-offset { font:14px var(--va-sans); color:var(--va-ink-3); }
 ${scope} .token-key { margin-block-start:12px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:8px 12px; }
 ${scope} .token-key > li { border-top:1px solid var(--va-grid); padding:8px 4px; }

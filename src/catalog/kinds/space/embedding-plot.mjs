@@ -92,7 +92,7 @@ export function render({points,groups,compare,x,y}) {
       const side=xy[i][0]<w/2 ? 1 : -1;
       return [[side*pad,5],[-side*pad,5],[0,-27],[0,35],[side*pad,-19],[-side*pad,-19],[side*pad,29],[-side*pad,29],[16,-35],[-16,-35],[16,40],[-16,40]];
     });
-    const labels=labelledPoints(p,points,{obstacles,offsets,leaders:true,values:false,hues:groupOf.map(i=>colors[i]),groups:groupOf.map(i=>i<0?null:{i,name:groups[i].label})});
+    const labels=labelledPoints(p,points,{obstacles,offsets,leaders:true,values:false,pointNotes:false,hues:groupOf.map(i=>colors[i]),groups:groupOf.map(i=>i<0?null:{i,name:groups[i].label})});
     return {h:p.h,body:p.frame+hulls+arrows+labels.body,top:keyList(keys),keys:keyList(labels.keys)};
   },{title:'Projected coordinates'});
 }

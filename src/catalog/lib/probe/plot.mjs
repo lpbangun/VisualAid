@@ -20,7 +20,8 @@ export function probePlot(spec, { dots=false, panel, compact=false } = {}) {
   return responsive((w,narrow) => {
     const gutter = Math.max(54, Math.min(narrow ? 94 : 152, Math.max(...rows.map(r=>widthOf(r.label)+10))));
     const labelWidth = Math.max(35, ...values.map(v=>widthOf(format(v))+14));
-    const left = gutter + (Math.min(...values)<0 ? labelWidth : 0), right = w-labelWidth-4;
+    const signedGutter=narrow ? Math.max(18,labelWidth-14) : labelWidth;
+    const left = gutter + (Math.min(...values)<0 ? signedGutter : 0), right = w-(narrow ? signedGutter : labelWidth)-4;
     const top = cutoff === undefined ? 32 : 60, stride = compact ? 31 : 38, bottom = top + rows.length*stride;
     const signed=values.some(v=>v<0)&&values.some(v=>v>0);
     const a = horizontalAxis(values,left,right,top,bottom,{zero:true,tight:signed,divisions:narrow?4:5});
@@ -33,7 +34,10 @@ export function probePlot(spec, { dots=false, panel, compact=false } = {}) {
       const unit = y.unit === '$' ? undefined : y.unit;
       const data = record(mark,q,cy,0,panel ? `${panel} · ${label}` : label,h,[[y.label,unit ? format(v) : format(v),unit],...(cutoff === undefined ? [] : [['Cutoff',v<cutoff?'Below':v===cutoff?'At':'Above']]),...(ghost ? [['Previous',format(ghost[i][0]),unit]] : [])],{key:`row-${i}`,order:i,hit:[gutter,cy-stride/2,w,cy+stride/2]});
       const previous = ghost && ghost[i][0] !== v ? `<circle class="probe-previous" cx="${a.scale(ghost[i][0])}" cy="${cy}" r="3.5"/>` : '';
-      return textBox(0,cy-stride/2,gutter-8,stride,label,'end')+hueGroup(h,data+previous+text(q+(v<0?-10:10),cy+5,format(v),v<0?'end':'start','q-value probe-reading'));
+      const reading=format(v), k=cutoff===undefined ? Infinity : a.scale(cutoff);
+      const labelOnLeft=v<0 || (q+6<k && k<q+14+widthOf(reading) && q-base>widthOf(reading)+9);
+      const labelX=q+(labelOnLeft?-9:10);
+      return textBox(0,cy-stride/2,gutter-8,stride,label,'end')+hueGroup(h,data+previous+text(labelX,cy+5,reading,labelOnLeft?'end':'start','q-value probe-reading'));
     }).join('');
     const k = cutoff === undefined ? '' : line(a.scale(cutoff),top-5,a.scale(cutoff),bottom,'probe-reference').replace('<line','<line data-va-inspect-obstacle')+text(a.scale(cutoff),44,`Cutoff ${formatValue(cutoff,'%')}`,a.scale(cutoff)>w-95?'end':'middle','q-strong','data-va-axis-label');
     return svg(w,bottom+30,axisName(y),axisTitle(0,16,y,'start',w-3)+a.markup+k+marks,{axis:'y'});

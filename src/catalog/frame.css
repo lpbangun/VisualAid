@@ -158,7 +158,9 @@
 .va-frame [data-va-inspection]:focus-visible { outline: 2px solid var(--va-blue-mark); outline-offset: 4px; border-radius: 6px; }
 .va-visual:has(> [data-va-inspection]:focus-visible) { outline:2px solid var(--va-blue-mark); outline-offset:-2px; }
 .va-visual > [data-va-inspection]:focus-visible { outline:none; }
-.va-frame .va-probe-inner:has([data-va-inspection]:focus-visible) { outline:2px solid var(--va-blue-mark); outline-offset:3px; border-radius:8px; }
+.va-visual:is([data-va-kind="sampler"],[data-va-kind="view-toggle"]):has([data-va-inspection]:focus-visible) { outline:2px solid var(--va-blue-mark); outline-offset:-2px; }
+.va-visual:is([data-va-kind="sampler"],[data-va-kind="view-toggle"]) [data-va-inspection]:focus-visible { outline:none; }
+.va-visual:not([data-va-kind="view-toggle"]) .va-probe-inner:has([data-va-inspection]:focus-visible) { outline:2px solid var(--va-blue-mark); outline-offset:3px; border-radius:8px; }
 .va-frame .va-probe-inner [data-va-inspection]:focus-visible { outline:none; }
 .va-frame [data-va-inspection] :where([data-va-part-datum][data-va-focused], [data-va-plot="dom"] [data-va-datum][data-va-focused], li[data-va-linked], li[data-va-key-focused]) {
   outline:2px solid var(--va-blue-mark); outline-offset:3px; border-radius:4px; text-decoration:none;

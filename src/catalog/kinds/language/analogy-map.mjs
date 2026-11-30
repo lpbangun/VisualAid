@@ -72,9 +72,11 @@ ${scope} .analogy-pairs { padding:0; margin:6px 0; list-style:none; }
 ${scope} .analogy-part { padding:8px 10px; border:1px solid var(--va-blue-mark); border-radius:6px; background:var(--va-blue-tint); }
 ${scope} .analogy-to { border-style:dashed; border-color:var(--va-magenta-mark); background:var(--va-magenta-tint); }
 ${scope} .analogy-part p { margin:4px 0 0; }
-${scope} .analogy-joint { align-self:center; line-height:0; }
+${scope} .analogy-joint { align-self:center; line-height:0; margin-inline:4px; }
+.va-frame ${scope} .analogy-joint[data-va-focused] { outline-offset:0; }
 ${scope} .analogy-pairs li { padding:6px 0; border-bottom:1px solid var(--va-grid); }
-${scope} .analogy-match { text-align:center; }
+${scope} .analogy-match { text-align:center; padding:4px 8px; border-radius:5px; }
+${scope} .analogy-match[data-va-linked] { box-shadow:none; }
 ${scope} .analogy-limit { padding:8px; background:var(--va-paper-3); border-radius:6px; }
 @media (forced-colors: active) {
   ${scope} .analogy-wire path { stroke: currentColor; }

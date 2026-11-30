@@ -39,7 +39,10 @@ test('probe controls preserve the mounted frame and all live segments remain rea
         } else if(kind==='predict-reveal') {
           for(const option of await f.locator('[data-va-choice]').all()) {
             await option.press('Enter'); await stable('select');
-            await press('[data-va-reveal]'); await press('[data-va-reveal]');
+            await f.locator('[data-va-reveal]').press('Enter');
+            assert.ok(await f.locator('[data-va-answer]').isVisible());
+            assert.ok(await height()>before, 'The answer has no blank reserve while hidden');
+            await press('[data-va-reveal]');
           }
         } else if(kind==='view-toggle') {
           for(const button of await f.locator('[data-va-toggle-controls] button').all()) {await button.press('Enter'); await stable('toggle');}
@@ -60,7 +63,7 @@ test('probe controls preserve the mounted frame and all live segments remain rea
       }
       const equation=fixture('equation-breakdown','advanced');
       await equation.locator('[data-va-inspection]').focus(); await page.keyboard.press('Home');
-      assert.ok(await equation.locator('math [data-va-focused]').evaluate(el=>parseFloat(getComputedStyle(el).outlineOffset)>=3));
+      assert.ok(await equation.locator('math [data-va-focused]').evaluate(el=>el.localName==='mpadded' && el.getAttribute('lspace')==='4px' && parseFloat(getComputedStyle(el).outlineWidth)>=2));
       const tokens=fixture('token-strip','advanced');
       assert.match(await tokens.textContent(),/0x10/);
       assert.equal(await tokens.locator('.token-piece').first().evaluate(el=>getComputedStyle(el).fontFeatureSettings),'"calt" 0');

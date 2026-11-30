@@ -22,7 +22,7 @@ export const fallback = fields => fields;
 
 export function render({ rows }) {
   return plate('Inspect solution steps', `<ol class="solution-ledger" role="list" aria-label="Worked solution">${rows.map(({label,description,reason,equality},i)=>
-    `<li><span class="solution-expression" ${reading(`step-${i}`,`Step ${i+1}`, [['Equation',label],['Reason',reason ?? description]])}>
+    `<li><span class="solution-expression" ${reading(`step-${i}`,`Step ${i+1}`, [['Equation',label],['Reason',reason ?? description]],'blue',undefined,{readoutOnly:true})}>
       ${equality ? `${typesetStep(equality[0].replace(/(\d)(?=[A-Za-z])/g,'$1*'))}<span class="solution-inline-equals"> = </span>${typesetStep(equality[1])}` : typesetStep(label)}</span>
       <details open><summary>${i ? 'Why' : 'Start'}</summary><p>${reason ? `${escape(reason)} ` : ''}${escape(description)}</p></details></li>`).join('')}</ol>`);
 }

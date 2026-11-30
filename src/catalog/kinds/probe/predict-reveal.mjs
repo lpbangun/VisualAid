@@ -119,13 +119,8 @@ ${scope} .va-predict-bars button { grid-template-columns:minmax(9rem,23%) minmax
 ${scope} .va-predict-track { grid-column:2; inline-size:100%; block-size:20px; background:var(--va-paper-3); border:1px dashed var(--va-rule); border-inline-start:2px solid var(--va-ink-2); }
 ${scope} .va-predict-bars [data-va-result] { grid-column:2 / -1; }
 ${scope} [data-va-result] { font-size:14px; text-decoration:none; }
-${scope} [data-va-result] { min-block-size:1lh; }
-${scope} .va-predict-value[hidden] { display:block !important; visibility:hidden; }
-${scope} .va-predict-bars [data-va-result]:empty::before { content:'\u00a0'; }
-${scope} .va-revelation[hidden] { display:block !important; visibility:hidden; }
-${scope} .va-revelation[hidden] * { visibility:hidden !important; }
-${scope} [data-va-inspection]:has(.va-predict-bars):not(:has(>.va-inspect-readout)) [data-va-tip-lane]:empty,
-${scope} .va-revelation:has([data-va-inspection]):not(:has(.va-inspect-readout)) .va-probe-inner::after { content:''; display:block; block-size:calc(var(--va-dock-reserve) + 8px); }
+${scope} [data-va-result]:empty { display:none; }
+${scope} .va-predict-value[hidden], ${scope} .va-revelation[hidden] { display:none !important; }
 ${scope} .va-predict-track span { display:block; block-size:100%; background:var(--va-hue-mark); }
 ${scope} .va-predict-bars button[aria-pressed="true"] .va-predict-track { border-style:solid; }
 ${scope} [aria-disabled="true"] [data-va-measured] { color:var(--va-ink); }
@@ -134,10 +129,9 @@ ${scope} .va-prediction:has(.va-predict-controls:not([hidden])) + [data-va-plott
 ${scope} .va-prediction > strong { color: var(--va-hue-ink); }
 ${scope} .va-predict-controls { display: grid; gap: .75rem; }
 ${scope} .va-predict-plot { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap: .45rem; }
-${scope} .va-predict-plot button { min-block-size: 74px; display:grid; place-items:center; align-content:center; gap:.2rem; }
+${scope} .va-predict-plot button { min-block-size:48px; display:grid; align-items:center; align-content:center; gap:.2rem; }
 ${scope} .va-predict-symbol { color:var(--va-blue-ink); font-size:1.2rem; }
 ${scope} .va-predict-plot button:has([data-va-result]:not(:empty)) { box-shadow:inset 0 -2px var(--va-blue-mark); }
-${scope} .va-predict-controls [data-va-predict-status] { position:static; inline-size:auto; block-size:2lh; clip-path:none; margin:0; color:var(--va-ink-3); font-size:14px; overflow:auto; }
 ${scope} .va-revelation { margin-block-start: 1rem; border-inline-start: 4px double var(--va-hue-mark); padding-inline-start: .75rem; }
 ${scope} h3 { margin: 0; font:650 17px var(--va-sans); }
 ${scope} .va-probe-sr { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; }

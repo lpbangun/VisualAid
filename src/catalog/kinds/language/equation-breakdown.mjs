@@ -42,17 +42,22 @@ function draw(nodes, index, terms, marked = true) {
   const get = k => draw(nodes,n[k],terms,marked);
   const wrap = (tag, body) => `<${tag}${tag==='mi'?' mathvariant="normal"':''}>${body}</${tag}>`;
   const op = text => wrap('mo',escape(text));
+  const termMark=(i,body)=>{
+    const {label,description}=terms[i];
+    return `<mpadded width="+8px" height="+4px" depth="+4px" lspace="4px" ${reading(`term-${i}`,label.replace(/_([0-9])/g,(_,digit)=>'₀₁₂₃₄₅₆₇₈₉'[digit]),description,'blue',`meaning-${i}`)}>${body}</mpadded>`;
+  };
   switch (n.type) {
     case 'literal': return wrap(/^\d/.test(n.text) ? 'mn' : 'mi', escape(n.text));
-    case 'term': {
-      const term = terms[n.index];
-      return marked ? `<mrow ${reading(`term-${n.index}`,term.label.replace(/_([0-9])/g,(_,digit)=>'₀₁₂₃₄₅₆₇₈₉'[digit]),term.description,'blue',`meaning-${n.index}`)}>${get('body')}</mrow>` : get('body');
-    }
+    case 'term': return marked ? termMark(n.index,get('body')) : get('body');
     case 'sum': return wrap('mrow',get('first') + n.rest.map(({op:s,body})=>op(s)+draw(nodes,body,terms,marked)).join(''));
     case 'unary': return wrap('mrow',op(n.op)+get('body'));
     case 'product': return wrap('mrow',get('left')+op(n.op)+get('right'));
     case 'group': return wrap('mrow',op('(')+get('body')+op(')'));
-    case 'sub': case 'sup': return wrap(n.type === 'sub' ? 'msub' : 'msup',get('base')+get('script'));
+    case 'sub': case 'sup': {
+      const tag=n.type==='sub'?'msub':'msup', base=nodes[n.base];
+      if(marked && base.type==='term') return termMark(base.index,wrap(tag,draw(nodes,base.body,terms,false)+get('script')));
+      return wrap(tag,get('base')+get('script'));
+    }
     case 'frac': return wrap('mfrac',get('numerator')+get('denominator'));
     case 'root': return wrap('msqrt',get('body'));
     default: throw new TypeError('Unknown math node');
@@ -69,6 +74,7 @@ const scope = '[data-va-kind="equation-breakdown"]';
 export const styles = inspectionStyles(scope) + `
 ${scope} .eq-formula { font-size: clamp(28px, 5vw, 44px); padding:16px 4px; margin:0 0 12px; background:var(--va-paper); border:1px solid var(--va-grid); border-radius:8px; overflow:auto; }
 ${scope} .eq-formula [data-va-part-datum] { cursor:default; }
+.va-frame ${scope} .eq-formula [data-va-focused] { outline:2px solid var(--va-blue-mark); outline-offset:-2px; background:var(--va-blue-tint); }
 ${scope} .eq-key { margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 16px; }
 ${scope} .eq-key > :last-child:nth-child(odd) { grid-column:1/-1; }
 @media(max-width:540px) { ${scope} .eq-key { grid-template-columns:minmax(0,1fr); } }

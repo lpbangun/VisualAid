@@ -115,7 +115,13 @@ test('the built atlas shares inspection and legible labels across families', { s
               }
               for (const ring of host.querySelectorAll('.va-inspect-ring')) {
                 const style=getComputedStyle(ring);
-                if (style.strokeWidth!=='2px' || style.stroke!=='rgb(29, 78, 216)') issues.push(`${specimen}: inconsistent SVG ring`);
+                const edge=ring.parentElement.matches('.va-inspect-edge-ink');
+                // A route halo is drawn around the entire source stroke,
+                // with paper separating its 1.25px exposed rim on each side.
+                const matrix=ring.getScreenCTM();
+                const scale=style.vectorEffect==='non-scaling-stroke'?1:Math.hypot(matrix.a,matrix.b);
+                const ink=edge ? (parseFloat(style.strokeWidth)-parseFloat(getComputedStyle(ring.nextElementSibling).strokeWidth))*scale/2 : parseFloat(style.strokeWidth);
+                if (Math.abs(ink-(edge?1.25:2))>.08 || style.stroke!=='rgb(29, 78, 216)') issues.push(`${specimen}: inconsistent SVG ring`);
               }
               if (rect(readout).height > (width===390 ? 62 : 26)+.2) issues.push(`${specimen}: oversized readout row`);
               if (JSON.stringify(rect(f)) !== original) issues.push(`${specimen}: inspection changed figure bounds`);

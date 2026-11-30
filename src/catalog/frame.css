@@ -60,7 +60,9 @@
 .va-frame .va-control-enter { animation: va-control-enter 240ms ease-out both; }
 .va-option { position: relative; display: inline-flex; align-items: center; }
 .va-option input { position: absolute; opacity: 0; inset: 0; margin: 0; inline-size: 100%; block-size: 100%; cursor: pointer; }
-.va-option:has(:focus-visible), .va-picker > summary:focus-visible { outline: 2px solid var(--va-ink); outline-offset: 2px; }
+.va-option:has(:focus-visible), .va-picker > summary:focus-visible { outline: 2px solid var(--va-blue-mark); outline-offset: 3px; }
+.va-frame input[type="range"]:focus-visible { outline-color: var(--va-blue-mark); border-radius: 6px; }
+.va-frame { font-feature-settings: 'calt' 0; }
 .va-picker { min-inline-size: 0; }
 .va-picker > summary { width: fit-content; max-inline-size: 100%; }
 .va-picker > div { display: flex; flex-wrap: wrap; gap: .25rem; margin-block-start: .35rem; }
@@ -159,8 +161,11 @@
 .va-frame [data-va-inspection]:focus-visible { outline: 2px solid var(--va-blue-mark); outline-offset: 4px; border-radius: 6px; }
 .va-visual:has(> [data-va-inspection]:focus-visible) { outline:2px solid var(--va-blue-mark); outline-offset:-2px; }
 .va-visual > [data-va-inspection]:focus-visible { outline:none; }
+.va-frame .va-probe-inner:has([data-va-inspection]:focus-visible) { outline:2px solid var(--va-blue-mark); outline-offset:3px; border-radius:8px; }
+.va-frame .va-probe-inner [data-va-inspection]:focus-visible { outline:none; }
 .va-frame [data-va-inspection] :is([data-va-part-datum][data-va-focused], [data-va-plot="dom"] [data-va-datum][data-va-focused], li[data-va-linked], li[data-va-key-focused]) {
-  outline:2px solid var(--va-blue-mark); outline-offset:-2px; box-shadow:inset 0 0 0 4px var(--va-paper); border-radius:4px; text-decoration:none;
+  outline:2px solid var(--va-blue-mark); outline-offset:3px; border-radius:4px; text-decoration:none;
+  -webkit-box-decoration-break:clone; box-decoration-break:clone;
 }
 .va-inspect-tip {
   position: absolute; z-index: 2; pointer-events: none;
@@ -211,7 +216,7 @@
 .va-inspect-edge[hidden] { display:none; }
 .va-frame math :is(mi, mn, mo) { font-family:var(--va-serif); }
 .va-frame math mi { font-style:italic; mathvariant:normal; }
-.va-frame [data-va-inspection] math [data-va-focused] { outline-offset:3px; box-shadow:0 0 0 3px var(--va-paper); border-radius:3px; }
+.va-frame [data-va-inspection] math [data-va-focused] { outline-offset:5px; box-shadow:none; border-radius:4px; }
 [data-va-tip-lane]:empty { display:none; }
 .va-inspect-overlay { pointer-events: none; }
 .va-inspect-overlay :is(.va-inspect-guide,.va-inspect-halo,.va-inspect-ring) { vector-effect: non-scaling-stroke; fill: none; }

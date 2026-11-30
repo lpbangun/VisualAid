@@ -31,11 +31,11 @@ export function mount(root) {
     return el;
   };
   const spatialFormat = new Intl.NumberFormat('en', {useGrouping:false,maximumFractionDigits:3});
-  const shortNumber = v => spatialFormat.format(Math.abs(v)<1e-9 ? 0 : v);
+  const shortNumber = v => spatialFormat.format(v).replace(/^-0$/, '0').replace(/^-/, '−');
   const amount = ([label, value, unit], space = ' ') => {
-    const text = String(value).replace(/(^|[[(,]\s*)-(?=\d)/g,'$1−');
-    if (!unit || unit === '1' || unit.toLowerCase() === label?.toLowerCase()) return text;
-    return unit === '%' ? `${text}%` : unit.endsWith('$') ? `$${text}${unit === '$' ? '' : space + unit.slice(0,-1).trimEnd()}` : `${text}${space}${unit}`;
+    const text = String(value).replace(/(^|[[(,]\s*)[-−]0(?:\.0+)?(?=$|[,)\]])/g,'$10').replace(/(^|[[(,]\s*)-(?=\d)/g,'$1−');
+    if (!unit || unit === '1' || unit === 'count' || unit.toLowerCase() === label?.toLowerCase()) return text;
+    return unit === '%' || unit === '°' ? `${text}${unit}` : unit.endsWith('$') ? `$${text}${unit === '$' ? '' : space + unit.slice(0,-1).trimEnd()}` : `${text}${space}${unit}`;
   };
   const joinReading = fields => fields.filter(Boolean).map((value,i,list) => i < list.length-1 ? value.replace(/\.$/u,'') : value).join(' · ');
   const reading = r => joinReading([r.name, ...r.rows.map(row => row[0] ? `${row[0]}: ${amount(row,'\u00a0')}` : amount(row,'\u00a0'))]);
@@ -103,6 +103,7 @@ export function mount(root) {
     host.setAttribute('aria-description', `Arrow keys inspect parts. Home and End jump to the first and last part.${traces ? ' Shift and left or right traces the selected curve.' : ''} Enter pins; Escape releases.`);
     let plot, active, overlay, edgeOverlay, pinned = false, cursor;
     const visual = host.closest('.va-probe-inner, .va-visual') ?? host;
+    const allPlots=direct || host.hasAttribute('data-va-inspect-all');
     const removeOverlay = () => { overlay?.remove(); edgeOverlay?.remove(); overlay = edgeOverlay = undefined; };
     const selectKeys = r => keyNodes.forEach(el => {
       el.toggleAttribute(el.hasAttribute('data-va-inspect-key') ? 'data-va-key-focused' : 'data-va-linked', !!r && linked(el, r));
@@ -126,7 +127,7 @@ export function mount(root) {
     function updateEdgeReading() {
       edgeReading.hidden = true;
       readout.removeAttribute('data-va-edge-reading');
-      if (!active || !readout.hasAttribute('data-va-docked')) return;
+      if (!active || active.noEdge || !readout.hasAttribute('data-va-docked')) return;
       const {clientHeight:height,clientWidth:width} = doc.documentElement;
       const row=status.getBoundingClientRect();
       if (row.top < height && row.bottom > 0) return;
@@ -202,12 +203,16 @@ export function mount(root) {
       const cursorBox = cursor && padBox({left:cursor.x,right:cursor.x,top:cursor.y,bottom:cursor.y},7);
       const occupied = [...avoid, ...marks, mark, ...(cursorBox ? [cursorBox] : [])];
       const segments = [];
-      for (const el of p.svg?.querySelectorAll('polyline.q-trace, line[data-va-inspect-obstacle], polyline[data-va-inspect-obstacle]') ?? []) {
+      for (const el of p.svg?.querySelectorAll('polyline.q-trace, line[data-va-inspect-obstacle], polyline[data-va-inspect-obstacle], .va-axis path, path[data-va-inspect-obstacle]') ?? []) {
         if (!isVisible(el)) continue;
         const m = el.getScreenCTM();
         if (!m) continue;
-        const points = el.points ? Array.from(el.points, q => point(m,q.x,q.y)) :
-          [point(m,el.x1.baseVal.value,el.y1.baseVal.value),point(m,el.x2.baseVal.value,el.y2.baseVal.value)];
+        const points = el.points ? Array.from(el.points, q => point(m,q.x,q.y)) : el.x1 ?
+          [point(m,el.x1.baseVal.value,el.y1.baseVal.value),point(m,el.x2.baseVal.value,el.y2.baseVal.value)] :
+          (() => {
+            const length = el.getTotalLength(), steps = Math.max(1,Math.min(64,Math.ceil(length/12)));
+            return Array.from({length:steps+1},(_,i)=>{const q=el.getPointAtLength(length*i/steps);return point(m,q.x,q.y);});
+          })();
         for (let i = 1; i < points.length; i++) segments.push([points[i-1],points[i]]);
       }
       const clearOfInk = box => !occupied.some(b => overlaps(box,b,4)) && !segments.some(([a,b]) => crosses(a,b,padBox(box,4)));
@@ -330,19 +335,24 @@ export function mount(root) {
         overlay.append(shape('circle', { cx: x, cy: y, r: 5, class: 'va-inspect-ring' }));
       } else if (overlay && r.el.dataset.vaSilhouette) {
         for (const cls of ['va-inspect-halo', 'va-inspect-ring']) overlay.append(shape('path', {d:r.el.dataset.vaSilhouette,class:cls,'stroke-linecap':'round'}));
-      } else if (overlay && (r.route || r.geometry === 'stroke') && r.el instanceof win.SVGGeometryElement) {
-        const el=r.el, css=win.getComputedStyle(el);
+      } else if (overlay && (r.route || r.geometry === 'stroke' || r.el.classList.contains('scene-component'))) {
+        const nodes=r.el.matches('g') ? [...r.el.querySelectorAll('path,line,polyline,circle,rect')] : [r.el];
         edgeOverlay=shape('g',{class:'va-inspect-overlay va-inspect-edge-ink','aria-hidden':'true'});
         // Keep the untouched centre and arrowhead in their original stacking
         // context. This layer cannot paint over labels drawn after the edge.
-        el.before(edgeOverlay);
-        const stroke=Number.parseFloat(css.strokeWidth) || 1;
-        const m=el.getScreenCTM();
-        const scale=css.vectorEffect==='non-scaling-stroke' ? 1 : 1/(Math.hypot(m.a,m.b)||1);
-        for (const [paint,width] of [['var(--va-blue-mark)',stroke+5*scale],['var(--va-paper)',stroke+2.5*scale],[css.stroke,stroke+.75*scale]]) {
+        r.el.before(edgeOverlay);
+        const parentMatrix=r.el.parentNode.getScreenCTM().inverse();
+        for (const el of nodes) for (const layer of [0,1,2]) {
+          if (!(el instanceof win.SVGGeometryElement)) continue;
+          const css=win.getComputedStyle(el), m=el.getScreenCTM(), x=parentMatrix.multiply(m);
+          const base=css.stroke==='none' ? 0 : Number.parseFloat(css.strokeWidth) || 1;
+          const scale=css.vectorEffect==='non-scaling-stroke' ? 1 : 1/(Math.hypot(m.a,m.b)||1);
+          const paint=['var(--va-blue-mark)','var(--va-paper)',base ? css.stroke : css.fill][layer];
+          const width=base+[5,2.5,.75][layer]*scale;
           const copy=el.cloneNode(false);
-          for (const a of [...copy.attributes]) if (!/^(d|points|cx|cy|r|rx|ry|x|y|width|height|x1|x2|y1|y2|transform)$/.test(a.name)) copy.removeAttribute(a.name);
-          if (paint==='var(--va-blue-mark)') copy.classList.add('va-inspect-ring');
+          for (const a of [...copy.attributes]) if (!/^(d|points|cx|cy|r|rx|ry|x|y|width|height|x1|x2|y1|y2)$/.test(a.name)) copy.removeAttribute(a.name);
+          copy.setAttribute('transform',`matrix(${x.a} ${x.b} ${x.c} ${x.d} ${x.e} ${x.f})`);
+          if (!layer) copy.classList.add('va-inspect-ring');
           Object.assign(copy.style,{fill:'none',stroke:paint,strokeWidth:`${width}px`,strokeDasharray:css.strokeDasharray,strokeDashoffset:css.strokeDashoffset,
             strokeLinecap:css.strokeLinecap,strokeLinejoin:css.strokeLinejoin,vectorEffect:css.vectorEffect,pointerEvents:'none'});
           edgeOverlay.append(copy);
@@ -352,10 +362,16 @@ export function mount(root) {
         for (const cls of ['va-inspect-halo', 'va-inspect-ring']) overlay.append(shape('rect', { x,y,width,height,rx:4,class:cls }));
       } else if (overlay) {
         const shapes = r.el.localName === 'g' ? [...r.el.querySelectorAll('path, line, polyline, polygon, circle, ellipse, rect')] : [r.el];
+        let ringLayer=overlay, ringMatrix=ctm;
+        if (parts && r.geometry==='fill') {
+          ringLayer=edgeOverlay=shape('g',{class:'va-inspect-overlay','aria-hidden':'true'});
+          r.el.before(ringLayer);
+          ringMatrix=ringLayer.getScreenCTM();
+        }
         for (const cls of ['va-inspect-halo', 'va-inspect-ring']) for (const el of shapes) {
           const transform = el.getScreenCTM();
           if (!transform) continue;
-          const matrix = ctm.inverse().multiply(transform);
+          const matrix = ringMatrix.inverse().multiply(transform);
           const attrs = Object.fromEntries([...el.attributes].filter(a => /^(d|points|cx|cy|r|rx|ry|x|y|width|height|x1|x2|y1|y2)$/.test(a.name)).map(a => [a.name, a.value]));
           const transformAttr = `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e} ${matrix.f})`;
           const pad = 3.5 / (Math.hypot(transform.a,transform.b) || 1);
@@ -364,7 +380,7 @@ export function mount(root) {
             for (const k of ['width','height']) attrs[k]=Number(attrs[k])+2*pad;
           } else if (el.localName==='circle') attrs.r=Number(attrs.r)+pad;
           else if (el.localName==='ellipse') for (const k of ['rx','ry']) attrs[k]=Number(attrs[k])+pad;
-          overlay.append(shape(el.localName, { ...attrs, class:cls, transform:transformAttr }));
+          ringLayer.append(shape(el.localName, { ...attrs, class:cls, transform:transformAttr }));
         }
       }
       if (overlay && r.spotlight) {
@@ -475,7 +491,7 @@ export function mount(root) {
         if (!hit && !geometryHit && !matches && distance > limit) continue;
         const score = (hit ? -1000 - (r.hitRank ?? 0) : geometryHit ? (r.geometry === 'stroke' ? -8 : 12) : at ? 8 : 0) + (geometryHit ? Math.min(6, distance/30) : Math.hypot(dx * (p.axis === 'y' ? .01 : 1), dy * (p.axis === 'x' ? .01 : 1)));
         // A mark's exact anchor wins over an enclosing region or tracer.
-        const priority = parts && distance < 2 && !at && !hit ? distance - 20 : matches ? -12 : score;
+        const priority = matches ? -1100 : parts && distance < 2 && !at && !hit ? distance - 20 : score;
         if (priority < best) { best = priority; nearest = r; if (at) r.traceAt = at; }
       }
       return nearest ?? (linkedRecord || undefined);
@@ -534,7 +550,7 @@ export function mount(root) {
     listen(host, 'blur', () => { if (!pinned) clear(); });
     listen(host, 'keydown', e => {
       if (e.target !== host || e.altKey || e.metaKey || e.ctrlKey) return;
-      const entries = (direct ? plots.filter(p => isVisible(p.surface)) : [visible()].filter(Boolean))
+      const entries = (allPlots ? plots.filter(p => isVisible(p.surface)) : [visible()].filter(Boolean))
         .flatMap(p => p.order.filter(r => isVisible(r.el)).map(r => ({ p, r })));
       const order = entries.map(({ r }) => r);
       if (!order.length) return;
@@ -573,7 +589,7 @@ export function mount(root) {
       show(entries.find(({ r }) => r === next).p, next);
     });
     function alignReadout() {
-      if (visual===host || !isVisible(host)) return;
+      if (visual===host || !isVisible(host) || host.hasAttribute('data-va-local-readout')) return;
       const parent = readout.parentElement.getBoundingClientRect(), outer = visual.getBoundingClientRect();
       const css = win.getComputedStyle(visual);
       const left = outer.left + visual.clientLeft + parseFloat(css.paddingLeft);

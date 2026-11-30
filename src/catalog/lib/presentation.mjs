@@ -14,7 +14,9 @@ export const focusRing = 'outline: 2px solid var(--va-ink); outline-offset: 2px;
 
 export const rangeStyles = scope => `
 ${scope} input[type="range"] { appearance: none; background: transparent; cursor: pointer; min-block-size: 32px; inline-size: 100%; min-inline-size: 0; margin: 0; }
-${scope} input[type="range"]:focus-visible { ${focusRing} }
+${scope} input[type="range"]:focus-visible { outline:2px solid var(--va-blue-mark); outline-offset:-2px; border-radius:6px; }
+${scope} input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow:0 0 0 2px var(--va-blue-mark); }
+${scope} input[type="range"]:focus-visible::-moz-range-thumb { box-shadow:0 0 0 2px var(--va-blue-mark); }
 ${scope} input[type="range"]::-webkit-slider-runnable-track { background: var(--va-hue-tint); border: 1px solid var(--va-rule); border-radius: 20px; height: 6px; }
 ${scope} input[type="range"]::-webkit-slider-thumb { appearance: none; background: var(--va-hue-ink); border: 2px solid var(--va-paper); border-radius: 50%; height: 20px; width: 20px; margin-block-start: -8px; }
 ${scope} input[type="range"]::-moz-range-track { background: var(--va-hue-tint); border: 1px solid var(--va-rule); border-radius: 20px; height: 4px; }

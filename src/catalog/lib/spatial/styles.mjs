@@ -44,7 +44,10 @@ export const spatialStyles = id => `
 [data-va-kind="${id}"] [data-sp-numbered] .sp-compact-key { display:inline-block; }
 [data-va-kind="${id}"] [data-sp-numbered] .sp-point-label { font-size:13px; border:1px solid var(--va-rule); min-inline-size:20px; border-radius:5px; }
 [data-va-kind="${id}"] [data-sp-numbered] .sp-stage { aspect-ratio:1; }
-[data-va-kind="${id}"] .sp-key-reading { font-variant-numeric:tabular-nums lining-nums; color:var(--va-ink-3); }
+[data-va-kind="${id}"] .sp-key-reading { font-variant-numeric:tabular-nums lining-nums; color:var(--va-ink-3); white-space:nowrap; }
+[data-va-kind="${id}"] [data-sp-numbered] .sp-index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-block-start:12px; }
+[data-va-kind="${id}"] [data-sp-numbered] .sp-index .sp-passive { display:grid; grid-template-columns:1.3em 16px minmax(0,1fr); align-items:center; }
+[data-va-kind="${id}"] [data-sp-numbered] .sp-key-reading { grid-column:3; font-size:13px; }
 [data-va-kind="${id}"] .sp-index li { overflow-wrap:anywhere; }
 [data-va-kind="${id}"] .sp-key-text { font-size: 14px; font-weight: 700; fill: var(--va-ink); }
 [data-va-kind="${id}"] :is(.sp-axis, .sp-route, .sp-contour, .sp-leader, .sp-badge) { vector-effect: non-scaling-stroke; }

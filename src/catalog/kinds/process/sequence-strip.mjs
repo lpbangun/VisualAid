@@ -86,7 +86,7 @@ export const styles = stylesFor(id)+`
 [data-va-kind="sequence-strip"] .p-step-title { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 10px; }
 [data-va-kind="sequence-strip"] .p-step-title strong { font-size:17px; }
 [data-va-kind="sequence-strip"] .p-strip-scroll { overflow-x:auto; padding-block:2px; }
-[data-va-kind="sequence-strip"] .p-strip { grid-template-columns:repeat(var(--strip-count),minmax(54px,1fr)); }
+[data-va-kind="sequence-strip"] .p-strip { grid-template-columns:repeat(var(--strip-count),minmax(0,1fr)); }
 [data-va-kind="sequence-strip"] .p-step-note { min-block-size:3em; }
 `;
 

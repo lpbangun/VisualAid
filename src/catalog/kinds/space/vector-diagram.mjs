@@ -1,8 +1,8 @@
 import { identifier, list, object, paragraph, requireAt } from '../../contracts.mjs';
 import { axisName, formatValue } from '../../drawing.mjs';
-import { datasetFallback, tuple } from '../../lib/space/data.mjs';
+import { datasetFallback } from '../../lib/space/data.mjs';
 import { padded } from '../../lib/space/figure.mjs';
-import { chart, colors, d, info, keyList, lineSample, mid, num, obstaclesOn, partsFigure, partsStyles, placeLabels, text, vector } from '../../lib/spatial/parts.mjs';
+import { chart, colors, coord, d, info, keyList, lineSample, mid, num, obstaclesOn, partsFigure, partsStyles, placeLabels, text, vector } from '../../lib/spatial/parts.mjs';
 export { mount } from '../../lib/spatial/parts.mjs';
 import { bindVectors, vectorAlt, vectorDataField } from '../../lib/space/vectors.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
@@ -55,13 +55,15 @@ export function render({ vectors, axes, unit }) {
       const b=mid(end,a,same&&distance>30?9/distance:0);
       const [u,t]=[b[0]-a[0],b[1]-a[1]],len=Math.hypot(u,t)||1;
       const hue=colors[i%colors.length],dash=dashes[i%dashes.length],xy=mid(a,b), value=formatValue(num(v.magnitude),unit);
-      const offsets=[[-26*t/len,26*u/len+5],[26*t/len,-26*u/len+5],[0,-17],[0,26]];
-      return {key:i,name:`${v.label} · ${value}`,value,xy,a,b,hue,dash,offsets,datum:d(vector(a,b,hue,dash),i,xy,v.label,[['Tail',tuple(v.x,v.y),unit],['Components',tuple(v.u,v.v),unit],['Length',num(v.magnitude),unit],...info(v.note)],{hue,geometry:'stroke',series:i})};
+      const reach=20+Math.abs(t/len)*(v.label.length*3+12);
+      const offsets=[[-reach*t/len,reach*u/len+5],[reach*t/len,-reach*u/len+5],[0,-18],[0,26]];
+      return {key:i,name:`${v.label} · ${value}`,value,xy,a,b,hue,dash,offsets,datum:d(vector(a,b,hue,dash),i,xy,v.label,[['Tail',coord(v.x,v.y),unit],['Components',coord(v.u,v.v),unit],['Length',num(v.magnitude),unit],...info(v.note)],{hue,geometry:'stroke',series:i})};
     });
     const obstacles=entries.flatMap(e=>obstaclesOn(e.a,e.b,5));
-    const labels=placeLabels(w,p.h,entries,{obstacles,limits:[5,31,w-5,p.b-5]});
-    const badges=placeLabels(w,p.h,labels.missed.map(e=>({...e,name:String(e.key+1),cls:'pa-ordinal'})),{obstacles:[...obstacles,...labels.boxes],limits:[5,30,w-5,p.b]});
-    return {h:p.h,body:p.frame+entries.map(e=>e.datum).join('')+labels.body+badges.body+badges.missed.map(e=>text(e.xy[0],e.xy[1]-12,e.name,'middle',e.key,'pa-ordinal')).join(''), keys:keyList(labels.missed.map(e=>({key:e.key,name:e.name,icon:lineSample(e.hue,e.dash),badge:e.key+1})))};
+    const limits=[5,31,w-5,p.b-5];
+    const labels=placeLabels(w,p.h,entries,{obstacles,limits,maxDistance:62});
+    const shorter=placeLabels(w,p.h,labels.missed.map(e=>({...e,name:e.value,offsets:undefined})),{obstacles:[...obstacles,...labels.boxes],limits,maxDistance:66});
+    return {h:p.h,body:p.frame+entries.map(e=>e.datum).join('')+labels.body+shorter.body, keys:keyList(labels.missed.map(e=>({key:e.key,name:e.name,icon:lineSample(e.hue,e.dash)})))};
   },{title:'Vector displacements'});
 }
 

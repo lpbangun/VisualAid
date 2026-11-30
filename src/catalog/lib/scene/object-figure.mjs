@@ -55,16 +55,17 @@ ${s} { container-type: inline-size; }
 ${s} .va3 { max-width: 820px; margin-inline: auto; font: .875rem/1.4 'Inter Tight', system-ui, sans-serif; font-variant-numeric:tabular-nums lining-nums; }
 ${s} .va3-live-key {display:flex;flex-wrap:wrap;gap:5px 12px;list-style:none;padding:0;margin:8px 0;}
 ${s} .va3-live-key > li {min-height:25px;display:inline-flex;align-items:center;gap:6px;}
-${s} .va3-live-key [data-va-key-focused] {text-decoration:underline;text-underline-offset:3px;}
+${s} .va3-live-key [data-va-key-focused] {text-decoration:none;}
 ${s} .va3-live-key [data-running="inactive"] {color:var(--va-ink-3);}
-${s} .va3-live-key [data-running="inactive"]::after {content:'Inactive';border:1px dashed var(--va-rule);border-radius:6px;padding:0 4px;}
+${s} .va3-live-key [data-running]::after {content:'Live';border:1px solid var(--va-rule);border-radius:6px;padding:0 4px;inline-size:7ch;text-align:center;}
+${s} .va3-live-key [data-running="inactive"]::after {content:'Inactive';border-style:dashed;}
 ${s} .va3 .va3-badge {font:650 15px 'Inter Tight',sans-serif;fill:var(--va-ink);paint-order:stroke;stroke:var(--va-paper-2);stroke-width:4;stroke-linejoin:round;}
 ${s} .va3 [hidden], ${s} [hidden] { display:none !important; }
 ${s} .va3 .sp-stage { position:relative; isolation:isolate; aspect-ratio:1.62; background:var(--va-paper-3); border:1px solid var(--va-grid); border-radius:.65rem; overflow:hidden; }
 ${s} .va3 :is(.sp-static,.va3-canvas,.va3-leaders,.va3-labels) { position:absolute; inset:0; width:100%; height:100%; }
 ${s} .va3-canvas { touch-action:none; cursor:grab; }
 ${s} .va3-canvas:active { cursor:grabbing; }
-${s} .va3-canvas:focus-visible { outline:2px solid var(--va-ink); outline-offset:-4px; }
+${s} .va3-canvas:focus-visible { outline:2px solid var(--va-blue-mark); outline-offset:-4px; }
 ${s} .va3-leaders, ${s} .va3-labels { pointer-events:none; }
 ${s} .va3-leader { fill:none; stroke:var(--va-ink-3); stroke-width:1.25; vector-effect:non-scaling-stroke; }
 ${s} .va3-dot { fill:var(--va-paper); stroke:var(--va-ink-2); stroke-width:1.2; vector-effect:non-scaling-stroke; }
@@ -76,7 +77,7 @@ ${s} .va3-tag { fill:var(--va-paper); stroke:var(--va-rule); }
 ${s} .va3-text { font:650 16px 'Inter Tight',system-ui,sans-serif; fill:var(--va-ink); }
 ${s} .va3 button.va3-label { position:absolute; top:0; left:0; display:flex; gap:.34rem; align-items:center; min-width:25px; min-height:26px; padding:.14rem .38rem; pointer-events:auto; text-align:start; border:1px solid var(--va-rule); border-radius:.28rem; font:630 .79rem/1.15 system-ui,sans-serif; color:var(--va-ink); background:var(--va-paper); overflow-wrap:anywhere; }
 ${s} .va3 button.va3-label:hover { border-color:var(--va-ink); }
-${s} .va3 button.va3-label[aria-pressed="true"] { z-index:1; border-color:var(--va-ink); outline:2px solid var(--va-ink); text-decoration:underline; }
+${s} .va3 button.va3-label[aria-pressed="true"] { z-index:1; border-color:var(--va-blue-mark); outline:2px solid var(--va-blue-mark); }
 ${s} .va3 button.va3-label[data-running="inactive"] { border-style:dashed; }
 ${s} .va3-symbol { color:var(--va-ink-3); font-size:.89rem; line-height:1; }
 ${s} .va3-symbol.va3-blue { color:var(--va-blue-ink); }
@@ -93,6 +94,9 @@ ${s} .va3-states p { margin:.45rem 0 0; color:var(--va-ink-2); }
 ${s} .va3-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 ${s} .va3-tools { margin-block-start:.7rem; }
 ${s} .va3-toolbar { align-items:start; }
+${s} .va3-toolbar [data-va3-parts] { position:relative; }
+${s} .va3-toolbar [data-va3-parts] > [role="group"] { position:absolute; inset-block-start:100%; inset-inline-start:0; z-index:3; inline-size:min(14rem,65vw); max-block-size:13rem; overflow:auto; padding:6px; background:var(--va-paper); border:1px solid var(--va-rule); border-radius:6px; }
+${s} .va3-range output { font:600 14px var(--va-sans); }
 ${s} .va3-range { inline-size:100%; margin-block-start:.6rem; }
 ${s} .va3-switch button { font-weight:650; }
 ${s} .va3-detail { margin:.55rem 0 0; padding:.55rem .65rem; border-inline-start:3px solid var(--va-rule); background:var(--va-paper-2); min-height:1.3em; }

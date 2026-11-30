@@ -40,13 +40,21 @@ export function mount(root, spec, runtime) {
   const isolate = spatial.hasAttribute('data-sp-isolate');
   const liveElements = [canvas, labels, overlay, controls, ...parts, stateControls, stateNote, detail].filter(Boolean);
   let live = false;
-  function show(value) {
+  function show(value, preserveLayout=false) {
     if (!value && live && liveElements.some(el => el.contains(doc.activeElement))) {
       const disclosure = root.closest('.va-frame')?.querySelector('.va-alt summary');
       disclosure?.focus({preventScroll: true});
     }
     live = value;
-    liveElements.forEach(el => { el.hidden = !value; });
+    liveElements.forEach(el => {
+      const reserve = !value && preserveLayout && el===controls;
+      el.hidden = !value && !reserve;
+      if (el === controls) {
+        el.toggleAttribute('inert',reserve);
+        el.style.visibility=reserve?'hidden':'';
+      }
+    });
+    spatial.toggleAttribute('data-sp-frozen', !value && preserveLayout);
     [svg,...passive].forEach(el => el.toggleAttribute('hidden',value));
     if (value) refreshDetail();
   }
@@ -329,7 +337,11 @@ export function mount(root, spec, runtime) {
     for (const event of ['focus','pointerenter']) on(b,event,start);
     for (const event of ['blur','pointerleave']) on(b,event,end);
   });
-  on(canvas,'webglcontextlost',() => show(false));
+  on(canvas,'webglcontextlost',event => {
+    event.preventDefault();
+    spatial.dispatchEvent(new win.Event('va-inspection-reset'));
+    show(false,true);
+  });
   function visibility() { show(!media.matches && !gl.isContextLost()); draw(); }
   on(media,'change',visibility);
   const observer = new win.ResizeObserver(draw);

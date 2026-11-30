@@ -57,7 +57,7 @@ export function render({axes,sets,key},ctx) {
       const p = coords.map((v,i) => normalize(v,limits[i],box[i]));
       const rows = [...coords.map((v,i)=>[axes[i].label,v,axes[i].unit]),['Group',group]];
       scene.points.push({p,paint,glyph,index,hue:id,rows,name:label});
-      scene.labels.push({p,text:String(index+1),kind:'point',index});
+      scene.labels.push({p,text:label,kind:'point',index});
       labelledKey.push({...key[index++],paint,glyph,description});
     });
   });

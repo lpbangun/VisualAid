@@ -81,6 +81,12 @@ test('Chromium draws every spatial kind, supports navigation, and keeps a static
       assert.equal(await inspector.evaluate(e => getComputedStyle(e).outlineWidth),'3px');
       await page.keyboard.press('Home');
       assert.equal(await inspector.locator('[data-va-focused]').count(),1);
+      if (id === 'model-3d' || id === 'system-3d') {
+        const selected=inspector.locator('[data-va-focused]');
+        const ring=inspector.locator('.va-inspect-ring');
+        assert.match(await ring.getAttribute('d'),/^M.+[HV]/);
+        assert.equal(await ring.getAttribute('d'),await selected.getAttribute('data-va-silhouette'));
+      }
       await page.keyboard.press('Escape');
       await page.keyboard.press('Shift+ArrowRight');
       assert.notEqual((await pixels(canvas)).hash,start.hash,`${id} did not orbit by keyboard`);
@@ -98,7 +104,10 @@ test('Chromium draws every spatial kind, supports navigation, and keeps a static
     const part = picker.getByRole('button',{name:/Shaft/});
     const modelCanvas = model.locator('canvas');
     const whole = await pixels(modelCanvas);
+    const height=locator=>locator.evaluate(el=>el.getBoundingClientRect().height);
+    const modelHeight=await height(model.locator('xpath=..'));
     await summary.press('Enter');
+    assert.equal(await height(model.locator('xpath=..')),modelHeight,'part picker changed frame height');
     await part.press('Space');
     assert.match(await model.locator('[data-sp-detail]').textContent(),/round shaft/);
     assert.notEqual((await pixels(modelCanvas)).hash,whole.hash);
@@ -148,6 +157,11 @@ test('Chromium draws every spatial kind, supports navigation, and keeps a static
     await model.locator('.sp-canvas').waitFor({ state: 'visible' });
     await model.locator('.sp-canvas').evaluate(el => el.getContext('webgl').getExtension('WEBGL_lose_context').loseContext());
     await model.locator('.sp-static').waitFor({state:'visible'});
+    const surface=page.locator('figure:has(> [data-va-kind="surface-3d"])').first();
+    const surfaceHeight=await height(surface);
+    await surface.locator('.sp-canvas').evaluate(el => el.getContext('webgl').getExtension('WEBGL_lose_context').loseContext());
+    await surface.locator('.sp-static').waitFor({state:'visible'});
+    assert.equal(await height(surface),surfaceHeight,'losing the WebGL context changed surface frame height');
     const teardownPage = await browser.newPage({offline:true,javaScriptEnabled:true});
     const staticPage = await browser.newPage({offline:true,javaScriptEnabled:false});
     await staticPage.goto(atlas.href);

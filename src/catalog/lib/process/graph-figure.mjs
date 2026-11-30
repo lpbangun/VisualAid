@@ -13,7 +13,7 @@ export function graphFigure(layoutGraph, { nodes, edges, stages, spine, stageNam
   const nodeKey = id => `node-${id}`;
   const indexed = edges.map((edge, i) => ({ ...edge, i }));
   function variant(compact) {
-    const { ranks, placed, connections, fans, bands, height, sheetWidth } = layoutGraph(nodes, indexed, stages, spine, compact);
+    const { ranks, placed, connections, fans, bands, height, sheetWidth } = layoutGraph(nodes, indexed, stages, spine, compact, {states});
     const occupied = [...placed.values()];
     const routes = [...connections.map(c=>c.points), ...fans.flatMap(f=>[f.points,f.bus])].flatMap(segments);
     const routeBoxes = routes.map(([[x,y],[u,v]]) => ({ x:Math.min(x,u), y:Math.min(y,v), w:Math.abs(x-u), h:Math.abs(y-v) }));

@@ -89,6 +89,23 @@ test('the furnace specimen has no collinear shared transition segment', () => {
   }
 });
 
+test('furnace routes do not cross at either layout width', () => {
+  const fixture=registeredKinds.find(k=>k.id==='state-machine').examples[1];
+  const {nodes,edges,stages,spine}=compile(fixture.brief,fixture.proposal).spec;
+  const segments=points=>points.slice(1).map((end,i)=>[points[i],end]);
+  const inside=(x,a,b)=>x>Math.min(a,b)&&x<Math.max(a,b);
+  function crosses([[x,y],[u,v]],[[a,b],[c,d]]) {
+    return x===u && b===d && inside(x,a,c) && inside(b,y,v) ||
+      y===v && a===c && inside(a,x,u) && inside(y,b,d);
+  }
+  for (const compact of [false,true]) {
+    const {connections}=layoutGraph(nodes,edges,stages,spine,compact,{states:true});
+    for (const [i,a] of connections.entries()) for (const b of connections.slice(i+1)) {
+      assert.ok(!segments(a.points).some(p=>segments(b.points).some(q=>crosses(p,q))),`${a.edge.id} crosses ${b.edge.id}`);
+    }
+  }
+});
+
 test('direct route labels are bound claims, not free writer text', () => {
   const pipeline = registeredKinds.find(k => k.id === 'pipeline');
   const example = structuredClone(pipeline.examples[0]);

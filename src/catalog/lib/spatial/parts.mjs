@@ -7,7 +7,7 @@ export const colors = ['blue', 'green', 'violet', 'amber', 'magenta', 'orange', 
 export const ink = (hue = 'blue') => `var(--va-${hue}-ink)`;
 export const mark = (hue = 'blue') => `var(--va-${hue}-mark)`;
 export const tint = (hue = 'blue') => `var(--va-${hue}-tint)`;
-export const num = v => String(+v.toPrecision(5)).replace('-', '−');
+export const num = v => new Intl.NumberFormat('en', {useGrouping:false,maximumFractionDigits:3}).format(Math.abs(v)<1e-9 ? 0 : v).replace('-', '−');
 export const coord = (x, y) => `(${num(x)}, ${num(y)})`;
 export const vector = ([x,y], [u,v], hue, dash = 'none', head = 8) => {
   const d = Math.hypot(u-x,v-y);
@@ -108,13 +108,13 @@ export function labelledPoints(p, points, { hues=[], groups=[], obstacles=[], va
   const entries=points.map((o,i)=>({key:i,xy:ps[i],name:o.label??`Point ${i+1}`,value:coord(o.x,o.y)}));
   const axisGutter={left:0,right:p.l+2,top:p.t-9,bottom:p.b+4};
   const avoid=[...obstacles,...ps.map(a=>boxAt(a)),axisGutter];
-  const named = numbered ? { body:'', missed:entries } : placeLabels(p.w,p.h,entries.map(e=>({...e,name:values?`${e.name} ${e.value}`:e.name})),{obstacles:avoid,limits:[4,27,p.w-4,p.b-4]});
+  const named = placeLabels(p.w,p.h,entries.map(e=>({...e,name:values?`${e.name} ${e.value}`:e.name})),{obstacles:avoid,limits:[4,27,p.w-4,p.b-4]});
   const misses = new Set(named.missed.map(o=>o.key));
-  const badges = placeLabels(p.w,p.h,entries.filter(e=>misses.has(e.key)).map(e=>({...e,name:String(e.key+1),cls:'pa-ordinal'})),{obstacles:[...avoid,...(named.boxes??[])],limits:[4,23,p.w-4,p.b-3]});
+  const short = placeLabels(p.w,p.h,entries.filter(e=>misses.has(e.key)),{obstacles:[...avoid,...named.boxes],limits:[4,23,p.w-4,p.b-3],maxDistance:55});
   return {body:entries.map(({key,xy,name,value})=>{
     const h=hues[key]??'blue', g=groups[key];
     return d(g?glyph(...xy,h,g.i):point(...xy,h),key,xy,name,[['Position',value],...(g?[['Group',g.name]]:[]),...info(points[key].note??points[key].description)],{hue:h,series:g?.i});
-  }).join('')+named.body+badges.body+badges.missed.map(e=>badgeText([e.xy[0],e.xy[1]-12],e.key+1,e.key)).join(''),keys:entries.filter(e=>misses.has(e.key)).map(e=>({...e,badge:e.key+1,value:values?e.value:''}))};
+  }).join('')+named.body+short.body,keys:entries.filter(e=>misses.has(e.key)).map(e=>({...e,value:values?e.value:''}))};
 }
 
 export function partsStyles(id) {
@@ -143,7 +143,7 @@ ${s} .pa-key li {display:inline-flex;align-items:center;gap:6px;min-height:26px;
 ${s} .pa-key li svg {flex:none;}
 ${s} .pa-value {font-weight:600;color:var(--va-ink);}
 ${s} .pa-index {display:grid;place-items:center;flex:none;width:22px;height:22px;border:1px solid var(--va-rule);border-radius:6px;font-variant-numeric:tabular-nums;}
-${s} .pa-host [data-va-key-focused] {text-decoration:underline;text-underline-offset:3px;}
+${s} .pa-host [data-va-key-focused] {text-decoration:none; outline:2px solid var(--va-blue-mark); outline-offset:2px;}
 ${s} .pa-formulas {display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;margin:0 auto 8px;max-width:840px;font-size:17px;}
 ${s} .pa-formulas > span {display:inline-flex;gap:8px;align-items:center;}
 ${s} .pa-formulas math {font-family:'Source Serif 4',serif;font-size:22px;}

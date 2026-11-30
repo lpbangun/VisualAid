@@ -249,7 +249,7 @@ export function mount(root, spec, runtime) {
             if (!tall && pad===1 && x>0 && x<6) continue;
             const zz = tall ? 0 : h*(pad-1)*.10;
             const s=[w*(tall?.154:.176),d*(tall?.27:.28),h*(tall?.93:.79)];
-            if(tall) box([xx,yy,zz],s,pad===2?light:base,.28);
+            if(tall) box([xx,yy,zz],s,base,.28);
             else sphere([xx,yy,zz],s,pad===2?dark:base);
           } break;
         case 'sphere': sphere([0,0,0],[w,d,h]); break;
@@ -508,7 +508,37 @@ export function mount(root, spec, runtime) {
       const i=Math.floor(x*scale),j=Math.floor(y*scale);
       return i<0||i>=w||j<0||j>=h ? -127 : owner[j*w+i];
     };
-    faceVisibility={cam,t,visible,crossesPart,at}; return faceVisibility;
+    // Extract the visible ownership boundaries, not bounding boxes that also
+    // enclose other solids. Merge grid edges into runs before serializing.
+    let outlines;
+    function outline(id) {
+      if (!outlines) {
+        outlines=new Map();
+        const sample=(x,y)=>x<0||y<0||x>=w||y>=h ? -127 : owner[y*w+x];
+        const add=(id, horizontal, a,b,fixed)=>{
+          if (id===-127) return;
+          if (!outlines.has(id)) outlines.set(id,[]);
+          const fmt=n=>(n/scale).toFixed(1);
+          outlines.get(id).push(horizontal?`M${fmt(a)} ${fmt(fixed)}H${fmt(b)}`:`M${fmt(fixed)} ${fmt(a)}V${fmt(b)}`);
+        };
+        for (const horizontal of [true,false]) {
+          const [rows,cols]=horizontal?[h,w]:[w,h];
+          for (let j=0;j<=rows;j++) {
+            let a=-127,b=-127,start=0;
+            for (let i=0;i<=cols;i++) {
+              const p=horizontal?sample(i,j-1):sample(j-1,i);
+              const q=horizontal?sample(i,j):sample(j,i);
+              if (a===p && b===q) continue;
+              if (a!==b) {add(a,horizontal,start,i,j);add(b,horizontal,start,i,j);}
+              a=p;b=q;start=i;
+            }
+          }
+        }
+        for (const [key,commands] of outlines) outlines.set(key,commands.join(''));
+      }
+      return outlines.get(id);
+    }
+    faceVisibility={cam,t,visible,crossesPart,at,outline}; return faceVisibility;
   }
   function arrows(cam, live, highlight=[]) {
     const result=[];
@@ -895,7 +925,7 @@ export function mount(root, spec, runtime) {
       pause.setAttribute('aria-pressed',String(paused || reduce()));
       pause.textContent=reduce() ? 'Reduced motion' : paused ? 'Play motion' : 'Pause motion';
     }
-    if(motionNote) motionNote.textContent=animate() ? 'Moving bands · live path   /   Dashed label · inactive part' : 'Arrows · live path   /   Dashed label · inactive part';
+    if(motionNote) motionNote.textContent=animate() ? 'Moving bands show where flow is active.' : 'Arrows show where flow is active.';
     if(reduce()) inertia=[0,0,0,0,0];
     if(redraw) refresh(true);
   }
@@ -942,17 +972,15 @@ export function mount(root, spec, runtime) {
       cachedDims ??= buttons.map(()=>[24,24]);
       svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
       const labels=placement(cam,w,h,cachedDims,slide,true);
+      const mask=visibilityMap(cam,slide);
       dots.forEach(({line,dot,badge},i)=>{
         const l=labels[i], at=l?.target??cam.project(add(groups[i].center,offset(i,slide)));
         const visible=(selected===null||selected===i)&&!!(l||selected===i)&&at[0]>4&&at[1]>4&&at[0]<w-4&&at[1]<h-4;
         dot.toggleAttribute('hidden',!visible); line.toggleAttribute('hidden',!visible||!l);badge.toggleAttribute('hidden',!visible||!l);
         dot.setAttribute('cx',at[0]);dot.setAttribute('cy',at[1]);dot.dataset.vaAnchor=at.slice(0,2).join(' ');
-        // Use the whole projected part, not just visible callout candidates.
-        const box=bounds(groups[i].vertices.map(v=>cam.project(add(v,offset(i,slide)))));
-        const left=clamp(box.min[0],1,w-1), right=clamp(box.max[0],1,w-1);
-        const top=clamp(box.min[1],1,h-1), bottom=clamp(box.max[1],1,h-1);
-        if (right>left && bottom>top) dot.dataset.vaOutline=[left,top,right-left,bottom-top].join(' ');
-        else delete dot.dataset.vaOutline;
+        const outline=mask.outline(i);
+        if (outline) dot.dataset.vaSilhouette=outline;
+        else delete dot.dataset.vaSilhouette;
         dot.dataset.vaReading=JSON.stringify([['Part',spec.solids[i].description],...(operative(i)?[['State',s?.highlight.includes(i)?'Active':'Inactive']]:[])]);
         if(l){
           line.setAttribute('d',`M${l.b[0]} ${l.b[1]}L${at[0]} ${at[1]}`);

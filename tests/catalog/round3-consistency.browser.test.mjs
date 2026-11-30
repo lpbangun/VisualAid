@@ -57,7 +57,7 @@ test('the built atlas shares inspection and legible labels across families', { s
             }
             for (const row of f.querySelectorAll('.va-inspect-readout')) {
               if (!visible(row)) continue;
-              const b=rect(row), host=row.closest('[data-va-inspection]'), visual=row.closest('.va-visual');
+              const b=rect(row), host=row.closest('[data-va-inspection]'), visual=row.closest('.va-probe-inner, .va-visual');
               if (b.height > (width===390 ? 62 : 26)+.2) issues.push(`${specimen}: oversized readout row at rest`);
               const expected = rect(visual).left + visual.clientLeft + parseFloat(getComputedStyle(visual).paddingLeft);
               if (Math.abs(expected-b.left)>1) issues.push(`${specimen}: inconsistent readout inset`);

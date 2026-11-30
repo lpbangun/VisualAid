@@ -6,7 +6,7 @@ import { curveBudget, directionOn, formula, gapAlt, packSegments, samplesAlt, ta
 import { mathExpression } from '../../lib/space/math.mjs';
 import { adaptiveTrace } from '../../lib/space/adaptive.mjs';
 import { padded } from '../../lib/space/figure.mjs';
-import { chart, coord, curveRecord, d, info, keyList, num, partsFigure, partsStyles, point, vector, badgeText, placeLabels, boxAt } from '../../lib/spatial/parts.mjs';
+import { chart, coord, curveRecord, d, info, keyList, num, partsFigure, partsStyles, point, vector, placeLabels, boxAt } from '../../lib/spatial/parts.mjs';
 export { mount } from '../../lib/spatial/parts.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
@@ -58,10 +58,10 @@ export function render({ x, y, points, checkpoints, domain, segments, formulas }
       if (found) found.stations.push(station);
       else entries.push({xy,value:coord(o.x,o.y),stations:[station],key:i});
     }
-    const names=entries.map((e,i)=>({...e,name:String(i+1),cls:'pa-ordinal'}));
+    const names=entries.map(e=>({...e,name:e.stations.length===1?e.stations[0].label:e.value}));
     const labels=placeLabels(w,p.h,names,{obstacles:[...entries.map(e=>boxAt(e.xy)),...trace.flat().map(a=>boxAt(a,3))],limits:[8,32,w-8,p.b-2]});
     const marks=entries.map(({xy,value,stations,key})=>d(point(...xy),key,xy,stations.map(s=>s.label).join(' / '),[['t',stations.map(s=>num(s.t)).join(' / ')],['Position',value],...info(stations.map(s=>s.note).filter(Boolean).join(' · '))])).join('');
-    return {h:p.h,body:p.frame+path+arrows+marks+labels.body+labels.missed.map(e=>badgeText([e.xy[0],e.xy[1]-15],e.name,e.key)).join(''),keys:keyList(entries.map((e,i)=>({key:e.key,badge:i+1,name:e.stations.map(s=>s.label).join(' / ')})))};
+    return {h:p.h,body:p.frame+path+arrows+marks+labels.body,keys:keyList(entries.map(e=>({key:e.key,name:e.stations.map(s=>s.label).join(' / '),value:e.value})))};
   },{title:'Parametric path',before:`<div class="pa-formulas"><span>${mathExpression(programs[0],'x(t)')}</span><span>${mathExpression(programs[1],'y(t)')}</span></div>`});
 }
 

@@ -1,7 +1,7 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { axis, axisName, escape, formatValue, linearScale } from '../../drawing.mjs';
 import { padded, ticks } from '../../lib/space/figure.mjs';
-import { colors, d, info, keyList, partsFigure, partsStyles, point, stroke, text, vector } from '../../lib/spatial/parts.mjs';
+import { colors, d, info, keyList, partsFigure, partsStyles, placeLabels, point, stroke, text, vector } from '../../lib/spatial/parts.mjs';
 export { mount } from '../../lib/spatial/parts.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
@@ -54,14 +54,14 @@ export function render({ axis: scaleAxis, title, points, bands }) {
       }
     }
     body+=`<g transform="translate(${l} ${y})">${axis(v=>x(v)-l,ticks(bounds,w<400?5:8),{length:r-l})}</g>`;
-    const keys=points.map((p,i)=>{
+    const readings=points.map((p,i)=>{
       const key=bands.length*3+i, xy=[x(p.value),y];
       const contains=bands.filter(({lo,hi,left,right})=>(lo===null||p.value>lo||(left&&p.value===lo))&&(hi===null||p.value<hi||(right&&p.value===hi))).map(b=>b.text);
       body+=d(point(...xy,p.value<0?'magenta':'blue'),key,xy,p.label,[[scaleAxis.label,p.value,unit],...info(p.note),...(bands.length?[['Inside',contains.join(', ')||'No shown intervals']]:[])],{hue:p.value<0?'magenta':'blue'});
-      body+=text(xy[0],y-13,String(i+1),'middle',key,'pa-ordinal');
-      return {key,badge:i+1,name:p.label,value:formatValue(p.value,unit)};
+      return {key,xy,name:p.label,value:formatValue(p.value,unit)};
     });
-    return {h:y+33,body,keys:keyList(keys)};
+    const labels=placeLabels(w,y+33,readings,{limits:[3,25,w-3,y-6],maxDistance:48});
+    return {h:y+33,body:body+labels.body,keys:keyList(readings)};
   },{title});
 }
 

@@ -117,13 +117,11 @@ async function frames(kind,level,caption,data,note,transitions = []) {
     keep:{entities:entities.map(e=>e.id),relationships:fields.links ?? []}}),media);
 }
 routes['before-after'] = level => level === levels[0] ? frames('before-after',level,'The Aral Sea recedes',aral,'Drag the divider to compare the same area. The eastern basin changes much more than the northern basin.') :
-  frames('before-after',level,'The summit of Kīlauea before and after collapse',kilauea,'Compare the same summit area; the viewpoint and lighting are not perfectly matched.');
+  frames('before-after',level,'Compare the Aral Sea’s two basins separately',aral,'Use the divider to compare the northern and eastern basins independently. A change in shoreline is not a change in the frame of reference.');
 routes['image-pair'] = level => level === levels[0] ? frames('image-pair',level,'Two ways to look at a leaf',[
   ['leaf-surface','Surface texture','This electron micrograph shows relief on the epidermal surface.'],['leaf-stomata','Stomatal openings','This light micrograph shows flattened surface cells and stomatal openings.'],
 ], 'Compare what these two imaging methods make visible. They show different samples, not the same leaf at different scales.') :
-  frames('image-pair',level,'Two cities recorded from above',[
-    ['historic-map','Paris plan','The historic map records streets and built blocks by drawing them.'],['san-francisco-1906','San Francisco panorama','The photographic panorama captures foreground ruins with the bay in the distance.'],
-  ],'A drawn plan and an aerial photograph select different kinds of detail. The places and dates differ.');
+  frames('image-pair',level,'The summit of Kīlauea before and after collapse',kilauea,'Compare the summit area side by side. The viewpoint and lighting differ, so these photographs are not aligned for a swipe comparison.');
 routes['image-sequence'] = level => level === levels[0] ? frames('image-sequence',level,'From bean to seedling',beans,'Follow the illustrated stages of bean germination. The drawings are not to scale.',['The root extends before the leaves unfold.','Compare the branching root and leaf pair in the final frame.']) :
   frames('image-sequence',level,'A shrinking lake from orbit',aral,'Read the images chronologically. The frames are snapshots, not a continuous record.',['Compare the eastern basin in the next frame.']);
 

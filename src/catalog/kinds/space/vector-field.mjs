@@ -82,7 +82,7 @@ export function render({ grid: { xs, ys, values }, axes, vectors, flow }) {
       if (!g) return text(X,Y+4,'×');
       const [u,t]=g.direction??[0,0],r=g.magnitude/max*maxPx/2||0;
       const shape=!g.magnitude?point(...xy,hue,3.8,true):vector([n(X-u*r),n(Y+t*r)],[n(X+u*r),n(Y-t*r)],hue,'none',5);
-      if(v){ keys.push({key,name:v.label,badge:v.i+1}); badges.push({key,xy,name:String(v.i+1),cls:'pa-ordinal'}); }
+      if(v){ keys.push({key,name:v.label}); badges.push({key,xy,name:v.label}); }
       return d(shape,key,xy,v?.label??`At ${coord(x,y)}`,[[axes[2].label,num(x),axes[2].unit],[axes[3].label,num(y),axes[3].unit],['Components',coord(g.u,g.v),axes[0].unit],['Magnitude',num(g.magnitude),axes[0].unit],...info(v?.note)],{hue,geometry:'stroke'});
     };
     const named=vectors.map((v,i)=>({...v,i,direction:v.magnitude?[v.u/v.magnitude,v.v/v.magnitude]:null}));
@@ -92,12 +92,12 @@ export function render({ grid: { xs, ys, values }, axes, vectors, flow }) {
       if(small&&((xs.length>7&&i%2)||(ys.length>7&&j%2))) return '';
       return draw(x,y,values[j][i],j*xs.length+i);
     })).join('')+named.map((v,i)=>draw(v.x,v.y,v,1000+i,v)).join('');
-    const paths=(small?[]:streams.filter((_,i)=>i%3===0)).map((path,i)=>{
+    const paths=streams.filter((_,i)=>i%3===0).map((path,i)=>{
       const ps=path.map(([x,y])=>p.pos(x,y));
       return d(stroke(ps,'blue','4 6',1.2),2000+i,ps[Math.floor(ps.length*.32)],`Streamline ${i+1}`,[['Direction','Tangent to the vector field']],{geometry:'stroke'});
     }).join('');
     const labels=placeLabels(w,p.h,badges,{obstacles:badges.map(e=>boxAt(e.xy,8)),limits:[5,33,w-5,p.b-4]});
-    const scale=max?`<ul class="pa-key"><li>${lineSample()}<bdi>${escape(formatValue(num(max),axes[0].unit))} at maximum arrow length</bdi></li></ul>`:'';
+    const scale=max?`<ul class="pa-key"><li>${lineSample()}<bdi>Maximum vector magnitude: ${escape(formatValue(num(max),axes[0].unit))}</bdi></li>${streams.length?`<li>${lineSample('blue','4 6')}<bdi>Streamlines</bdi></li>`:''}</ul>`:'';
     return {h:p.h,body:p.frame+paths+arrows+labels.body,top:scale,keys:keyList(keys)};
   },{title:'Direction and magnitude at sampled positions'});
 }

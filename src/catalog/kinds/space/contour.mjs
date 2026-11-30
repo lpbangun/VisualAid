@@ -5,7 +5,7 @@ import { bind } from '../../expr/expression.mjs';
 import { interval } from '../../expr/interval.mjs';
 import { closeTo, domainField, inside, numeric, orderedDomain } from '../../lib/space/data.mjs';
 import { chunks, formula, take } from '../../lib/space/curves.mjs';
-import { chart, d, keyList, mark, ink, num, partsFigure, partsStyles, mid } from '../../lib/spatial/parts.mjs';
+import { chart, d, keyList, mark, ink, num, partsFigure, partsStyles, mid, placeLabels } from '../../lib/spatial/parts.mjs';
 export { mount } from '../../lib/spatial/parts.mjs';
 import { mathExpression } from '../../lib/space/math.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
@@ -58,6 +58,34 @@ export function compile({ datasets, formula: claim, xDomain, yDomain, yAxis, lev
   return { spec: { x, y, z, xDomain, yDomain, lines, title, formula: f.text, holeCount }, alt, diagnostics: [] };
 }
 
+// Dash patterns must continue through marching-square boundaries. A new
+// SVG subpath at every cell restarts the dash and can make the curve solid.
+function joinIsoline(segments) {
+  const key=p=>p.join(' '), adjacency=new Map();
+  for (const [i,pair] of segments.entries()) for (const p of pair) {
+    const k=key(p);
+    if (!adjacency.has(k)) adjacency.set(k,[]);
+    adjacency.get(k).push(i);
+  }
+  const used=new Set(), paths=[];
+  const follow=start=>{
+    let at=start, path=`M${at}`;
+    while (true) {
+      const i=adjacency.get(at).find(i=>!used.has(i));
+      if (i===undefined) break;
+      used.add(i);
+      const [a,b]=segments[i].map(key);
+      at=at===a?b:a;
+      path+=`L${at}`;
+      if (adjacency.get(at).length!==2 || at===start) break;
+    }
+    if (path.includes('L')) paths.push(path);
+  };
+  for (const [at,list] of adjacency) if (list.length!==2) for (const i of list) if (!used.has(i)) follow(at);
+  for (const [i,[start]] of segments.entries()) if (!used.has(i)) follow(key(start));
+  return paths.join('');
+}
+
 export function render({ x, y, z, xDomain, yDomain, title, formula, lines, holeCount }) {
   // A dense display grid removes faceting without replacing the source
   // transects or pretending that the contours are measurements. Retain the
@@ -71,7 +99,7 @@ export function render({ x, y, z, xDomain, yDomain, title, formula, lines, holeC
   const signed=levels.some(level=>level<0)&&levels.some(level=>level>0);
   return partsFigure(w=>{
     const p=chart(w,xDomain,yDomain,{equal:true,grid:false,xTitle:axisName(x),yTitle:axisName(y),h:w<400?302:438});
-    const key=[];
+    const key=[], labels=[];
     const art=lines.map(({level,parts},i)=>{
       const flat=parts.flat();
       const segments=byLevel.get(level)??Array.from({length:flat.length/4},(_,j)=>[flat.slice(j*4,j*4+2),flat.slice(j*4+2,j*4+4)]);
@@ -80,12 +108,16 @@ export function render({ x, y, z, xDomain, yDomain, title, formula, lines, holeC
       const hue=signed&&level<0?'magenta':'blue';
       const magnitude=(signed?Math.abs(level)/Math.max(...levels.map(Math.abs)):i/Math.max(1,levels.length-1));
       const shade=level===0&&signed?'var(--va-ink-2)':magnitude>.60?ink(hue):mark(hue);
-      const width=1.55+1.25*magnitude, dash=level<0&&signed?'5 3':'none';
+      const width=2+0.8*magnitude, dash=level===0&&signed?'none':(signed?magnitude>.6?'9 4':'3 4':['none','8 4','2 5','12 4 2 4'][i%4]);
       const name=formatValue(num(level),z.unit);
       key.push({key:i,name,icon:`<svg aria-hidden="true" width="28" height="12" viewBox="0 0 28 12"><path stroke="${shade}" stroke-width="${width}" stroke-dasharray="${dash}" d="M1 6H27"/></svg>`});
-      return d(`<path class="pa-mark" data-level="${level}" d="${ps.map(([a,b])=>`M${a.join(' ')}L${b.join(' ')}`).join(' ')}" stroke="${shade}" stroke-width="${width}" stroke-dasharray="${dash}" fill="none"/>`,i,mid(...ps[Math.round((.27+.46*(i%2))*(ps.length-1))]),`${z.label} ${name}`,[[z.label,num(level),z.unit]],{hue,geometry:'stroke'});
+      const anchor=Math.round((.27+.46*(i%2))*(ps.length-1)), xy=mid(...ps[anchor]);
+      labels.push({key:i,xy,name,offsets:[[0,5],[16,-8],[-16,-8],[0,25]]});
+      const trace={axes:[[x.label,x.unit],[y.label,y.unit],[z.label,z.unit]], segments:segments.map((pair,j)=>pair.map(([x,y],k)=>[...ps[j][k],x,y,level]))};
+      return d(`<path class="pa-mark" data-level="${level}" d="${joinIsoline(ps)}" stroke="${shade}" stroke-width="${width}" stroke-dasharray="${dash}" fill="none"/>`,i,xy,`${z.label} ${name}`,[[z.label,num(level),z.unit]],{hue,geometry:'stroke',trace});
     }).join('');
-    return {h:p.h,body:p.frame+art,top:keyList(key),keys:holeCount?`<p class="pa-key">${holeCount} undefined samples</p>`:''};
+    const direct=placeLabels(w,p.h,labels,{limits:[p.l+5,p.t+5,p.r-5,p.b-5]});
+    return {h:p.h,body:p.frame+art+direct.body,top:keyList(key),keys:holeCount?`<p class="pa-key">${holeCount} undefined samples</p>`:''};
   },{title,before:program?`<div class="pa-formulas">${mathExpression(program,'z')}</div>`:''});
 }
 

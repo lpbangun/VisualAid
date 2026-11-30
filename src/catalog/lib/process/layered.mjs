@@ -73,7 +73,7 @@ export function rankGraph(nodes, edges, fixedRanks, spine = []) {
 
 // Geometry in a 960-unit viewBox: every endpoint touches a rectangular port;
 // feedback and rank skips travel beyond the node field, not across later nodes.
-export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false) {
+export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {states=false} = {}) {
   const ranked = rankGraph(nodes, edges, fixedRanks, spine);
   const ranks = compact ? ranked.ranks.flatMap(ids => {
     const size = ids.length === 3 ? 3 : 2;
@@ -153,8 +153,38 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false) {
       }
     }
   }
+  // For one state per rank, attach skip/return edges to side ports so
+  // their horizontal legs cannot cross the normal transitions at the centre.
+  const sidePorts = states && ranks.every(rank=>rank.length===1);
+  const lanes = [[],[]];
+  if (sidePorts) {
+    const extent = e => [rankOf.get(e.from),rankOf.get(e.to)].sort((a,b)=>a-b);
+    const sorted = outer.slice().sort((a,b)=>{
+      const [x,y]=extent(a), [u,v]=extent(b); return (y-x)-(v-u);
+    });
+    for (const e of sorted) {
+      const [a,b]=extent(e);
+      const conflicts = lane => lane.reduce((n,other)=>{
+        const [x,y]=extent(other);
+        return n+Number(a<x && x<b && b<y || x<a && a<y && y<b);
+      },0);
+      const side = lanes[1].length===0 || (lanes[0].length>=2 || conflicts(lanes[1])<=conflicts(lanes[0])) ? 1 : 0;
+      lanes[side].push(e);
+    }
+  }
   const approachByRank = new Map(), departureByRank = new Map();
   for (const [i, e] of outer.entries()) {
+    if (sidePorts) {
+      const side = Number(lanes[1].includes(e)), list=lanes[side], j=list.indexOf(e);
+      const at = id => {
+        const b=placed.get(id), peers=list.filter(f=>f.from===id||f.to===id);
+        return [round(b.x+side*b.w),round(b.y+b.h*(peers.indexOf(e)+1)/(peers.length+1))];
+      };
+      const a=at(e.from), b=at(e.to);
+      const rail=side ? right+(compact?10:20)+pitch*j : Math.max(4, Math.min(...ranks.flat().map(id=>placed.get(id).x))-12-pitch*j);
+      connections.push({edge:e,points:[a,[rail,a[1]],[rail,b[1]],b],feedback:feedback.has(e)});
+      continue;
+    }
     const [x, sy] = port(e, 'from', 'bottom'), [u, ty] = port(e, 'to', 'top');
     const sourceRank = rankOf.get(e.from), targetRank = rankOf.get(e.to);
     // Distinct ports prevent a skip and a local transition from sharing a

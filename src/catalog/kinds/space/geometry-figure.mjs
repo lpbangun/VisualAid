@@ -41,7 +41,7 @@ export function compile({ datasets, boundary, constructions = [], lengths = [], 
 
 export function render({ x, points, ends, edges, dimensions, arcs }) {
   return partsFigure(w=>{
-    const small=w<400,h=small?238:342,pad=small?55:94;
+    const small=w<400,h=small?276:370,pad=small?54:88;
     const xs=points.map(o=>o.x),ys=points.map(o=>o.y),mx=Math.min(...xs),my=Math.min(...ys),dx=Math.max(...xs)-mx,dy=Math.max(...ys)-my;
     const s=Math.min((w-pad*2)/dx,(h-90)/dy);
     const ps=points.map(o=>[n(w/2+(o.x-mx-dx/2)*s),n(h/2-(o.y-my-dy/2)*s)]);
@@ -53,10 +53,11 @@ export function render({ x, points, ends, edges, dimensions, arcs }) {
     const sides=uniqueEdges.map(({from,to},i)=>{
       const a=ps[from],b=ps[to],m=mid(a,b),dim=dimensions.find(e=>paired(from,to,e)),edge=edges.find(e=>paired(from,to,e));
       const name=`${points[from].label}–${points[to].label}`,key=100+i,hue=edge?'green':'blue';
-      const [u,v]=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(u,v)||1,off=[-24*v/l,24*u/l];
+      const [u,v]=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(u,v)||1;
+      const reach=19+Math.abs(v/l)*22, off=[-reach*v/l,reach*u/l];
       obstacles.push(...obstaclesOn(a,b));
       if (dim||edge) labels.push({key,xy:m,name:dim?formatValue(num(dim.value),x.unit):edge.note||name,meaning:edge?.note||name,offsets:[[off[0],off[1]+5],[-off[0],-off[1]+5],[0,-14],[0,24]]});
-      return d(stroke([a,b],hue,edge?'9 5':'none'),key,m,edge?.note||name,[['Segment',name],...(dim?[['Length',num(dim.value),x.unit]]:[]),...info(dim?.note)],{hue,geometry:'stroke'});
+      return d(stroke([a,b],hue,edge?'9 5':'none'),key,m,edge?.note||name,[['Segment',name],['Length',num(Math.hypot(points[to].x-points[from].x,points[to].y-points[from].y)),x.unit],...info(dim?.note)],{hue,geometry:'stroke'});
     }).join('');
     const angles=arcs.map(({from,vertex,to,value,right},i)=>{
       const [x,y]=ps[vertex],a=ps[from],b=ps[to];
@@ -69,9 +70,9 @@ export function render({ x, points, ends, edges, dimensions, arcs }) {
       if (!right) labels.push({key,xy:m,name:`${num(value)}°`,meaning:name});
       return d(`<path class="pa-mark" d="M${A.join(' ')}${path}" fill="none" stroke="${mark('violet')}" stroke-width="2"/>`,key,m,name,[['Angle',num(value),'°']],{hue:'violet',geometry:'stroke'});
     }).join('');
-    const placed=placeLabels(w,h,labels,{obstacles});
-    const badges=placeLabels(w,h,placed.missed.map((e,i)=>({...e,name:String(i+1),cls:'pa-ordinal',offsets:undefined})),{obstacles:[...obstacles,...placed.boxes]});
-    return {h,body:shape+sides+angles+points.map((o,i)=>d(point(...ps[i]),i,ps[i],o.label,[['Position',coord(o.x,o.y),x.unit],...info(o.note)])).join('')+placed.body+badges.body+badges.missed.map(e=>text(e.xy[0],e.xy[1]-14,e.name,'middle',e.key,'pa-ordinal')).join(''),keys:keyList(placed.missed.map((e,i)=>({key:e.key,badge:i+1,name:e.meaning||e.name,value:e.meaning?e.name:''})))};
+    const placed=placeLabels(w,h,labels,{obstacles,maxDistance:57});
+    const nearby=placeLabels(w,h,placed.missed.map(e=>({...e,offsets:undefined})),{obstacles:[...obstacles,...placed.boxes],maxDistance:58});
+    return {h,body:shape+sides+angles+points.map((o,i)=>d(point(...ps[i]),i,ps[i],o.label,[['Position',coord(o.x,o.y),x.unit],...info(o.note)])).join('')+placed.body+nearby.body,keys:keyList(nearby.missed.map(e=>({key:e.key,name:e.meaning||e.name,value:e.meaning?e.name:''})))};
   },{title:'Geometric construction'});
 }
 

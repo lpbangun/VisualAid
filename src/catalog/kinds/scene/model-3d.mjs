@@ -47,7 +47,7 @@ export const examples = [
       ['upper','Upper epidermis','Closely packed epidermal cells protect the interior and let light in.',part('leaf-tissue',[0,0,1.64],[4.75,2.56,.28],'teal')],
       ['palisade','Palisade mesophyll','Long, tightly packed cells absorb much of the light reaching the interior.',part('palisade',[0,0,1.15],[4.75,2.54,.67],'green')],
       ['spongy','Spongy mesophyll','Loosely packed cells leave air spaces for gases to move through.',part('leaf-tissue',[0,0,.55],[4.75,2.55,.53],'violet')],
-      ['lower','Lower epidermis','The lower epidermis encloses the underside of the leaf.',part('leaf-tissue',[0,0,.13],[4.77,2.58,.24],'teal')],
+      ['lower','Lower epidermis','The lower epidermis encloses the underside of the leaf.',part('leaf-tissue',[0,0,.13],[4.77,2.58,.24],'magenta')],
     ],
     relations:[['wax-skin','above','cuticle','upper','The cuticle covers the upper epidermis.'],['skin-palisade','above','upper','palisade','The upper epidermis overlies the palisade mesophyll.'],['palisade-air','above','palisade','spongy','The palisade layer is above the spongy cells.'],['air-lower','above','spongy','lower','The spongy layer meets the lower epidermis.']],
   }),

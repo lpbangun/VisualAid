@@ -10,7 +10,7 @@ function credit(media) {
   if (lane === 'generated') return '<p class="im-credit"><strong>Generated illustration</strong> · Not evidence</p>';
   const title = lane === 'sourced' ? 'Found for this passage' : 'Source image';
   const licence = licenceName(c.licence);
-  return `<p class="im-credit"><strong>${title}</strong><span><bdi>${escape(c.creator)}</bdi> · <span class="im-credit-terms">${c.licenceUrl ? `<a href="${escape(c.licenceUrl)}">${escape(licence)}</a>` : escape(licence)} · <a href="${escape(c.source)}">Source</a></span></span></p>`;
+  return `<p class="im-credit"><strong>${title}</strong><span><bdi>${escape(c.creator)}</bdi> <span class="im-credit-terms">(${c.licenceUrl ? `<a href="${escape(c.licenceUrl)}">${escape(licence)}</a>` : escape(licence)}; <a href="${escape(c.source)}">Source</a>)</span></span></p>`;
 }
 const aral = media => media.id === 'aral-2000' && media.credit?.creator.includes('NASA');
 const rasterImage = (m, raster) => `<img src="${escape(raster(m.id))}" width="${m.width}" height="${m.height}" alt="" decoding="async"${aral(m) ? ' class="im-crop-start"' : ''}>`;
@@ -52,14 +52,14 @@ export function renderFrames(spec, { raster }, mode) {
   const compare = mode === 'compare';
   const [first, second] = spec.frames;
   const sameCredit = second && JSON.stringify(first.media.credit) === JSON.stringify(second.media.credit) && first.media.lane === second.media.lane;
-  const cards = spec.frames.map((f,i) => `<li><strong>${sequence?`<span class="im-badge">${i+1}</span> `:''}${escape(f.label)}</strong>${picture(f.media, raster, {...part(`frame-${i}`,sequence ? `Step ${i+1} · ${f.label}` : f.label,f.description),readoutOnly:true})}${credit(f.media)}<p>${escape(f.description)}</p>${sequence && spec.transitions[i] ? `<p class="im-transition" ${inspectPart(part(`transition-${i}`,'Next frame',spec.transitions[i]))}>→ ${escape(spec.transitions[i])}</p>` : ''}</li>`).join('');
+  const cards = spec.frames.map((f,i) => `<li><strong>${sequence?`<span class="im-badge">${i+1}</span> `:''}${escape(f.label)}</strong>${picture(f.media, raster, {...part(`frame-${i}`,sequence ? `Step ${i+1} · ${f.label}` : f.label,f.description),readoutOnly:true})}<p>${escape(f.description)}</p>${credit(f.media)}${sequence && spec.transitions[i] ? `<p class="im-transition" ${inspectPart(part(`transition-${i}`,'Next frame',spec.transitions[i]))}>→ ${escape(spec.transitions[i])}</p>` : ''}</li>`).join('');
   const strip = host(sequence ? 'Inspect image sequence' : 'Inspect image pair', `<ol class="im-strip${sequence ? ' im-sequence' : ''}" data-img-strip>${cards}</ol>${lane}`, 1050);
   if (!compare) return strip + (spec.comparison ? `<p>${escape(spec.comparison)}</p>` : '');
   return `<div data-img-static>${strip}</div><div data-img-compare hidden style="--im-limit:${Math.min(limit(first.media),limit(second.media))}px">
     <div class="im-split-labels"><bdi>${escape(first.label)}</bdi><bdi>${escape(second.label)}</bdi></div>
     <div class="im-picture im-split" data-img-drag dir="ltr">${rasterImage(second.media,raster)}<div class="im-reveal">${rasterImage(first.media,raster)}</div><div class="im-divider" aria-hidden="true"><span>‹ ›</span></div></div>
     <label class="va-slider im-slider"><span>Image divider <output aria-hidden="true">50%</output></span><input type="range" min="0" max="100" value="50" aria-label="Image divider" dir="ltr"></label>
-    ${sameCredit ? credit(first.media) : ''}<div class="im-split-credits">${spec.frames.map(f => `<div><strong>${escape(f.label)}</strong><p>${escape(f.description)}</p>${sameCredit ? '' : credit(f.media)}</div>`).join('')}</div>
+    <div class="im-split-credits">${spec.frames.map(f => `<div><strong>${escape(f.label)}</strong><p>${escape(f.description)}</p>${sameCredit ? '' : credit(f.media)}</div>`).join('')}</div>${sameCredit ? credit(first.media) : ''}
     </div><p>${escape(spec.comparison)}</p>`;
 }
 
@@ -86,7 +86,7 @@ ${s} .im-picture { position:relative; min-width:0; }
 ${s} .im-picture > img, ${s} .im-reveal > img { display:block; width:100%; height:auto; border-radius:8px; }
 ${s} .im-picture::after { content:''; position:absolute; inset:0; border:1px solid var(--va-rule); border-radius:8px; pointer-events:none; }
 ${s} .im-credit { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.5rem; margin:8px 0 0; color:var(--va-ink-3); font:14px/1.45 var(--va-sans); }
-${s} .im-credit-terms { display:inline-block; }
+${s} .im-credit-terms { display:inline-block; white-space:nowrap; }
 ${s} .im-credit strong { color:var(--va-ink); font-weight:650; }
 ${s} .im-credit a { color:var(--va-blue-ink); display:inline-flex; align-items:center; min-height:24px; text-underline-offset:.2em; }
 ${s} .im-annotation-stage { container-type:inline-size; }

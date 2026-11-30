@@ -198,6 +198,10 @@
 .va-inspect-readout { position:relative; padding-block-start:8px; }
 .va-inspect-status { height:18px; overscroll-behavior:contain; scrollbar-width:thin; }
 .va-inspect-stage { position:absolute; inset:8px 0 0; pointer-events:none; }
+.va-inspect-edge { position:fixed; z-index:11; pointer-events:none; box-sizing:border-box; inline-size:max-content;
+  padding:6px 9px; border:1px solid var(--va-rule); border-radius:6px; background:var(--va-paper); color:var(--va-ink);
+  font:14px/18px var(--va-sans); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; max-block-size:68px; overflow:hidden; }
+.va-inspect-edge[hidden] { display:none; }
 .va-frame math :is(mi, mn, mo) { font-family:var(--va-serif); }
 .va-frame math mi { font-style:italic; mathvariant:normal; }
 .va-frame [data-va-inspection] math [data-va-focused] { outline-offset:3px; box-shadow:0 0 0 3px var(--va-paper); border-radius:3px; }

@@ -100,7 +100,10 @@ export function render({formula,labels,grid,axes,levels,low,high,flat},ctx) {
   const stations=a=>[...new Set(Array.from({length:7},(_,i)=>Math.round(i*(a.length-1)/6)))];
   for (const i of stations(grid.xs)) for (const j of stations(grid.ys)) {
     const coords=[grid.xs[i],grid.ys[j],grid.values[j][i]];
-    if (coords[2]!==null) scene.probes.push({p:p(...coords),name:'Surface sample',rows:coords.map((v,k)=>[labels[k],displayNumber(v)])});
+    if (coords[2]!==null) {
+      const readable=coords.map(v=>displayNumber(+v.toPrecision(3)));
+      scene.probes.push({p:p(...coords),name:`Surface at (${readable[0]}, ${readable[1]})`,rows:[[labels[2],readable[2]]]});
+    }
   }
   for (let j=1; j<grid.ys.length; j++) for (let i=1; i<grid.xs.length; i++) {
     const sites = [[i-1,j-1],[i,j-1],[i,j],[i-1,j]];

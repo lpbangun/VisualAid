@@ -23,7 +23,7 @@ export function strips(series, hue, mark, { dots = false } = {}) {
     let y=top;
     const axisY = dots && series.length===1 ? bottom-11 : bottom;
     const axisMarkup = dots ? horizontalAxis(values,left,right,top,axisY,opts).markup : axis.markup;
-    return svg(w,axisY+35,axisName(measure),axisTitle(0,16,measure)+axisMarkup+tracks.map((t,i)=>{
+    return svg(w,axisY+35,axisName(measure),axisTitle(0,16,measure)+axisMarkup+(dots?line(left,axisY,right,axisY,'q-axis','data-va-inspect-obstacle=""'):'')+tracks.map((t,i)=>{
       const h=heights[i], mid=y+h/2;
       const base = dots ? y+h-11 : mid;
       const content=textBox(0,base-23,left-13,36,series[i].title,'end')+

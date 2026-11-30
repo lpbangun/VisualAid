@@ -48,7 +48,7 @@ test('exact tables inspect every cell, with a stable dock and a row cue', {skip:
   } finally { await browser.close(); }
 });
 
-test('heatmap arrows track columns and rows; coincident scatter samples share exact coordinates', {skip:!pw}, async () => {
+test('heatmap arrows track columns and rows; coincident scatter samples stay independently pickable with exact readings', {skip:!pw}, async () => {
   const browser=await pw.chromium.launch();
   try {
     const page=await browser.newPage({viewport:{width:390,height:850},offline:true});
@@ -63,8 +63,14 @@ test('heatmap arrows track columns and rows; coincident scatter samples share ex
     scatter.brief.datasets[1].rows[0].y=scatter.brief.datasets[0].rows[0].y;
     await show(page,'scatter',scatter);
     const shared=page.locator('svg[data-va-plot]:visible [data-va-datum*="2 observations"]');
-    assert.equal(await shared.count(),1);
-    const b=await shared.boundingBox(); await page.mouse.move(b.x+b.width/2,b.y+b.height/2);
-    assert.match(await page.locator('.va-inspect-status').textContent(),/2 observations.*Sand, Loam/s);
+    assert.equal(await shared.count(),2);
+    const records=await shared.evaluateAll(list=>list.map(el=>JSON.parse(el.dataset.vaDatum)));
+    assert.deepEqual(records[0].rows.slice(0,2),records[1].rows.slice(0,2));
+    assert.notDeepEqual(records.map(r=>[r.x,r.y])[0],records.map(r=>[r.x,r.y])[1]);
+    for (let i=0;i<records.length;i++) {
+      const b=await shared.nth(i).boundingBox(); await page.mouse.move(b.x+b.width/2,b.y+b.height/2);
+      assert.equal(await shared.nth(i).getAttribute('data-va-focused'),'');
+      assert.match(await page.locator('.va-inspect-status').textContent(),/2 observations.*Sand, Loam/s);
+    }
   } finally { await browser.close(); }
 });

@@ -46,7 +46,7 @@ export function render({ name, measurement, buckets }) {
     const marks=buckets.map((b,i)=>{
       const l=x.scale(b.from),r=x.scale(b.to),cy=y.scale(b.count),cx=(l+r)/2;
       const shape=b.count ? rect(l+.3,cy,r-l-.6,bottom-cy,'q-bar') : line(l+.3,bottom,r-.3,bottom,'q-base');
-      return record(shape,cx,cy,0,name,hue,[['From',b.from,measurement.unit],[i===buckets.length-1?'Through':'Up to, not including',formatValue(b.to),measurement.unit],['Count',b.count]],{hit:[l,top-10,r,bottom+1]})+
+      return record(shape,cx,cy,0,name,hue,[['From',b.from,measurement.unit],[i===buckets.length-1?'Through':'Up to, not including',formatValue(b.to),measurement.unit],['Count',b.count]],{hit:[l,top-10,r,bottom+1],...(!b.count&&{spotlight:true})})+
         text(cx,cy-8,b.count,'middle','q-value');
     }).join('');
     return svg(w,bottom+54,`${name} · Count by ${axisName(measurement)}`,axisTitle(left,16,count)+y.markup+x.markup+marks+

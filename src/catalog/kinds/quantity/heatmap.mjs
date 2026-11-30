@@ -4,7 +4,7 @@ import { hueById } from '../../tokens.mjs';
 import { axisName, formatValue } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { align, bindSeries, result, seriesIds } from '../../lib/quantity/data.mjs';
-import { axisTitle, chartStyles, e, fits, key, note, rect, record, responsive, size, svg, text, widthOf } from '../../lib/quantity/chart.mjs';
+import { axisTitle, chartStyles, e, fits, key, note, reading, rect, record, responsive, size, svg, text, widthOf } from '../../lib/quantity/chart.mjs';
 import { matrixAlt, measurementTable } from './value-table.mjs';
 import { exactSource, matrixAltBlocks } from '../../lib/table-evidence.mjs';
 
@@ -82,7 +82,7 @@ export function render(spec) {
       const gap = compact ? 1 : 0;
       const cx=px+cellW/2, cy=py+cellH/2;
       return cell(px+gap,py+gap,cellW-gap*2,cellH-gap*2,value,bins,compact && texture==='auto'?'q-dot-dense':textureClass,mark=>
-        record(mark,cx,cy,i,`${vertical[i]} × ${horizontal[j]}`,hueById.blue,[[xLabel,horizontal[j]],[yLabel,vertical[i]],[y.label,value,y.unit]],{hit:[px,py,px+cellW,py+cellH],cell:[j,i],order:i*horizontal.length+j})) +
+        record(mark,cx,cy,i,' ',hueById.blue,[reading(transpose?{label:seriesAxis}:x,horizontal[j]),reading(transpose?x:{label:seriesAxis},vertical[i]),[y.label,value,y.unit]],{hit:[px,py,px+cellW,py+cellH],cell:[j,i],order:i*horizontal.length+j})) +
         (compact && texture!=='dots' && fits(formatValue(value),cellW-6) ? text(cx,cy+5,formatValue(value),'middle',`q-heat-number${bins(value)>=3?' q-heat-reverse':''}`) : '');
     }).join('')).join('');
     const labels = vertical.map((label, i) => yTicks.has(i) ? text(left - 6, top + (i + .5) * cellH + 4, yNumbered ? i + 1 : label, 'end', '', 'data-va-axis-label=""') : '').join('') +

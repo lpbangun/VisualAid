@@ -50,6 +50,7 @@ export function measurementTable({headers,rows}, meta, inspection = false, showU
     const value = unit && s.endsWith(unit) ? s.slice(0,-unit.length) : s;
     return /^(-?\d+)(\.\d+)?$/.test(value) && (i>0 && column(i) !== undefined || i===0 && meta.x !== undefined) ? value : null;
   };
+  const decimals = headers.map((_,i)=>Math.max(0,...rows.map(r=>(numeric(r[i],i)?.split('.')[1] ?? '').length)));
   const shared = showUnits && !meta.last && headers.length > 2 && suffix(meta.value);
   const header = headers.map((label,i)=>{
     const unit=column(i);
@@ -57,8 +58,10 @@ export function measurementTable({headers,rows}, meta, inspection = false, showU
   });
   return `<table class="va-table"><thead>${shared ? `<tr><td></td><th class="q-shared-unit" scope="colgroup" colspan="${headers.length-1}">${escape(meta.value)}</th></tr>` : ''}<tr>${header.map((s,i)=>`<th scope="col"${rows.some(r=>numeric(r[i],i)!==null) ? ' class="q-col-number"' : ''}><bdi>${escape(s)}</bdi></th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((s,i)=>{
     const tag=i?'td':'th', n=numeric(s,i);
-    const part = inspection ? ` ${inspectPart({name:row[0],hue:'blue',rows:i ? [[headers[i],s]] : row.slice(1).map((v,j)=>[headers[j+1],v])})}` : '';
-    return `<${tag}${i?'':' scope="row"'}${n===null?'':' class="q-decimal"'}${part}><bdi>${escape(n ?? s)}</bdi></${tag}>`;
+    const part = inspection ? ` ${inspectPart({name:row[0],hue:'blue',cell:[i,rows.indexOf(row)],rows:i ? [[headers[i],n??s,n===null?undefined:column(i)]] : row.slice(1).map((v,j)=>[headers[j+1],v]),readoutOnly:true})}` : '';
+    const [whole,fraction] = n===null ? [] : n.replace(/^-/u,'−').split('.');
+    const printed = n===null ? escape(s) : escape(whole)+(decimals[i] ? `<span class="q-fraction" style="--q-decimals:${decimals[i]}">${fraction===undefined?'':`.${fraction}`}</span>` : '');
+    return `<${tag}${i?'':' scope="row"'}${n===null?'':' class="q-decimal"'}${part}><bdi>${printed}</bdi></${tag}>`;
   }).join('')}</tr>`).join('')}</tbody></table>`;
 }
 export function render({ blocks, text, units = [] }) {
@@ -73,7 +76,7 @@ export function render({ blocks, text, units = [] }) {
   }).join('');
 }
 export const styles = chartStyles(id, `
-& .q-table-inspection { max-inline-size: 620px; margin-inline: auto; --va-tip-space: 100px; }
+& .q-table-inspection { margin-inline: 0; }
 & .q-sheet { overflow-x: auto; }
 & .q-sheet .va-table { table-layout: fixed; }
 & .q-sheet[tabindex] .va-table { table-layout: auto; }
@@ -82,10 +85,11 @@ export const styles = chartStyles(id, `
 & .q-sheet .va-table thead { background: var(--va-hue-tint); }
 & .q-sheet .va-table tbody tr:nth-child(even) { background: var(--va-paper-3); }
 & .q-sheet .va-table tbody th { font-weight: 600; }
-& .q-sheet:not(.q-sheet-text) .va-table :is(th, td):not(:first-child) { text-align: center; }
+& .q-sheet:not(.q-sheet-text) .va-table :is(.q-decimal,.q-col-number) { text-align:end; }
+& .q-fraction { display:inline-block; text-align:start; inline-size:calc(var(--q-decimals)*1ch + .35em); }
 & .q-sheet .va-table :is(th, td) { padding: .5rem .55rem; }
 & .q-decimal bdi { white-space:nowrap; font-variant-numeric:tabular-nums; }
-& .q-sheet .va-table :is(.q-decimal:first-child,.q-col-number:first-child) { text-align:start; }
+& .q-sheet .va-table :is(.q-decimal,.q-col-number):first-child { text-align:end; }
 & .q-sheet .va-table th.q-shared-unit { text-align:center; border-block-end-color:var(--va-rule); }
 & .q-sheet .va-table tr:has([data-va-focused]) { background:var(--va-blue-tint); }
 & .q-sheet .va-table [data-va-focused] { outline-offset:-2px; border-radius:0; box-shadow:none; }

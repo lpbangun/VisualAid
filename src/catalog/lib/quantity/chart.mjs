@@ -34,7 +34,10 @@ export function axisTitle(x, y, measure, anchor = 'start', max) {
   return `<text x="${size(x)}" y="${size(y)}" text-anchor="${anchor}" class="q-axis-title">${titleLines(measure, max).map((s,i)=>`<tspan x="${size(x)}" dy="${i ? 18 : 0}">${e(s)}</tspan>`).join('')}</text>`;
 }
 export const record = (mark, x, y, series, name, hue, rows, opts = {}) => datum(mark, { x, y, series, name, hue: hue.id, rows, ...opts });
-export const reading = (axis, v) => [axis.label, v, axis.unit];
+export const reading = ({label,unit}, v) => {
+  const annotated = !unit || unit==='1' ? /^(.+?) \(([^()]+)\)$/u.exec(label) : null;
+  return annotated && /^[-−+]?\d+(?:\.\d+)?$/u.test(String(v)) ? [annotated[1],v,annotated[2]] : [label,v,unit];
+};
 
 export const dotGlyph = index => ['circle','square','diamond','triangle'][index % 4];
 export function dot(x, y, index = 0, scale = 1) {

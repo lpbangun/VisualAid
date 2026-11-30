@@ -71,3 +71,64 @@ Per-finding disposition (one-based JSON record numbers, ranges inclusive). **Not
 No `scene/findings.json` or `space/findings.json` was present at the final directory check. General placement and ring changes affect those families too, but the captures are not exhaustive verification of projected shapes or control states.
 
 The base suite and catalog palette check passed. A full Playwright-enabled run was performed and was not green (340 passed, 7 failed, 3 cancelled); it found stale test selectors, a coincident box-body/median test point, diagram label collisions, and browser load failures and timeouts. Selector, hit-priority and several collision fixes were made after that run. The revised checks cover dock size, inset, overlap, local distance and SVG ring style; they do not yet exhaustively test viewport placement or the height of every control state.
+
+## Fix pass 3
+
+The shared inspector gives strokes priority over enclosing areas, uses a 40 CSS px proximity limit for ordinary spatial points, and exposes an offscreen docked reading in a compact viewport-edge chip when it can clear the selected mark. At 390 × 844 the new touch test deliberately positions the advanced meter pin above the bottom of the viewport with the dock entirely below it. It verifies that tapping selects the pin, that the chip and dock contain the same text, and that the chip is fully visible and does not intersect the selected pin. The dock stays in place. The same scenario is in `screenshots/fix-pass-3/image-hotspot-photo-390-edge-chip.png`.
+
+The furnace routes now use side ports for skips and returns instead of crossing the central transitions. The new geometric test checks crossings at both layout widths. Paths retain their source paint and arrows when inspected; some dense labels still use numbers linked to a key. The sequence strip fits on one row at 390, and the mobile live-input editor reserves enough space to keep its selected output and inspection text separate. The inset assertion now measures from the nested Probe canvas when there is one; the tolerance is unchanged. Scene inspection outlines the visible projected part instead of boxing its neighbours. Resetting and changing WebGL view remain keyboard-accessible. The spatial test adds checks for projected outlines, opening the parts picker without a frame shift, and the surface card height on WebGL context loss. It does not assert the height of every possible control state.
+
+Rebuilt the atlas, A2UI and all three explainers offline. Captured and opened 1200 and 390 CSS px DPR 2 sheets for Process, Image, Scene and Space from `screenshots/fix-pass-3/`; I also opened the phone chip, furnace, contour and leaf model separately. The atlas now demonstrates the aligned Aral Sea images in the swipe comparator; the unmatched Kīlauea photographs appear side by side instead. This removes the misleading swipe, not a pixel re-registration of Kīlauea. Credits now use `Source image` plus creator and parenthesized licence/source links, with before/after notes before the shared credit. Not all caption/credit alignments were independently rechecked.
+
+### Space audit disposition
+
+One-based references into `space/findings.json`. A record with multiple complaints remains open unless all were independently checked. Visual fixes made across shared renderers are not evidence that every original target is now correct.
+
+| Records | Disposition |
+|---|---|
+| 1–6 | Partial. Compact readout and inline level labels; legend and rendered isolines share widths, dash patterns and paint. Traces add coordinates. The plot still does not fill the desktop card; the tracer can overlap an inline label, visible on the phone contour capture. |
+| 7–11 | Partial. Removed ordinal fallback from point labels. Not all cage/point labels, grid lines, proportions or the cage ring were independently reviewed. |
+| 12–13, 15–16 | Partial. Point labels use names or the keyed name list. Legend ambiguity, label clearance and desktop domain usage remain. |
+| 14 | Both introductory arrows are pickable inside their hulls: their painted midpoints select the exact arrow in Chromium at both widths. The old numbered label is gone; other hull highlight positions were not independently audited. |
+| 17–24 | Partial. Math keys use an outline rather than underlining, spatial traces use compact numbers and the dock replaces distant or overlapping tips. The additional intercept and precise direct-label/reading treatment remain open. |
+| 25–26 | Fixed. The introductory triangle visibly has 3 cm, 4 cm and 5 cm labels at both widths. |
+| 27–30 | Partial. Computed lengths are provided for unnamed sides; the reviewed triangle's B–C reads `Length: 5 cm`. Advanced brace and angle clearance and all side readings not individually verified. |
+| 31–35 | Partial. Inline names replace ordinal fallback and stroked intervals retain paint; unit/colour semantics, arrow size, and exact picks for all intervals still need review. |
+| 36–40 | Partial. Compact formatting removes floating-point noise and names replace ordinal fallbacks. Exact π-fraction formatting, direction arrowheads and all trace placements not closed. |
+| 41–47 | Open. Projected marks no longer print ordinal labels as tick-like numbers, and use the same compact dock, but depth cues, series shapes, axes, camera collisions, mobile hover and unit wording need their own checks. |
+| 48–52 | Partial. WebGL loss preserves the surface frame height and presents a static fallback. Fallback ticks, triangulation, live facet artifacts, focus geometry and scale layout are not closed. |
+| 53–54 | Partial. The surface reading now names the sample by its coordinates and shows three significant digits; the captured reading clears the formula and scale. The exact audited hover positions were not all replayed. |
+| 55 | Fixed. The two reviewed captures show 4 m, 3 m and 5 m, with names either directly printed or in the matching line key. |
+| 56–57 | Partial. Vector identity is preserved and readings are compact; the exact advanced chart use of canvas and each hover have not been closed. |
+| 58–64 | Partial. Removed misleading ordinal labels, changed reading precision, and retained streamlines on phones. Sample-by-sample highlighting, streamline key and label clearance still need review. |
+| 65–66 | Partial. The shared ordinary point cutoff is 40 CSS px; the audited Noon and hub positions were not individually replayed with a ruler. |
+
+### Scene audit disposition
+
+| Records | Disposition |
+|---|---|
+| 1–2, 6 | The tall lane is gone. The reviewed cross-section specimen at both widths has a compact dock. |
+| 3–5, 7–8 | Partial. The layer key and proportional drawing remain; direct layer names, every leader clearance, cross-section ring contrast and focus inset are not closed. |
+| 9–18 | Partial. The pane uses the compact dock, visible-part outline, normal-font percent output and an overlay picker. Assembled model centring, hidden labels, zoom crop, assembly spacing, swatches and all exploded hover/picker states not independently verified. |
+| 19–22 | Partial. Projected outlines replace the shaft box. Static and orbited shaft label placement still need review. |
+| 23–24 | Fixed in the reviewed leaf model: ring follows the palisade layer, the reading is below the model, and the two epidermis layers use distinct paint and legend glyphs. Removed the unexplained pale cells. |
+| 25–26 | Partial. The islands of pale tissue are gone; exact isolation and the phone callout leaders were not closed. The phone capture still has tight right-side callouts. |
+| 27–32 | Open. Shared local placement/dock and paint preservation apply; the circuit leader geometry and exact wire readouts and keyboard states still need individual checks. |
+| 33–39 | Open. Shared placement and stroke paint changes apply, but the scale, map colours, stroke proportions, and leaders/keys remain unverified. |
+| 40–41 | Partial. Compact readout and line paint preservation; flow origin/leader geometry and flow names still open. |
+| 42 | Fixed at the audited midpoint. A real mouse hover on the shaft midpoint of each of the three light rays selects that specific ray, not the enclosing tube, at 1200 and 390. The captures show ray 2. |
+| 43–45 | Partial. The reviewed ray state clears the drawing, but guide-scope and tube hovers, the leader attachment points and missing ray key are not closed. |
+| 46–49 | Partial. No tall idle lane; simplified motion hint and projected part silhouette. System label placement and short conduit picking remain open. |
+| 50–54 | Partial. Live/inactive badges reserve the same width, and projected rings follow the part. The full set of system states, frame heights, callouts and inactive conduit contrast have not been independently verified. |
+
+### Carry-overs from Fix pass 2
+
+| Records | Disposition |
+|---|---|
+| Process 60–61 | The furnace route crossings are fixed and covered by a geometry test; label density and arrow legibility are only partially addressed. |
+| Process 58, 62–64 | Partial. Return routes are attached to side ports; paint preservation, the compact dock and edge chip improve inspection. Full label text, exact Ramping and Soaking states and every control height remain open. |
+| Image 1 | Fixed and reproduced by a real 390 × 844 touch with the dock below the viewport. |
+| Image 10 | Removed the unregistered pictures from the swipe comparator; they are still available side by side. |
+| Image 19–20, 25–26, 30, 34 | Partial. Credit order and author/licence/source grouping are standardized in the changed cases; exact caption alignment, choice of note affordance, equal picture heights and focus treatment are not all closed. |
+
+Earlier audit dispositions otherwise stand. No assertion was removed. In particular, the consistency suite still checks at both widths, but a pass is not proof of every interaction in these tables.

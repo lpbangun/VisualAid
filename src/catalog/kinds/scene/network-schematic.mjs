@@ -65,10 +65,10 @@ export function render({ parts, segments, routes, crossing, notes }) {
   const positions=[...parts.flatMap(p=>[p.at,p.keyAt]),...segments.flatMap(s=>[s.a,s.b])];
   const xs=positions.map(p=>p.x),ys=positions.map(p=>p.y), left=Math.floor(Math.min(...xs))*STEP,top=Math.floor(Math.min(...ys))*STEP;
   const W=Math.ceil(Math.max(...xs))*STEP-left+PAD*2,H=Math.ceil(Math.max(...ys))*STEP-top+PAD*2;
-  return plate(W,H,'Circuit and terminal connections',({w,h,xy,group})=>{
+  return plate(W,H,'Circuit and terminal connections',({w,h,xy,group,scale})=>{
     const project=p=>xy(pos(p).map((v,i)=>v-[left,top][i]));
     const obstacles=segments.flatMap(s=>obstaclesOn(project(s.a),project(s.b),5));
-    const entries=parts.map((p,i)=>({key:i,xy:project(p.at),name:p.label,at:project(p.keyAt),value:p.state==='open'?'Open':p.state?'Closed':''}));
+    const entries=parts.map((p,i)=>({key:i,xy:project(p.at),name:p.label,at:project(p.keyAt),bounds:[12*scale,12*scale],value:p.state==='open'?'Open':p.state?'Closed':''}));
     obstacles.push(...entries.map(e=>boxAt(e.xy,12)));
     const wires=routes.map((r,i)=>{
       const ss=segments.filter(s=>s.i===i);

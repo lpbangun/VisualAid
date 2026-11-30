@@ -91,7 +91,7 @@ export function mount(root, spec, runtime) {
       float z = dist - dot(p, eye);
       gl_Position = vec4(dot(p,right)*scale.x,dot(p,up)*scale.y,
         z*(far+near)/(far-near) - 2.0*far*near/(far-near),z);
-      gl_PointSize = pointSize;
+      gl_PointSize = pointSize * clamp(1.0+(dist-z)/dist, .80, 1.15);
       light = max(0.0, dot(normal,vec3(-0.42,-0.56,0.71)));
       height = level;
     }`;
@@ -109,14 +109,15 @@ export function mount(root, spec, runtime) {
           || (glyph == 1 && a.x < 0.88 && a.y < 0.34)
           || (glyph == 2 && a.y < 0.75 && a.x + 0.58*a.y < 0.875)
           || (glyph == 3 && p.x < 0.875-1.72*a.y && p.x > -0.25-0.43*a.y)
-          || (glyph == 4 && length(p) < 0.73);
+          || (glyph == 4 && length(p) < 0.73)
+          || (glyph == 5 && length(vec2(max(0.0,a.x-.25),a.y)) < .53);
         if (!keep) discard;
       }
       float t = mode == 1 ? 0.03 + 0.22*(1.0-light) + accent : 0.0;
       vec3 paint = base;
       if (mode == 2) {
         paint = mix(tint,base,min(1.0,.42+height*1.18));
-        t = min(1.0,.12*(1.0-light) + max(0.0,2.0*height-1.0)*.80);
+        t = min(1.0,.05*(1.0-light) + max(0.0,2.0*height-1.0)*.74);
       }
       gl_FragColor = vec4(mix(paint,ink,t),1.0);
     }`;
@@ -150,7 +151,7 @@ export function mount(root, spec, runtime) {
   } catch { stop(); return () => {}; }
 
   const attr = ['pos','normal','level'].map(name => gl.getAttribLocation(program,name));
-  const glyphs = ['square','bar','hexagon','chevron','circle'];
+  const glyphs = ['square','bar','hexagon','chevron','circle','capsule'];
   const vb = data.labels.map(label => {
     const el = doc.createElement('span');
     el.className = `sp-overlay sp-${label.kind}-label`;
@@ -256,6 +257,7 @@ export function mount(root, spec, runtime) {
       const [x,y] = point, tw = Math.max(16,text.length*8.5), th = 21;
       const slots = kind === 'key' || kind === 'point' ? [[10,-th-6],[-tw-10,-th-6],[10,8],[-tw-10,8],[-tw/2,-th-11],[11,-th/2],[-tw-11,-th/2],[-tw/2,11]] :
         [[-tw/2,2],[5,-th/2],[-tw-5,-th/2],[-tw/2,-th-3]];
+      if (kind === 'axis' || kind === 'tick') slots.push([8,4],[-tw-8,4],[11,-th-7],[-tw-11,-th-7]);
       if (kind === 'point') slots.push([14,-th-10],[-tw-14,-th-10],[20,8],[-tw-20,8],[18,-th/2],[-tw-18,-th/2],[-tw/2,22],[-tw/2,-th-21]);
       const slot = slots.map(([dx,dy]) => [x+dx,y+dy]).find(([a,b]) => a >= 0 && a+tw <= w && b >= 0 && b+th <= h &&
         !used.some(([px,py,pw,ph]) => a < px+pw+3 && a+tw+3 > px && b < py+ph+3 && b+th+3 > py));

@@ -13,7 +13,6 @@ export const spatialStyles = id => `
 [data-va-kind="${id}"] .sp-stage {
   position: relative; inline-size: 100%; aspect-ratio: 7 / 5;
   isolation: isolate; border-radius: .45rem; background: var(--va-paper-2);
-  border: 1px solid var(--va-grid);
 }
 [data-va-kind="${id}"] :is(.sp-static, .sp-canvas, .sp-labels, .sp-inspection) {
   display: block; inline-size: 100%; block-size: 100%; position: absolute; inset: 0; border-radius: inherit;
@@ -29,6 +28,7 @@ export const spatialStyles = id => `
   position: absolute; font-size: 14px; line-height: 20px; min-inline-size: 1rem;
   text-align: center; white-space: nowrap; color: var(--va-ink); background: var(--va-paper-2);
 }
+[data-va-kind="${id}"] .sp-index li { padding-inline:4px; }
 [data-va-kind="${id}"] .sp-overlay-leader {
   position: absolute; border-block-start: 1px solid var(--va-ink-3); transform-origin: left top;
 }

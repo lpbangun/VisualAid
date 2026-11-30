@@ -48,7 +48,7 @@ export function compile({ datasets, operations = [] }, ctx) {
 export function render({ vectors, axes, unit }) {
   const dashes=['none','9 5','2 6','12 4 2 4','5 3','14 6','1 5','8 3 2 3 2 3'];
   return partsFigure(w=>{
-    const p=chart(w,padded(vectors.flatMap(v=>[v.x,v.tipX]),.32),padded(vectors.flatMap(v=>[v.y,v.tipY]),.25),{equal:true,xTitle:axisName(axes[0]),yTitle:axisName(axes[1]),grid:false});
+    const p=chart(w,padded(vectors.flatMap(v=>[v.x,v.tipX]),.21),padded(vectors.flatMap(v=>[v.y,v.tipY]),.20),{equal:true,h:w<400?330:530,xTitle:axisName(axes[0]),yTitle:axisName(axes[1]),grid:false});
     const entries=vectors.map((v,i)=>{
       const a=p.pos(v.x,v.y),end=p.pos(v.tipX,v.tipY),distance=Math.hypot(end[0]-a[0],end[1]-a[1]);
       const same=vectors.slice(0,i).some(o=>o.tipX===v.tipX&&o.tipY===v.tipY);
@@ -62,8 +62,7 @@ export function render({ vectors, axes, unit }) {
     const obstacles=entries.flatMap(e=>obstaclesOn(e.a,e.b,5));
     const limits=[5,31,w-5,p.b-5];
     const labels=placeLabels(w,p.h,entries,{obstacles,limits,maxDistance:62});
-    const shorter=placeLabels(w,p.h,labels.missed.map(e=>({...e,name:e.value,offsets:undefined})),{obstacles:[...obstacles,...labels.boxes],limits,maxDistance:66});
-    return {h:p.h,body:p.frame+entries.map(e=>e.datum).join('')+labels.body+shorter.body, keys:keyList(labels.missed.map(e=>({key:e.key,name:e.name,icon:lineSample(e.hue,e.dash)})))};
+    return {h:p.h,body:p.frame+entries.map(e=>e.datum).join('')+labels.body, keys:keyList(labels.missed.map(e=>({key:e.key,name:e.name,icon:lineSample(e.hue,e.dash)})))};
   },{title:'Vector displacements'});
 }
 

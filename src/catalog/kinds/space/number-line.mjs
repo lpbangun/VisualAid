@@ -1,7 +1,7 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { axis, axisName, escape, formatValue, linearScale } from '../../drawing.mjs';
 import { padded, ticks } from '../../lib/space/figure.mjs';
-import { colors, d, info, keyList, partsFigure, partsStyles, placeLabels, point, stroke, text, vector } from '../../lib/spatial/parts.mjs';
+import { colors, d, info, keyList, num, partsFigure, partsStyles, placeLabels, point, stroke, text, vector } from '../../lib/spatial/parts.mjs';
 export { mount } from '../../lib/spatial/parts.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
@@ -11,14 +11,15 @@ export const fallback = ({ dataset }) => ({ datasets: [dataset] });
 export const styles = partsStyles(id);
 
 function intervalFrom(text, at) {
-  const match = /^([[(])\s*(-∞|-?\d+(?:\.\d+)?)\s*,\s*(∞|-?\d+(?:\.\d+)?)\s*([\])])$/u.exec(text.replaceAll('−', '-'));
+  const match = /^(?:(.{1,48}):\s+)?([[(])\s*(-∞|-?\d+(?:\.\d+)?)\s*,\s*(∞|-?\d+(?:\.\d+)?)\s*([\])])$/u.exec(text.replaceAll('−', '-'));
   const repair = 'Select a checked claim in interval notation, e.g. [-2, 3) or (0, ∞).';
   requireAt(match, at, 'Expected one interval in the checked claim.', { repair });
-  const lo = match[2] === '-∞' ? null : Number(match[2]), hi = match[3] === '∞' ? null : Number(match[3]);
-  const left = match[1] === '[', right = match[4] === ']';
+  const [,name,open,start,end,close]=match;
+  const lo = start === '-∞' ? null : Number(start), hi = end === '∞' ? null : Number(end);
+  const left = open === '[', right = close === ']';
   requireAt((lo !== null ? Math.abs(lo) <= 1e6 : !left) && (hi !== null ? Math.abs(hi) <= 1e6 : !right) &&
     (lo === null || hi === null || hi > lo), at, 'Intervals need increasing, bounded finite endpoints or open infinities.', { repair });
-  return { text, lo, hi, left, right };
+  return { text: `${open}${start.replace('-', '−')}, ${end.replace('-', '−')}${close}`, ...(name && {name}), lo, hi, left, right };
 }
 
 export function compile({ dataset, intervals = [] }, ctx) {
@@ -30,7 +31,7 @@ export function compile({ dataset, intervals = [] }, ctx) {
   });
   const points = d.rows.map(({ y, object }) => ({ value: y, label: object.label, note: object.description }));
   const alt = [paragraph(d.title), table([d.x.label, axisName(d.y), 'Description'], points.map(p => [p.label, formatValue(p.value, d.y.unit), p.note]))];
-  if (bands.length) alt.push(table(['Interval', 'Left endpoint', 'Right endpoint'], bands.map(({ text, lo, hi, left, right }) => [text,
+  if (bands.length) alt.push(table(['Interval', 'Left endpoint', 'Right endpoint'], bands.map(({ text, name, lo, hi, left, right }) => [name ? `${name}: ${text}` : text,
     lo === null ? 'Unbounded below' : `${formatValue(lo, d.y.unit)} · ${left ? 'included' : 'excluded'}`,
     hi === null ? 'Unbounded above' : `${formatValue(hi, d.y.unit)} · ${right ? 'included' : 'excluded'}`,
   ])));
@@ -46,22 +47,24 @@ export function render({ axis: scaleAxis, title, points, bands }) {
     for (const [i,b] of bands.entries()) {
       const yy=58+i*42, a=b.lo===null?l:x(b.lo), z=b.hi===null?r:x(b.hi), mx=(a+z)/2;
       const hue=colors[i], dash=['none','9 5','2 6','12 4 2 4','5 3'][i], k=i*3;
-      body+=d(stroke([[a,yy],[z,yy]],hue,dash,4),k,[mx,yy],b.text,[['Interval',b.text,unit]],{hue,geometry:'stroke',series:i});
-      body+=text(mx,yy-11,b.text,'middle',k,'pa-label');
+      const label=b.name ? `${b.name} · ${b.text}` : b.text;
+      const words=b.lo===null && b.hi!==null && !b.right ? `Below ${formatValue(num(b.hi),unit)}` : b.text;
+      body+=d(stroke([[a,yy],[z,yy]],hue,dash,4),k,[mx,yy],b.name??b.text,[['Interval',words]],{hue,geometry:'stroke',series:i});
+      body+=text(Math.max(76,Math.min(w-76,mx)),yy-11,label,'middle',k,'pa-label');
       for (const [j,at,value,closed,dir] of [[1,a,b.lo,b.left,1],[2,z,b.hi,b.right,-1]]) {
         const name=j===1?'Left endpoint':'Right endpoint';
         body+=d(value===null?vector([at+13*dir,yy],[at,yy],hue):point(at,yy,hue,4.5,!closed),k+j,[at,yy],`${b.text} · ${name.toLowerCase()}`,[['Value',value??(dir===1?'−∞':'∞'),value===null?undefined:unit],['Boundary',closed?'Included':'Excluded']],{hue,series:i});
       }
     }
-    body+=`<g transform="translate(${l} ${y})">${axis(v=>x(v)-l,ticks(bounds,w<400?5:8),{length:r-l})}</g>`;
+    body+=`<g transform="translate(${l} ${y})">${axis(v=>x(v)-l,ticks(bounds,w<400?5:8),{length:r-l,format:num})}</g>`;
     const readings=points.map((p,i)=>{
       const key=bands.length*3+i, xy=[x(p.value),y];
-      const contains=bands.filter(({lo,hi,left,right})=>(lo===null||p.value>lo||(left&&p.value===lo))&&(hi===null||p.value<hi||(right&&p.value===hi))).map(b=>b.text);
-      body+=d(point(...xy,p.value<0?'magenta':'blue'),key,xy,p.label,[[scaleAxis.label,p.value,unit],...info(p.note),...(bands.length?[['Inside',contains.join(', ')||'No shown intervals']]:[])],{hue:p.value<0?'magenta':'blue'});
+      const contains=bands.filter(({lo,hi,left,right})=>(lo===null||p.value>lo||(left&&p.value===lo))&&(hi===null||p.value<hi||(right&&p.value===hi))).map(b=>b.name??b.text);
+      body+=d(point(...xy,'blue',5,Boolean(bands.length&&!contains.length)),key,xy,p.label,[[scaleAxis.label,p.value,unit],...info(p.note),...(bands.length?[['Inside',contains.join(', ')||'None']]:[])],{hue:'blue'});
       return {key,xy,name:p.label,value:formatValue(p.value,unit)};
     });
     const labels=placeLabels(w,y+33,readings,{limits:[3,25,w-3,y-6],maxDistance:48});
-    return {h:y+33,body:body+labels.body,keys:keyList(readings)};
+    return {h:y+33,body:body+labels.body,keys:keyList(readings)+(bands.length?'<p class="pa-key">● Inside at least one shown interval · ○ Outside every shown interval</p>':'')};
   },{title});
 }
 
@@ -71,8 +74,8 @@ export const examples = [
     names: [['Dawn', 'An early reading'], ['Freezing', 'The threshold reading'], ['Noon', 'The later reading']], claims: { alert: '(-∞, 0)' },
     components: [['readings', 'Weather readings', [-6, 0, 4]]], unit: '°C', measure: 'Temperature', fields: { dataset: 'readings', intervals: ['alert'] } }),
   spaceExample(id, 'advanced', { caption: 'Pitches accepted by three section tests', prompt: 'For students in a university music acoustics lab, compare the boundary conventions before classifying the recorded tunings.',
-    passage: 'Signed offsets in cents: Alto −12, Tenor −5, Reference 0, Bass 5 and Soprano 13. Test intervals are [-12, -3), [-5, 5], and (3, 15].',
+    passage: 'Signed offsets in cents: Alto −12, Tenor −5, Reference 0, Bass 5 and Soprano 13. The low, middle and high section tests use [-12, -3), [-5, 5], and (3, 15], respectively.',
     names: [['Alto', 'Measured alto offset'], ['Tenor', 'Measured tenor offset'], ['Reference', 'Unshifted pitch'], ['Bass', 'Measured bass offset'], ['Soprano', 'Measured soprano offset']],
-    claims: { a: '[-12, -3)', b: '[-5, 5]', c: '(3, 15]' }, components: [['readings', 'Section recordings', [-12, -5, 0, 5, 13]]],
+    claims: { a: 'Low: [-12, -3)', b: 'Middle: [-5, 5]', c: 'High: (3, 15]' }, components: [['readings', 'Section recordings', [-12, -5, 0, 5, 13]]],
     unit: 'cents', measure: 'Pitch offset', fields: { dataset: 'readings', intervals: ['a', 'b', 'c'] } }),
 ];

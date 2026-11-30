@@ -47,21 +47,22 @@ export function render({axes,sets,key},ctx) {
   const scene = makeScene(-1.02,.53), box = [3.45,2.85,2.45];
   const all = sets.flatMap(g => g.points);
   const limits = axes.map((_,i) => { const v = all.map(p => p.coords[i]); return niceAxis(Math.min(...v),Math.max(...v)); });
-  addAxes(scene,limits,box);
+  const floor=addAxes(scene,limits,box);
   const hues = seriesHues(ctx.hue.id,sets.length,{scatter:true});
   let index = 0;
   const labelledKey = [];
   sets.forEach(({points,label:group},g) => {
-    const {id,glyph} = hues[g], paint = `${id}-mark`;
+    const {id,glyph:shape} = hues[g], glyph=shape==='bar'?'capsule':shape, paint = `${id}-mark`;
     points.forEach(({coords,label,description}) => {
       const p = coords.map((v,i) => normalize(v,limits[i],box[i]));
-      const rows = [...coords.map((v,i)=>[axes[i].label,v,axes[i].unit]),['Group',group]];
+      const rows = [...coords.map((v,i)=>[axes[i].label,v,axes[i].unit]),['Group',group],['',description]];
+      scene.lines.push({type:'stem',vertices:[[p[0],p[1],floor],p]});
       scene.points.push({p,paint,glyph,index,hue:id,rows,name:label});
       scene.labels.push({p,text:label,kind:'point',index});
       labelledKey.push({...key[index++],paint,glyph,description});
     });
   });
-  const legend = axisKey(axes.map(axisName)) + `<p class="sp-group-key">${sets.map(({label},g) => `<span><svg width="16" height="16" aria-hidden="true" viewBox="-8 -8 16 16">${plotGlyph(hues[g].glyph,`${hues[g].id}-mark`)}</svg>${escape(label)}</span>`).join('')}</p>`;
+  const legend = axisKey(axes.map(a=>a.unit==='count'?a.label:axisName(a))) + `<p class="sp-group-key">${sets.map(({label},g) => `<span><svg width="16" height="16" aria-hidden="true" viewBox="-8 -8 16 16">${plotGlyph(hues[g].glyph==='bar'?'capsule':hues[g].glyph,`${hues[g].id}-mark`)}</svg>${escape(label)}</span>`).join('')}</p>`;
   return spatialFigure(scene,ctx,{title:'Fixed-angle projected point cloud',key:labelledKey,legend,directPoints:true});
 }
 

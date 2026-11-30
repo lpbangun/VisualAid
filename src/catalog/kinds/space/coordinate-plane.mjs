@@ -46,7 +46,7 @@ export function checkPolygon(points, at) {
 export function render(spec) {
   const {points,faces,edges,x,y}=spec;
   return partsFigure(w=>{
-    const p=chart(w,padded(points.map(o=>o.x),.18),padded(points.map(o=>o.y),.23),{xTitle:axisName(x),yTitle:axisName(y),equal:x.unit===y.unit});
+    const p=chart(w,padded(points.map(o=>o.x),.18),padded(points.map(o=>o.y),.32),{h:w<400?300:420,xTitle:axisName(x),yTitle:axisName(y),equal:x.unit===y.unit});
     const xy=points.map(o=>p.pos(o.x,o.y)), obstacles=[], keys=[];
     const name=i=>textOf(points[i],i);
     const shapes=faces.map(({ends,text},i)=>{
@@ -63,7 +63,12 @@ export function render(spec) {
       keys.push({key,name:e.note||label,icon:lineSample('green','9 5')});
       return d(stroke([a,b],'green','9 5'),key,mid(a,b),e.note||label,[['Ends',label],...info(e.note&&e.note!==label?e.note:'')],{hue:'green',geometry:'stroke'});
     });
-    const labels=labelledPoints(p,points,{obstacles});
+    const center=xy.reduce(([a,b],[x,y])=>[a+x/xy.length,b+y/xy.length],[0,0]);
+    const offsets=xy.map(([x,y])=>{
+      const angle=Math.atan2(y-center[1],x-center[0]);
+      return [0,.45,-.45,.9,-.9].flatMap(d=>[17,23,29,37].map(r=>[Math.cos(angle+d)*r,Math.sin(angle+d)*r+5]));
+    });
+    const labels=labelledPoints(p,points,{obstacles,values:false,offsets,keyValues:true});
     return {h:p.h,body:p.frame+shapes.join('')+chords.join('')+labels.body,top:keyList(keys),keys:keyList(labels.keys)};
   },{title:spec.titles[0]});
 }

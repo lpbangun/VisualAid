@@ -7,7 +7,8 @@ export const colors = ['blue', 'green', 'violet', 'amber', 'magenta', 'orange', 
 export const ink = (hue = 'blue') => `var(--va-${hue}-ink)`;
 export const mark = (hue = 'blue') => `var(--va-${hue}-mark)`;
 export const tint = (hue = 'blue') => `var(--va-${hue}-tint)`;
-export const num = v => new Intl.NumberFormat('en', {useGrouping:false,maximumFractionDigits:3}).format(Math.abs(v)<1e-9 ? 0 : v).replace('-', '−');
+const compactNumber=new Intl.NumberFormat('en', {useGrouping:false,maximumFractionDigits:3});
+export const num = v => compactNumber.format(v).replace(/^-0$/, '0').replace(/^-/, '−');
 export const coord = (x, y) => `(${num(x)}, ${num(y)})`;
 export const vector = ([x,y], [u,v], hue, dash = 'none', head = 8) => {
   const d = Math.hypot(u-x,v-y);
@@ -103,9 +104,9 @@ export const curveRecord = (key, color, name, axes, segments, dash='none') => {
   return d(shape,key,anchor,name,axes.map(([axis,unit],i)=>[axis,num(anchor[i+2]),unit]),{hue:color,trace:{axes,segments}});
 };
 
-export function labelledPoints(p, points, { hues=[], groups=[], obstacles=[], values=true, numbered=false }={}) {
+export function labelledPoints(p, points, { hues=[], groups=[], obstacles=[], values=true, offsets, keyValues=false }={}) {
   const ps=points.map(o=>p.pos(o.x,o.y));
-  const entries=points.map((o,i)=>({key:i,xy:ps[i],name:o.label??`Point ${i+1}`,value:coord(o.x,o.y)}));
+  const entries=points.map((o,i)=>({key:i,xy:ps[i],name:o.label??`Point ${i+1}`,value:coord(o.x,o.y),offsets:offsets?.[i]}));
   const axisGutter={left:0,right:p.l+2,top:p.t-9,bottom:p.b+4};
   const avoid=[...obstacles,...ps.map(a=>boxAt(a)),axisGutter];
   const named = placeLabels(p.w,p.h,entries.map(e=>({...e,name:values?`${e.name} ${e.value}`:e.name})),{obstacles:avoid,limits:[4,27,p.w-4,p.b-4]});
@@ -114,7 +115,7 @@ export function labelledPoints(p, points, { hues=[], groups=[], obstacles=[], va
   return {body:entries.map(({key,xy,name,value})=>{
     const h=hues[key]??'blue', g=groups[key];
     return d(g?glyph(...xy,h,g.i):point(...xy,h),key,xy,name,[['Position',value],...(g?[['Group',g.name]]:[]),...info(points[key].note??points[key].description)],{hue:h,series:g?.i});
-  }).join('')+named.body+short.body,keys:entries.filter(e=>misses.has(e.key)).map(e=>({...e,value:values?e.value:''}))};
+  }).join('')+named.body+short.body,keys:entries.filter(e=>keyValues || (values ? misses.has(e.key) : short.missed.some(m=>m.key===e.key))).map(e=>({...e,value:e.value,icon:groups[e.key] ? `<svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true">${glyph(0,0,hues[e.key],groups[e.key].i)}</svg>` : ''}))};
 }
 
 export function partsStyles(id) {

@@ -83,9 +83,8 @@ export function render(spec) {
       const enclosing=links.some(r=>r.kind==='inside'&&r.to===p.id);
       const target=p.labelAt?at(p.labelAt):[cx,y+H+22];
       const anchor=xy(enclosing?[cx,y+H*.78]:[cx,cy]);
-      const attach=xy([Math.max(x+W*.18,Math.min(x+W*.82,target[0])),target[1]>cy?y+H*(p.symbol==='tube'?.85:.73):y+H*.24]);
-      entries.push({key:i,xy:attach,name:p.label,at:xy(target)});
       const a=xy([x,y]),b=xy([x+W,y+H]);
+      entries.push({key:i,xy:xy([cx,cy]),name:p.label,at:xy(target),bounds:[(b[0]-a[0])/2,(b[1]-a[1])/2]});
       obstacles.push({left:a[0],right:b[0],top:a[1],bottom:b[1]});
       const body=p.symbol?symbol2d(p.symbol,x,y,W,H):p.shape==='ellipse'?`<ellipse class="scene-face" cx="${cx}" cy="${cy}" rx="${W/2}" ry="${H/2}"/>`:`<rect class="scene-face" x="${x}" y="${y}" width="${W}" height="${H}" rx="4"/>`;
       return {area:W*H,markup:d(`<g style="--va-hue-mark:${mark(hue)};--va-hue-tint:${tint(hue)}">${body}</g>`,i,anchor,p.label,[...(p.symbol?[['Part',labelName(p.symbol)]]:[]),...info(p.description)],{hue,geometry:'fill',series:i})};
@@ -100,7 +99,8 @@ export function render(spec) {
       const shape=`<g data-scene-trace="${t.kind}" style="--va-hue-mark:${mark(hue)}">${stroke(t.ps,hue,t.kind==='light-ray'?'5 3':'none')}${['flow','light-ray'].includes(t.kind)?arrow2d(angle[1],angle[0],7):''}</g>`;
       return d(shape,100+i,xy(mid(...anchorSeg)),name,info(t.text),{hue,geometry:'stroke'});
     }).join('');
-    return {body:group(marks+art)+badges(w,h,entries,obstacles),keys:sceneKeys(entries)+notes.map(noteLine).join('')};
+    const rayKey=routes.some(t=>t.kind==='light-ray')?'<p class="pa-scene-meta">Dashed arrows: light rays</p>':'';
+    return {body:group(marks+art)+badges(w,h,entries,obstacles),keys:sceneKeys(entries)+rayKey+notes.map(noteLine).join('')};
   });
 }
 

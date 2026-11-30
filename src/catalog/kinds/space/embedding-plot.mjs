@@ -2,7 +2,7 @@ import { identifier, list, object, paragraph, requireAt, table } from '../../con
 import { axisName } from '../../drawing.mjs';
 import { bindEdge, componentPair, edgeField, numeric, pairedPlane, pointIndex, pointsAlt, tuple } from '../../lib/space/data.mjs';
 import { padded } from '../../lib/space/figure.mjs';
-import { chart, coord, d, info, keyList, labelledPoints, lineSample, mark, mid, partsFigure, partsStyles, tint, vector } from '../../lib/spatial/parts.mjs';
+import { chart, coord, d, info, keyList, labelledPoints, lineSample, mark, mid, obstaclesOn, partsFigure, partsStyles, tint, vector } from '../../lib/spatial/parts.mjs';
 export { mount } from '../../lib/spatial/parts.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
@@ -69,22 +69,25 @@ export function compile({ datasets, clusters = [], analogy, planes }, ctx) {
 export function render({points,groups,compare,x,y}) {
   const colors=['blue','green','magenta','teal'], dashes=['none','9 5','5 3','1 5'];
   return partsFigure(w=>{
-    const p=chart(w,padded(points.map(o=>o.x),.20),padded(points.map(o=>o.y),.24),{xTitle:axisName(x),yTitle:axisName(y),grid:false,equal:x.unit===y.unit});
-    const xy=points.map(o=>p.pos(o.x,o.y)), keys=[], groupOf=points.map((_,i)=>groups.findIndex(g=>g.indexes.includes(i)));
+    const p=chart(w,padded(points.map(o=>o.x),.20),padded(points.map(o=>o.y),.24),{xTitle:axisName(x),yTitle:axisName(y),grid:false,h:w<400?312:420});
+    const xy=points.map(o=>p.pos(o.x,o.y)), keys=[], obstacles=[], groupOf=points.map((_,i)=>groups.findIndex(g=>g.indexes.includes(i)));
     const hulls=groups.map((g,i)=>{
       const ps=g.indexes.map(k=>xy[k]), hue=colors[i], key=100+i;
       const lo=[Math.min(...ps.map(a=>a[0]))-15,Math.min(...ps.map(a=>a[1]))-16], hi=[Math.max(...ps.map(a=>a[0]))+15,Math.max(...ps.map(a=>a[1]))+16];
       const box=`<rect class="pa-mark" x="${lo[0]}" y="${lo[1]}" width="${hi[0]-lo[0]}" height="${hi[1]-lo[1]}" rx="14" fill="${tint(hue)}" stroke="${mark(hue)}" stroke-width="1.5" stroke-dasharray="${dashes[i]}"/>`;
-      keys.push({key,name:g.label,icon:lineSample(hue,dashes[i])});
+      const corners=[lo,[hi[0],lo[1]],hi,[lo[0],hi[1]]];
+      corners.forEach((a,j)=>obstacles.push(...obstaclesOn(a,corners[(j+1)%4],4)));
+      keys.push({key,name:g.label,icon:`<svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true"><rect x="1" y="1" width="24" height="12" rx="4" fill="${tint(hue)}" stroke="${mark(hue)}" stroke-dasharray="${dashes[i]}"/></svg>`});
       return d(box,key,mid(lo,hi,.5).map((a,j)=>j?a+9:a),g.label,[['Members',g.indexes.map(k=>points[k].label).join(', ')],...info(g.note)],{hue,geometry:'fill',series:i});
     }).join('');
     const arrows=(compare?.pairs??[]).map(({from,to,note},i)=>{
       const a=xy[from],b=xy[to],length=Math.hypot(b[0]-a[0],b[1]-a[1]), trim=Math.min(.22,10/length);
       const key=200+i,hue=colors[groupOf[from]]??'blue',name=`${points[from].label} → ${points[to].label}`;
-      keys.push({key,name,icon:lineSample(hue,dashes[i])});
+      obstacles.push(...obstaclesOn(a,b,6));
+      keys.push({key,name,icon:`<svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true">${vector([1,7],[24,7],hue,dashes[i],7)}</svg>`});
       return d(vector(mid(a,b,trim),mid(a,b,1-trim),hue,dashes[i]),key,mid(a,b,.36),name,[['Offset',coord(points[to].x-points[from].x,points[to].y-points[from].y)],...info(note||compare.note)],{hue,geometry:'stroke'});
     }).join('');
-    const labels=labelledPoints(p,points,{numbered:groups.length>0,values:false,hues:groupOf.map(i=>colors[i]),groups:groupOf.map(i=>i<0?null:{i,name:groups[i].label})});
+    const labels=labelledPoints(p,points,{obstacles,values:false,hues:groupOf.map(i=>colors[i]),groups:groupOf.map(i=>i<0?null:{i,name:groups[i].label})});
     return {h:p.h,body:p.frame+hulls+arrows+labels.body,top:keyList(keys),keys:keyList(labels.keys)};
   },{title:'Projected coordinates'});
 }

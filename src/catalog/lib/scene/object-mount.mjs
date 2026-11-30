@@ -354,10 +354,14 @@ export function mount(root, spec, runtime) {
     const points=framePoints(spec.assembly ? 1 : t);
     let loX=Infinity,hiX=-Infinity,loY=Infinity,hiY=-Infinity;
     for(const p of points) { const x=dot(right,p),y=dot(up,p); loX=Math.min(loX,x);hiX=Math.max(hiX,x);loY=Math.min(loY,y);hiY=Math.max(hiY,y); }
+    const current=spec.assembly ? framePoints(t).map(p=>[dot(right,p),dot(up,p)]) : null;
     const center=[(hiX+loX)*.5,(hiY+loY)*.5,dot(dir,overall.center)];
+    if (current) for (const i of [0,1]) {
+      const a=current.map(p=>p[i]); center[i]=(Math.min(...a)+Math.max(...a))*.5;
+    }
     const modelW=Math.max(.001,hiX-loX), modelH=Math.max(.001,hiY-loY);
-    const margin=w<440 ? 32 : 108;
-    const vertical=w<440 ? 38 : 70;
+    const margin=w<440 ? 72 : 192;
+    const vertical=w<440 ? 105 : 110;
     const k=Math.min((w-margin)/modelW,(h-vertical)/modelH)*zoom;
     const shift=[w*.5+pan[0]-center[0]*k,h*.5+pan[1]+center[1]*k];
     const depth=Math.max(worldScale,norm(sub(overall.max,overall.min)))*12;
@@ -396,9 +400,9 @@ export function mount(root, spec, runtime) {
     const sorted=blobs.map((_,i)=>i).sort((a,b)=>dims[b][0]-dims[a][0]);
     for(const i of sorted) {
       const {box,a,p}=blobs[i], [bw,bh]=dims[i];
-      if(!p.length || allowOffscreen && (box.max[0]<1 || box.min[0]>w-1 || box.max[1]<1 || box.min[1]>h-1)) continue;
+      if(allowOffscreen && (box.max[0]<1 || box.min[0]>w-1 || box.max[1]<1 || box.min[1]>h-1)) continue;
       const [x,y]=a;
-      const ys=[box.min[1]-14-bh,box.max[1]+14, y-bh*.5,y-bh-16,y+16,8,h-bh-8];
+      const ys=[box.min[1]-14-bh,box.max[1]+14, y-bh*.5,y-bh-16,y+16,8,h-bh-8,32,h-bh-32];
       const xs=[x-bw*.5,box.min[0]-15-bw,box.max[0]+15,x-bw-28,x+28,8,w-bw-8];
       let best=Infinity, chosen;
       const candidates = [];
@@ -408,7 +412,7 @@ export function mount(root, spec, runtime) {
         const b=[clamp(x,q[0]+5,q[0]+bw-5),clamp(y,q[1]+3,q[1]+bh-3)];
         const gap=Math.hypot(x-b[0],y-b[1]);
         const score=gap*1.4 + Math.hypot(x-center[0],y-center[1])*.20 + (gap<10 ? 100:0) +
-          .82*blobs.reduce((cost,{box},j)=>cost+overlap(q,[box.min[0],box.min[1],box.max[0]-box.min[0],box.max[1]-box.min[1]],4)*(i===j?1:.42),0) +
+          12*blobs.reduce((cost,{box})=>cost+overlap(q,[box.min[0],box.min[1],box.max[0]-box.min[0],box.max[1]-box.min[1]],5),0) +
           .66*exposedRoutes.reduce((cost,route)=>cost+overlap(q,route,4),0) +
           5000*boxes.reduce((cost,r)=>cost+overlap(q,r,4),0) +
           100*leaders.reduce((cost,[c,d])=>cost+(crosses(a,b,c,d)?1:0)+(obscures(q,c,d)?2:0),0)+
@@ -429,7 +433,13 @@ export function mount(root, spec, runtime) {
         const cost = score + distance * .4;
         if (cost < best) { best=cost; chosen={q,b,target}; }
       }
-      // Occluded parts remain addressable from the picker and static key.
+      // An assembled/occluded layer still has a name. Its dashed leader
+      // stops at the first visible face, rather than drawing a false seam.
+      if (!chosen && candidates.length) {
+        const {q,b}=candidates[0];
+        const target=mask.edge(b,a) ?? a;
+        chosen={q,b,target,occluded:true};
+      }
       if (!chosen) continue;
       boxes.push(chosen.q); leaders.push([chosen.target,chosen.b]); result[i]=chosen;
     }
@@ -479,7 +489,7 @@ export function mount(root, spec, runtime) {
   let faceVisibility;
   function visibilityMap(cam,t) {
     if(faceVisibility?.cam===cam && faceVisibility.t===t) return faceVisibility;
-    const scale=Math.min(.62,295/cam.w), w=Math.ceil(cam.w*scale), h=Math.ceil(cam.h*scale);
+    const scale=cam.density??1, w=Math.ceil(cam.w*scale), h=Math.ceil(cam.h*scale);
     const depth=new Float32Array(w*h).fill(-Infinity), owner=new Int8Array(w*h).fill(-127);
     const shifts = groups.map((_,i)=>offset(i,t));
     for(const {world,i} of lean) {
@@ -508,37 +518,55 @@ export function mount(root, spec, runtime) {
       const i=Math.floor(x*scale),j=Math.floor(y*scale);
       return i<0||i>=w||j<0||j>=h ? -127 : owner[j*w+i];
     };
-    // Extract the visible ownership boundaries, not bounding boxes that also
-    // enclose other solids. Merge grid edges into runs before serializing.
+    const edge=(a,b)=>{
+      const steps=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])*scale);
+      for(let j=0;j<=steps;j++) { const p=mix(a,b,j/(steps||1)); if(at(...p)!==-127) return p; }
+    };
+    // Trace directed pixel edges at canvas resolution. Positive loops are
+    // external boundaries; holes and tiny isolated raster fragments are not
+    // useful focus targets. Round the remaining corners in the SVG path.
     let outlines;
     function outline(id) {
       if (!outlines) {
         outlines=new Map();
-        const sample=(x,y)=>x<0||y<0||x>=w||y>=h ? -127 : owner[y*w+x];
-        const add=(id, horizontal, a,b,fixed)=>{
-          if (id===-127) return;
-          if (!outlines.has(id)) outlines.set(id,[]);
-          const fmt=n=>(n/scale).toFixed(1);
-          outlines.get(id).push(horizontal?`M${fmt(a)} ${fmt(fixed)}H${fmt(b)}`:`M${fmt(fixed)} ${fmt(a)}V${fmt(b)}`);
+        const stride=w+1, lists=new Map();
+        const add=(id,a,b)=>{
+          if(id===-127) return;
+          if(!lists.has(id)) lists.set(id,new Map());
+          const list=lists.get(id); if (!list.has(a)) list.set(a,[]); list.get(a).push(b);
         };
-        for (const horizontal of [true,false]) {
-          const [rows,cols]=horizontal?[h,w]:[w,h];
-          for (let j=0;j<=rows;j++) {
-            let a=-127,b=-127,start=0;
-            for (let i=0;i<=cols;i++) {
-              const p=horizontal?sample(i,j-1):sample(j-1,i);
-              const q=horizontal?sample(i,j):sample(j,i);
-              if (a===p && b===q) continue;
-              if (a!==b) {add(a,horizontal,start,i,j);add(b,horizontal,start,i,j);}
-              a=p;b=q;start=i;
-            }
-          }
+        for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
+          const i=y*w+x, id=owner[i], a=y*stride+x;
+          if(id===-127) continue;
+          if(!y||owner[i-w]!==id) add(id,a,a+1);
+          if(x===w-1||owner[i+1]!==id) add(id,a+1,a+stride+1);
+          if(y===h-1||owner[i+w]!==id) add(id,a+stride+1,a+stride);
+          if(!x||owner[i-1]!==id) add(id,a+stride,a);
         }
-        for (const [key,commands] of outlines) outlines.set(key,commands.join(''));
+        const xy=k=>[k%stride/scale,Math.floor(k/stride)/scale];
+        const fmt=p=>p.map(v=>v.toFixed(2)).join(' ');
+        for(const [id,edges] of lists) {
+          const paths=[];
+          for(const start of edges.keys()) {
+            let next=start; const loop=[];
+            do {
+              const out=edges.get(next); if(!out) break;
+              loop.push(xy(next)); const end=out.pop(); if(!out.length) edges.delete(next); next=end;
+            } while(next!==start);
+            if(next!==start||loop.length<4) continue;
+            const area=loop.reduce((sum,p,j)=>{const q=loop[(j+1)%loop.length];return sum+p[0]*q[1]-p[1]*q[0];},0);
+            if(area<10) continue;
+            const n=loop.length, smoothed=loop.flatMap((p,j)=>j%2?[]:[mix(mix(loop[(j+n-1)%n],loop[(j+1)%n],.5),p,.35)]);
+            let d=`M${fmt(mix(smoothed.at(-1),smoothed[0],.5))}`;
+            smoothed.forEach((p,j)=>{d+=`Q${fmt(p)} ${fmt(mix(p,smoothed[(j+1)%smoothed.length],.5))}`;});
+            paths.push(`${d}Z`);
+          }
+          if(paths.length) outlines.set(id,paths.join(''));
+        }
       }
       return outlines.get(id);
     }
-    faceVisibility={cam,t,visible,crossesPart,at,outline}; return faceVisibility;
+    faceVisibility={cam,t,visible,crossesPart,at,edge,outline}; return faceVisibility;
   }
   function arrows(cam, live, highlight=[]) {
     const result=[];
@@ -839,7 +867,7 @@ export function mount(root, spec, runtime) {
     const {label,description}=spec.solids[i];
     const line=doc.createElementNS(NS,'path'), dot=doc.createElementNS(NS,'circle'), badge=doc.createElementNS(NS,'text');
     line.setAttribute('class','va3-leader'); dot.setAttribute('r','4'); dot.setAttribute('class','va3-dot');
-    badge.setAttribute('class','va3-badge');badge.setAttribute('text-anchor','middle');badge.textContent=String(i+1);badge.dataset.vaInspectKey=i;
+    badge.setAttribute('class','va3-badge');badge.setAttribute('text-anchor','middle');badge.textContent=label;badge.dataset.vaInspectKey=i;
     dot.dataset.vaDatum=JSON.stringify({key:i,order:i,series:0,x:0,y:0,name:label,rows:[['Part',description]],hue:names[i]==='neutral'?'blue':names[i]});
     svg.append(line,dot,badge);return {line,dot,badge};
   });
@@ -855,7 +883,7 @@ export function mount(root, spec, runtime) {
   svg.prepend(arrowHalo,directions);
   const buttons=spec.solids.map(({label},i)=>{
     const item=doc.createElement('li');item.dataset.vaInspectKey=i;
-    const labelText=doc.createElement('bdi'); labelText.textContent=`${i+1}. ${label}`;
+    const labelText=doc.createElement('bdi'); labelText.textContent=label;
     const marker=doc.createElement('span'); marker.setAttribute('aria-hidden','true');marker.className=`va3-symbol va3-${names[i]}`;
     const glyph={square:'■',chevron:'▲',diamond:'◆',frame:'■',bar:'▮',hexagon:'⬢',circle:'●',triangle:'▲'};
     marker.textContent=glyph[JSON.parse(panel.dataset.glyphs)[names[i]]] || '▪';
@@ -965,11 +993,11 @@ export function mount(root, spec, runtime) {
       apply(...inertia.map(v=>v*dt*55));
       inertia=inertia.map(v=>v*Math.exp(-dt*8.4)); redrawLabels=true;
     }
-    if(redrawLabels || !cachedCamera) cachedCamera=camera(w,h,yaw,elevation,zoom,pan,slide);
+    if(redrawLabels || !cachedCamera) cachedCamera={...camera(w,h,yaw,elevation,zoom,pan,slide),density};
     const cam=cachedCamera;
     engine.draw(cam,slide,selected,posed,linkLife,angles,spinIt?phase:-1);
     if(redrawLabels) {
-      cachedDims ??= buttons.map(()=>[24,24]);
+      cachedDims ??= spec.solids.map(({label})=>[Math.min(w-12,Math.max(28,label.length*7.4+10)),24]);
       svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
       const labels=placement(cam,w,h,cachedDims,slide,true);
       const mask=visibilityMap(cam,slide);
@@ -981,10 +1009,11 @@ export function mount(root, spec, runtime) {
         const outline=mask.outline(i);
         if (outline) dot.dataset.vaSilhouette=outline;
         else delete dot.dataset.vaSilhouette;
-        dot.dataset.vaReading=JSON.stringify([['Part',spec.solids[i].description],...(operative(i)?[['State',s?.highlight.includes(i)?'Active':'Inactive']]:[])]);
+        dot.dataset.vaReading=JSON.stringify([['Part',spec.solids[i].description],...(operative(i)?[['State',s?.highlight.includes(i)?'Live':'Inactive']]:[])]);
         if(l){
           line.setAttribute('d',`M${l.b[0]} ${l.b[1]}L${at[0]} ${at[1]}`);
-          badge.setAttribute('x',l.q[0]+12);badge.setAttribute('y',l.q[1]+17);
+          line.toggleAttribute('data-occluded',!!l.occluded);
+          badge.setAttribute('x',l.q[0]+l.q[2]/2);badge.setAttribute('y',l.q[1]+17);
         }
       });
       const active=s?.live ?? [];
@@ -993,6 +1022,8 @@ export function mount(root, spec, runtime) {
         const runs=ps.slice(1).map((b,j)=>[Math.hypot(b[0]-ps[j][0],b[1]-ps[j][1]),mix(ps[j],b,.5)]).sort(([a],[b])=>b-a);
         el.setAttribute('d',`M${ps.map(p=>p.join(' ')).join('L')}`);
         el.dataset.vaAnchor=runs[0][1].join(' ');
+        const outline=mask.outline(-1-i);
+        if(outline) el.dataset.vaSilhouette=outline; else delete el.dataset.vaSilhouette;
         el.dataset.vaReading=JSON.stringify([['Connection',link.text??'Conduit'],...(s?[['State',active.includes(i)?'Live':'Inactive']]:[])]);
         el.toggleAttribute('hidden',selected!==null);
       }

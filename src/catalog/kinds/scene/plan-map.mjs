@@ -56,8 +56,8 @@ export function render({ placed, orientation, distance, notes }) {
   return plate(W,H+30,'Plan view',({w,h,xy:project,group,scale})=>{
     const obstacles=[], entries=[];
     const features=placed.map((p,i)=>{
-      const hue=hues[p.kind], at=project(xy(p.keyAt));
-      let anchor,shape,z=2;
+      const hue=p.kind==='building' ? (placed.findIndex(q=>q.kind==='building')===i?'amber':'violet') : hues[p.kind], at=project(xy(p.keyAt));
+      let anchor,shape,bounds,z=2;
       if(p.box){
         const [x,y]=xy(p.box), W=p.box.width*STEP,H=p.box.height*STEP;
         const a=project([x,y]), b=project([x+W,y+H]);
@@ -65,6 +65,7 @@ export function render({ placed, orientation, distance, notes }) {
         if(z===2) obstacles.push({left:a[0]-3,right:b[0]+3,top:a[1]-3,bottom:b[1]+3});
         else for(const [u,v] of [[a,[b[0],a[1]]],[[b[0],a[1]],b],[b,[a[0],b[1]]],[[a[0],b[1]],a]]) obstacles.push(...obstaclesOn(u,v));
         anchor=z===0 ? project(xy(p.keyAt)) : mid(a,b);
+        if(z===2) bounds=[(b[0]-a[0])/2,(b[1]-a[1])/2];
         shape=`<rect class="pa-mark" x="${x}" y="${y}" width="${W}" height="${H}" rx="${p.kind==='water'?8:2}" fill="${tint(hue)}" stroke="${paint(hue)}" stroke-width="2" stroke-dasharray="${dashes[p.kind]??'none'}"/>`;
       }else if(p.waypoints){
         z=1;
@@ -79,8 +80,7 @@ export function render({ placed, orientation, distance, notes }) {
         obstacles.push(boxAt(anchor,7));
         shape=`<path class="pa-mark" fill="${paint(hue)}" d="M${x} ${y-6}l6 6 -6 6 -6 -6Z"/>`;
       }
-      const attach=p.box&&z===2?project(xy({x:p.box.x+p.box.width/2,y:p.box.y})):anchor;
-      entries.push({key:i,xy:attach,name:p.label,at});
+      entries.push({key:i,xy:anchor,name:p.label,at,bounds});
       return {z,body:d(shape,i,anchor,p.label,[[p.waypoints?'Route':'Feature',tag[p.kind]],...info(p.description)],{hue,geometry:p.waypoints?'stroke':'fill'})};
     });
     const a=project([W-PAD+1,4]), scaleA=project([PAD,H+3]), scaleB=project([PAD+4*STEP,H+3]);

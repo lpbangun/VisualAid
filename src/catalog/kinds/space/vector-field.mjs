@@ -6,7 +6,7 @@ import { formula, take } from '../../lib/space/curves.mjs';
 import { bind,point as atField } from '../../expr/expression.mjs';
 import { interval } from '../../expr/interval.mjs';
 import { n, padded } from '../../lib/space/figure.mjs';
-import { boxAt, chart, coord, d, info, keyList, lineSample, num, partsFigure, partsStyles, placeLabels, point, stroke, text, vector } from '../../lib/spatial/parts.mjs';
+import { boxAt, chart, coord, d, info, keyList, lineSample, num, obstaclesOn, partsFigure, partsStyles, placeLabels, point, stroke, text, vector } from '../../lib/spatial/parts.mjs';
 export { mount } from '../../lib/spatial/parts.mjs';
 import { bindVectors, vectorAlt, vectorDataField } from '../../lib/space/vectors.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
@@ -75,15 +75,18 @@ export function render({ grid: { xs, ys, values }, axes, vectors, flow }) {
   return partsFigure(w=>{
     const small=w<400, p=chart(w,padded(xs,.17),padded(ys,.17),{equal:true,grid:false,xTitle:axisName(axes[2]),yTitle:axisName(axes[3]),h:small?300:450});
     const gap=Math.min(Math.abs(p.x(xs[1])-p.x(xs[0])),Math.abs(p.y(ys[1])-p.y(ys[0])));
-    const maxPx=gap*(small?.82:.72), keys=[], badges=[];
+    const maxPx=gap*(small?.82:.72), keys=[], badges=[], obstacles=[];
     const draw=(x,y,g,key,v)=>{
       const xy=p.pos(x,y), [X,Y]=xy;
       const hue='blue';
       if (!g) return text(X,Y+4,'×');
       const [u,t]=g.direction??[0,0],r=g.magnitude/max*maxPx/2||0;
-      const shape=!g.magnitude?point(...xy,hue,3.8,true):vector([n(X-u*r),n(Y+t*r)],[n(X+u*r),n(Y-t*r)],hue,'none',5);
-      if(v){ keys.push({key,name:v.label}); badges.push({key,xy,name:v.label}); }
-      return d(shape,key,xy,v?.label??`At ${coord(x,y)}`,[[axes[2].label,num(x),axes[2].unit],[axes[3].label,num(y),axes[3].unit],['Components',coord(g.u,g.v),axes[0].unit],['Magnitude',num(g.magnitude),axes[0].unit],...info(v?.note)],{hue,geometry:'stroke'});
+      const a=[n(X-u*r),n(Y+t*r)], b=[n(X+u*r),n(Y-t*r)];
+      const shape=!g.magnitude?point(...xy,hue,3.8,true):vector(a,b,hue,'none',5);
+      obstacles.push(...obstaclesOn(a,b,6));
+      const value=`${coord(x,y)} · ${formatValue(num(g.magnitude),axes[0].unit)}`;
+      if(v){ keys.push({key,name:v.label,value,icon:lineSample()}); badges.push({key,xy,name:v.label}); }
+      return d(shape,key,xy,v?.label??`At ${coord(x,y)}`,[...(v?[['Position',coord(x,y)]]:[]),['Vector',coord(g.u,g.v),axes[0].unit],['Magnitude',num(g.magnitude),axes[0].unit],...info(v?.note)],{hue,geometry:'stroke'});
     };
     const named=vectors.map((v,i)=>({...v,i,direction:v.magnitude?[v.u/v.magnitude,v.v/v.magnitude]:null}));
     const same=(v,x,y)=>Math.abs(v.x-x)<1e-10&&Math.abs(v.y-y)<1e-10;
@@ -94,11 +97,12 @@ export function render({ grid: { xs, ys, values }, axes, vectors, flow }) {
     })).join('')+named.map((v,i)=>draw(v.x,v.y,v,1000+i,v)).join('');
     const paths=streams.filter((_,i)=>i%3===0).map((path,i)=>{
       const ps=path.map(([x,y])=>p.pos(x,y));
-      return d(stroke(ps,'blue','4 6',1.2),2000+i,ps[Math.floor(ps.length*.32)],`Streamline ${i+1}`,[['Direction','Tangent to the vector field']],{geometry:'stroke'});
+      ps.slice(1).forEach((b,j)=>obstacles.push(...obstaclesOn(ps[j],b,3)));
+      return d(stroke(ps,'teal','4 6',1.5),2000+i,ps[Math.floor(ps.length*.32)],`Streamline ${i+1}`,[['Direction','Tangent to the vector field']],{geometry:'stroke',hue:'teal'});
     }).join('');
-    const labels=placeLabels(w,p.h,badges,{obstacles:badges.map(e=>boxAt(e.xy,8)),limits:[5,33,w-5,p.b-4]});
-    const scale=max?`<ul class="pa-key"><li>${lineSample()}<bdi>Maximum vector magnitude: ${escape(formatValue(num(max),axes[0].unit))}</bdi></li>${streams.length?`<li>${lineSample('blue','4 6')}<bdi>Streamlines</bdi></li>`:''}</ul>`:'';
-    return {h:p.h,body:p.frame+paths+arrows+labels.body,top:scale,keys:keyList(keys)};
+    const labels=small?{body:'',missed:badges}:placeLabels(w,p.h,badges,{obstacles,limits:[5,33,w-5,p.b-4]});
+    const scale=max?`<ul class="pa-key"><li><bdi>Maximum vector magnitude: ${escape(formatValue(num(max),axes[0].unit))}</bdi></li>${streams.length?`<li>${lineSample('teal','4 6')}<bdi>Streamlines</bdi></li>`:''}</ul>`:'';
+    return {h:p.h,body:p.frame+paths+arrows+labels.body,top:scale,keys:keyList(keys.filter(e=>labels.missed.some(m=>m.key===e.key)))};
   },{title:'Direction and magnitude at sampled positions'});
 }
 

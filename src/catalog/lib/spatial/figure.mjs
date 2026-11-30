@@ -7,7 +7,8 @@ const WIDTH = 420, HEIGHT = 300;
 const pointSize = 16;
 
 function linePaint(type, active) {
-  if (type === 'grid') return ['rule', .55];
+  if (type === 'grid') return ['grid', 1];
+  if (type === 'stem') return ['rule', 1];
   if (type === 'contour') return ['family-ink', 1.15];
   if (type === 'isoline') return ['family-tint', .7];
   if (type === 'route') return active ? ['family-ink', 2.6] : ['ink-3', 1.45];
@@ -45,7 +46,7 @@ export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], ac
   for (const { vertices: v, type, index } of scene.lines) {
     const active = live.has(index);
     const [paint,w] = linePaint(type,active);
-    const d = `<path class="sp-${type}" d="${path(v)}" fill="none" stroke="${cssPaint(paint)}" stroke-width="${w}"${type === 'route' && !active ? ' stroke-dasharray="4 4"' : ''}/>`;
+    const d = `<path class="sp-${type}" d="${path(v)}" fill="none" stroke="${cssPaint(paint)}" stroke-width="${w}"${type === 'stem' || type === 'route' && !active ? ' stroke-dasharray="5 4"' : ''}/>`;
     if (type === 'route' || type === 'isoline') drawing.push([depth(v),d]);
     else (type === 'axis' ? axes : grid).push(d);
   }
@@ -108,17 +109,18 @@ export function spatialFigure(scene, { hue, tokens }, { key = [], state = [], ac
         put('strip',[pos(a,-1),pos(a,1),pos(b,1),pos(a,-1),pos(b,1),pos(b,-1)].flat(), { route:index,active:true,paint:'family-ink' });
       }
       for (const seg of dash(v,radius/44)) put('line',seg.flat(), { route: index, active: false, paint:'ink-3' });
-    } else put('line',v.flat(), { paint: linePaint(type)[0] });
+    } else if(type==='stem') for(const seg of dash(v,radius/45)) put('line',seg.flat(),{paint:'rule'});
+    else put('line',v.flat(), { paint: linePaint(type)[0] });
   }
   for (const p of scene.points) put('point',p.p, { paint:p.paint, glyph:p.glyph, index:p.index });
   const payload = { width: WIDTH, height: HEIGHT, pointSize, palette, center, radius, zoom, yaw: scene.yaw, pitch: scene.pitch,
     shift: [(l+h)/2,(t+b)/2], batches: batches.map(({key,...b}) => b), labels: scene.labels, probes:scene.probes??scene.points };
   const keyMarkup = key.length ? `<div class="sp-key"><p class="sp-kicker">${isolate ? 'Parts' : 'Point key'}</p><ol class="sp-index">${key.map(({label, detail, paint, glyph},i) => {
-    const badge = `<span class="sp-ordinal">${i+1}</span>${glyph ? `<svg aria-hidden="true" width="16" height="16" viewBox="-8 -8 16 16">${plotGlyph(glyph,paint)}</svg>` : ''}`;
+    const badge = `${directPoints?'':`<span class="sp-ordinal">${i+1}</span>`}${glyph ? `<svg aria-hidden="true" width="16" height="16" viewBox="-8 -8 16 16">${plotGlyph(glyph,paint)}</svg>` : ''}`;
     return `<li data-va-inspect-key="${i}"><span class="sp-passive">${badge}<bdi>${escape(label)}</bdi></span></li>`;
   }).join('')}</ol><p class="sp-detail" data-sp-detail hidden aria-live="polite"></p></div>` : '';
   const stateMarkup = state.length ? `<div class="sp-states"><p class="sp-kicker">Operating state</p><p class="sp-passive"><strong>${escape(first.label)}</strong> · ${escape(first.note)}</p><div class="sp-state-buttons" hidden role="group" aria-label="Operating state">${state.map(({label},i) => `<button type="button" data-sp-state="${i}" aria-pressed="${i === 0}">${escape(label)}</button>`).join('')}</div><p data-sp-state-note aria-live="polite" hidden></p><p class="sp-route-key"><span>━ Live</span><span>┄ Inactive</span></p></div>` : '';
-  return `<div class="spatial pa-host" data-va-inspection data-va-part-inspection${isolate ? ' data-sp-isolate' : ''}${key.length > 12 || directPoints ? ' data-sp-dense' : ''}${directPoints ? ' data-sp-direct' : ''}>${stateMarkup}<div class="sp-layout"><div class="sp-canvas-column">${accessory}<div class="sp-stage">${svg}</div><div class="sp-controls" hidden><button type="button" data-sp-reset>Reset view</button><span>Drag or use Shift + arrows to orbit. Use + / − to zoom.</span></div></div>${keyMarkup}</div>${legend}<template data-sp-buffers>${escape(JSON.stringify(payload))}</template></div>`;
+  return `<div class="spatial pa-host" data-va-inspection data-va-part-inspection${isolate ? ' data-sp-isolate' : ''}${key.length > 12 || directPoints ? ' data-sp-dense' : ''}${directPoints ? ' data-sp-direct' : ''}>${stateMarkup}<div class="sp-layout"><div class="sp-canvas-column">${accessory}<div class="sp-stage">${svg}</div><div data-va-tip-lane></div><div class="sp-controls" hidden><button type="button" data-sp-reset>Reset view</button><span>Drag or use Shift + arrows to orbit. Use + / − to zoom.</span></div></div>${keyMarkup}</div>${legend}<template data-sp-buffers>${escape(JSON.stringify(payload))}</template></div>`;
 }
 
 export const axisKey = labels => `<p class="sp-axes-key">${labels.map((label,i) => `<span><b>${'xyz'[i]}</b> ${escape(label)}</span>`).join('')}</p>`;
@@ -129,5 +131,6 @@ export function plotGlyph(glyph, paint) {
     square: 'M-5.5,-5.5H5.5V5.5H-5.5Z', bar: 'M-7,-2.7H7V2.7H-7Z',
     hexagon: 'M-3.5,-6H3.5L7,0L3.5,6H-3.5L-7,0Z', chevron: 'M-5,-7L7,0L-5,7L-2,0Z',
   };
+  if(glyph==='capsule') return `<rect class="sp-glyph" x="-6.5" y="-4.5" width="13" height="9" rx="4.5" fill="${cssPaint(paint)}"/>`;
   return glyph === 'circle' ? `<circle class="sp-glyph" r="5.8" fill="${cssPaint(paint)}"/>` : `<path class="sp-glyph" d="${shapes[glyph]}" fill="${cssPaint(paint)}"/>`;
 }

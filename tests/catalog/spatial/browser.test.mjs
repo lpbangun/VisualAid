@@ -45,7 +45,7 @@ async function inspect(page, label, takeShots) {
       const frame = page.locator(`figure:has(> [data-va-kind="${id}"])`).nth(i);
       assert.equal(await frame.evaluate(el => el.getBoundingClientRect().width),width);
       const stage = await frame.locator('.sp-stage').boundingBox();
-      const ratio = id.endsWith('-3d') && ['model-3d','system-3d'].includes(id) ? (width === 320 ? 1/.88 : 1.62) : 1.4;
+      const ratio = id.endsWith('-3d') && ['model-3d','system-3d'].includes(id) ? (width === 320 ? 1/1.05 : 1.85) : 1.4;
       assert.ok(Math.abs(stage.width/stage.height-ratio) < .02,`${id} lost the figure aspect ratio`);
       assert.equal(await frame.locator('.sp-static').isVisible(),label === 'static');
       if (takeShots && process.env.SPATIAL_SCREENSHOTS) await frame.screenshot({path:join(process.env.SPATIAL_SCREENSHOTS,`${id}-${level}-${width}-${label}.png`)});
@@ -84,7 +84,7 @@ test('Chromium draws every spatial kind, supports navigation, and keeps a static
       if (id === 'model-3d' || id === 'system-3d') {
         const selected=inspector.locator('[data-va-focused]');
         const ring=inspector.locator('.va-inspect-ring');
-        assert.match(await ring.getAttribute('d'),/^M.+[HV]/);
+        assert.match(await ring.getAttribute('d'),/^M.+Q.+Z$/);
         assert.equal(await ring.getAttribute('d'),await selected.getAttribute('data-va-silhouette'));
       }
       await page.keyboard.press('Escape');

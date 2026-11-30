@@ -69,8 +69,8 @@ function texture(type, x, y, w, h) {
 }
 
 export function render({ layers, notes, scaleText }) {
-  const W=312, height=Math.max(192,layers.length*35), x=16, cut=226, depth=24, top=25;
-  return plate(W,height+top+4,'Cut face and layer key',({xy,group})=>{
+  const W=326, height=Math.max(192,layers.length*35), x=16, cut=207, depth=24, top=25;
+  return plate(W,height+top+4,'Cut face and layer key',({w,xy,group})=>{
     let y=top;
     const bands=[], detail=[], labels=[];
     const cap=path(`M${x} ${top}l${depth} -16h${cut}l-${depth} 16Z`,'pa-scene-face');
@@ -80,8 +80,10 @@ export function render({ layers, notes, scaleText }) {
       const face=`<rect class="pa-mark" x="${x}" y="${n(y)}" width="${cut}" height="${n(h)}" fill="${tint(hue)}" stroke="${mark(hue)}" stroke-width="1.5"/>`;
       bands.push(d(`<g>${side}${face}</g>`,key,xy([x+cut/2,center]),p.label,[...(p.value?[['Thickness',p.value]]:[]),...info(p.description)],{hue,geometry:'fill',series:i}));
       detail.push(`<g pointer-events="none" color="${mark(hue)}">${texture(p.texture==='plain'&&i>0?'strata':p.texture,x,y,cut,h)}</g>`);
-      const a=xy([x+cut+depth,center-8]), v=xy([x+cut+depth+22,center-8]);
-      labels.push(`<path class="pa-scene-leader" d="M${a.join(' ')}L${v[0]-8} ${v[1]}"/>`+text(v[0],v[1]+5,String(i+1),'middle',key,'pa-ordinal'));
+      const a=xy([x+cut+depth,center-16]), v=xy([x+cut+depth+16,center-16]);
+      const labelled=w>=540;
+      labels.push(`<path class="pa-scene-leader" d="M${a.join(' ')}L${v[0]-2} ${v[1]}"/><circle class="pa-scene-terminal" cx="${a[0]}" cy="${a[1]}" r="2.1"/>`+
+        (labelled ? text(v[0]+3,v[1]+5,p.label,'start',key,'pa-label') : `<g data-va-inspect-key="${key}"><circle class="pa-scene-badge" cx="${v[0]+7}" cy="${v[1]}" r="10"/>${text(v[0]+7,v[1]+5,String(i+1),'middle',undefined,'pa-ordinal')}</g>`));
       y+=h;
     }
     return {body:group(cap+bands.join('')+detail.join(''))+labels.join(''),keys:sceneKeys(layers.map((p,i)=>({key:i,name:p.label,value:p.value})))+noteLine(scaleText)+notes.map(noteLine).join('')};

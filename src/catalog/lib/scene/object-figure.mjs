@@ -6,8 +6,8 @@ const xy = points => points.map(v=>v.slice(0,2).map(n=>n.toFixed(1)).join(' ')).
 function poster(spec) {
   const w=400,h=300, projection=mount(null,spec), {yaw,elevation}=projection.defaults;
   const cam=projection.camera(w,h,yaw,elevation);
-  const texts=spec.solids.map((_,i)=>String(i+1));
-  const dims=texts.map(()=>[24,24]);
+  const texts=spec.solids.map(({label})=>label);
+  const dims=texts.map(label=>[Math.min(w-12,label.length*8+12),24]);
   const labels=projection.placement(cam,w,h,dims,0,false);
   const triangles=projection.polygons(cam,0);
   const paint=triangles.map(({projected,tone,paint})=>{
@@ -34,9 +34,10 @@ export function renderObject(spec,{tokens}) {
   const options=solids.map((p,i)=>`<button type="button" data-part-choice="${i}" aria-pressed="false">${solids.length>8 ? `${i+1}. ` : ''}${esc(p.label)}</button>`).join('');
   const primary=assembly ? '' : `${poster(spec)}`;
   const staticParts=assembly ? '' : `<div data-va3-static><ul>${solids.map((p,i)=>`<li>${solids.length>8 ? `${i+1}. ` : ''}<strong>${esc(p.label)}</strong> — ${esc(p.description)}</li>`).join('')}</ul></div>`;
-  return `<div class="va3" data-va-inspection data-va-part-inspection${assembly?' hidden':''} data-palette="${esc(JSON.stringify(palette))}" data-glyphs="${esc(JSON.stringify(glyphs))}">
+  return `<div class="va3" data-va-inspection data-va-part-inspection data-va-local-readout${assembly?' hidden':''} data-palette="${esc(JSON.stringify(palette))}" data-glyphs="${esc(JSON.stringify(glyphs))}">
     <div class="va3-state-wrap"${states.length ? ' data-va3-states' : ' hidden'}>${statesHTML}</div>
     <div class="sp-stage">${primary}</div>
+    <div data-va-tip-lane></div>
     <ul class="va3-live-key" aria-label="Model parts" hidden></ul>
     <div class="va3-tools" data-va3-controls hidden>
       <div class="va3-toolbar"><button type="button" data-va3-reset>Reset view</button>${states.length ? '<button type="button" data-va3-pause aria-pressed="false">Pause motion</button>' : ''}
@@ -52,16 +53,19 @@ export function objectStyles(id) {
   const s=`[data-va-kind="${id}"]`;
   return `
 ${s} { container-type: inline-size; }
-${s} .va3 { max-width: 820px; margin-inline: auto; font: .875rem/1.4 'Inter Tight', system-ui, sans-serif; font-variant-numeric:tabular-nums lining-nums; }
+${s} .va3 { font: .875rem/1.4 'Inter Tight', system-ui, sans-serif; font-variant-numeric:tabular-nums lining-nums; }
 ${s} .va3-live-key {display:flex;flex-wrap:wrap;gap:5px 12px;list-style:none;padding:0;margin:8px 0;}
-${s} .va3-live-key > li {min-height:25px;display:inline-flex;align-items:center;gap:6px;}
+${s} .va3-live-key > li {min-height:25px;padding-inline:5px;display:inline-flex;align-items:center;gap:6px;}
 ${s} .va3-live-key [data-va-key-focused] {text-decoration:none;}
 ${s} .va3-live-key [data-running="inactive"] {color:var(--va-ink-3);}
 ${s} .va3-live-key [data-running]::after {content:'Live';border:1px solid var(--va-rule);border-radius:6px;padding:0 4px;inline-size:7ch;text-align:center;}
 ${s} .va3-live-key [data-running="inactive"]::after {content:'Inactive';border-style:dashed;}
 ${s} .va3 .va3-badge {font:650 15px 'Inter Tight',sans-serif;fill:var(--va-ink);paint-order:stroke;stroke:var(--va-paper-2);stroke-width:4;stroke-linejoin:round;}
 ${s} .va3 [hidden], ${s} [hidden] { display:none !important; }
-${s} .va3 .sp-stage { position:relative; isolation:isolate; aspect-ratio:1.62; background:var(--va-paper-3); border:1px solid var(--va-grid); border-radius:.65rem; overflow:hidden; }
+${s} .va3 .sp-stage { position:relative; isolation:isolate; aspect-ratio:1.85; max-block-size:470px; overflow:hidden; }
+${s} .va3 [data-va-tip-lane] { margin-block-end:6px; }
+${s} .va3 .va3-badge[data-va-key-focused] { fill:var(--va-blue-ink); }
+${s} .va3 .va3-leader[data-occluded] { stroke-dasharray:3 3; }
 ${s} .va3 :is(.sp-static,.va3-canvas,.va3-leaders,.va3-labels) { position:absolute; inset:0; width:100%; height:100%; }
 ${s} .va3-canvas { touch-action:none; cursor:grab; }
 ${s} .va3-canvas:active { cursor:grabbing; }
@@ -94,18 +98,23 @@ ${s} .va3-states p { margin:.45rem 0 0; color:var(--va-ink-2); }
 ${s} .va3-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 ${s} .va3-tools { margin-block-start:.7rem; }
 ${s} .va3-toolbar { align-items:start; }
-${s} .va3-toolbar [data-va3-parts] { position:relative; }
-${s} .va3-toolbar [data-va3-parts] > [role="group"] { position:absolute; inset-block-start:100%; inset-inline-start:0; z-index:3; inline-size:min(14rem,65vw); max-block-size:13rem; overflow:auto; padding:6px; background:var(--va-paper); border:1px solid var(--va-rule); border-radius:6px; }
+${s} .va3-toolbar { position:relative; }
+${s} .va3-toolbar [data-va3-parts] { max-inline-size:100%; }
+${s} .va3-toolbar [data-va3-parts] > [role="group"] { position:absolute; inset-block-end:calc(100% + 4px); inset-inline-end:0; z-index:3; inline-size:min(18rem,100%); max-block-size:13rem; overflow:auto; padding:6px; background:var(--va-paper); border:1px solid var(--va-rule); border-radius:6px; }
+${s} .va3-toolbar [data-va3-parts] button { display:block; inline-size:100%; text-align:start; margin-block:3px; }
 ${s} .va3-range output { font:600 14px var(--va-sans); }
 ${s} .va3-range { inline-size:100%; margin-block-start:.6rem; }
 ${s} .va3-switch button { font-weight:650; }
-${s} .va3-detail { margin:.55rem 0 0; padding:.55rem .65rem; border-inline-start:3px solid var(--va-rule); background:var(--va-paper-2); min-height:1.3em; }
+${s} .va3-detail { margin:.55rem 0 0; padding:.35rem .65rem; border-inline-start:3px solid var(--va-rule); block-size:calc(2lh + .7rem); overflow:auto; }
+${s} .va3-states [data-sp-state-note] { block-size:2lh; overflow:auto; }
 ${s} .va3-help { margin:.45rem 0 0; color:var(--va-ink-3); font-size:14px; }
 ${s} .va3-legend { font-size:14px; color:var(--va-ink-3); margin:.38rem 0 0; }
 ${s} .va3-toolbar button:disabled { display:none; }
 ${s} .va3 [data-va3-static] ul { display:grid; gap:.3rem 1.2rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); padding-inline-start:1.2rem; }
 @container (max-width:560px) {
-  ${s} .va3 .sp-stage { aspect-ratio:1 / .88; }
+  ${s} .va3 .sp-stage { aspect-ratio:1 / 1.05; }
+  ${s} .va3 .va3-badge { font-size:13px; }
+  ${s} .va3 .va3-detail, ${s} .va3-states [data-sp-state-note] { block-size:calc(3lh + .7rem); }
   ${s} .va3 button.va3-label { font-size:.74rem; }
   ${s} .va3-states p:not(.va3-sr) { min-height:2.8em; }
 }

@@ -63,7 +63,7 @@ test('probe controls preserve the mounted frame and all live segments remain rea
       }
       const equation=fixture('equation-breakdown','advanced');
       await equation.locator('[data-va-inspection]').focus(); await page.keyboard.press('Home');
-      assert.ok(await equation.locator('math [data-va-focused]').evaluate(el=>el.localName==='mpadded' && el.getAttribute('lspace')==='4px' && parseFloat(getComputedStyle(el).outlineWidth)>=2));
+      assert.ok(await equation.locator('math [data-va-focused]').evaluate(el=>parseFloat(getComputedStyle(el).paddingLeft)>=4 && parseFloat(getComputedStyle(el).outlineWidth)>=2));
       const tokens=fixture('token-strip','advanced');
       assert.match(await tokens.textContent(),/0x10/);
       assert.equal(await tokens.locator('.token-piece').first().evaluate(el=>getComputedStyle(el).fontFeatureSettings),'"calt" 0');

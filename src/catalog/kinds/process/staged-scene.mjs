@@ -96,7 +96,7 @@ export function render({ parts, relations, stages, lock }) {
     const labels=contains ? [i+1] : [[p.label],...wrap].find(lines=>lines.every(line=>widthOf(line,17)<=available)) ?? [i+1];
     const lines = labels.length>1 && p.height<53 ? [i+1]:labels;
     const geometry=shape(p).replace(/^<[a-z]+/,tag=>`${tag} data-va-ring-under${p.shape==='diamond'?' data-va-ring-expand':''}`);
-    return `<g data-scene-part="${p.id}"${stages[0].focus.includes(p.id)?' class="p-active"':''}>${part(geometry,p.id,p.label,[['',p.description]],{x,y,order:i,readoutOnly:true})}<g ${link(p.id)}>${lines.map((label,j)=>text(x,(contains?p.y+13:y)+(j-(lines.length-1)/2)*19,String(label),'p-direct')).join('')}</g></g>`;
+    return `<g data-scene-part="${p.id}"${stages[0].focus.includes(p.id)?' class="p-active"':''}>${part(geometry,p.id,p.label,[['',p.description]],{x,y,order:i,readoutOnly:true})}<g ${link(p.id)}>${lines.map((label,j)=>text(x,(contains?p.y+13:y)+(j-(lines.length-1)/2)*25,String(label),'p-direct')).join('')}</g></g>`;
   }).join('');
   // Keep the authored coordinate system (including inspector anchors) while
   // trimming unused rows. Both the crop and its clearance stay fixed by stage.

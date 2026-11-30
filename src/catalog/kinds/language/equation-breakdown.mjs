@@ -44,7 +44,7 @@ function draw(nodes, index, terms, marked = true) {
   const op = text => wrap('mo',escape(text));
   const termMark=(i,body)=>{
     const {label,description}=terms[i];
-    return `<mpadded width="+8px" height="+4px" depth="+4px" lspace="4px" ${reading(`term-${i}`,label.replace(/_([0-9])/g,(_,digit)=>'₀₁₂₃₄₅₆₇₈₉'[digit]),description,'blue',`meaning-${i}`)}>${body}</mpadded>`;
+    return `<mrow ${reading(`term-${i}`,label.replace(/_([0-9])/g,(_,digit)=>'₀₁₂₃₄₅₆₇₈₉'[digit]),description,'blue',`meaning-${i}`)}>${body}</mrow>`;
   };
   switch (n.type) {
     case 'literal': return wrap(/^\d/.test(n.text) ? 'mn' : 'mi', escape(n.text));
@@ -73,7 +73,7 @@ export function render({ nodes, sides, terms }) {
 const scope = '[data-va-kind="equation-breakdown"]';
 export const styles = inspectionStyles(scope) + `
 ${scope} .eq-formula { font-size: clamp(28px, 5vw, 44px); padding:16px 4px; margin:0 0 12px; background:var(--va-paper); border:1px solid var(--va-grid); border-radius:8px; overflow:auto; }
-${scope} .eq-formula [data-va-part-datum] { cursor:default; }
+${scope} .eq-formula [data-va-part-datum] { cursor:default; padding:4px; }
 .va-frame ${scope} .eq-formula [data-va-focused] { outline:2px solid var(--va-blue-mark); outline-offset:-2px; background:var(--va-blue-tint); }
 ${scope} .eq-key { margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 16px; }
 ${scope} .eq-key > :last-child:nth-child(odd) { grid-column:1/-1; }

@@ -1,5 +1,5 @@
 {
-  "format": 1,
+  "format": 2,
   "writer": "pi",
   "totals": {
     "cells": 6,
@@ -25,6 +25,10 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "function-plot",
+        "multi-line"
+      ],
       "requestedKinds": [
         "multi-line",
         "function-plot"
@@ -90,6 +94,10 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "annotated-photo",
+        "concept-graph"
+      ],
       "requestedKinds": [
         "annotated-photo",
         "concept-graph"
@@ -155,6 +163,10 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "annotated-text",
+        "schematic-scene"
+      ],
       "requestedKinds": [
         "annotated-text",
         "schematic-scene"
@@ -220,6 +232,10 @@
       "compiledAfterRepair": 1,
       "fellBack": 0,
       "failed": 1,
+      "proposedKinds": [
+        "network-schematic",
+        "playback"
+      ],
       "requestedKinds": [
         "playback"
       ],
@@ -262,6 +278,11 @@
       "compiledAfterRepair": 1,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "function-plot",
+        "line",
+        "parameter-probe"
+      ],
       "requestedKinds": [
         "line",
         "parameter-probe"
@@ -411,6 +432,10 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "box",
+        "playback"
+      ],
       "requestedKinds": [
         "box",
         "playback"
@@ -498,6 +523,189 @@
       "quantity"
     ]
   },
+  "unusedFamiliesBySubject": {
+    "algebra": [
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "probe"
+    ],
+    "arithmetic": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "biology": [
+      "quantity",
+      "process",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "chemistry": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "computer-science": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "earth-science": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "economics": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "geometry": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "history-civics": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "language-literature": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "space",
+      "probe"
+    ],
+    "physics": [
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space"
+    ],
+    "statistics": [
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space"
+    ]
+  },
+  "neverProposedKinds": [
+    "bar",
+    "grouped-bar",
+    "stacked-bar",
+    "part-whole",
+    "area",
+    "slope",
+    "scatter",
+    "histogram",
+    "dot-strip",
+    "heatmap",
+    "threshold-bars",
+    "banded-bars",
+    "stat",
+    "value-table",
+    "flow",
+    "pipeline",
+    "cycle",
+    "timeline",
+    "sequence-strip",
+    "staged-scene",
+    "state-machine",
+    "exchange",
+    "routing",
+    "ordered-list",
+    "tree",
+    "layer-stack",
+    "block-diagram",
+    "set-diagram",
+    "cell-grid",
+    "split-diagram",
+    "lookup",
+    "comparison-matrix",
+    "side-by-side",
+    "relation-list",
+    "source-photo",
+    "sourced-photo",
+    "hotspot-photo",
+    "generated-illustration",
+    "annotated-illustration",
+    "before-after",
+    "image-pair",
+    "image-grid",
+    "image-sequence",
+    "token-strip",
+    "equation-breakdown",
+    "worked-solution",
+    "code-trace",
+    "analogy-map",
+    "definition-card",
+    "cross-section",
+    "exploded-view",
+    "plan-map",
+    "model-3d",
+    "system-3d",
+    "number-line",
+    "coordinate-plane",
+    "geometry-figure",
+    "parametric-curve",
+    "vector-diagram",
+    "vector-field",
+    "embedding-plot",
+    "contour",
+    "surface-3d",
+    "scatter-3d",
+    "sampler",
+    "view-toggle",
+    "predict-reveal",
+    "live-input",
+    "small-multiples"
+  ],
   "unusedKinds": [
     "bar",
     "grouped-bar",

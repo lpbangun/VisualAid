@@ -1,5 +1,46 @@
 {
-  "signature": "4239fd6d91384135ace55e088019c759e6a42a66a040f3e30dc607db22a3aefc",
-  "layout": {},
+  "signature": "6985d394800d48bb8e53e4597b8c31ecd0c657539883e3fcbecb91eb09e90b78",
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 24,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 24,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    },
+    "2": {
+      "390": {
+        "textBoxes": 16,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 16,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
   "diagnostics": []
 }

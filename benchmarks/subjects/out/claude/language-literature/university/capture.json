@@ -1,5 +1,26 @@
 {
-  "signature": "cab83e69f6c43507bd93b106ea51b1fd91f37b6695b8752c752efe34ccd4559d",
-  "layout": {},
+  "signature": "39a73d08fcdf02789753286c0e1d75a30ca9c3412d1e2e9ac25655a5592f04cd",
+  "layout": {
+    "2": {
+      "390": {
+        "textBoxes": 24,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 18,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
   "diagnostics": []
 }

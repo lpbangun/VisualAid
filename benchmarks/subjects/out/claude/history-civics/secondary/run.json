@@ -6,6 +6,10 @@
     {
       "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"pipeline\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"nodes\": [\n        { \"entity\": \"houses\", \"column\": 0, \"lane\": 0 },\n        { \"entity\": \"convention\", \"column\": 0, \"lane\": 1 },\n        { \"entity\": \"proposal\", \"column\": 1, \"lane\": 0 },\n        { \"entity\": \"ratify\", \"column\": 2, \"lane\": 0 },\n        { \"entity\": \"effect\", \"column\": 3, \"lane\": 0 }\n      ],\n      \"routes\": [\n        { \"relation\": \"a\" },\n        { \"relation\": \"b\" },\n        { \"relation\": \"c\" },\n        { \"relation\": \"d\" }\n      ],\n      \"spine\": {\n        \"sequence\": [\"houses\", \"proposal\", \"ratify\", \"effect\"],\n        \"links\": [\"a\", \"c\", \"d\"]\n      }\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"block-diagram\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"relationships\": [\"a\", \"b\", \"c\", \"d\"],\n      \"stages\": [\n        [\"houses\", \"convention\"],\n        [\"proposal\"],\n        [\"ratify\"],\n        [\"effect\"]\n      ]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"staged-scene\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"parts\": [\n        { \"entity\": \"houses\", \"shape\": \"rect\", \"x\": 8, \"y\": 30, \"width\": 96, \"height\": 50 },\n        { \"entity\": \"convention\", \"shape\": \"rect\", \"x\": 8, \"y\": 150, \"width\": 96, \"height\": 50 },\n        { \"entity\": \"proposal\", \"shape\": \"rect\", \"x\": 128, \"y\": 90, \"width\": 96, \"height\": 50 },\n        { \"entity\": \"ratify\", \"shape\": \"rect\", \"x\": 248, \"y\": 90, \"width\": 96, \"height\": 50 },\n        { \"entity\": \"effect\", \"shape\": \"rect\", \"x\": 368, \"y\": 90, \"width\": 96, \"height\": 50 }\n      ],\n      \"relations\": [\"a\", \"b\", \"c\", \"d\"],\n      \"order\": {\n        \"sequence\": [\"houses\", \"proposal\", \"ratify\", \"effect\"],\n        \"links\": [\"a\", \"c\", \"d\"]\n      },\n      \"focus\": [\n        [\"houses\", \"convention\"],\n        [\"proposal\"],\n        [\"ratify\"],\n        [\"effect\"]\n      ]\n    }\n  }\n]\n```",
       "elapsedMs": 18591
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\",\"c\",\"d\"],\"entities\":[\"houses\",\"convention\",\"proposal\",\"ratify\",\"effect\"]}}]\n```",
+      "elapsedMs": 3987
     }
   ],
   "slots": [
@@ -86,6 +90,35 @@
             "severity": "error"
           }
         ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "entities": [
+              "houses",
+              "convention",
+              "proposal",
+              "ratify",
+              "effect"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "0ab05753b8d603fd68325c14594b8ae53a4bf7eebcf1fc4be81462986de6650e",
+        "diagnostics": []
       }
     ],
     [

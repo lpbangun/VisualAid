@@ -1,0 +1,104 @@
+{
+  "format": 1,
+  "cell": "language-literature/primary",
+  "fingerprint": "0bc0c2c4ece3c432438be73b01ebf7aad80295bd2e8a5a7ae08cd99d8b4ba128",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"annotated-text\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"passage\": \"text\",\n      \"annotations\": [\"cat\", \"verb\", \"ribbon\", \"place\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"schematic-scene\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"parts\": [\n        { \"entity\": \"cat\", \"shape\": \"rect\", \"box\": { \"x\": 0, \"y\": 9, \"width\": 6, \"height\": 4 } },\n        { \"entity\": \"verb\", \"shape\": \"rect\", \"box\": { \"x\": 7, \"y\": 9, \"width\": 4, \"height\": 4 } },\n        { \"entity\": \"ribbon\", \"shape\": \"rect\", \"box\": { \"x\": 12, \"y\": 9, \"width\": 5, \"height\": 4 } },\n        { \"entity\": \"place\", \"shape\": \"rect\", \"box\": { \"x\": 18, \"y\": 9, \"width\": 6, \"height\": 4 } }\n      ],\n      \"notes\": [\"subject\", \"action\", \"object\", \"location\"]\n    }\n  }\n]\n```",
+      "elapsedMs": 14374
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-text",
+          "caption": "caption",
+          "fields": {
+            "passage": "text",
+            "annotations": [
+              "cat",
+              "verb",
+              "ribbon",
+              "place"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "annotated-text",
+        "kind": "annotated-text",
+        "revision": "6c104b224f53fd2113111c61e459e73cb4e66f52ae3bc2d816cf209379c08d2e",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "schematic-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "cat",
+                "shape": "rect",
+                "box": {
+                  "x": 0,
+                  "y": 9,
+                  "width": 6,
+                  "height": 4
+                }
+              },
+              {
+                "entity": "verb",
+                "shape": "rect",
+                "box": {
+                  "x": 7,
+                  "y": 9,
+                  "width": 4,
+                  "height": 4
+                }
+              },
+              {
+                "entity": "ribbon",
+                "shape": "rect",
+                "box": {
+                  "x": 12,
+                  "y": 9,
+                  "width": 5,
+                  "height": 4
+                }
+              },
+              {
+                "entity": "place",
+                "shape": "rect",
+                "box": {
+                  "x": 18,
+                  "y": 9,
+                  "width": 6,
+                  "height": 4
+                }
+              }
+            ],
+            "notes": [
+              "subject",
+              "action",
+              "object",
+              "location"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "schematic-scene",
+        "kind": "schematic-scene",
+        "revision": "bfe3fc15130347534818a546781fc95e7f205773101afac0dcd1e0883de066f3",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

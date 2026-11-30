@@ -1,0 +1,174 @@
+{
+  "format": 1,
+  "cell": "physics/university",
+  "fingerprint": "7b8508c3c85ff419ce440e99fc3cac456539935840fe9529194282c6babafeb6",
+  "turns": [
+    {
+      "raw": "[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"function-plot\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"charging\",\n      \"curves\": [\n        {\n          \"formula\": \"formula\",\n          \"name\": \"charging-title\"\n        }\n      ],\n      \"domain\": [0, 5],\n      \"yDomain\": [0, 10]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"charging\",\n      \"events\": [\n        {\n          \"label\": \"tau\",\n          \"row\": 1\n        }\n      ],\n      \"band\": {\n        \"label\": \"slope\",\n        \"from\": 1,\n        \"through\": 5\n      }\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"stat\",\n    \"caption\": \"tau\",\n    \"fields\": {\n      \"dataset\": \"charging\",\n      \"headline\": 1,\n      \"comparison\": 0\n    }\n  }\n]",
+      "elapsedMs": 9399
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"number-line\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"charging\"}}]\n```",
+      "elapsedMs": 6569
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"charging\",\"curves\":[{\"formula\":\"formula\",\"name\":\"charging-title\"}],\"domain\":[0,5],\"yDomain\":[0,10]}}]",
+      "elapsedMs": 2983
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "charging",
+            "curves": [
+              {
+                "formula": "formula",
+                "name": "charging-title"
+              }
+            ],
+            "domain": [
+              0,
+              5
+            ],
+            "yDomain": [
+              0,
+              10
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "function-plot",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields/dataset",
+            "message": "Checkpoints must match the first formula at their x values (within dataset precision).",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "number-line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "charging"
+          }
+        },
+        "ok": false,
+        "requestedKind": "number-line",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields/dataset",
+            "message": "Use a categorical dataset of named positions.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "charging",
+            "curves": [
+              {
+                "formula": "formula",
+                "name": "charging-title"
+              }
+            ],
+            "domain": [
+              0,
+              5
+            ],
+            "yDomain": [
+              0,
+              10
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "function-plot",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields/dataset",
+            "message": "Checkpoints must match the first formula at their x values (within dataset precision).",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "charging",
+            "events": [
+              {
+                "label": "tau",
+                "row": 1
+              }
+            ],
+            "band": {
+              "label": "slope",
+              "from": 1,
+              "through": 5
+            }
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "f6853222fbfdf86c039d5c746829160360728d7b3997a55ea4df5f8e23e88e6c",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "stat",
+          "caption": "tau",
+          "fields": {
+            "dataset": "charging",
+            "headline": 1,
+            "comparison": 0
+          }
+        },
+        "ok": true,
+        "requestedKind": "stat",
+        "kind": "stat",
+        "revision": "1f8458620584b02e986898e1dd7644660b98e6e3f878dfd4f70f6b36bec8c540",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

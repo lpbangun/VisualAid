@@ -1,6 +1,3 @@
 {
-  "issue": {
-    "code": "writer-rate-limited",
-    "message": "Claude subscription usage limit reached (HTTP 429)."
-  }
+  "issue": null
 }

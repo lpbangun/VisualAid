@@ -1,5 +1,10 @@
-Pi was run on six cells. Three overlap with completed Claude cells (algebra secondary, biology secondary and statistics secondary). This is a qualitative comparison, not a matched matrix or a runtime ranking. The other three cells probe areas where Claude supplied no output before its limit.
+## Poor answers that compiled
 
-- [Language and literature primary, annotated text · 1200](language-literature/primary/screenshots/1-1200.png) / [390](language-literature/primary/screenshots/1-390.png): the two underlined spans and numbered notes point straight to subject and verb. Annotation does useful work rather than repeating the whole sentence as a diagram.
-- [Physics university, parameter probe · 1200](physics/university/screenshots/2-1200.png) / [390](physics/university/screenshots/2-390.png): **compiled, but a poor answer.** The annotation identifying the constant percentage is cut off on the left at desktop and on both sides at mobile. The slider starts at 2 and runs to 5, so it cannot highlight 1, the point the question asks about. The plot labels illustrative model outputs as “measured points.” This is both a layout defect and a mismatch between the selected child encoding and the source.
+Pi was run on six cells, all now covered by the resumed Claude matrix. These are notes from the original Pi sample, not a full Pi visual audit or a runtime ranking.
+
+- [Physics university, parameter probe · 1200](physics/university/screenshots/2-1200.png) / [390](physics/university/screenshots/2-390.png): **library rendering** cuts the annotation identifying the constant percentage off on the left at desktop and on both sides at mobile, and labels illustrative outputs “measured points.” **Writer choice** puts slider positions at 2–5, so it cannot highlight 1, the value the question asks about.
+
+For contrast, the [language and literature primary annotated text](language-literature/primary/screenshots/1-1200.png) uses two underlined spans and numbered notes to point straight to the subject and verb.
+
+## Compiler constraint encountered
 - **Physics primary, rejected slot:** `network-schematic` asks for a claim ID whose literal text is “Open” or “Closed.” The passage has both states as complete sentences, but those individual state labels were not supplied as separate claim IDs. The field schema does not express that literal-value requirement. Adding individual admitted state labels would remove this benchmark evidence limitation in a next revision; this comparison retains the original evidence and failure.

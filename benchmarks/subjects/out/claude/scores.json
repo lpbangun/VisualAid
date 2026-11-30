@@ -1,20 +1,20 @@
 {
-  "format": 1,
+  "format": 2,
   "writer": "claude",
   "totals": {
     "cells": 36,
-    "completeCells": 29,
+    "completeCells": 36,
     "matrixCells": 36,
-    "writerBlockedCells": 7,
-    "attempted": 85,
-    "submissions": 99,
-    "compiledFirstTry": 72,
-    "compiledAfterRepair": 12,
+    "writerBlockedCells": 0,
+    "attempted": 101,
+    "submissions": 125,
+    "compiledFirstTry": 83,
+    "compiledAfterRepair": 15,
     "fellBack": 0,
-    "failed": 1,
-    "screenshots": 168,
-    "layoutFlags": 20,
-    "compileRate": 0.9882352941176471
+    "failed": 3,
+    "screenshots": 196,
+    "layoutFlags": 21,
+    "compileRate": 0.9702970297029703
   },
   "cells": {
     "algebra/primary": {
@@ -25,6 +25,11 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "line",
+        "lookup",
+        "parameter-probe"
+      ],
       "requestedKinds": [
         "line",
         "lookup",
@@ -122,6 +127,10 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "function-plot",
+        "multi-line"
+      ],
       "requestedKinds": [
         "multi-line",
         "function-plot"
@@ -187,6 +196,10 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "function-plot",
+        "scatter"
+      ],
       "requestedKinds": [
         "function-plot",
         "scatter"
@@ -252,6 +265,11 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "bar",
+        "part-whole",
+        "split-diagram"
+      ],
       "requestedKinds": [
         "part-whole",
         "split-diagram",
@@ -339,6 +357,11 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "bar",
+        "number-line",
+        "stat"
+      ],
       "requestedKinds": [
         "bar",
         "number-line",
@@ -444,6 +467,12 @@
       "compiledAfterRepair": 2,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "dot-strip",
+        "grouped-bar",
+        "playback",
+        "scatter"
+      ],
       "requestedKinds": [
         "scatter",
         "dot-strip",
@@ -531,6 +560,11 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "flow",
+        "schematic-scene",
+        "staged-scene"
+      ],
       "requestedKinds": [
         "staged-scene",
         "schematic-scene",
@@ -628,6 +662,11 @@
       "compiledAfterRepair": 1,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "annotated-photo",
+        "concept-graph",
+        "hotspot-photo"
+      ],
       "requestedKinds": [
         "annotated-photo",
         "hotspot-photo",
@@ -715,6 +754,12 @@
       "compiledAfterRepair": 1,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "function-plot",
+        "line",
+        "scatter",
+        "threshold-bars"
+      ],
       "requestedKinds": [
         "function-plot",
         "line",
@@ -807,6 +852,11 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "concept-graph",
+        "schematic-scene",
+        "staged-scene"
+      ],
       "requestedKinds": [
         "staged-scene",
         "schematic-scene",
@@ -913,6 +963,11 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "comparison-matrix",
+        "grouped-bar",
+        "slope"
+      ],
       "requestedKinds": [
         "grouped-bar",
         "slope",
@@ -1000,6 +1055,11 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "function-plot",
+        "line",
+        "playback"
+      ],
       "requestedKinds": [
         "function-plot",
         "line",
@@ -1107,6 +1167,13 @@
       "compiledAfterRepair": 2,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "line",
+        "lookup",
+        "number-line",
+        "threshold-bars",
+        "value-table"
+      ],
       "requestedKinds": [
         "line",
         "value-table",
@@ -1199,6 +1266,11 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "concept-graph",
+        "flow",
+        "staged-scene"
+      ],
       "requestedKinds": [
         "staged-scene",
         "flow",
@@ -1286,6 +1358,11 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "concept-graph",
+        "grouped-bar",
+        "slope"
+      ],
       "requestedKinds": [
         "grouped-bar",
         "concept-graph",
@@ -1373,6 +1450,12 @@
       "compiledAfterRepair": 1,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "block-diagram",
+        "pipeline",
+        "plan-map",
+        "staged-scene"
+      ],
       "requestedKinds": [
         "plan-map",
         "staged-scene",
@@ -1461,6 +1544,12 @@
       "compiledAfterRepair": 1,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "coordinate-plane",
+        "line",
+        "scatter",
+        "view-toggle"
+      ],
       "requestedKinds": [
         "line",
         "coordinate-plane",
@@ -1558,6 +1647,10 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "concept-graph",
+        "cross-section"
+      ],
       "requestedKinds": [
         "cross-section",
         "concept-graph"
@@ -1623,6 +1716,10 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "coordinate-plane",
+        "line"
+      ],
       "requestedKinds": [
         "line",
         "coordinate-plane"
@@ -1698,6 +1795,12 @@
       "compiledAfterRepair": 1,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "grouped-bar",
+        "multi-line",
+        "playback",
+        "scatter"
+      ],
       "requestedKinds": [
         "multi-line",
         "playback",
@@ -1785,6 +1888,11 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "function-plot",
+        "grouped-bar",
+        "multi-line"
+      ],
       "requestedKinds": [
         "function-plot",
         "grouped-bar",
@@ -1872,6 +1980,11 @@
       "compiledAfterRepair": 1,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "bar",
+        "comparison-matrix",
+        "side-by-side"
+      ],
       "requestedKinds": [
         "side-by-side",
         "bar"
@@ -1937,6 +2050,12 @@
       "compiledAfterRepair": 1,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "concept-graph",
+        "coordinate-plane",
+        "relation-list",
+        "schematic-scene"
+      ],
       "requestedKinds": [
         "relation-list",
         "schematic-scene",
@@ -2024,6 +2143,12 @@
       "compiledAfterRepair": 1,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "concept-graph",
+        "coordinate-plane",
+        "relation-list",
+        "schematic-scene"
+      ],
       "requestedKinds": [
         "schematic-scene",
         "concept-graph",
@@ -2111,6 +2236,11 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "concept-graph",
+        "flow",
+        "staged-scene"
+      ],
       "requestedKinds": [
         "flow",
         "staged-scene",
@@ -2192,17 +2322,25 @@
     },
     "history-civics/secondary": {
       "attempted": 3,
-      "submissions": 3,
-      "writerTurns": 1,
+      "submissions": 4,
+      "writerTurns": 2,
       "compiledFirstTry": 2,
-      "compiledAfterRepair": 0,
+      "compiledAfterRepair": 1,
       "fellBack": 0,
-      "failed": 1,
+      "failed": 0,
+      "proposedKinds": [
+        "block-diagram",
+        "concept-graph",
+        "pipeline",
+        "staged-scene"
+      ],
       "requestedKinds": [
+        "concept-graph",
         "block-diagram",
         "staged-scene"
       ],
       "kinds": [
+        "concept-graph",
         "block-diagram",
         "staged-scene"
       ],
@@ -2210,11 +2348,28 @@
         "process",
         "structure"
       ],
-      "writerIssue": {
-        "code": "writer-rate-limited",
-        "message": "Claude subscription usage limit reached (HTTP 429)."
-      },
+      "writerIssue": null,
       "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 40,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 30,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
         "2": {
           "390": {
             "textBoxes": 40,
@@ -2266,6 +2421,11 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "concept-graph",
+        "flow",
+        "staged-scene"
+      ],
       "requestedKinds": [
         "flow",
         "staged-scene",
@@ -2356,111 +2516,456 @@
       "browserDiagnostics": []
     },
     "language-literature/primary": {
-      "attempted": 0,
-      "submissions": 0,
-      "writerTurns": 0,
-      "compiledFirstTry": 0,
+      "attempted": 2,
+      "submissions": 2,
+      "writerTurns": 1,
+      "compiledFirstTry": 2,
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
-      "requestedKinds": [],
-      "kinds": [],
-      "families": [],
-      "writerIssue": {
-        "code": "writer-rate-limited",
-        "message": "Claude subscription usage limit reached (HTTP 429)."
+      "proposedKinds": [
+        "annotated-text",
+        "schematic-scene"
+      ],
+      "requestedKinds": [
+        "annotated-text",
+        "schematic-scene"
+      ],
+      "kinds": [
+        "annotated-text",
+        "schematic-scene"
+      ],
+      "families": [
+        "language",
+        "scene"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 24,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 24,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 16,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 16,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
       },
-      "layout": {},
       "browserDiagnostics": []
     },
     "language-literature/secondary": {
-      "attempted": 0,
-      "submissions": 0,
-      "writerTurns": 0,
-      "compiledFirstTry": 0,
+      "attempted": 3,
+      "submissions": 3,
+      "writerTurns": 1,
+      "compiledFirstTry": 3,
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
-      "requestedKinds": [],
-      "kinds": [],
-      "families": [],
-      "writerIssue": {
-        "code": "writer-rate-limited",
-        "message": "Claude subscription usage limit reached (HTTP 429)."
+      "proposedKinds": [
+        "annotated-text",
+        "concept-graph",
+        "predict-reveal"
+      ],
+      "requestedKinds": [
+        "concept-graph",
+        "annotated-text",
+        "predict-reveal"
+      ],
+      "kinds": [
+        "concept-graph",
+        "annotated-text",
+        "predict-reveal"
+      ],
+      "families": [
+        "language",
+        "probe",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 21,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 16,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 20,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 20,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 20,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 14,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
       },
-      "layout": {},
       "browserDiagnostics": []
     },
     "language-literature/university": {
-      "attempted": 0,
-      "submissions": 0,
-      "writerTurns": 0,
-      "compiledFirstTry": 0,
+      "attempted": 2,
+      "submissions": 4,
+      "writerTurns": 3,
+      "compiledFirstTry": 1,
       "compiledAfterRepair": 0,
       "fellBack": 0,
-      "failed": 0,
-      "requestedKinds": [],
-      "kinds": [],
-      "families": [],
-      "writerIssue": {
-        "code": "writer-rate-limited",
-        "message": "Claude subscription usage limit reached (HTTP 429)."
+      "failed": 1,
+      "proposedKinds": [
+        "annotated-text",
+        "block-diagram",
+        "concept-graph"
+      ],
+      "requestedKinds": [
+        "concept-graph"
+      ],
+      "kinds": [
+        "concept-graph"
+      ],
+      "families": [
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "2": {
+          "390": {
+            "textBoxes": 24,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
       },
-      "layout": {},
       "browserDiagnostics": []
     },
     "physics/primary": {
-      "attempted": 0,
-      "submissions": 0,
-      "writerTurns": 0,
-      "compiledFirstTry": 0,
-      "compiledAfterRepair": 0,
+      "attempted": 3,
+      "submissions": 7,
+      "writerTurns": 3,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 1,
       "fellBack": 0,
-      "failed": 0,
-      "requestedKinds": [],
-      "kinds": [],
-      "families": [],
-      "writerIssue": {
-        "code": "writer-rate-limited",
-        "message": "Claude subscription usage limit reached (HTTP 429)."
+      "failed": 1,
+      "proposedKinds": [
+        "concept-graph",
+        "cycle",
+        "network-schematic",
+        "playback",
+        "relation-list"
+      ],
+      "requestedKinds": [
+        "relation-list",
+        "concept-graph"
+      ],
+      "kinds": [
+        "relation-list",
+        "concept-graph"
+      ],
+      "families": [
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "2": {
+          "390": {
+            "textBoxes": 18,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 16,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 25,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 15,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
       },
-      "layout": {},
       "browserDiagnostics": []
     },
     "physics/secondary": {
-      "attempted": 0,
-      "submissions": 0,
-      "writerTurns": 0,
-      "compiledFirstTry": 0,
-      "compiledAfterRepair": 0,
+      "attempted": 3,
+      "submissions": 4,
+      "writerTurns": 2,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 1,
       "fellBack": 0,
       "failed": 0,
-      "requestedKinds": [],
-      "kinds": [],
-      "families": [],
-      "writerIssue": {
-        "code": "writer-rate-limited",
-        "message": "Claude subscription usage limit reached (HTTP 429)."
+      "proposedKinds": [
+        "comparison-matrix",
+        "grouped-bar",
+        "multi-line",
+        "scatter"
+      ],
+      "requestedKinds": [
+        "multi-line",
+        "scatter",
+        "comparison-matrix"
+      ],
+      "kinds": [
+        "multi-line",
+        "scatter",
+        "comparison-matrix"
+      ],
+      "families": [
+        "quantity",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 20,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 23,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 16,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 20,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 19,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 19,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
       },
-      "layout": {},
       "browserDiagnostics": []
     },
     "physics/university": {
-      "attempted": 0,
-      "submissions": 0,
-      "writerTurns": 0,
-      "compiledFirstTry": 0,
+      "attempted": 3,
+      "submissions": 5,
+      "writerTurns": 3,
+      "compiledFirstTry": 2,
       "compiledAfterRepair": 0,
       "fellBack": 0,
-      "failed": 0,
-      "requestedKinds": [],
-      "kinds": [],
-      "families": [],
-      "writerIssue": {
-        "code": "writer-rate-limited",
-        "message": "Claude subscription usage limit reached (HTTP 429)."
+      "failed": 1,
+      "proposedKinds": [
+        "function-plot",
+        "line",
+        "number-line",
+        "stat"
+      ],
+      "requestedKinds": [
+        "line",
+        "stat"
+      ],
+      "kinds": [
+        "line",
+        "stat"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "2": {
+          "390": {
+            "textBoxes": 20,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "The charging slope decreases as the gap shrinks.",
+                "10"
+              ]
+            ],
+            "clips": [
+              {
+                "item": "The charging slope decreases as the gap shrinks.",
+                "at": "figure"
+              }
+            ],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 21,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "3": {
+          "390": {
+            "textBoxes": 12,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 10,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
       },
-      "layout": {},
       "browserDiagnostics": []
     },
     "statistics/primary": {
@@ -2471,6 +2976,11 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "bar",
+        "part-whole",
+        "split-diagram"
+      ],
       "requestedKinds": [
         "part-whole",
         "split-diagram",
@@ -2558,6 +3068,11 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "box",
+        "dot-strip",
+        "predict-reveal"
+      ],
       "requestedKinds": [
         "box",
         "dot-strip",
@@ -2645,6 +3160,11 @@
       "compiledAfterRepair": 0,
       "fellBack": 0,
       "failed": 0,
+      "proposedKinds": [
+        "bar",
+        "part-whole",
+        "split-diagram"
+      ],
       "requestedKinds": [
         "part-whole",
         "split-diagram",
@@ -2780,14 +3300,144 @@
       "process",
       "structure"
     ],
-    "language-literature": [],
-    "physics": [],
+    "language-literature": [
+      "language",
+      "probe",
+      "scene",
+      "structure"
+    ],
+    "physics": [
+      "quantity",
+      "structure"
+    ],
     "statistics": [
       "probe",
       "quantity",
       "structure"
     ]
   },
+  "unusedFamiliesBySubject": {
+    "algebra": [
+      "process",
+      "image",
+      "language",
+      "scene"
+    ],
+    "arithmetic": [
+      "process",
+      "image",
+      "language",
+      "scene"
+    ],
+    "biology": [
+      "language",
+      "probe"
+    ],
+    "chemistry": [
+      "image",
+      "language"
+    ],
+    "computer-science": [
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "earth-science": [
+      "image",
+      "language",
+      "probe"
+    ],
+    "economics": [
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene"
+    ],
+    "geometry": [
+      "process",
+      "image",
+      "language",
+      "space",
+      "probe"
+    ],
+    "history-civics": [
+      "quantity",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "language-literature": [
+      "quantity",
+      "process",
+      "image",
+      "space"
+    ],
+    "physics": [
+      "process",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "statistics": [
+      "process",
+      "image",
+      "language",
+      "scene",
+      "space"
+    ]
+  },
+  "neverProposedKinds": [
+    "stacked-bar",
+    "area",
+    "histogram",
+    "heatmap",
+    "banded-bars",
+    "timeline",
+    "sequence-strip",
+    "state-machine",
+    "exchange",
+    "routing",
+    "ordered-list",
+    "tree",
+    "layer-stack",
+    "set-diagram",
+    "cell-grid",
+    "source-photo",
+    "sourced-photo",
+    "generated-illustration",
+    "annotated-illustration",
+    "before-after",
+    "image-pair",
+    "image-grid",
+    "image-sequence",
+    "token-strip",
+    "equation-breakdown",
+    "worked-solution",
+    "code-trace",
+    "analogy-map",
+    "definition-card",
+    "exploded-view",
+    "model-3d",
+    "system-3d",
+    "geometry-figure",
+    "parametric-curve",
+    "vector-diagram",
+    "vector-field",
+    "embedding-plot",
+    "contour",
+    "surface-3d",
+    "scatter-3d",
+    "sampler",
+    "live-input",
+    "small-multiples"
+  ],
   "unusedKinds": [
     "stacked-bar",
     "area",
@@ -2815,7 +3465,6 @@
     "image-pair",
     "image-grid",
     "image-sequence",
-    "annotated-text",
     "token-strip",
     "equation-breakdown",
     "worked-solution",

@@ -1,6 +1,26 @@
 {
-  "signature": "5bd80aa057cfcd46f6c789b3ebbdce32fbfa29a2acb64655bbe5c2fe23f0a726",
+  "signature": "dd68c7826c0b0e4be442cd28a148cc3fc9f8edf87373a041a2408afe6e694f9c",
   "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 40,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 30,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    },
     "2": {
       "390": {
         "textBoxes": 40,

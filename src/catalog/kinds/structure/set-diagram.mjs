@@ -76,7 +76,8 @@ $ .st-region-3 { fill:var(--va-paper-3); }
 $ .st-ring { fill:none; stroke:var(--va-hue-mark); stroke-width:2; stroke-linecap:round; pointer-events:stroke; }
 $ :is(.st-set-key,.st-region-grid) { list-style:none; padding:0; margin:0; }
 $ .st-set-key, $ .st-region-code { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
-$ .st-region-code { inline-size:6.6rem; flex:none; }
+$ .st-region-code { inline-size:7rem; flex:none; flex-wrap:nowrap; }
+$ .st-region-code svg { inline-size:14px; }
 $ .st-area-note { color:var(--va-ink-3); }
 @media (forced-colors:active) { $ .st-ring { stroke:currentColor; } }
 `);

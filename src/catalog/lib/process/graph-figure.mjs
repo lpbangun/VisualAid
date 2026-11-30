@@ -14,7 +14,7 @@ export function graphFigure(layoutGraph, { nodes, edges, stages, spine, stageNam
   const nodeKey = id => `node-${id}`;
   const indexed = edges.map((edge, i) => ({ ...edge, i }));
   function variant(compact) {
-    const { ranks, placed, connections, fans, bands, height, sheetWidth } = layoutGraph(nodes, indexed, stages, spine, compact, {states});
+    const { ranks, placed, connections, fans, bands, height, sheetWidth } = layoutGraph(nodes, indexed, stages, spine, compact, {states,tree});
     const occupied = [...placed.values()];
     const routes = [...connections.map(c=>c.points), ...fans.flatMap(f=>[f.points,f.bus])].flatMap(segments);
     const routeBoxes = routes.map(([[x,y],[u,v]]) => ({ x:Math.min(x,u), y:Math.min(y,v), w:Math.abs(x-u), h:Math.abs(y-v) }));
@@ -85,7 +85,7 @@ export function graphFigure(layoutGraph, { nodes, edges, stages, spine, stageNam
     };
     const arrow = (points, key, color) => {
       const [[x,y],[u,v]] = segments(points).at(-1), len = Math.hypot(u-x,v-y);
-      const dx = (u-x)/len, dy = (v-y)/len, h = compact ? 9 : 11, w = h/2, bx = u-h*dx, by = v-h*dy;
+      const dx = (u-x)/len, dy = (v-y)/len, h = compact ? 12 : 13, w = h/2, bx = u-h*dx, by = v-h*dy;
       return `<path class="dg-tip" ${link(key)} data-va-hue="${color.id}" d="M ${u} ${v} L ${bx+dy*w} ${by-dx*w} L ${bx-dy*w} ${by+dx*w} Z"/>`;
     };
     const labels = [], tips = [];
@@ -93,7 +93,7 @@ export function graphFigure(layoutGraph, { nodes, edges, stages, spine, stageNam
       const color = paint(edge.from), key = edgeId(edge.i), [x,y] = anchor(points);
       const dash = feedback ? '7 5' : tree ? 'none' : edge.kind !== 'flow' && color.id === 'blue' ? '3 5' : lineStyle(color);
       const description = `${byId.get(edge.from).label} ${edge.kind === 'flow' ? '→' : '—'} ${byId.get(edge.to).label}`;
-      labels.push((edge.label && (!compact || states) && badge(points,`${edge.i+1} · ${edge.label.replace('Over-temperature', 'Over-\u200btemperature')}`,key,color,true)) || badge(points,edge.i+1,key,color));
+      labels.push((edge.label && !compact && !states && badge(points,`${edge.i+1} · ${edge.label.replace('Over-temperature', 'Over-\u200btemperature')}`,key,color,true)) || badge(points,edge.i+1,key,color));
       if (edge.kind === 'flow' && !tree) tips.push(arrow(points,key,color));
       const d = strokePath(points);
       return `<path class="dg-halo" d="${d}"/>` + part(`<path class="dg-wire${feedback ? ' dg-feedback' : ''}" data-dg-edge="${escape(edge.id ?? `${edge.from}-${edge.to}`)}" data-va-hue="${color.id}" stroke-dasharray="${dash}" d="${d}"/>`, key, edge.label || description, [['',edge.label ? description : edge.text], ['', edge.label ? edge.text : '']], { x,y,route:points,order:nodes.length+edge.i,hue:color.id,readoutOnly:true });
@@ -108,7 +108,7 @@ export function graphFigure(layoutGraph, { nodes, edges, stages, spine, stageNam
       const b = placed.get(id), node = byId.get(id), color = paint(id), key = nodeKey(id);
       const {x,y,w,h,center} = b;
       return `<g data-dg-node="${escape(id)}" data-va-hue="${color.id}">`+
-        part(`<rect class="dg-block" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`,key,node.label,[['',node.description]], {x:center,y:y+h/2,order:node.i,hue:color.id,readoutOnly:true})+
+        part(`<rect data-va-ring-under class="dg-block" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`,key,node.label,[['',node.description]], {x:center,y:y+h/2,order:node.i,hue:color.id,readoutOnly:true})+
         `<foreignObject class="dg-copy-box" x="${x+12}" y="${y+4}" width="${w-24}" height="${h-8}"><div class="dg-copy" ${link(key)}><bdi>${escape(node.label)}</bdi></div></foreignObject></g>`;
     }).join('');
     return `<div class="dg-variant dg-${compact ? 'compact' : 'wide'}"><svg ${svgPlot} class="dg-sheet" viewBox="0 0 ${sheetWidth} ${height}" width="${sheetWidth}" height="${height}" aria-hidden="true" focusable="false">${meta}${wires}${trunk}${blocks}<g data-va-arrowheads>${tips.join('')}</g>${labels.join('')}</svg></div>`;

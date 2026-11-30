@@ -71,7 +71,8 @@ $ .cmp-bar { min-inline-size:3px; }
 $ .cmp-dot { inline-size:12px; block-size:12px; border-radius:50%; translate:-50% -50%; }
 $ .cmp-printed { justify-self:end; padding-inline-start:3px; text-align:end; overflow-wrap:anywhere; font-weight:600; }
 $ [data-va-plot="dom"] .cmp-mark[data-va-focused] { outline:2px solid var(--va-blue-mark); outline-offset:3px; box-shadow:0 0 0 3px var(--va-paper); }
-$ [data-va-plot="dom"] .cmp-dot[data-va-focused] { border-radius:50%; }
-$ [data-va-plot="dom"] td[data-va-focused] { outline-offset:-3px; }
+$ [data-va-plot="dom"] .cmp-dot[data-va-focused] { outline:none; border-radius:50%; box-shadow:0 0 0 2px var(--va-blue-mark); border:2px solid var(--va-paper); }
+$ [data-va-plot="dom"] td[data-va-focused] { outline-offset:-4px; }
+@media (max-width:450px) { $ .cmp-measure { min-block-size:24px; } $ .cmp-group { padding-block:4px; } }
 @media (forced-colors:active) { $ :is(.cmp-mark,.cmp-meter i) { background:currentColor; } }
 `);

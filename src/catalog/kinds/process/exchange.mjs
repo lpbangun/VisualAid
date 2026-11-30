@@ -33,8 +33,9 @@ export function render({ people, exchanges }) {
   const arrows=exchanges.map((m,i)=>{
     const {x:start,hue}=get.get(m.from), end=get.get(m.to).x, y=78+row*i, key=`msg-${i}`, x=(start+end)/2;
     const route=[[start,y],[end,y]], title=m.message||`Message ${i+1}`;
-    const label=`${i+1} · ${title}`, labelWidth=Math.min(width-8,Math.max(48,label.length*7.3));
-    const labelX=Math.max(4,Math.min(width-labelWidth-4,x-labelWidth/2));
+    const label=people.length>2 ? String(i+1) : `${i+1} · ${title}`;
+    const labelWidth=Math.min(step-14,Math.max(24,label.length*7.3+8));
+    const labelX=Math.max(4,Math.min(width-labelWidth-4,Math.min(start,end)+step/2-labelWidth/2));
     // Use a separate reading lane even on the widest specimen: this keeps
     // lifeline-to-lifeline direction readable as the labels grow.
     return `<g data-va-hue="${hue.id}">${part(`<path class="ex-line" stroke-dasharray="${lineStyle(hue)}" d="M${start} ${y}H${end}"/>`,key,title,[['From',m.fromEntity.label],['To',m.toEntity.label],['Message',m.text]],{x,y,route,order:people.length+i,hue:hue.id,readoutOnly:true})}<g ${link(key)}>${arrow(end,y,Math.sign(end-start),0,'ex-tip')}</g><circle class="ex-tip" ${link(key)} cx="${start}" cy="${y}" r="3"/>

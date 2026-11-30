@@ -93,10 +93,10 @@ export function render({ parts, relations, stages, lock }) {
     const available=p.width*(p.shape==='diamond'?.60:p.shape==='ellipse'?.82:.93)-4;
     const words=p.label.split(' ');
     const wrap=words.slice(1).map((_,j)=>[words.slice(0,j+1).join(' '),words.slice(j+1).join(' ')]);
-    const labels=contains ? [i+1] : [[p.label],...wrap].find(lines=>lines.every(line=>widthOf(line,19)<=available)) ?? [i+1];
+    const labels=contains ? [i+1] : [[p.label],...wrap].find(lines=>lines.every(line=>widthOf(line,17)<=available)) ?? [i+1];
     const lines = labels.length>1 && p.height<53 ? [i+1]:labels;
-    const geometry=p.shape==='diamond' ? shape(p).replace('<path', '<path data-va-ring-expand') : shape(p);
-    return `<g data-scene-part="${p.id}"${stages[0].focus.includes(p.id)?' class="p-active"':''}>${part(geometry,p.id,p.label,[['',p.description]],{x,y,order:i,readoutOnly:true})}<g ${link(p.id)}>${lines.map((label,j)=>text(x,(contains?p.y+13:y)+(j-(lines.length-1)/2)*23,String(label),'p-direct')).join('')}</g></g>`;
+    const geometry=shape(p).replace(/^<[a-z]+/,tag=>`${tag} data-va-ring-under${p.shape==='diamond'?' data-va-ring-expand':''}`);
+    return `<g data-scene-part="${p.id}"${stages[0].focus.includes(p.id)?' class="p-active"':''}>${part(geometry,p.id,p.label,[['',p.description]],{x,y,order:i,readoutOnly:true})}<g ${link(p.id)}>${lines.map((label,j)=>text(x,(contains?p.y+13:y)+(j-(lines.length-1)/2)*19,String(label),'p-direct')).join('')}</g></g>`;
   }).join('');
   // Keep the authored coordinate system (including inspector anchors) while
   // trimming unused rows. Both the crop and its clearance stay fixed by stage.
@@ -158,7 +158,7 @@ export const styles = stylesFor(id) + canalStyles + visualStyles(id, `
 & .p-scene-diagram, & .p-stage-deck { max-inline-size: 36rem; margin-inline:auto; }
 & .p-figure { max-inline-size: 31rem; }
 & .p-figure.canal-lock { max-inline-size: 28rem; }
-& .p-figure .p-direct { font: 600 19px var(--va-sans); }
+& .p-figure .p-direct { font: 600 18px var(--va-sans); }
 @media (min-width: 600px) { & .p-figure .p-direct { font-size:17px; } }
 & .p-connector { fill:none; stroke:var(--va-blue-ink); stroke-width:2; stroke-linecap:round; vector-effect:non-scaling-stroke; pointer-events:stroke; }
 & .p-connector-tip { fill:var(--va-blue-ink); }

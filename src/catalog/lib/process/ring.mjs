@@ -31,10 +31,10 @@ export function ringDiagram(steps, captions) {
       !labelBoxes.some(b=>Math.abs(cx-b.cx)<(w+b.w)/2+6 && Math.abs(cy-b.cy)<(h+b.h)/2+6);
     let label=captions[i];
     const words=label.split(' ');
-    let w=Math.min(142,Math.max(72,12+Math.max(...words.map(word=>word.length*8)),12+label.length*7));
+    let w=Math.min(168,Math.max(72,18+Math.max(...words.map(word=>word.length*9)),18+label.length*8.5));
     let lines=1, line=0;
-    for (const word of words) { const n=word.length*8; if (line && line+n>w-10) {lines++;line=0;} line+=n+4; }
-    let h=Math.max(26,lines*17+8);
+    for (const word of words) { const n=word.length*9; if (line && line+n>w-14) {lines++;line=0;} line+=n+4; }
+    let h=Math.max(27,lines*18+9);
     const candidates=Array.from({length:34},(_,i)=>15+i*10).flatMap(cx=>Array.from({length:40},(_,j)=>16+j*10).map(cy=>[cx,cy]));
     const distance=([cx,cy])=>Math.hypot(Math.max(0,Math.abs(cx-x)-w/2),Math.max(0,Math.abs(cy-y)-h/2));
     const penalty=([cx,cy])=>distance([cx,cy]) + .35*Math.hypot(cx-x,cy-y);
@@ -72,7 +72,7 @@ ${s} :is(.ring-name,.ring-label) { display:grid; place-content:center; text-alig
 ${s} .ring-label { border:1px solid var(--va-rule); border-radius:5px; background:var(--va-paper); }
 ${s} .ring-route { color:var(--va-ink-3); }
 ${s} .ring-sheet:not(:has(.ring-key)) { grid-template-columns:1fr; }
-${s} .ring-label { font-size:15px; line-height:1.08; padding-inline:4px; overflow-wrap:normal; }
+${s} .ring-label { box-sizing:border-box; font-size:15px; line-height:1.15; padding-inline:4px; overflow-wrap:normal; }
 ${s} .ring-sheet .ring-key { grid-template-columns:1fr; margin:0; }
 @media (forced-colors:active) { ${s} :is(.ring-arc,.ring-part) { stroke:currentColor; } ${s} .ring-tip { fill:currentColor; } }
 `;

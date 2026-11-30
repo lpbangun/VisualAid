@@ -73,7 +73,7 @@ export function rankGraph(nodes, edges, fixedRanks, spine = []) {
 
 // Geometry in a 960-unit viewBox: every endpoint touches a rectangular port;
 // feedback and rank skips travel beyond the node field, not across later nodes.
-export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {states=false} = {}) {
+export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {states=false,tree=false} = {}) {
   const ranked = rankGraph(nodes, edges, fixedRanks, spine);
   const ranks = compact ? ranked.ranks.flatMap(ids => {
     const size = ids.length === 3 ? 3 : 2;
@@ -112,7 +112,9 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {s
     }));
     bands.push({ y, h, rank: ranked.rankOf.get(ids[0]) });
     ids.forEach((id, j) => {
-      const center = round(left + field * (j + .5) / ids.length);
+      const parent=tree&&ids.length===1 ? placed.get(edges.find(e=>e.to===id)?.from) : null;
+      const middle=parent ? Math.min(right-w/2,Math.max(left+w/2,parent.center)) : left + field * (j + .5) / ids.length;
+      const center = round(middle);
       placed.set(id, { x: center - w / 2, y, w, h, center });
     });
     const routes = local.filter(e => rankOf.get(e.from) === i);
@@ -164,7 +166,7 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {s
         const [u, ey] = port(e, 'to', 'top');
         // With only two ranks the sorted ports already preserve planar
         // order; sloping the direct links removes the interleaved elbows.
-        const points = ranks.length===2 && !crossings && !shared.size ? [[x,sy],[u,ey]] : [[x, sy], [x, turn], [u, turn], [u, ey]];
+        const points = (tree&&Math.abs(x-u)<18 || ranks.length===2 && !crossings && !shared.size) ? [[x,sy],[u,ey]] : [[x, sy], [x, turn], [u, turn], [u, ey]];
         connections.push({ edge: e, points, feedback: false });
       }
     }

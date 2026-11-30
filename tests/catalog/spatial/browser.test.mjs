@@ -49,8 +49,13 @@ async function inspect(page, label, takeShots) {
       const frame = page.locator(`figure:has(> [data-va-kind="${id}"])`).nth(i);
       assert.equal(await frame.evaluate(el => el.getBoundingClientRect().width),width);
       const stage = await frame.locator('.sp-stage').boundingBox();
-      const ratio = id.endsWith('-3d') && ['model-3d','system-3d'].includes(id) ? (width === 320 ? 1/1.05 : 1.85) : 1.4;
+      const numbered = id==='scatter-3d' && level==='advanced' && width===320 && label==='mounted';
+      const ratio = ['model-3d','system-3d'].includes(id) ? (width === 320 ? 1/1.05 : 1.85) : numbered ? 1 : 1.4;
       assert.ok(Math.abs(stage.width/stage.height-ratio) < .02,`${id} lost the figure aspect ratio`);
+      if (numbered) {
+        const key = frame.locator('[data-sp-numbered] .sp-key-reading:visible');
+        assert.equal(await key.count(),16,'A dense square phone plot has a reading for every numbered point');
+      }
       assert.equal(await frame.locator('.sp-static').isVisible(),label === 'static');
       if (takeShots && process.env.SPATIAL_SCREENSHOTS) await frame.screenshot({path:join(process.env.SPATIAL_SCREENSHOTS,`${id}-${level}-${width}-${label}.png`)});
       await frame.locator('.va-alt').evaluate(el => el.open = true);

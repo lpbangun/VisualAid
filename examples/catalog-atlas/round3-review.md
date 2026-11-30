@@ -164,3 +164,11 @@ References are one-based JSON record numbers; ranges are inclusive. “Addressed
 | structure | 83, 89, 91 | Open: inconsistent tree duplicate reading, split key repetition and triple intersection styling. |
 
 `CATALOG.md` allows numbered edge fallback and conditional axis chips. The audit asks for all audited cycle/state labels and more consistent chips; the shipped narrow state chart and conditional chips do not yet meet that stronger bar. The required all-pairs scatter colours take precedence over matching the line palette. No new dependencies, network reads, v1/v2 changes or frozen fixture edits were made.
+
+### Verification
+
+- `node scripts/catalog-check.mjs --write` and `node scripts/catalog-check.mjs` — passed; the already-retuned blue palette needed no change (closest red–green simulated neighbours: 20.0; minimum 8).
+- `node examples/catalog-atlas/build.mjs`, `node examples/catalog-a2ui/build.mjs`, `node examples/catalog-explainers/build.mjs` — rebuilt offline outputs; the atlas reported zero unbuilt or failing examples.
+- `node --test tests/*.test.mjs` — 103 passed, none failed or skipped.
+- `PLAYWRIGHT_MODULE="$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs" node --test --test-reporter=tap --test-concurrency=2 tests/catalog/*.test.mjs tests/catalog/*/*.test.mjs` — 354 passed, zero failed, cancelled or skipped. The new edge test measures sampled screen-space path exposure and label clearance, then exercises the rendered path via pointer events and checks the active underlay's paint, weight and arrowhead opacity. It is not a pixel audit of arbitrary writer-supplied graphs.
+- Re-listed `audit3`: all eight files are present. Only Quantity A/B, Process and Structure were in this pass's audit scope.

@@ -68,7 +68,7 @@ test('tall figures keep one complete reading in the viewport without shifting th
   } finally { await browser.close(); }
 });
 
-test('a long reading grows upward and keyboard selection clears the dock', {skip:!playwright,timeout:30_000}, async () => {
+test('a long reading grows upward and a tap scrolls the selected mark clear of the dock', {skip:!playwright,timeout:30_000}, async () => {
   const {chromium} = await import(pathToFileURL(playwright).href);
   const browser = await chromium.launch();
   try {

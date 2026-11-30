@@ -223,3 +223,36 @@ I rebuilt the atlas, A2UI, guided explainers and benchmark specimens. Initial ca
 The original judge scores are tied to both the prompt and the exact PNG. `--judge claude --offline` now replays those artifacts without replacing them; it is not a fresh judgment of the merged renders. It recovered all 72 cached judgments with none pending and exited 1 for the known physics/secondary proposal with an unknown entity ID in `/fields/sequence/0`. No model calls, dependency installs or network fetches were made.
 
 With `PLAYWRIGHT_MODULE="$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs"`, `BENCH_BROWSER=1 node --test --test-reporter=tap --test-concurrency=2 tests/catalog/*.test.mjs tests/catalog/*/*.test.mjs` passed all 372 tests (none skipped), and `BENCH_BROWSER=1 node --test tests/catalog/bench*.test.mjs` passed all 16. `node --test tests/*.test.mjs` passed all 103 legacy tests, and `node scripts/catalog-check.mjs` passed.
+
+## Fix pass 6
+
+Inspection now has one sticky, opaque reading dock per mounted inspection wrapper. The old viewport-edge chip is gone. The dock keeps the same layout reserve in its idle and active states (two desktop lines, three phone lines); long readings wrap upward without moving the frame. The reading carries the mark glyph, and a compact pin icon shows whether it is held. Touch and arrow selection can move a mark clear of the dock; hover does not scroll. A local tip still requires a clear position. State-machine controls remain above the inspection plot.
+
+Re-rendered the atlas offline and compared it with the Absolute Learning chosen-layout reference and frozen notebook specimens. The baseline phone side-by-side had a ring but no visible reading; the cycle pill broke “Condensation,” and the furnace alarm label initially interrupted its own route after it was widened. I fixed those, recaptured, and checked the latest screenshots at 1200 × 800 and 390 × 844, DPR 2. The 59 viewport PNGs are in `screenshots/fix-pass-6/`. I opened the key Process and Structure specimens individually and reviewed contact sheets covering the capture set. The selected state is not a check of every part or of print readiness. Visible remaining defects include tight three-column block labels, some photo pins over printed meter text, and repeated or crowded keys.
+
+### Audit 4 disposition
+
+These are one-based records from the final directory review. The shared dock targets every out-of-view or clamped-reading finding, but does not certify every audited pointer coordinate.
+
+| Audit | Addressed in this pass | Open / not verified |
+|---|---|---|
+| Process | 18, 28–39, 41–43, 45–46, 48: named and separated furnace rails, adjacent label leaders, dock, unclipped cycle labels, diamond-shaped valve ring and visible entering heads, full strip rings, matching phone pipeline badges, named canal gates, key only for unlabelled cycle arcs. | 23, 40, 44, 47, 49, and remaining visual variants: staged controls can still wrap, routing score heading remains, exchange pills can touch lifelines, and dense timeline dots still need a spacing pass. 50 conflicts with the required catalog family hue/glyph. |
+| Structure | 1–2, 4–7, 22–24, 27–34, 36–37, 39, 41–42, 46: shorter full dock text, planar manor links with padded names, signed comparison key and zero tick, circular dot ring, inset matrix-cell ring, larger cell plate, neutral set overlaps and aligned keys. | 35, 38, 40, 43–45, 47–48: dashed halo finish, lookup row focus, cell focus contrast, tree geometry and key cleanup. Zero-based comparison bars remain required by the catalog. |
+| Quantity A/B | Replaced the offscreen/clamped dock path, including the multi-line peer readings and exact-value table. | Axis chips remain conditional as specified; the checked scatter palette was retained. Dense or displaced marks, annotation leaders, axis layout and remaining static issues not closed. |
+| Image | Shared dock removes the offscreen and partially visible readout cases; pin-shaped swatch and normal top inset. Original admitted rasters, feature positions and attribution retained. | Individual pin/printed-label collisions, grid focus edges, registration and credit layout are not all closed. |
+| Space | Shared dock; linked inline trace labels now pick a nearby point on the selected trace; polygon focus paints above its own boundary. | Did not replay every inline label or camera state. Scale, arrow and 3D geometry findings remain. |
+| Language/Probe | Shared dock removes the clamp; reveal reserves the updated dock height and live input no longer reserves a second empty readout lane. | Typography, popup/connector clearance and control-state layout not all addressed. |
+
+The sticky requirement supersedes the older `CATALOG.md` edge-chip policy. The updated spec records the replacement. A viewport showing less than the height of the reading cannot simultaneously show the entire reading and every part beneath it. Mouse hover is not allowed to scroll, so the sampled viewport checks are not a claim of collision-free coverage for arbitrary scroll positions or arbitrarily long source text.
+
+### Verification
+
+- `node --test tests/*.test.mjs` — 103 passed, none skipped.
+- `node scripts/catalog-check.mjs --write` and `node scripts/catalog-check.mjs` — passed. No palette change was needed.
+- `node examples/catalog-atlas/build.mjs`, `node examples/catalog-a2ui/build.mjs`, `node examples/catalog-explainers/build.mjs` — regenerated offline. The atlas reported zero unbuilt or failing examples.
+- With `PLAYWRIGHT_MODULE="$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs"`, `node examples/catalog-atlas/capture-fix-pass-6.mjs` and `node examples/catalog-atlas/capture-fix-pass-6.mjs state-machine` succeeded.
+- With that Playwright path, `node --test --test-reporter=tap --test-concurrency=2 tests/catalog/sticky-readout.browser.test.mjs tests/catalog/image/fix-pass-3.browser.test.mjs tests/catalog/quantity/inspect.test.mjs` — 35 passed. This checks representative real phone taps and keyboard selections on tall diagrams, a synthetic long reading that grows upward and independently exercises real Quantity datum coordinates. It is not every datum in every interactive state across the catalog.
+- With the same path, `node --test --test-reporter=tap --test-concurrency=2 tests/catalog/process/edge-ink.browser.test.mjs` — 2 passed after the final furnace label position change.
+- With the same path and `BENCH_BROWSER=1`, `node --test --test-reporter=tap --test-concurrency=2 tests/catalog/*.test.mjs tests/catalog/*/*.test.mjs` — not confirmed green. An integration run found the narrow furnace label on its wire (subsequently fixed and retested) and an atlas consistency timeout. A final full rerun was started; see the handoff for its status.
+
+No installs, network requests, legacy implementation changes, frozen fixture edits, or pushes.

@@ -28,20 +28,21 @@ export function render({ title, input, output, selected, rows }) {
   const data = [['Key', current.key], ['Match', `Row ${selected+1}`], ['Output', current.output]];
   const trace = data.map(([label,value],i)=>`<div class="st-endpoint${i===1?' st-endpoint-selected':''}" ${link(`${selected}-${[1,0,2][i]}`)}><span>${label}</span><strong>${text(value)}</strong></div>`).join(pointer());
   return diagram(`<div ${domPlot}><div class="st-lookup-trace" aria-label="Lookup trace">${trace}</div>
-    <table class="st-lookup-table"><caption data-va-axis-label>${text(title)}</caption><thead data-va-axis-label><tr><th scope="col">Row</th><th scope="col">${text(input)}</th><th scope="col">${text(output)}</th></tr></thead><tbody>${rows.map(({ key, output, detail }, i) => {
-    const active = i === selected, note=[['Key',key],['Output',output],['Detail',detail]];
-    return `<tr${active ? ' class="st-match"' : ''}>${part(`<td>${i+1}${active ? svg(16,16,keyLabel(8,8,'✓'),'st-match-mark'):''}</td>`,`${i}-0`, `Row ${i+1}`,note,{series:i,order:0})}
-      ${part(`<th scope="row">${text(key)}</th>`,`${i}-1`,key,[['Row',i+1],['Detail',detail]],{series:i,order:1})}${part(`<td>${text(output)}</td>`,`${i}-2`,output,[['Key',key],['Row',i+1]],{series:i,order:2})}</tr>`;
+    <table class="st-lookup-table"><caption data-va-axis-label>${text(title)}</caption><thead data-va-axis-label><tr><th scope="col">Row</th><th scope="col">${text(input)}</th><th scope="col">${text(output)}</th></tr></thead><tbody>${rows.map(({ key, output }, i) => {
+    const active = i === selected, note=[['Key',key],['Output',output]];
+    const cell=(mark,j)=>part(mark,`${i}-${j}`,`Row ${i+1}`,note,{series:i,order:j,cell:[j,i],readoutOnly:true});
+    return `<tr${active ? ' class="st-match"' : ''}>${cell(`<td>${i+1}${active ? svg(16,16,keyLabel(8,8,'✓'),'st-match-mark'):''}</td>`,0)}${cell(`<th scope="row">${text(key)}</th>`,1)}${cell(`<td>${text(output)}</td>`,2)}</tr>`;
   }).join('')}</tbody></table></div>`, title, 'st-lookup-layout');
 }
 export const fallback = ({ dataset }) => ({ datasets: [dataset] });
 export const styles = stylesFor(id) + common(id) + scoped(id, `
 $ .st-lookup-layout { max-inline-size: 36rem; }
 $ .st-lookup-trace { margin-block-end:16px; }
-$ .st-lookup-trace { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) min(1.35rem, 5%) minmax(0, 1fr) min(1.35rem, 5%) minmax(0, 1fr); gap: .25rem; text-align: center; }
+$ .st-lookup-trace { display: grid; align-items: stretch; grid-template-columns: minmax(0, 1fr) min(1.35rem, 5%) minmax(0, 1fr) min(1.35rem, 5%) minmax(0, 1.45fr); gap: .25rem; text-align: center; }
 $ .st-endpoint { background: var(--va-paper-2); border: 1px solid var(--va-rule); border-radius: 5px; padding: 9px 4px; font: 650 15px/1.4 var(--va-sans); }
 $ .st-endpoint span { display: block; font: 550 14px/1.4 var(--va-sans); color: var(--va-blue-ink); }
 $ .st-endpoint-selected { background: var(--va-hue-tint); border: 2px solid var(--va-hue-mark); }
+$ .st-lookup-arrow { align-self:center; }
 $ .st-lookup-line { fill: none; stroke: currentColor; stroke-width: 1.7; }
 $ .st-lookup-table { inline-size: 100%; table-layout: fixed; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
 $ .st-lookup-table caption { text-align: start; font-weight:650; margin-block-end: 6px; }

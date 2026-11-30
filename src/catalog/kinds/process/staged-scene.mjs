@@ -2,8 +2,9 @@ import { identifier, items, list, object, requireAt } from '../../contracts.mjs'
 import { escape } from '../../drawing.mjs';
 import { sequenceSchema } from '../../reference/sequence.mjs';
 import { checkSequence, describe, distinctNames, edgeText, lesson, orderedLesson, sequenceOf } from '../../lib/process/evidence.mjs';
-import { arrow, bdi, block, labelLines, path, text, visualStyles } from '../../lib/process/visual.mjs';
+import { arrow, bdi, block, path, text, visualStyles } from '../../lib/process/visual.mjs';
 import { chip, diagram, link, palette, part, stylesFor, svgPlot } from '../../lib/process/inspection.mjs';
+import { widthOf } from '../../lib/quantity/chart.mjs';
 import { canalLock, canalStyles } from '../../lib/process/canal-lock.mjs';
 
 export const id = 'staged-scene';
@@ -83,20 +84,25 @@ export function render({ parts, relations, stages, lock }) {
   const connectors = relations.filter(r => ['flow','linked'].includes(r.kind)).map((r,i) => {
     const a=get.get(r.from),b=get.get(r.to),[x,y]=center(a),[tx,ty]=center(b),dx=tx-x,dy=ty-y;
     const [sx,sy]=endpoint(a,dx,dy),[ex,ey]=endpoint(b,-dx,-dy),key=`connect-${i}`;
-    return part(path(`M ${sx} ${sy} L ${ex} ${ey}`, 'p-quiet'),key,`${a.label} ${r.kind==='flow'?'→':'—'} ${b.label}`,[['Relation',r.text]],{x:(sx+ex)/2,y:(sy+ey)/2,route:[[sx,sy],[ex,ey]],order:parts.length+i})+
-      (r.kind==='flow'?`<g ${link(key)}>${arrow(ex,ey,dx,dy)}</g>`:'');
+    return part(`<path class="p-connector" data-va-hue="blue" d="M ${sx} ${sy} L ${ex} ${ey}"${r.kind==='linked'?' stroke-dasharray="6 4"':''}/>`,key,`${a.label} ${r.kind==='flow'?'→':'—'} ${b.label}`,[['Relation',r.text]],{x:(sx+ex)/2,y:(sy+ey)/2,route:[[sx,sy],[ex,ey]],order:parts.length+i})+
+      (r.kind==='flow'?`<g ${link(key)}>${arrow(ex,ey,dx,dy,'p-connector-tip')}</g>`:'');
   }).join('');
   const drawings = [...parts].sort((a,b)=>b.width*b.height-a.width*a.height).map(p=>{
     const [x,y]=center(p),i=parts.indexOf(p),contains=relations.some(r=>r.kind==='inside'&&r.to===p.id);
-    const labels=contains ? [i+1] : labelLines(p.label,p.width*(p.shape==='diamond'?.72:.92)-8,19) || [i+1];
-    const lines = labels.length>1 && p.height<58 ? [i+1]:labels;
-    return `<g data-scene-part="${p.id}"${stages[0].focus.includes(p.id)?' class="p-active"':''}>${part(shape(p),p.id,p.label,[['Description',p.description]],{x,y,order:i})}<g ${link(p.id)}>${lines.map((label,j)=>text(x,(contains?p.y+13:y)+(j-(lines.length-1)/2)*27,typeof label==='number'?String(label):j===0?`${i+1} · ${label}`:label,'p-direct')).join('')}</g></g>`;
+    const available=p.width*(p.shape==='diamond'?.60:p.shape==='ellipse'?.82:.93)-4;
+    const words=p.label.split(' ');
+    const wrap=words.slice(1).map((_,j)=>[words.slice(0,j+1).join(' '),words.slice(j+1).join(' ')]);
+    const labels=contains ? [i+1] : [[p.label],...wrap].find(lines=>lines.every(line=>widthOf(line,19)<=available)) ?? [i+1];
+    const lines = labels.length>1 && p.height<53 ? [i+1]:labels;
+    const outline=p.shape==='diamond' ? ` data-va-outline="${p.x-5} ${p.y-5} ${p.width+10} ${p.height+10}"` : '';
+    const geometry=shape(p).replace(/^<[a-z]+/, tag=>tag+outline);
+    return `<g data-scene-part="${p.id}"${stages[0].focus.includes(p.id)?' class="p-active"':''}>${part(geometry,p.id,p.label,[['Description',p.description]],{x,y,order:i})}<g ${link(p.id)}>${lines.map((label,j)=>text(x,(contains?p.y+13:y)+(j-(lines.length-1)/2)*23,String(label),'p-direct')).join('')}</g></g>`;
   }).join('');
-  const renderScene=`<svg ${svgPlot} class="p-figure" viewBox="0 0 480 250" aria-hidden="true">${drawings}${connectors}</svg>`;
+  const renderScene=`<svg ${svgPlot} class="p-figure" viewBox="0 0 480 250" aria-hidden="true">${connectors}${drawings}</svg>`;
   const controls=`<div class="p-stage-deck"><form data-scene-control hidden>${segments('Stage', stages.map(({label},i)=>[i,label]))}</form><div class="va-segmented" data-scene-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>`;
   const frames=lock?stages.map((_,i)=>`<div data-canal-stage="${i}"${i?' hidden':''}>${canalLock(lock,parts,i)}</div>`).join(''):renderScene;
   const keys=lock?'':`<ul class="diagram-key" aria-label="Scene parts">${parts.map((p,i)=>`<li class="diagram-key-row" ${link(p.id)}>${chip(palette(0,1),i+1)}${bdi(p.label)}</li>`).join('')}</ul>`;
-  return controls+diagram(frames+keys+`<ol class="p-scene-static" data-scene-static>${stages.map(s=>`<li><strong>${bdi(s.label)}</strong> — ${bdi(s.description)}</li>`).join('')}</ol>
+  return controls+diagram(frames+`<div data-va-tip-lane></div>`+keys+`<ol class="p-scene-static" data-scene-static>${stages.map(s=>`<li><strong>${bdi(s.label)}</strong> — ${bdi(s.description)}</li>`).join('')}</ol>
     <div class="p-scene-note" data-scene-note data-va-axis-label aria-live="polite" hidden><strong></strong><p></p></div>`, 'Inspect the scene parts', 'p-scene-diagram');
 }
 import { segments } from '../../lib/presentation.mjs';
@@ -147,8 +153,10 @@ export function mount(root, spec, runtime) {
 export const styles = stylesFor(id) + canalStyles + visualStyles(id, `
 & .p-scene-diagram, & .p-stage-deck { max-inline-size: 36rem; margin-inline:auto; }
 & .p-figure { max-inline-size: 35rem; }
-& .p-figure .p-direct { font: 650 20px var(--va-sans); }
-& .p-stage-deck:has([data-scene-control]:not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; border: 1px solid var(--va-grid); background: var(--va-paper-2); padding: 10px; border-radius: 8px; }
+& .p-figure .p-direct { font: 650 19px var(--va-sans); }
+& .p-connector { fill:none; stroke:var(--va-blue-ink); stroke-width:2; stroke-linecap:round; vector-effect:non-scaling-stroke; pointer-events:stroke; }
+& .p-connector-tip { fill:var(--va-blue-ink); }
+& .p-stage-deck:has([data-scene-control]:not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-block: 0 10px; }
 & .p-stage-deck label { margin: 0; min-inline-size: 0; font: 500 14px/1.45 var(--va-sans); }
 & .p-stage-deck :is(button, select) { min-block-size: 36px; font: 14px/1.35 'Inter Tight', system-ui, sans-serif; }
 & .p-step-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -160,6 +168,8 @@ export const styles = stylesFor(id) + canalStyles + visualStyles(id, `
 & .p-scene-note > p { margin-block: .15rem; }
 @media (forced-colors: active) {
   & .p-part, & .p-active .p-part { fill: var(--va-paper); stroke: currentColor; }
+  & .p-connector { stroke:currentColor; }
+  & .p-connector-tip { fill:currentColor; }
   & .p-scene-note { border-color: currentColor; }
 }
 `);
@@ -182,9 +192,9 @@ export const examples = [
   }, ['The boat enters before filling begins.', 'The boat leaves only after filling.'], [['lower'], ['lock'], ['upper']],
   { lower:'lower',chamber:'lock',upper:'upper',boat:'vessel',lowerGate:'lower-gate',upperGate:'upper-gate' }),
   example('advanced', 'A feedback loop holds a tank near its setpoint', 'Use the same layout in every stage to distinguish the water path from the measurement and control loop.', {
-    reservoir: ['Process tank', 'The tank level is the controlled quantity.', 'rect', 316, 36, 145, 108], inlet: ['Inlet valve', 'Opening the valve increases inflow.', 'diamond', 140, 46, 112, 88],
-    sensor: ['Level sensor', 'The transmitter measures the tank level.', 'ellipse', 327, 174, 126, 65], controller: ['Controller', 'The controller compares measured level with the setpoint.', 'rect', 130, 176, 131, 61],
-    supply: ['Supply', 'Feed is available upstream of the valve.', 'rect', 10, 67, 101, 46],
+    reservoir: ['Process tank', 'The tank level is the controlled quantity.', 'rect', 316, 31, 145, 92], inlet: ['Inlet valve', 'Opening the valve increases inflow.', 'diamond', 140, 46, 112, 88],
+    sensor: ['Level sensor', 'The transmitter measures the tank level.', 'ellipse', 327, 177, 126, 65], controller: ['Controller', 'The controller compares measured level with the setpoint.', 'rect', 130, 176, 131, 61],
+    supply: ['Supply', 'Feed is available upstream of the valve.', 'rect', 10, 67, 78, 46],
   }, [['supply-valve','supply','inlet','Feed reaches the inlet valve.'], ['water-path','inlet','reservoir','Water entering through the valve raises the level.'],
     ['measure','reservoir','sensor','The current level is transmitted by the sensor.'], ['report','sensor','controller','The transmitter sends the level reading to the controller.'],
     ['command','controller','inlet','The controller commands a change in valve opening.']], {

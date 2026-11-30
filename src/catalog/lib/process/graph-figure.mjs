@@ -1,4 +1,5 @@
-import { escape, lineStyle, marker } from '../../drawing.mjs';
+import { escape, lineStyle } from '../../drawing.mjs';
+import { widthOf } from '../quantity/chart.mjs';
 import { diagram, link, part, palette, chip, stylesFor, svgPlot } from './inspection.mjs';
 
 const strokePath = points => points.map(([x,y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ');
@@ -26,20 +27,29 @@ export function graphFigure(layoutGraph, { nodes, edges, stages, spine, stageNam
     // Use unique positions for full labels and for numbered fallbacks; a label
     // is never drawn across the wire it describes, nor across a foreign wire.
     function badge(points, label, key, color, named = false) {
-      const w = named ? Math.min(sheetWidth-20,Math.max(48,12+String(label).length*8)) : 24, h = named ? 26 : 22;
+      const full = Math.min(sheetWidth-20,Math.max(48,15+widthOf(label,17)));
+      const sizes = named ? [...new Set([full, Math.min(full,144), Math.min(full,112), Math.min(full,88)])].map(w=>{
+        let lines=1, row='';
+        for (const word of label.split(' ')) {
+          if (row && widthOf(`${row} ${word}`,17)>w-10) { row=word; lines++; }
+          else row=`${row} ${word}`.trimStart();
+          if (widthOf(row,17)>w-10) { lines++; row=''; }
+        }
+        return [w,Math.max(26,lines*18+8)];
+      }) : [[25,22]];
       const ss = segments(points).slice().sort((a,b)=>distance(b)-distance(a));
-      const positions = ss.flatMap(seg => {
-        const [[x,y],[u,v]] = seg, horizontal = y === v;
-        return [.5, .33, .67, .2, .8].flatMap(t => {
+      const positions = sizes.flatMap(([w,h])=>ss.flatMap(seg => {
+        const [[,y],[,v]] = seg, horizontal = y === v;
+        return [.5,.4,.6,.3,.7,.2,.8,.12,.88,.06,.94].flatMap(t => {
           const [cx,cy] = pointAt(seg,t);
-          return [0,1,-1].map(s => ({ x:cx-w/2+(horizontal?0:s*(w/2+7)), y:cy-h/2+(horizontal?s*(h/2+7):0), w,h, seg }));
+          return [1,-1].map(s => ({ x:cx-w/2+(horizontal?0:s*(w/2+8)), y:cy-h/2+(horizontal?s*(h/2+8):0), w,h }));
         });
-      });
-      const match = positions.find(b=>b.x>=margin && b.y>=0 && b.x+w<=sheetWidth-margin && b.y+h<=height &&
-        !occupied.some(a=>boxOverlap(a,b,5)) && !routes.some((seg,j)=> !(seg[0]===b.seg[0] && seg[1]===b.seg[1]) && boxOverlap(routeBoxes[j],b,3)));
+      }));
+      const match = positions.find(b=>b.x>=margin && b.y>=0 && b.x+b.w<=sheetWidth-margin && b.y+b.h<=height &&
+        !occupied.some(a=>boxOverlap(a,b,5)) && !routeBoxes.some(a=>boxOverlap(a,b,5)));
       if (!match) return '';
       occupied.push(match);
-      return `<foreignObject x="${match.x}" y="${match.y}" width="${w}" height="${h}"><div class="dg-badge" data-va-hue="${color.id}" ${link(key)}>${escape(label)}</div></foreignObject>`;
+      return `<foreignObject x="${match.x}" y="${match.y}" width="${match.w}" height="${match.h}"><div class="dg-badge" data-va-hue="${color.id}" ${link(key)}>${escape(label)}</div></foreignObject>`;
     }
     const distance = ([[x,y],[u,v]]) => Math.hypot(u-x,v-y);
     const anchor = points => {
@@ -77,11 +87,11 @@ export function graphFigure(layoutGraph, { nodes, edges, stages, spine, stageNam
       const {x,y,w,h,center} = b;
       return `<g data-dg-node="${escape(id)}" data-va-hue="${color.id}">`+
         part(`<rect class="dg-block" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`,key,node.label,[['Description',node.description]], {x:center,y:y+h/2,order:node.i,hue:color.id})+
-        `<foreignObject class="dg-copy-box" x="${x+7}" y="${y+4}" width="${w-14}" height="${h-8}"><div class="dg-copy" ${link(key)}>${states ? `<svg viewBox="0 0 16 16" aria-hidden="true">${marker(color,{x:2,y:2,size:12})}</svg>` : ''}<bdi>${escape(node.label)}</bdi></div></foreignObject></g>`;
+        `<foreignObject class="dg-copy-box" x="${x+7}" y="${y+4}" width="${w-14}" height="${h-8}"><div class="dg-copy" ${link(key)}><bdi>${escape(node.label)}</bdi></div></foreignObject></g>`;
     }).join('');
     return `<div class="dg-variant dg-${compact ? 'compact' : 'wide'}"><svg ${svgPlot} class="dg-sheet" viewBox="0 0 ${sheetWidth} ${height}" width="${sheetWidth}" height="${height}" aria-hidden="true" focusable="false">${meta}${wires}${trunk}${blocks}${labels.join('')}</svg></div>`;
   }
-  const key = indexed.map(e => `<li class="diagram-key-row" ${link(edgeId(e.i))}>${chip(paint(e.from),e.i+1)}<div><strong><bdi>${escape(e.label ?? `${byId.get(e.from).label} ${e.kind==='flow'?'→':'—'} ${byId.get(e.to).label}`)}</bdi></strong>${e.label ? ` <span class="dg-key-text"><bdi>${escape(`${byId.get(e.from).label} → ${byId.get(e.to).label}`)}</bdi></span>` : ''}<div class="dg-key-text"><bdi>${escape(e.text)}</bdi></div></div></li>`).join('');
+  const key = indexed.map(e => `<li class="diagram-key-row" ${link(edgeId(e.i))}>${chip(paint(e.from),e.i+1)}<div><strong><bdi>${escape(e.label ?? `${byId.get(e.from).label} ${e.kind==='flow'?'→':'—'} ${byId.get(e.to).label}`)}</bdi></strong>${e.label ? ` <div class="dg-key-text"><bdi>${escape(`${byId.get(e.from).label} → ${byId.get(e.to).label}`)}</bdi></div>` : ''}<div class="dg-key-text"><bdi>${escape(e.text)}</bdi></div></div></li>`).join('');
   return diagram(`<div class="dg-shell">${variant(true)}${variant(false)}<div data-va-tip-lane></div>${key ? `<ul class="diagram-key" aria-label="Connections">${key}</ul>`:''}</div>`, tree ? 'Inspect the hierarchy' : 'Inspect the connected parts');
 }
 
@@ -101,7 +111,7 @@ ${s} :is(.dg-copy,.dg-badge) { block-size:100%; display:flex; align-items:center
 ${s} .dg-copy { font:650 19px/1.18 var(--va-sans); }
 ${s} .dg-copy svg { height:15px; width:15px; flex:none; }
 ${s} .dg-compact .dg-copy { font-size:16px; }
-${s} .dg-badge { font:650 17px/1 var(--va-sans); background:var(--va-paper); color:var(--va-hue-ink); border:1px solid var(--va-rule); border-radius:5px; }
+${s} .dg-badge { font:650 17px/1.02 var(--va-sans); padding-inline:3px; background:var(--va-paper); color:var(--va-hue-ink); border:1px solid var(--va-rule); border-radius:5px; }
 ${s} .dg-meta { font:650 17px/1.25 var(--va-sans); }
 ${s} .dg-key-text { color:var(--va-ink-3); }
 ${s} .dg-shell .diagram-key { border-block-start:1px solid var(--va-grid); padding-block-start:8px; }

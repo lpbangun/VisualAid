@@ -29,7 +29,8 @@ test('forced colours keep contours, cells and the exact inspection ring visible'
     assert.notEqual(await lit.evaluate(e=>getComputedStyle(e).fill),await unlit.evaluate(e=>getComputedStyle(e).fill));
     await aim(page,lit);
     const ring=grid.locator('.va-inspect-ring');
-    assert.equal(await ring.getAttribute('r'),await lit.getAttribute('r'));
+    const padding=await ring.evaluate((e,r)=> (Number(e.getAttribute('r'))-Number(r))*Math.hypot(e.getScreenCTM().a,e.getScreenCTM().b),await lit.getAttribute('r'));
+    assert.ok(padding>=3 && padding<=4,`circle ring clearance: ${padding}px`);
     assert.equal(await ring.evaluate(e=>getComputedStyle(e).stroke),await ring.evaluate(e=>getComputedStyle(e).color));
   } finally { await browser.close(); }
 });

@@ -84,9 +84,11 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {s
   const sheetWidth = compact ? narrowWidth : WIDTH;
   const local = edges.filter(e => rankOf.get(e.to) === rankOf.get(e.from) + 1 && !feedback.has(e));
   const outer = edges.filter(e => !local.includes(e));
-  const pitch = compact ? 9 : 16;
-  const gutter = outer.length ? (compact ? 22 : 48) + outer.length * pitch : 0;
-  const left = compact ? 10 : 42, right = sheetWidth - left - gutter;
+  const sidePorts = states && ranks.every(rank=>rank.length===1);
+  const pitch = sidePorts ? 30 : compact ? 9 : 16;
+  const gutter = outer.length ? (compact ? 22 : 48) + outer.length * (sidePorts ? 9 : pitch) : 0;
+  const left = sidePorts ? (compact ? 67 : 210) : compact ? 10 : 42;
+  const right = sidePorts ? sheetWidth-left : sheetWidth-left-gutter;
   const field = right - left;
   const maxColumns = Math.max(...ranks.map(row => row.length));
   const width = n => Math.min(compact ? (n === 1 ? 184 : 144) : 238, field / (compact ? n : maxColumns) - (compact ? 14 : 28));
@@ -104,7 +106,7 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {s
   const byId = new Map(nodes.map(node => [node.id, node]));
   for (const [i, ids] of ranks.entries()) {
     const w = width(ids.length);
-    const h = Math.max(compact ? 48 : 54, ...ids.map(id => {
+    const h = Math.max(sidePorts && outer.length>=3 ? 76 : compact ? 48 : 54, ...ids.map(id => {
       const available = Math.max(22, w - (compact ? 22 : 48));
       return 15 + estimateLines(byId.get(id).label || '', available, compact ? 16 : 20) * (compact ? 20 : 24);
     }));
@@ -116,7 +118,7 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {s
     const routes = local.filter(e => rankOf.get(e.from) === i);
     // Separate horizontal channels; stagger label anchors in the channel instead of stacking on arrow tips.
     const groups = new Set(routes.map(e => shared.get(e)?.[0] ?? e));
-    const space = Math.max(64, 28 + groups.size * (compact ? 16 : 22) + (routes.some(e => shared.has(e)) ? 18 : 0));
+    const space = Math.max(sidePorts ? 100 : 68, 28 + groups.size * (compact ? 16 : 22) + (routes.some(e => shared.has(e)) ? 18 : 0));
     gaps.push({ top: y + h, space, routes });
     y += h + space;
   }
@@ -125,7 +127,7 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {s
     const p = placed.get(e[at]);
     const other = at === 'from' ? 'to' : 'from';
     const group = r => at === 'from' ? shared.get(r)?.[0] ?? r : r;
-    const peers = [...new Set(edges.filter(r => r[at] === e[at]).map(group))].sort((a, b) =>
+    const peers = [...new Set((sidePorts ? local : edges).filter(r => r[at] === e[at]).map(group))].sort((a, b) =>
       Number(outer.includes(a)) - Number(outer.includes(b)) || placed.get(a[other]).center - placed.get(b[other]).center);
     const offset = peers.length > 1 ? ((peers.indexOf(group(e)) + 1) / (peers.length + 1) - .5) * (p.w - 24) : 0;
     return [round(p.center + offset), p.y + (side === 'bottom' ? p.h : 0)];
@@ -137,6 +139,17 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {s
     // Short transfers get the upper lane first. In particular, a short arm
     // into a shared target can arrive to the right of a longer crossing arm.
     groups.sort((a,b) => span(a)-span(b));
+    const crossesColumn = (e,x) => {
+      const a=port(e,'from','bottom')[0], b=port(e,'to','top')[0];
+      return x>Math.min(a,b) && x<Math.max(a,b);
+    };
+    const precedes=(a,b)=>!shared.has(a) && !shared.has(b) && (crossesColumn(b,port(a,'from','bottom')[0]) || crossesColumn(a,port(b,'to','top')[0]));
+    const pending=groups.slice();
+    groups.length=0;
+    while (pending.length) {
+      const i=pending.findIndex(e=>!pending.some(a=>a!==e && precedes(a,e)));
+      groups.push(...pending.splice(Math.max(0,i),1));
+    }
     for (const [i, e] of groups.entries()) {
       const [x, sy] = port(e, 'from', 'bottom');
       const siblings = shared.get(e);
@@ -155,7 +168,6 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {s
   }
   // For one state per rank, attach skip/return edges to side ports so
   // their horizontal legs cannot cross the normal transitions at the centre.
-  const sidePorts = states && ranks.every(rank=>rank.length===1);
   const lanes = [[],[]];
   if (sidePorts) {
     const extent = e => [rankOf.get(e.from),rankOf.get(e.to)].sort((a,b)=>a-b);
@@ -181,7 +193,8 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {s
         return [round(b.x+side*b.w),round(b.y+b.h*(peers.indexOf(e)+1)/(peers.length+1))];
       };
       const a=at(e.from), b=at(e.to);
-      const rail=side ? right+(compact?10:20)+pitch*j : Math.max(4, Math.min(...ranks.flat().map(id=>placed.get(id).x))-12-pitch*j);
+      const inner = side ? Math.max(...[...placed.values()].map(b=>b.x+b.w)) : Math.min(...[...placed.values()].map(b=>b.x));
+      const rail = inner+(side?1:-1)*((compact?21:44)+pitch*j);
       connections.push({edge:e,points:[a,[rail,a[1]],[rail,b[1]],b],feedback:feedback.has(e)});
       continue;
     }

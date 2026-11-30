@@ -16,8 +16,19 @@ try {
     await page.addStyleTag({content:'.family-nav {position:static !important}'});
     await page.evaluate(()=>document.fonts.ready);
     for (const id of wanted.length?wanted:[...scene,...others]) for (const level of ['introductory','advanced']) {
+      if(id==='playback' && level==='introductory') {
+        // The atlas chooses the playback fallback at initial mount when
+        // reduced motion is set. Capture its manual step, not the fallback.
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        await page.reload();
+        await page.waitForSelector('#atlas[data-ready]');
+        await page.addStyleTag({content:'.family-nav {position:static !important}'});
+        await page.evaluate(()=>document.fonts.ready);
+      }
       const f = page.locator(`#kind-${id} .specimen[data-level="${level}"] > figure`).first();
       await page.mouse.move(0,0);
+      if(id==='playback') await f.locator('[data-va-step]').press('Enter');
+      if(id==='before-after') await f.locator('input[type=range]').press('End');
       if (id==='exploded-view') {
         const slider=f.locator('[data-va3-slider]');
         await slider.press('Home'); await slider.blur();
@@ -50,6 +61,14 @@ try {
         await trigger.evaluate(el=>el.scrollIntoView({block:'center'}));
         await page.screenshot({path:new URL(`picker-open-${width}.png`,target).pathname});
         await trigger.press('Escape');
+      }
+      if(id==='predict-reveal') {
+        await f.locator('[data-va-choice]').first().press('Enter');
+        await f.locator('[data-va-reveal]').press('Enter');
+        const mark=f.locator('[data-va-measured][data-va-part-datum]').first();
+        await mark.evaluate(el=>el.scrollIntoView({block:'center'}));
+        await mark.hover();
+        await page.screenshot({path:new URL(`prediction-revealed-${level}-${width}.png`,target).pathname});
       }
     }
     await page.close();

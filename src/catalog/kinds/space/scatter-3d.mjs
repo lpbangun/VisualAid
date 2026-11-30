@@ -59,7 +59,7 @@ export function render({axes,sets,key},ctx) {
       scene.lines.push({type:'stem',vertices:[[p[0],p[1],floor],p]});
       scene.points.push({p,paint,glyph,index,hue:id,rows,name:label});
       scene.labels.push({p,text:label,kind:'point',index});
-      labelledKey.push({...key[index++],paint,glyph,description});
+      labelledKey.push({...key[index++],paint,glyph,description,values:coords});
     });
   });
   const legend = axisKey(axes.map(a=>a.unit==='count'?a.label:axisName(a))) + `<p class="sp-group-key">${sets.map(({label},g) => `<span><svg width="16" height="16" aria-hidden="true" viewBox="-8 -8 16 16">${plotGlyph(hues[g].glyph==='bar'?'capsule':hues[g].glyph,`${hues[g].id}-mark`)}</svg>${escape(label)}</span>`).join('')}</p>`;

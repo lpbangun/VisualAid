@@ -246,19 +246,45 @@ export function mount(root, spec, runtime) {
         if (point) used.push([point[0] - 6, point[1] - 6, 12, 12]);
       }
     }
+    const numbered=w<460&&spatial.hasAttribute('data-sp-direct')&&probes.length>12;
+    spatial.toggleAttribute('data-sp-numbered',numbered);
     const priority = data.labels.map((l,i) => ({...l,i}));
-    const score = l => l.kind === 'axis' || (l.index !== undefined && l.index === hover) ? 0 : 1;
+    const score = l => l.kind === 'axis' ? 0 : l.index !== undefined && l.index === hover ? 1 : l.kind === 'tick' ? 2 : 3;
     priority.sort((a,b) => score(a)-score(b));
-    for (const {p,text,kind,index,i} of priority) {
+    for (const {p,text,kind,index,i,from} of priority) {
       const {el,leader} = vb[i], point = project(p);
       el.hidden = true;
       if (leader) leader.hidden = true;
       if (!point || (isolate && selected >= 0 && index !== selected)) continue;
-      const [x,y] = point, tw = Math.max(16,text.length*8.5), th = 21;
+      const ordinal=numbered&&kind==='point';
+      const label=ordinal?String(index+1):text, slotRecord=vb[i];
+      // Measure the house face once for each display mode, so phone gutters
+      // aren't wasted on character counts and orbit doesn't force reflow.
+      if(slotRecord.measured!==label){
+        el.textContent=label;
+        el.style.visibility='hidden'; el.hidden=false;
+        slotRecord.width=Math.max(16,Math.ceil(el.getBoundingClientRect().width));
+        slotRecord.measured=label;
+        el.hidden=true; el.style.visibility='';
+      }
+      const tw=slotRecord.width, [x,y]=point, th=21;
       const slots = kind === 'key' || kind === 'point' ? [[10,-th-6],[-tw-10,-th-6],[10,8],[-tw-10,8],[-tw/2,-th-11],[11,-th/2],[-tw-11,-th/2],[-tw/2,11]] :
         [[-tw/2,2],[5,-th/2],[-tw-5,-th/2],[-tw/2,-th-3]];
       if (kind === 'axis' || kind === 'tick') slots.push([8,4],[-tw-8,4],[11,-th-7],[-tw-11,-th-7]);
+      if (kind === 'axis') slots.push([-tw/2,20],[-tw/2,-th-20],[14,-th/2],[-tw-14,-th/2]);
       if (kind === 'point') slots.push([14,-th-10],[-tw-14,-th-10],[20,8],[-tw-20,8],[18,-th/2],[-tw-18,-th/2],[-tw/2,22],[-tw/2,-th-21]);
+      if (ordinal) for (const r of [19,27,35,43]) for (let k=0;k<16;k++) {
+        const a=k*Math.PI/8;
+        slots.push([r*Math.cos(a)-tw/2,r*Math.sin(a)-th/2]);
+      }
+      if (kind==='tick'&&from&&w<460) {
+        const a=project(from);
+        if (a) {
+          const dx=x-a[0],dy=y-a[1],len=Math.hypot(dx,dy)||1;
+          slots.splice(0,slots.length,...[7,11].map(gap=>[
+            dx/len*(gap+tw/2)-tw/2,dy/len*(gap+th/2)-th/2]));
+        }
+      }
       const slot = slots.map(([dx,dy]) => [x+dx,y+dy]).find(([a,b]) => a >= 0 && a+tw <= w && b >= 0 && b+th <= h &&
         !used.some(([px,py,pw,ph]) => a < px+pw+3 && a+tw+3 > px && b < py+ph+3 && b+th+3 > py));
       if (!slot) continue;

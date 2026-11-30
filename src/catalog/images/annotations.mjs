@@ -184,10 +184,10 @@ function renderNumberedPlate(input,width,height,options) {
     const [ax,ay]=targets[i], link=`data-va-link="${entity.id}"`;
     const direction=options.directions?.[entity.id];
     let pick, best=Infinity;
-    for (const radius of [32,36,41,46,50,58,68,80]) for (let step=0;step<32;step++) {
-      const a=step*Math.PI/16, x=clamp(ax+radius*Math.cos(a),x0+r+1,x0+w-r-1), y=clamp(ay+radius*Math.sin(a),r+1,h-r-1);
+    for (const radius of [34,38,42,47,52,56]) for (let step=0;step<64;step++) {
+      const a=step*Math.PI/32, x=clamp(ax+radius*Math.cos(a),x0+r+1,x0+w-r-1), y=clamp(ay+radius*Math.sin(a),r+1,h-r-1);
       const d=Math.hypot(x-ax,y-ay);
-      if (d<r+7 || used.some(([u,v])=>Math.hypot(u-x,v-y)<2*r+6) || targets.some(([u,v])=>Math.hypot(u-x,v-y)<r+6)) continue;
+      if (d<r+20 || used.some(([u,v])=>Math.hypot(u-x,v-y)<2*r+6) || targets.some(([u,v])=>Math.hypot(u-x,v-y)<r+6)) continue;
       if (keepClear.some(box=>distance(x,y,box)<r+4 || Array.from({length:24},(_,j)=>(j+1)/24)
         .some(t=>distance(ax+t*(x-ax),ay+t*(y-ay),box)<2))) continue;
       const box=g.type==='box' ? [g.x*w,g.y*h,(g.x+g.width)*w,(g.y+g.height)*h] : null;
@@ -198,7 +198,7 @@ function renderNumberedPlate(input,width,height,options) {
     }
     const [x,y]=pick ?? [clamp(ax,x0+r+1,x0+w-r-1),clamp(ay,r+1,h-r-1)];
     used.push([x,y]);
-    if (Math.hypot(x-ax,y-ay)>2) {
+    if (pick) {
       const d=`M${ax} ${ay}L${x} ${y}`;
       leaders.push(`<path class="im-leader im-casing" d="${d}"/><path class="im-leader" d="${d}"/><circle class="im-terminal" cx="${ax}" cy="${ay}" r="1.8"/><path class="im-leader-hit" ${link} d="${d}"/>`);
     }

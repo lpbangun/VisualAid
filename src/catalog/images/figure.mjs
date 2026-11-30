@@ -55,14 +55,15 @@ export function renderFrames(spec, { raster }, mode) {
   const [first, second] = spec.frames;
   const sameCredit = second && JSON.stringify(first.media.credit) === JSON.stringify(second.media.credit) && first.media.lane === second.media.lane;
   const cards = spec.frames.map((f,i) => `<li><strong><span class="im-badge">${i+1}</span> ${escape(f.label)}</strong>${picture(f.media,raster)}<p>${escape(f.description)}</p>${credit(f.media)}${sequence && spec.transitions[i] ? `<p class="im-transition">→ ${escape(spec.transitions[i])}</p>` : ''}</li>`).join('');
-  const strip = `<div class="im-figure" style="--im-limit:1050px"><ol class="im-strip${sequence ? ' im-sequence' : ''}" data-img-strip>${cards}</ol>${!compare&&spec.comparison?`<p>${escape(spec.comparison)}</p>`:''}</div>`;
+  const caption = spec.comparison ? `<p class="im-comparison">${escape(spec.comparison)}</p>` : '';
+  const strip = `<div class="im-figure" style="--im-limit:1050px">${!compare?caption:''}<ol class="im-strip${sequence ? ' im-sequence' : ''}" data-img-strip>${cards}</ol></div>`;
   if (!compare) return strip;
-  return `<div data-img-static>${strip}</div><div data-img-compare hidden style="--im-limit:${Math.min(limit(first.media),limit(second.media))}px">
+  return `${caption}<div data-img-static>${strip}</div><div data-img-compare hidden style="--im-limit:${Math.min(limit(first.media),limit(second.media))}px">
     <div class="im-split-labels"><bdi>${escape(first.label)}</bdi><bdi>${escape(second.label)}</bdi></div>
     <div class="im-picture im-split" data-img-drag dir="ltr">${rasterImage(second.media,raster)}<div class="im-reveal">${rasterImage(first.media,raster)}</div><div class="im-divider" aria-hidden="true"><span>‹ ›</span></div></div>
     <label class="va-slider im-slider"><span>Image divider <output aria-hidden="true">50%</output></span><input type="range" min="0" max="100" value="50" aria-label="Image divider" dir="ltr"></label>
     <div class="im-split-credits">${spec.frames.map(f => `<div><strong>${escape(f.label)}</strong><p>${escape(f.description)}</p>${sameCredit ? '' : credit(f.media)}</div>`).join('')}</div>${sameCredit ? credit(first.media) : ''}
-    </div><p>${escape(spec.comparison)}</p>`;
+    </div>`;
 }
 
 export function renderGrid({ media, description, rows, columns, key }, { raster }) {
@@ -119,7 +120,7 @@ ${s} .im-key > li { border-top:1px solid var(--va-grid); padding:8px; }
 ${s} .im-key p { margin:4px 0 0; color:var(--va-ink-3); }
 [data-va-kind="hotspot-photo"]${s} [tabindex] .im-key p { display:none; }
 ${s} .im-key [data-va-linked], ${s} .im-transition[data-va-focused] { background:var(--va-hue-tint); }
-${s} .im-badge { display:inline-grid; place-items:center; min-width:24px; min-height:24px; padding:0 4px; border:1px solid var(--va-blue-ink); border-radius:50%; background:var(--va-paper); color:var(--va-ink); font:650 14px var(--va-sans); }
+${s} .im-badge { display:inline-grid; place-items:center; min-width:26px; min-height:26px; padding:0 4px; border:1px solid var(--va-blue-ink); border-radius:50%; background:var(--va-paper); color:var(--va-ink); font:650 14px var(--va-sans); }
 ${s} .im-strip { grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); align-items:start; }
 ${s} .im-strip > li { min-width:0; display:grid; gap:4px; }
 ${s} .im-strip > li > strong { font:650 17px var(--va-sans); padding-bottom:4px; }

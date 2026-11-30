@@ -40,6 +40,11 @@ export const spatialStyles = id => `
 }
 [data-va-kind="${id}"] .sp-point-text { font-size:14px; fill:var(--va-ink); stroke:var(--va-paper-2); stroke-width:3px; paint-order:stroke; }
 [data-va-kind="${id}"] .sp-point-label { font-size:14px; pointer-events:auto; }
+[data-va-kind="${id}"] .sp-compact-key { display:none; }
+[data-va-kind="${id}"] [data-sp-numbered] .sp-compact-key { display:inline-block; }
+[data-va-kind="${id}"] [data-sp-numbered] .sp-point-label { font-size:13px; border:1px solid var(--va-rule); min-inline-size:20px; border-radius:5px; }
+[data-va-kind="${id}"] [data-sp-numbered] .sp-stage { aspect-ratio:1; }
+[data-va-kind="${id}"] .sp-key-reading { font-variant-numeric:tabular-nums lining-nums; color:var(--va-ink-3); }
 [data-va-kind="${id}"] .sp-index li { overflow-wrap:anywhere; }
 [data-va-kind="${id}"] .sp-key-text { font-size: 14px; font-weight: 700; fill: var(--va-ink); }
 [data-va-kind="${id}"] :is(.sp-axis, .sp-route, .sp-contour, .sp-leader, .sp-badge) { vector-effect: non-scaling-stroke; }

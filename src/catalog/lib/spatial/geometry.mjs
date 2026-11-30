@@ -118,7 +118,7 @@ export function addAxes(scene, axes, box, { floorOffset = 0, boxFrame = false } 
       const p = anchor(i,(v-min)/(max-min)), q = p.map((value,k) => value+offset[i][k]);
       line(p,q);
       if (i < 2 && j > 0 && j < ticks.length-1) line(p, i === 0 ? [p[0],d/2,floor] : [-w/2,p[1],floor], 'grid');
-      scene.labels.push({ p: q, text: displayNumber(v), kind: 'tick' });
+      scene.labels.push({ p: q, text: displayNumber(v), kind: 'tick', axis: i, from: p });
     });
   });
   return floor;

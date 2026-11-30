@@ -77,6 +77,6 @@ test('staged lock, strip and state transitions stay local to their figures', {sk
     await desk.getByRole('button').click();
     assert.equal(await desk.locator('[data-sm-state]').inputValue(),'ramp');
     assert.equal(await desk.evaluate(el=>el.offsetHeight),beforeHeight);
-    assert.equal(await machine.locator('.dg-wire.sm-chosen:visible').getAttribute('data-dg-edge'),'setpoint');
+    assert.equal(await machine.locator('svg.dg-sheet:visible .dg-wire.sm-chosen').getAttribute('data-dg-edge'),'setpoint');
   } finally { await browser.close(); }
 });

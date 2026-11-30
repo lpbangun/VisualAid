@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
 const out = new URL('./screenshots/fix-pass-6/', import.meta.url);
 const atlas = new URL('./index.html', import.meta.url);
-const review = new Set(['cycle','sequence-strip','staged-scene','state-machine','routing','relation-list','side-by-side','set-diagram']);
+const review = new Set(['cycle','sequence-strip','staged-scene','state-machine','routing','relation-list','side-by-side','set-diagram','layer-stack','timeline']);
 const only = new Set(process.argv.slice(2));
 const browser = await chromium.launch();
 await mkdir(out, { recursive: true });
@@ -26,13 +26,13 @@ try {
       const label = `${info.kind}-${info.level}`;
       const n = counts.get(label) ?? 0;
       counts.set(label,n+1);
-      const spot = await specimen.evaluate(async (f) => {
+      const spot = await specimen.evaluate(async (f, phone) => {
         const visual=f.querySelector('.va-visual');
         await Promise.all([...visual.querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));
         visual.scrollIntoView({block:'start',behavior:'instant'});
         if (visual.getBoundingClientRect().height < innerHeight-80) scrollBy(0,-60);
         const parts=[...visual.querySelectorAll('[data-va-datum],[data-va-part-datum]')].filter(el=>el.checkVisibility({visibilityProperty:true}));
-        const preferred={ 'staged-scene':'inlet','side-by-side':'0-0-0','state-machine':'edge-5','relation-list':'edge-2','set-diagram':'region-7' };
+        const preferred={ 'staged-scene':'inlet','side-by-side':phone?'0-0-0':'1-0-0','state-machine':'edge-5','relation-list':'edge-2','set-diagram':'region-7' };
         const record=el=>JSON.parse(el.dataset.vaDatum??el.dataset.vaPartDatum);
         parts.sort((a,b)=>Number(record(b).key===preferred[visual.dataset.vaKind])-Number(record(a).key===preferred[visual.dataset.vaKind]));
         for (const el of parts) {
@@ -45,7 +45,7 @@ try {
           return p;
         }
         return null;
-      });
+      }, phone);
       if (spot) {
         if (phone) await page.touchscreen.tap(spot.x,spot.y);
         else await page.mouse.move(spot.x,spot.y);

@@ -199,7 +199,7 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {s
       };
       const a=at(e.from), b=at(e.to);
       const inner = side ? Math.max(...[...placed.values()].map(b=>b.x+b.w)) : Math.min(...[...placed.values()].map(b=>b.x));
-      const rail = inner+(side?1:-1)*((compact?21:44)+pitch*j);
+      const rail = inner+(side?1:-1)*((compact?(side?32:21):44)+pitch*j);
       connections.push({edge:e,points:[a,[rail,a[1]],[rail,b[1]],b],feedback:feedback.has(e)});
       continue;
     }

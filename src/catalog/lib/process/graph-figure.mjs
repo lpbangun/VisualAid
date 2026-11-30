@@ -37,7 +37,7 @@ export function graphFigure(layoutGraph, { nodes, edges, stages, spine, stageNam
     // Use unique positions for full labels and for numbered fallbacks; a label
     // is never drawn across the wire it describes, nor across a foreign wire.
     function badge(points, label, key, color, named = false) {
-      const size = 16, words = String(label).split(/[ \u2010-]/u);
+      const size = 16, words = String(label).split(/[ \u200b\u2010-]/u);
       const full = Math.min(sheetWidth-20,Math.max(48,20+widthOf(label,size)));
       const shortest = Math.max(64,...words.map(word=>14+widthOf(word,size)));
       const sizes = named ? [...new Set([full, Math.min(full,144), Math.min(full,112), Math.min(full,96), Math.min(full,shortest)])].filter(w=>w>=shortest).map(w=>{

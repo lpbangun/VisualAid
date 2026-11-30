@@ -137,6 +137,24 @@
         "lesson"
       ],
       "modelInput": "allow"
+    },
+    {
+      "id": "open-position",
+      "text": "Open",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "closed-position",
+      "text": "Closed",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
     }
   ],
   "entities": [

@@ -190,6 +190,26 @@
       "id": "line",
       "label": "line-label",
       "description": "line-detail"
+    },
+    {
+      "id": "course-span",
+      "label": "course",
+      "description": "voice-detail"
+    },
+    {
+      "id": "timing-span",
+      "label": "timing",
+      "description": "voice-detail"
+    },
+    {
+      "id": "pronoun-span",
+      "label": "pronoun",
+      "description": "frame-detail"
+    },
+    {
+      "id": "tense-span",
+      "label": "tense",
+      "description": "frame-detail"
     }
   ],
   "relationships": [

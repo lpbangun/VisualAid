@@ -62,7 +62,12 @@ function effective({ capabilities = [], reducedMotion = false } = {}, policy) {
   return set;
 }
 function discovery(capabilities, allowVisuals = true) {
-  return freeze({ version, capabilities: [...capabilities].sort(), kinds: catalog.kinds.map(entry => {
+  return freeze({ version, plan: {
+    beforeProposing: 'Write one line per figure: “The reader must see ___.” Name the actual comparison, change, or mechanism, not just its topic.',
+    chooseKind: 'Choose an available kind whose mustShow can visibly encode that relation with checked evidence. Follow notWhen to a better kind if needed.',
+    additionalFigures: 'A second or third figure must provide a genuinely different view: do not re-chart the same numbers or redraw the same links.',
+    selfCheck: 'After compiling, use the text alternative and mustShow to identify the actual mark that answers the question. Confirm or revise once; the host compiles any revision again.',
+  }, capabilities: [...capabilities].sort(), kinds: catalog.kinds.map(entry => {
     const built = modules.has(entry.id), missing = entry.requires.filter(id => !capabilities.has(id));
     return { ...entry, built, available: built && !missing.length && allowVisuals,
       reason: !built ? 'unbuilt' : !allowVisuals ? 'visual-policy' : missing.length ? 'missing-capability' : null,

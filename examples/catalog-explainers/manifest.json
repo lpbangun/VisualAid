@@ -55,10 +55,10 @@
       "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ=="
     }
   },
-  "bundleSha256": "ed28381debd231ce156c0d222851fa35be3be2796164bd5f67f6311eb32ea79a",
+  "bundleSha256": "00da4734e85ba7a83648f8a06b3708ca6f902b5a52473b529f6b179155a811fb",
   "htmlSha256": {
-    "how-a-language-model-reads": "ef1c869e94a156f41e9548f85aeffc3057d486c4cb389b13c276a6ef7ab56549",
-    "slopes-and-surfaces": "91874a2d4a5ef7cda9d9b733645a4a1ed95f4aa08cb82d28f2760cc128f0903b",
-    "reactions-and-rates": "631cce5b52997bb82974869be48001e362a7c48155d8946e198049d9f2e4801b"
+    "how-a-language-model-reads": "dc55816b59433a0660a09899d8b7aaf22ac37a3659e9a20bbe3221c4f83f03e9",
+    "slopes-and-surfaces": "1f3dae2b2f29bd95654d2c8d0d50c70d463a82732749ffb4ca0892177729ed5b",
+    "reactions-and-rates": "f5212add15e96a653f5a4b7bf3fff73d5a84e8388a86450565cb10d49a1da1c6"
   }
 }

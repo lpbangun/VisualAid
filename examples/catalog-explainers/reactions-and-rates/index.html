@@ -745,6 +745,10 @@ svg .va-inspect-overlay .va-inspect-axis-value {
 [data-va-kind="slope"] .q-chart .q-leader { stroke: var(--va-rule); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
 [data-va-kind="slope"] .q-chart .q-period { fill: var(--va-hue-tint); }
 
+[data-va-kind="slope"] .q-slope-pairs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 16px; list-style:none; padding:0; margin:0 0 8px; }
+[data-va-kind="slope"] .q-slope-pairs li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 10px; border-block-start:1px solid var(--va-grid); padding:4px 0; }
+@container (min-width:450px) { [data-va-kind="slope"] .q-slope-pairs { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
 
 [data-va-kind="scatter"] .q-responsive { container-type: inline-size; max-width: 750px; margin-inline: auto; }
 [data-va-kind="scatter"] :is(.q-wide,.q-full) { display: none; }
@@ -1916,7 +1920,7 @@ svg .va-inspect-overlay .va-inspect-axis-value {
 [data-va-kind="split-diagram"] .st-split-title { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; margin-block-end:9px; }
 [data-va-kind="split-diagram"] .st-slice-track { display:grid; }
 [data-va-kind="split-diagram"] .st-slice-column { text-align:center; min-inline-size:0; container-type:inline-size; }
-[data-va-kind="split-diagram"] .st-slice-direct { display:none; }
+[data-va-kind="split-diagram"] .st-slice-direct { display:none; min-inline-size:0; max-inline-size:100%; overflow-wrap:anywhere; }
 @container (min-width:135px) { [data-va-kind="split-diagram"] .st-slice-direct { display:block; padding:4px; } [data-va-kind="split-diagram"] .st-slice-number { display:none; } }
 [data-va-kind="split-diagram"] .st-slice { display:grid; place-items:center; min-block-size:52px; border:1px solid var(--va-hue-mark); border-block-start:4px solid var(--va-hue-mark); background:var(--va-hue-tint); font-weight:650; }
 [data-va-kind="split-diagram"] .st-leader { display:block; position:relative; padding-block-start:14px; font-weight:650; color:var(--va-hue-ink); }
@@ -3596,6 +3600,11 @@ svg .va-inspect-overlay .va-inspect-axis-value {
 [data-va-kind="function-plot"] .pa-formulas > span {display:inline-flex;gap:8px;align-items:center;}
 [data-va-kind="function-plot"] .pa-formulas math {font-family:'Source Serif 4',serif;font-size:22px;}
 @media(forced-colors:active) {[data-va-kind="function-plot"] .pa-mark {stroke:currentColor;} [data-va-kind="function-plot"] .pa-plot text {fill:currentColor;} [data-va-kind="function-plot"] .pa-grid {display:none;}}
+
+[data-va-kind="function-plot"] .pa-formulas > span { flex-wrap:wrap; min-inline-size:0; max-inline-size:100%; }
+[data-va-kind="function-plot"] .pa-formula-name { display:inline-flex; align-items:center; gap:8px; min-inline-size:0; }
+[data-va-kind="function-plot"] .pa-formula-name bdi { overflow-wrap:anywhere; }
+[data-va-kind="function-plot"] .pa-formulas math { max-inline-size:100%; overflow-x:auto; }
 
 
 [data-va-kind="parametric-curve"] .pa-host {container-type:inline-size; direction:ltr;}

@@ -57,8 +57,8 @@
   },
   "bundleSha256": "e3ef14a85bdbc3903bf79178b49565b41e698315e7f750a2223f22429c94b5eb",
   "htmlSha256": {
-    "how-a-language-model-reads": "2cd15ba49fa804bfc9ea185f6324549f61e448f4339bf72d381429a66688ee73",
-    "slopes-and-surfaces": "ac534b8d5993d34d7aadc86b05b32f6237b4c2fb69677338232aeac25694dd0a",
-    "reactions-and-rates": "5c27229b900bc2297ea8096455539a2b0d8c22c4e53b9abf102622f46e64c46f"
+    "how-a-language-model-reads": "5449e142d86de6c9217f1e3579c62c3f1505c44315b73b322b9eef47d50bfdab",
+    "slopes-and-surfaces": "508386ee6455ddfc8a03de0494dc1246bc0968cff4376e798888422db1ff6955",
+    "reactions-and-rates": "ec3d3aef089bc13fff76404b242756fd5e2d0d4cbcd37596606a92fecf7aaddf"
   }
 }

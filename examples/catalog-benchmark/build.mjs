@@ -14,8 +14,10 @@ const specimens = [
   ['triangle-schematic', 'geometry/secondary', 2], ['tax-functions', 'economics/university', 1],
   ['tax-lines', 'economics/university', 3], ['charging-stat', 'physics/university', 3],
   ['spinner-split', 'statistics/primary', 2], ['leaf-photo', 'biology/secondary', 1],
+  ['charging-function', 'physics/university', 1],
 ];
-const out = fileURLToPath(new URL('./screenshots/', import.meta.url));
+const inspect = process.argv.includes('--hover');
+const out = fileURLToPath(new URL(inspect ? './screenshots/merge/' : './screenshots/', import.meta.url));
 const scratch = await mkdtemp(join(tmpdir(), 'visualaid-specimens-'));
 const browser = await launchBrowser();
 try {
@@ -27,7 +29,8 @@ try {
     const slots = assess(cell, [{ raw: JSON.stringify([proposal, null]) }]).slice(0, 1);
     if (!slots[0].at(-1).ok) throw Error(`${name} no longer compiles`);
     await writeFile(join(scratch, 'index.html'), cellPage(cell, { slots }));
-    const result = await capture(browser, scratch, [1]);
+    const result = await capture(browser, scratch, [1], { inspect });
+    if (inspect && result.diagnostics.length) throw Error(`${name}: ${result.diagnostics.join(' ')}`);
     for (const width of widths) await copyFile(join(scratch, 'screenshots', `1-${width}.png`), join(out, `${name}-${width}.png`));
     console.log(name, JSON.stringify(result));
   }

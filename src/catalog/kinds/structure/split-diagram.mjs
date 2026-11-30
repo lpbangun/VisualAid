@@ -29,22 +29,22 @@ export function compile({ dataset }, ctx) {
 
 export function render({ title, unit, total, portions }) {
   const width = 908, base = 14, top = 42, bottom = 165, lift = 24;
+  const fitsName = ({ start, end, label, value }) => (end - start) * width > Math.max(label.length * 19, formatValue(value, unit).length * 23) + 20;
   const segments = portions.map(({ start, end }, i) => {
     const x = base + start * width, u = base + end * width;
     const face = `<path class="st-slice${i % 2 ? ' st-slice-alt' : ''}" d="M ${x} ${top} H ${u} V ${bottom} H ${x} Z M ${x} ${top} l ${lift} -${lift} H ${u + lift} L ${u} ${top} Z"/>`;
     const cut = i ? `<path class="st-cut" d="M ${x + lift} ${top - lift} l -${lift} ${lift} V ${bottom}"/>` : '';
     const mid = (x + u) / 2;
-    const written = u - x > portions[i].label.length * 17 + 27;
-    const label = written ? `<text class="st-slice-name" x="${mid}" y="${(top + bottom) / 2 - 9}" text-anchor="middle">${escape(portions[i].label)}</text>${keyLabel(mid, (top + bottom) / 2 + 21, formatValue(portions[i].value, unit))}` : keyLabel(mid, (top + bottom) / 2, i + 1);
+    const label = fitsName(portions[i]) ? `<text class="st-slice-name" x="${mid}" y="${(top + bottom) / 2 - 16}" text-anchor="middle">${escape(portions[i].label)}</text>${keyLabel(mid, (top + bottom) / 2 + 24, formatValue(portions[i].value, unit))}` : keyLabel(mid, (top + bottom) / 2, `#${i + 1}`);
     return `${face}${cut}${u - x >= 43 ? label : ''}`;
   }).join('');
   const narrow = portions.flatMap(({ start, end }, i) => (end - start) * width < 43 ? [{ x: base + (start + end) / 2 * width, number: i + 1 }] : []);
   const detail = narrow.length === 1 ? narrow[0] : null;
-  const leader = detail ? `<path class="st-cut" d="M ${detail.x} ${bottom} V 191"/>${keyLabel(Math.min(detail.x, 924), 212, detail.number)}` : '';
+  const leader = detail ? `<path class="st-cut" d="M ${detail.x} ${bottom} V 191"/>${keyLabel(Math.min(detail.x, 924), 212, `#${detail.number}`)}` : '';
   const end = base + width, drawing = svg(960, detail ? 238 : 177, `<path class="st-end" d="M ${end} ${top} l ${lift} -${lift} V ${bottom - lift} L ${end} ${bottom} Z"/>${segments}
     <path class="st-outline" d="M ${base} ${top} l ${lift} -${lift} H ${end + lift} V ${bottom - lift} L ${end} ${bottom} H ${base} Z M ${base} ${top} H ${end} l ${lift} -${lift} M ${end} ${top} V ${bottom}"/>${leader}`);
   return `<div class="st-split-sheet"><div class="st-split-title">${text(title)}<span>Total · ${text(total)}</span></div>${drawing}</div>
-    ${narrow.length > 1 ? '<p class="st-slice-note">Narrow slices are keyed below, in left-to-right order.</p>' : ''}
+    ${portions.some(p => !fitsName(p)) ? '<p class="st-slice-note">A # identifies a slice in the key below, not its size.</p>' : ''}
     <ol class="st-split-key" aria-label="Slices left to right">${portions.map(({ label, note, value }, i) =>
     `<li>${observation(`${label} · ${formatValue(value, unit)}`, note, { prefix: badge(i + 1) })}</li>`).join('')}</ol>`;
 }
@@ -52,7 +52,7 @@ export const fallback = ({ dataset }) => ({ datasets: [dataset] });
 export const styles = common(id) + scoped(id, `
 $ .st-split-sheet { padding: 9px; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 8px; }
 $ .st-svg-label { font: ${labelFace(38)}; }
-$ .st-slice-name { fill: currentColor; font: ${titleFace(36)}; }
+$ .st-slice-name { fill: currentColor; font: ${titleFace(38)}; }
 $ .st-split-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem 1rem; margin-block-end: .35rem; font: ${titleFace()}; }
 $ .st-split-title span { font: ${labelFace()}; }
 $ .st-split-key .st-observation { border-block-start: 1px solid var(--va-grid); }

@@ -88,6 +88,10 @@ export function render(spec) {
   }).join('');
   const connections = links.filter(r => (r.kind === 'linked' || r.kind === 'flow') && !paths.some(t => t.relation === r.id)).map(r => {
     const a = byId.get(r.from), b = byId.get(r.to), [ax, ay] = center(a.box), [bx, by] = center(b.box);
+    if (r.kind === 'linked') {
+      const [sx, sy] = terminal(a, b), [ex, ey] = terminal(b, a);
+      return `<g><title>${escape(r.text)}</title>${path(`M ${sx} ${sy} L ${ex} ${ey}`, 'scene-guide')}</g>`;
+    }
     const horizontal = right(a.box) < b.box.x || right(b.box) < a.box.x;
     const toward = (p, cx, cy) => terminal(p, { box: { x: cx / STEP - PAD / STEP, y: cy / STEP - PAD / STEP, width: 0, height: 0 } });
     const [sx, sy] = toward(a, horizontal ? bx : ax, horizontal ? ay : by);
@@ -111,7 +115,8 @@ export function render(spec) {
     return { label:p.label, at, anchor: ax===cx && ay===cy ? [cx,cy] : anchor };
   }),width,height);
   const linksInWords = links.filter(r => ['flow', 'linked'].includes(r.kind)).map(r => `<li><strong><bdi>${escape(byId.get(r.from).label)}</bdi> ${r.kind === 'flow' ? '→' : '—'} <bdi>${escape(byId.get(r.to).label)}</bdi></strong><bdi>${escape(r.text)}</bdi></li>`).join('');
-  return composition(svg(width, height + labels.extra, marks + connections + rays + labels.markup), parts.length > 8 ? key(parts) : sceneDescriptions(parts), notes) + (linksInWords ? `<ul class="sc-transfers" aria-label="Transfers">${linksInWords}</ul>` : '');
+  const top = Math.max(0, Math.min(...parts.flatMap(p => [p.box.y, p.labelAt?.y ?? p.box.y]), ...paths.flatMap(t => t.points.map(p => p.y))) * STEP - STEP);
+  return composition(svg(width, height + labels.extra - top, `<g transform="translate(0 ${-top})">${connections}${marks}${rays}${labels.markup}</g>`), parts.length > 8 ? key(parts) : sceneDescriptions(parts), notes) + (linksInWords ? `<ul class="sc-transfers" aria-label="Transfers">${linksInWords}</ul>` : '');
 }
 
 export const fallback = relationsFallback;

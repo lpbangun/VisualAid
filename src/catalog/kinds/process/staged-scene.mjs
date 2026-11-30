@@ -69,6 +69,8 @@ function shape(p) {
 }
 export function render({ parts, relations, stages }, { hue }) {
   const first = stages[0], get = new Map(parts.map(p => [p.id, p]));
+  const top = Math.max(0, Math.min(...parts.map(p => p.y)) - 12);
+  const bottom = Math.min(260, Math.max(...parts.map(p => p.y + p.height)) + 12);
   const connectors = relations.filter(r => ['flow', 'linked'].includes(r.kind)).map(r => {
     const a = get.get(r.from), b = get.get(r.to), [x, y] = center(a), [tx, ty] = center(b), dx = tx - x, dy = ty - y;
     const horizontal = a.x + a.width < b.x || b.x + b.width < a.x;
@@ -81,13 +83,19 @@ export function render({ parts, relations, stages }, { hue }) {
   // Larger components are painted first so inset parts remain visible regardless of proposal order.
   const drawings = [...parts].sort((a, b) => b.width * b.height - a.width * a.height).map(p => {
     const [x, y] = center(p), contains = relations.some(r => r.kind === 'inside' && r.to === p.id);
-    const candidates = labelLines(p.label, p.width * (p.shape === 'diamond' ? .55 : .9) - 8, 14);
-    const labels = (p.height >= 42 || candidates?.length === 1 ? candidates : null) || [parts.indexOf(p) + 1];
+    const candidates = labelLines(p.label, p.width * (p.shape === 'diamond' ? .55 : .94) - 6, 16);
+    const labels = (p.height >= 45 || candidates?.length === 1 ? candidates : null) || [parts.indexOf(p) + 1];
     const baseline = contains ? p.y + 11 * labels.length : p.shape === 'channel' ? y + 3 : y;
-    return `<g data-scene-part="${p.id}"${first.focus.includes(p.id) ? ' class="p-active"' : ''}>${title(describe(p))}${shape(p)}${labels.map((label, i) => text(x, baseline + (i - (labels.length - 1) / 2) * 14, label, 'p-direct')).join('')}</g>`;
-  }).join('');
+    return {
+      part: `<g data-scene-part="${p.id}"${first.focus.includes(p.id) ? ' class="p-active"' : ''}>${title(describe(p))}${shape(p)}</g>`,
+      name: labels.map((label, i) => text(x, baseline + (i - (labels.length - 1) / 2) * 20, label, 'p-direct')).join(''),
+    };
+  });
+  // Keep routes underneath the labels, but above part fills so that the
+  // entire transfer remains visible if it crosses a surrounding part.
+  const artwork = drawings.map(d => d.part).join(''), names = drawings.map(d => d.name).join('');
   return `<div class="p-stage-deck"><form data-scene-control hidden>${segments('Stage', stages.map(({ label }, i) => [i, `${i + 1}. ${label}`]))}</form><div class="p-step-buttons va-segmented" data-scene-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>` +
-    svg(480, 260, drawings + connectors) +
+    svg(480, bottom - top, `<g transform="translate(0 ${-top})">${artwork}${connectors}${names}</g>`) +
     `<ol class="p-scene-static" data-scene-static>${stages.map(s => `<li><strong>${bdi(s.label)}</strong> — ${bdi(s.description)} <span>${bdi(s.focus.length ? `Emphasis: ${s.focusLabels.join(', ')}.` : 'Overview of all parts.')}</span></li>`).join('')}</ol>` +
     `<div class="p-scene-note" data-scene-note aria-live="polite" hidden><strong></strong><p></p><small></small></div>` + key(numbered(parts), 'Scene parts');
 }
@@ -134,7 +142,7 @@ export function mount(root, spec) {
 }
 export const styles = visualStyles(id, `
 & .p-figure { max-inline-size: 960px; }
-& .p-figure .p-direct { font: 500 19px 'Source Serif 4', Georgia, serif; }
+& .p-figure .p-direct { font: 600 17.5px system-ui, sans-serif; paint-order: stroke; stroke: var(--va-paper-2); stroke-width: 3; stroke-linejoin: round; }
 & .p-stage-deck:has([data-scene-control]:not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; border: 1px solid var(--va-grid); background: var(--va-paper-2); padding: 10px; border-radius: 8px; }
 & .p-stage-deck label { margin: 0; min-inline-size: 0; font: 500 12px/1.45 'JetBrains Mono', monospace; }
 & .p-stage-deck :is(button, select) { min-block-size: 36px; font: 14px/1.35 'Inter Tight', system-ui, sans-serif; }

@@ -49,6 +49,10 @@ export function compile({ dataset, curves, domain, yDomain }, ctx) {
   orderedDomain(domain, '/fields/domain');
   if (yDomain) orderedDomain(yDomain, '/fields/yDomain');
   const alt = [], diagnostics = [];
+  // JSON round trips strip trailing zeros. Use the finest displayed fractional
+  // precision in the dataset, not each row’s (possibly shorter) spelling.
+  const digits = Math.max(...data.rows.map(({ y }) => String(y).split('.')[1]?.length ?? 0));
+  const rounding = digits ? .5 * 10 ** -digits : 0;
   let safeLine = false;
   const plots = curves.map((curve, i) => {
     const at = `/fields/curves/${i}`, label = ctx.claim(curve.name, `${at}/name`);
@@ -59,7 +63,7 @@ export function compile({ dataset, curves, domain, yDomain }, ctx) {
       for (const row of data.rows) {
         requireAt(inside(row.x, domain), '/fields/dataset', 'Checkpoints must lie within the sampled domain.');
         const r = evaluateExpression(program, { variables: { x: row.x } });
-        requireAt(r.ok && closeTo(r.value, row.y), '/fields/dataset', 'Checkpoints must match the first formula at their x values (within dataset precision).');
+        requireAt(r.ok && (closeTo(r.value, row.y) || Math.abs(r.value - row.y) <= rounding + 1e-12), '/fields/dataset', 'Checkpoints must match the first formula at their x values (within dataset precision).');
         if (yDomain) endpointsEqual &&= inside(row.y, yDomain);
       }
       safeLine = endpointsEqual && verifyTrace(data.rows, sample);
@@ -105,8 +109,8 @@ export function render({ x, y, domain, ys, plots, omitted, clipped }, { hue }) {
     const obstacles = [...tickObstacle(p), ...traces.flat(2).filter(([,y]) => inside(y,ys)).map(([x,y]) => ({ x:p.x(x)-1, y:p.y(y)-1, width:2, height:2 }))];
     const primary = marks.filter(m => !m.series);
     const secondary = marks.filter(m => m.series);
-    const pointLabels = labelMarks(primary.map(m => ({ x:m.xy[0], y:m.xy[1], label:m.label })), w, p.h, { obstacles:tickObstacle(p), gap: 8 });
-    const seriesLabels = labelMarks(secondary.map(m => ({ x:m.xy[0], y:m.xy[1], label:m.label })), w, p.h, { obstacles:[...obstacles,...pointLabels.boxes], gap: 10 });
+    const seriesLabels = labelMarks(secondary.map(m => ({ x:m.xy[0], y:m.xy[1], label:m.label })), w, p.h, { obstacles, gap: 10 });
+    const pointLabels = labelMarks((w < 400 && plots.length > 1 ? [] : primary).map(m => ({ x:m.xy[0], y:m.xy[1], label:m.label })), w, p.h, { obstacles:[...tickObstacle(p), ...seriesLabels.boxes], gap: 8 });
     const paths = traces.map((s, i) => curvePaths(p, packSegments(s.map(part => part.map(([x,y]) => ({x,y})))), colors[i], i ? lineStyle(colors[i]) : 'none')).join('');
     const samples = traces.map((s, i) => [...new Map([...s.flat(), ...plots[i].marks.map(m => [m.x, m.y])]
       .filter(([,y]) => inside(y, ys)).map(([x,y]) => [x, [fx(x),fy(y),...p.pos(x,y)]] )).values()].sort((a,b) => a[0]-b[0]));

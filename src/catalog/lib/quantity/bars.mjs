@@ -31,7 +31,18 @@ export function bars(spec, { hue }, mode = 'single') {
   function horizontal(w, narrow) {
     const signed = values.some(v=>v<0) && values.some(v=>v>0);
     const left = narrow ? (signed ? Math.min(88, Math.max(62, ...rows.map(r=>widthOf(r.label)+12))) : 88) : Math.min(190, Math.max(110, ...rows.map(r => widthOf(r.label) + 14))), right = w - (narrow ? 32 : 58);
-    const steps = rows.map(r => Math.max(mode === 'group' ? 20 * series.length + 5 : 30, Math.ceil(widthOf(r.label) / (left - 18)) * 17));
+    const steps = rows.map(r => {
+      // foreignObject labels wrap at word boundaries, not at total width / row width.
+      const capacity = left - 12;
+      let lines = 1, lineWidth = 0;
+      for (const word of r.label.split(/\s+/)) {
+        const width = widthOf(word, 13);
+        if (lineWidth && lineWidth + 5 + width > capacity) { lines++; lineWidth = 0; }
+        if (width > capacity) { lines += Math.ceil(width / capacity) - 1; lineWidth = width % capacity || capacity; }
+        else { lineWidth += (lineWidth ? 5 : 0) + width; }
+      }
+      return Math.max(mode === 'group' ? 20 * series.length + 5 : 30, lines * 17 + 5);
+    });
     const top = cutoff === undefined ? 8 : 30, bottom = top + steps.reduce((a,b) => a+b, 0);
     const starts = steps.map((_,i) => top + steps.slice(0,i).reduce((a,b) => a+b, 0));
     const a = horizontalAxis(values, left, right, top, bottom, { zero: true, divisions: narrow ? 3 : 6 });

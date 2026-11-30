@@ -13,12 +13,12 @@ export function compile({ dataset, headline, comparison }, ctx) {
   requireAt(d.rows[comparison] && comparison !== headline, '/fields/comparison', 'Choose an existing row distinct from the headline.');
   const a = d.rows[headline], b = d.rows[comparison];
   const spec = { title: d.title, measure: axisName(d.y), current: { label: rowLabel(d, a), value: a.y }, baseline: { label: rowLabel(d, b), value: b.y },
-    unit: d.y.unit, delta: round(a.y - b.y) };
+    unit: d.y.unit, delta: round(a.y - b.y), ...(d.kind === 'numeric' && { basis: axisName(d.x) }) };
   return result(spec, [paragraph(`${spec.title} · ${spec.measure}`), table(['Role', axisName(d.x), spec.measure],
     [['Headline', spec.current.label, formatValue(a.y, d.y.unit)], ['Comparison', spec.baseline.label, formatValue(b.y, d.y.unit)]]),
     paragraph(`Headline minus comparison: ${signed(spec.delta, deltaUnit(spec.unit))}${spec.unit === '%' ? ' (percentage points)' : ''}.`)]);
 }
-export const render = ({ title, measure, current, baseline, unit, delta }) => `<div class="q-stat"><header>${e(title)} · ${e(measure)}</header><div class="q-headline"><strong>${e(formatValue(current.value, unit))}</strong><bdi>${e(current.label)}</bdi></div><div class="q-comparison"><strong>${delta > 0 ? '↑' : delta < 0 ? '↓' : '—'} ${e(signed(delta, deltaUnit(unit)))}</strong> vs <bdi>${e(baseline.label)}</bdi> (${e(formatValue(baseline.value, unit))})</div></div>`;
+export const render = ({ title, measure, current, baseline, unit, delta, basis }) => `<div class="q-stat"><header>${e(title)} · ${e(measure)}</header><div class="q-headline"><strong>${e(formatValue(current.value, unit))}</strong><bdi>${e(basis ? `${basis}: ${current.label}` : current.label)}</bdi></div><div class="q-comparison"><strong>${delta > 0 ? '↑' : delta < 0 ? '↓' : '—'} ${e(signed(delta, deltaUnit(unit)))}</strong> vs <bdi>${e(baseline.label)}</bdi> (${e(formatValue(baseline.value, unit))})</div></div>`;
 export const styles = chartStyles(id, `
 & .q-stat { border-inline-start: 5px solid var(--va-hue-mark); padding: .85rem 1rem; background: var(--va-hue-tint); }
 & .q-stat header { font-size: .87rem; font-weight: 650; }

@@ -3,7 +3,8 @@ import { access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { test } from 'node:test';
-import { assess, listCells, loadCell, optionalJSON, promptFor, readJSON, root } from '../../scripts/bench/run.mjs';
+import { assess, listCells, loadCell, optionalJSON, promptFor, readJSON, replaySelfCheck, root } from '../../scripts/bench/run.mjs';
+import { judgeFigure, qualityMatrix } from '../../scripts/bench/judging.mjs';
 import { scoreCell, scoreMatrix } from '../../scripts/bench/scoring.mjs';
 import { render } from '../../src/catalog/index.mjs';
 
@@ -71,6 +72,36 @@ for (const writer of ['claude', 'pi']) test(`${writer} scores replay offline fro
     assert.ok(actual.unusedKinds.includes('network-schematic') && !actual.neverProposedKinds.includes('network-schematic'));
   }
   assert.deepEqual(actual, expected);
+});
+
+test('Round 3 scores replay from writer text, self-check and exact judge screenshots', async () => {
+  const dir = join(root, 'out', 'claude');
+  const { quality, baseline, pending, ...expected } = await readJSON(join(dir, 'scores.json'));
+  const records = new Map();
+  for (const id of matrix) {
+    const folder = join(dir, id);
+    const run = await optionalJSON(join(folder, 'run.json'));
+    const status = await optionalJSON(join(folder, 'writer-status.json'));
+    if (!run && !status) continue;
+    const capture = await readJSON(join(folder, 'capture.json'));
+    const data = { run, writerIssue: status?.issue ?? null, capture, judgments: {} };
+    records.set(id, data);
+    if (!run) continue;
+    const cell = await loadCell(id);
+    const replay = { ...run, slots: assess(cell, run.turns, run.format) };
+    replaySelfCheck(cell, replay);
+    assert.deepEqual(replay, run, id);
+    for (const [i, slot] of replay.slots.entries()) if (slot.at(-1).ok) {
+      const number = i + 1;
+      const stored = quality?.cells[id]?.figures.find(f => f.slot === number);
+      if (stored?.status !== 'judged') continue;
+      data.judgments[number] = await judgeFigure({ cell, end: slot.at(-1), screenshot: join(folder, 'screenshots', `${number}-1200.png`),
+        cachePath: join(folder, `judge-claude-${number}.json`) });
+      assert.deepEqual({ slot: number, kind: slot.at(-1).kind, ...data.judgments[number] }, stored);
+    }
+  }
+  assert.deepEqual(scoreMatrix('claude', matrix, records), expected);
+  if (quality?.totals.pending === 0) assert.deepEqual(qualityMatrix(matrix, records), quality);
 });
 
 test('repairs preserve successes, reject duplicates and are capped at two turns', async () => {

@@ -138,7 +138,8 @@ async function main() {
   if (quotaError) exit = 1;
   const writerPending = selected.filter(id => !records.get(id)?.run || records.get(id)?.writerIssue);
   const judgePending = scores.quality ? selected.filter(id => scores.quality.cells[id].pass === null) : [];
-  scores.pending = { writer: writerPending, judge: judgePending };
+  const calibrationPending = scores.baseline?.quality ? selected.filter(id => scores.baseline.quality.cells[id].pass === null) : [];
+  scores.pending = { writer: writerPending, judge: judgePending, calibration: calibrationPending };
   await writeJSON(join(out, 'scores.json'), scores);
   await writeFile(join(out, 'report.md'), report(scores, records, review));
   if (writerPending.length) console.log(`Writer still pending: ${writerPending.join(', ')}`);

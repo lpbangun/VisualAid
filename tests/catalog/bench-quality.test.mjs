@@ -68,6 +68,7 @@ test('planned authoring caches a single quality check and replays a revision wit
 
 test('judge records use the exact PNG and strict verdicts; replay requires matching pixels', async () => {
   assert.deepEqual(parseVerdict(JSON.stringify(verdict('strong'))), verdict('strong'));
+  assert.equal(parseVerdict(JSON.stringify({ ...verdict('strong'), reason: 'The visible relation shows 7>3.' })).verdict, 'strong');
   for (const bad of [{ ...verdict('strong'), legible_layout: 3 }, { ...verdict('strong'), extra: 1 },
     { ...verdict('strong'), better_kind: 'invented' }, { ...verdict('strong'), reason: '<script>' }]) assert.equal(parseVerdict(JSON.stringify(bad)), null);
   const cell = await loadCell('arithmetic/primary');

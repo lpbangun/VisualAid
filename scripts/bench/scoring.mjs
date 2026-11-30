@@ -165,6 +165,6 @@ function qualityReport(scores) {
     const c = b.calibration;
     sections.push(`## Calibration against the Round 2 manual review\n\nThe [original manual review](../claude-r2/report.md#poor-answers-that-compiled) listed ${c?.humanListedWeak ?? 60} of 98 compiled figures as weak. Unlisted means **not flagged**, not certified strong. Agreement uses the same archived figure IDs and screenshots. ${c?.compared ? `${c.compared}/98 judged: ${pct(c.bothWeak+c.neitherWeak,c.compared)} binary agreement; ${c.bothWeak} flagged by both, ${c.judgeWeakOnly} by judge only, ${c.humanWeakOnly} by human only, ${c.neitherWeak} by neither.` : 'No comparable judgments are cached yet.'}`);
   }
-  if (pending?.writer.length || pending?.judge.length) sections.push(`## Work remaining in this selection\n\n- Writer: ${pending.writer.join(', ') || 'none'}\n- Judge: ${pending.judge.join(', ') || 'none'}`);
+  if (pending && Object.values(pending).some(ids => ids.length)) sections.push(`## Work remaining in this selection\n\n- Writer: ${pending.writer.join(', ') || 'none'}\n- Judge: ${pending.judge.join(', ') || 'none'}\n- Round 2 calibration: ${pending.calibration?.join(', ') || 'none'}`);
   return sections.join('\n\n');
 }

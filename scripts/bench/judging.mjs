@@ -14,7 +14,7 @@ export function parseVerdict(raw) {
   if (!value || typeof value !== 'object' || Array.isArray(value) ||
       Object.keys(value).some(key => ![...dimensions, 'verdict', 'reason', 'better_kind'].includes(key)) ||
       !dimensions.every(key => [0, 1, 2].includes(value[key])) || !verdicts.includes(value.verdict) ||
-      typeof value.reason !== 'string' || !value.reason.trim() || value.reason.length > 800 || /[<>\r\n]/.test(value.reason) ||
+      typeof value.reason !== 'string' || !value.reason.trim() || value.reason.length > 800 || /[\r\n]|<[!/a-z?][^>]*>/i.test(value.reason) ||
       (Object.hasOwn(value, 'better_kind') && !kinds.has(value.better_kind))) return null;
   return value;
 }
@@ -40,8 +40,11 @@ export async function judgeFigure({ cell, end, screenshot, cachePath, judge, arc
   const cwd = await mkdtemp(join(tmpdir(), 'visualaid-judge-'));
   try {
     await writeFile(join(cwd, 'figure.png'), png);
-    const { raw, elapsedMs } = await judge(prompt, './figure.png', cwd);
-    await writeJSON(cachePath, { format: 1, fingerprint, raw, elapsedMs });
+    const retry = old?.fingerprint === fingerprint;
+    const contract = retry ? `\n\nFORMAT RETRY: The last answer did not match the JSON contract. Omit better_kind unless it is exactly one of these IDs: ${[...kinds.keys()].join(', ')}. Do not wrap the object in a code fence.` : '';
+    const { raw, elapsedMs } = await judge(prompt + contract, './figure.png', cwd);
+    const earlier = retry ? [...(old.earlier ?? []), { raw: old.raw, elapsedMs: old.elapsedMs }] : [];
+    await writeJSON(cachePath, { format: 1, fingerprint, raw, elapsedMs, ...(earlier.length && { earlier }) });
     const verdict = parseVerdict(raw);
     return verdict ? { status: 'judged', ...verdict } : { status: 'invalid-response' };
   } finally { await rm(cwd, { recursive: true, force: true }); }

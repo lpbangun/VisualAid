@@ -1,0 +1,157 @@
+{
+  "format": 1,
+  "cell": "computer-science/secondary",
+  "fingerprint": "a370828c410773f5d44a9c91bec3ab13d4064075c5adb40d8ddc8146937d0191",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"staged-scene\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"parts\": [\n        { \"entity\": \"hold\", \"shape\": \"rect\", \"x\": 16, \"y\": 96, \"width\": 96, \"height\": 64 },\n        { \"entity\": \"seven\", \"shape\": \"rect\", \"x\": 128, \"y\": 96, \"width\": 96, \"height\": 64 },\n        { \"entity\": \"five\", \"shape\": \"rect\", \"x\": 240, \"y\": 96, \"width\": 96, \"height\": 64 },\n        { \"entity\": \"fill\", \"shape\": \"rect\", \"x\": 352, \"y\": 96, \"width\": 96, \"height\": 64 }\n      ],\n      \"relations\": [\"a\", \"b\", \"c\"],\n      \"order\": {\n        \"sequence\": [\"hold\", \"seven\", \"five\", \"fill\"],\n        \"links\": [\"a\", \"b\", \"c\"]\n      },\n      \"focus\": [\n        [\"hold\"],\n        [\"hold\", \"seven\"],\n        [\"hold\", \"five\"],\n        [\"fill\"]\n      ]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"flow\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"sequence\": [\"hold\", \"seven\", \"five\", \"fill\"],\n      \"links\": [\"a\", \"b\", \"c\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"concept-graph\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"relationships\": [\"a\", \"b\", \"c\"],\n      \"entities\": [\"hold\", \"seven\", \"five\", \"fill\"]\n    }\n  }\n]\n```",
+      "elapsedMs": 14089
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "hold",
+                "shape": "rect",
+                "x": 16,
+                "y": 96,
+                "width": 96,
+                "height": 64
+              },
+              {
+                "entity": "seven",
+                "shape": "rect",
+                "x": 128,
+                "y": 96,
+                "width": 96,
+                "height": 64
+              },
+              {
+                "entity": "five",
+                "shape": "rect",
+                "x": 240,
+                "y": 96,
+                "width": 96,
+                "height": 64
+              },
+              {
+                "entity": "fill",
+                "shape": "rect",
+                "x": 352,
+                "y": 96,
+                "width": 96,
+                "height": 64
+              }
+            ],
+            "relations": [
+              "a",
+              "b",
+              "c"
+            ],
+            "order": {
+              "sequence": [
+                "hold",
+                "seven",
+                "five",
+                "fill"
+              ],
+              "links": [
+                "a",
+                "b",
+                "c"
+              ]
+            },
+            "focus": [
+              [
+                "hold"
+              ],
+              [
+                "hold",
+                "seven"
+              ],
+              [
+                "hold",
+                "five"
+              ],
+              [
+                "fill"
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "staged-scene",
+        "kind": "staged-scene",
+        "revision": "ff1e67be1884e025cb8c3439f8514010f48b7e5fc45e1788be5750ead5f78193",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "hold",
+              "seven",
+              "five",
+              "fill"
+            ],
+            "links": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "flow",
+        "kind": "flow",
+        "revision": "b9ea3c517f2ada309e106b7b20cabb6fc10a4d4259ada21c701017782777f2e7",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entities": [
+              "hold",
+              "seven",
+              "five",
+              "fill"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "9623aeeef4caf36e91018d4b49cbc35c477e9ae98cbdea46db34066ef916bf6e",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

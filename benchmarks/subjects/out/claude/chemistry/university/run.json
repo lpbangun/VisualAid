@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "cell": "chemistry/university",
+  "fingerprint": "7dc7ab86c05f6fe55f936513aa4bd54c0536f15aee0dfaf06f24d0677bbd2b31",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the concentration curve fall from 8 to 4 to 2 to 1 to 0.5 mmol/L at every 2-minute mark. Each step halves the concentration, yet the vertical drops shrink from 4 to 2 to 1 to 0.5 mmol/L instead of staying equal.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"delta\",\"fields\":{\"dataset\":\"concentration\",\"curves\":[{\"formula\":\"formula\",\"name\":\"concentration-title\"}],\"domain\":[0,8],\"yDomain\":[0,8]}}},{\"readerMustSee\":\"The reader must see the log₂ concentration ratio drop by exactly 1 every 2 minutes (3, 2, 1, 0, −1). The points form a straight line of slope −0.5 per minute, so the equal fractional losses become equal vertical steps.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"log\",\"fields\":{\"dataset\":\"logarithm\",\"band\":{\"label\":\"log\",\"from\":0,\"through\":4}}}}]}",
+      "elapsedMs": 9837
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "delta",
+          "fields": {
+            "dataset": "concentration",
+            "curves": [
+              {
+                "formula": "formula",
+                "name": "concentration-title"
+              }
+            ],
+            "domain": [
+              0,
+              8
+            ],
+            "yDomain": [
+              0,
+              8
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "b8361a2249a1c1e8d13c9410a55e59e5959486ca48d85ada0db11c08dd9f40a8",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "log",
+          "fields": {
+            "dataset": "logarithm",
+            "band": {
+              "label": "log",
+              "from": 0,
+              "through": 4
+            }
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "105d50483ec1bcfc3b466249d4848f2bcd7bfd8cf32ada9a5e54a3d57d868ccd",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 4727
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

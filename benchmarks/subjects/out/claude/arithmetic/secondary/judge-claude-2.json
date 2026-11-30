@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "e190e8c16c1b71ad8c77ed726c5bff95d0e0142624e66bd0e533f328396f8a0c",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The number line places 60, 64, 80 and 100 correctly, and the title says the second discount subtracts $16, not $20, but both offers share one line with no arrows or labeled gaps, so the learner has to work out the 100→80→64 path, the 100→60 path and the $4 difference.\"}",
+  "elapsedMs": 8613
+}

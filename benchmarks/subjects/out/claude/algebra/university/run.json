@@ -1,0 +1,117 @@
+{
+  "format": 2,
+  "cell": "algebra/university",
+  "fingerprint": "0acf9fdf599ec68beea9393107681b7ddf46b5a14c904a29a26ff25e5617c7ad",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see the graph of |x| meet the origin as a sharp corner: a half-line falling with slope −1 on the left meets a half-line rising with slope 1 on the right, so no single tangent direction exists there.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"answer\",\"fields\":{\"dataset\":\"curve\",\"curves\":[{\"formula\":\"formula\",\"name\":\"curve-title\"}],\"domain\":[-2,2],\"yDomain\":[0,2]}}},{\"readerMustSee\":\"The reader must see that the secant slopes from the origin form two separate horizontal clusters: −1 for every negative h and 1 for every positive h. The clusters stay apart as h shrinks toward 0 from either side, so the one-sided limits disagree and no two-sided limit exists.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"scatter\",\"caption\":\"answer\",\"fields\":{\"datasets\":[\"secants\"]}}}]}\n```",
+      "elapsedMs": 10121
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"curve\",\"curves\":[{\"formula\":\"formula\",\"name\":\"curve-title\"}],\"domain\":[-2,2],\"yDomain\":[0,2]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"scatter\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"secants\"]}}]",
+      "elapsedMs": 3891
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "curve",
+            "curves": [
+              {
+                "formula": "formula",
+                "name": "curve-title"
+              }
+            ],
+            "domain": [
+              -2,
+              2
+            ],
+            "yDomain": [
+              0,
+              2
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "662b8f401e8523aaf1f35847d7a2cb6cd5e4619469fbc43dfb5d66d75bc6ba52",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "scatter",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "secants"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "scatter",
+        "kind": "scatter",
+        "revision": "7b96e70a35ad8b7400b8a40bc3fd0a470e043c6efb18004852d24e3e154f396d",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 6080
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

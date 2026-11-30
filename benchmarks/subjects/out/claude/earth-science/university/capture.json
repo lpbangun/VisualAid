@@ -1,0 +1,46 @@
+{
+  "signature": "9f2051897716c266356391cf07ac6d556d58e0bcbdf1524ee0ef8309014ba287",
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 19,
+        "minFontPx": 10.41,
+        "belowFontFloor": true,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 15,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    },
+    "2": {
+      "390": {
+        "textBoxes": 22,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 17,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

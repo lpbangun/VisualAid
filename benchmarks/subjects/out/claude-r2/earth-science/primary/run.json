@@ -1,0 +1,430 @@
+{
+  "format": 1,
+  "cell": "earth-science/primary",
+  "fingerprint": "fd15e31bfc60ea77415975e8d67a904303a4021ff3d7a5d53f87b3fa15aa3a19",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"plan-map\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"marks\": [\n        {\n          \"entity\": \"west\",\n          \"kind\": \"river\",\n          \"waypoints\": [\n            { \"x\": 1, \"y\": 1 },\n            { \"x\": 4, \"y\": 3 },\n            { \"x\": 7, \"y\": 5 }\n          ],\n          \"badge\": { \"x\": 2, \"y\": 3 }\n        },\n        {\n          \"entity\": \"east\",\n          \"kind\": \"river\",\n          \"waypoints\": [\n            { \"x\": 15, \"y\": 1 },\n            { \"x\": 12, \"y\": 3 },\n            { \"x\": 9, \"y\": 5 }\n          ],\n          \"badge\": { \"x\": 14, \"y\": 3 }\n        },\n        {\n          \"entity\": \"fork\",\n          \"kind\": \"point\",\n          \"at\": { \"x\": 8, \"y\": 5 },\n          \"badge\": { \"x\": 8, \"y\": 4 }\n        },\n        {\n          \"entity\": \"stream\",\n          \"kind\": \"river\",\n          \"waypoints\": [\n            { \"x\": 8, \"y\": 6 },\n            { \"x\": 8, \"y\": 8 }\n          ],\n          \"badge\": { \"x\": 10, \"y\": 7 }\n        },\n        {\n          \"entity\": \"lake\",\n          \"kind\": \"water\",\n          \"box\": { \"x\": 6, \"y\": 8, \"width\": 5, \"height\": 2 }\n        }\n      ],\n      \"relations\": [\"wf\", \"ef\", \"fs\", \"sl\"],\n      \"notes\": [\"fork-detail\", \"lake-detail\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"pipeline\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"nodes\": [\n        { \"entity\": \"west\", \"column\": 0, \"lane\": 0 },\n        { \"entity\": \"east\", \"column\": 0, \"lane\": 1 },\n        { \"entity\": \"fork\", \"column\": 1, \"lane\": 0 },\n        { \"entity\": \"stream\", \"column\": 2, \"lane\": 0 },\n        { \"entity\": \"lake\", \"column\": 3, \"lane\": 0 }\n      ],\n      \"routes\": [\n        { \"relation\": \"wf\", \"label\": \"wf-fact\" },\n        { \"relation\": \"ef\", \"label\": \"ef-fact\" },\n        { \"relation\": \"fs\", \"label\": \"fs-fact\" },\n        { \"relation\": \"sl\", \"label\": \"sl-fact\" }\n      ],\n      \"spine\": {\n        \"sequence\": [\"west\", \"fork\", \"stream\", \"lake\"],\n        \"links\": [\"wf\", \"fs\", \"sl\"]\n      }\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"block-diagram\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"relationships\": [\"wf\", \"ef\", \"fs\", \"sl\"],\n      \"stages\": [\n        [\"west\", \"east\"],\n        [\"fork\"],\n        [\"stream\"],\n        [\"lake\"]\n      ]\n    }\n  }\n]\n```",
+      "elapsedMs": 17218
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"pipeline\",\"caption\":\"caption\",\"fields\":{\"nodes\":[{\"entity\":\"west\",\"column\":0,\"lane\":0},{\"entity\":\"east\",\"column\":0,\"lane\":1},{\"entity\":\"fork\",\"column\":1,\"lane\":0},{\"entity\":\"stream\",\"column\":2,\"lane\":0},{\"entity\":\"lake\",\"column\":3,\"lane\":0}],\"routes\":[{\"relation\":\"wf\"},{\"relation\":\"ef\"},{\"relation\":\"fs\"},{\"relation\":\"sl\"}],\"spine\":{\"sequence\":[\"west\",\"fork\",\"stream\",\"lake\"],\"links\":[\"wf\",\"fs\",\"sl\"]}}}]\n```",
+      "elapsedMs": 7289
+    },
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"staged-scene\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"parts\": [\n        { \"entity\": \"west\", \"shape\": \"channel\", \"x\": 20, \"y\": 20, \"width\": 140, \"height\": 40 },\n        { \"entity\": \"east\", \"shape\": \"channel\", \"x\": 312, \"y\": 20, \"width\": 140, \"height\": 40 },\n        { \"entity\": \"fork\", \"shape\": \"diamond\", \"x\": 196, \"y\": 80, \"width\": 80, \"height\": 50 },\n        { \"entity\": \"stream\", \"shape\": \"channel\", \"x\": 186, \"y\": 145, \"width\": 100, \"height\": 36 },\n        { \"entity\": \"lake\", \"shape\": \"ellipse\", \"x\": 156, \"y\": 196, \"width\": 160, \"height\": 48 }\n      ],\n      \"relations\": [\"wf\", \"ef\", \"fs\", \"sl\"],\n      \"order\": {\n        \"sequence\": [\"west\", \"fork\", \"stream\", \"lake\"],\n        \"links\": [\"wf\", \"fs\", \"sl\"]\n      },\n      \"focus\": [\n        [\"west\", \"east\"],\n        [\"west\", \"east\", \"fork\"],\n        [\"fork\", \"stream\"],\n        [\"stream\", \"lake\"]\n      ]\n    }\n  }\n]\n```",
+      "elapsedMs": 16426
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "plan-map",
+          "caption": "caption",
+          "fields": {
+            "marks": [
+              {
+                "entity": "west",
+                "kind": "river",
+                "waypoints": [
+                  {
+                    "x": 1,
+                    "y": 1
+                  },
+                  {
+                    "x": 4,
+                    "y": 3
+                  },
+                  {
+                    "x": 7,
+                    "y": 5
+                  }
+                ],
+                "badge": {
+                  "x": 2,
+                  "y": 3
+                }
+              },
+              {
+                "entity": "east",
+                "kind": "river",
+                "waypoints": [
+                  {
+                    "x": 15,
+                    "y": 1
+                  },
+                  {
+                    "x": 12,
+                    "y": 3
+                  },
+                  {
+                    "x": 9,
+                    "y": 5
+                  }
+                ],
+                "badge": {
+                  "x": 14,
+                  "y": 3
+                }
+              },
+              {
+                "entity": "fork",
+                "kind": "point",
+                "at": {
+                  "x": 8,
+                  "y": 5
+                },
+                "badge": {
+                  "x": 8,
+                  "y": 4
+                }
+              },
+              {
+                "entity": "stream",
+                "kind": "river",
+                "waypoints": [
+                  {
+                    "x": 8,
+                    "y": 6
+                  },
+                  {
+                    "x": 8,
+                    "y": 8
+                  }
+                ],
+                "badge": {
+                  "x": 10,
+                  "y": 7
+                }
+              },
+              {
+                "entity": "lake",
+                "kind": "water",
+                "box": {
+                  "x": 6,
+                  "y": 8,
+                  "width": 5,
+                  "height": 2
+                }
+              }
+            ],
+            "relations": [
+              "wf",
+              "ef",
+              "fs",
+              "sl"
+            ],
+            "notes": [
+              "fork-detail",
+              "lake-detail"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "plan-map",
+        "kind": "plan-map",
+        "revision": "8a88edf5b71a650336ccdca6ee2fae2c1e5b2e1a40e7d81d5ea2939254abad55",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "pipeline",
+          "caption": "caption",
+          "fields": {
+            "nodes": [
+              {
+                "entity": "west",
+                "column": 0,
+                "lane": 0
+              },
+              {
+                "entity": "east",
+                "column": 0,
+                "lane": 1
+              },
+              {
+                "entity": "fork",
+                "column": 1,
+                "lane": 0
+              },
+              {
+                "entity": "stream",
+                "column": 2,
+                "lane": 0
+              },
+              {
+                "entity": "lake",
+                "column": 3,
+                "lane": 0
+              }
+            ],
+            "routes": [
+              {
+                "relation": "wf",
+                "label": "wf-fact"
+              },
+              {
+                "relation": "ef",
+                "label": "ef-fact"
+              },
+              {
+                "relation": "fs",
+                "label": "fs-fact"
+              },
+              {
+                "relation": "sl",
+                "label": "sl-fact"
+              }
+            ],
+            "spine": {
+              "sequence": [
+                "west",
+                "fork",
+                "stream",
+                "lake"
+              ],
+              "links": [
+                "wf",
+                "fs",
+                "sl"
+              ]
+            }
+          }
+        },
+        "ok": false,
+        "requestedKind": "pipeline",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields/routes/0/label",
+            "message": "Use a transfer label of at most 42 characters.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "pipeline",
+          "caption": "caption",
+          "fields": {
+            "nodes": [
+              {
+                "entity": "west",
+                "column": 0,
+                "lane": 0
+              },
+              {
+                "entity": "east",
+                "column": 0,
+                "lane": 1
+              },
+              {
+                "entity": "fork",
+                "column": 1,
+                "lane": 0
+              },
+              {
+                "entity": "stream",
+                "column": 2,
+                "lane": 0
+              },
+              {
+                "entity": "lake",
+                "column": 3,
+                "lane": 0
+              }
+            ],
+            "routes": [
+              {
+                "relation": "wf"
+              },
+              {
+                "relation": "ef"
+              },
+              {
+                "relation": "fs"
+              },
+              {
+                "relation": "sl"
+              }
+            ],
+            "spine": {
+              "sequence": [
+                "west",
+                "fork",
+                "stream",
+                "lake"
+              ],
+              "links": [
+                "wf",
+                "fs",
+                "sl"
+              ]
+            }
+          }
+        },
+        "ok": false,
+        "requestedKind": "pipeline",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields/nodes",
+            "message": "Every pipeline node needs a path from the first spine step.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "west",
+                "shape": "channel",
+                "x": 20,
+                "y": 20,
+                "width": 140,
+                "height": 40
+              },
+              {
+                "entity": "east",
+                "shape": "channel",
+                "x": 312,
+                "y": 20,
+                "width": 140,
+                "height": 40
+              },
+              {
+                "entity": "fork",
+                "shape": "diamond",
+                "x": 196,
+                "y": 80,
+                "width": 80,
+                "height": 50
+              },
+              {
+                "entity": "stream",
+                "shape": "channel",
+                "x": 186,
+                "y": 145,
+                "width": 100,
+                "height": 36
+              },
+              {
+                "entity": "lake",
+                "shape": "ellipse",
+                "x": 156,
+                "y": 196,
+                "width": 160,
+                "height": 48
+              }
+            ],
+            "relations": [
+              "wf",
+              "ef",
+              "fs",
+              "sl"
+            ],
+            "order": {
+              "sequence": [
+                "west",
+                "fork",
+                "stream",
+                "lake"
+              ],
+              "links": [
+                "wf",
+                "fs",
+                "sl"
+              ]
+            },
+            "focus": [
+              [
+                "west",
+                "east"
+              ],
+              [
+                "west",
+                "east",
+                "fork"
+              ],
+              [
+                "fork",
+                "stream"
+              ],
+              [
+                "stream",
+                "lake"
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "staged-scene",
+        "kind": "staged-scene",
+        "revision": "b59b2596414be7daef1519e57d60654303792c36f740283b458112e9f788ed86",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "block-diagram",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "wf",
+              "ef",
+              "fs",
+              "sl"
+            ],
+            "stages": [
+              [
+                "west",
+                "east"
+              ],
+              [
+                "fork"
+              ],
+              [
+                "stream"
+              ],
+              [
+                "lake"
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "block-diagram",
+        "kind": "block-diagram",
+        "revision": "97d7ac1b7a6bc6d3b9fc5d4023f4de0071b32e9fde2e818c8de5fde97c5d418f",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

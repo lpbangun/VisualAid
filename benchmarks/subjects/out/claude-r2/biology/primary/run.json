@@ -1,0 +1,199 @@
+{
+  "format": 1,
+  "cell": "biology/primary",
+  "fingerprint": "29fd341e3c9cfaa9bfd2e73c762865c935df3adbbc8ea2b106d5c286f12d7a9f",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"staged-scene\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"parts\": [\n        { \"entity\": \"leaves\", \"shape\": \"ellipse\", \"x\": 160, \"y\": 8, \"width\": 150, \"height\": 40 },\n        { \"entity\": \"shoot\", \"shape\": \"rect\", \"x\": 215, \"y\": 56, \"width\": 40, \"height\": 56 },\n        { \"entity\": \"seed\", \"shape\": \"ellipse\", \"x\": 180, \"y\": 120, \"width\": 110, \"height\": 44 },\n        { \"entity\": \"root\", \"shape\": \"rect\", \"x\": 215, \"y\": 172, \"width\": 40, \"height\": 56 }\n      ],\n      \"relations\": [\"a\", \"b\", \"c\"],\n      \"order\": {\n        \"sequence\": [\"seed\", \"root\", \"shoot\", \"leaves\"],\n        \"links\": [\"a\", \"b\", \"c\"]\n      },\n      \"focus\": [\n        [\"seed\"],\n        [\"seed\", \"root\"],\n        [\"root\", \"shoot\"],\n        [\"shoot\", \"leaves\"]\n      ]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"schematic-scene\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"parts\": [\n        { \"entity\": \"leaves\", \"shape\": \"ellipse\", \"box\": { \"x\": 9, \"y\": 1, \"width\": 6, \"height\": 3 } },\n        { \"entity\": \"shoot\", \"shape\": \"rect\", \"box\": { \"x\": 11, \"y\": 5, \"width\": 2, \"height\": 4 } },\n        { \"entity\": \"seed\", \"shape\": \"ellipse\", \"box\": { \"x\": 9, \"y\": 10, \"width\": 6, \"height\": 3 } },\n        { \"entity\": \"root\", \"shape\": \"rect\", \"box\": { \"x\": 11, \"y\": 14, \"width\": 2, \"height\": 7 } }\n      ],\n      \"relations\": [\"a\", \"b\", \"c\"],\n      \"notes\": [\"a-fact\", \"b-fact\", \"c-fact\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"flow\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"sequence\": [\"seed\", \"root\", \"shoot\", \"leaves\"],\n      \"links\": [\"a\", \"b\", \"c\"]\n    }\n  }\n]\n```",
+      "elapsedMs": 16102
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "leaves",
+                "shape": "ellipse",
+                "x": 160,
+                "y": 8,
+                "width": 150,
+                "height": 40
+              },
+              {
+                "entity": "shoot",
+                "shape": "rect",
+                "x": 215,
+                "y": 56,
+                "width": 40,
+                "height": 56
+              },
+              {
+                "entity": "seed",
+                "shape": "ellipse",
+                "x": 180,
+                "y": 120,
+                "width": 110,
+                "height": 44
+              },
+              {
+                "entity": "root",
+                "shape": "rect",
+                "x": 215,
+                "y": 172,
+                "width": 40,
+                "height": 56
+              }
+            ],
+            "relations": [
+              "a",
+              "b",
+              "c"
+            ],
+            "order": {
+              "sequence": [
+                "seed",
+                "root",
+                "shoot",
+                "leaves"
+              ],
+              "links": [
+                "a",
+                "b",
+                "c"
+              ]
+            },
+            "focus": [
+              [
+                "seed"
+              ],
+              [
+                "seed",
+                "root"
+              ],
+              [
+                "root",
+                "shoot"
+              ],
+              [
+                "shoot",
+                "leaves"
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "staged-scene",
+        "kind": "staged-scene",
+        "revision": "118a0597054d4b22743c9233bd1f6feee62723d1ba7327b8d27618a89873115b",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "schematic-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "leaves",
+                "shape": "ellipse",
+                "box": {
+                  "x": 9,
+                  "y": 1,
+                  "width": 6,
+                  "height": 3
+                }
+              },
+              {
+                "entity": "shoot",
+                "shape": "rect",
+                "box": {
+                  "x": 11,
+                  "y": 5,
+                  "width": 2,
+                  "height": 4
+                }
+              },
+              {
+                "entity": "seed",
+                "shape": "ellipse",
+                "box": {
+                  "x": 9,
+                  "y": 10,
+                  "width": 6,
+                  "height": 3
+                }
+              },
+              {
+                "entity": "root",
+                "shape": "rect",
+                "box": {
+                  "x": 11,
+                  "y": 14,
+                  "width": 2,
+                  "height": 7
+                }
+              }
+            ],
+            "relations": [
+              "a",
+              "b",
+              "c"
+            ],
+            "notes": [
+              "a-fact",
+              "b-fact",
+              "c-fact"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "schematic-scene",
+        "kind": "schematic-scene",
+        "revision": "e520de2a88e12d1b2c6dcfaee231cd79d286e54834196dbabce0ec052e34c626",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "seed",
+              "root",
+              "shoot",
+              "leaves"
+            ],
+            "links": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "flow",
+        "kind": "flow",
+        "revision": "007dbb531d75fc23fe84a8ffeaba546855a89107ade889131b5b91872acce7c1",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

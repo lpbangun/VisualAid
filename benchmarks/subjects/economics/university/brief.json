@@ -1,0 +1,333 @@
+{
+  "version": 2,
+  "id": "economics-university",
+  "title": "Who bears a unit tax?",
+  "objective": "Compare buyer and seller prices using the tax wedge and market clearing.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Who bears more of this $6 tax, and what do the before and after equilibria show?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Who bears a unit tax?",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Who bears a unit tax?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "demand",
+      "text": "24-x",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "supply",
+      "text": "6+0.5*x",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "shifted",
+      "text": "12+0.5*x",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "wedge",
+      "text": "At Q = 8, $16 − $10 = $6 per unit.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "burden",
+      "text": "Buyers bear $4 and sellers bear $2 per unit.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "none-label",
+      "text": "No tax",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "none-detail",
+      "text": "Quantity 12; one clearing price.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tax-label",
+      "text": "With tax",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tax-detail",
+      "text": "Quantity 8; distinct buyer and seller prices.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "buyers-title",
+      "text": "Buyers pay",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "sellers-title",
+      "text": "Sellers receive",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "demand-title",
+      "text": "Demand",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "supply-title",
+      "text": "Supply",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tax-inclusive-title",
+      "text": "Supply plus tax",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "none",
+      "label": "none-label",
+      "description": "none-detail"
+    },
+    {
+      "id": "tax",
+      "label": "tax-label",
+      "description": "tax-detail"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "buyers",
+      "claim": "buyers-title",
+      "kind": "category",
+      "x": {
+        "label": "Policy"
+      },
+      "y": {
+        "label": "Price",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "entity": "none",
+          "y": 12
+        },
+        {
+          "entity": "tax",
+          "y": 16
+        }
+      ]
+    },
+    {
+      "id": "sellers",
+      "claim": "sellers-title",
+      "kind": "category",
+      "x": {
+        "label": "Policy"
+      },
+      "y": {
+        "label": "Price",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "entity": "none",
+          "y": 12
+        },
+        {
+          "entity": "tax",
+          "y": 10
+        }
+      ]
+    },
+    {
+      "id": "demand",
+      "claim": "demand-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Quantity",
+        "unit": "units"
+      },
+      "y": {
+        "label": "Price",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 24
+        },
+        {
+          "x": 4,
+          "y": 20
+        },
+        {
+          "x": 8,
+          "y": 16
+        },
+        {
+          "x": 12,
+          "y": 12
+        },
+        {
+          "x": 16,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "supply",
+      "claim": "supply-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Quantity",
+        "unit": "units"
+      },
+      "y": {
+        "label": "Price",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 4,
+          "y": 8
+        },
+        {
+          "x": 8,
+          "y": 10
+        },
+        {
+          "x": 12,
+          "y": 12
+        },
+        {
+          "x": 16,
+          "y": 14
+        }
+      ]
+    },
+    {
+      "id": "tax-inclusive",
+      "claim": "tax-inclusive-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Quantity",
+        "unit": "units"
+      },
+      "y": {
+        "label": "Price",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 12
+        },
+        {
+          "x": 4,
+          "y": 14
+        },
+        {
+          "x": 8,
+          "y": 16
+        },
+        {
+          "x": 12,
+          "y": 18
+        },
+        {
+          "x": 16,
+          "y": 20
+        }
+      ]
+    }
+  ]
+}

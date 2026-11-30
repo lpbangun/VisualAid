@@ -1,0 +1,162 @@
+{
+  "version": 2,
+  "id": "chemistry-university",
+  "title": "A first-order half-life",
+  "objective": "Relate a constant fractional loss to an exponential and a log slope.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "How do successive half-lives differ from equal losses of concentration?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "A first-order half-life",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "A first-order half-life",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "formula",
+      "text": "8*2^(-x/2)",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "delta",
+      "text": "Every 2 min halves the concentration, but the absolute loss shrinks.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "log",
+      "text": "The log₂ ratio falls by 1 every 2 min.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "concentration-title",
+      "text": "Concentration",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "logarithm-title",
+      "text": "Log₂ concentration ratio",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "concentration",
+      "claim": "concentration-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Time",
+        "unit": "min"
+      },
+      "y": {
+        "label": "Concentration",
+        "unit": "mmol/L"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 6,
+          "y": 1
+        },
+        {
+          "x": 8,
+          "y": 0.5
+        }
+      ]
+    },
+    {
+      "id": "logarithm",
+      "claim": "logarithm-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Time",
+        "unit": "min"
+      },
+      "y": {
+        "label": "Log₂ ratio",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 6,
+          "y": 0
+        },
+        {
+          "x": 8,
+          "y": -1
+        }
+      ]
+    }
+  ]
+}

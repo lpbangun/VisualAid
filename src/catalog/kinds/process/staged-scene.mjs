@@ -98,7 +98,11 @@ export function render({ parts, relations, stages, lock }) {
     const geometry=shape(p).replace(/^<[a-z]+/, tag=>tag+outline);
     return `<g data-scene-part="${p.id}"${stages[0].focus.includes(p.id)?' class="p-active"':''}>${part(geometry,p.id,p.label,[['Description',p.description]],{x,y,order:i})}<g ${link(p.id)}>${lines.map((label,j)=>text(x,(contains?p.y+13:y)+(j-(lines.length-1)/2)*23,String(label),'p-direct')).join('')}</g></g>`;
   }).join('');
-  const renderScene=`<svg ${svgPlot} class="p-figure" viewBox="0 0 480 250" aria-hidden="true">${connectors}${drawings}</svg>`;
+  // Keep the authored coordinate system (including inspector anchors) while
+  // trimming unused rows. Both the crop and its clearance stay fixed by stage.
+  const top = Math.max(0, Math.min(...parts.map(p => p.y)) - 22);
+  const bottom = Math.min(260, Math.max(...parts.map(p => p.y + p.height)) + 22);
+  const renderScene=`<svg ${svgPlot} class="p-figure" viewBox="0 ${top} 480 ${bottom-top}" aria-hidden="true">${connectors}${drawings}</svg>`;
   const controls=`<div class="p-stage-deck"><form data-scene-control hidden>${segments('Stage', stages.map(({label},i)=>[i,label]))}</form><div class="va-segmented" data-scene-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>`;
   const frames=lock?stages.map((_,i)=>`<div data-canal-stage="${i}"${i?' hidden':''}>${canalLock(lock,parts,i)}</div>`).join(''):renderScene;
   const keys=lock?'':`<ul class="diagram-key" aria-label="Scene parts">${parts.map((p,i)=>`<li class="diagram-key-row" ${link(p.id)}>${chip(palette(0,1),i+1)}${bdi(p.label)}</li>`).join('')}</ul>`;

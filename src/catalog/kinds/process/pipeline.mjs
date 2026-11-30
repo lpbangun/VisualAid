@@ -6,7 +6,7 @@ import { bindNetwork, network, nodes, routes } from '../../lib/process/network.m
 import { layeredStyles, rankGraph } from '../../lib/process/layered.mjs';
 
 export const id = 'pipeline';
-export const schema = object({ nodes, routes, spine: sequenceSchema, stageNames: { ...list(identifier, 1, 10), description:'Optional checked names, one for each computed rank in flow order.' } }, ['nodes','routes','spine']);
+export const schema = object({ nodes, routes, spine: { ...sequenceSchema, description: 'Start at spine.sequence[0]. Every node must be reachable forward from it using only the selected directed routes. Include every spine link in routes. Independent entries that only merge downstream are not reachable.' }, stageNames: { ...list(identifier, 1, 10), description:'Optional checked names, one for each computed rank in flow order.' } }, ['nodes','routes','spine']);
 export function compile(fields, ctx) {
   const spec = bindNetwork(fields.nodes, fields.routes, ctx);
   const { sequence, links } = fields.spine;

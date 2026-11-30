@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "cell": "statistics/secondary",
+  "fingerprint": "55561bc1ab32d336a9d784601c752a70b72a90c23f4841436d187938055ee9f7",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"box\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"class-a\", \"class-b\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"dot-strip\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"class-a\", \"class-b\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"predict-reveal\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"question\": \"center\",\n      \"choices\": [\"class-a-title\", \"class-b-title\"],\n      \"answerChoice\": \"class-b-title\",\n      \"explanation\": \"ranges\",\n      \"view\": {\n        \"kind\": \"box\",\n        \"fieldsJson\": \"{\\\"datasets\\\":[\\\"class-a\\\",\\\"class-b\\\"]}\"\n      }\n    }\n  }\n]\n```",
+      "elapsedMs": 12805
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "box",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "class-a",
+              "class-b"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "box",
+        "kind": "box",
+        "revision": "6dd26a69b9a8f43973c2cc03ada946148c6c1761a0f00b98993b11332ed646df",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "dot-strip",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "class-a",
+              "class-b"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "dot-strip",
+        "kind": "dot-strip",
+        "revision": "bc59eba50d307efadbf719429ea4a7f2dd9f4aa50a0069c4e6ffcd5c8f904627",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "predict-reveal",
+          "caption": "caption",
+          "fields": {
+            "question": "center",
+            "choices": [
+              "class-a-title",
+              "class-b-title"
+            ],
+            "answerChoice": "class-b-title",
+            "explanation": "ranges",
+            "view": {
+              "kind": "box",
+              "fieldsJson": "{\"datasets\":[\"class-a\",\"class-b\"]}"
+            }
+          }
+        },
+        "ok": true,
+        "requestedKind": "predict-reveal",
+        "kind": "predict-reveal",
+        "revision": "fc0cb69124f0bcd3a1eb9fa2621d88648424f12a06cc66bd822d5194472f04f8",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

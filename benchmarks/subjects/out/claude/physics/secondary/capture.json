@@ -1,0 +1,26 @@
+{
+  "signature": "2f43a2f5a41f63800f9338fc4d9c0b244700750ef576ef6f695fdd8d1db21fe2",
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 23,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 26,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

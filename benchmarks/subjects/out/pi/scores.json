@@ -1,0 +1,781 @@
+{
+  "format": 2,
+  "writer": "pi",
+  "totals": {
+    "cells": 6,
+    "completeCells": 6,
+    "matrixCells": 36,
+    "writerBlockedCells": 0,
+    "attempted": 12,
+    "submissions": 16,
+    "compiledFirstTry": 9,
+    "compiledAfterRepair": 2,
+    "fellBack": 0,
+    "failed": 1,
+    "screenshots": 22,
+    "layoutFlags": 4,
+    "compileRate": 0.9166666666666666
+  },
+  "cells": {
+    "algebra/secondary": {
+      "attempted": 2,
+      "submissions": 2,
+      "writerTurns": 1,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "function-plot",
+        "multi-line"
+      ],
+      "requestedKinds": [
+        "multi-line",
+        "function-plot"
+      ],
+      "kinds": [
+        "multi-line",
+        "function-plot"
+      ],
+      "families": [
+        "quantity",
+        "space"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 23,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 24,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 22,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 24,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "biology/secondary": {
+      "attempted": 2,
+      "submissions": 2,
+      "writerTurns": 1,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "annotated-photo",
+        "concept-graph"
+      ],
+      "requestedKinds": [
+        "annotated-photo",
+        "concept-graph"
+      ],
+      "kinds": [
+        "annotated-photo",
+        "concept-graph"
+      ],
+      "families": [
+        "image",
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 19,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 16,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 23,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 16,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "language-literature/primary": {
+      "attempted": 2,
+      "submissions": 2,
+      "writerTurns": 1,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "annotated-text",
+        "schematic-scene"
+      ],
+      "requestedKinds": [
+        "annotated-text",
+        "schematic-scene"
+      ],
+      "kinds": [
+        "annotated-text",
+        "schematic-scene"
+      ],
+      "families": [
+        "language",
+        "scene"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 15,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 14,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 10,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 10,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "physics/primary": {
+      "attempted": 2,
+      "submissions": 5,
+      "writerTurns": 3,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 1,
+      "proposedKinds": [
+        "network-schematic",
+        "playback"
+      ],
+      "requestedKinds": [
+        "playback"
+      ],
+      "kinds": [
+        "playback"
+      ],
+      "families": [
+        "probe"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "2": {
+          "390": {
+            "textBoxes": 50,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 48,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "physics/university": {
+      "attempted": 2,
+      "submissions": 3,
+      "writerTurns": 2,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "function-plot",
+        "line",
+        "parameter-probe"
+      ],
+      "requestedKinds": [
+        "line",
+        "parameter-probe"
+      ],
+      "kinds": [
+        "line",
+        "parameter-probe"
+      ],
+      "families": [
+        "probe",
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 20,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "One time constant closes about 63.2% of the remaining gap.",
+                "10"
+              ]
+            ],
+            "clips": [
+              {
+                "item": "One time constant closes about 63.2% of the remaining gap.",
+                "at": "figure"
+              }
+            ],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 22,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "One time constant closes about 63.2% of the remaining gap.",
+                "10"
+              ]
+            ],
+            "clips": [
+              {
+                "item": "One time constant closes about 63.2% of the remaining gap.",
+                "at": "figure"
+              }
+            ],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 51,
+            "minFontPx": 10.13,
+            "belowFontFloor": true,
+            "overlaps": [
+              [
+                "Capacitor charging curve: 2",
+                "One time constant closes about 63.2% of the remaining gap."
+              ],
+              [
+                "Capacitor charging curve: 2",
+                "One time constant closes about 63.2% of the remaining gap."
+              ],
+              [
+                "Capacitor charging curve: 2",
+                "The charging slope decreases as the gap shrinks. · 2"
+              ],
+              [
+                "Capacitor charging curve: 2",
+                "The charging slope decreases as the gap shrinks. · 2"
+              ],
+              [
+                "Capacitor charging curve: 2",
+                "Straight segments guide the eye between measured points; they are not additional readings."
+              ],
+              [
+                "Capacitor charging curve: 2",
+                "Straight segments guide the eye between measured points; they are not additional readings."
+              ],
+              [
+                "Capacitor charging curve: 2",
+                "Straight segments guide the eye between measured points; they are not additional readings."
+              ],
+              [
+                "Capacitor charging curve: 2",
+                "Straight segments guide the eye between measured points; they are not additional readings."
+              ],
+              [
+                "Capacitor charging curve: 2",
+                "Straight segments guide the eye between measured points; they are not additional readings."
+              ],
+              [
+                "Capacitor charging curve: 2",
+                "Straight segments guide the eye between measured points; they are not additional readings."
+              ],
+              [
+                "One time constant closes about 63.2% of the remaining gap.",
+                "10"
+              ]
+            ],
+            "clips": [
+              {
+                "item": "One time constant closes about 63.2% of the remaining gap.",
+                "at": "figure"
+              }
+            ],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 52,
+            "minFontPx": 10.13,
+            "belowFontFloor": true,
+            "overlaps": [
+              [
+                "Capacitor charging curve: 2",
+                "One time constant closes about 63.2% of the remaining gap."
+              ],
+              [
+                "One time constant closes about 63.2% of the remaining gap.",
+                "10"
+              ]
+            ],
+            "clips": [
+              {
+                "item": "One time constant closes about 63.2% of the remaining gap.",
+                "at": "figure"
+              }
+            ],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    },
+    "statistics/secondary": {
+      "attempted": 2,
+      "submissions": 2,
+      "writerTurns": 1,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "box",
+        "playback"
+      ],
+      "requestedKinds": [
+        "box",
+        "playback"
+      ],
+      "kinds": [
+        "box",
+        "playback"
+      ],
+      "families": [
+        "probe",
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 14,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 15,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 28,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 29,
+            "minFontPx": 12,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": []
+    }
+  },
+  "familyCoverage": {
+    "algebra": [
+      "quantity",
+      "space"
+    ],
+    "arithmetic": [],
+    "biology": [
+      "image",
+      "structure"
+    ],
+    "chemistry": [],
+    "computer-science": [],
+    "earth-science": [],
+    "economics": [],
+    "geometry": [],
+    "history-civics": [],
+    "language-literature": [
+      "language",
+      "scene"
+    ],
+    "physics": [
+      "probe",
+      "quantity"
+    ],
+    "statistics": [
+      "probe",
+      "quantity"
+    ]
+  },
+  "unusedFamiliesBySubject": {
+    "algebra": [
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "probe"
+    ],
+    "arithmetic": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "biology": [
+      "quantity",
+      "process",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "chemistry": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "computer-science": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "earth-science": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "economics": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "geometry": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "history-civics": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "language-literature": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "space",
+      "probe"
+    ],
+    "physics": [
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space"
+    ],
+    "statistics": [
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space"
+    ]
+  },
+  "neverProposedKinds": [
+    "bar",
+    "grouped-bar",
+    "stacked-bar",
+    "part-whole",
+    "area",
+    "slope",
+    "scatter",
+    "histogram",
+    "dot-strip",
+    "heatmap",
+    "threshold-bars",
+    "banded-bars",
+    "stat",
+    "value-table",
+    "flow",
+    "pipeline",
+    "cycle",
+    "timeline",
+    "sequence-strip",
+    "staged-scene",
+    "state-machine",
+    "exchange",
+    "routing",
+    "ordered-list",
+    "tree",
+    "layer-stack",
+    "block-diagram",
+    "set-diagram",
+    "cell-grid",
+    "split-diagram",
+    "lookup",
+    "comparison-matrix",
+    "side-by-side",
+    "relation-list",
+    "source-photo",
+    "sourced-photo",
+    "hotspot-photo",
+    "generated-illustration",
+    "annotated-illustration",
+    "before-after",
+    "image-pair",
+    "image-grid",
+    "image-sequence",
+    "token-strip",
+    "equation-breakdown",
+    "worked-solution",
+    "code-trace",
+    "analogy-map",
+    "definition-card",
+    "cross-section",
+    "exploded-view",
+    "plan-map",
+    "model-3d",
+    "system-3d",
+    "number-line",
+    "coordinate-plane",
+    "geometry-figure",
+    "parametric-curve",
+    "vector-diagram",
+    "vector-field",
+    "embedding-plot",
+    "contour",
+    "surface-3d",
+    "scatter-3d",
+    "sampler",
+    "view-toggle",
+    "predict-reveal",
+    "live-input",
+    "small-multiples"
+  ],
+  "unusedKinds": [
+    "bar",
+    "grouped-bar",
+    "stacked-bar",
+    "part-whole",
+    "area",
+    "slope",
+    "scatter",
+    "histogram",
+    "dot-strip",
+    "heatmap",
+    "threshold-bars",
+    "banded-bars",
+    "stat",
+    "value-table",
+    "flow",
+    "pipeline",
+    "cycle",
+    "timeline",
+    "sequence-strip",
+    "staged-scene",
+    "state-machine",
+    "exchange",
+    "routing",
+    "ordered-list",
+    "tree",
+    "layer-stack",
+    "block-diagram",
+    "set-diagram",
+    "cell-grid",
+    "split-diagram",
+    "lookup",
+    "comparison-matrix",
+    "side-by-side",
+    "relation-list",
+    "source-photo",
+    "sourced-photo",
+    "hotspot-photo",
+    "generated-illustration",
+    "annotated-illustration",
+    "before-after",
+    "image-pair",
+    "image-grid",
+    "image-sequence",
+    "token-strip",
+    "equation-breakdown",
+    "worked-solution",
+    "code-trace",
+    "analogy-map",
+    "definition-card",
+    "cross-section",
+    "exploded-view",
+    "plan-map",
+    "network-schematic",
+    "model-3d",
+    "system-3d",
+    "number-line",
+    "coordinate-plane",
+    "geometry-figure",
+    "parametric-curve",
+    "vector-diagram",
+    "vector-field",
+    "embedding-plot",
+    "contour",
+    "surface-3d",
+    "scatter-3d",
+    "sampler",
+    "view-toggle",
+    "predict-reveal",
+    "live-input",
+    "small-multiples"
+  ]
+}

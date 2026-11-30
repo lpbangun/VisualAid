@@ -1,0 +1,303 @@
+{
+  "format": 2,
+  "cell": "chemistry/primary",
+  "fingerprint": "3567337b0faed7cb11175bbb417558d0f1e05c7c5c0d7590b30d6661ab407100",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the same salt move along one ordered chain, from visible solid grains into a clear salt solution by dissolving, then back into visible solid salt once enough water evaporates.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"grains\",\"solution\",\"crystals\"],\"links\":[\"dissolve\",\"evaporate\"]}}},{\"readerMustSee\":\"The reader must see one cup in a fixed frame where the salt stays in place through every stage: the visible grains are emphasized first, then the clear solution that still holds the dissolved salt, then the solid salt that forms again after evaporation.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"solution\",\"shape\":\"rect\",\"x\":100,\"y\":60,\"width\":260,\"height\":160},{\"entity\":\"grains\",\"shape\":\"ellipse\",\"x\":170,\"y\":180,\"width\":120,\"height\":32},{\"entity\":\"crystals\",\"shape\":\"rect\",\"x\":160,\"y\":186,\"width\":140,\"height\":28}],\"relations\":[],\"order\":{\"sequence\":[\"grains\",\"solution\",\"crystals\"],\"links\":[\"dissolve\",\"evaporate\"]},\"focus\":[[\"grains\"],[\"solution\"],[\"crystals\"]]}}}]}",
+      "elapsedMs": 15663
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"grains\",\"shape\":\"rect\",\"x\":16,\"y\":70,\"width\":120,\"height\":110},{\"entity\":\"solution\",\"shape\":\"ellipse\",\"x\":176,\"y\":60,\"width\":120,\"height\":130},{\"entity\":\"crystals\",\"shape\":\"rect\",\"x\":336,\"y\":70,\"width\":120,\"height\":110}],\"relations\":[\"dissolve\",\"evaporate\"],\"order\":{\"sequence\":[\"grains\",\"solution\",\"crystals\"],\"links\":[\"dissolve\",\"evaporate\"]},\"focus\":[[\"grains\"],[\"grains\",\"solution\"],[\"solution\",\"crystals\"]]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"schematic-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"grains\",\"box\":{\"x\":1,\"y\":9,\"width\":5,\"height\":6},\"shape\":\"ellipse\",\"labelAt\":{\"x\":3,\"y\":17}},{\"entity\":\"solution\",\"box\":{\"x\":9,\"y\":6,\"width\":6,\"height\":12},\"symbol\":\"tank\",\"labelAt\":{\"x\":12,\"y\":20}},{\"entity\":\"crystals\",\"box\":{\"x\":18,\"y\":9,\"width\":5,\"height\":6},\"shape\":\"rect\",\"labelAt\":{\"x\":20,\"y\":17}}],\"relations\":[\"dissolve\",\"evaporate\"],\"traces\":[{\"relation\":\"dissolve\",\"kind\":\"flow\",\"points\":[{\"x\":6,\"y\":12},{\"x\":9,\"y\":12}]},{\"relation\":\"evaporate\",\"kind\":\"flow\",\"points\":[{\"x\":15,\"y\":12},{\"x\":18,\"y\":12}]}],\"notes\":[\"keep\"]}}]",
+      "elapsedMs": 21000
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "grains",
+                "shape": "rect",
+                "x": 16,
+                "y": 70,
+                "width": 120,
+                "height": 110
+              },
+              {
+                "entity": "solution",
+                "shape": "ellipse",
+                "x": 176,
+                "y": 60,
+                "width": 120,
+                "height": 130
+              },
+              {
+                "entity": "crystals",
+                "shape": "rect",
+                "x": 336,
+                "y": 70,
+                "width": 120,
+                "height": 110
+              }
+            ],
+            "relations": [
+              "dissolve",
+              "evaporate"
+            ],
+            "order": {
+              "sequence": [
+                "grains",
+                "solution",
+                "crystals"
+              ],
+              "links": [
+                "dissolve",
+                "evaporate"
+              ]
+            },
+            "focus": [
+              [
+                "grains"
+              ],
+              [
+                "grains",
+                "solution"
+              ],
+              [
+                "solution",
+                "crystals"
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "staged-scene",
+        "kind": "staged-scene",
+        "revision": "9b714803e6cb4ecf83869ef222202b9f1463b7255424caad65ecdcac20d59156",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "staged-scene",
+        "kind": "staged-scene",
+        "revision": "2e8634e5a70e52011ba372f64add6a8d738a86deb7c93434a55a4ed90a4c7788",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "grains",
+                "shape": "rect",
+                "x": 16,
+                "y": 70,
+                "width": 120,
+                "height": 110
+              },
+              {
+                "entity": "solution",
+                "shape": "ellipse",
+                "x": 176,
+                "y": 60,
+                "width": 120,
+                "height": 130
+              },
+              {
+                "entity": "crystals",
+                "shape": "rect",
+                "x": 336,
+                "y": 70,
+                "width": 120,
+                "height": 110
+              }
+            ],
+            "relations": [
+              "dissolve",
+              "evaporate"
+            ],
+            "order": {
+              "sequence": [
+                "grains",
+                "solution",
+                "crystals"
+              ],
+              "links": [
+                "dissolve",
+                "evaporate"
+              ]
+            },
+            "focus": [
+              [
+                "grains"
+              ],
+              [
+                "solution"
+              ],
+              [
+                "crystals"
+              ]
+            ]
+          }
+        },
+        "turn": 2,
+        "selfCheck": true
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "schematic-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "grains",
+                "box": {
+                  "x": 1,
+                  "y": 9,
+                  "width": 5,
+                  "height": 6
+                },
+                "shape": "ellipse",
+                "labelAt": {
+                  "x": 3,
+                  "y": 17
+                }
+              },
+              {
+                "entity": "solution",
+                "box": {
+                  "x": 9,
+                  "y": 6,
+                  "width": 6,
+                  "height": 12
+                },
+                "symbol": "tank",
+                "labelAt": {
+                  "x": 12,
+                  "y": 20
+                }
+              },
+              {
+                "entity": "crystals",
+                "box": {
+                  "x": 18,
+                  "y": 9,
+                  "width": 5,
+                  "height": 6
+                },
+                "shape": "rect",
+                "labelAt": {
+                  "x": 20,
+                  "y": 17
+                }
+              }
+            ],
+            "relations": [
+              "dissolve",
+              "evaporate"
+            ],
+            "traces": [
+              {
+                "relation": "dissolve",
+                "kind": "flow",
+                "points": [
+                  {
+                    "x": 6,
+                    "y": 12
+                  },
+                  {
+                    "x": 9,
+                    "y": 12
+                  }
+                ]
+              },
+              {
+                "relation": "evaporate",
+                "kind": "flow",
+                "points": [
+                  {
+                    "x": 15,
+                    "y": 12
+                  },
+                  {
+                    "x": 18,
+                    "y": 12
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              "keep"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "schematic-scene",
+        "kind": "schematic-scene",
+        "revision": "5135d83964067716756a97e705207f5b577ca360ed1054e0836e0879745ddc03",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"grains\",\"shape\":\"rect\",\"x\":16,\"y\":70,\"width\":120,\"height\":110},{\"entity\":\"solution\",\"shape\":\"ellipse\",\"x\":176,\"y\":60,\"width\":120,\"height\":130},{\"entity\":\"crystals\",\"shape\":\"rect\",\"x\":336,\"y\":70,\"width\":120,\"height\":110}],\"relations\":[\"dissolve\",\"evaporate\"],\"order\":{\"sequence\":[\"grains\",\"solution\",\"crystals\"],\"links\":[\"dissolve\",\"evaporate\"]},\"focus\":[[\"grains\"],[\"solution\"],[\"crystals\"]]}}},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 18759
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "revised"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

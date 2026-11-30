@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "7070c9ce0623f8c19776479f6e7744d08d595f364124f9063befea984667e472",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":2,\"verdict\":\"strong\",\"reason\":\"In the box plots on a shared 0–12 min axis, both median lines sit at 6. Class B's box runs from 2 to 10 and is clearly wider than Class A's, which runs from 4.5 to 7.5, so the wider middle half belongs to Class B.\"}",
+  "elapsedMs": 3731
+}

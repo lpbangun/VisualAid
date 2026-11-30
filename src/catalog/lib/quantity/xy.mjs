@@ -18,15 +18,17 @@ export function endLabels(rows, right, top, bottom) {
   }).join('');
 }
 
-export function xy({ series, x, y, events = [], band: period }, { hue }, mode) {
+export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hue }, mode) {
   const scatter = mode === 'scatter', area = mode === 'area';
   const hues = seriesHues(hue.id, series.length, { scatter });
-  const valuesX = series.flatMap(s => s.rows.map(r => r.x));
-  const valuesY = series.flatMap(s => s.rows.map(r => r.value));
+  const valuesX = sharedAxes?.x ?? series.flatMap(s => s.rows.map(r => r.x));
+  const valuesY = sharedAxes?.y ?? series.flatMap(s => s.rows.map(r => r.value));
+  const zero = sharedAxes?.zero ?? area;
   return responsive((w, narrow) => {
-    const left = narrow ? 49 : 63, top = period ? 62 : 38;
-    const labelSpace = Math.max(...series.map(s => widthOf(s.title))) + 18;
-    const direct = !scatter && labelSpace <= w*(series.length===1 ? .41 : .38);
+    const left = narrow ? 49 : 63, top = (sharedAxes?.period ?? !!period) ? 62 : 38;
+    const names = sharedAxes?.names ?? series.map(s=>s.title);
+    const labelSpace = Math.max(...names.map(s => widthOf(s))) + (narrow ? 25 : 18);
+    const direct = !scatter && labelSpace <= w*((sharedAxes?.multiple ?? series.length>1) ? .38 : .41);
     const right = w - (direct ? labelSpace : 21), bottom = top + (narrow ? 215 : 264);
     const scatterScale = (values, divisions) => {
       const lo = Math.min(...values), hi = Math.max(...values);
@@ -40,16 +42,16 @@ export function xy({ series, x, y, events = [], band: period }, { hue }, mode) {
     const vx = horizontalAxis(valuesX,left,right,top,bottom,{divisions:narrow ? 4 : 6,grid:false,tight:true,...xTicks,...(scatter ? scatterScale(valuesX,narrow ? 4 : 6) : {})});
     const lineScale = nice(valuesY,{divisions:5});
     if (Math.min(...valuesY) === lineScale.domain[0]) lineScale.domain[0] -= (lineScale.domain[1]-lineScale.domain[0])*.045;
-    const vy = verticalAxis(valuesY,left,right,top,bottom,{zero:area,divisions:5,skipBottom:true,
-      ...(scatter ? scatterScale(valuesY,5) : area ? {} : lineScale)});
+    const vy = verticalAxis(valuesY,left,right,top,bottom,{zero,divisions:5,skipBottom:true,
+      ...(scatter ? scatterScale(valuesY,5) : zero ? {} : lineScale)});
     const sx = vx.scale, sy = vy.scale;
     const traces = [], markers = [], fills = [], ends = [], coincident = new Map(), drawn = [];
     let displaced=false;
     const scatterPoint = (x,y) => {
       // Keep exact values in the record; spread only marks whose ink would
       // cover a neighbour. Keep every painted center independently pickable.
-      const offsets=[0,-13,13,-26,26,-39,39,-52,52];
-      for (const dx of offsets) for (const dy of [0,-13,13,-26,26]) {
+      const offsets=[0,-20,20,-34,34,-48,48];
+      for (const dx of offsets) for (const dy of [0,-20,20,-34,34]) {
         const u=x+dx,v=y+dy;
         if (u<left-1 || u>right+3 || v<top-2 || v>bottom+1 || drawn.some(([a,b])=>Math.hypot(a-u,b-v)<12)) continue;
         drawn.push([u,v]); displaced ||= dx!==0 || dy!==0; return [u,v];

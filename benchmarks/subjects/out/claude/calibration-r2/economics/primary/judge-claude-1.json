@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "4d9573f44285baf486c8a2e5e61ff4a6e87c03d7bc4a183d911c7711bf4dcab7",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The shaded 2–4 rides band and the label \\\"Two more rides use the tickets for three snacks\\\" show snacks falling from the point at 2 rides to 0 at 4 rides, but the y-axis is only marked 0, 2, 4 and 6, so a young learner has to work out that the middle point is 3 snacks, and the solid line joining the three bundles suggests in-between choices like 1 ride with 4.5 snacks that the passage does not include.\"}",
+  "elapsedMs": 9048
+}

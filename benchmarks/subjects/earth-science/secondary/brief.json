@@ -1,0 +1,118 @@
+{
+  "version": 2,
+  "id": "earth-science-secondary",
+  "title": "Steep and gentle slopes",
+  "objective": "Infer relative steepness from contour spacing and compare gradients numerically.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Which hillside stretch is steeper and how would evenly spaced elevation contours show it?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Steep and gentle slopes",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Steep and gentle slopes",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "first",
+      "text": "Early gradient = 10/20 = 1/2.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "later",
+      "text": "Late gradient = 10/60 = 1/6.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "interpret",
+      "text": "The early stretch is three times as steep.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "profile-title",
+      "text": "Hillside profile",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "profile",
+      "claim": "profile-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Horizontal distance",
+        "unit": "m"
+      },
+      "y": {
+        "label": "Altitude",
+        "unit": "m"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 100
+        },
+        {
+          "x": 20,
+          "y": 110
+        },
+        {
+          "x": 40,
+          "y": 120
+        },
+        {
+          "x": 100,
+          "y": 130
+        },
+        {
+          "x": 160,
+          "y": 140
+        }
+      ]
+    }
+  ]
+}

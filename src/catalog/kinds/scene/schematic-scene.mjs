@@ -75,8 +75,11 @@ function terminal(a, b) {
 
 export function render(spec) {
   const {parts,links,paths,notes}=spec, byId=new Map(parts.map(p=>[p.id,p]));
-  const height=PAD*2+STEP*Math.max(...parts.map(p=>Math.max(bottom(p.box)+1,p.labelAt?.y??0)),...paths.flatMap(t=>t.points.map(p=>p.y)));
-  return plate(336,height,'Parts and their connections',({w,h,xy,group})=>{
+  const vertices = paths.flatMap(t=>t.points.map(p=>p.y));
+  const top = STEP*Math.max(0,Math.min(...parts.map(p=>Math.min(p.box.y,p.labelAt?.y??Infinity)),...vertices)-2);
+  const height=PAD*2+STEP*Math.max(...parts.map(p=>Math.max(bottom(p.box)+1,p.labelAt?.y??0)),...vertices)-top;
+  return plate(336,height,'Parts and their connections',({w,h,xy: project,group})=>{
+    const xy = ([x,y]) => project([x,y-top]);
     const entries=[],obstacles=[];
     const marks=parts.map((p,i)=>{
       const hue=colors[i%colors.length], box=p.box, [x,y]=at(box), [cx,cy]=center(box), W=box.width*STEP,H=box.height*STEP;
@@ -100,7 +103,7 @@ export function render(spec) {
       return d(shape,100+i,xy(mid(...anchorSeg)),name,info(t.text),{hue,geometry:'stroke'});
     }).join('');
     const rayKey=routes.some(t=>t.kind==='light-ray')?'<p class="pa-scene-meta">Dashed arrows: light rays</p>':'';
-    return {body:group(marks+art)+badges(w,h,entries,obstacles),keys:sceneKeys(entries)+rayKey+notes.map(noteLine).join('')};
+    return {body:group(top ? `<g transform="translate(0 ${-top})">${marks+art}</g>` : marks+art)+badges(w,h,entries,obstacles),keys:sceneKeys(entries)+rayKey+notes.map(noteLine).join('')};
   });
 }
 

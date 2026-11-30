@@ -38,7 +38,18 @@ export function render({ panels }, ctx) {
   const compatible = panels.every(p => p.kind === 'bar' && p.spec.y.label === panels[0].spec.y.label && p.spec.y.unit === panels[0].spec.y.unit &&
     p.spec.rows.map(r => r.label).join('\u0000') === panels[0].spec.rows.map(r => r.label).join('\u0000'));
   const values = compatible ? panels.flatMap(p => p.spec.rows.flatMap(r => r.values)) : [];
-  const frame = (panel, previous) => renderView(compatible ? {...panel,spec:{...panel.spec,domainValues:values,...(previous && {ghost:previous.spec.rows.map(r => r.values)})}} : panel,ctx);
+  const axesMatch = axis => panels.every(p => p.spec[axis]?.label === panels[0].spec[axis]?.label && p.spec[axis]?.unit === panels[0].spec[axis]?.unit);
+  const scatter = panels[0].kind === 'scatter';
+  const xyCompatible = panels.every(p => scatter ? p.kind === 'scatter' : ['line', 'multi-line', 'area'].includes(p.kind)) && axesMatch('x') && axesMatch('y');
+  const series = xyCompatible ? panels.flatMap(p => p.spec.series) : [];
+  const observations = series.flatMap(s => s.rows);
+  const sharedAxes = xyCompatible ? {
+    x: observations.map(r => r.x), y: observations.map(r => r.value),
+    names: series.map(s => s.title), multiple: panels.some(p => p.spec.series.length > 1),
+    zero: panels.some(p => p.kind === 'area'), period: panels.some(p => !!p.spec.band),
+  } : null;
+  const frame = (panel, previous) => renderView(compatible ? {...panel,spec:{...panel.spec,domainValues:values,...(previous && {ghost:previous.spec.rows.map(r => r.values)})}} :
+    sharedAxes ? { ...panel, spec: { ...panel.spec, sharedAxes } } : panel, ctx);
   return `<div data-va-player hidden class="va-player va-control-panel">
     <div class="va-player-buttons va-segmented" role="group" aria-label="Transport"><button type="button" data-va-play><span aria-hidden="true">▶ </span>Play</button><button type="button" data-va-pause><span aria-hidden="true">Ⅱ </span>Pause</button><button type="button" data-va-step><span aria-hidden="true">↦ </span>Step</button></div>
     <label><span>Position</span><input type="range" min="1" max="${panels.length}" step="1" value="1"></label>

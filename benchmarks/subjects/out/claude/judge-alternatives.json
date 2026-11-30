@@ -1,0 +1,5496 @@
+{
+  "algebra/primary": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "The entrance always uses one tile. · Growing garden: 0 → 1."
+      },
+      {
+        "type": "paragraph",
+        "text": "Each new bed adds three tiles. · 0 to 4."
+      },
+      {
+        "type": "paragraph",
+        "text": "Growing garden · Tiles"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Beds",
+          "Tiles"
+        ],
+        "rows": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "2",
+            "7"
+          ],
+          [
+            "3",
+            "10"
+          ],
+          [
+            "4",
+            "13"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Growing garden · Tiles"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Role",
+          "Beds",
+          "Tiles"
+        ],
+        "rows": [
+          [
+            "Headline",
+            "1",
+            "4"
+          ],
+          [
+            "Comparison",
+            "0",
+            "1"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Headline minus comparison: +3."
+      }
+    ]
+  },
+  "algebra/secondary": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Before 4 km, B costs less. · Plan B: 2 km → 6 $."
+      },
+      {
+        "type": "paragraph",
+        "text": "At 4 km both plans cost $10. · Plan A: 4 km → 10 $."
+      },
+      {
+        "type": "paragraph",
+        "text": "After 4 km, A costs less. · Plan A: 6 km → 12 $."
+      },
+      {
+        "type": "paragraph",
+        "text": "Plan A · Cost ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Distance (km)",
+          "Cost ($)"
+        ],
+        "rows": [
+          [
+            "0 km",
+            "6 $"
+          ],
+          [
+            "2 km",
+            "8 $"
+          ],
+          [
+            "4 km",
+            "10 $"
+          ],
+          [
+            "6 km",
+            "12 $"
+          ],
+          [
+            "8 km",
+            "14 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Plan B · Cost ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Distance (km)",
+          "Cost ($)"
+        ],
+        "rows": [
+          [
+            "0 km",
+            "2 $"
+          ],
+          [
+            "2 km",
+            "6 $"
+          ],
+          [
+            "4 km",
+            "10 $"
+          ],
+          [
+            "6 km",
+            "14 $"
+          ],
+          [
+            "8 km",
+            "18 $"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Plot window: Distance (km) from 0 to 8; Cost ($) from 0 to 18."
+      },
+      {
+        "type": "paragraph",
+        "text": "Plan A: 6 + x"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Numerical candidate",
+          "Distance (km)",
+          "Cost ($)"
+        ],
+        "rows": [
+          [
+            "y-intercept",
+            "0",
+            "6"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Trace part",
+          "Distance (km)",
+          "Cost ($)"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "6"
+          ],
+          [
+            "1",
+            "0.2",
+            "6.2"
+          ],
+          [
+            "1",
+            "0.4",
+            "6.4"
+          ],
+          [
+            "1",
+            "0.6000000000000001",
+            "6.6"
+          ],
+          [
+            "1",
+            "0.8",
+            "6.8"
+          ],
+          [
+            "1",
+            "1",
+            "7"
+          ],
+          [
+            "1",
+            "1.2000000000000002",
+            "7.2"
+          ],
+          [
+            "1",
+            "1.4000000000000001",
+            "7.4"
+          ],
+          [
+            "1",
+            "1.6",
+            "7.6"
+          ],
+          [
+            "1",
+            "1.8",
+            "7.8"
+          ],
+          [
+            "1",
+            "2",
+            "8"
+          ],
+          [
+            "1",
+            "2.2",
+            "8.2"
+          ],
+          [
+            "1",
+            "2.4",
+            "8.4"
+          ],
+          [
+            "1",
+            "2.6",
+            "8.6"
+          ],
+          [
+            "1",
+            "2.8",
+            "8.8"
+          ],
+          [
+            "1",
+            "3",
+            "9"
+          ],
+          [
+            "1",
+            "3.2",
+            "9.2"
+          ],
+          [
+            "1",
+            "3.4000000000000004",
+            "9.4"
+          ],
+          [
+            "1",
+            "3.6",
+            "9.6"
+          ],
+          [
+            "1",
+            "3.8",
+            "9.8"
+          ],
+          [
+            "1",
+            "4",
+            "10"
+          ],
+          [
+            "1",
+            "4.2",
+            "10.2"
+          ],
+          [
+            "1",
+            "4.4",
+            "10.4"
+          ],
+          [
+            "1",
+            "4.6",
+            "10.6"
+          ],
+          [
+            "1",
+            "4.8",
+            "10.8"
+          ],
+          [
+            "1",
+            "5",
+            "11"
+          ],
+          [
+            "1",
+            "5.199999999999999",
+            "11.2"
+          ],
+          [
+            "1",
+            "5.3999999999999995",
+            "11.399999999999999"
+          ],
+          [
+            "1",
+            "5.6",
+            "11.6"
+          ],
+          [
+            "1",
+            "5.8",
+            "11.8"
+          ],
+          [
+            "1",
+            "6",
+            "12"
+          ],
+          [
+            "1",
+            "6.2",
+            "12.2"
+          ],
+          [
+            "1",
+            "6.4",
+            "12.4"
+          ],
+          [
+            "1",
+            "6.6000000000000005",
+            "12.600000000000001"
+          ],
+          [
+            "1",
+            "6.800000000000001",
+            "12.8"
+          ],
+          [
+            "1",
+            "7",
+            "13"
+          ],
+          [
+            "1",
+            "7.2",
+            "13.2"
+          ],
+          [
+            "1",
+            "7.4",
+            "13.4"
+          ],
+          [
+            "1",
+            "7.6",
+            "13.6"
+          ],
+          [
+            "1",
+            "7.8",
+            "13.8"
+          ],
+          [
+            "1",
+            "8",
+            "14"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Plan B: 2 + 2*x"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Numerical candidate",
+          "Distance (km)",
+          "Cost ($)"
+        ],
+        "rows": [
+          [
+            "y-intercept",
+            "0",
+            "2"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Trace part",
+          "Distance (km)",
+          "Cost ($)"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "2"
+          ],
+          [
+            "1",
+            "0.2",
+            "2.4"
+          ],
+          [
+            "1",
+            "0.4",
+            "2.8"
+          ],
+          [
+            "1",
+            "0.6000000000000001",
+            "3.2"
+          ],
+          [
+            "1",
+            "0.8",
+            "3.6"
+          ],
+          [
+            "1",
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "1.2000000000000002",
+            "4.4"
+          ],
+          [
+            "1",
+            "1.4000000000000001",
+            "4.800000000000001"
+          ],
+          [
+            "1",
+            "1.6",
+            "5.2"
+          ],
+          [
+            "1",
+            "1.8",
+            "5.6"
+          ],
+          [
+            "1",
+            "2",
+            "6"
+          ],
+          [
+            "1",
+            "2.2",
+            "6.4"
+          ],
+          [
+            "1",
+            "2.4",
+            "6.8"
+          ],
+          [
+            "1",
+            "2.6",
+            "7.2"
+          ],
+          [
+            "1",
+            "2.8",
+            "7.6"
+          ],
+          [
+            "1",
+            "3",
+            "8"
+          ],
+          [
+            "1",
+            "3.2",
+            "8.4"
+          ],
+          [
+            "1",
+            "3.4000000000000004",
+            "8.8"
+          ],
+          [
+            "1",
+            "3.6",
+            "9.2"
+          ],
+          [
+            "1",
+            "3.8",
+            "9.6"
+          ],
+          [
+            "1",
+            "4",
+            "10"
+          ],
+          [
+            "1",
+            "4.2",
+            "10.4"
+          ],
+          [
+            "1",
+            "4.4",
+            "10.8"
+          ],
+          [
+            "1",
+            "4.6",
+            "11.2"
+          ],
+          [
+            "1",
+            "4.8",
+            "11.6"
+          ],
+          [
+            "1",
+            "5",
+            "12"
+          ],
+          [
+            "1",
+            "5.199999999999999",
+            "12.399999999999999"
+          ],
+          [
+            "1",
+            "5.3999999999999995",
+            "12.799999999999999"
+          ],
+          [
+            "1",
+            "5.6",
+            "13.2"
+          ],
+          [
+            "1",
+            "5.8",
+            "13.6"
+          ],
+          [
+            "1",
+            "6",
+            "14"
+          ],
+          [
+            "1",
+            "6.2",
+            "14.4"
+          ],
+          [
+            "1",
+            "6.4",
+            "14.8"
+          ],
+          [
+            "1",
+            "6.6000000000000005",
+            "15.200000000000001"
+          ],
+          [
+            "1",
+            "6.800000000000001",
+            "15.600000000000001"
+          ],
+          [
+            "1",
+            "7",
+            "16"
+          ],
+          [
+            "1",
+            "7.2",
+            "16.4"
+          ],
+          [
+            "1",
+            "7.4",
+            "16.8"
+          ],
+          [
+            "1",
+            "7.6",
+            "17.2"
+          ],
+          [
+            "1",
+            "7.8",
+            "17.6"
+          ],
+          [
+            "1",
+            "8",
+            "18"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Plan A"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Distance (km)",
+          "Cost ($)",
+          "Checkpoint"
+        ],
+        "rows": [
+          [
+            "0",
+            "6",
+            "—"
+          ],
+          [
+            "2",
+            "8",
+            "—"
+          ],
+          [
+            "4",
+            "10",
+            "—"
+          ],
+          [
+            "6",
+            "12",
+            "—"
+          ],
+          [
+            "8",
+            "14",
+            "—"
+          ]
+        ]
+      }
+    ]
+  },
+  "algebra/university": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Plot window: x from -2 to 2; f(x) from 0 to 2."
+      },
+      {
+        "type": "paragraph",
+        "text": "Absolute value: abs(x)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Numerical candidate",
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "Root / y-intercept / Min",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Trace part",
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "1",
+            "-2",
+            "2"
+          ],
+          [
+            "1",
+            "-1.9",
+            "1.9"
+          ],
+          [
+            "1",
+            "-1.8",
+            "1.8"
+          ],
+          [
+            "1",
+            "-1.7000000000000002",
+            "1.7000000000000002"
+          ],
+          [
+            "1",
+            "-1.6",
+            "1.6"
+          ],
+          [
+            "1",
+            "-1.5",
+            "1.5"
+          ],
+          [
+            "1",
+            "-1.4",
+            "1.4"
+          ],
+          [
+            "1",
+            "-1.3",
+            "1.3"
+          ],
+          [
+            "1",
+            "-1.2",
+            "1.2"
+          ],
+          [
+            "1",
+            "-1.1",
+            "1.1"
+          ],
+          [
+            "1",
+            "-1",
+            "1"
+          ],
+          [
+            "1",
+            "-0.9",
+            "0.9"
+          ],
+          [
+            "1",
+            "-0.8",
+            "0.8"
+          ],
+          [
+            "1",
+            "-0.7",
+            "0.7"
+          ],
+          [
+            "1",
+            "-0.6",
+            "0.6"
+          ],
+          [
+            "1",
+            "-0.49999999999999994",
+            "0.49999999999999994"
+          ],
+          [
+            "1",
+            "-0.3999999999999999",
+            "0.3999999999999999"
+          ],
+          [
+            "1",
+            "-0.29999999999999993",
+            "0.29999999999999993"
+          ],
+          [
+            "1",
+            "-0.19999999999999996",
+            "0.19999999999999996"
+          ],
+          [
+            "1",
+            "-0.09999999999999998",
+            "0.09999999999999998"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0.09999999999999998",
+            "0.09999999999999998"
+          ],
+          [
+            "1",
+            "0.19999999999999996",
+            "0.19999999999999996"
+          ],
+          [
+            "1",
+            "0.29999999999999993",
+            "0.29999999999999993"
+          ],
+          [
+            "1",
+            "0.3999999999999999",
+            "0.3999999999999999"
+          ],
+          [
+            "1",
+            "0.4999999999999999",
+            "0.4999999999999999"
+          ],
+          [
+            "1",
+            "0.5999999999999999",
+            "0.5999999999999999"
+          ],
+          [
+            "1",
+            "0.6999999999999998",
+            "0.6999999999999998"
+          ],
+          [
+            "1",
+            "0.7999999999999998",
+            "0.7999999999999998"
+          ],
+          [
+            "1",
+            "0.8999999999999999",
+            "0.8999999999999999"
+          ],
+          [
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1.1",
+            "1.1"
+          ],
+          [
+            "1",
+            "1.2000000000000002",
+            "1.2000000000000002"
+          ],
+          [
+            "1",
+            "1.3000000000000003",
+            "1.3000000000000003"
+          ],
+          [
+            "1",
+            "1.4000000000000001",
+            "1.4000000000000001"
+          ],
+          [
+            "1",
+            "1.5",
+            "1.5"
+          ],
+          [
+            "1",
+            "1.6",
+            "1.6"
+          ],
+          [
+            "1",
+            "1.7000000000000002",
+            "1.7000000000000002"
+          ],
+          [
+            "1",
+            "1.8",
+            "1.8"
+          ],
+          [
+            "1",
+            "1.9",
+            "1.9"
+          ],
+          [
+            "1",
+            "2",
+            "2"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Absolute value"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "x",
+          "f(x)",
+          "Checkpoint"
+        ],
+        "rows": [
+          [
+            "-2",
+            "2",
+            "—"
+          ],
+          [
+            "-1",
+            "1",
+            "—"
+          ],
+          [
+            "-0.5",
+            "0.5",
+            "—"
+          ],
+          [
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "0.5",
+            "0.5",
+            "—"
+          ],
+          [
+            "1",
+            "1",
+            "—"
+          ],
+          [
+            "2",
+            "2",
+            "—"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Secant slopes from the origin · Slope"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "h",
+          "Slope"
+        ],
+        "rows": [
+          [
+            "-2",
+            "-1"
+          ],
+          [
+            "-0.5",
+            "-1"
+          ],
+          [
+            "-0.25",
+            "-1"
+          ],
+          [
+            "0.25",
+            "1"
+          ],
+          [
+            "0.5",
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ]
+        ]
+      }
+    ]
+  },
+  "arithmetic/primary": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Shares of one tray · Total: 8 eighths. Shares are rounded to two decimal places where needed."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Share",
+          "Amount",
+          "Share"
+        ],
+        "rows": [
+          [
+            "Ada",
+            "3 eighths",
+            "37.5%"
+          ],
+          [
+            "Ben",
+            "2 eighths",
+            "25%"
+          ],
+          [
+            "Saved",
+            "3 eighths",
+            "37.5%"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Shares of one tray · Amount (eighths)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Role",
+          "Share",
+          "Amount (eighths)"
+        ],
+        "rows": [
+          [
+            "Headline",
+            "Ada",
+            "3 eighths"
+          ],
+          [
+            "Comparison",
+            "Ben",
+            "2 eighths"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Headline minus comparison: +1 eighths."
+      }
+    ]
+  },
+  "arithmetic/secondary": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Price ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Stage",
+          "Prices under the two offers"
+        ],
+        "rows": [
+          [
+            "List",
+            "100 $"
+          ],
+          [
+            "After first 20%",
+            "80 $"
+          ],
+          [
+            "After second 20%",
+            "64 $"
+          ],
+          [
+            "After single 40%",
+            "60 $"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Prices under the two offers"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Stage",
+          "Price ($)",
+          "Description"
+        ],
+        "rows": [
+          [
+            "List",
+            "100 $",
+            "The original price is $100."
+          ],
+          [
+            "After first 20%",
+            "80 $",
+            "The first reduction leaves $80."
+          ],
+          [
+            "After second 20%",
+            "64 $",
+            "The repeated offer leaves $64."
+          ],
+          [
+            "After single 40%",
+            "60 $",
+            "The single offer leaves $60."
+          ]
+        ]
+      }
+    ]
+  },
+  "arithmetic/university": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Signed error ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Exact amount ($)",
+          "Ties-to-even",
+          "Ties-up"
+        ],
+        "rows": [
+          [
+            "2.45 $",
+            "-0.05 $",
+            "0.05 $"
+          ],
+          [
+            "2.55 $",
+            "0.05 $",
+            "0.05 $"
+          ],
+          [
+            "3.45 $",
+            "-0.05 $",
+            "0.05 $"
+          ],
+          [
+            "3.55 $",
+            "0.05 $",
+            "0.05 $"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "One dot per observation. Nearby dots stack without shifting their horizontal positions."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ties-to-even · Signed error ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Exact amount ($)",
+          "Signed error ($)"
+        ],
+        "rows": [
+          [
+            "2.45 $",
+            "-0.05 $"
+          ],
+          [
+            "2.55 $",
+            "0.05 $"
+          ],
+          [
+            "3.45 $",
+            "-0.05 $"
+          ],
+          [
+            "3.55 $",
+            "0.05 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Ties-up · Signed error ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Exact amount ($)",
+          "Signed error ($)"
+        ],
+        "rows": [
+          [
+            "2.45 $",
+            "0.05 $"
+          ],
+          [
+            "2.55 $",
+            "0.05 $"
+          ],
+          [
+            "3.45 $",
+            "0.05 $"
+          ],
+          [
+            "3.55 $",
+            "0.05 $"
+          ]
+        ]
+      }
+    ]
+  },
+  "biology/primary": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "True leaves — The first true leaves develop after the initial emergence.",
+          "Shoot — The shoot grows upwards towards the light.",
+          "Swollen seed — The bean takes up water.",
+          "Young root — The radicle emerges through the coat and extends down."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "Swollen seed → Young root: The young root emerges first.",
+          "Young root → Shoot: The shoot grows upwards as the root extends.",
+          "Shoot → True leaves: The first true leaves appear later."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "Swollen seed — The bean takes up water. Emphasis: Swollen seed. The young root emerges first.",
+          "Young root — The radicle emerges through the coat and extends down. Emphasis: Young root. The shoot grows upwards as the root extends.",
+          "Shoot — The shoot grows upwards towards the light. Emphasis: Shoot. The first true leaves appear later.",
+          "True leaves — The first true leaves develop after the initial emergence. Emphasis: True leaves."
+        ],
+        "ordered": true
+      }
+    ],
+    "2": [
+      {
+        "type": "list",
+        "items": [
+          "Swollen seed — The bean takes up water. The young root emerges first.",
+          "Young root — The radicle emerges through the coat and extends down. The shoot grows upwards as the root extends.",
+          "Shoot — The shoot grows upwards towards the light. The first true leaves appear later.",
+          "True leaves — The first true leaves develop after the initial emergence."
+        ],
+        "ordered": true
+      }
+    ]
+  },
+  "biology/secondary": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Cropped light micrograph of a Tradescantia leaf epidermis."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Stomatal pore — A narrow opening between paired guard cells.",
+          "Guard cells — The paired cells border a pore and regulate its opening."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "paragraph",
+        "text": "Source photo. Creator: Sydney Macek. Licence: Creative Commons Attribution 4.0. Source: https://commons.wikimedia.org/wiki/File:Zebrina_pendula_stomata.jpg"
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. Stomatal pore (pin) — A narrow opening between paired guard cells. Point at 49% from the left and 51% from the top.",
+          "2. Guard cells (pin) — The paired cells border a pore and regulate its opening. Point at 51% from the left and 54% from the top."
+        ],
+        "ordered": false
+      }
+    ],
+    "2": [
+      {
+        "type": "list",
+        "items": [
+          "1. Guard cells: The paired cells border a pore and regulate its opening.",
+          "2. Stomatal pore: A narrow opening between paired guard cells.",
+          "3. Epidermis: Surrounding surface cells fill the spaces between pores."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. Guard cells · 2. Stomatal pore (Link): A pair of guard cells borders each stomatal pore.",
+          "2. Stomatal pore · 3. Epidermis (Inside): Stomatal pores occur at specific paired structures in the epidermis."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "biology/university": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Plot window: Substrate (mmol/L) from 0 to 22; Initial rate (µmol/min) from 0 to 12."
+      },
+      {
+        "type": "paragraph",
+        "text": "Initial rate and substrate: 12*x/(2+x)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Numerical candidate",
+          "Substrate (mmol/L)",
+          "Initial rate (µmol/min)"
+        ],
+        "rows": [
+          [
+            "Root / y-intercept",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Trace part",
+          "Substrate (mmol/L)",
+          "Initial rate (µmol/min)"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0.1375",
+            "0.7719298245614035"
+          ],
+          [
+            "1",
+            "0.275",
+            "1.4505494505494507"
+          ],
+          [
+            "1",
+            "0.41250000000000003",
+            "2.051813471502591"
+          ],
+          [
+            "1",
+            "0.55",
+            "2.5882352941176476"
+          ],
+          [
+            "1",
+            "0.6875",
+            "3.0697674418604652"
+          ],
+          [
+            "1",
+            "0.8250000000000001",
+            "3.504424778761062"
+          ],
+          [
+            "1",
+            "0.9625000000000001",
+            "3.8987341772151898"
+          ],
+          [
+            "1",
+            "1.1",
+            "4.258064516129033"
+          ],
+          [
+            "1",
+            "1.2375",
+            "4.5868725868725875"
+          ],
+          [
+            "1",
+            "1.375",
+            "4.888888888888889"
+          ],
+          [
+            "1",
+            "1.5125000000000002",
+            "5.167259786476869"
+          ],
+          [
+            "1",
+            "1.6500000000000001",
+            "5.424657534246575"
+          ],
+          [
+            "1",
+            "1.7875",
+            "5.663366336633664"
+          ],
+          [
+            "1",
+            "1.9250000000000003",
+            "5.885350318471337"
+          ],
+          [
+            "1",
+            "2.0625",
+            "6.092307692307692"
+          ],
+          [
+            "1",
+            "2.2",
+            "6.285714285714286"
+          ],
+          [
+            "1",
+            "2.3375000000000004",
+            "6.466858789625361"
+          ],
+          [
+            "1",
+            "2.475",
+            "6.6368715083798895"
+          ],
+          [
+            "1",
+            "2.6125",
+            "6.796747967479675"
+          ],
+          [
+            "1",
+            "2.75",
+            "6.947368421052632"
+          ],
+          [
+            "1",
+            "2.8875",
+            "7.0895140664961644"
+          ],
+          [
+            "1",
+            "3.0250000000000004",
+            "7.223880597014926"
+          ],
+          [
+            "1",
+            "3.1625",
+            "7.351089588377725"
+          ],
+          [
+            "1",
+            "3.3000000000000003",
+            "7.471698113207546"
+          ],
+          [
+            "1",
+            "3.4375000000000004",
+            "7.586206896551725"
+          ],
+          [
+            "1",
+            "3.575",
+            "7.695067264573992"
+          ],
+          [
+            "1",
+            "3.7125000000000004",
+            "7.7986870897155365"
+          ],
+          [
+            "1",
+            "3.8500000000000005",
+            "7.897435897435897"
+          ],
+          [
+            "1",
+            "3.9875000000000007",
+            "7.991649269311065"
+          ],
+          [
+            "1",
+            "4.125",
+            "8.081632653061224"
+          ],
+          [
+            "1",
+            "4.2625",
+            "8.167664670658683"
+          ],
+          [
+            "1",
+            "4.4",
+            "8.25"
+          ],
+          [
+            "1",
+            "4.675000000000001",
+            "8.404494382022472"
+          ],
+          [
+            "1",
+            "4.95",
+            "8.546762589928058"
+          ],
+          [
+            "1",
+            "5.225",
+            "8.678200692041523"
+          ],
+          [
+            "1",
+            "5.5",
+            "8.8"
+          ],
+          [
+            "1",
+            "5.775",
+            "8.913183279742766"
+          ],
+          [
+            "1",
+            "6.05",
+            "9.018633540372669"
+          ],
+          [
+            "1",
+            "6.324999999999999",
+            "9.117117117117116"
+          ],
+          [
+            "1",
+            "6.6",
+            "9.209302325581394"
+          ],
+          [
+            "1",
+            "6.875",
+            "9.295774647887324"
+          ],
+          [
+            "1",
+            "7.15",
+            "9.37704918032787"
+          ],
+          [
+            "1",
+            "7.425",
+            "9.453580901856762"
+          ],
+          [
+            "1",
+            "7.7",
+            "9.52577319587629"
+          ],
+          [
+            "1",
+            "7.9750000000000005",
+            "9.593984962406013"
+          ],
+          [
+            "1",
+            "8.25",
+            "9.658536585365853"
+          ],
+          [
+            "1",
+            "8.525",
+            "9.719714964370548"
+          ],
+          [
+            "1",
+            "8.8",
+            "9.777777777777779"
+          ],
+          [
+            "1",
+            "9.350000000000001",
+            "9.885462555066079"
+          ],
+          [
+            "1",
+            "9.9",
+            "9.983193277310924"
+          ],
+          [
+            "1",
+            "10.45",
+            "10.072289156626505"
+          ],
+          [
+            "1",
+            "11",
+            "10.153846153846153"
+          ],
+          [
+            "1",
+            "11.55",
+            "10.22878228782288"
+          ],
+          [
+            "1",
+            "12.1",
+            "10.297872340425531"
+          ],
+          [
+            "1",
+            "12.649999999999999",
+            "10.361774744027304"
+          ],
+          [
+            "1",
+            "13.2",
+            "10.421052631578947"
+          ],
+          [
+            "1",
+            "13.75",
+            "10.476190476190476"
+          ],
+          [
+            "1",
+            "14.299999999999999",
+            "10.527607361963192"
+          ],
+          [
+            "1",
+            "14.849999999999998",
+            "10.57566765578635"
+          ],
+          [
+            "1",
+            "15.399999999999999",
+            "10.620689655172413"
+          ],
+          [
+            "1",
+            "15.95",
+            "10.662952646239553"
+          ],
+          [
+            "1",
+            "16.5",
+            "10.702702702702704"
+          ],
+          [
+            "1",
+            "17.05",
+            "10.740157480314961"
+          ],
+          [
+            "1",
+            "17.6",
+            "10.775510204081632"
+          ],
+          [
+            "1",
+            "18.150000000000002",
+            "10.808933002481389"
+          ],
+          [
+            "1",
+            "18.700000000000003",
+            "10.840579710144928"
+          ],
+          [
+            "1",
+            "19.25",
+            "10.870588235294118"
+          ],
+          [
+            "1",
+            "19.8",
+            "10.89908256880734"
+          ],
+          [
+            "1",
+            "20.35",
+            "10.926174496644295"
+          ],
+          [
+            "1",
+            "20.9",
+            "10.951965065502183"
+          ],
+          [
+            "1",
+            "21.45",
+            "10.976545842217483"
+          ],
+          [
+            "1",
+            "22",
+            "11"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Initial rate and substrate"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Substrate (mmol/L)",
+          "Initial rate (µmol/min)",
+          "Checkpoint"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "1",
+            "4",
+            "—"
+          ],
+          [
+            "2",
+            "6",
+            "—"
+          ],
+          [
+            "4",
+            "8",
+            "—"
+          ],
+          [
+            "8",
+            "9.6",
+            "—"
+          ],
+          [
+            "10",
+            "10",
+            "—"
+          ],
+          [
+            "22",
+            "11",
+            "—"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "At Km = 2 mmol/L the rate is Vmax/2 = 6 µmol/min. · Initial rate and substrate: 2 mmol/L → 6 µmol/min."
+      },
+      {
+        "type": "paragraph",
+        "text": "The rate tends to 12 µmol/min. · 8 mmol/L to 22 mmol/L."
+      },
+      {
+        "type": "paragraph",
+        "text": "Initial rate and substrate · Initial rate (µmol/min)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Substrate (mmol/L)",
+          "Initial rate (µmol/min)"
+        ],
+        "rows": [
+          [
+            "0 mmol/L",
+            "0 µmol/min"
+          ],
+          [
+            "1 mmol/L",
+            "4 µmol/min"
+          ],
+          [
+            "2 mmol/L",
+            "6 µmol/min"
+          ],
+          [
+            "4 mmol/L",
+            "8 µmol/min"
+          ],
+          [
+            "8 mmol/L",
+            "9.6 µmol/min"
+          ],
+          [
+            "10 mmol/L",
+            "10 µmol/min"
+          ],
+          [
+            "22 mmol/L",
+            "11 µmol/min"
+          ]
+        ]
+      }
+    ]
+  },
+  "chemistry/primary": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "Solid grains — Before stirring, the solid grains are visible.",
+          "Salt solution — Dissolved salt is present even when its grains cannot be seen.",
+          "Solid salt — After enough water evaporates, solid salt can form again."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "Solid grains → Salt solution: The grains dissolve in the water.",
+          "Salt solution → Solid salt: Removing enough water by evaporation allows visible salt to return."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "Solid grains — Before stirring, the solid grains are visible. Emphasis: Solid grains. The grains dissolve in the water.",
+          "Salt solution — Dissolved salt is present even when its grains cannot be seen. Emphasis: Salt solution. Removing enough water by evaporation allows visible salt to return.",
+          "Solid salt — After enough water evaporates, solid salt can form again. Emphasis: Solid salt."
+        ],
+        "ordered": true
+      }
+    ],
+    "2": [
+      {
+        "type": "list",
+        "items": [
+          "Solid grains: Before stirring, the solid grains are visible.",
+          "Salt solution (tank): Dissolved salt is present even when its grains cannot be seen.",
+          "Solid salt: After enough water evaporates, solid salt can form again."
+        ],
+        "ordered": true
+      },
+      {
+        "type": "list",
+        "items": [
+          "Solid grains → Salt solution: The grains dissolve in the water.",
+          "Salt solution → Solid salt: Removing enough water by evaporation allows visible salt to return."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "flow: The grains dissolve in the water. Path in diagram coordinates: (6, 12) → (9, 12)",
+          "flow: Removing enough water by evaporation allows visible salt to return. Path in diagram coordinates: (15, 12) → (18, 12)"
+        ],
+        "ordered": false
+      },
+      {
+        "type": "paragraph",
+        "text": "The salt is still present in the clear solution."
+      }
+    ]
+  },
+  "chemistry/secondary": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Count (molecules)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Species",
+          "Before reaction",
+          "After reaction",
+          "Change",
+          "Direction"
+        ],
+        "rows": [
+          [
+            "H₂",
+            "6 molecules",
+            "2 molecules",
+            "-4 molecules",
+            "Fell"
+          ],
+          [
+            "O₂",
+            "2 molecules",
+            "0 molecules",
+            "-2 molecules",
+            "Fell"
+          ],
+          [
+            "H₂O",
+            "0 molecules",
+            "4 molecules",
+            "+4 molecules",
+            "Rose"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "After reaction · Count (molecules)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Role",
+          "Species",
+          "Count (molecules)"
+        ],
+        "rows": [
+          [
+            "Headline",
+            "H₂O",
+            "4 molecules"
+          ],
+          [
+            "Comparison",
+            "O₂",
+            "0 molecules"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Headline minus comparison: +4 molecules."
+      }
+    ]
+  },
+  "chemistry/university": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Plot window: Time (min) from 0 to 8; Concentration (mmol/L) from 0 to 8."
+      },
+      {
+        "type": "paragraph",
+        "text": "Concentration: 8*2^(-x/2)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Numerical candidate",
+          "Time (min)",
+          "Concentration (mmol/L)"
+        ],
+        "rows": [
+          [
+            "y-intercept",
+            "0",
+            "8"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Trace part",
+          "Time (min)",
+          "Concentration (mmol/L)"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "8"
+          ],
+          [
+            "1",
+            "0.1",
+            "7.727490631398765"
+          ],
+          [
+            "1",
+            "0.2",
+            "7.464263932294459"
+          ],
+          [
+            "1",
+            "0.30000000000000004",
+            "7.2100037008866416"
+          ],
+          [
+            "1",
+            "0.4",
+            "6.964404506368993"
+          ],
+          [
+            "1",
+            "0.5",
+            "6.727171322029716"
+          ],
+          [
+            "1",
+            "0.6000000000000001",
+            "6.498019170849884"
+          ],
+          [
+            "1",
+            "0.7000000000000001",
+            "6.276672783174006"
+          ],
+          [
+            "1",
+            "0.8",
+            "6.062866266041592"
+          ],
+          [
+            "1",
+            "0.9000000000000001",
+            "5.856342783782502"
+          ],
+          [
+            "1",
+            "1",
+            "5.656854249492381"
+          ],
+          [
+            "1",
+            "1.1",
+            "5.464161027017582"
+          ],
+          [
+            "1",
+            "1.2000000000000002",
+            "5.278031643091577"
+          ],
+          [
+            "1",
+            "1.3000000000000003",
+            "5.098242509277048"
+          ],
+          [
+            "1",
+            "1.4000000000000001",
+            "4.924577653379665"
+          ],
+          [
+            "1",
+            "1.5",
+            "4.756828460010884"
+          ],
+          [
+            "1",
+            "1.6",
+            "4.5947934199881395"
+          ],
+          [
+            "1",
+            "1.7000000000000002",
+            "4.438277888271379"
+          ],
+          [
+            "1",
+            "1.8",
+            "4.2870938501451725"
+          ],
+          [
+            "1",
+            "1.9",
+            "4.14105969536551"
+          ],
+          [
+            "1",
+            "2",
+            "4"
+          ],
+          [
+            "1",
+            "2.1",
+            "3.863745315699382"
+          ],
+          [
+            "1",
+            "2.2",
+            "3.7321319661472296"
+          ],
+          [
+            "1",
+            "2.3",
+            "3.605001850443321"
+          ],
+          [
+            "1",
+            "2.4",
+            "3.4822022531844965"
+          ],
+          [
+            "1",
+            "2.5",
+            "3.363585661014858"
+          ],
+          [
+            "1",
+            "2.5999999999999996",
+            "3.2490095854249423"
+          ],
+          [
+            "1",
+            "2.6999999999999997",
+            "3.138336391587003"
+          ],
+          [
+            "1",
+            "2.8",
+            "3.0314331330207964"
+          ],
+          [
+            "1",
+            "2.9",
+            "2.928171391891251"
+          ],
+          [
+            "1",
+            "3",
+            "2.8284271247461903"
+          ],
+          [
+            "1",
+            "3.1",
+            "2.732080513508791"
+          ],
+          [
+            "1",
+            "3.2",
+            "2.6390158215457884"
+          ],
+          [
+            "1",
+            "3.3000000000000003",
+            "2.549121254638524"
+          ],
+          [
+            "1",
+            "3.4000000000000004",
+            "2.462288826689832"
+          ],
+          [
+            "1",
+            "3.5",
+            "2.378414230005442"
+          ],
+          [
+            "1",
+            "3.6",
+            "2.2973967099940698"
+          ],
+          [
+            "1",
+            "3.7",
+            "2.2191389441356897"
+          ],
+          [
+            "1",
+            "3.8",
+            "2.1435469250725863"
+          ],
+          [
+            "1",
+            "3.9",
+            "2.070529847682755"
+          ],
+          [
+            "1",
+            "4",
+            "2"
+          ],
+          [
+            "1",
+            "4.1",
+            "1.9318726578496914"
+          ],
+          [
+            "1",
+            "4.2",
+            "1.8660659830736148"
+          ],
+          [
+            "1",
+            "4.300000000000001",
+            "1.80250092522166"
+          ],
+          [
+            "1",
+            "4.4",
+            "1.741101126592248"
+          ],
+          [
+            "1",
+            "4.5",
+            "1.681792830507429"
+          ],
+          [
+            "1",
+            "4.6",
+            "1.6245047927124712"
+          ],
+          [
+            "1",
+            "4.7",
+            "1.5691681957935013"
+          ],
+          [
+            "1",
+            "4.8",
+            "1.5157165665103982"
+          ],
+          [
+            "1",
+            "4.8999999999999995",
+            "1.4640856959456257"
+          ],
+          [
+            "1",
+            "5",
+            "1.4142135623730951"
+          ],
+          [
+            "1",
+            "5.1",
+            "1.3660402567543957"
+          ],
+          [
+            "1",
+            "5.199999999999999",
+            "1.3195079107728946"
+          ],
+          [
+            "1",
+            "5.299999999999999",
+            "1.2745606273192627"
+          ],
+          [
+            "1",
+            "5.3999999999999995",
+            "1.2311444133449165"
+          ],
+          [
+            "1",
+            "5.5",
+            "1.189207115002721"
+          ],
+          [
+            "1",
+            "5.6",
+            "1.148698354997035"
+          ],
+          [
+            "1",
+            "5.699999999999999",
+            "1.1095694720678453"
+          ],
+          [
+            "1",
+            "5.8",
+            "1.0717734625362931"
+          ],
+          [
+            "1",
+            "5.9",
+            "1.0352649238413774"
+          ],
+          [
+            "1",
+            "6",
+            "1"
+          ],
+          [
+            "1",
+            "6.1",
+            "0.9659363289248457"
+          ],
+          [
+            "1",
+            "6.2",
+            "0.9330329915368074"
+          ],
+          [
+            "1",
+            "6.300000000000001",
+            "0.90125046261083"
+          ],
+          [
+            "1",
+            "6.4",
+            "0.870550563296124"
+          ],
+          [
+            "1",
+            "6.5",
+            "0.8408964152537145"
+          ],
+          [
+            "1",
+            "6.6000000000000005",
+            "0.8122523963562354"
+          ],
+          [
+            "1",
+            "6.700000000000001",
+            "0.7845840978967504"
+          ],
+          [
+            "1",
+            "6.800000000000001",
+            "0.7578582832551989"
+          ],
+          [
+            "1",
+            "6.9",
+            "0.7320428479728126"
+          ],
+          [
+            "1",
+            "7",
+            "0.7071067811865476"
+          ],
+          [
+            "1",
+            "7.1000000000000005",
+            "0.6830201283771976"
+          ],
+          [
+            "1",
+            "7.2",
+            "0.6597539553864471"
+          ],
+          [
+            "1",
+            "7.3",
+            "0.6372803136596311"
+          ],
+          [
+            "1",
+            "7.4",
+            "0.615572206672458"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Trace part",
+          "Time (min)",
+          "Concentration (mmol/L)"
+        ],
+        "rows": [
+          [
+            "1",
+            "7.5",
+            "0.5946035575013605"
+          ],
+          [
+            "1",
+            "7.6",
+            "0.5743491774985175"
+          ],
+          [
+            "1",
+            "7.699999999999999",
+            "0.5547847360339226"
+          ],
+          [
+            "1",
+            "7.8",
+            "0.5358867312681466"
+          ],
+          [
+            "1",
+            "7.9",
+            "0.5176324619206887"
+          ],
+          [
+            "1",
+            "8",
+            "0.5"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Concentration"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Time (min)",
+          "Concentration (mmol/L)",
+          "Checkpoint"
+        ],
+        "rows": [
+          [
+            "0",
+            "8",
+            "—"
+          ],
+          [
+            "2",
+            "4",
+            "—"
+          ],
+          [
+            "4",
+            "2",
+            "—"
+          ],
+          [
+            "6",
+            "1",
+            "—"
+          ],
+          [
+            "8",
+            "0.5",
+            "—"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "The log₂ ratio falls by 1 every 2 min. · 0 min to 8 min."
+      },
+      {
+        "type": "paragraph",
+        "text": "Log₂ concentration ratio · Log₂ ratio"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Time (min)",
+          "Log₂ ratio"
+        ],
+        "rows": [
+          [
+            "0 min",
+            "3"
+          ],
+          [
+            "2 min",
+            "2"
+          ],
+          [
+            "4 min",
+            "1"
+          ],
+          [
+            "6 min",
+            "0"
+          ],
+          [
+            "8 min",
+            "-1"
+          ]
+        ]
+      }
+    ]
+  },
+  "computer-science/primary": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "The middle card is 8. · Sorted cards: 4 → 8."
+      },
+      {
+        "type": "paragraph",
+        "text": "Card 12 is at position 6. · Sorted cards: 6 → 12."
+      },
+      {
+        "type": "paragraph",
+        "text": "Only positions 5, 6, and 7 remain. · 5 to 7."
+      },
+      {
+        "type": "paragraph",
+        "text": "Sorted cards · Number"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Position",
+          "Number"
+        ],
+        "rows": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "4"
+          ],
+          [
+            "3",
+            "6"
+          ],
+          [
+            "4",
+            "8"
+          ],
+          [
+            "5",
+            "10"
+          ],
+          [
+            "6",
+            "12"
+          ],
+          [
+            "7",
+            "14"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Sorted cards · Number"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Role",
+          "Position",
+          "Number"
+        ],
+        "rows": [
+          [
+            "Headline",
+            "6",
+            "12"
+          ],
+          [
+            "Comparison",
+            "4",
+            "8"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Headline minus comparison: +4."
+      }
+    ]
+  },
+  "computer-science/secondary": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "Save 3 — Keep the value while other entries move. Saving 3 leaves room for 7.",
+          "Move 7 — Move 7 into the last position. Moving 7 creates a gap for 5.",
+          "Move 5 — Move 5 into the gap created by moving 7. Moving 5 opens the position for 3.",
+          "Fill gap — Stop at 2 and fill the gap just after it."
+        ],
+        "ordered": true
+      }
+    ],
+    "2": [
+      {
+        "type": "list",
+        "items": [
+          "Save 3: Keep the value while other entries move.",
+          "Move 7: Move 7 into the last position.",
+          "Move 5: Move 5 into the gap created by moving 7.",
+          "Fill gap: Stop at 2 and fill the gap just after it."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "Save 3 → Move 7 (Flow): Saving 3 leaves room for 7.",
+          "Move 7 → Move 5 (Flow): Moving 7 creates a gap for 5.",
+          "Move 5 → Fill gap (Flow): Moving 5 opens the position for 3."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "computer-science/university": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Count (computations)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Argument",
+          "Naive recursive computations",
+          "Memoized computations, not calls"
+        ],
+        "rows": [
+          [
+            "F(0)",
+            "3 computations",
+            "1 computations"
+          ],
+          [
+            "F(1)",
+            "5 computations",
+            "1 computations"
+          ],
+          [
+            "F(2)",
+            "3 computations",
+            "1 computations"
+          ],
+          [
+            "F(3)",
+            "2 computations",
+            "1 computations"
+          ],
+          [
+            "F(4)",
+            "1 computations",
+            "1 computations"
+          ],
+          [
+            "F(5)",
+            "1 computations",
+            "1 computations"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "list",
+        "items": [
+          "1. F(5): Needs F(4) and F(3).",
+          "2. F(4): Needs F(3) and F(2).",
+          "3. F(3): Needs F(2) and F(1).",
+          "4. F(2): Needs F(1) and F(0).",
+          "5. F(1): Base value 1.",
+          "6. F(0): Base value 0."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. F(5) → 2. F(4) (Flow): F(5) calls F(4).",
+          "1. F(5) → 3. F(3) (Flow): F(5) calls F(3).",
+          "2. F(4) → 3. F(3) (Flow): F(4) also calls F(3).",
+          "2. F(4) → 4. F(2) (Flow): F(4) calls F(2).",
+          "3. F(3) → 4. F(2) (Flow): F(3) calls F(2).",
+          "3. F(3) → 5. F(1) (Flow): F(3) calls F(1).",
+          "4. F(2) → 5. F(1) (Flow): F(2) calls F(1).",
+          "4. F(2) → 6. F(0) (Flow): F(2) calls F(0)."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "earth-science/primary": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "1. West Brook: The west slope drains into a small brook.",
+          "2. East Brook: The east slope drains into a small brook.",
+          "3. Fork: Both brooks meet at the fork.",
+          "4. Bigger Stream: One channel carries water away from the fork.",
+          "5. Lake: The lake is downhill from the fork."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. West Brook → 3. Fork (Flow): Water flows from the West Brook into the fork.",
+          "2. East Brook → 3. Fork (Flow): Water flows from the East Brook into the fork.",
+          "3. Fork → 4. Bigger Stream (Flow): Water leaves the fork in the Bigger Stream.",
+          "4. Bigger Stream → 5. Lake (Flow): The Bigger Stream empties into the lake."
+        ],
+        "ordered": false
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Plan view · not to scale. Layout coordinates increase to the right and downward from the top left."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Key",
+          "Feature",
+          "Plan position",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "1",
+            "West Brook",
+            "river: (1, 1) → (4, 3) → (8, 5)",
+            "The west slope drains into a small brook."
+          ],
+          [
+            "2",
+            "East Brook",
+            "river: (15, 1) → (12, 3) → (8, 5)",
+            "The east slope drains into a small brook."
+          ],
+          [
+            "3",
+            "Fork",
+            "point: (8, 5)",
+            "Both brooks meet at the fork."
+          ],
+          [
+            "4",
+            "Bigger Stream",
+            "river: (8, 5) → (8, 7) → (8, 8)",
+            "One channel carries water away from the fork."
+          ],
+          [
+            "5",
+            "Lake",
+            "water: (6, 8) to (10, 10)",
+            "The lake is downhill from the fork."
+          ]
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "West Brook → Fork: Water flows from the West Brook into the fork.",
+          "East Brook → Fork: Water flows from the East Brook into the fork.",
+          "Fork → Bigger Stream: Water leaves the fork in the Bigger Stream.",
+          "Bigger Stream → Lake: The Bigger Stream empties into the lake."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "earth-science/secondary": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Late gradient = 10/60 = 1/6. · Hillside profile: 160 m → 140 m."
+      },
+      {
+        "type": "paragraph",
+        "text": "The early stretch is three times as steep. · Hillside profile: 40 m → 120 m."
+      },
+      {
+        "type": "paragraph",
+        "text": "Early gradient = 10/20 = 1/2. · 0 m to 40 m."
+      },
+      {
+        "type": "paragraph",
+        "text": "Hillside profile · Altitude (m)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Horizontal distance (m)",
+          "Altitude (m)"
+        ],
+        "rows": [
+          [
+            "0 m",
+            "100 m"
+          ],
+          [
+            "20 m",
+            "110 m"
+          ],
+          [
+            "40 m",
+            "120 m"
+          ],
+          [
+            "100 m",
+            "130 m"
+          ],
+          [
+            "160 m",
+            "140 m"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Steep and gentle slopes"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Early gradient = 10/20 = 1/2.",
+          "Late gradient = 10/60 = 1/6."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "paragraph",
+        "text": "Observed choice: Early gradient = 10/20 = 1/2.."
+      },
+      {
+        "type": "paragraph",
+        "text": "The early stretch is three times as steep."
+      },
+      {
+        "type": "paragraph",
+        "text": "Hillside profile · Altitude (m)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Horizontal distance (m)",
+          "Altitude (m)"
+        ],
+        "rows": [
+          [
+            "0 m",
+            "100 m"
+          ],
+          [
+            "20 m",
+            "110 m"
+          ],
+          [
+            "40 m",
+            "120 m"
+          ],
+          [
+            "100 m",
+            "130 m"
+          ],
+          [
+            "160 m",
+            "140 m"
+          ]
+        ]
+      }
+    ]
+  },
+  "earth-science/university": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Cut face not to scale."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "From the top",
+          "Layer",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "1",
+            "Mantle",
+            "The surrounding mantle behaves as a solid for seismic waves."
+          ],
+          [
+            "2",
+            "Outer core",
+            "The outer core is liquid and lacks static shear rigidity."
+          ]
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "Outer core — Mantle: The mantle surrounds the outer core."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "paragraph",
+        "text": "The outer core is liquid and lacks static shear rigidity."
+      },
+      {
+        "type": "paragraph",
+        "text": "The surrounding mantle behaves as a solid for seismic waves."
+      },
+      {
+        "type": "paragraph",
+        "text": "A direct S path cannot cross the liquid outer core."
+      },
+      {
+        "type": "paragraph",
+        "text": "A P wave can cross the core, with refraction at its boundary."
+      }
+    ],
+    "2": [
+      {
+        "type": "list",
+        "items": [
+          "1. S wave: A shear wave: transverse deformation.",
+          "2. P wave: A compressional wave: longitudinal deformation.",
+          "3. Outer core: The outer core is liquid and lacks static shear rigidity."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. S wave · 3. Outer core (Link): A direct S path cannot cross the liquid outer core.",
+          "2. P wave · 3. Outer core (Link): A P wave can cross the core, with refraction at its boundary."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "economics/primary": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Bundles spending all twelve tickets · Snacks"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Rides",
+          "Snacks"
+        ],
+        "rows": [
+          [
+            "0",
+            "6"
+          ],
+          [
+            "2",
+            "3"
+          ],
+          [
+            "4",
+            "0"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Bundles spending all twelve tickets · Snacks"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Role",
+          "Rides",
+          "Snacks"
+        ],
+        "rows": [
+          [
+            "Headline",
+            "4",
+            "0"
+          ],
+          [
+            "Comparison",
+            "2",
+            "3"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Headline minus comparison: -3."
+      }
+    ],
+    "3": [
+      {
+        "type": "paragraph",
+        "text": "Snacks"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Rides",
+          "Bundles spending all twelve tickets"
+        ],
+        "rows": [
+          [
+            "0",
+            "6"
+          ],
+          [
+            "2",
+            "3"
+          ],
+          [
+            "4",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  "economics/secondary": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Compound interest in year two uses $110 as the base. · Compound interest: 1 years → 110 $."
+      },
+      {
+        "type": "paragraph",
+        "text": "Balances first differ at year two: $120 versus $121. · Compound interest: 2 years → 121 $."
+      },
+      {
+        "type": "paragraph",
+        "text": "Simple interest · Balance ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "End of year (years)",
+          "Balance ($)"
+        ],
+        "rows": [
+          [
+            "0 years",
+            "100 $"
+          ],
+          [
+            "1 years",
+            "110 $"
+          ],
+          [
+            "2 years",
+            "120 $"
+          ],
+          [
+            "3 years",
+            "130 $"
+          ],
+          [
+            "4 years",
+            "140 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Compound interest · Balance ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "End of year (years)",
+          "Balance ($)"
+        ],
+        "rows": [
+          [
+            "0 years",
+            "100 $"
+          ],
+          [
+            "1 years",
+            "110 $"
+          ],
+          [
+            "2 years",
+            "121 $"
+          ],
+          [
+            "3 years",
+            "133.1 $"
+          ],
+          [
+            "4 years",
+            "146.41 $"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Compound interest · Balance ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Role",
+          "End of year (years)",
+          "Balance ($)"
+        ],
+        "rows": [
+          [
+            "Headline",
+            "2 years",
+            "121 $"
+          ],
+          [
+            "Comparison",
+            "1 years",
+            "110 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Headline minus comparison: +11 $."
+      }
+    ]
+  },
+  "economics/university": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Plot window: Quantity (units) from 0 to 16; Price ($) from 0 to 24."
+      },
+      {
+        "type": "paragraph",
+        "text": "Demand: 24-x"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Numerical candidate",
+          "Quantity (units)",
+          "Price ($)"
+        ],
+        "rows": [
+          [
+            "y-intercept",
+            "0",
+            "24"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Trace part",
+          "Quantity (units)",
+          "Price ($)"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "24"
+          ],
+          [
+            "1",
+            "0.4",
+            "23.6"
+          ],
+          [
+            "1",
+            "0.8",
+            "23.2"
+          ],
+          [
+            "1",
+            "1.2000000000000002",
+            "22.8"
+          ],
+          [
+            "1",
+            "1.6",
+            "22.4"
+          ],
+          [
+            "1",
+            "2",
+            "22"
+          ],
+          [
+            "1",
+            "2.4000000000000004",
+            "21.6"
+          ],
+          [
+            "1",
+            "2.8000000000000003",
+            "21.2"
+          ],
+          [
+            "1",
+            "3.2",
+            "20.8"
+          ],
+          [
+            "1",
+            "3.6",
+            "20.4"
+          ],
+          [
+            "1",
+            "4",
+            "20"
+          ],
+          [
+            "1",
+            "4.4",
+            "19.6"
+          ],
+          [
+            "1",
+            "4.8",
+            "19.2"
+          ],
+          [
+            "1",
+            "5.2",
+            "18.8"
+          ],
+          [
+            "1",
+            "5.6",
+            "18.4"
+          ],
+          [
+            "1",
+            "6",
+            "18"
+          ],
+          [
+            "1",
+            "6.4",
+            "17.6"
+          ],
+          [
+            "1",
+            "6.800000000000001",
+            "17.2"
+          ],
+          [
+            "1",
+            "7.2",
+            "16.8"
+          ],
+          [
+            "1",
+            "7.6",
+            "16.4"
+          ],
+          [
+            "1",
+            "8",
+            "16"
+          ],
+          [
+            "1",
+            "8.4",
+            "15.6"
+          ],
+          [
+            "1",
+            "8.8",
+            "15.2"
+          ],
+          [
+            "1",
+            "9.2",
+            "14.8"
+          ],
+          [
+            "1",
+            "9.6",
+            "14.4"
+          ],
+          [
+            "1",
+            "10",
+            "14"
+          ],
+          [
+            "1",
+            "10.399999999999999",
+            "13.600000000000001"
+          ],
+          [
+            "1",
+            "10.799999999999999",
+            "13.200000000000001"
+          ],
+          [
+            "1",
+            "11.2",
+            "12.8"
+          ],
+          [
+            "1",
+            "11.6",
+            "12.4"
+          ],
+          [
+            "1",
+            "12",
+            "12"
+          ],
+          [
+            "1",
+            "12.4",
+            "11.6"
+          ],
+          [
+            "1",
+            "12.8",
+            "11.2"
+          ],
+          [
+            "1",
+            "13.200000000000001",
+            "10.799999999999999"
+          ],
+          [
+            "1",
+            "13.600000000000001",
+            "10.399999999999999"
+          ],
+          [
+            "1",
+            "14",
+            "10"
+          ],
+          [
+            "1",
+            "14.4",
+            "9.6"
+          ],
+          [
+            "1",
+            "14.8",
+            "9.2"
+          ],
+          [
+            "1",
+            "15.2",
+            "8.8"
+          ],
+          [
+            "1",
+            "15.6",
+            "8.4"
+          ],
+          [
+            "1",
+            "16",
+            "8"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Supply: 6+0.5*x"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Numerical candidate",
+          "Quantity (units)",
+          "Price ($)"
+        ],
+        "rows": [
+          [
+            "y-intercept",
+            "0",
+            "6"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Trace part",
+          "Quantity (units)",
+          "Price ($)"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "6"
+          ],
+          [
+            "1",
+            "0.4",
+            "6.2"
+          ],
+          [
+            "1",
+            "0.8",
+            "6.4"
+          ],
+          [
+            "1",
+            "1.2000000000000002",
+            "6.6"
+          ],
+          [
+            "1",
+            "1.6",
+            "6.8"
+          ],
+          [
+            "1",
+            "2",
+            "7"
+          ],
+          [
+            "1",
+            "2.4000000000000004",
+            "7.2"
+          ],
+          [
+            "1",
+            "2.8000000000000003",
+            "7.4"
+          ],
+          [
+            "1",
+            "3.2",
+            "7.6"
+          ],
+          [
+            "1",
+            "3.6",
+            "7.8"
+          ],
+          [
+            "1",
+            "4",
+            "8"
+          ],
+          [
+            "1",
+            "4.4",
+            "8.2"
+          ],
+          [
+            "1",
+            "4.8",
+            "8.4"
+          ],
+          [
+            "1",
+            "5.2",
+            "8.6"
+          ],
+          [
+            "1",
+            "5.6",
+            "8.8"
+          ],
+          [
+            "1",
+            "6",
+            "9"
+          ],
+          [
+            "1",
+            "6.4",
+            "9.2"
+          ],
+          [
+            "1",
+            "6.800000000000001",
+            "9.4"
+          ],
+          [
+            "1",
+            "7.2",
+            "9.6"
+          ],
+          [
+            "1",
+            "7.6",
+            "9.8"
+          ],
+          [
+            "1",
+            "8",
+            "10"
+          ],
+          [
+            "1",
+            "8.4",
+            "10.2"
+          ],
+          [
+            "1",
+            "8.8",
+            "10.4"
+          ],
+          [
+            "1",
+            "9.2",
+            "10.6"
+          ],
+          [
+            "1",
+            "9.6",
+            "10.8"
+          ],
+          [
+            "1",
+            "10",
+            "11"
+          ],
+          [
+            "1",
+            "10.399999999999999",
+            "11.2"
+          ],
+          [
+            "1",
+            "10.799999999999999",
+            "11.399999999999999"
+          ],
+          [
+            "1",
+            "11.2",
+            "11.6"
+          ],
+          [
+            "1",
+            "11.6",
+            "11.8"
+          ],
+          [
+            "1",
+            "12",
+            "12"
+          ],
+          [
+            "1",
+            "12.4",
+            "12.2"
+          ],
+          [
+            "1",
+            "12.8",
+            "12.4"
+          ],
+          [
+            "1",
+            "13.200000000000001",
+            "12.600000000000001"
+          ],
+          [
+            "1",
+            "13.600000000000001",
+            "12.8"
+          ],
+          [
+            "1",
+            "14",
+            "13"
+          ],
+          [
+            "1",
+            "14.4",
+            "13.2"
+          ],
+          [
+            "1",
+            "14.8",
+            "13.4"
+          ],
+          [
+            "1",
+            "15.2",
+            "13.6"
+          ],
+          [
+            "1",
+            "15.6",
+            "13.8"
+          ],
+          [
+            "1",
+            "16",
+            "14"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Supply plus tax: 12+0.5*x"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Numerical candidate",
+          "Quantity (units)",
+          "Price ($)"
+        ],
+        "rows": [
+          [
+            "y-intercept",
+            "0",
+            "12"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Trace part",
+          "Quantity (units)",
+          "Price ($)"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "12"
+          ],
+          [
+            "1",
+            "0.4",
+            "12.2"
+          ],
+          [
+            "1",
+            "0.8",
+            "12.4"
+          ],
+          [
+            "1",
+            "1.2000000000000002",
+            "12.6"
+          ],
+          [
+            "1",
+            "1.6",
+            "12.8"
+          ],
+          [
+            "1",
+            "2",
+            "13"
+          ],
+          [
+            "1",
+            "2.4000000000000004",
+            "13.2"
+          ],
+          [
+            "1",
+            "2.8000000000000003",
+            "13.4"
+          ],
+          [
+            "1",
+            "3.2",
+            "13.6"
+          ],
+          [
+            "1",
+            "3.6",
+            "13.8"
+          ],
+          [
+            "1",
+            "4",
+            "14"
+          ],
+          [
+            "1",
+            "4.4",
+            "14.2"
+          ],
+          [
+            "1",
+            "4.8",
+            "14.4"
+          ],
+          [
+            "1",
+            "5.2",
+            "14.6"
+          ],
+          [
+            "1",
+            "5.6",
+            "14.8"
+          ],
+          [
+            "1",
+            "6",
+            "15"
+          ],
+          [
+            "1",
+            "6.4",
+            "15.2"
+          ],
+          [
+            "1",
+            "6.800000000000001",
+            "15.4"
+          ],
+          [
+            "1",
+            "7.2",
+            "15.6"
+          ],
+          [
+            "1",
+            "7.6",
+            "15.8"
+          ],
+          [
+            "1",
+            "8",
+            "16"
+          ],
+          [
+            "1",
+            "8.4",
+            "16.2"
+          ],
+          [
+            "1",
+            "8.8",
+            "16.4"
+          ],
+          [
+            "1",
+            "9.2",
+            "16.6"
+          ],
+          [
+            "1",
+            "9.6",
+            "16.8"
+          ],
+          [
+            "1",
+            "10",
+            "17"
+          ],
+          [
+            "1",
+            "10.399999999999999",
+            "17.2"
+          ],
+          [
+            "1",
+            "10.799999999999999",
+            "17.4"
+          ],
+          [
+            "1",
+            "11.2",
+            "17.6"
+          ],
+          [
+            "1",
+            "11.6",
+            "17.8"
+          ],
+          [
+            "1",
+            "12",
+            "18"
+          ],
+          [
+            "1",
+            "12.4",
+            "18.2"
+          ],
+          [
+            "1",
+            "12.8",
+            "18.4"
+          ],
+          [
+            "1",
+            "13.200000000000001",
+            "18.6"
+          ],
+          [
+            "1",
+            "13.600000000000001",
+            "18.8"
+          ],
+          [
+            "1",
+            "14",
+            "19"
+          ],
+          [
+            "1",
+            "14.4",
+            "19.2"
+          ],
+          [
+            "1",
+            "14.8",
+            "19.4"
+          ],
+          [
+            "1",
+            "15.2",
+            "19.6"
+          ],
+          [
+            "1",
+            "15.6",
+            "19.8"
+          ],
+          [
+            "1",
+            "16",
+            "20"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Demand"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Quantity (units)",
+          "Price ($)",
+          "Checkpoint"
+        ],
+        "rows": [
+          [
+            "0",
+            "24",
+            "—"
+          ],
+          [
+            "4",
+            "20",
+            "—"
+          ],
+          [
+            "8",
+            "16",
+            "—"
+          ],
+          [
+            "12",
+            "12",
+            "—"
+          ],
+          [
+            "16",
+            "8",
+            "—"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Price ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Policy",
+          "Buyers pay",
+          "Sellers receive"
+        ],
+        "rows": [
+          [
+            "No tax",
+            "12 $",
+            "12 $"
+          ],
+          [
+            "With tax",
+            "16 $",
+            "10 $"
+          ]
+        ]
+      }
+    ]
+  },
+  "geometry/primary": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Tiles used"
+      },
+      {
+        "type": "paragraph",
+        "text": "Area (square units)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Garden",
+          "Tiles used"
+        ],
+        "rows": [
+          [
+            "Long strip",
+            "12 square units"
+          ],
+          [
+            "Compact rectangle",
+            "12 square units"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Fence required"
+      },
+      {
+        "type": "paragraph",
+        "text": "Fence (units)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Garden",
+          "Fence required"
+        ],
+        "rows": [
+          [
+            "Long strip",
+            "16 units"
+          ],
+          [
+            "Compact rectangle",
+            "14 units"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Tiles used · Area (square units)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Garden",
+          "Area (square units)"
+        ],
+        "rows": [
+          [
+            "Long strip",
+            "12 square units"
+          ],
+          [
+            "Compact rectangle",
+            "12 square units"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Fence required · Fence (units)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Garden",
+          "Fence (units)"
+        ],
+        "rows": [
+          [
+            "Long strip",
+            "16 units"
+          ],
+          [
+            "Compact rectangle",
+            "14 units"
+          ]
+        ]
+      }
+    ]
+  },
+  "geometry/secondary": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "O: Origin (0, 0).",
+          "A: Point (4, 0).",
+          "A′: Point (12, 0).",
+          "B: Point (0, 3).",
+          "B′: Point (0, 9)."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "O · A (Link): OA is the original base.",
+          "O · A′ (Link): OA′ is the enlarged base.",
+          "O · B (Link): OB is the original height.",
+          "O · B′ (Link): OB′ is the enlarged height."
+        ],
+        "ordered": false
+      }
+    ],
+    "2": [
+      {
+        "type": "list",
+        "items": [
+          "1. O: Origin (0, 0).",
+          "2. A: Point (4, 0).",
+          "3. B: Point (0, 3).",
+          "4. A′: Point (12, 0).",
+          "5. B′: Point (0, 9)."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. O · 2. A (Link): OA is the original base.",
+          "1. O · 3. B (Link): OB is the original height.",
+          "2. A · 3. B (Link): AB is the original hypotenuse.",
+          "1. O · 4. A′ (Link): OA′ is the enlarged base.",
+          "1. O · 5. B′ (Link): OB′ is the enlarged height.",
+          "4. A′ · 5. B′ (Link): A′B′ is the enlarged hypotenuse."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "geometry/university": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "1. Origin: Point (0, 0).",
+          "2. First basis: Point (1, 0).",
+          "3. Square corner: Point (1, 1).",
+          "4. Second basis: Point (0, 1).",
+          "5. u: Image point (2, 0).",
+          "6. u + v: Image point (3, −1).",
+          "7. v: Image point (1, −1)."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. Origin · 5. u (Link): The mapped base runs right twice the original length.",
+          "5. u · 6. u + v (Link): This side runs parallel to the second image vector.",
+          "7. v · 6. u + v (Link): This side runs parallel to the image base.",
+          "1. Origin · 7. v (Link): The mapped second vector points below the base."
+        ],
+        "ordered": false
+      }
+    ],
+    "2": [
+      {
+        "type": "list",
+        "items": [
+          "Origin: Point (0, 0).",
+          "u: Image point (2, 0).",
+          "u + v: Image point (3, −1).",
+          "v: Image point (1, −1)."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "Origin · u (Link): The mapped base runs right twice the original length.",
+          "Origin · v (Link): The mapped second vector points below the base.",
+          "u · u + v (Link): This side runs parallel to the second image vector.",
+          "v · u + v (Link): This side runs parallel to the image base."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "history-civics/primary": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "Request — Children ask for protection for the flowers. The request leads to a draft rule.",
+          "Proposal — A councillor writes the park rule. The draft is discussed at a meeting.",
+          "Public comments — Residents discuss the proposed rule. Councillors vote after hearing comments.",
+          "Council vote — Councillors decide whether it passes. If the proposal passes, staff put up signs.",
+          "Signs — Staff put up signs when the rule takes effect."
+        ],
+        "ordered": true
+      }
+    ],
+    "2": [
+      {
+        "type": "list",
+        "items": [
+          "Request — Children ask for protection for the flowers.",
+          "Proposal — A councillor writes the park rule.",
+          "Public comments — Residents discuss the proposed rule.",
+          "Council vote — Councillors decide whether it passes.",
+          "Signs — Staff put up signs when the rule takes effect."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "Request → Proposal: The request leads to a draft rule.",
+          "Proposal → Public comments: The draft is discussed at a meeting.",
+          "Public comments → Council vote: Councillors vote after hearing comments.",
+          "Council vote → Signs: If the proposal passes, staff put up signs."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "Request — Children ask for protection for the flowers. Emphasis: Request. The request leads to a draft rule.",
+          "Proposal — A councillor writes the park rule. Emphasis: Request, Proposal. The draft is discussed at a meeting.",
+          "Public comments — Residents discuss the proposed rule. Emphasis: Proposal, Public comments. Councillors vote after hearing comments.",
+          "Council vote — Councillors decide whether it passes. Emphasis: Public comments, Council vote. If the proposal passes, staff put up signs.",
+          "Signs — Staff put up signs when the rule takes effect. Emphasis: Council vote, Signs."
+        ],
+        "ordered": true
+      }
+    ]
+  },
+  "history-civics/secondary": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "1. Congress route: Two thirds in each house propose the amendment.",
+          "2. Convention route: Applications from two thirds of state legislatures prompt Congress to call a proposing convention.",
+          "3. Proposed amendment: A proposal is not yet part of the Constitution.",
+          "4. Ratification: Three fourths of the states ratify by the mode selected by Congress.",
+          "5. Amendment takes effect: A ratified amendment becomes part of the Constitution."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. Congress route → 3. Proposed amendment (Flow): Each house meets the congressional proposal threshold.",
+          "2. Convention route → 3. Proposed amendment (Flow): The convention is the alternative route to proposing.",
+          "3. Proposed amendment → 4. Ratification (Flow): After proposal comes ratification.",
+          "4. Ratification → 5. Amendment takes effect (Flow): Ratification by three fourths of the states completes the change."
+        ],
+        "ordered": false
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Amendment takes effect — A ratified amendment becomes part of the Constitution."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Case",
+          "Classification",
+          "Reason"
+        ],
+        "rows": [
+          [
+            "Ratification",
+            "Example",
+            "Three fourths of the states ratify by the mode selected by Congress."
+          ],
+          [
+            "Proposed amendment",
+            "Non-example",
+            "A proposal is not yet part of the Constitution."
+          ]
+        ]
+      }
+    ]
+  },
+  "history-civics/university": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "Proposal — Congress completed proposal on June 4, 1919. Proposal was followed by state ratifications.",
+          "Tennessee ratifies — Tennessee was the thirty-sixth state on August 18, 1920. Certification followed the decisive ratification.",
+          "Certification — Certification on August 26 recorded the completed threshold."
+        ],
+        "ordered": true
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "June 4, 1919: Proposal."
+      },
+      {
+        "type": "paragraph",
+        "text": "August 18, 1920: Tennessee ratifies."
+      },
+      {
+        "type": "paragraph",
+        "text": "August 26, 1920: Certification."
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. Proposal: Congress completed proposal on June 4, 1919.",
+          "2. Tennessee ratifies: Tennessee was the thirty-sixth state on August 18, 1920.",
+          "3. Certification: Certification on August 26 recorded the completed threshold."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. Proposal → 2. Tennessee ratifies (Flow): Proposal was followed by state ratifications.",
+          "2. Tennessee ratifies → 3. Certification (Flow): Certification followed the decisive ratification."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "language-literature/primary": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "The sleepy cat chased the ribbon under the table."
+      },
+      {
+        "type": "list",
+        "items": [
+          "“The sleepy cat” — The naming part identifies the chaser.",
+          "“chased” — The action word tells what the cat did.",
+          "“the ribbon” — This names what is chased.",
+          "“under the table” — This names where the chasing happens."
+        ],
+        "ordered": true
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Who did what?"
+      },
+      {
+        "type": "list",
+        "items": [
+          "The sleepy cat",
+          "the ribbon"
+        ],
+        "ordered": false
+      },
+      {
+        "type": "paragraph",
+        "text": "Observed choice: The sleepy cat."
+      },
+      {
+        "type": "paragraph",
+        "text": "The cat does the chasing."
+      },
+      {
+        "type": "paragraph",
+        "text": "The sleepy cat chased the ribbon under the table."
+      },
+      {
+        "type": "paragraph",
+        "text": "␠ = space; \\u{…} = Unicode code point. Positions count code points from 0; end positions are exclusive."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Piece",
+          "Text",
+          "Type",
+          "Positions"
+        ],
+        "rows": [
+          [
+            "1",
+            "The␠sleepy␠cat",
+            "The sleepy cat",
+            "0–14"
+          ],
+          [
+            "2",
+            "␠chased",
+            "chased",
+            "14–21"
+          ],
+          [
+            "3",
+            "␠the␠ribbon",
+            "the ribbon",
+            "21–32"
+          ],
+          [
+            "4",
+            "␠under␠the␠table.",
+            "under the table",
+            "32–49"
+          ]
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "The sleepy cat — The naming part identifies the chaser.",
+          "chased — The action word tells what the cat did.",
+          "the ribbon — This names what is chased.",
+          "under the table — This names where the chasing happens."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "language-literature/secondary": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "1. with binoculars: The phrase can modify either the act or the noun.",
+          "2. saw: The act of seeing.",
+          "3. the ranger: The person who was seen."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. with binoculars · 2. saw (Link): With binoculars can name the instrument the speaker used.",
+          "1. with binoculars · 3. the ranger (Link): With binoculars can identify a ranger who has them."
+        ],
+        "ordered": false
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "I saw the ranger with binoculars."
+      },
+      {
+        "type": "list",
+        "items": [
+          "“saw” — The act of seeing.",
+          "“the ranger” — The person who was seen.",
+          "“with binoculars” — The phrase can modify either the act or the noun."
+        ],
+        "ordered": true
+      }
+    ]
+  },
+  "language-literature/university": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Of course the last train would leave just as she arrived."
+      },
+      {
+        "type": "list",
+        "items": [
+          "“Of course” — Of course and just can express Mara’s resignation.",
+          "“would leave” — Third person she and past-oriented would leave.",
+          "“just” — Of course and just can express Mara’s resignation.",
+          "“she” — Third person she and past-oriented would leave."
+        ],
+        "ordered": true
+      }
+    ],
+    "2": [
+      {
+        "type": "list",
+        "items": [
+          "1. Narrator’s grammar: Third person she and past-oriented would leave.",
+          "2. Mara’s idiom: Of course and just can express Mara’s resignation.",
+          "3. Combined sentence: There is neither quotation nor explicit reporting clause."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. Narrator’s grammar · 3. Combined sentence (Link): The sentence retains third person and a past viewpoint.",
+          "2. Mara’s idiom · 3. Combined sentence (Link): The evaluation can be heard as the character’s."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "physics/primary": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "Cell (Cell): The cell has two terminals.",
+          "Lamp (Lamp): The lamp lights when the circuit is closed.",
+          "Switch (Switch · open): The switch can break the loop."
+        ],
+        "ordered": true
+      },
+      {
+        "type": "paragraph",
+        "text": "Wired connections:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Cell (negative terminal (up)) — Lamp (left terminal): One cell terminal joins one lamp terminal.",
+          "Lamp (right terminal) — Switch (up terminal): The other lamp terminal joins the switch.",
+          "Switch (down terminal) — Cell (positive terminal (down)): The other switch terminal joins the other cell terminal."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "paragraph",
+        "text": "Open switch: broken loop, lamp off."
+      },
+      {
+        "type": "paragraph",
+        "text": "Closed switch: complete loop, lamp on."
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Closed"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Cell (Cell): The cell has two terminals.",
+          "Lamp (Lamp): The lamp lights when the circuit is closed.",
+          "Switch (Switch · closed): The switch can break the loop."
+        ],
+        "ordered": true
+      },
+      {
+        "type": "paragraph",
+        "text": "Wired connections:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Cell (negative terminal (up)) — Lamp (left terminal): One cell terminal joins one lamp terminal.",
+          "Lamp (right terminal) — Switch (up terminal): The other lamp terminal joins the switch.",
+          "Switch (down terminal) — Cell (positive terminal (down)): The other switch terminal joins the other cell terminal."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "paragraph",
+        "text": "Closed switch: complete loop, lamp on."
+      },
+      {
+        "type": "paragraph",
+        "text": "Open"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Cell (Cell): The cell has two terminals.",
+          "Lamp (Lamp): The lamp lights when the circuit is closed.",
+          "Switch (Switch · open): The switch can break the loop."
+        ],
+        "ordered": true
+      },
+      {
+        "type": "paragraph",
+        "text": "Wired connections:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Cell (negative terminal (up)) — Lamp (left terminal): One cell terminal joins one lamp terminal.",
+          "Lamp (right terminal) — Switch (up terminal): The other lamp terminal joins the switch.",
+          "Switch (down terminal) — Cell (positive terminal (down)): The other switch terminal joins the other cell terminal."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "paragraph",
+        "text": "Open switch: broken loop, lamp off."
+      }
+    ]
+  },
+  "physics/secondary": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "8 N ÷ 2 kg = 4 m/s² · Cart A: 1 s → 4 m/s."
+      },
+      {
+        "type": "paragraph",
+        "text": "8 N ÷ 4 kg = 2 m/s² · Cart B: 1 s → 2 m/s."
+      },
+      {
+        "type": "paragraph",
+        "text": "Cart A · Speed (m/s)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Time (s)",
+          "Speed (m/s)"
+        ],
+        "rows": [
+          [
+            "0 s",
+            "0 m/s"
+          ],
+          [
+            "1 s",
+            "4 m/s"
+          ],
+          [
+            "2 s",
+            "8 m/s"
+          ],
+          [
+            "3 s",
+            "12 m/s"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Cart B · Speed (m/s)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Time (s)",
+          "Speed (m/s)"
+        ],
+        "rows": [
+          [
+            "0 s",
+            "0 m/s"
+          ],
+          [
+            "1 s",
+            "2 m/s"
+          ],
+          [
+            "2 s",
+            "4 m/s"
+          ],
+          [
+            "3 s",
+            "6 m/s"
+          ]
+        ]
+      }
+    ]
+  },
+  "physics/university": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Plot window: Time t/tau from 0 to 5; Capacitor voltage (V) from 0 to 10."
+      },
+      {
+        "type": "paragraph",
+        "text": "Capacitor charging curve: 10*(1-exp(-x))"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Numerical candidate",
+          "Time t/tau",
+          "Capacitor voltage (V)"
+        ],
+        "rows": [
+          [
+            "Root / y-intercept",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Trace part",
+          "Time t/tau",
+          "Capacitor voltage (V)"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0.03125",
+            "0.3076676552365587"
+          ],
+          [
+            "1",
+            "0.0625",
+            "0.6058693718652419"
+          ],
+          [
+            "1",
+            "0.09375",
+            "0.8948963861996584"
+          ],
+          [
+            "1",
+            "0.125",
+            "1.1750309741540454"
+          ],
+          [
+            "1",
+            "0.15625",
+            "1.4465467269257748"
+          ],
+          [
+            "1",
+            "0.1875",
+            "1.7097088181959963"
+          ],
+          [
+            "1",
+            "0.21875",
+            "1.9647742631093923"
+          ],
+          [
+            "1",
+            "0.25",
+            "2.211992169285951"
+          ],
+          [
+            "1",
+            "0.28125",
+            "2.4516039801099265"
+          ],
+          [
+            "1",
+            "0.3125",
+            "2.683843710533582"
+          ],
+          [
+            "1",
+            "0.34375",
+            "2.908938175626016"
+          ],
+          [
+            "1",
+            "0.375",
+            "3.1271072120902788"
+          ],
+          [
+            "1",
+            "0.40625",
+            "3.338563892965123"
+          ],
+          [
+            "1",
+            "0.4375",
+            "3.5435147357210797"
+          ],
+          [
+            "1",
+            "0.46875",
+            "3.7421599039540885"
+          ],
+          [
+            "1",
+            "0.5",
+            "3.9346934028736658"
+          ],
+          [
+            "1",
+            "0.53125",
+            "4.1213032687765345"
+          ],
+          [
+            "1",
+            "0.5625",
+            "4.30217175269077"
+          ],
+          [
+            "1",
+            "0.59375",
+            "4.477475498369796"
+          ],
+          [
+            "1",
+            "0.625",
+            "4.647385714810097"
+          ],
+          [
+            "1",
+            "0.65625",
+            "4.812068343461107"
+          ],
+          [
+            "1",
+            "0.6875",
+            "4.971684220290591"
+          ],
+          [
+            "1",
+            "0.71875",
+            "5.126389232863808"
+          ],
+          [
+            "1",
+            "0.75",
+            "5.276334472589853"
+          ],
+          [
+            "1",
+            "0.78125",
+            "5.421666382283857"
+          ],
+          [
+            "1",
+            "0.8125",
+            "5.562526899189201"
+          ],
+          [
+            "1",
+            "0.84375",
+            "5.699053593599377"
+          ],
+          [
+            "1",
+            "0.875",
+            "5.831379803214915"
+          ],
+          [
+            "1",
+            "0.90625",
+            "5.959634763366579"
+          ],
+          [
+            "1",
+            "0.9375",
+            "6.08394373323201"
+          ],
+          [
+            "1",
+            "0.96875",
+            "6.204428118169104"
+          ],
+          [
+            "1",
+            "1",
+            "6.321205588285577"
+          ],
+          [
+            "1",
+            "1.03125",
+            "6.434390193360531"
+          ],
+          [
+            "1",
+            "1.0625",
+            "6.544092474230254"
+          ],
+          [
+            "1",
+            "1.09375",
+            "6.650419570747051"
+          ],
+          [
+            "1",
+            "1.125",
+            "6.753475326416503"
+          ],
+          [
+            "1",
+            "1.15625",
+            "6.85336038981541"
+          ],
+          [
+            "1",
+            "1.1875",
+            "6.950172312889407"
+          ],
+          [
+            "1",
+            "1.21875",
+            "7.044005646226292"
+          ],
+          [
+            "1",
+            "1.25",
+            "7.1349520313980985"
+          ],
+          [
+            "1",
+            "1.28125",
+            "7.223100290462101"
+          ],
+          [
+            "1",
+            "1.3125",
+            "7.308536512708161"
+          ],
+          [
+            "1",
+            "1.34375",
+            "7.39134413873715"
+          ],
+          [
+            "1",
+            "1.375",
+            "7.471604041952535"
+          ],
+          [
+            "1",
+            "1.40625",
+            "7.549394607544741"
+          ],
+          [
+            "1",
+            "1.4375",
+            "7.624791809045419"
+          ],
+          [
+            "1",
+            "1.46875",
+            "7.697869282526385"
+          ],
+          [
+            "1",
+            "1.5",
+            "7.768698398515702"
+          ],
+          [
+            "1",
+            "1.5625",
+            "7.903886128489022"
+          ],
+          [
+            "1",
+            "1.625",
+            "8.030883247958059"
+          ],
+          [
+            "1",
+            "1.6875",
+            "8.150186000926958"
+          ],
+          [
+            "1",
+            "1.75",
+            "8.262260565495549"
+          ],
+          [
+            "1",
+            "1.8125",
+            "8.367544875460416"
+          ],
+          [
+            "1",
+            "1.875",
+            "8.466450331550716"
+          ],
+          [
+            "1",
+            "1.9375",
+            "8.559363408985467"
+          ],
+          [
+            "1",
+            "2",
+            "8.646647167633873"
+          ],
+          [
+            "1",
+            "2.0625",
+            "8.728642670679644"
+          ],
+          [
+            "1",
+            "2.125",
+            "8.805670317332803"
+          ],
+          [
+            "1",
+            "2.1875",
+            "8.878031094796562"
+          ],
+          [
+            "1",
+            "2.25",
+            "8.946007754381357"
+          ],
+          [
+            "1",
+            "2.3125",
+            "9.009865916361736"
+          ],
+          [
+            "1",
+            "2.375",
+            "9.069855107893366"
+          ],
+          [
+            "1",
+            "2.4375",
+            "9.126209738045796"
+          ],
+          [
+            "1",
+            "2.5",
+            "9.179150013761012"
+          ],
+          [
+            "1",
+            "2.625",
+            "9.275602429657486"
+          ],
+          [
+            "1",
+            "2.75",
+            "9.360721387932925"
+          ],
+          [
+            "1",
+            "2.875",
+            "9.435838604962226"
+          ],
+          [
+            "1",
+            "3",
+            "9.50212931632136"
+          ],
+          [
+            "1",
+            "3.125",
+            "9.560630663765926"
+          ],
+          [
+            "1",
+            "3.25",
+            "9.61225792168278"
+          ],
+          [
+            "1",
+            "3.375",
+            "9.65781881688334"
+          ],
+          [
+            "1",
+            "3.5",
+            "9.698026165776815"
+          ],
+          [
+            "1",
+            "3.625",
+            "9.733509026636446"
+          ],
+          [
+            "1",
+            "3.75",
+            "9.764822541439909"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Trace part",
+          "Time t/tau",
+          "Capacitor voltage (V)"
+        ],
+        "rows": [
+          [
+            "1",
+            "3.875",
+            "9.792456621263003"
+          ],
+          [
+            "1",
+            "4",
+            "9.816843611112658"
+          ],
+          [
+            "1",
+            "4.125",
+            "9.838365054118341"
+          ],
+          [
+            "1",
+            "4.25",
+            "9.857357660910008"
+          ],
+          [
+            "1",
+            "4.375",
+            "9.87411857757566"
+          ],
+          [
+            "1",
+            "4.5",
+            "9.888910034617577"
+          ],
+          [
+            "1",
+            "4.625",
+            "9.901963449641782"
+          ],
+          [
+            "1",
+            "4.75",
+            "9.913483047968795"
+          ],
+          [
+            "1",
+            "4.875",
+            "9.9236490578114"
+          ],
+          [
+            "1",
+            "5",
+            "9.932620530009146"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Capacitor charging curve"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Time t/tau",
+          "Capacitor voltage (V)",
+          "Checkpoint"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "1",
+            "6.321",
+            "—"
+          ],
+          [
+            "2",
+            "8.647",
+            "—"
+          ],
+          [
+            "3",
+            "9.502",
+            "—"
+          ],
+          [
+            "4",
+            "9.817",
+            "—"
+          ],
+          [
+            "5",
+            "9.933",
+            "—"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "One time constant closes about 63.2% of the remaining gap. · Capacitor charging curve: 1 → 6.321 V."
+      },
+      {
+        "type": "paragraph",
+        "text": "The charging slope decreases as the gap shrinks. · 1 to 5."
+      },
+      {
+        "type": "paragraph",
+        "text": "Capacitor charging curve · Capacitor voltage (V)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Time t/tau",
+          "Capacitor voltage (V)"
+        ],
+        "rows": [
+          [
+            "0",
+            "0 V"
+          ],
+          [
+            "1",
+            "6.321 V"
+          ],
+          [
+            "2",
+            "8.647 V"
+          ],
+          [
+            "3",
+            "9.502 V"
+          ],
+          [
+            "4",
+            "9.817 V"
+          ],
+          [
+            "5",
+            "9.933 V"
+          ]
+        ]
+      }
+    ]
+  },
+  "statistics/primary": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Spinner wedges by colour. Total: 8 wedges. Portions are listed in the same order as the block, left to right."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Colour",
+          "Count (wedges)"
+        ],
+        "rows": [
+          [
+            "1. Blue",
+            "4 wedges"
+          ],
+          [
+            "2. Green",
+            "3 wedges"
+          ],
+          [
+            "3. Yellow",
+            "1 wedges"
+          ]
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "Blue: Four equal wedges.",
+          "Green: Three equal wedges.",
+          "Yellow: One equal wedge."
+        ],
+        "ordered": false
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Count (wedges)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Colour",
+          "Spinner wedges by colour"
+        ],
+        "rows": [
+          [
+            "Blue",
+            "4 wedges"
+          ],
+          [
+            "Green",
+            "3 wedges"
+          ],
+          [
+            "Yellow",
+            "1 wedges"
+          ]
+        ]
+      }
+    ]
+  },
+  "statistics/secondary": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Whiskers reach the minimum and maximum. Quartiles are medians of the two halves, excluding the middle observation when the sample size is odd."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Group",
+          "Minimum",
+          "Q1",
+          "Median",
+          "Q3",
+          "Maximum"
+        ],
+        "rows": [
+          [
+            "Class A",
+            "4 min",
+            "4.5 min",
+            "6 min",
+            "7.5 min",
+            "8 min"
+          ],
+          [
+            "Class B",
+            "1 min",
+            "2 min",
+            "6 min",
+            "10 min",
+            "11 min"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Class A · Time (min)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Rank",
+          "Time (min)"
+        ],
+        "rows": [
+          [
+            "1",
+            "4 min"
+          ],
+          [
+            "2",
+            "5 min"
+          ],
+          [
+            "3",
+            "6 min"
+          ],
+          [
+            "4",
+            "7 min"
+          ],
+          [
+            "5",
+            "8 min"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Class B · Time (min)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Rank",
+          "Time (min)"
+        ],
+        "rows": [
+          [
+            "1",
+            "1 min"
+          ],
+          [
+            "2",
+            "3 min"
+          ],
+          [
+            "3",
+            "6 min"
+          ],
+          [
+            "4",
+            "9 min"
+          ],
+          [
+            "5",
+            "11 min"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "One dot per observation. Nearby dots stack without shifting their horizontal positions."
+      },
+      {
+        "type": "paragraph",
+        "text": "Class A · Time (min)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Rank",
+          "Time (min)"
+        ],
+        "rows": [
+          [
+            "1",
+            "4 min"
+          ],
+          [
+            "2",
+            "5 min"
+          ],
+          [
+            "3",
+            "6 min"
+          ],
+          [
+            "4",
+            "7 min"
+          ],
+          [
+            "5",
+            "8 min"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Class B · Time (min)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Rank",
+          "Time (min)"
+        ],
+        "rows": [
+          [
+            "1",
+            "1 min"
+          ],
+          [
+            "2",
+            "3 min"
+          ],
+          [
+            "3",
+            "6 min"
+          ],
+          [
+            "4",
+            "9 min"
+          ],
+          [
+            "5",
+            "11 min"
+          ]
+        ]
+      }
+    ]
+  },
+  "statistics/university": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Positive flags only · Total: 67 parcels. Shares are rounded to two decimal places where needed."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Outcome",
+          "Count",
+          "Share"
+        ],
+        "rows": [
+          [
+            "True flags",
+            "18 parcels",
+            "26.87%"
+          ],
+          [
+            "False flags",
+            "49 parcels",
+            "73.13%"
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Screening outcomes. Total: 1000 parcels. Portions are listed in the same order as the block, left to right."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Outcome",
+          "Count (parcels)"
+        ],
+        "rows": [
+          [
+            "1. True flags",
+            "18 parcels"
+          ],
+          [
+            "2. False flags",
+            "49 parcels"
+          ],
+          [
+            "3. Misses",
+            "2 parcels"
+          ],
+          [
+            "4. Correct clears",
+            "931 parcels"
+          ]
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "True flags: 18 defective parcels are flagged.",
+          "False flags: 49 good parcels are flagged.",
+          "Misses: 2 defective parcels are not flagged.",
+          "Correct clears: 931 good parcels are not flagged."
+        ],
+        "ordered": false
+      }
+    ]
+  }
+}

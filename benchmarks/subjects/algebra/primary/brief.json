@@ -1,0 +1,118 @@
+{
+  "version": 2,
+  "id": "algebra-primary",
+  "title": "A growing row of tiles",
+  "objective": "Use an input-output pattern to explain the fixed and growing parts.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "What stays the same and what grows when another garden bed is added?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "A growing row of tiles",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "A growing row of tiles",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "rule",
+      "text": "Total = 3 × beds + 1",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "fixed",
+      "text": "The entrance always uses one tile.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "grow",
+      "text": "Each new bed adds three tiles.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tiles-title",
+      "text": "Growing garden",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "tiles",
+      "claim": "tiles-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Beds",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Tiles",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 7
+        },
+        {
+          "x": 3,
+          "y": 10
+        },
+        {
+          "x": 4,
+          "y": 13
+        }
+      ]
+    }
+  ]
+}

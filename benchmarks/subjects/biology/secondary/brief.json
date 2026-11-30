@@ -1,0 +1,167 @@
+{
+  "version": 2,
+  "id": "biology-secondary",
+  "title": "A leaf surface under the microscope",
+  "objective": "Connect the shapes visible on a leaf surface to gas exchange.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Where on the surface are the pores, and which cells border a pore?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "A leaf surface under the microscope",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "A leaf surface under the microscope",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "image",
+      "text": "Cropped light micrograph of a Tradescantia leaf epidermis.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "answer",
+      "text": "A stomatal pore is bordered by a pair of guard cells.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "pore-label",
+      "text": "Stomatal pore",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "pore-detail",
+      "text": "A narrow opening between paired guard cells.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "guards-label",
+      "text": "Guard cells",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "guards-detail",
+      "text": "The paired cells border a pore and regulate its opening.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "surface-label",
+      "text": "Epidermis",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "surface-detail",
+      "text": "Surrounding surface cells fill the spaces between pores.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "r-fact",
+      "text": "A pair of guard cells borders each stomatal pore.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "s-fact",
+      "text": "Stomatal pores occur at specific paired structures in the epidermis.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "pore",
+      "label": "pore-label",
+      "description": "pore-detail"
+    },
+    {
+      "id": "guards",
+      "label": "guards-label",
+      "description": "guards-detail"
+    },
+    {
+      "id": "surface",
+      "label": "surface-label",
+      "description": "surface-detail"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r",
+      "kind": "linked",
+      "from": "guards",
+      "to": "pore",
+      "claim": "r-fact"
+    },
+    {
+      "id": "s",
+      "kind": "inside",
+      "from": "pore",
+      "to": "surface",
+      "claim": "s-fact"
+    }
+  ],
+  "datasets": []
+}

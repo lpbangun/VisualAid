@@ -6,7 +6,7 @@ import { checkWires, directions, drawSymbol, drawWire, orientation, ports, pos, 
 
 export const id = 'network-schematic';
 const X = 16, Y = 12, gridPoint = point(X, Y);
-const component = object({ entity: identifier, symbol: choice(...symbols), at: gridPoint, facing: choice(...directions), state: identifier, badge: gridPoint }, ['entity', 'symbol', 'at']);
+const component = object({ entity: identifier, symbol: choice(...symbols), at: gridPoint, facing: choice(...directions), state: { ...identifier, description: 'Required for switch or breaker; forbidden for other symbols. The checked claim must read exactly Open or Closed (case-insensitive, no punctuation or extra text). Send its claim ID, not the state text.' }, badge: gridPoint }, ['entity', 'symbol', 'at']);
 const wire = object({ relation: identifier, fromPort: choice('a', 'b'), toPort: choice('a', 'b'), via: list(gridPoint, 1, 10) }, ['relation', 'fromPort', 'toPort']);
 export const schema = object({ parts: list(component, 2, LIMIT), wires: list(wire, 1, 24), notes: notesField }, ['parts', 'wires']);
 

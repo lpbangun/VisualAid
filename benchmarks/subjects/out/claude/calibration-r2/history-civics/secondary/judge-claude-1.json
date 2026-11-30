@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "dab006cf7e45fba66bd1039eff6ee66179342a7d7502bbfb89a9f592a18b9459",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":2,\"verdict\":\"strong\",\"reason\":\"Arrows show the Congress and Convention routes joining at a 'Proposed amendment' box labeled 'not yet part of the Constitution', which then leads through a separate 'Ratification' stage (three fourths of the states) before 'Amendment takes effect', so it is easy to see that proposal alone does not finish the process.\"}",
+  "elapsedMs": 5040
+}

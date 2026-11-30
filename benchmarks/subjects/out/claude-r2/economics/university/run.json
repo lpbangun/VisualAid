@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "cell": "economics/university",
+  "fingerprint": "dee98da76c90ead71d9c363d9d8a03a5bc71d9af34ccdf6aa6e4ebe5fb0169ff",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"function-plot\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"demand\",\n      \"curves\": [\n        { \"formula\": \"demand\", \"name\": \"demand-title\" },\n        { \"formula\": \"supply\", \"name\": \"supply-title\" },\n        { \"formula\": \"shifted\", \"name\": \"tax-inclusive-title\" }\n      ],\n      \"domain\": [0, 16],\n      \"yDomain\": [0, 24]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"grouped-bar\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"buyers\", \"sellers\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"multi-line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"demand\", \"supply\", \"tax-inclusive\"],\n      \"events\": [\n        { \"label\": \"none-label\", \"row\": 3, \"series\": 0 },\n        { \"label\": \"tax-label\", \"row\": 2, \"series\": 2 },\n        { \"label\": \"wedge\", \"row\": 2, \"series\": 1 }\n      ]\n    }\n  }\n]\n```",
+      "elapsedMs": 19008
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "demand",
+            "curves": [
+              {
+                "formula": "demand",
+                "name": "demand-title"
+              },
+              {
+                "formula": "supply",
+                "name": "supply-title"
+              },
+              {
+                "formula": "shifted",
+                "name": "tax-inclusive-title"
+              }
+            ],
+            "domain": [
+              0,
+              16
+            ],
+            "yDomain": [
+              0,
+              24
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "fb85c188b5b96b71a15df86a24a8af052ddc67f439b86162c7236bda620b42e9",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "grouped-bar",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "buyers",
+              "sellers"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "grouped-bar",
+        "kind": "grouped-bar",
+        "revision": "ea58f0f109af7f5df333dd0d0d933f5aa66d8fcaa3a837ad3233495ae68836cd",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "multi-line",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "demand",
+              "supply",
+              "tax-inclusive"
+            ],
+            "events": [
+              {
+                "label": "none-label",
+                "row": 3,
+                "series": 0
+              },
+              {
+                "label": "tax-label",
+                "row": 2,
+                "series": 2
+              },
+              {
+                "label": "wedge",
+                "row": 2,
+                "series": 1
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "multi-line",
+        "kind": "multi-line",
+        "revision": "4e61a70cabe75c13a6e8342aaee6296499e10762d0a59429930107216d61cadc",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "format": 2,
+  "cell": "history-civics/primary",
+  "fingerprint": "ba778830c959cb31fa1c26e4180dc5972b39bbde632a9c32b4ed7ca79b5279d7",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that the rule follows one ordered chain: the children's request leads to a written proposal, then public comments, then the council vote. Only after the vote passes do staff put up the signs, so the request starts the process and the vote decides it.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"idea\",\"draft\",\"hear\",\"vote\",\"sign\"],\"links\":[\"a\",\"b\",\"c\",\"d\"]}}},{\"readerMustSee\":\"The reader must see each step written as the exact condition for the next one. The last link says signs go up only if the proposal passes, so the vote must pass before the rule takes effect. Proposing comes before deciding, and putting up signs comes after it.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"relation-list\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\",\"c\",\"d\"],\"entities\":[\"idea\",\"draft\",\"hear\",\"vote\",\"sign\"]}}}]}",
+      "elapsedMs": 11555
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"idea\",\"draft\",\"hear\",\"vote\",\"sign\"],\"links\":[\"a\",\"b\",\"c\",\"d\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"idea\",\"shape\":\"rect\",\"x\":8,\"y\":100,\"width\":84,\"height\":60},{\"entity\":\"draft\",\"shape\":\"rect\",\"x\":100,\"y\":100,\"width\":84,\"height\":60},{\"entity\":\"hear\",\"shape\":\"rect\",\"x\":192,\"y\":100,\"width\":84,\"height\":60},{\"entity\":\"vote\",\"shape\":\"diamond\",\"x\":284,\"y\":90,\"width\":84,\"height\":80},{\"entity\":\"sign\",\"shape\":\"rect\",\"x\":376,\"y\":100,\"width\":84,\"height\":60}],\"relations\":[\"a\",\"b\",\"c\",\"d\"],\"order\":{\"sequence\":[\"idea\",\"draft\",\"hear\",\"vote\",\"sign\"],\"links\":[\"a\",\"b\",\"c\",\"d\"]},\"focus\":[[\"idea\"],[\"idea\",\"draft\"],[\"draft\",\"hear\"],[\"hear\",\"vote\"],[\"vote\",\"sign\"]]}}]",
+      "elapsedMs": 10147
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "idea",
+              "draft",
+              "hear",
+              "vote",
+              "sign"
+            ],
+            "links": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "flow",
+        "kind": "flow",
+        "revision": "8f05beee132db9618da9e850ad635d9fe8d7e22961a76f0fbce9b8da9e52a80d",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "idea",
+                "shape": "rect",
+                "x": 8,
+                "y": 100,
+                "width": 84,
+                "height": 60
+              },
+              {
+                "entity": "draft",
+                "shape": "rect",
+                "x": 100,
+                "y": 100,
+                "width": 84,
+                "height": 60
+              },
+              {
+                "entity": "hear",
+                "shape": "rect",
+                "x": 192,
+                "y": 100,
+                "width": 84,
+                "height": 60
+              },
+              {
+                "entity": "vote",
+                "shape": "diamond",
+                "x": 284,
+                "y": 90,
+                "width": 84,
+                "height": 80
+              },
+              {
+                "entity": "sign",
+                "shape": "rect",
+                "x": 376,
+                "y": 100,
+                "width": 84,
+                "height": 60
+              }
+            ],
+            "relations": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "order": {
+              "sequence": [
+                "idea",
+                "draft",
+                "hear",
+                "vote",
+                "sign"
+              ],
+              "links": [
+                "a",
+                "b",
+                "c",
+                "d"
+              ]
+            },
+            "focus": [
+              [
+                "idea"
+              ],
+              [
+                "idea",
+                "draft"
+              ],
+              [
+                "draft",
+                "hear"
+              ],
+              [
+                "hear",
+                "vote"
+              ],
+              [
+                "vote",
+                "sign"
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "staged-scene",
+        "kind": "staged-scene",
+        "revision": "9f7ea299a472e70ce16f10c9a5023356e3c402116e0abb1dcf9056bd45eb9614",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"block-diagram\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"b\",\"d\"],\"stages\":[[\"idea\",\"draft\"],[\"hear\",\"vote\"],[\"sign\"]]}}}]",
+    "elapsedMs": 11419
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "rejected",
+      "diagnostics": [
+        {
+          "code": "block-disconnected",
+          "path": "/fields/stages",
+          "message": "Each component must participate in a transfer.",
+          "repair": "Use the discovered schema and the current host brief.",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}

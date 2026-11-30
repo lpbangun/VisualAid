@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "d6ad786aff2712c2c05cd657f558b9eb0fe9a293caa56d60fba16cff6d5cd92b",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The line starts at 1 tile at 0 beds and the labels say 'The entrance always uses one tile' and 'Each new bed adds three tiles', but the rise of +3 per bed is never marked, the points have no value labels, and the 2.5-step y-axis and connecting line suggest in-between tile counts that a primary learner would have to work around.\"}",
+  "elapsedMs": 9409
+}

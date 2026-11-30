@@ -1,0 +1,76 @@
+{
+  "signature": "7a07ce741a8c48217ae13591c61b481f5fd1c559d8e436356153e7ec184a63f3",
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 25,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "Swollen",
+            "seed"
+          ]
+        ],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 25,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "Swollen",
+            "seed"
+          ]
+        ],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    },
+    "2": {
+      "390": {
+        "textBoxes": 27,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 27,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    },
+    "3": {
+      "390": {
+        "textBoxes": 21,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 18,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

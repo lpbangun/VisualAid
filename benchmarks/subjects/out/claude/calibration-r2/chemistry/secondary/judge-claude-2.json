@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "7165eb116548e642e5298902f851a1eb2ee067f31a8413465fbe6c0ab5e6b6a3",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The slope lines clearly show O₂ falling from 2 to 0, so it runs out, and H₂O rising from 0 to 4 with 2 H₂ left over, which answers the question, but the figure never shows the 2 H₂ + 1 O₂ → 2 H₂O reaction groups that explain why oxygen sets the yield.\"}",
+  "elapsedMs": 7287
+}

@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "cell": "statistics/primary",
+  "fingerprint": "1c5b2403b304d0bb0b9b0154ed2231fe9ce1d1d273d0f9c3fcc9c9b207064778",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"part-whole\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"wedges\",\n      \"mode\": \"bar\"\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"split-diagram\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"wedges\"\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"bar\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"wedges\"\n    }\n  }\n]\n```",
+      "elapsedMs": 15699
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "caption",
+          "fields": {
+            "dataset": "wedges",
+            "mode": "bar"
+          }
+        },
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "8facfb363757ae1449a1add92e4e9056db33c46e1fa7549df52aa69899d884ee",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "split-diagram",
+          "caption": "caption",
+          "fields": {
+            "dataset": "wedges"
+          }
+        },
+        "ok": true,
+        "requestedKind": "split-diagram",
+        "kind": "split-diagram",
+        "revision": "0a7575ccec2e60e08994483815a18daea2e3da0225802c8a7af860f02f0fc89f",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "bar",
+          "caption": "caption",
+          "fields": {
+            "dataset": "wedges"
+          }
+        },
+        "ok": true,
+        "requestedKind": "bar",
+        "kind": "bar",
+        "revision": "1c4e8d748c447db68cb8467a98202f783c7d30a18422d09d44e3b44e2e519fde",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

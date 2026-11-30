@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "3438f839e8d35fd28e34712dbd67fcd763c074c55f19beccbbfe10716932d319",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The chart shows the four outcome counts (18, 49, 2, 931) as separate bars. It does not group them by actual status (20 defective vs 980 good) or by flag (the 67 positive flags), so the 18/67 ≈ 26.9% relation and the base-rate cause are never shown, and the 931 bar squeezes the 2-parcel bar to nothing.\"}",
+  "elapsedMs": 6907
+}

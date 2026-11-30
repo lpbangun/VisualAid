@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "44b173439d0d4be75fd28fea3820989ed1b66672c37face242f7e42972d3e514",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":0,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The figure is three stacked text boxes (Guard cells, Stomatal pore, Epidermis) joined by dashed labeled links. They state that guard cells border each pore, but there is no micrograph and no marker at the pore's position, so the learner cannot see where the pores are on the leaf surface.\"}",
+  "elapsedMs": 5868
+}

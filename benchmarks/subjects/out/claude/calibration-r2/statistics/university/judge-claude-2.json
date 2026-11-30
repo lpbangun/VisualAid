@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "0e2b8000d93ea82a3abdb0432316332bcb7b359abf5137263070f4405fc87ee2",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The bar correctly shows that 49 of the 67 positive flags are false and only 18 are true, but it leaves out the 20 defective vs 980 good parcels and the 90%/95% rates. Without those, it shows that most flags are false but not why: the low base rate.\"}",
+  "elapsedMs": 6030
+}

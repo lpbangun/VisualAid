@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "b1190c5f144179705d69137ae3f9e1300833419f411f4f3df3b9856908ffc6d9",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The bars show Ada at 3 and Ben at 2, so it is clear who gets more, but the chart never shows the tray as one whole cut into 8 equal pieces, so the learner cannot see why counting pieces is fair; the decimal ticks (0.5, 1.5, 2.5 eighths) are also confusing for primary learners.\"}",
+  "elapsedMs": 9707
+}

@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "7021c2c2ba24df79288580e7f6be9fd89bae9c49147ae6af8e411b979c5059cb",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The two tables correctly show the same area (12 and 12) and different fence lengths (16 and 14), but they never show the tile arrangements, the outside edges, or that lines between tiles are not fence, so a primary learner cannot see why the counts differ.\"}",
+  "elapsedMs": 4939
+}

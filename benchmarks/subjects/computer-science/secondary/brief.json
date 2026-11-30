@@ -1,0 +1,242 @@
+{
+  "version": 2,
+  "id": "computer-science-secondary",
+  "title": "One insertion into a sorted prefix",
+  "objective": "Trace a stable insertion without losing the saved value.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Which entries shift to insert 3, and why can the algorithm stop at 2?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "One insertion into a sorted prefix",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "One insertion into a sorted prefix",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "start",
+      "text": "Start: 2, 5, 7, 3.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "save",
+      "text": "Save 3, leaving the last position empty.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "shift7",
+      "text": "Shift 7 one position right.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "shift5",
+      "text": "Shift 5 one position right.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "stop",
+      "text": "Stop at 2 because 2 is no greater than 3.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "end",
+      "text": "Fill the gap: 2, 3, 5, 7.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "hold-label",
+      "text": "Save 3",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "hold-detail",
+      "text": "Keep the value while other entries move.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "seven-label",
+      "text": "Move 7",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "seven-detail",
+      "text": "Move 7 into the last position.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "five-label",
+      "text": "Move 5",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "five-detail",
+      "text": "Move 5 into the gap created by moving 7.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "fill-label",
+      "text": "Fill gap",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "fill-detail",
+      "text": "Stop at 2 and fill the gap just after it.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a-fact",
+      "text": "Saving 3 leaves room for 7.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b-fact",
+      "text": "Moving 7 creates a gap for 5.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "c-fact",
+      "text": "Moving 5 opens the position for 3.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "hold",
+      "label": "hold-label",
+      "description": "hold-detail"
+    },
+    {
+      "id": "seven",
+      "label": "seven-label",
+      "description": "seven-detail"
+    },
+    {
+      "id": "five",
+      "label": "five-label",
+      "description": "five-detail"
+    },
+    {
+      "id": "fill",
+      "label": "fill-label",
+      "description": "fill-detail"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "a",
+      "kind": "flow",
+      "from": "hold",
+      "to": "seven",
+      "claim": "a-fact"
+    },
+    {
+      "id": "b",
+      "kind": "flow",
+      "from": "seven",
+      "to": "five",
+      "claim": "b-fact"
+    },
+    {
+      "id": "c",
+      "kind": "flow",
+      "from": "five",
+      "to": "fill",
+      "claim": "c-fact"
+    }
+  ],
+  "datasets": []
+}

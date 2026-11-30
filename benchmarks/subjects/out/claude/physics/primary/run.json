@@ -1,0 +1,189 @@
+{
+  "format": 2,
+  "cell": "physics/primary",
+  "fingerprint": "a8aca0457693dcd4915f010d86b01db12004aef9712ab74ec38f6a1062528d20",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the same loop of cell, lamp and switch with the switch in two positions. Closed: the path runs all the way around through every terminal and the lamp is on. Open: the switch leaves a gap, so the only loop is broken and the lamp goes out.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"playback\",\"caption\":\"caption\",\"fields\":{\"frames\":[{\"label\":\"closed-position\",\"view\":{\"kind\":\"network-schematic\",\"fieldsJson\":\"{\\\"parts\\\":[{\\\"entity\\\":\\\"cell\\\",\\\"symbol\\\":\\\"cell\\\",\\\"at\\\":{\\\"x\\\":2,\\\"y\\\":6},\\\"facing\\\":\\\"up\\\"},{\\\"entity\\\":\\\"lamp\\\",\\\"symbol\\\":\\\"lamp\\\",\\\"at\\\":{\\\"x\\\":8,\\\"y\\\":2},\\\"facing\\\":\\\"right\\\"},{\\\"entity\\\":\\\"switch\\\",\\\"symbol\\\":\\\"switch\\\",\\\"at\\\":{\\\"x\\\":14,\\\"y\\\":6},\\\"facing\\\":\\\"down\\\",\\\"state\\\":\\\"closed-position\\\"}],\\\"wires\\\":[{\\\"relation\\\":\\\"feed\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":2,\\\"y\\\":2}]},{\\\"relation\\\":\\\"join\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":2}]},{\\\"relation\\\":\\\"return\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":10},{\\\"x\\\":2,\\\"y\\\":10}]}],\\\"notes\\\":[\\\"closed\\\",\\\"lamp-detail\\\"]}\"}},{\"label\":\"open-position\",\"view\":{\"kind\":\"network-schematic\",\"fieldsJson\":\"{\\\"parts\\\":[{\\\"entity\\\":\\\"cell\\\",\\\"symbol\\\":\\\"cell\\\",\\\"at\\\":{\\\"x\\\":2,\\\"y\\\":6},\\\"facing\\\":\\\"up\\\"},{\\\"entity\\\":\\\"lamp\\\",\\\"symbol\\\":\\\"lamp\\\",\\\"at\\\":{\\\"x\\\":8,\\\"y\\\":2},\\\"facing\\\":\\\"right\\\"},{\\\"entity\\\":\\\"switch\\\",\\\"symbol\\\":\\\"switch\\\",\\\"at\\\":{\\\"x\\\":14,\\\"y\\\":6},\\\"facing\\\":\\\"down\\\",\\\"state\\\":\\\"open-position\\\"}],\\\"wires\\\":[{\\\"relation\\\":\\\"feed\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":2,\\\"y\\\":2}]},{\\\"relation\\\":\\\"join\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":2}]},{\\\"relation\\\":\\\"return\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":10},{\\\"x\\\":2,\\\"y\\\":10}]}],\\\"notes\\\":[\\\"open\\\",\\\"switch-detail\\\"]}\"}}],\"intervalMs\":2500}}},{\"readerMustSee\":\"The reader must see the single loop traced terminal by terminal: cell to lamp, lamp to switch, and switch back to the cell. With the switch open, the gap sits in the switch and not in the lamp. That gap breaks the only path, so the lamp is off.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"network-schematic\",\"caption\":\"open\",\"fields\":{\"parts\":[{\"entity\":\"cell\",\"symbol\":\"cell\",\"at\":{\"x\":2,\"y\":6},\"facing\":\"up\"},{\"entity\":\"lamp\",\"symbol\":\"lamp\",\"at\":{\"x\":8,\"y\":2},\"facing\":\"right\"},{\"entity\":\"switch\",\"symbol\":\"switch\",\"at\":{\"x\":14,\"y\":6},\"facing\":\"down\",\"state\":\"open-position\"}],\"wires\":[{\"relation\":\"feed\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":2,\"y\":2}]},{\"relation\":\"join\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":14,\"y\":2}]},{\"relation\":\"return\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":14,\"y\":10},{\"x\":2,\"y\":10}]}],\"notes\":[\"feed-fact\",\"join-fact\",\"return-fact\",\"switch-detail\",\"closed\",\"open\"]}}}]}",
+      "elapsedMs": 27052
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"network-schematic\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"cell\",\"symbol\":\"cell\",\"at\":{\"x\":2,\"y\":6},\"facing\":\"up\"},{\"entity\":\"lamp\",\"symbol\":\"lamp\",\"at\":{\"x\":8,\"y\":2},\"facing\":\"right\"},{\"entity\":\"switch\",\"symbol\":\"switch\",\"at\":{\"x\":14,\"y\":6},\"facing\":\"down\",\"state\":\"open-position\"}],\"wires\":[{\"relation\":\"feed\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":2,\"y\":2}]},{\"relation\":\"join\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":14,\"y\":2}]},{\"relation\":\"return\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":14,\"y\":10},{\"x\":2,\"y\":10}]}],\"notes\":[\"open\",\"closed\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"playback\",\"caption\":\"caption\",\"fields\":{\"frames\":[{\"label\":\"closed-position\",\"view\":{\"kind\":\"network-schematic\",\"fieldsJson\":\"{\\\"parts\\\":[{\\\"entity\\\":\\\"cell\\\",\\\"symbol\\\":\\\"cell\\\",\\\"at\\\":{\\\"x\\\":2,\\\"y\\\":6},\\\"facing\\\":\\\"up\\\"},{\\\"entity\\\":\\\"lamp\\\",\\\"symbol\\\":\\\"lamp\\\",\\\"at\\\":{\\\"x\\\":8,\\\"y\\\":2},\\\"facing\\\":\\\"right\\\"},{\\\"entity\\\":\\\"switch\\\",\\\"symbol\\\":\\\"switch\\\",\\\"at\\\":{\\\"x\\\":14,\\\"y\\\":6},\\\"facing\\\":\\\"down\\\",\\\"state\\\":\\\"closed-position\\\"}],\\\"wires\\\":[{\\\"relation\\\":\\\"feed\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":2,\\\"y\\\":2}]},{\\\"relation\\\":\\\"join\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":2}]},{\\\"relation\\\":\\\"return\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":10},{\\\"x\\\":2,\\\"y\\\":10}]}],\\\"notes\\\":[\\\"closed\\\"]}\"}},{\"label\":\"open-position\",\"view\":{\"kind\":\"network-schematic\",\"fieldsJson\":\"{\\\"parts\\\":[{\\\"entity\\\":\\\"cell\\\",\\\"symbol\\\":\\\"cell\\\",\\\"at\\\":{\\\"x\\\":2,\\\"y\\\":6},\\\"facing\\\":\\\"up\\\"},{\\\"entity\\\":\\\"lamp\\\",\\\"symbol\\\":\\\"lamp\\\",\\\"at\\\":{\\\"x\\\":8,\\\"y\\\":2},\\\"facing\\\":\\\"right\\\"},{\\\"entity\\\":\\\"switch\\\",\\\"symbol\\\":\\\"switch\\\",\\\"at\\\":{\\\"x\\\":14,\\\"y\\\":6},\\\"facing\\\":\\\"down\\\",\\\"state\\\":\\\"open-position\\\"}],\\\"wires\\\":[{\\\"relation\\\":\\\"feed\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":2,\\\"y\\\":2}]},{\\\"relation\\\":\\\"join\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":2}]},{\\\"relation\\\":\\\"return\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":10},{\\\"x\\\":2,\\\"y\\\":10}]}],\\\"notes\\\":[\\\"open\\\"]}\"}}],\"intervalMs\":2500}}]",
+      "elapsedMs": 17824
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "network-schematic",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "cell",
+                "symbol": "cell",
+                "at": {
+                  "x": 2,
+                  "y": 6
+                },
+                "facing": "up"
+              },
+              {
+                "entity": "lamp",
+                "symbol": "lamp",
+                "at": {
+                  "x": 8,
+                  "y": 2
+                },
+                "facing": "right"
+              },
+              {
+                "entity": "switch",
+                "symbol": "switch",
+                "at": {
+                  "x": 14,
+                  "y": 6
+                },
+                "facing": "down",
+                "state": "open-position"
+              }
+            ],
+            "wires": [
+              {
+                "relation": "feed",
+                "fromPort": "b",
+                "toPort": "a",
+                "via": [
+                  {
+                    "x": 2,
+                    "y": 2
+                  }
+                ]
+              },
+              {
+                "relation": "join",
+                "fromPort": "b",
+                "toPort": "a",
+                "via": [
+                  {
+                    "x": 14,
+                    "y": 2
+                  }
+                ]
+              },
+              {
+                "relation": "return",
+                "fromPort": "b",
+                "toPort": "a",
+                "via": [
+                  {
+                    "x": 14,
+                    "y": 10
+                  },
+                  {
+                    "x": 2,
+                    "y": 10
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              "open",
+              "closed"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "network-schematic",
+        "kind": "network-schematic",
+        "revision": "c70fd5f9262df753768e65e1d6ce8361de28d57c5fa16a81343d3b3887fd8bfc",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "playback",
+          "caption": "caption",
+          "fields": {
+            "frames": [
+              {
+                "label": "closed-position",
+                "view": {
+                  "kind": "network-schematic",
+                  "fieldsJson": "{\"parts\":[{\"entity\":\"cell\",\"symbol\":\"cell\",\"at\":{\"x\":2,\"y\":6},\"facing\":\"up\"},{\"entity\":\"lamp\",\"symbol\":\"lamp\",\"at\":{\"x\":8,\"y\":2},\"facing\":\"right\"},{\"entity\":\"switch\",\"symbol\":\"switch\",\"at\":{\"x\":14,\"y\":6},\"facing\":\"down\",\"state\":\"closed-position\"}],\"wires\":[{\"relation\":\"feed\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":2,\"y\":2}]},{\"relation\":\"join\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":14,\"y\":2}]},{\"relation\":\"return\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":14,\"y\":10},{\"x\":2,\"y\":10}]}],\"notes\":[\"closed\"]}"
+                }
+              },
+              {
+                "label": "open-position",
+                "view": {
+                  "kind": "network-schematic",
+                  "fieldsJson": "{\"parts\":[{\"entity\":\"cell\",\"symbol\":\"cell\",\"at\":{\"x\":2,\"y\":6},\"facing\":\"up\"},{\"entity\":\"lamp\",\"symbol\":\"lamp\",\"at\":{\"x\":8,\"y\":2},\"facing\":\"right\"},{\"entity\":\"switch\",\"symbol\":\"switch\",\"at\":{\"x\":14,\"y\":6},\"facing\":\"down\",\"state\":\"open-position\"}],\"wires\":[{\"relation\":\"feed\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":2,\"y\":2}]},{\"relation\":\"join\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":14,\"y\":2}]},{\"relation\":\"return\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":14,\"y\":10},{\"x\":2,\"y\":10}]}],\"notes\":[\"open\"]}"
+                }
+              }
+            ],
+            "intervalMs": 2500
+          }
+        },
+        "ok": true,
+        "requestedKind": "playback",
+        "kind": "playback",
+        "revision": "0a112306c3607350f4307cf8999a52b2e626a2848d6c92cafe182ccd59c3d252",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 10575
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

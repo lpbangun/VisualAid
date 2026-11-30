@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "cell": "chemistry/secondary",
+  "fingerprint": "b596b0f3ec316c6a3394fc22bec554104b77ff41e0df019b0674d998f00735a1",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see O₂ falling from 2 to 0 molecules, so oxygen runs out, while H₂O rises from 0 to 4 molecules and H₂ falls only from 6 to 2, on one shared count scale between before and after.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"slope\",\"caption\":\"limiting\",\"fields\":{\"datasets\":[\"before\",\"after\"]}}},{\"readerMustSee\":\"The reader must see the exact count for each named species before and after: O₂ is 0 after the reaction, so oxygen ran out; H₂O is 4 after, so four water molecules form; and 2 H₂ are left over.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"value-table\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"before\",\"after\"]}}}]}",
+      "elapsedMs": 13796
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "slope",
+          "caption": "limiting",
+          "fields": {
+            "datasets": [
+              "before",
+              "after"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "slope",
+        "kind": "slope",
+        "revision": "3b905946a8d7d12f1f78482dc66e7fd368910620a459e0e794d966e4cdd72efe",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "value-table",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "before",
+              "after"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "value-table",
+        "kind": "value-table",
+        "revision": "6c4deabd7596fd93fbdadead172600877549e71d497935e6640fcc1fee2c405e",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "stat",
+        "kind": "stat",
+        "revision": "47916a8d15a1a9be893b824fa27dcf1b63cf8473af521b49abad85790ace3976",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "stat",
+          "caption": "limiting",
+          "fields": {
+            "dataset": "after",
+            "headline": 2,
+            "comparison": 1
+          }
+        },
+        "turn": 1,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"stat\",\"caption\":\"limiting\",\"fields\":{\"dataset\":\"after\",\"headline\":2,\"comparison\":1}}}]",
+    "elapsedMs": 10837
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "revised"
+    }
+  ]
+}

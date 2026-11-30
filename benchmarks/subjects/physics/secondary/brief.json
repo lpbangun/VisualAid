@@ -1,0 +1,163 @@
+{
+  "version": 2,
+  "id": "physics-secondary",
+  "title": "Two carts, same push",
+  "objective": "Apply the constant-force model to compare acceleration.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Under the same net force, which cart accelerates more, and by what factor?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Two carts, same push",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Two carts, same push",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "rule",
+      "text": "Acceleration = net force ÷ mass.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "aa",
+      "text": "8 N ÷ 2 kg = 4 m/s²",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ba",
+      "text": "8 N ÷ 4 kg = 2 m/s²",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "key",
+      "text": "Cart A has twice the acceleration of cart B.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cart-a-title",
+      "text": "Cart A",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cart-b-title",
+      "text": "Cart B",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "cart-a",
+      "claim": "cart-a-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Time",
+        "unit": "s"
+      },
+      "y": {
+        "label": "Speed",
+        "unit": "m/s"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 8
+        },
+        {
+          "x": 3,
+          "y": 12
+        }
+      ]
+    },
+    {
+      "id": "cart-b",
+      "claim": "cart-b-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Time",
+        "unit": "s"
+      },
+      "y": {
+        "label": "Speed",
+        "unit": "m/s"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 3,
+          "y": 6
+        }
+      ]
+    }
+  ]
+}

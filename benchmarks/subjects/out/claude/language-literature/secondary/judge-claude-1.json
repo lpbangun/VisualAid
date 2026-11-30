@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "290752511933c555677b49d3d60e29f0ea3125526328def67e358a1f9282cfdd",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The figure draws dashed links from \\\"with binoculars\\\" to both \\\"saw\\\" and \\\"the ranger\\\", and only the ranger link is labeled \\\"identify a ranger who has them\\\"; the instrument reading (\\\"the speaker used\\\") sits in a separate footnote, so the learner has to put the two readings together to see who holds the binoculars in each case.\"}",
+  "elapsedMs": 5436
+}

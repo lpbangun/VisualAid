@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "cell": "geometry/primary",
+  "fingerprint": "fdf8a1f45e7ef15241112ca09a485b3ccecca43539a63d9f5965130fd4c47cd8",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"comparison-matrix\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"fence\", \"coverage\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"bar\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"fence\"\n    }\n  }\n]\n```",
+      "elapsedMs": 12664
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"side-by-side\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"fence\"}}]",
+      "elapsedMs": 13283
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "comparison-matrix",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "fence",
+              "coverage"
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "comparison-matrix",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "dataset-mismatch",
+            "path": "/fields/datasets",
+            "message": "Choose datasets with the same axes, measure, units and row keys.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "side-by-side",
+          "caption": "caption",
+          "fields": {
+            "dataset": "fence"
+          }
+        },
+        "ok": true,
+        "requestedKind": "side-by-side",
+        "kind": "side-by-side",
+        "revision": "f6376b3b33c0f03a7d714c07d04128ee2673b3a9175bb7094b8baf8c23da874a",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "bar",
+          "caption": "caption",
+          "fields": {
+            "dataset": "fence"
+          }
+        },
+        "ok": true,
+        "requestedKind": "bar",
+        "kind": "bar",
+        "revision": "a3cc4233cec9b484e94ce873ef8fdeb5c054c2367e5d2ea75a063269857ccd35",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

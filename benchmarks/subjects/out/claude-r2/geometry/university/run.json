@@ -1,0 +1,400 @@
+{
+  "format": 1,
+  "cell": "geometry/university",
+  "fingerprint": "90cbd9689a7993479df3c905441827cb8a78eaec04ffc3cf363c6bf457051659",
+  "turns": [
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"coordinate-plane\",\"caption\":\"caption\",\"fields\":{\"segments\":[{\"from\":\"o\",\"to\":\"u\",\"claim\":\"ou-fact\"},{\"from\":\"o\",\"to\":\"v\",\"claim\":\"ov-fact\"},{\"from\":\"u\",\"to\":\"w\",\"claim\":\"uw-fact\"},{\"from\":\"v\",\"to\":\"w\",\"claim\":\"vw-fact\"}],\"polygons\":[{\"vertices\":[\"o\",\"u\",\"w\",\"v\"],\"claim\":\"area\"}]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"ou\",\"ov\",\"uw\",\"vw\"],\"entities\":[\"o\",\"u\",\"v\",\"w\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"relation-list\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"ou\",\"uw\",\"vw\",\"ov\"],\"entities\":[\"o\",\"u\",\"w\",\"v\"]}}]",
+      "elapsedMs": 16113
+    },
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"schematic-scene\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"parts\": [\n        { \"entity\": \"o\", \"box\": { \"x\": 2, \"y\": 11, \"width\": 2, \"height\": 2 }, \"shape\": \"ellipse\" },\n        { \"entity\": \"e\", \"box\": { \"x\": 8, \"y\": 11, \"width\": 2, \"height\": 2 }, \"shape\": \"ellipse\" },\n        { \"entity\": \"f\", \"box\": { \"x\": 2, \"y\": 5, \"width\": 2, \"height\": 2 }, \"shape\": \"ellipse\" },\n        { \"entity\": \"one\", \"box\": { \"x\": 8, \"y\": 5, \"width\": 2, \"height\": 2 }, \"shape\": \"ellipse\" },\n        { \"entity\": \"u\", \"box\": { \"x\": 14, \"y\": 11, \"width\": 2, \"height\": 2 }, \"shape\": \"ellipse\" },\n        { \"entity\": \"v\", \"box\": { \"x\": 8, \"y\": 17, \"width\": 2, \"height\": 2 }, \"shape\": \"ellipse\" },\n        { \"entity\": \"w\", \"box\": { \"x\": 20, \"y\": 17, \"width\": 2, \"height\": 2 }, \"shape\": \"ellipse\" }\n      ],\n      \"relations\": [\"ou\", \"ov\", \"uw\", \"vw\"],\n      \"traces\": [\n        { \"relation\": \"ou\", \"kind\": \"flow\", \"points\": [{ \"x\": 3, \"y\": 12 }, { \"x\": 15, \"y\": 12 }] },\n        { \"relation\": \"ov\", \"kind\": \"flow\", \"points\": [{ \"x\": 3, \"y\": 12 }, { \"x\": 9, \"y\": 18 }] },\n        { \"relation\": \"uw\", \"kind\": \"flow\", \"points\": [{ \"x\": 15, \"y\": 12 }, { \"x\": 21, \"y\": 18 }] },\n        { \"relation\": \"vw\", \"kind\": \"flow\", \"points\": [{ \"x\": 9, \"y\": 18 }, { \"x\": 21, \"y\": 18 }] }\n      ],\n      \"notes\": [\"det\", \"area\"]\n    }\n  }\n]\n```",
+      "elapsedMs": 20382
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"schematic-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"o\",\"box\":{\"x\":2,\"y\":9,\"width\":2,\"height\":2},\"shape\":\"ellipse\"},{\"entity\":\"e\",\"box\":{\"x\":7,\"y\":9,\"width\":2,\"height\":2},\"shape\":\"ellipse\"},{\"entity\":\"f\",\"box\":{\"x\":2,\"y\":4,\"width\":2,\"height\":2},\"shape\":\"ellipse\"},{\"entity\":\"one\",\"box\":{\"x\":7,\"y\":4,\"width\":2,\"height\":2},\"shape\":\"ellipse\"},{\"entity\":\"u\",\"box\":{\"x\":12,\"y\":9,\"width\":2,\"height\":2},\"shape\":\"ellipse\"},{\"entity\":\"v\",\"box\":{\"x\":7,\"y\":14,\"width\":2,\"height\":2},\"shape\":\"ellipse\"},{\"entity\":\"w\",\"box\":{\"x\":17,\"y\":14,\"width\":2,\"height\":2},\"shape\":\"ellipse\"}],\"relations\":[\"ou\",\"ov\",\"uw\",\"vw\"],\"notes\":[\"det\",\"area\"]}}]",
+      "elapsedMs": 10785
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "coordinate-plane",
+          "caption": "caption",
+          "fields": {
+            "segments": [
+              {
+                "from": "o",
+                "to": "u",
+                "claim": "ou-fact"
+              },
+              {
+                "from": "o",
+                "to": "v",
+                "claim": "ov-fact"
+              },
+              {
+                "from": "u",
+                "to": "w",
+                "claim": "uw-fact"
+              },
+              {
+                "from": "v",
+                "to": "w",
+                "claim": "vw-fact"
+              }
+            ],
+            "polygons": [
+              {
+                "vertices": [
+                  "o",
+                  "u",
+                  "w",
+                  "v"
+                ],
+                "claim": "area"
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "coordinate-plane",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields",
+            "message": "Choose one numeric dataset or two categorical component datasets.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "schematic-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "o",
+                "box": {
+                  "x": 2,
+                  "y": 11,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "e",
+                "box": {
+                  "x": 8,
+                  "y": 11,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "f",
+                "box": {
+                  "x": 2,
+                  "y": 5,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "one",
+                "box": {
+                  "x": 8,
+                  "y": 5,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "u",
+                "box": {
+                  "x": 14,
+                  "y": 11,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "v",
+                "box": {
+                  "x": 8,
+                  "y": 17,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "w",
+                "box": {
+                  "x": 20,
+                  "y": 17,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              }
+            ],
+            "relations": [
+              "ou",
+              "ov",
+              "uw",
+              "vw"
+            ],
+            "traces": [
+              {
+                "relation": "ou",
+                "kind": "flow",
+                "points": [
+                  {
+                    "x": 3,
+                    "y": 12
+                  },
+                  {
+                    "x": 15,
+                    "y": 12
+                  }
+                ]
+              },
+              {
+                "relation": "ov",
+                "kind": "flow",
+                "points": [
+                  {
+                    "x": 3,
+                    "y": 12
+                  },
+                  {
+                    "x": 9,
+                    "y": 18
+                  }
+                ]
+              },
+              {
+                "relation": "uw",
+                "kind": "flow",
+                "points": [
+                  {
+                    "x": 15,
+                    "y": 12
+                  },
+                  {
+                    "x": 21,
+                    "y": 18
+                  }
+                ]
+              },
+              {
+                "relation": "vw",
+                "kind": "flow",
+                "points": [
+                  {
+                    "x": 9,
+                    "y": 18
+                  },
+                  {
+                    "x": 21,
+                    "y": 18
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              "det",
+              "area"
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "schematic-scene",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields/traces/0/relation",
+            "message": "Trace a checked relationship with the matching route kind.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "schematic-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "o",
+                "box": {
+                  "x": 2,
+                  "y": 9,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "e",
+                "box": {
+                  "x": 7,
+                  "y": 9,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "f",
+                "box": {
+                  "x": 2,
+                  "y": 4,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "one",
+                "box": {
+                  "x": 7,
+                  "y": 4,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "u",
+                "box": {
+                  "x": 12,
+                  "y": 9,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "v",
+                "box": {
+                  "x": 7,
+                  "y": 14,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "w",
+                "box": {
+                  "x": 17,
+                  "y": 14,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              }
+            ],
+            "relations": [
+              "ou",
+              "ov",
+              "uw",
+              "vw"
+            ],
+            "notes": [
+              "det",
+              "area"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "schematic-scene",
+        "kind": "schematic-scene",
+        "revision": "7bd74bd41183239725f621a93d6431d545b8f8f579691b7c8e364bd434c44964",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "ou",
+              "ov",
+              "uw",
+              "vw"
+            ],
+            "entities": [
+              "o",
+              "u",
+              "v",
+              "w"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "7454d6cc78dada88fda2e23a95d8ea3623fbdcd5edbfab2b7e69aad3b5e1c197",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "relation-list",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "ou",
+              "uw",
+              "vw",
+              "ov"
+            ],
+            "entities": [
+              "o",
+              "u",
+              "w",
+              "v"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "relation-list",
+        "kind": "relation-list",
+        "revision": "ecf366e54f45199c38fb55f199e08ad0e73fe1a80e627d55a91650d8e7684895",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

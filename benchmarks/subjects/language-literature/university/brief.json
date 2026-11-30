@@ -1,0 +1,232 @@
+{
+  "version": 2,
+  "id": "language-literature-university",
+  "title": "A pivot in free indirect discourse",
+  "objective": "Identify narrator grammar alongside a character’s evaluative perspective.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Which cues make the sentence sound like Mara’s judgment without switching to direct quotation?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "A pivot in free indirect discourse",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "A pivot in free indirect discourse",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "excerpt",
+      "text": "Of course the last train would leave just as she arrived.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "course",
+      "text": "Of course",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "timing",
+      "text": "just",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "pronoun",
+      "text": "she",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tense",
+      "text": "would leave",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "direct",
+      "text": "Of course the last train will leave just as I arrive.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "rule",
+      "text": "Narrator grammar coexists with Mara’s evaluative idiom.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "frame-label",
+      "text": "Narrator’s grammar",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "frame-detail",
+      "text": "Third person she and past-oriented would leave.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "voice-label",
+      "text": "Mara’s idiom",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "voice-detail",
+      "text": "Of course and just can express Mara’s resignation.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "line-label",
+      "text": "Combined sentence",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "line-detail",
+      "text": "There is neither quotation nor explicit reporting clause.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a-fact",
+      "text": "The sentence retains third person and a past viewpoint.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b-fact",
+      "text": "The evaluation can be heard as the character’s.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "frame",
+      "label": "frame-label",
+      "description": "frame-detail"
+    },
+    {
+      "id": "voice",
+      "label": "voice-label",
+      "description": "voice-detail"
+    },
+    {
+      "id": "line",
+      "label": "line-label",
+      "description": "line-detail"
+    },
+    {
+      "id": "course-span",
+      "label": "course",
+      "description": "voice-detail"
+    },
+    {
+      "id": "timing-span",
+      "label": "timing",
+      "description": "voice-detail"
+    },
+    {
+      "id": "pronoun-span",
+      "label": "pronoun",
+      "description": "frame-detail"
+    },
+    {
+      "id": "tense-span",
+      "label": "tense",
+      "description": "frame-detail"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "a",
+      "kind": "linked",
+      "from": "frame",
+      "to": "line",
+      "claim": "a-fact"
+    },
+    {
+      "id": "b",
+      "kind": "linked",
+      "from": "voice",
+      "to": "line",
+      "claim": "b-fact"
+    }
+  ],
+  "datasets": []
+}

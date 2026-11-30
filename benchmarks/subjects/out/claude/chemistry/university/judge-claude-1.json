@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "a37803062f3264b44bb9877b093fd144c3952b2bcc59b319f99e147ccc081934",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The plot correctly shows 8·2^(-x/2) as a decaying curve with gridlines every 2 min, so halving to 4 and 2 can be read off the chart. However, the shrinking absolute drops (4, 2, 1, 0.5) are not marked, the values 1 and 0.5 fall between y-ticks, and the log₂ plot with its slope of −0.5 per minute does not appear at all.\"}",
+  "elapsedMs": 6010
+}

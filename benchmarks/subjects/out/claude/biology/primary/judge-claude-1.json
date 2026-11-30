@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "ec1c835cf708ccc1f5737f778b138fd7d675a2f1c21a56cbca3b5be04ffd5e3f",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":0,\"level_appropriate\":0,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The parts are stacked in plausible positions, with leaves on top, the shoot above the seed and the root below, but the diagram numbers them by position (1 = True leaves, 4 = Young root), while the tabs number them by stage (1. Swollen seed, 2. Young root), so a primary learner could read the leaves as appearing first; the plain ellipses and boxes also look nothing like a bean seedling, and the first view highlights only the seed rather than showing that the root comes out first.\",\"better_kind\":\"staged-scene\"}",
+  "elapsedMs": 9557
+}

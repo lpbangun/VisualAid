@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "36d0dc0b36a275efae84dcdcbdd4c39df3841218941a6254bec165b1c6d74e5d",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The grouped bars show buyer prices going from 12 to 16 and seller prices from 12 to 10, so the learner has to subtract to get the 4-versus-2 split, but the chart has no demand or supply curves, no equilibrium quantities of 12 and 8, and no $6 gap marked at Q = 8, and it wrongly carries a 'QUANTITY' label even though it plots prices.\"}",
+  "elapsedMs": 9415
+}

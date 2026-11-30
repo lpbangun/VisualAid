@@ -1,0 +1,137 @@
+{
+  "format": 2,
+  "cell": "history-civics/university",
+  "fingerprint": "57888bffabfb775a986e9ed21242031b2141c7d7c09fc656672da7f2be20aeb5",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the three actions as an ordered chain: Congress's proposal leads to state ratifications, Tennessee's thirty-sixth ratification reaches the threshold, and certification follows only to record that completed threshold.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"proposal\",\"tennessee\",\"certify\"],\"links\":[\"a\",\"b\"]}}},{\"readerMustSee\":\"The reader must see each institutional action placed under its own date: June 4, 1919 for proposal, August 18, 1920 for Tennessee's decisive ratification, and August 26, 1920 for certification. The handoffs show that the threshold was reached before the separate certification step.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"block-diagram\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\"],\"stages\":[[\"proposal\"],[\"tennessee\"],[\"certify\"]],\"stageNames\":[\"june\",\"august\",\"cert\"]}}},{\"readerMustSee\":\"The reader must see the amendment move between states. The transition into Tennessee's ratification is labelled with the 36-of-48 requirement, so that is where the threshold is crossed. The later move to certification is labelled as following the decisive ratification rather than adding to it.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"state-machine\",\"caption\":\"caption\",\"fields\":{\"nodes\":[{\"entity\":\"proposal\",\"column\":0,\"lane\":0},{\"entity\":\"tennessee\",\"column\":1,\"lane\":0},{\"entity\":\"certify\",\"column\":2,\"lane\":0}],\"routes\":[{\"relation\":\"a\",\"label\":\"threshold\"},{\"relation\":\"b\",\"label\":\"b-fact\"}]}}}]}",
+      "elapsedMs": 10634
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"proposal\",\"tennessee\",\"certify\"],\"links\":[\"a\",\"b\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"block-diagram\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\"],\"stages\":[[\"proposal\"],[\"tennessee\"],[\"certify\"]],\"stageNames\":[\"june\",\"august\",\"cert\"]}}]",
+      "elapsedMs": 5512
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "proposal",
+              "tennessee",
+              "certify"
+            ],
+            "links": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "flow",
+        "kind": "flow",
+        "revision": "2612132eeeb5ffb2b99d61508dacb925999a57614368771bba60de02cea4c9d1",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "block-diagram",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "a",
+              "b"
+            ],
+            "stages": [
+              [
+                "proposal"
+              ],
+              [
+                "tennessee"
+              ],
+              [
+                "certify"
+              ]
+            ],
+            "stageNames": [
+              "june",
+              "august",
+              "cert"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "block-diagram",
+        "kind": "block-diagram",
+        "revision": "302d09aa2fa10dcb32781c664a6374284440bc50c6ac7324e936bd6ed4d5ce75",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"state-machine\",\"caption\":\"caption\",\"fields\":{\"nodes\":[{\"entity\":\"proposal\",\"column\":0,\"lane\":0},{\"entity\":\"tennessee\",\"column\":1,\"lane\":0},{\"entity\":\"certify\",\"column\":2,\"lane\":0}],\"routes\":[{\"relation\":\"a\",\"label\":\"threshold\"},{\"relation\":\"b\",\"label\":\"b-fact\"}]}}}]",
+    "elapsedMs": 11078
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "rejected",
+      "diagnostics": [
+        {
+          "code": "invalid-field",
+          "path": "/fields/routes/0/label",
+          "message": "Use a transfer label of at most 42 characters.",
+          "repair": "Use the discovered schema and the current host brief.",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}

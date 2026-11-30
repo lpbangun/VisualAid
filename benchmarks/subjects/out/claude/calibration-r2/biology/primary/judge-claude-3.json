@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "b1ce1ccb1353e4d347d5459d45019df92424e670945747f3fa7abad66e1afeb7",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The numbered flow with arrows clearly shows that the young root (02) comes before the shoot (03) and the true leaves (04), but where the parts grow appears only in sentences such as 'extends down' and 'grows upwards'; the downward stack places Shoot below Young root, and seed leaves are not shown.\"}",
+  "elapsedMs": 8322
+}

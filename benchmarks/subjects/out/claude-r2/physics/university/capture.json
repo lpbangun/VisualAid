@@ -1,0 +1,56 @@
+{
+  "signature": "e7cd84b6c9d57264d43e347ecb265e21fb5eb93d4e9f4d98fda8ff1f5faf9e0d",
+  "layout": {
+    "2": {
+      "390": {
+        "textBoxes": 20,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "The charging slope decreases as the gap shrinks.",
+            "10"
+          ]
+        ],
+        "clips": [
+          {
+            "item": "The charging slope decreases as the gap shrinks.",
+            "at": "figure"
+          }
+        ],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 21,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    },
+    "3": {
+      "390": {
+        "textBoxes": 12,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 10,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

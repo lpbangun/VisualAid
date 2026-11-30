@@ -1,0 +1,121 @@
+{
+  "format": 2,
+  "cell": "computer-science/university",
+  "fingerprint": "494c0e5fc14de962af260323d848ec6f7ff12a8a0ede4688115db241a67399f1",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that, for each argument from F(0) to F(5), naive recursion computes F(3) twice, F(2) three times, F(1) five times and F(0) three times. Memoization brings every argument down to exactly one computation (cache misses, not calls).\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"naive\",\"cached\"]}}},{\"readerMustSee\":\"The reader must see that the distinct subproblems form shared dependencies, not separate branches. F(3) is needed by both F(5) and F(4). F(2) is needed by both F(4) and F(3). F(1) is needed by both F(3) and F(2). A memo table holding one result per node therefore lets every later request reuse a stored value instead of recomputing that subtree.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\"],\"entities\":[\"f5\",\"f4\",\"f3\",\"f2\",\"f1\",\"f0\"]}}}]}",
+      "elapsedMs": 10041
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"naive\",\"cached\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\"],\"entities\":[\"f5\",\"f4\",\"f3\",\"f2\",\"f1\",\"f0\"]}}]",
+      "elapsedMs": 7036
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "grouped-bar",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "naive",
+              "cached"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "grouped-bar",
+        "kind": "grouped-bar",
+        "revision": "c2532c862dc392588ccbff120e5c70924437f6bdd8b4e02cb3a1b59c9991794f",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h"
+            ],
+            "entities": [
+              "f5",
+              "f4",
+              "f3",
+              "f2",
+              "f1",
+              "f0"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "f79250b9ed605e659391b0755a41c0b085a861a73f977209e95c3362c85cac32",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 4662
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "5756bdf7c76bd63d1a7a9c09f2b366d94eb0f289436e7059c34c9058c156f00a",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The three bundle points (0,6), (2,3) and (4,0) are plotted correctly and slope downward, but nothing marks the drop from 3 snacks to 0 between 2 and 4 rides; the middle point sits between the 2 and 4 gridlines with no 3 tick, and the vague 'QUANTITY' legend means a primary learner must work out the three-snack trade-off rather than see it directly.\"}",
+  "elapsedMs": 7475
+}

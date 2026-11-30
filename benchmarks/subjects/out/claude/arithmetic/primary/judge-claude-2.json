@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "06e026e9ae8a5d507ab6e52ff7c718dcaf71decfed9298d49a627402ed9b26c3",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The large '3 eighths Ada' with '+1 eighths vs Ben (2 eighths)' shows that Ada gets more, but the figure never shows the whole tray or its eight equal pieces, so a primary learner cannot see why counting works without unequal pieces; it also says '+1 eighths' instead of '+1 eighth'.\"}",
+  "elapsedMs": 9823
+}

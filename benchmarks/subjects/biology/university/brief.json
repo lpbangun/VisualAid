@@ -1,0 +1,126 @@
+{
+  "version": 2,
+  "id": "biology-university",
+  "title": "Reading enzyme saturation",
+  "objective": "Explain why doubling substrate does not double rate near saturation.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "How does the effect of adding substrate change below and above the illustrative Km?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Reading enzyme saturation",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Reading enzyme saturation",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "expr",
+      "text": "12*x/(2+x)",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "km",
+      "text": "At Km = 2 mmol/L the rate is Vmax/2 = 6 µmol/min.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "limit",
+      "text": "The rate tends to 12 µmol/min.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "rates-title",
+      "text": "Initial rate and substrate",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "rates",
+      "claim": "rates-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Substrate",
+        "unit": "mmol/L"
+      },
+      "y": {
+        "label": "Initial rate",
+        "unit": "µmol/min"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 6
+        },
+        {
+          "x": 4,
+          "y": 8
+        },
+        {
+          "x": 8,
+          "y": 9.6
+        },
+        {
+          "x": 10,
+          "y": 10
+        },
+        {
+          "x": 22,
+          "y": 11
+        }
+      ]
+    }
+  ]
+}

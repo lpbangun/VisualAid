@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "c84129aca8332abce1676ab720ac06e407aa6d800e4e75caa305ad255d733bd3",
+  "raw": "{\"answers_question\":0,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The first view shows only a predict prompt with two empty Class A and Class B choice boxes, a 'Reveal answer' button and a confusing 'Pick a position on the outcome track' instruction; it never shows the box plot, quartiles or IQRs of 3 vs 8 minutes, so the learner cannot see that Class B's middle half is wider.\",\"better_kind\":\"box\"}",
+  "elapsedMs": 3780
+}

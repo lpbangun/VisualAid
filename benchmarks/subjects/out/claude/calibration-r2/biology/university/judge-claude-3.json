@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "0d15a995962f8ea0d64a2f8927e23a4f1941c26545bc8b982a7fe23662477619",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The plotted points are correct and clearly show rate rising steeply at low substrate (0→4→6 at 0, 1 and 2 mmol/L), then levelling off (9.6, 10 and 11 at 8, 10 and 22 mmol/L), but nothing marks Km = 2 mmol/L or the Vmax = 12 asymptote, there is no fitted curve, and the legend just says 'QUANTITY', so the learner has to work out the below-versus-above-Km contrast.\"}",
+  "elapsedMs": 7008
+}

@@ -1,0 +1,137 @@
+{
+  "format": 1,
+  "cell": "history-civics/university",
+  "fingerprint": "00a6ca38f4d34874617f0430809391d1646c28c265ebceb298aca794389eca2c",
+  "turns": [
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"proposal\",\"tennessee\",\"certify\"],\"links\":[\"a\",\"b\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"proposal\",\"shape\":\"rect\",\"x\":16,\"y\":90,\"width\":130,\"height\":60},{\"entity\":\"tennessee\",\"shape\":\"rect\",\"x\":166,\"y\":90,\"width\":130,\"height\":60},{\"entity\":\"certify\",\"shape\":\"rect\",\"x\":316,\"y\":90,\"width\":130,\"height\":60}],\"relations\":[\"a\",\"b\"],\"order\":{\"sequence\":[\"proposal\",\"tennessee\",\"certify\"],\"links\":[\"a\",\"b\"]},\"focus\":[[\"proposal\"],[\"tennessee\"],[\"certify\"]]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\"],\"entities\":[\"proposal\",\"tennessee\",\"certify\"]}}]",
+      "elapsedMs": 11265
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "proposal",
+              "tennessee",
+              "certify"
+            ],
+            "links": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "flow",
+        "kind": "flow",
+        "revision": "2612132eeeb5ffb2b99d61508dacb925999a57614368771bba60de02cea4c9d1",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "proposal",
+                "shape": "rect",
+                "x": 16,
+                "y": 90,
+                "width": 130,
+                "height": 60
+              },
+              {
+                "entity": "tennessee",
+                "shape": "rect",
+                "x": 166,
+                "y": 90,
+                "width": 130,
+                "height": 60
+              },
+              {
+                "entity": "certify",
+                "shape": "rect",
+                "x": 316,
+                "y": 90,
+                "width": 130,
+                "height": 60
+              }
+            ],
+            "relations": [
+              "a",
+              "b"
+            ],
+            "order": {
+              "sequence": [
+                "proposal",
+                "tennessee",
+                "certify"
+              ],
+              "links": [
+                "a",
+                "b"
+              ]
+            },
+            "focus": [
+              [
+                "proposal"
+              ],
+              [
+                "tennessee"
+              ],
+              [
+                "certify"
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "staged-scene",
+        "kind": "staged-scene",
+        "revision": "2f00e122f2f69b065859a3e563293fac6a786a51b5230a6dcc480b414082cea6",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "a",
+              "b"
+            ],
+            "entities": [
+              "proposal",
+              "tennessee",
+              "certify"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "b62fb001a8c368fcdc4e4560d55f86a64ee8887300581ab1c177b44209cae67f",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

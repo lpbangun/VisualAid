@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "b86c682b8f699878ef59b0e44738e3b734b3359bf2a86ed69c4ed78762aaafb1",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The graph connects the 'S wave: transverse' and 'P wave: compressional' boxes to an 'Outer core… lacks static shear rigidity' box, and labels the S edge 'cannot cross the liquid outer core'. However, both edges use the same dashed style, so blocked and transmitted paths look alike. The P-wave relation also appears only as a detached footer line, and the figure shows no mantle, no ray geometry and no shadow, so the learner must work out from the text why the S arrival is missing.\"}",
+  "elapsedMs": 8612
+}

@@ -1,0 +1,85 @@
+{
+  "signature": "c9ac1966b8829fcb1e87f8bcb0d87d64ed3ce180edc656c8dc5e6c84cbf8485d",
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 19,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 19,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    },
+    "2": {
+      "390": {
+        "textBoxes": 18,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "The log₂ ratio falls by 1 every 2 min.",
+            "3"
+          ]
+        ],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 18,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    },
+    "3": {
+      "390": {
+        "textBoxes": 36,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "Every 2 min halves the concentration, but the absolute loss shrinks.",
+            "8"
+          ],
+          [
+            "The log₂ ratio falls by 1 every 2 min.",
+            "3"
+          ]
+        ],
+        "clips": [
+          {
+            "item": "Every 2 min halves the concentration, but the absolute loss shrinks.",
+            "at": "figure"
+          }
+        ],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 37,
+        "minFontPx": 12,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

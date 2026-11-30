@@ -3,7 +3,7 @@ import { object, table } from '../../contracts.mjs';
 import { axisName, formatValue, lineStyle, seriesHues } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { align, altOf, bindSeries, exactFallback as fallback, result, round, seriesIds, signed } from '../../lib/quantity/data.mjs';
-import { axisTitle, dot, dotGlyph, hueGroup, line, reading, record, responsive, seriesKey, svg, text, verticalAxis, widthOf } from '../../lib/quantity/chart.mjs';
+import { axisTitle, dot, dotGlyph, e, hueGroup, line, note, reading, record, responsive, seriesKey, svg, text, verticalAxis, widthOf } from '../../lib/quantity/chart.mjs';
 
 import { endLabels, xyStyles } from '../../lib/quantity/xy.mjs';
 
@@ -18,31 +18,44 @@ export function compile({ datasets }, ctx) {
   const trend = r => r.change === 0 ? 'No change' : r.change > 0 ? 'Rose' : 'Fell';
   return result({ ...spec, rows }, [measure, table([...raw.headers, 'Change', 'Direction'], raw.rows.map((r, i) => [...r, signed(rows[i].change, changeUnit(spec.y.unit)), trend(rows[i])]))]);
 }
-export const styles = xyStyles(id);
+export const styles = xyStyles(id)+`
+[data-va-kind="slope"] .q-slope-pairs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 16px; list-style:none; padding:0; margin:0 0 8px; }
+[data-va-kind="slope"] .q-slope-pairs li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 10px; border-block-start:1px solid var(--va-grid); padding:4px 0; }
+@container (min-width:450px) { [data-va-kind="slope"] .q-slope-pairs { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+`;
 export function render({ x, y, rows, series }, { hue }) {
   const palette = seriesHues(hue.id,4);
-  const hues = rows.map((_,i)=>palette[i%palette.length]);
+  const shared = [0, 1].some(j => new Set(rows.map(r => r.values[j])).size < rows.length);
+  const hues = rows.map((_,i)=>palette[shared ? 0 : i%palette.length]);
   return responsive((w,narrow)=>{
     const left=narrow?44:57, top=44, bottom=top+Math.max(narrow ? (rows.length === 4 ? 281 : 204) : 254,rows.length*20);
     const label = r => `${r.label} · ${formatValue(r.values[1])}`;
     const reserve=Math.max(...rows.map(r=>widthOf(label(r))))+19;
-    const direct=reserve < w*.44;
+    const direct=!shared && reserve < w*.44;
     const right=w-(direct?reserve:34), start=left+43;
+    const stageNames = [start, right].every((cx,j) => widthOf(series[j])+8 <= 2*Math.min(cx,w-cx,(right-start)/2));
+    const paths = new Set(), endpoints = [new Set(), new Set()];
     const values=rows.flatMap(r=>r.values), low=Math.min(...values), high=Math.max(...values);
     const a=verticalAxis([low-((high-low || 1)*.05),high],left,right,top,bottom,{divisions:5,skipBottom:true});
     const ends=rows.map((r,i)=>({x:right,y:a.scale(r.values[1]),name:label(r),h:hues[i]}));
     const marks=rows.map((r,i)=>{
       const h=hues[i], [before,after]=r.values.map(a.scale);
-      const trace=line(start,before,right,after,'q-trace',`stroke-dasharray="${lineStyle(h)}" data-va-inspect-obstacle=""`);
+      const path = r.values.join('/');
+      const trace=paths.has(path) ? '' : line(start,before,right,after,'q-trace',`stroke-dasharray="${lineStyle(h)}" data-va-inspect-obstacle=""`);
+      paths.add(path);
       return hueGroup(h,trace+r.values.map((v,j)=>{
-        const xx=j?right:start, yy=a.scale(v);
-        return record(dot(xx,yy,i),xx,yy,i,r.label,h,[reading({label:'Observation'},series[j]),reading(y,v),['Change',signed(r.change,changeUnit(y.unit))]],{glyph:dotGlyph(i)})+
-          (!j || !direct ? text(xx+(j?10:-9),yy+5,formatValue(v),j?'start':'end','q-value q-end-value'):'');
+        const xx=j?right:start, yy=a.scale(v), glyph=shared ? 0 : i;
+        const showValue = (!shared || j || !a.ticks.includes(v)) && (!j || !direct) && !endpoints[j].has(v);
+        endpoints[j].add(v);
+        return record(dot(xx,yy,glyph),xx,yy,i,r.label,h,[reading({label:'Observation'},series[j]),reading(y,v),['Change',signed(r.change,changeUnit(y.unit))]],{glyph:dotGlyph(glyph)})+
+          (showValue ? text(xx+(j?10:-9),yy+5,formatValue(v),j?'start':'end','q-value q-end-value'):'');
       }).join(''));
     }).join('');
-    return (!direct ? seriesKey(hues,rows.map(r=>r.label)):'')+svg(w,bottom+38,`${axisName(y)} by ${axisName(x)}`,axisTitle(left,16,y)+a.markup+
-      line(left,bottom,right,bottom,'q-axis')+series.map((s,j)=>text(j?right:start,bottom+24,s,'middle','q-strong','data-va-axis-label=""')).join('')+
-      marks+(direct?endLabels(ends,right,top,bottom):''),{axis:'xy',crosshair:[left,bottom,top],together:true});
+    return (!direct && !shared ? seriesKey(hues,rows.map(r=>r.label)):'')+svg(w,bottom+38,`${axisName(y)} by ${axisName(x)}`,axisTitle(left,16,y)+a.markup+
+      line(left,bottom,right,bottom,'q-axis')+series.map((s,j)=>text(j?right:start,bottom+24,stageNames?s:j+1,'middle','q-strong','data-va-axis-label=""')).join('')+
+      marks+(direct?endLabels(ends,right,top,bottom):''),{axis:'xy',crosshair:[left,bottom,top],together:!shared})+
+      (!stageNames ? note(series.map((s,j)=>`${j+1} · ${s}`).join('   /   ')) : '')+
+      (shared ? note('Some paths share an endpoint or overlap. Read each pair below.')+`<ul class="q-key q-slope-pairs" aria-label="${e(`${axisName(y)} before and after`)}">${rows.map(r=>`<li><bdi>${e(r.label)}</bdi><strong>${e(r.values.map(v=>formatValue(v)).join(' → '))}</strong></li>`).join('')}</ul>` : '');
   });
 }
 export const examples = [

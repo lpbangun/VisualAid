@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "4010f15f08948804e5e66f31983c97f7e68e7bd82e238ec73523a6c673d498ac",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":0,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The three bundles are plotted at (0,6), (2,3) and (4,0), but nothing shows the trade-off. There is no line or arrow showing that two more rides cost three snacks. The x-axis has no ticks at 2 or 4, only at -5, -2.5, 2.5 and 7.5. Negative and half rides make no sense for a primary learner and make the values hard to read. The points are labelled only 1, 2 and 3, not with their ride and snack counts.\"}",
+  "elapsedMs": 7684
+}

@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "fingerprint": "03fca0cf8a4f0f6e7d057be7dc47d1748c34eda246b6afb6bb2ec0026cdeca82",
+  "raw": "{\"answers_question\":0,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":0,\"verdict\":\"weak\",\"reason\":\"The figure shows the vertices O, A, B, A′, B′ as boxes joined by tangled dashed lines, but it never draws either triangle, any lengths, the 6 and 54 areas or the 3 × 3 = 9 factor, so the learner can't see why scaling both dimensions makes the area nine times larger.\",\"better_kind\":\"geometry-figure\"}",
+  "elapsedMs": 3720,
+  "earlier": [
+    {
+      "raw": "{\"answers_question\":0,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":0,\"verdict\":\"weak\",\"reason\":\"The figure is a concept graph of point boxes joined by tangled, crossing dashed links, with side names like \\\"OA is the original base\\\" and some links pushed into a list below. It shows no triangles, no lengths of 4×3 against 12×9, no areas of 6 and 54, and no 3×3=9 area factor, so the learner can't see why the area becomes nine times as large.\",\"better_kind\":\"geometric-diagram\"}",
+      "elapsedMs": 5728
+    }
+  ]
+}

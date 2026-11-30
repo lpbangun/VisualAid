@@ -1,0 +1,211 @@
+{
+  "format": 1,
+  "cell": "chemistry/primary",
+  "fingerprint": "985527cf1cc3c365171ea02ceb57429cf563d0f747a0c7d82fb767918d93cac0",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"staged-scene\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"parts\": [\n        { \"entity\": \"grains\", \"shape\": \"rect\", \"x\": 20, \"y\": 60, \"width\": 120, \"height\": 120 },\n        { \"entity\": \"solution\", \"shape\": \"rect\", \"x\": 170, \"y\": 60, \"width\": 120, \"height\": 120 },\n        { \"entity\": \"crystals\", \"shape\": \"rect\", \"x\": 320, \"y\": 60, \"width\": 120, \"height\": 120 }\n      ],\n      \"relations\": [\"dissolve\", \"evaporate\"],\n      \"order\": {\n        \"sequence\": [\"grains\", \"solution\", \"crystals\"],\n        \"links\": [\"dissolve\", \"evaporate\"]\n      },\n      \"focus\": [[\"grains\"], [\"solution\"], [\"crystals\"]]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"schematic-scene\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"parts\": [\n        { \"entity\": \"grains\", \"box\": { \"x\": 1, \"y\": 8, \"width\": 6, \"height\": 8 }, \"symbol\": \"tank\", \"labelAt\": { \"x\": 4, \"y\": 18 } },\n        { \"entity\": \"solution\", \"box\": { \"x\": 9, \"y\": 8, \"width\": 6, \"height\": 8 }, \"symbol\": \"tank\", \"labelAt\": { \"x\": 12, \"y\": 18 } },\n        { \"entity\": \"crystals\", \"box\": { \"x\": 17, \"y\": 8, \"width\": 6, \"height\": 8 }, \"symbol\": \"tank\", \"labelAt\": { \"x\": 20, \"y\": 18 } }\n      ],\n      \"relations\": [\"dissolve\", \"evaporate\"],\n      \"traces\": [\n        { \"relation\": \"dissolve\", \"kind\": \"flow\", \"points\": [{ \"x\": 7, \"y\": 12 }, { \"x\": 9, \"y\": 12 }] },\n        { \"relation\": \"evaporate\", \"kind\": \"flow\", \"points\": [{ \"x\": 15, \"y\": 12 }, { \"x\": 17, \"y\": 12 }] }\n      ],\n      \"notes\": [\"keep\", \"dissolve-fact\", \"evaporate-fact\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"concept-graph\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"relationships\": [\"dissolve\", \"evaporate\"],\n      \"entities\": [\"grains\", \"solution\", \"crystals\"]\n    }\n  }\n]\n```",
+      "elapsedMs": 18387
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "grains",
+                "shape": "rect",
+                "x": 20,
+                "y": 60,
+                "width": 120,
+                "height": 120
+              },
+              {
+                "entity": "solution",
+                "shape": "rect",
+                "x": 170,
+                "y": 60,
+                "width": 120,
+                "height": 120
+              },
+              {
+                "entity": "crystals",
+                "shape": "rect",
+                "x": 320,
+                "y": 60,
+                "width": 120,
+                "height": 120
+              }
+            ],
+            "relations": [
+              "dissolve",
+              "evaporate"
+            ],
+            "order": {
+              "sequence": [
+                "grains",
+                "solution",
+                "crystals"
+              ],
+              "links": [
+                "dissolve",
+                "evaporate"
+              ]
+            },
+            "focus": [
+              [
+                "grains"
+              ],
+              [
+                "solution"
+              ],
+              [
+                "crystals"
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "staged-scene",
+        "kind": "staged-scene",
+        "revision": "9b7e9046acf8683ad477b7453145f47580d0a2d5863cf854b331affe35456803",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "schematic-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "grains",
+                "box": {
+                  "x": 1,
+                  "y": 8,
+                  "width": 6,
+                  "height": 8
+                },
+                "symbol": "tank",
+                "labelAt": {
+                  "x": 4,
+                  "y": 18
+                }
+              },
+              {
+                "entity": "solution",
+                "box": {
+                  "x": 9,
+                  "y": 8,
+                  "width": 6,
+                  "height": 8
+                },
+                "symbol": "tank",
+                "labelAt": {
+                  "x": 12,
+                  "y": 18
+                }
+              },
+              {
+                "entity": "crystals",
+                "box": {
+                  "x": 17,
+                  "y": 8,
+                  "width": 6,
+                  "height": 8
+                },
+                "symbol": "tank",
+                "labelAt": {
+                  "x": 20,
+                  "y": 18
+                }
+              }
+            ],
+            "relations": [
+              "dissolve",
+              "evaporate"
+            ],
+            "traces": [
+              {
+                "relation": "dissolve",
+                "kind": "flow",
+                "points": [
+                  {
+                    "x": 7,
+                    "y": 12
+                  },
+                  {
+                    "x": 9,
+                    "y": 12
+                  }
+                ]
+              },
+              {
+                "relation": "evaporate",
+                "kind": "flow",
+                "points": [
+                  {
+                    "x": 15,
+                    "y": 12
+                  },
+                  {
+                    "x": 17,
+                    "y": 12
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              "keep",
+              "dissolve-fact",
+              "evaporate-fact"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "schematic-scene",
+        "kind": "schematic-scene",
+        "revision": "1fbcbcb91ae518229ac8e30e847dee2a286b34d3cbea9649c5994b818668f107",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "dissolve",
+              "evaporate"
+            ],
+            "entities": [
+              "grains",
+              "solution",
+              "crystals"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "7251252e7583fb67cfd800b1a0a160b1da76b988cc30186847dc3769628749ef",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

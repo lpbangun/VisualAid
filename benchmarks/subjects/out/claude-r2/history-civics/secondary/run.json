@@ -1,0 +1,258 @@
+{
+  "format": 1,
+  "cell": "history-civics/secondary",
+  "fingerprint": "a85884190455e3a7bc55f0f8dc40ac5a3e5b986c3378a38323f299f279f67006",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"pipeline\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"nodes\": [\n        { \"entity\": \"houses\", \"column\": 0, \"lane\": 0 },\n        { \"entity\": \"convention\", \"column\": 0, \"lane\": 1 },\n        { \"entity\": \"proposal\", \"column\": 1, \"lane\": 0 },\n        { \"entity\": \"ratify\", \"column\": 2, \"lane\": 0 },\n        { \"entity\": \"effect\", \"column\": 3, \"lane\": 0 }\n      ],\n      \"routes\": [\n        { \"relation\": \"a\" },\n        { \"relation\": \"b\" },\n        { \"relation\": \"c\" },\n        { \"relation\": \"d\" }\n      ],\n      \"spine\": {\n        \"sequence\": [\"houses\", \"proposal\", \"ratify\", \"effect\"],\n        \"links\": [\"a\", \"c\", \"d\"]\n      }\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"block-diagram\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"relationships\": [\"a\", \"b\", \"c\", \"d\"],\n      \"stages\": [\n        [\"houses\", \"convention\"],\n        [\"proposal\"],\n        [\"ratify\"],\n        [\"effect\"]\n      ]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"staged-scene\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"parts\": [\n        { \"entity\": \"houses\", \"shape\": \"rect\", \"x\": 8, \"y\": 30, \"width\": 96, \"height\": 50 },\n        { \"entity\": \"convention\", \"shape\": \"rect\", \"x\": 8, \"y\": 150, \"width\": 96, \"height\": 50 },\n        { \"entity\": \"proposal\", \"shape\": \"rect\", \"x\": 128, \"y\": 90, \"width\": 96, \"height\": 50 },\n        { \"entity\": \"ratify\", \"shape\": \"rect\", \"x\": 248, \"y\": 90, \"width\": 96, \"height\": 50 },\n        { \"entity\": \"effect\", \"shape\": \"rect\", \"x\": 368, \"y\": 90, \"width\": 96, \"height\": 50 }\n      ],\n      \"relations\": [\"a\", \"b\", \"c\", \"d\"],\n      \"order\": {\n        \"sequence\": [\"houses\", \"proposal\", \"ratify\", \"effect\"],\n        \"links\": [\"a\", \"c\", \"d\"]\n      },\n      \"focus\": [\n        [\"houses\", \"convention\"],\n        [\"proposal\"],\n        [\"ratify\"],\n        [\"effect\"]\n      ]\n    }\n  }\n]\n```",
+      "elapsedMs": 18591
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\",\"c\",\"d\"],\"entities\":[\"houses\",\"convention\",\"proposal\",\"ratify\",\"effect\"]}}]\n```",
+      "elapsedMs": 3987
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "pipeline",
+          "caption": "caption",
+          "fields": {
+            "nodes": [
+              {
+                "entity": "houses",
+                "column": 0,
+                "lane": 0
+              },
+              {
+                "entity": "convention",
+                "column": 0,
+                "lane": 1
+              },
+              {
+                "entity": "proposal",
+                "column": 1,
+                "lane": 0
+              },
+              {
+                "entity": "ratify",
+                "column": 2,
+                "lane": 0
+              },
+              {
+                "entity": "effect",
+                "column": 3,
+                "lane": 0
+              }
+            ],
+            "routes": [
+              {
+                "relation": "a"
+              },
+              {
+                "relation": "b"
+              },
+              {
+                "relation": "c"
+              },
+              {
+                "relation": "d"
+              }
+            ],
+            "spine": {
+              "sequence": [
+                "houses",
+                "proposal",
+                "ratify",
+                "effect"
+              ],
+              "links": [
+                "a",
+                "c",
+                "d"
+              ]
+            }
+          }
+        },
+        "ok": false,
+        "requestedKind": "pipeline",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields/nodes",
+            "message": "Every pipeline node needs a path from the first spine step.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "entities": [
+              "houses",
+              "convention",
+              "proposal",
+              "ratify",
+              "effect"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "0ab05753b8d603fd68325c14594b8ae53a4bf7eebcf1fc4be81462986de6650e",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "block-diagram",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "stages": [
+              [
+                "houses",
+                "convention"
+              ],
+              [
+                "proposal"
+              ],
+              [
+                "ratify"
+              ],
+              [
+                "effect"
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "block-diagram",
+        "kind": "block-diagram",
+        "revision": "ce9aa8735ea544c0f769ed0c0a376454b4b01e72df8a44eb581a10291a19fe06",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "houses",
+                "shape": "rect",
+                "x": 8,
+                "y": 30,
+                "width": 96,
+                "height": 50
+              },
+              {
+                "entity": "convention",
+                "shape": "rect",
+                "x": 8,
+                "y": 150,
+                "width": 96,
+                "height": 50
+              },
+              {
+                "entity": "proposal",
+                "shape": "rect",
+                "x": 128,
+                "y": 90,
+                "width": 96,
+                "height": 50
+              },
+              {
+                "entity": "ratify",
+                "shape": "rect",
+                "x": 248,
+                "y": 90,
+                "width": 96,
+                "height": 50
+              },
+              {
+                "entity": "effect",
+                "shape": "rect",
+                "x": 368,
+                "y": 90,
+                "width": 96,
+                "height": 50
+              }
+            ],
+            "relations": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "order": {
+              "sequence": [
+                "houses",
+                "proposal",
+                "ratify",
+                "effect"
+              ],
+              "links": [
+                "a",
+                "c",
+                "d"
+              ]
+            },
+            "focus": [
+              [
+                "houses",
+                "convention"
+              ],
+              [
+                "proposal"
+              ],
+              [
+                "ratify"
+              ],
+              [
+                "effect"
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "staged-scene",
+        "kind": "staged-scene",
+        "revision": "e437bdcc1346282ac8fa800d16420b848bc9adec36b4400246868d27b4292ce4",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

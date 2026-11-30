@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "c4a3389d8b7c608000f8e8173737d5f341fe26d161fd3672e24f4237fa9faa20",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":0,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":0,\"verdict\":\"weak\",\"reason\":\"The first view highlights only the swollen seed and does not show the root coming out first. The boxes labelled 2 (shoot) and 4 (young root) clash with the stage tabs, where 2 is Young root and 4 is True leaves, and the arrow line runs through the words 'Swollen seed', so a primary learner could take the wrong order even though shoot above and root below is drawn correctly.\",\"better_kind\":\"staged-scene\"}",
+  "elapsedMs": 7024
+}

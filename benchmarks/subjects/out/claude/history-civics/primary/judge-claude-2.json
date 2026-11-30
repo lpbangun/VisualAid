@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "4dc6084dd02e696c319759b39106ae6ccd15e6a13ffb1a8a2b97f3ef9b0c12d2",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The arrowed chain 1→2→3→◇4→Signs shows that the request, proposal, comments and council vote all come before signs, but in the first view only the Request step is described, the nodes are numbers you have to look up in the key, the last node is labelled \\\"Signs\\\" instead of 5, and nothing shows that the vote must pass or that only the vote decides the rule.\"}",
+  "elapsedMs": 7404
+}

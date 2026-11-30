@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "fce7b97a62a13ad6d401d2387ede67b4e14b20b97befa7cd7826df8f1eed9f97",
+  "raw": "{\"answers_question\":0,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The stat card shows only '12 Position: 6' and '+4 vs 4 (8)'. It never shows the sorted row, the ruled-out cards 2, 4, 6 and 8, or the remaining positions 5–7, so the learner can't see which cards are ruled out or why sorting allows it, and the '+4' difference doesn't explain the search.\"}",
+  "elapsedMs": 4193
+}

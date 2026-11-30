@@ -1,0 +1,214 @@
+{
+  "version": 2,
+  "id": "chemistry-secondary",
+  "title": "The limiting reactant",
+  "objective": "Use a balanced equation as a count of reaction groups.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "For the given reactant counts, which molecule runs out and how many water molecules can form?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "The limiting reactant",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "The limiting reactant",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "formula",
+      "text": "2 H₂ + O₂ → 2 H₂O",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "groups",
+      "text": "Two complete reaction groups can form.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "limiting",
+      "text": "Oxygen is limiting; four water molecules form.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "h-label",
+      "text": "H₂",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "h-detail",
+      "text": "Hydrogen molecules.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "o-label",
+      "text": "O₂",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "o-detail",
+      "text": "Oxygen molecules.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "w-label",
+      "text": "H₂O",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "w-detail",
+      "text": "Water molecules.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "before-title",
+      "text": "Before reaction",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "after-title",
+      "text": "After reaction",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "h",
+      "label": "h-label",
+      "description": "h-detail"
+    },
+    {
+      "id": "o",
+      "label": "o-label",
+      "description": "o-detail"
+    },
+    {
+      "id": "w",
+      "label": "w-label",
+      "description": "w-detail"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "before",
+      "claim": "before-title",
+      "kind": "category",
+      "x": {
+        "label": "Species"
+      },
+      "y": {
+        "label": "Count",
+        "unit": "molecules"
+      },
+      "rows": [
+        {
+          "entity": "h",
+          "y": 6
+        },
+        {
+          "entity": "o",
+          "y": 2
+        },
+        {
+          "entity": "w",
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "claim": "after-title",
+      "kind": "category",
+      "x": {
+        "label": "Species"
+      },
+      "y": {
+        "label": "Count",
+        "unit": "molecules"
+      },
+      "rows": [
+        {
+          "entity": "h",
+          "y": 2
+        },
+        {
+          "entity": "o",
+          "y": 0
+        },
+        {
+          "entity": "w",
+          "y": 4
+        }
+      ]
+    }
+  ]
+}

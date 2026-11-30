@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "684c0e6d359a3e13eac0774a25d66d781a8e9798cdc4f976907241d249683b8d",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":0,\"right_kind_for_job\":0,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The shaded band over positions 5–7 and the labels 'The middle card is 8' and 'Card 12 is at position 6' show which cards remain, but nothing marks positions 1–4 as ruled out or shows that 12 > 8 in a sorted row is the reason, and the continuous line chart (with axis ticks like 2.5 and 7.5) makes a primary learner read separate cards as a measured trend.\"}",
+  "elapsedMs": 7225
+}

@@ -1,0 +1,227 @@
+{
+  "version": 2,
+  "id": "history-civics-secondary",
+  "title": "From proposal to ratification",
+  "objective": "Distinguish proposing an amendment from making it part of the U.S. Constitution.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Why does a successful proposal not settle whether the amendment takes effect?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "From proposal to ratification",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "From proposal to ratification",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "houses-label",
+      "text": "Congress route",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "houses-detail",
+      "text": "Two thirds in each house propose the amendment.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "convention-label",
+      "text": "Convention route",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "convention-detail",
+      "text": "Applications from two thirds of state legislatures prompt Congress to call a proposing convention.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "proposal-label",
+      "text": "Proposed amendment",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "proposal-detail",
+      "text": "A proposal is not yet part of the Constitution.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ratify-label",
+      "text": "Ratification",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ratify-detail",
+      "text": "Three fourths of the states ratify by the mode selected by Congress.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "effect-label",
+      "text": "Amendment takes effect",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "effect-detail",
+      "text": "A ratified amendment becomes part of the Constitution.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a-fact",
+      "text": "Each house meets the congressional proposal threshold.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b-fact",
+      "text": "The convention is the alternative route to proposing.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "c-fact",
+      "text": "After proposal comes ratification.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "d-fact",
+      "text": "Ratification by three fourths of the states completes the change.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "houses",
+      "label": "houses-label",
+      "description": "houses-detail"
+    },
+    {
+      "id": "convention",
+      "label": "convention-label",
+      "description": "convention-detail"
+    },
+    {
+      "id": "proposal",
+      "label": "proposal-label",
+      "description": "proposal-detail"
+    },
+    {
+      "id": "ratify",
+      "label": "ratify-label",
+      "description": "ratify-detail"
+    },
+    {
+      "id": "effect",
+      "label": "effect-label",
+      "description": "effect-detail"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "a",
+      "kind": "flow",
+      "from": "houses",
+      "to": "proposal",
+      "claim": "a-fact"
+    },
+    {
+      "id": "b",
+      "kind": "flow",
+      "from": "convention",
+      "to": "proposal",
+      "claim": "b-fact"
+    },
+    {
+      "id": "c",
+      "kind": "flow",
+      "from": "proposal",
+      "to": "ratify",
+      "claim": "c-fact"
+    },
+    {
+      "id": "d",
+      "kind": "flow",
+      "from": "ratify",
+      "to": "effect",
+      "claim": "d-fact"
+    }
+  ],
+  "datasets": []
+}

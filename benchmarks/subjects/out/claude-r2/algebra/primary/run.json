@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "cell": "algebra/primary",
+  "fingerprint": "8b54476a8279cf24be221e8bfa70ffefae2a19811e29f43db2abda9b71782ac2",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"tiles\",\n      \"events\": [\n        { \"label\": \"fixed\", \"row\": 0 },\n        { \"label\": \"grow\", \"row\": 1 }\n      ]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"lookup\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"tiles\",\n      \"row\": 2\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"parameter-probe\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"view\": {\n        \"kind\": \"lookup\",\n        \"fieldsJson\": \"{\\\"dataset\\\":\\\"tiles\\\",\\\"row\\\":1}\"\n      },\n      \"parameters\": [\n        {\n          \"label\": \"tiles-title\",\n          \"pointer\": \"/row\",\n          \"min\": 1,\n          \"max\": 5,\n          \"step\": 1,\n          \"initial\": 1\n        }\n      ],\n      \"datasets\": [\"tiles\"]\n    }\n  }\n]\n```",
+      "elapsedMs": 15509
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "tiles",
+            "events": [
+              {
+                "label": "fixed",
+                "row": 0
+              },
+              {
+                "label": "grow",
+                "row": 1
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "26ae7e99993ee39a5dede3b3d5432c46eb44916deb5567a80e62931936047170",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "lookup",
+          "caption": "caption",
+          "fields": {
+            "dataset": "tiles",
+            "row": 2
+          }
+        },
+        "ok": true,
+        "requestedKind": "lookup",
+        "kind": "lookup",
+        "revision": "050cb66c45c2a0c21b4979601bf0648a03024e17d3578ac50ed5c6c6e5e69643",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "parameter-probe",
+          "caption": "caption",
+          "fields": {
+            "view": {
+              "kind": "lookup",
+              "fieldsJson": "{\"dataset\":\"tiles\",\"row\":1}"
+            },
+            "parameters": [
+              {
+                "label": "tiles-title",
+                "pointer": "/row",
+                "min": 1,
+                "max": 5,
+                "step": 1,
+                "initial": 1
+              }
+            ],
+            "datasets": [
+              "tiles"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "parameter-probe",
+        "kind": "parameter-probe",
+        "revision": "0ccec6ce95ecd8aa68a4088443f46c062c9fe0bcf891fa8d9cbf64d77ebe1864",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

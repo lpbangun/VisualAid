@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "cell": "language-literature/primary",
+  "fingerprint": "0bc0c2c4ece3c432438be73b01ebf7aad80295bd2e8a5a7ae08cd99d8b4ba128",
+  "turns": [
+    {
+      "raw": "[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"annotated-text\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"passage\": \"text\",\n      \"annotations\": [\"cat\", \"verb\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"schematic-scene\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"parts\": [\n        {\n          \"entity\": \"cat\",\n          \"shape\": \"rect\",\n          \"box\": {\"x\": 1, \"y\": 8, \"width\": 11, \"height\": 5}\n        },\n        {\n          \"entity\": \"verb\",\n          \"shape\": \"rect\",\n          \"box\": {\"x\": 13, \"y\": 8, \"width\": 10, \"height\": 5}\n        }\n      ],\n      \"notes\": [\"subject\", \"action\"]\n    }\n  }\n]\n",
+      "elapsedMs": 31692
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-text",
+          "caption": "caption",
+          "fields": {
+            "passage": "text",
+            "annotations": [
+              "cat",
+              "verb"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "annotated-text",
+        "kind": "annotated-text",
+        "revision": "cb47806a97977ceadb14bb063aca2bd180775ffd5a209cb595630a80d6c658c8",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "schematic-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "cat",
+                "shape": "rect",
+                "box": {
+                  "x": 1,
+                  "y": 8,
+                  "width": 11,
+                  "height": 5
+                }
+              },
+              {
+                "entity": "verb",
+                "shape": "rect",
+                "box": {
+                  "x": 13,
+                  "y": 8,
+                  "width": 10,
+                  "height": 5
+                }
+              }
+            ],
+            "notes": [
+              "subject",
+              "action"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "schematic-scene",
+        "kind": "schematic-scene",
+        "revision": "c1eff7f463c53377a0f54fbc8219a8ffd91bc0e256dbe5d3c6357eb56636ca8e",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

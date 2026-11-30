@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "82c115c191dfd86c02789f9cdb38f3971af260050c615581f239544a89f045ff",
+  "raw": "{\"answers_question\":0,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The figure shows only a single stat, 6.321 V, with an unexplained subscript '1' and '+6.321 V vs 0 (0 V)'. It has no charging curve, no 10 V asymptote and no gap shrinking by the same factor each tau, so only the caption states the 63.2% idea and the question about why the voltage does not grow linearly goes unanswered.\"}",
+  "elapsedMs": 5165
+}

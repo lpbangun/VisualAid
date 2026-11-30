@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "f2ca11c4446a997230257db9a05b8ba1694de40e4945852d1a2b7ca618effff4",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The plot shows only the log₂ ratio falling by 1 every 2 min. It never shows the concentration values 8, 4, 2, 1 and 0.5 mmol/L or their shrinking drops of 4, 2, 1 and 0.5, so the asked contrast with equal losses is missing. The y-axis also does not say the ratio is C/(1 mmol/L), and an unexplained shaded band covers the whole plot.\"}",
+  "elapsedMs": 6799
+}

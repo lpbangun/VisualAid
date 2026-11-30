@@ -1,0 +1,137 @@
+{
+  "format": 2,
+  "cell": "biology/secondary",
+  "fingerprint": "5e5101e820f3a338e080e0cd87b8add9188f1b096a2bbcf4f25a4550768d05e2",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the stomatal pore pinned at its location on the real Tradescantia leaf surface, with one of the guard cells that borders it pinned right beside it. This shows that the opening sits between a specific pair of cells, not in a random crack.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-photo\",\"caption\":\"answer\",\"fields\":{\"asset\":\"micrograph\",\"description\":\"image\",\"basis\":{\"sha256\":\"18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d\",\"width\":1120,\"height\":940},\"annotations\":[{\"type\":\"pin\",\"entity\":\"pore\",\"geometry\":{\"at\":[0.485,0.51]}},{\"type\":\"pin\",\"entity\":\"guards\",\"geometry\":{\"at\":[0.513,0.537]}}]}}},{\"readerMustSee\":\"The reader must see two labelled relationships. The guard-cell pair is linked to the stomatal pore it borders, and the pore sits inside the epidermis. This shows that pores occur only at the specific guard-cell pairs within the surface layer.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"answer\",\"fields\":{\"relationships\":[\"r\",\"s\"],\"entities\":[\"guards\",\"pore\",\"surface\"]}}}]}",
+      "elapsedMs": 10112
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-photo\",\"caption\":\"answer\",\"fields\":{\"asset\":\"micrograph\",\"description\":\"image\",\"basis\":{\"sha256\":\"18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d\",\"width\":1120,\"height\":940},\"annotations\":[{\"type\":\"pin\",\"entity\":\"pore\",\"geometry\":{\"at\":[0.485,0.51]}},{\"type\":\"pin\",\"entity\":\"guards\",\"geometry\":{\"at\":[0.513,0.537]}}]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"r-fact\",\"fields\":{\"relationships\":[\"r\",\"s\"],\"entities\":[\"guards\",\"pore\",\"surface\"]}}]",
+      "elapsedMs": 6064
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-photo",
+          "caption": "answer",
+          "fields": {
+            "asset": "micrograph",
+            "description": "image",
+            "basis": {
+              "sha256": "18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d",
+              "width": 1120,
+              "height": 940
+            },
+            "annotations": [
+              {
+                "type": "pin",
+                "entity": "pore",
+                "geometry": {
+                  "at": [
+                    0.485,
+                    0.51
+                  ]
+                }
+              },
+              {
+                "type": "pin",
+                "entity": "guards",
+                "geometry": {
+                  "at": [
+                    0.513,
+                    0.537
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "annotated-photo",
+        "kind": "annotated-photo",
+        "revision": "66021ae2ebadbc00ed1c2c1770bfc5e0fbfd43a8ac8a4159acb7c811f6e08246",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "r-fact",
+          "fields": {
+            "relationships": [
+              "r",
+              "s"
+            ],
+            "entities": [
+              "guards",
+              "pore",
+              "surface"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "c8887f263ebf33b620925752cee78e7ca0341d8f8ea55815d1715f9f6d118559",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 7377
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

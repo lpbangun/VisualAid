@@ -1,0 +1,115 @@
+{
+  "format": 2,
+  "cell": "language-literature/university",
+  "fingerprint": "d1dad6d481122886c3600d297857a388c8c94bc433c299fca8fea8ec442c1d92",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see four exact spans in the one sentence: she and would leave keep the narrator's third-person, past-oriented grammar, while Of course and just carry Mara's resigned evaluation. The sentence has no quotation marks or reporting clause.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-text\",\"caption\":\"caption\",\"fields\":{\"passage\":\"excerpt\",\"annotations\":[\"pronoun-span\",\"tense-span\",\"course-span\",\"timing-span\"]}}},{\"readerMustSee\":\"The reader must see two separate sources meeting in the combined sentence. The narrator's grammar keeps third person and a past viewpoint, and Mara's idiom lets the evaluation be heard as hers. Neither source requires quotation or a reporting clause.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\"],\"entities\":[\"frame\",\"voice\",\"line\"]}}}]}",
+      "elapsedMs": 8086
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-text\",\"caption\":\"caption\",\"fields\":{\"passage\":\"excerpt\",\"annotations\":[\"pronoun-span\",\"tense-span\",\"course-span\",\"timing-span\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\"],\"entities\":[\"frame\",\"voice\",\"line\"]}}]",
+      "elapsedMs": 3954
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-text",
+          "caption": "caption",
+          "fields": {
+            "passage": "excerpt",
+            "annotations": [
+              "pronoun-span",
+              "tense-span",
+              "course-span",
+              "timing-span"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "annotated-text",
+        "kind": "annotated-text",
+        "revision": "3f94b80f932a01d84ffefb0989508d9f5fc3bd7bcbd025d786ceef68989f4920",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "a",
+              "b"
+            ],
+            "entities": [
+              "frame",
+              "voice",
+              "line"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "44667c4b5ab8df99bccaf971714f694831e7acd2586b91c42770b8e0dd963efc",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 3478
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

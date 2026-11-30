@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "8485a55a9516794bb032e22e93d4f25e03a598b9d38500410137f84303890c68",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The schematic clearly shows one loop of cell, lamp and switch, with a visible gap at the open switch (3), but the closed state and the lamp being on or off appear only as text notes below it, so learners must infer what changes; the number badges sitting on the wires could also look like extra breaks to primary learners.\"}",
+  "elapsedMs": 7886
+}

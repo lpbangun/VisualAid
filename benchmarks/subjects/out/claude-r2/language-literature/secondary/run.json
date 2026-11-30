@@ -1,0 +1,94 @@
+{
+  "format": 1,
+  "cell": "language-literature/secondary",
+  "fingerprint": "bc7b32ca8e9153b3cda3fdd490bdf42df281e157a4b40073db12819549b20eb7",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"concept-graph\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"relationships\": [\"instrument\", \"noun\"],\n      \"entities\": [\"seeing\", \"phrase\", \"ranger\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"annotated-text\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"passage\": \"text\",\n      \"annotations\": [\"seeing\", \"ranger\", \"phrase\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"predict-reveal\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"question\": \"text\",\n      \"choices\": [\"vp\", \"np\", \"both\"],\n      \"answerChoice\": \"both\",\n      \"explanation\": \"caption\",\n      \"view\": {\n        \"kind\": \"relation-list\",\n        \"fieldsJson\": \"{\\\"relationships\\\":[\\\"instrument\\\",\\\"noun\\\"],\\\"entities\\\":[\\\"seeing\\\",\\\"ranger\\\",\\\"phrase\\\"]}\"\n      }\n    }\n  }\n]\n```",
+      "elapsedMs": 12033
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "instrument",
+              "noun"
+            ],
+            "entities": [
+              "seeing",
+              "phrase",
+              "ranger"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "ddb38578d728cfdc21efa0b2e398e70057f9431f1e2c4e994cc841ee5cf0cd2d",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-text",
+          "caption": "caption",
+          "fields": {
+            "passage": "text",
+            "annotations": [
+              "seeing",
+              "ranger",
+              "phrase"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "annotated-text",
+        "kind": "annotated-text",
+        "revision": "1542947ad486c735ad2e8377e5540026a46fdb7e81a7eae7d5819c4918e82a67",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "predict-reveal",
+          "caption": "caption",
+          "fields": {
+            "question": "text",
+            "choices": [
+              "vp",
+              "np",
+              "both"
+            ],
+            "answerChoice": "both",
+            "explanation": "caption",
+            "view": {
+              "kind": "relation-list",
+              "fieldsJson": "{\"relationships\":[\"instrument\",\"noun\"],\"entities\":[\"seeing\",\"ranger\",\"phrase\"]}"
+            }
+          }
+        },
+        "ok": true,
+        "requestedKind": "predict-reveal",
+        "kind": "predict-reveal",
+        "revision": "ee8a139a0e578cc9ede78fe581b4791ed962795085bdb8ba6e86c2427f6405b9",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

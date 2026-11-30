@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "3b107dacd99fe2fdcf8d8787cb55c669f738ae481b3f9454ffe7e6ce78b11bfa",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The S-to-outer-core edge ('A direct S path cannot cross the liquid outer core') and the P-to-outer-core edge are drawn as identical dashed connectors, so blocking and passing look the same; the P edge's label sits in a footnote below the graph, and the mantle 'surrounds' relation is shown as a box stacked under the core, so the learner never sees the S-versus-P contrast or the geometry directly.\"}",
+  "elapsedMs": 8604
+}

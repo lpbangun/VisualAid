@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "456e00dd530906d1e491bf9395246772c4e6c258cb5ecc838d7848ce2847cb79",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The labeled bars show the buyer price rising from 12 to 16 and the seller price falling from 12 to 10, so the $4/$2 split and the $6 wedge can be read off directly; however, the chart leaves out the equilibrium quantities (12 → 8) and the supply and demand curves that show market clearing, and its 'QUANTITY' tag is misleading because the chart plots only prices.\"}",
+  "elapsedMs": 7208
+}

@@ -1,0 +1,409 @@
+{
+  "version": 2,
+  "id": "computer-science-university",
+  "title": "Shared subproblems in Fibonacci",
+  "objective": "Identify overlapping recursive calls and contrast the call tree with shared state.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Which calls are repeated when computing F(5), and what changes under memoization?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Shared subproblems in Fibonacci",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Shared subproblems in Fibonacci",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f0-label",
+      "text": "F(0)",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f0-detail",
+      "text": "Base value 0.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f1-label",
+      "text": "F(1)",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f1-detail",
+      "text": "Base value 1.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f2-label",
+      "text": "F(2)",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f2-detail",
+      "text": "Needs F(1) and F(0).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f3-label",
+      "text": "F(3)",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f3-detail",
+      "text": "Needs F(2) and F(1).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f4-label",
+      "text": "F(4)",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f4-detail",
+      "text": "Needs F(3) and F(2).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f5-label",
+      "text": "F(5)",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f5-detail",
+      "text": "Needs F(4) and F(3).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a-fact",
+      "text": "F(5) calls F(4).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b-fact",
+      "text": "F(5) calls F(3).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "c-fact",
+      "text": "F(4) also calls F(3).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "d-fact",
+      "text": "F(4) calls F(2).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "e-fact",
+      "text": "F(3) calls F(2).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f-fact",
+      "text": "F(3) calls F(1).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "g-fact",
+      "text": "F(2) calls F(1).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "h-fact",
+      "text": "F(2) calls F(0).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "naive-title",
+      "text": "Naive recursive computations",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cached-title",
+      "text": "Memoized computations, not calls",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "f0",
+      "label": "f0-label",
+      "description": "f0-detail"
+    },
+    {
+      "id": "f1",
+      "label": "f1-label",
+      "description": "f1-detail"
+    },
+    {
+      "id": "f2",
+      "label": "f2-label",
+      "description": "f2-detail"
+    },
+    {
+      "id": "f3",
+      "label": "f3-label",
+      "description": "f3-detail"
+    },
+    {
+      "id": "f4",
+      "label": "f4-label",
+      "description": "f4-detail"
+    },
+    {
+      "id": "f5",
+      "label": "f5-label",
+      "description": "f5-detail"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "a",
+      "kind": "flow",
+      "from": "f5",
+      "to": "f4",
+      "claim": "a-fact"
+    },
+    {
+      "id": "b",
+      "kind": "flow",
+      "from": "f5",
+      "to": "f3",
+      "claim": "b-fact"
+    },
+    {
+      "id": "c",
+      "kind": "flow",
+      "from": "f4",
+      "to": "f3",
+      "claim": "c-fact"
+    },
+    {
+      "id": "d",
+      "kind": "flow",
+      "from": "f4",
+      "to": "f2",
+      "claim": "d-fact"
+    },
+    {
+      "id": "e",
+      "kind": "flow",
+      "from": "f3",
+      "to": "f2",
+      "claim": "e-fact"
+    },
+    {
+      "id": "f",
+      "kind": "flow",
+      "from": "f3",
+      "to": "f1",
+      "claim": "f-fact"
+    },
+    {
+      "id": "g",
+      "kind": "flow",
+      "from": "f2",
+      "to": "f1",
+      "claim": "g-fact"
+    },
+    {
+      "id": "h",
+      "kind": "flow",
+      "from": "f2",
+      "to": "f0",
+      "claim": "h-fact"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "naive",
+      "claim": "naive-title",
+      "kind": "category",
+      "x": {
+        "label": "Argument"
+      },
+      "y": {
+        "label": "Count",
+        "unit": "computations"
+      },
+      "rows": [
+        {
+          "entity": "f0",
+          "y": 3
+        },
+        {
+          "entity": "f1",
+          "y": 5
+        },
+        {
+          "entity": "f2",
+          "y": 3
+        },
+        {
+          "entity": "f3",
+          "y": 2
+        },
+        {
+          "entity": "f4",
+          "y": 1
+        },
+        {
+          "entity": "f5",
+          "y": 1
+        }
+      ]
+    },
+    {
+      "id": "cached",
+      "claim": "cached-title",
+      "kind": "category",
+      "x": {
+        "label": "Argument"
+      },
+      "y": {
+        "label": "Count",
+        "unit": "computations"
+      },
+      "rows": [
+        {
+          "entity": "f0",
+          "y": 1
+        },
+        {
+          "entity": "f1",
+          "y": 1
+        },
+        {
+          "entity": "f2",
+          "y": 1
+        },
+        {
+          "entity": "f3",
+          "y": 1
+        },
+        {
+          "entity": "f4",
+          "y": 1
+        },
+        {
+          "entity": "f5",
+          "y": 1
+        }
+      ]
+    }
+  ]
+}

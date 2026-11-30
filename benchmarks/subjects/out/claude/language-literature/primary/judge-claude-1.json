@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "906048983403037fe112efbd62d9b3f29ca29787efecdaee216b159ea8914861",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The title says 'The cat does the chasing', and notes 1 and 2 correctly label 'The sleepy cat' as the chaser and 'chased' as the action word, but all four phrases use the same pink highlight, so the naming and action parts don't stand out from the extra details ('the ribbon', 'under the table') and the learner has to read the notes to find the cat-to-chased link.\"}",
+  "elapsedMs": 5379
+}

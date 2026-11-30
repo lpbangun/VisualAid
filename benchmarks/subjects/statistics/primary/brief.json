@@ -1,0 +1,161 @@
+{
+  "version": 2,
+  "id": "statistics-primary",
+  "title": "The spinner that is not fair",
+  "objective": "Treat equal-sized sectors, not colour names, as equally likely outcomes.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Which colour is most likely, and how could you tell without spinning?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "The spinner that is not fair",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "The spinner that is not fair",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "answer",
+      "text": "Blue is most likely because four of the eight equal wedges say blue.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "blue-label",
+      "text": "Blue",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "blue-detail",
+      "text": "Four equal wedges.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "green-label",
+      "text": "Green",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "green-detail",
+      "text": "Three equal wedges.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "yellow-label",
+      "text": "Yellow",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "yellow-detail",
+      "text": "One equal wedge.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "wedges-title",
+      "text": "Spinner wedges by colour",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "blue",
+      "label": "blue-label",
+      "description": "blue-detail"
+    },
+    {
+      "id": "green",
+      "label": "green-label",
+      "description": "green-detail"
+    },
+    {
+      "id": "yellow",
+      "label": "yellow-label",
+      "description": "yellow-detail"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "wedges",
+      "claim": "wedges-title",
+      "kind": "category",
+      "x": {
+        "label": "Colour"
+      },
+      "y": {
+        "label": "Count",
+        "unit": "wedges"
+      },
+      "rows": [
+        {
+          "entity": "blue",
+          "y": 4
+        },
+        {
+          "entity": "green",
+          "y": 3
+        },
+        {
+          "entity": "yellow",
+          "y": 1
+        }
+      ]
+    }
+  ]
+}

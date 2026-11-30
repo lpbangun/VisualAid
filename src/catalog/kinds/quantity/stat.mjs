@@ -12,14 +12,16 @@ export function compile({ dataset, headline, comparison }, ctx) {
   requireAt(d.rows[headline], '/fields/headline', 'Choose an existing headline row.');
   requireAt(d.rows[comparison] && comparison !== headline, '/fields/comparison', 'Choose an existing row distinct from the headline.');
   const a = d.rows[headline], b = d.rows[comparison];
-  const spec = { title: d.title, measure: axisName(d.y), label:d.y.label, current: { label: rowLabel(d, a), value: a.y }, baseline: { label: rowLabel(d, b), value: b.y },
-    unit: d.y.unit, delta: round(a.y - b.y) };
+  const spec = { title: d.title, measure: axisName(d.y), current: { label: rowLabel(d, a), value: a.y }, baseline: { label: rowLabel(d, b), value: b.y },
+    unit: d.y.unit, delta: round(a.y - b.y), ...(d.kind === 'numeric' && { basis: axisName(d.x) }) };
   return result(spec, [paragraph(`${spec.title} · ${spec.measure}`), table(['Role', axisName(d.x), spec.measure],
     [['Headline', spec.current.label, formatValue(a.y, d.y.unit)], ['Comparison', spec.baseline.label, formatValue(b.y, d.y.unit)]]),
     paragraph(`Headline minus comparison: ${signed(spec.delta, deltaUnit(spec.unit))}${spec.unit === '%' ? ' (percentage points)' : ''}.`)]);
 }
-export function render({ title, measure, label, current, baseline, unit, delta }) {
-  return `<div class="q-stat"><header>${e(title)} · ${e(label ?? measure)}</header><div class="q-headline"><strong>${e(formatValue(current.value,unit))}</strong><bdi>${e(current.label)}</bdi></div><div class="q-comparison"><strong>${delta > 0 ? '↑' : delta < 0 ? '↓' : '—'} ${e(signed(delta,deltaUnit(unit)).replace(/^-/,'−'))}</strong> vs <bdi>${e(baseline.label)}</bdi> (${e(formatValue(baseline.value,unit))})</div></div>`;
+export function render({ title, measure, current, baseline, unit, delta, basis }) {
+  const suffix = ` (${unit})`;
+  const label = unit && unit !== '1' && measure.endsWith(suffix) ? measure.slice(0, -suffix.length) : measure;
+  return `<div class="q-stat"><header>${e(title)} · ${e(label)}</header><div class="q-headline"><strong>${e(formatValue(current.value,unit))}</strong><bdi>${e(basis ? `${basis}: ${current.label}` : current.label)}</bdi></div><div class="q-comparison"><strong>${delta > 0 ? '↑' : delta < 0 ? '↓' : '—'} ${e(signed(delta,deltaUnit(unit)).replace(/^-/,'−'))}</strong> vs <bdi>${e(baseline.label)}</bdi> (${e(formatValue(baseline.value,unit))})</div></div>`;
 }
 export const styles = chartStyles(id, `
 & .q-stat { max-inline-size: 460px; margin-inline: auto; padding: 8px; }

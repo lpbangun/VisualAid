@@ -1,0 +1,126 @@
+{
+  "format": 2,
+  "cell": "algebra/primary",
+  "fingerprint": "7fc097640b65340089bbf048dab261932caf86ee47d87127177011163a76fcc0",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that the bar for 0 beds is already 1 tile tall, which is the entrance that never changes. Each next bar is exactly 3 tiles taller (1, 4, 7, 10, 13), which is the part that grows with every new bed.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"bar\",\"caption\":\"grow\",\"fields\":{\"dataset\":\"tiles\"}}},{\"readerMustSee\":\"The reader must see the input-output pairs side by side. Beds 0 gives 1 tile, the fixed entrance. Each time the bed count goes up by 1, the tile count goes up by 3. Together these match the rule Total = 3 × beds + 1.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"value-table\",\"caption\":\"rule\",\"fields\":{\"datasets\":[\"tiles\"]}}}]}",
+      "elapsedMs": 13079
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"grow\",\"fields\":{\"dataset\":\"tiles\",\"events\":[{\"label\":\"fixed\",\"row\":0}],\"band\":{\"label\":\"grow\",\"from\":0,\"through\":4}}}]",
+      "elapsedMs": 6312
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "bar",
+          "caption": "grow",
+          "fields": {
+            "dataset": "tiles"
+          }
+        },
+        "ok": false,
+        "requestedKind": "bar",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "encoding-mismatch",
+            "path": "/fields/dataset",
+            "message": "Choose a categorical dataset.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "grow",
+          "fields": {
+            "dataset": "tiles",
+            "events": [
+              {
+                "label": "fixed",
+                "row": 0
+              }
+            ],
+            "band": {
+              "label": "grow",
+              "from": 0,
+              "through": 4
+            }
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "272746467a32866bf757dd067ee3a853a29d584322cd9457e8164324fd27c8e0",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "value-table",
+          "caption": "rule",
+          "fields": {
+            "datasets": [
+              "tiles"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "value-table",
+        "kind": "value-table",
+        "revision": "10ad035381af3da33d0ef036c30acd8242a7814db5c6e8ef136b731030c8ee75",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "stat",
+        "kind": "stat",
+        "revision": "43d57492dc2e384d22169805042dc132d12eee712655e60aa5e6039984b8c477",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "stat",
+          "caption": "rule",
+          "fields": {
+            "dataset": "tiles",
+            "headline": 1,
+            "comparison": 0
+          }
+        },
+        "turn": 2,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"stat\",\"caption\":\"rule\",\"fields\":{\"dataset\":\"tiles\",\"headline\":1,\"comparison\":0}}}]",
+    "elapsedMs": 9667
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "revised"
+    }
+  ]
+}

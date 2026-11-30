@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "fingerprint": "8bb83f2033c96976a38bcbbb5b58e60cabd7564f9a94331615b7b5c9503b4803",
+  "raw": "{\"answers_question\":0,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The figure shows a Key 1 → Row 2 → Output 4 lookup with that one row highlighted, but nothing marks the shared entrance tile that stays the same or the group of three tiles added with each bed. The table lists the right values, but the learner has to work out the +3 steps and the +1 entrance on their own.\",\"better_kind\":\"equation-breakdown\"}",
+  "elapsedMs": 3852,
+  "earlier": [
+    {
+      "raw": "{\"answers_question\":0,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The figure only highlights a lookup chain from key 1 to row 2 to output 4 above a Beds/Tiles table. Nothing on it marks the one shared entrance tile as the part that stays the same, and nothing shows that each new bed adds three tiles, so a learner can't see the fixed and growing parts.\",\"better_kind\":\"pattern\"}",
+      "elapsedMs": 4118
+    }
+  ]
+}

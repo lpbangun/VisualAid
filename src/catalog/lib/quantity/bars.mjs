@@ -57,7 +57,21 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
       });
     });
     const ledger = i => stack && narrowSegments[i].some(p=>!p.inside);
-    const rowSize = rows.map((r,i) => Math.max(group ? series.length * 24 + 9 : ledger(i) ? 57 : 39, Math.ceil(widthOf(r.label)/(gutter-10))*16+8));
+    const labelWidth = gutter-(group ? 16 : 9);
+    const labelSizes = rows.map(({label}) => {
+      // Estimate actual word-wrapped lines, including long unbroken words.
+      let lines = 1, used = 0;
+      for (const word of label.split(/\s+/)) {
+        const width = widthOf(word);
+        if (used && used + widthOf(' ') + width > labelWidth) { lines++; used = 0; }
+        if (width > labelWidth) {
+          lines += Math.ceil(width / labelWidth)-1;
+          used = width % labelWidth || labelWidth;
+        } else used += (used ? widthOf(' ') : 0) + width;
+      }
+      return lines*16+8;
+    });
+    const rowSize = rows.map((_,i) => Math.max(group ? series.length * 24 + 9 : ledger(i) ? 57 : 39, labelSizes[i] + (ledger(i) ? 27 : 0)));
     let bottom = top;
     const starts = rowSize.map((step,i) => { if (bands?.some(b=>b.start===i)) bottom += 29; const result=bottom; bottom+=step; return result; });
     const a = horizontalAxis(values,left,right,top,bottom,axisOpts);
@@ -68,7 +82,8 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
       text(limitX,top-18,limitText,limitAnchor,'q-strong','data-va-axis-label=""') : '';
     const headings = (bands ?? []).map((b,i) => hueGroup(bandHues[i],text(left+7,starts[b.start]-8,b.label,'start','q-strong q-ink','data-va-axis-label=""'))).join('');
     const marks = rows.map((row,i)=> {
-      const cy = starts[i]+(ledger(i) ? 15 : rowSize[i]/2);
+      const labelHeight = rowSize[i] - (ledger(i) ? 27 : 0);
+      const cy = starts[i]+labelHeight/2;
       const external = narrowSegments[i].filter(p=>!p.inside);
       let used=left;
       external.forEach((p,k) => {
@@ -98,7 +113,7 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
         }
         return hueGroup(h,data+label);
       }).join('');
-      return textBox(0,starts[i],gutter-(group ? 16 : 9),ledger(i) ? 30 : rowSize[i],row.label,'end')+parts+(stack ? text(a.scale(totals[i])+7,cy+5,formatValue(totals[i]),'start','q-value'):'');
+      return textBox(0,starts[i],labelWidth,labelHeight,row.label,'end')+parts+(stack ? text(a.scale(totals[i])+7,cy+5,formatValue(totals[i]),'start','q-value'):'');
     }).join('');
     const key = group ? seriesKey(hues,series) : threshold ? `<ul class="va-legend" aria-label="Cutoff key">${[signHue,hues[0]].map((h,i)=>`<li data-va-hue="${h.id}"><span class="q-rect-key" aria-hidden="true"></span>${i?'At or above cutoff':'Below cutoff'}</li>`).join('')}</ul>` :
       stack ? `<ul class="va-legend" aria-label="Stack key">${series.map((s,j)=>`<li data-va-hue="${hues[j].id}"><span class="q-rect-key" aria-hidden="true"></span>${e(s)}</li>`).join('')}</ul>` : '';

@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "5a3c2f9108e0200feb7e81d643ee58056bf89ab8b9e25dc83839073aef2531cc",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The numbered steps 01–04 clearly show that the young root comes first, then the shoot, then the true leaves, but the positions are only in words ('extends down', 'grows upwards towards the light'), with no root-below and shoot-above picture, and the seed leaves are left out.\"}",
+  "elapsedMs": 8982
+}

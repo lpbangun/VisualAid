@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "5a498053bc579b0510c412d6bb14e153cb1c32af5802f33474772e18118ccc08",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":0,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The big headline number is '0' (snacks at Rides: 4), which is not the answer; the actual trade-off appears only in the small, cryptic line '↓ -3 vs 2 (3)'. That line never says that going from 2 to 4 rides means 2 more rides, so a primary learner has to work out the relation on their own.\"}",
+  "elapsedMs": 9385
+}

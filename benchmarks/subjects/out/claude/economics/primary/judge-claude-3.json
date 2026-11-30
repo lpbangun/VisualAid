@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "394a87aae6bbbd4cb2bf1f53fecea7bdacca4e016c83d0e477aba6e4a5d09bfd",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The headline says two more rides cost three snacks, and the rows (0→6, 2→3, 4→0) are correct, but the snack column is wrongly headed 'Bundles spending all twelve tickets' while 'Snacks' floats above the table as a stray label, so a primary learner can't tell those numbers are snacks or see the 3-snacks-per-2-rides trade-off without working it out.\"}",
+  "elapsedMs": 9632
+}

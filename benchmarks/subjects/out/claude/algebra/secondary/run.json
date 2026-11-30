@@ -1,0 +1,139 @@
+{
+  "format": 2,
+  "cell": "algebra/secondary",
+  "fingerprint": "e1223ebd8a8a96ef01c23bf6203a150a08aaf8c52283c3baa0aaed8c6bda48f1",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the Plan A line (6 + x) and the Plan B line (2 + 2*x) cross at 4 km and $10 for nonnegative distances only. The Plan B line lies below the Plan A line before 4 km and above it after 4 km, so B is cheaper before the crossing and A is cheaper after it.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"plan-a\",\"curves\":[{\"formula\":\"a\",\"name\":\"plan-a-title\"},{\"formula\":\"b\",\"name\":\"plan-b-title\"}],\"domain\":[0,8],\"yDomain\":[0,18]}}},{\"readerMustSee\":\"The reader must see the two cost series on one shared distance-and-cost scale, with the crossing marked at the 4 km row where both cost $10. At 0 km Plan B's point is below Plan A's, and at 8 km Plan A's point is below Plan B's, which shows the ordering flip on either side.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"plan-a\",\"plan-b\"],\"events\":[{\"label\":\"meet\",\"row\":2,\"series\":0},{\"label\":\"below\",\"row\":0,\"series\":1},{\"label\":\"above\",\"row\":4,\"series\":0}]}}},{\"readerMustSee\":\"The reader must see the exact costs of Plan A and Plan B side by side in each distance row. In the 4 km row both costs are $10. In the 0 and 2 km rows Plan B's cost is smaller, and in the 6 and 8 km rows Plan A's cost is smaller.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"value-table\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"plan-a\",\"plan-b\"]}}}]}",
+      "elapsedMs": 11911
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"plan-a\",\"plan-b\"],\"events\":[{\"label\":\"below\",\"row\":1,\"series\":1},{\"label\":\"meet\",\"row\":2,\"series\":0},{\"label\":\"above\",\"row\":3,\"series\":0}]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"plan-a\",\"curves\":[{\"formula\":\"a\",\"name\":\"plan-a-title\"},{\"formula\":\"b\",\"name\":\"plan-b-title\"}],\"domain\":[0,8],\"yDomain\":[0,18]}}]",
+      "elapsedMs": 4926
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "multi-line",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "plan-a",
+              "plan-b"
+            ],
+            "events": [
+              {
+                "label": "below",
+                "row": 1,
+                "series": 1
+              },
+              {
+                "label": "meet",
+                "row": 2,
+                "series": 0
+              },
+              {
+                "label": "above",
+                "row": 3,
+                "series": 0
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "multi-line",
+        "kind": "multi-line",
+        "revision": "f1f45c7c2f6ad2676246d95f703a9732fcd5592eca88d617f9eb23f76f30aa3c",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "plan-a",
+            "curves": [
+              {
+                "formula": "a",
+                "name": "plan-a-title"
+              },
+              {
+                "formula": "b",
+                "name": "plan-b-title"
+              }
+            ],
+            "domain": [
+              0,
+              8
+            ],
+            "yDomain": [
+              0,
+              18
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "50dcc4ff37b183566fc79c26c68dfb5d4b777108e508d5c19c14d4fb5e1e63bc",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 11636
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "aa2818afc88a75dbd7cf299f8e53a6c374776f9839e85750a92f1e4f6fab9f99",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The single tray bar shows Ada's segment wider than Ben's and the same size as Saved, and each has a '3 eighths' or '2 eighths' label, but the bar isn't divided into eight equal pieces, so the reason the comparison works (same-size pieces, one extra eighth) isn't visible, and the large 37.5% and 25% labels are too advanced for primary learners.\"}",
+  "elapsedMs": 7728
+}

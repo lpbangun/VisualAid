@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "cell": "computer-science/primary",
+  "fingerprint": "dcb35f62a5bc0348b6e7116a7766bf3195c84dd6b1e290f449a3f47ae31fca83",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"threshold-bars\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"cards\",\n      \"cutoff\": {\n        \"dataset\": \"cards\",\n        \"row\": 3\n      }\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"number-line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"cards\"\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"lookup\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"cards\",\n      \"row\": 6\n    }\n  }\n]\n```",
+      "elapsedMs": 15320
+    },
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"cards\",\n      \"events\": [\n        { \"label\": \"start\", \"row\": 3 },\n        { \"label\": \"finish\", \"row\": 5 }\n      ],\n      \"band\": { \"label\": \"narrow\", \"from\": 4, \"through\": 6 }\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"value-table\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"cards\"]\n    }\n  }\n]\n```",
+      "elapsedMs": 14383
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "threshold-bars",
+          "caption": "caption",
+          "fields": {
+            "dataset": "cards",
+            "cutoff": {
+              "dataset": "cards",
+              "row": 3
+            }
+          }
+        },
+        "ok": false,
+        "requestedKind": "threshold-bars",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "encoding-mismatch",
+            "path": "/fields/dataset",
+            "message": "Choose a categorical dataset.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "cards",
+            "events": [
+              {
+                "label": "start",
+                "row": 3
+              },
+              {
+                "label": "finish",
+                "row": 5
+              }
+            ],
+            "band": {
+              "label": "narrow",
+              "from": 4,
+              "through": 6
+            }
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "30ce3744b9d3f3c075783b88999087dccceef41c2da4894172676c5f6940359c",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "number-line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "cards"
+          }
+        },
+        "ok": false,
+        "requestedKind": "number-line",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields/dataset",
+            "message": "Use a categorical dataset of named positions.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "value-table",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "cards"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "value-table",
+        "kind": "value-table",
+        "revision": "e90516384faf798f148b914ef298ef70c689a76b8ed67e9a5bd3375eb806c84b",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "lookup",
+          "caption": "caption",
+          "fields": {
+            "dataset": "cards",
+            "row": 6
+          }
+        },
+        "ok": true,
+        "requestedKind": "lookup",
+        "kind": "lookup",
+        "revision": "73956cf2b8bc4261b4984f9381d2c077012f977a2cb6237bca53597134fc2867",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

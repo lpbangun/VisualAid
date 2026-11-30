@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "29f45e7068be4091c88e18c6b625609ef88a137ad420b5e7a371bca07cb96970",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The labelled bars clearly show that Blue has the most wedges (4, compared with Green 3 and Yellow 1), but the chart never shows the 8 equal-sized sectors or the total of 8, so the learner has to work out why counting wedges gives the chance, and all three bars are blue, which could confuse a primary learner about the Green and Yellow bars.\"}",
+  "elapsedMs": 6356
+}

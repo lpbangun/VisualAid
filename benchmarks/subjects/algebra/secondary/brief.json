@@ -1,0 +1,180 @@
+{
+  "version": 2,
+  "id": "algebra-secondary",
+  "title": "Comparing two hire plans",
+  "objective": "Interpret a line intersection and the ordering on either side.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "At what distance do the plans cost the same, and which costs less on either side?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Comparing two hire plans",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Comparing two hire plans",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a",
+      "text": "6 + x",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b",
+      "text": "2 + 2*x",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "meet",
+      "text": "At 4 km both plans cost $10.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "below",
+      "text": "Before 4 km, B costs less.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "above",
+      "text": "After 4 km, A costs less.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "plan-a-title",
+      "text": "Plan A",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "plan-b-title",
+      "text": "Plan B",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "plan-a",
+      "claim": "plan-a-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Distance",
+        "unit": "km"
+      },
+      "y": {
+        "label": "Cost",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 8
+        },
+        {
+          "x": 4,
+          "y": 10
+        },
+        {
+          "x": 6,
+          "y": 12
+        },
+        {
+          "x": 8,
+          "y": 14
+        }
+      ]
+    },
+    {
+      "id": "plan-b",
+      "claim": "plan-b-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Distance",
+        "unit": "km"
+      },
+      "y": {
+        "label": "Cost",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 6
+        },
+        {
+          "x": 4,
+          "y": 10
+        },
+        {
+          "x": 6,
+          "y": 14
+        },
+        {
+          "x": 8,
+          "y": 18
+        }
+      ]
+    }
+  ]
+}

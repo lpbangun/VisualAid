@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "8aff94cbf6ed3c017ec3a9a2f36fb60f271d300598aeb37ee8beb12cb8794e65",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The graph links 'with binoculars' to both 'saw' and 'the ranger', and only the ranger link is labelled on the diagram ('identify a ranger who has them'). The speaker-as-instrument reading appears only in a separate footnote below the diagram. Both dashed links look the same, so the learner has to infer from the node text 'either the act or the noun' that these are two alternative readings rather than one combined structure.\"}",
+  "elapsedMs": 8561
+}

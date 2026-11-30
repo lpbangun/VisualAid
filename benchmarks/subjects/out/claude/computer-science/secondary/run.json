@@ -1,0 +1,204 @@
+{
+  "format": 2,
+  "cell": "computer-science/secondary",
+  "fingerprint": "ac236212fa1e101e18b440df43be5f26905daf1a3d64bae0b80cf7f919079e7f",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the chain of moves in order. 3 is saved first, then 7 shifts right into the last position, then 5 shifts right into the gap 7 left. The chain ends at 2 because 2 is no greater than 3, so 3 fills the gap just after 2.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"hold\",\"seven\",\"five\",\"fill\"],\"links\":[\"a\",\"b\",\"c\"]}}},{\"readerMustSee\":\"The reader must see the insertion build up one shift at a time. The first frame shows only 7 moving after 3 is saved. The next frame adds 5 moving into 7's old gap. The last frame shows the scan stopping at 2 and 3 filling the gap. This shows that exactly two entries shift and why the comparison with 2 ends the scan.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"playback\",\"caption\":\"caption\",\"fields\":{\"frames\":[{\"label\":\"shift7\",\"view\":{\"kind\":\"flow\",\"fieldsJson\":\"{\\\"sequence\\\":[\\\"hold\\\",\\\"seven\\\"],\\\"links\\\":[\\\"a\\\"]}\"}},{\"label\":\"shift5\",\"view\":{\"kind\":\"flow\",\"fieldsJson\":\"{\\\"sequence\\\":[\\\"hold\\\",\\\"seven\\\",\\\"five\\\"],\\\"links\\\":[\\\"a\\\",\\\"b\\\"]}\"}},{\"label\":\"stop\",\"view\":{\"kind\":\"flow\",\"fieldsJson\":\"{\\\"sequence\\\":[\\\"hold\\\",\\\"seven\\\",\\\"five\\\",\\\"fill\\\"],\\\"links\\\":[\\\"a\\\",\\\"b\\\",\\\"c\\\"]}\"}}],\"intervalMs\":2500}}}]}",
+      "elapsedMs": 17897
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"hold\",\"seven\",\"five\",\"fill\"],\"links\":[\"a\",\"b\",\"c\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"hold\",\"shape\":\"rect\",\"x\":8,\"y\":90,\"width\":100,\"height\":60},{\"entity\":\"seven\",\"shape\":\"rect\",\"x\":120,\"y\":90,\"width\":100,\"height\":60},{\"entity\":\"five\",\"shape\":\"rect\",\"x\":232,\"y\":90,\"width\":100,\"height\":60},{\"entity\":\"fill\",\"shape\":\"rect\",\"x\":344,\"y\":90,\"width\":100,\"height\":60}],\"relations\":[\"a\",\"b\",\"c\"],\"order\":{\"sequence\":[\"hold\",\"seven\",\"five\",\"fill\"],\"links\":[\"a\",\"b\",\"c\"]},\"focus\":[[\"hold\"],[\"seven\"],[\"five\"],[\"fill\"]]}}]",
+      "elapsedMs": 7106
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "hold",
+              "seven",
+              "five",
+              "fill"
+            ],
+            "links": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "flow",
+        "kind": "flow",
+        "revision": "b9ea3c517f2ada309e106b7b20cabb6fc10a4d4259ada21c701017782777f2e7",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "hold",
+                "shape": "rect",
+                "x": 8,
+                "y": 90,
+                "width": 100,
+                "height": 60
+              },
+              {
+                "entity": "seven",
+                "shape": "rect",
+                "x": 120,
+                "y": 90,
+                "width": 100,
+                "height": 60
+              },
+              {
+                "entity": "five",
+                "shape": "rect",
+                "x": 232,
+                "y": 90,
+                "width": 100,
+                "height": 60
+              },
+              {
+                "entity": "fill",
+                "shape": "rect",
+                "x": 344,
+                "y": 90,
+                "width": 100,
+                "height": 60
+              }
+            ],
+            "relations": [
+              "a",
+              "b",
+              "c"
+            ],
+            "order": {
+              "sequence": [
+                "hold",
+                "seven",
+                "five",
+                "fill"
+              ],
+              "links": [
+                "a",
+                "b",
+                "c"
+              ]
+            },
+            "focus": [
+              [
+                "hold"
+              ],
+              [
+                "seven"
+              ],
+              [
+                "five"
+              ],
+              [
+                "fill"
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "staged-scene",
+        "kind": "staged-scene",
+        "revision": "b1fa1ede59bab09342f8fc8d549e9001b18b46ededbe7b51622f020bb6f0a48e",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "relation-list",
+        "kind": "relation-list",
+        "revision": "a48628c960f90165d417fd56bba1d0d664de994882e240930cadd071d15e3a31",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "relation-list",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entities": [
+              "hold",
+              "seven",
+              "five",
+              "fill"
+            ]
+          }
+        },
+        "turn": 2,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"relation-list\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\",\"c\"],\"entities\":[\"hold\",\"seven\",\"five\",\"fill\"]}}}]",
+    "elapsedMs": 10343
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "revised"
+    }
+  ]
+}

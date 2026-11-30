@@ -1,0 +1,227 @@
+{
+  "version": 2,
+  "id": "earth-science-primary",
+  "title": "Water running down a hill",
+  "objective": "Trace two paths that join into one downstream channel.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "How can rain on two different slopes reach the same lake?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Water running down a hill",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Water running down a hill",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "west-label",
+      "text": "West Brook",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "west-detail",
+      "text": "The west slope drains into a small brook.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "east-label",
+      "text": "East Brook",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "east-detail",
+      "text": "The east slope drains into a small brook.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "fork-label",
+      "text": "Fork",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "fork-detail",
+      "text": "Both brooks meet at the fork.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "stream-label",
+      "text": "Bigger Stream",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "stream-detail",
+      "text": "One channel carries water away from the fork.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "lake-label",
+      "text": "Lake",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "lake-detail",
+      "text": "The lake is downhill from the fork.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "wf-fact",
+      "text": "Water flows from the West Brook into the fork.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ef-fact",
+      "text": "Water flows from the East Brook into the fork.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "fs-fact",
+      "text": "Water leaves the fork in the Bigger Stream.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "sl-fact",
+      "text": "The Bigger Stream empties into the lake.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "west",
+      "label": "west-label",
+      "description": "west-detail"
+    },
+    {
+      "id": "east",
+      "label": "east-label",
+      "description": "east-detail"
+    },
+    {
+      "id": "fork",
+      "label": "fork-label",
+      "description": "fork-detail"
+    },
+    {
+      "id": "stream",
+      "label": "stream-label",
+      "description": "stream-detail"
+    },
+    {
+      "id": "lake",
+      "label": "lake-label",
+      "description": "lake-detail"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "wf",
+      "kind": "flow",
+      "from": "west",
+      "to": "fork",
+      "claim": "wf-fact"
+    },
+    {
+      "id": "ef",
+      "kind": "flow",
+      "from": "east",
+      "to": "fork",
+      "claim": "ef-fact"
+    },
+    {
+      "id": "fs",
+      "kind": "flow",
+      "from": "fork",
+      "to": "stream",
+      "claim": "fs-fact"
+    },
+    {
+      "id": "sl",
+      "kind": "flow",
+      "from": "stream",
+      "to": "lake",
+      "claim": "sl-fact"
+    }
+  ],
+  "datasets": []
+}

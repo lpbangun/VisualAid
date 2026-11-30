@@ -1,0 +1,107 @@
+{
+  "format": 2,
+  "cell": "statistics/secondary",
+  "fingerprint": "913bd8b40fe7cd575b7f888eb149337919697c23c4db6615b5016fcf9a58a653",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that the median line sits at 6 minutes for both Class A and Class B on one aligned time scale, while Class B's box (first to third quartile) is much wider than Class A's. This shows Class B has the wider middle half.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"box\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"class-a\",\"class-b\"]}}},{\"readerMustSee\":\"The reader must see all five individual times for each class on one shared minute scale. Both classes have their middle (third) time at 6. Class A's times sit close together, from 4 to 8, while Class B's times spread far apart, from 1 to 11. So Class B's middle values are more spread out even though the centre is the same.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"dot-strip\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"class-a\",\"class-b\"]}}}]}",
+      "elapsedMs": 9597
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"box\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"class-a\",\"class-b\"]}},{\"version\":1,\"task\":\"answer\",\"kind\":\"dot-strip\",\"caption\":\"ranges\",\"fields\":{\"datasets\":[\"class-a\",\"class-b\"]}}]",
+      "elapsedMs": 5901
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "box",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "class-a",
+              "class-b"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "box",
+        "kind": "box",
+        "revision": "6dd26a69b9a8f43973c2cc03ada946148c6c1761a0f00b98993b11332ed646df",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 2 or 3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "dot-strip",
+          "caption": "ranges",
+          "fields": {
+            "datasets": [
+              "class-a",
+              "class-b"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "dot-strip",
+        "kind": "dot-strip",
+        "revision": "86023652dee32cb5b6f75886645a064718f1722d24f68766fb1081b48eaf361d",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 9359
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

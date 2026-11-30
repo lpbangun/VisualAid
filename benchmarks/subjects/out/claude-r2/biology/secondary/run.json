@@ -1,0 +1,218 @@
+{
+  "format": 1,
+  "cell": "biology/secondary",
+  "fingerprint": "920624f8c0c37c4765fd7ae20455c1b9408c061326bb4163f6767e6c661f2215",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"annotated-photo\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"asset\": \"micrograph\",\n      \"description\": \"image\",\n      \"basis\": {\n        \"sha256\": \"18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d\",\n        \"width\": 1120,\n        \"height\": 940\n      },\n      \"annotations\": [\n        {\n          \"type\": \"pin\",\n          \"entity\": \"pore\",\n          \"geometry\": { \"at\": [0.485, 0.51] }\n        },\n        {\n          \"type\": \"pin\",\n          \"entity\": \"guards\",\n          \"geometry\": { \"at\": [0.513, 0.537] }\n        }\n      ]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"hotspot-photo\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"asset\": \"micrograph\",\n      \"description\": \"image\",\n      \"basis\": {\n        \"sha256\": \"18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d\",\n        \"width\": 1120,\n        \"height\": 940\n      },\n      \"annotations\": [\n        {\n          \"type\": \"hotspot\",\n          \"entity\": \"pore\",\n          \"geometry\": { \"at\": [0.485, 0.51] }\n        },\n        {\n          \"type\": \"hotspot\",\n          \"entity\": \"guards\",\n          \"geometry\": { \"at\": [0.513, 0.537] }\n        }\n      ]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"concept-graph\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"relationships\": [\"r\", \"s\"],\n      \"entities\": [\"pore\", \"guards\", \"surface\"]\n    }\n  }\n]\n```",
+      "elapsedMs": 12562
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"hotspot-photo\",\"caption\":\"caption\",\"fields\":{\"asset\":\"micrograph\",\"description\":\"image\",\"basis\":{\"sha256\":\"18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d\",\"width\":1120,\"height\":940},\"annotations\":[{\"type\":\"hotspot\",\"entity\":\"pore\",\"geometry\":{\"polygon\":[[0.485,0.495],[0.5,0.51],[0.485,0.525],[0.47,0.51]]}},{\"type\":\"hotspot\",\"entity\":\"guards\",\"geometry\":{\"polygon\":[[0.513,0.522],[0.528,0.537],[0.513,0.552],[0.498,0.537]]}}]}}]\n```",
+      "elapsedMs": 10345
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-photo",
+          "caption": "caption",
+          "fields": {
+            "asset": "micrograph",
+            "description": "image",
+            "basis": {
+              "sha256": "18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d",
+              "width": 1120,
+              "height": 940
+            },
+            "annotations": [
+              {
+                "type": "pin",
+                "entity": "pore",
+                "geometry": {
+                  "at": [
+                    0.485,
+                    0.51
+                  ]
+                }
+              },
+              {
+                "type": "pin",
+                "entity": "guards",
+                "geometry": {
+                  "at": [
+                    0.513,
+                    0.537
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "annotated-photo",
+        "kind": "annotated-photo",
+        "revision": "43583162500471379dca0af6a8e923fe51ee4d3c4616d27df08f21a3779a9c42",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "hotspot-photo",
+          "caption": "caption",
+          "fields": {
+            "asset": "micrograph",
+            "description": "image",
+            "basis": {
+              "sha256": "18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d",
+              "width": 1120,
+              "height": 940
+            },
+            "annotations": [
+              {
+                "type": "hotspot",
+                "entity": "pore",
+                "geometry": {
+                  "at": [
+                    0.485,
+                    0.51
+                  ]
+                }
+              },
+              {
+                "type": "hotspot",
+                "entity": "guards",
+                "geometry": {
+                  "at": [
+                    0.513,
+                    0.537
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "hotspot-photo",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "annotation-geometry",
+            "path": "/fields/annotations/0/geometry",
+            "message": "Use a valid in-frame geometry for this mark and a concise entity label and description.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "hotspot-photo",
+          "caption": "caption",
+          "fields": {
+            "asset": "micrograph",
+            "description": "image",
+            "basis": {
+              "sha256": "18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d",
+              "width": 1120,
+              "height": 940
+            },
+            "annotations": [
+              {
+                "type": "hotspot",
+                "entity": "pore",
+                "geometry": {
+                  "polygon": [
+                    [
+                      0.485,
+                      0.495
+                    ],
+                    [
+                      0.5,
+                      0.51
+                    ],
+                    [
+                      0.485,
+                      0.525
+                    ],
+                    [
+                      0.47,
+                      0.51
+                    ]
+                  ]
+                }
+              },
+              {
+                "type": "hotspot",
+                "entity": "guards",
+                "geometry": {
+                  "polygon": [
+                    [
+                      0.513,
+                      0.522
+                    ],
+                    [
+                      0.528,
+                      0.537
+                    ],
+                    [
+                      0.513,
+                      0.552
+                    ],
+                    [
+                      0.498,
+                      0.537
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "hotspot-photo",
+        "kind": "hotspot-photo",
+        "revision": "6612dc28a3ad5aa32c33b517268ef3cec0ca8ec85b75cf1b6a60546cca7ab35f",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "r",
+              "s"
+            ],
+            "entities": [
+              "pore",
+              "guards",
+              "surface"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "351a76e6ff53969e70b0928f4b22aa3091ef38446177a4e3a4f5deb06ab1293c",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "58df3e4c655fce6b8e4ce6a61bc0fd408b24399839fa490a3ce01dce9e277362",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The number line places the four prices correctly, with 'After single 40%' at 60 to the left of 'After second 20%' at about 64, so the two offers are clearly different; but the two offers' paths are mixed on one line, 64 has no tick label, and nothing marks the $20 first cut against the $16 second cut, so the change of base that explains the difference has to be worked out by the learner.\"}",
+  "elapsedMs": 10606
+}

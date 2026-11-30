@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "c58e0146adfdd800fbf4f546a7b9ae8bdf5dabecfd76dc0061f272678e04e314",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The bar shows only the 67 positive flags split into 18 true flags (26.87%) and 49 false flags (73.13%), so the learner can see that most flags are false but not why: the 20 defective versus 980 good base-rate pools, the 5% of 980 that become false flags, and the misses and correct clears from the full screening table are all absent.\"}",
+  "elapsedMs": 5934
+}

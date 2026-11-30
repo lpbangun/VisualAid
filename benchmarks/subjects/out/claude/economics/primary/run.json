@@ -1,0 +1,114 @@
+{
+  "format": 2,
+  "cell": "economics/primary",
+  "fingerprint": "7bde70a7154b8ede4aaf6fd2bf79ff1b4a0f900f0abb9cc447b7ecc460f6e718",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see that the three bundles spending all twelve tickets fall as rides rise: 0 rides with 6 snacks, 2 rides with 3 snacks, and 4 rides with 0 snacks. Each move of two more rides drops three snacks.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"scatter\",\"caption\":\"trade\",\"fields\":{\"datasets\":[\"bundles\"]}}},{\"readerMustSee\":\"The reader must see the snack count at 4 rides (0) next to the snack count at 2 rides (3). Going from two rides to four rides gives up three snack tickets' worth of snacks.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"stat\",\"caption\":\"trade\",\"fields\":{\"dataset\":\"bundles\",\"headline\":2,\"comparison\":1}}},{\"readerMustSee\":\"The reader must see the exact rides and snacks in each of the three complete bundles, row by row. Reading down, each extra two rides pairs with three fewer snacks while all twelve tickets stay spent.\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"value-table\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"bundles\"]}}}]}\n```",
+      "elapsedMs": 10413
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "scatter",
+          "caption": "trade",
+          "fields": {
+            "datasets": [
+              "bundles"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "scatter",
+        "kind": "scatter",
+        "revision": "63dbb6209d84dbd43ad3185b11cc894e0d86ee1f514a021e7a7cc7e498a60095",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "stat",
+          "caption": "trade",
+          "fields": {
+            "dataset": "bundles",
+            "headline": 2,
+            "comparison": 1
+          }
+        },
+        "ok": true,
+        "requestedKind": "stat",
+        "kind": "stat",
+        "revision": "7b03aad32af82226ee1ae168613a15f280b7c0fd8f51579677082878bf50a91b",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "value-table",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "bundles"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "value-table",
+        "kind": "value-table",
+        "revision": "c000b94f1faf96945389bf36026d28a6645067308667ebfb7602f5841c6f5181",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "value-table",
+        "kind": "value-table",
+        "revision": "8dad464a71686b572403fed823b10a6bf30ee3ca8b40f44efd92410e5b95dcc3",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "value-table",
+          "caption": "trade",
+          "fields": {
+            "datasets": [
+              "bundles"
+            ]
+          }
+        },
+        "turn": 1,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "```json\n[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"},{\"slot\":3,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"value-table\",\"caption\":\"trade\",\"fields\":{\"datasets\":[\"bundles\"]}}}]\n```",
+    "elapsedMs": 8737
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    },
+    {
+      "slot": 3,
+      "status": "revised"
+    }
+  ]
+}

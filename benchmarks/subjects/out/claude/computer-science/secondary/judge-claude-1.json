@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "437b0ae62b284e66460d7f529f769de3597b080c36dfe860c8cc76e346dec67a",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The flow correctly shows that 7 and then 5 shift, but step 04 only says 'Stop at 2 and fill the gap just after it'. It never shows the comparison that 7 and 5 are greater than 3 while 2 is not, and no list states such as 2, 5, 7, _ to 2, 3, 5, 7 appear, so the 'why stop at 2' part of the question is missing.\"}",
+  "elapsedMs": 5874
+}

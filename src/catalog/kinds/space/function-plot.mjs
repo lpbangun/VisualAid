@@ -16,7 +16,12 @@ export const schema = object({
   curves: list(object({ formula: { ...identifier, description: 'Claim containing a closed expression in x, with no equation prefix.' }, name: identifier }), 1, 4),
   domain: domainField, yDomain: domainField,
 }, ['dataset', 'curves', 'domain']);
-export const styles = partsStyles(id);
+export const styles = partsStyles(id) + `
+[data-va-kind="function-plot"] .pa-formulas > span { flex-wrap:wrap; min-inline-size:0; max-inline-size:100%; }
+[data-va-kind="function-plot"] .pa-formula-name { display:inline-flex; align-items:center; gap:8px; min-inline-size:0; }
+[data-va-kind="function-plot"] .pa-formula-name bdi { overflow-wrap:anywhere; }
+[data-va-kind="function-plot"] .pa-formulas math { max-inline-size:100%; overflow-x:auto; }
+`;
 export const fallback = ({ dataset }, spec) => spec.safeLine ? { dataset } : null;
 
 function features(keyPoints) {
@@ -38,6 +43,14 @@ export function compile({ dataset, curves, domain, yDomain }, ctx) {
   orderedDomain(domain, '/fields/domain');
   if (yDomain) orderedDomain(yDomain, '/fields/yDomain');
   const alt = [], diagnostics = [];
+  // A JSON number cannot preserve trailing zeros. Use the finest observed
+  // precision across all the checkpoints, including exponent notation.
+  const decimals = value => {
+    const [mantissa, exponent = '0'] = String(value).split('e');
+    return Math.max(0, (mantissa.split('.')[1]?.length ?? 0) - Number(exponent));
+  };
+  const digits = Math.max(...data.rows.map(({y}) => decimals(y)));
+  const rounding = digits ? 0.5 * 10 ** -digits : 0;
   let safeLine = false;
   const plots = curves.map((curve, i) => {
     const at = `/fields/curves/${i}`, label = ctx.claim(curve.name, `${at}/name`);
@@ -48,7 +61,7 @@ export function compile({ dataset, curves, domain, yDomain }, ctx) {
       for (const row of data.rows) {
         requireAt(inside(row.x, domain), '/fields/dataset', 'Checkpoints must lie within the sampled domain.');
         const r = evaluateExpression(program, { variables: { x: row.x } });
-        requireAt(r.ok && closeTo(r.value, row.y), '/fields/dataset', 'Checkpoints must match the first formula at their x values (within dataset precision).');
+        requireAt(r.ok && (closeTo(r.value, row.y) || Math.abs(r.value - row.y) <= rounding + 1e-12), '/fields/dataset', 'Checkpoints must match the first formula at their x values (within dataset precision).');
         if (yDomain) endpointsEqual &&= inside(row.y, yDomain);
       }
       safeLine = endpointsEqual && verifyTrace(data.rows, sample);
@@ -74,7 +87,7 @@ export function compile({ dataset, curves, domain, yDomain }, ctx) {
 export function render({ x, y, domain, ys, plots, clipped }) {
   const programs=plots.map(o=>compileExpression(o.text,{variables:['x']}).program);
   const dashes=['none','9 5','2 6','12 4 2 4'];
-  const formulas=`<div class="pa-formulas">${plots.map((o,i)=>`<span data-va-inspect-key="${100+i}">${lineSample(colors[i],dashes[i])}<bdi>${escape(o.label)}</bdi>${mathExpression(programs[i],'y')}</span>`).join('')}</div>`;
+  const formulas=`<div class="pa-formulas">${plots.map((o,i)=>`<span data-va-inspect-key="${100+i}"><span class="pa-formula-name">${lineSample(colors[i],dashes[i])}<bdi>${escape(o.label)}</bdi></span>${mathExpression(programs[i],'y')}</span>`).join('')}</div>`;
   return partsFigure(w=>{
     const p=chart(w,domain,ys,{xTitle:axisName(x),yTitle:axisName(y)});
     const traces=plots.map((o,i)=>clipTrace(adaptiveTrace([programs[i]],'x',domain,p.pos,{knots:o.marks.map(m=>m.x),window:[ys]}).map(s=>s.map(([x,y])=>[...p.pos(x,y),x,y])),p));

@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "d53c78ad4013bb1951c38308343604ba1e092172516bac6ae417f7db8df38580",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":2,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The two stacked frames show the same single loop with only the switch changed: in the 'Open' frame the switch lever is angled away and leaves a visible gap in the right-hand wire. However, the lamp symbol looks the same in both frames, so the lamp turning off is stated only in the captions ('lamp on' / 'lamp off'). The abstract schematic symbols and numbered hexagons also need some decoding for a primary learner.\"}",
+  "elapsedMs": 8472
+}

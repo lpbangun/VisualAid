@@ -340,7 +340,7 @@ Pass v2 asset inputs and `{ evaluated: handle }` inputs together in `options.ass
 
 ### Host and mount
 
-`createCatalogHost(brief, { capabilities, reducedMotion, assets, evidence })` lives at `@visualaid/core/catalog`. `host.discover()` reports every kind with `built`, `available`, `missing`, `reason` and `schema`; `discover(options)` is the brief-independent variant. The proposal version is 1, the brief version is 2. `host.compile(proposal)` (or `compile(brief, proposal, options)`) yields a frozen host-only result; check `ok` and `diagnostics`. On success it has `requestedKind`, `kind`, `caption`, `spec`, `alt`, `bindings`, `refs`, `media` and `revision`. Invalid host inputs throw. Give writers discovery and cleared evidence, not compiled data, rasters or HTML.
+`createCatalogHost(brief, { capabilities, reducedMotion, assets, evidence })` lives at `@visualaid/core/catalog`. `host.discover()` reports every kind with `built`, `available`, `missing`, `reason`, `schema`, `useWhen`, `notWhen` (with a recommended kind) and `mustShow`. Its `plan` describes how to choose a visibly different view and self-check it against the compiled text alternative; `discover(options)` is the brief-independent variant. The proposal version is 1, the brief version is 2. `host.compile(proposal)` (or `compile(brief, proposal, options)`) yields a frozen host-only result; check `ok` and `diagnostics`. On success it has `requestedKind`, `kind`, `caption`, `spec`, `alt`, `bindings`, `refs`, `media` and `revision`. Invalid host inputs throw. Give writers discovery and cleared evidence, not compiled data, rasters or HTML.
 
 Use `render(result)` on a successful result from this registry. Load the catalog `tokens.css`, `frame.css` and `kindStyles()`. Use `mount(root, result, { computeLive, reducedMotion })` where the live registry is present. For a separate browser, bundle the trusted kind functions and `createMountRuntime` from `@visualaid/core/catalog/runtime`; `mountPolicy(result)` provides the declared and required capability lists. The atlas embeds `browserMountSource(kind)` and the expression compiler modules as trusted code; use `scriptJSON` for inline data. Host-authored A2UI transport is separate from the DOM contract and checks its sealed payload.
 
@@ -416,6 +416,22 @@ Planned notebooks, eight visuals each, at an introductory and an advanced level:
 | Reading a poem closely | Literature | Language, Structure |
 | Prices and choices | Economics | Quantity, Space, Structure |
 | Reactions and rates | Chemistry | Process, Quantity, Scene |
+
+## Benchmark
+
+The [subject × level corpus](benchmarks/subjects/) has twelve subjects at primary, secondary and university levels. Each cell has a `passage.md`, a complete v2 `brief.json`, and a `task.md`. The brief binds the local lesson as checked source evidence; illustrative values are identified in the passage, not treated as observations. The biology micrograph is a locally admitted, attributed crop; the writer gets its cleared ID and basis, not its pixels. No writer is given image search, image generation or evaluation capabilities.
+
+```sh
+node scripts/catalog-bench.mjs --writer claude --judge claude --concurrency 2
+node scripts/catalog-bench.mjs --writer pi --only algebra/secondary --only biology/secondary
+node --test tests/catalog/bench*.test.mjs
+```
+
+`--only` may be repeated. Run the writer commands only when the installed CLIs are logged in and may make service calls. Claude uses the CLI's subscription login and current default model; Pi requests `openai-codex/gpt-6.2-sol:high`. Writer adapters suppress tools and project context. The initial prompt uses the discovery plan, available kind guidance and cleared evidence. Up to two repair turns address compile errors; then one self-check uses the bound text alternative and `mustShow`. The optional judge sees the cleared proposal, lesson and alternative, and may only read the individual wide screenshot. See the [benchmark README](benchmarks/subjects/README.md) for the protocol, calibration and quota budget.
+
+Open the saved [Claude index](benchmarks/subjects/out/claude/index.html), [Claude Round 2 archive](benchmarks/subjects/out/claude-r2/index.html) or [Pi archive](benchmarks/subjects/out/pi/index.html) with `file://`. Each writer's `out` folder includes per-cell raw model text (without the CLI account/session envelope), parsed proposals, timings, diagnostics, offline pages and viewport screenshots. It also includes `scores.json`, `report.md` and a manual `review.md`. Chromium captures at 1200 and 390 CSS px with device scale 2 using local Playwright; `PLAYWRIGHT_MODULE` and `CHROMIUM_EXECUTABLE` can select preinstalled copies. The CLI never installs them. Reusing the same writer output path resumes existing checkpoints and skips completed writer work. Keep one process per writer output directory. A changed prompt fingerprint requires moving the old cell directory aside. Pass `--offline` to work from saved checkpoints without invoking a writer. With `--judge claude --offline`, replay checks the recorded prompt and PNG without replacing either; it is not a judgment of current renders. Regenerate current visual specimens separately. The default replay tests use neither a browser nor a writer.
+
+Compile rate describes source binding, not task fit or visual quality. The report separates quota-blocked cells, compile failures and layout observations; missing proposals do not enter the compile-rate denominator. Layout checks inspect initial visible geometry, not correctness, contrast certification, or all interactive and assistive states. Read the linked screenshot reviews for examples that compiled but were poor answers. The archived Round 2 writer run resumed after a subscription quota reset and reached all 36 cells. If a run receives a quota error, it starts no new model calls; work already in flight may finish. Rerunning after reset resumes unfinished cells without replacing successful outputs.
 
 ## Build order
 

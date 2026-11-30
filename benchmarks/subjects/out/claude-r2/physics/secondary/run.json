@@ -1,0 +1,110 @@
+{
+  "format": 1,
+  "cell": "physics/secondary",
+  "fingerprint": "27c60ba4320690c32c29d7a3ecdaeedc9f3b4c8cf9a09ca81d874ecec9b5dd4a",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"multi-line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"cart-a\", \"cart-b\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"grouped-bar\",\n    \"caption\": \"key\",\n    \"fields\": {\n      \"datasets\": [\"cart-a\", \"cart-b\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"comparison-matrix\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"cart-a\", \"cart-b\"]\n    }\n  }\n]\n```",
+      "elapsedMs": 15089
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"scatter\",\"caption\":\"key\",\"fields\":{\"datasets\":[\"cart-a\",\"cart-b\"]}}]\n```",
+      "elapsedMs": 5184
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "multi-line",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "cart-a",
+              "cart-b"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "multi-line",
+        "kind": "multi-line",
+        "revision": "3030696d1656712757a0c32d2f8d7c7ee4032e953cdebec0897831c8ca6a45f8",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "grouped-bar",
+          "caption": "key",
+          "fields": {
+            "datasets": [
+              "cart-a",
+              "cart-b"
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "grouped-bar",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "encoding-mismatch",
+            "path": "/fields/datasets/0",
+            "message": "Choose a categorical dataset.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "scatter",
+          "caption": "key",
+          "fields": {
+            "datasets": [
+              "cart-a",
+              "cart-b"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "scatter",
+        "kind": "scatter",
+        "revision": "157d031a7f209e2efab64c5f187930d079999815d5016eafe7989f044e7d306b",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "comparison-matrix",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "cart-a",
+              "cart-b"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "comparison-matrix",
+        "kind": "comparison-matrix",
+        "revision": "f7de9b8436c63f4c86d3caae6061917b0d893a163e0e45eef8e6b6e06f165911",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "version": 2,
+  "id": "geometry-secondary",
+  "title": "Enlarging a right triangle",
+  "objective": "Compare linear and area scales on similar figures.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "When every side triples, why does the area become nine times as large?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Enlarging a right triangle",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Enlarging a right triangle",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "small",
+      "text": "Area = 4 × 3 ÷ 2 = 6",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "large",
+      "text": "Area = 12 × 9 ÷ 2 = 54",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ratio",
+      "text": "Area scale = 3 × 3 = 9",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "o-label",
+      "text": "O",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "o-detail",
+      "text": "Origin (0, 0).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a-label",
+      "text": "A",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a-detail",
+      "text": "Point (4, 0).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b-label",
+      "text": "B",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b-detail",
+      "text": "Point (0, 3).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ap-label",
+      "text": "A′",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ap-detail",
+      "text": "Point (12, 0).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bp-label",
+      "text": "B′",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bp-detail",
+      "text": "Point (0, 9).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "oa-fact",
+      "text": "OA is the original base.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ob-fact",
+      "text": "OB is the original height.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ab-fact",
+      "text": "AB is the original hypotenuse.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "oap-fact",
+      "text": "OA′ is the enlarged base.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "obp-fact",
+      "text": "OB′ is the enlarged height.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "apbp-fact",
+      "text": "A′B′ is the enlarged hypotenuse.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "o",
+      "label": "o-label",
+      "description": "o-detail"
+    },
+    {
+      "id": "a",
+      "label": "a-label",
+      "description": "a-detail"
+    },
+    {
+      "id": "b",
+      "label": "b-label",
+      "description": "b-detail"
+    },
+    {
+      "id": "ap",
+      "label": "ap-label",
+      "description": "ap-detail"
+    },
+    {
+      "id": "bp",
+      "label": "bp-label",
+      "description": "bp-detail"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "oa",
+      "kind": "linked",
+      "from": "o",
+      "to": "a",
+      "claim": "oa-fact"
+    },
+    {
+      "id": "ob",
+      "kind": "linked",
+      "from": "o",
+      "to": "b",
+      "claim": "ob-fact"
+    },
+    {
+      "id": "ab",
+      "kind": "linked",
+      "from": "a",
+      "to": "b",
+      "claim": "ab-fact"
+    },
+    {
+      "id": "oap",
+      "kind": "linked",
+      "from": "o",
+      "to": "ap",
+      "claim": "oap-fact"
+    },
+    {
+      "id": "obp",
+      "kind": "linked",
+      "from": "o",
+      "to": "bp",
+      "claim": "obp-fact"
+    },
+    {
+      "id": "apbp",
+      "kind": "linked",
+      "from": "ap",
+      "to": "bp",
+      "claim": "apbp-fact"
+    }
+  ],
+  "datasets": []
+}

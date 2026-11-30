@@ -1,0 +1,122 @@
+{
+  "version": 2,
+  "id": "physics-university",
+  "title": "Capacitor charging",
+  "objective": "Connect exponential approach with the RC time constant.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "What does one time constant mean on a charging curve, and why does the remaining gap shrink rather than the voltage growing linearly?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Capacitor charging",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Capacitor charging",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "formula",
+      "text": "10*(1-exp(-x))",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tau",
+      "text": "One time constant closes about 63.2% of the remaining gap.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "slope",
+      "text": "The charging slope decreases as the gap shrinks.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "charging-title",
+      "text": "Capacitor charging curve",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "charging",
+      "claim": "charging-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Time t/tau",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Capacitor voltage",
+        "unit": "V"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 6.321
+        },
+        {
+          "x": 2,
+          "y": 8.647
+        },
+        {
+          "x": 3,
+          "y": 9.502
+        },
+        {
+          "x": 4,
+          "y": 9.817
+        },
+        {
+          "x": 5,
+          "y": 9.933
+        }
+      ]
+    }
+  ]
+}

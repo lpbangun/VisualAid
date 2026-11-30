@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "f83ab595e9b1803c3ad8e3576d5a8c053fa7e7bc16e62e52b00929e739da8eb1",
+  "raw": "{\"answers_question\":0,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The first view shows only three plain boxes, 'Solid grains', 'Salt solution' and 'Solid salt', joined by unlabeled arrows, with a step-1 caption about grains before stirring; it never shows that the salt is still in the clear water or that evaporation brings it back, and the 'dissolve' and 'evaporate' arrow labels are missing.\"}",
+  "elapsedMs": 6328
+}

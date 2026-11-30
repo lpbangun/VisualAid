@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "24c32a3a302145e44141e8c13a80165eb0b3b42b7520895a1f6c4ed1ef5433eb",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The bar shows all 1000 parcels with the 931 correct clears filling almost the whole width. The true-flag and false-flag slices are thin, and only #2 is labelled inside the bar. The figure never groups the 18 true and 49 false flags as the 67 positive flags, so a learner cannot see that only 18/67 (about 26.9%) of flags are true without working it out from the key.\"}",
+  "elapsedMs": 9302
+}

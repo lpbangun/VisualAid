@@ -1,0 +1,239 @@
+{
+  "format": 1,
+  "cell": "geometry/secondary",
+  "fingerprint": "4b767f2312ae7aafcc33a11c9c99a4d4449b6ff90446ceb686b05365fa807431",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"coordinate-plane\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"segments\": [\n        { \"from\": \"o\", \"to\": \"a\", \"claim\": \"oa-fact\" },\n        { \"from\": \"o\", \"to\": \"b\", \"claim\": \"ob-fact\" },\n        { \"from\": \"a\", \"to\": \"b\", \"claim\": \"ab-fact\" },\n        { \"from\": \"o\", \"to\": \"ap\", \"claim\": \"oap-fact\" },\n        { \"from\": \"o\", \"to\": \"bp\", \"claim\": \"obp-fact\" },\n        { \"from\": \"ap\", \"to\": \"bp\", \"claim\": \"apbp-fact\" }\n      ],\n      \"polygons\": [\n        { \"vertices\": [\"o\", \"a\", \"b\"], \"claim\": \"small\" },\n        { \"vertices\": [\"o\", \"ap\", \"bp\"], \"claim\": \"large\" }\n      ]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"schematic-scene\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"parts\": [\n        { \"entity\": \"o\", \"shape\": \"ellipse\", \"box\": { \"x\": 2, \"y\": 20, \"width\": 1, \"height\": 1 } },\n        { \"entity\": \"a\", \"shape\": \"ellipse\", \"box\": { \"x\": 6, \"y\": 20, \"width\": 1, \"height\": 1 } },\n        { \"entity\": \"b\", \"shape\": \"ellipse\", \"box\": { \"x\": 2, \"y\": 17, \"width\": 1, \"height\": 1 } },\n        { \"entity\": \"ap\", \"shape\": \"ellipse\", \"box\": { \"x\": 14, \"y\": 20, \"width\": 1, \"height\": 1 } },\n        { \"entity\": \"bp\", \"shape\": \"ellipse\", \"box\": { \"x\": 2, \"y\": 11, \"width\": 1, \"height\": 1 } }\n      ],\n      \"relations\": [\"oa\", \"ob\", \"ab\", \"oap\", \"obp\", \"apbp\"],\n      \"notes\": [\"small\", \"large\", \"ratio\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"concept-graph\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"relationships\": [\"oa\", \"ob\", \"ab\", \"oap\", \"obp\", \"apbp\"],\n      \"entities\": [\"o\", \"a\", \"b\", \"ap\", \"bp\"]\n    }\n  }\n]\n```",
+      "elapsedMs": 24674
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"relation-list\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"oa\",\"ob\",\"ab\",\"oap\",\"obp\",\"apbp\"],\"entities\":[\"o\",\"a\",\"b\",\"ap\",\"bp\"]}}]\n```",
+      "elapsedMs": 11667
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "coordinate-plane",
+          "caption": "caption",
+          "fields": {
+            "segments": [
+              {
+                "from": "o",
+                "to": "a",
+                "claim": "oa-fact"
+              },
+              {
+                "from": "o",
+                "to": "b",
+                "claim": "ob-fact"
+              },
+              {
+                "from": "a",
+                "to": "b",
+                "claim": "ab-fact"
+              },
+              {
+                "from": "o",
+                "to": "ap",
+                "claim": "oap-fact"
+              },
+              {
+                "from": "o",
+                "to": "bp",
+                "claim": "obp-fact"
+              },
+              {
+                "from": "ap",
+                "to": "bp",
+                "claim": "apbp-fact"
+              }
+            ],
+            "polygons": [
+              {
+                "vertices": [
+                  "o",
+                  "a",
+                  "b"
+                ],
+                "claim": "small"
+              },
+              {
+                "vertices": [
+                  "o",
+                  "ap",
+                  "bp"
+                ],
+                "claim": "large"
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "coordinate-plane",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields",
+            "message": "Choose one numeric dataset or two categorical component datasets.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "relation-list",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "oa",
+              "ob",
+              "ab",
+              "oap",
+              "obp",
+              "apbp"
+            ],
+            "entities": [
+              "o",
+              "a",
+              "b",
+              "ap",
+              "bp"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "relation-list",
+        "kind": "relation-list",
+        "revision": "82f8c388f6da5774889ae8b85b143644cb218a36e0d51b052293423fea631ea4",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "schematic-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "o",
+                "shape": "ellipse",
+                "box": {
+                  "x": 2,
+                  "y": 20,
+                  "width": 1,
+                  "height": 1
+                }
+              },
+              {
+                "entity": "a",
+                "shape": "ellipse",
+                "box": {
+                  "x": 6,
+                  "y": 20,
+                  "width": 1,
+                  "height": 1
+                }
+              },
+              {
+                "entity": "b",
+                "shape": "ellipse",
+                "box": {
+                  "x": 2,
+                  "y": 17,
+                  "width": 1,
+                  "height": 1
+                }
+              },
+              {
+                "entity": "ap",
+                "shape": "ellipse",
+                "box": {
+                  "x": 14,
+                  "y": 20,
+                  "width": 1,
+                  "height": 1
+                }
+              },
+              {
+                "entity": "bp",
+                "shape": "ellipse",
+                "box": {
+                  "x": 2,
+                  "y": 11,
+                  "width": 1,
+                  "height": 1
+                }
+              }
+            ],
+            "relations": [
+              "oa",
+              "ob",
+              "ab",
+              "oap",
+              "obp",
+              "apbp"
+            ],
+            "notes": [
+              "small",
+              "large",
+              "ratio"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "schematic-scene",
+        "kind": "schematic-scene",
+        "revision": "1d5f6e1d79e7b35cd6700ffe0a3aa4ed6c74c9a41d8c1b16311a94c84e60d4c9",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "oa",
+              "ob",
+              "ab",
+              "oap",
+              "obp",
+              "apbp"
+            ],
+            "entities": [
+              "o",
+              "a",
+              "b",
+              "ap",
+              "bp"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "dccf3d044d4efb25a776780497d9d7b0fff21d9ed6ab09c9a045c307a8b9e9f8",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

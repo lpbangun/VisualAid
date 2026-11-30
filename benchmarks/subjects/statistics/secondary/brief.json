@@ -1,0 +1,153 @@
+{
+  "version": 2,
+  "id": "statistics-secondary",
+  "title": "Same median, different spread",
+  "objective": "Use quartiles to compare a typical value and variation separately.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Which class has a wider middle half even though its median is identical?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Same median, different spread",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Same median, different spread",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "center",
+      "text": "The median is 6 minutes in both groups.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ranges",
+      "text": "The interquartile range is 3 minutes for A and 8 minutes for B.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "class-a-title",
+      "text": "Class A",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "class-b-title",
+      "text": "Class B",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "class-a",
+      "claim": "class-a-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Rank",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Time",
+        "unit": "min"
+      },
+      "rows": [
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 3,
+          "y": 6
+        },
+        {
+          "x": 4,
+          "y": 7
+        },
+        {
+          "x": 5,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "class-b",
+      "claim": "class-b-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Rank",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Time",
+        "unit": "min"
+      },
+      "rows": [
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 6
+        },
+        {
+          "x": 4,
+          "y": 9
+        },
+        {
+          "x": 5,
+          "y": 11
+        }
+      ]
+    }
+  ]
+}

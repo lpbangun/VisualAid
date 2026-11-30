@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "cell": "earth-science/secondary",
+  "fingerprint": "55d9e55c259f434822b73ae94adce1a06dac2b6f6257d0dc7cd7e1bf81f86b89",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"profile\",\n      \"band\": {\n        \"label\": \"first\",\n        \"from\": 0,\n        \"through\": 2\n      },\n      \"events\": [\n        {\n          \"label\": \"later\",\n          \"row\": 4\n        }\n      ]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"coordinate-plane\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"profile\"\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"view-toggle\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"profile\"\n    }\n  }\n]\n```",
+      "elapsedMs": 10995
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"scatter\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"profile\"]}}]\n```",
+      "elapsedMs": 7425
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "profile",
+            "band": {
+              "label": "first",
+              "from": 0,
+              "through": 2
+            },
+            "events": [
+              {
+                "label": "later",
+                "row": 4
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "bad86945001662938556de185ee183922996aca23b0f9b12701bd93e202508b9",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "coordinate-plane",
+          "caption": "caption",
+          "fields": {
+            "dataset": "profile"
+          }
+        },
+        "ok": true,
+        "requestedKind": "coordinate-plane",
+        "kind": "coordinate-plane",
+        "revision": "ffa26d0410491f1009701a1675882a9df5e251621ce1ba6741e8d5791a42438d",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "view-toggle",
+          "caption": "caption",
+          "fields": {
+            "dataset": "profile"
+          }
+        },
+        "ok": false,
+        "requestedKind": "view-toggle",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "encoding-mismatch",
+            "path": "/fields/dataset",
+            "message": "Choose a categorical dataset for this visual.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "scatter",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "profile"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "scatter",
+        "kind": "scatter",
+        "revision": "826e43637cf4d8f5f4eb3516cd0afea657c853e1320a3749b1949c37b9bb3780",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

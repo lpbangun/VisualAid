@@ -1,0 +1,145 @@
+{
+  "format": 1,
+  "cell": "language-literature/university",
+  "fingerprint": "827cdec1e1ba7bb3b9ef7fe053ed267a9b28c4387667e355877ca9c2103caf2a",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"annotated-text\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"passage\": \"excerpt\",\n      \"annotations\": [\"pronoun\", \"tense\", \"course\", \"timing\"]\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"concept-graph\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"relationships\": [\"a\", \"b\"],\n      \"entities\": [\"frame\", \"voice\", \"line\"]\n    }\n  }\n]\n```",
+      "elapsedMs": 7332
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-text\",\"caption\":\"caption\",\"fields\":{\"passage\":\"excerpt\",\"annotations\":[\"frame\",\"voice\",\"line\"]}}]",
+      "elapsedMs": 4474
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"block-diagram\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\"],\"stages\":[[\"frame\",\"voice\"],[\"line\"]]}}]\n```",
+      "elapsedMs": 5304
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-text",
+          "caption": "caption",
+          "fields": {
+            "passage": "excerpt",
+            "annotations": [
+              "pronoun",
+              "tense",
+              "course",
+              "timing"
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "annotated-text",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "unknown-reference",
+            "path": "/fields/annotations/0",
+            "severity": "error",
+            "message": "Unknown entity identifier.",
+            "repair": "Choose a entity ID from the current brief or composition."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-text",
+          "caption": "caption",
+          "fields": {
+            "passage": "excerpt",
+            "annotations": [
+              "frame",
+              "voice",
+              "line"
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "annotated-text",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "span-mismatch",
+            "path": "/fields/annotations/0",
+            "message": "The source-bound label must match one complete span in the passage.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "block-diagram",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "a",
+              "b"
+            ],
+            "stages": [
+              [
+                "frame",
+                "voice"
+              ],
+              [
+                "line"
+              ]
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "block-diagram",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "block-route",
+            "path": "/fields/relationships/0",
+            "message": "Use a checked flow from one component to a component in the next stage.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "a",
+              "b"
+            ],
+            "entities": [
+              "frame",
+              "voice",
+              "line"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "44667c4b5ab8df99bccaf971714f694831e7acd2586b91c42770b8e0dd963efc",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

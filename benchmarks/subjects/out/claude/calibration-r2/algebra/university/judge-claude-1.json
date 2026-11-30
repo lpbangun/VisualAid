@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "0fc51e906e55a89f5e7276360bdd649d9f7ad81333608504e597f130d69f1323",
+  "raw": "{\"answers_question\":0,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The plot shows only the V-shaped graph of abs(x) with an 'Intercepts (0, 0)' label. No secant lines appear, and the slopes −1 and 1 are not labeled, so the learner has to work out the mismatched one-sided slopes from the grid. The figure also never states that this mismatch is why the derivative does not exist. The open circle at the origin could be mistaken for a hole in the graph, and the 'Intercepts' label overlaps the x-axis.\"}",
+  "elapsedMs": 7782
+}

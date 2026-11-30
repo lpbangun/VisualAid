@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "cell": "arithmetic/secondary",
+  "fingerprint": "c6a7ce49735d45d755dcaa8ca03439898fe0db52550d7f5c1005055fde98898f",
+  "turns": [
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"bar\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"prices\"\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"number-line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"prices\"\n    }\n  },\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"stat\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"dataset\": \"prices\",\n      \"headline\": 2,\n      \"comparison\": 3\n    }\n  }\n]\n```",
+      "elapsedMs": 11028
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "bar",
+          "caption": "caption",
+          "fields": {
+            "dataset": "prices"
+          }
+        },
+        "ok": true,
+        "requestedKind": "bar",
+        "kind": "bar",
+        "revision": "ef8eb0dafa5e1530fb7c1c9781e9cbcec789fccbb447a20b30ff2c63d6602b19",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "number-line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "prices"
+          }
+        },
+        "ok": true,
+        "requestedKind": "number-line",
+        "kind": "number-line",
+        "revision": "f27ef54c65596357807b89600d38724a3b8b5974c856bfe000d695f02f48c570",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "stat",
+          "caption": "caption",
+          "fields": {
+            "dataset": "prices",
+            "headline": 2,
+            "comparison": 3
+          }
+        },
+        "ok": true,
+        "requestedKind": "stat",
+        "kind": "stat",
+        "revision": "c8b8fcb6ed9158d40e4477edb9ba3528ad2497d78246e4498f3283732cb13b82",
+        "diagnostics": []
+      }
+    ]
+  ]
+}

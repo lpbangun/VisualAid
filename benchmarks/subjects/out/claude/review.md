@@ -1,0 +1,9 @@
+## Manual spot checks: visibility, not compilation
+
+These checks are a separate reading of selected R3 screenshots, not a census or a second scoring run. See the [R2 archive](../claude-r2/report.md#poor-answers-that-compiled) for the full 60-item weak list used in calibration and the [rendering regressions](../../../../examples/catalog-benchmark/README.md) for before/after defects at both widths.
+
+- [Physics primary, playback](physics/primary/screenshots/2-1200.png) ([phone](physics/primary/screenshots/2-390.png)): both drawings hold component positions fixed. The switch visibly breaks the path; captions explain lamp on/off. The lamp symbol itself looks identical in both states, and the stacked reduced-motion view is long.
+- [Language/literature university, annotated text](language-literature/university/screenshots/1-1200.png): this time the literal excerpt is present. Four numbered spans map to explanatory notes. The marks locate the cues, but the direct-speech contrast is not shown next to the excerpt.
+- [Biology secondary, annotated photo](biology/secondary/screenshots/1-1200.png): this is an offline source raster with working credit and two leaders. A point on one guard cell does not mark the pair as well as a region would.
+- [Arithmetic secondary, number line](arithmetic/secondary/screenshots/2-1200.png): the caption gives the correct $16 vs $20, but visually there are still no distinct interval brackets or directions tying both reductions to their bases. This is not a strong visual answer.
+- [Geometry university, concept graph](geometry/university/screenshots/1-1200.png) ([phone](geometry/university/screenshots/1-390.png)): listing the coordinates in cards does not show the square or mapped parallelogram. Neither doubling nor orientation reversal can be traced visually, even though the caption states both. At phone width, the two routes from Origin are also very close at the right edge.

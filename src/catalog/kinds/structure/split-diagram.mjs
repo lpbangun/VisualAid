@@ -50,7 +50,7 @@ $ .st-split-sheet { max-inline-size:46rem; }
 $ .st-split-title { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; margin-block-end:9px; }
 $ .st-slice-track { display:grid; }
 $ .st-slice-column { text-align:center; min-inline-size:0; container-type:inline-size; }
-$ .st-slice-direct { display:none; }
+$ .st-slice-direct { display:none; min-inline-size:0; max-inline-size:100%; overflow-wrap:anywhere; }
 @container (min-width:135px) { $ .st-slice-direct { display:block; padding:4px; } $ .st-slice-number { display:none; } }
 $ .st-slice { display:grid; place-items:center; min-block-size:52px; border:1px solid var(--va-hue-mark); border-block-start:4px solid var(--va-hue-mark); background:var(--va-hue-tint); font-weight:650; }
 $ .st-leader { display:block; position:relative; padding-block-start:14px; font-weight:650; color:var(--va-hue-ink); }

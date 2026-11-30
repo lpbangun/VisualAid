@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "91d34f7f9317f496adf7b44a281175cd1eac323bca49995ad7d65ce647c93758",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The slope chart shows counts falling from 5, 3, 3, 2, 1, 1 to 1, but it does not show the call tree where F(5) and F(4) both call F(3), or the shared memo state; the F(0) and F(2) lines overlap, and all six labels are crowded at the single right-hand point, so only the delta text under the plot shows which argument repeats.\"}",
+  "elapsedMs": 7769
+}

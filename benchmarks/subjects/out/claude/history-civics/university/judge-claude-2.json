@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "a4f427b380aac77f8fbfe10dce80fb3687fc8f5f35d0670d4a81feca39c946e4",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The ordered dated boxes correctly show Tennessee as the 36th state on Aug 18, 1920 and certification on Aug 26 as recording the completed threshold, but the 36-of-48 threshold is never shown and nothing visibly separates the actors (Congress, the states, the Secretary of State) or says certification was not another ratification, so the learner has to infer the distinction from the box text.\"}",
+  "elapsedMs": 6753
+}

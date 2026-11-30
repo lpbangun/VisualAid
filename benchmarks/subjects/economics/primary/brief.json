@@ -1,0 +1,92 @@
+{
+  "version": 2,
+  "id": "economics-primary",
+  "title": "The fair budget",
+  "objective": "Explain a trade-off using complete bundles that meet a spending limit.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "If you spend more on rides, how many snack tickets must you give up to stay on budget?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "The fair budget",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "The fair budget",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "trade",
+      "text": "Two more rides use the tickets for three snacks.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bundles-title",
+      "text": "Bundles spending all twelve tickets",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "bundles",
+      "claim": "bundles-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Rides",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Snacks",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

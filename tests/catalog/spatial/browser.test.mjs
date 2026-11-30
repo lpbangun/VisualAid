@@ -15,7 +15,11 @@ const config = { args:['--use-angle=swiftshader','--enable-unsafe-swiftshader'] 
 // Prove both non-background pixels and that the pixels change, rather than
 // relying on existence of a canvas node or a camera variable.
 async function pixels(canvas) {
-  return canvas.evaluate(c => {
+  return canvas.evaluate(async c => {
+    // Give ResizeObserver and the queued projection draw a chance to commit
+    // before reading the backing buffer after a viewport or control change.
+    const win=c.ownerDocument.defaultView;
+    await new Promise(resolve=>win.requestAnimationFrame(()=>win.requestAnimationFrame(resolve)));
     const gl = c.getContext('webgl');
     const w = c.width, h = c.height, bytes = new Uint8Array(w*h*4);
     gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,bytes);

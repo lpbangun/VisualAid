@@ -518,6 +518,23 @@ export function mount(root, spec, runtime) {
       const i=Math.floor(x*scale),j=Math.floor(y*scale);
       return i<0||i>=w||j<0||j>=h ? -127 : owner[j*w+i];
     };
+    const nearest=(id,[x,y])=>{
+      const pad=Math.ceil(scale);
+      const interior=i=>owner[i]===id && owner[i-pad]===id && owner[i+pad]===id && owner[i-pad*w]===id && owner[i+pad*w]===id;
+      const ix=Math.floor(x*scale), iy=Math.floor(y*scale);
+      if(ix>=pad&&ix<w-pad&&iy>=pad&&iy<h-pad&&interior(iy*w+ix)) return [x,y];
+      let best=Infinity, found, nearestInk=Infinity, ink;
+      for(let j=pad;j<h-pad;j++) {
+        const py=(j+.5)/scale, dy=(py-y)**2;
+        if(dy>=best) continue;
+        for(let i=pad;i<w-pad;i++) if(owner[j*w+i]===id) {
+          const px=(i+.5)/scale, d=(px-x)**2+dy;
+          if(d<nearestInk) {nearestInk=d; ink=[px,py];}
+          if(d<best&&interior(j*w+i)) {best=d; found=[px,py];}
+        }
+      }
+      return found??ink;
+    };
     const edge=(a,b)=>{
       const steps=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])*scale);
       for(let j=0;j<=steps;j++) { const p=mix(a,b,j/(steps||1)); if(at(...p)!==-127) return p; }
@@ -566,7 +583,7 @@ export function mount(root, spec, runtime) {
       }
       return outlines.get(id);
     }
-    faceVisibility={cam,t,visible,crossesPart,at,edge,outline}; return faceVisibility;
+    faceVisibility={cam,t,visible,crossesPart,at,edge,nearest,outline}; return faceVisibility;
   }
   function arrows(cam, live, highlight=[]) {
     const result=[];
@@ -895,7 +912,7 @@ export function mount(root, spec, runtime) {
   const hitMesh=e=>{
     if(!cachedCamera) return;
     const box=canvas.getBoundingClientRect();
-    const id=visibilityMap(cachedCamera,slide).at(e.clientX-box.left,e.clientY-box.top);
+    const id=visibilityMap(cachedCamera,slide).at((e.clientX-box.left)*cachedCamera.w/box.width,(e.clientY-box.top)*cachedCamera.h/box.height);
     const key=id>=0?id:id===-127?null:99-id;
     if(key===null||selected!==null&&selected!==id) delete canvas.dataset.vaHit;
     else canvas.dataset.vaHit=key;
@@ -1005,7 +1022,8 @@ export function mount(root, spec, runtime) {
         const l=labels[i], at=l?.target??cam.project(add(groups[i].center,offset(i,slide)));
         const visible=(selected===null||selected===i)&&!!(l||selected===i)&&at[0]>4&&at[1]>4&&at[0]<w-4&&at[1]<h-4;
         dot.toggleAttribute('hidden',!visible); line.toggleAttribute('hidden',!visible||!l);badge.toggleAttribute('hidden',!visible||!l);
-        dot.setAttribute('cx',at[0]);dot.setAttribute('cy',at[1]);dot.dataset.vaAnchor=at.slice(0,2).join(' ');
+        const exposed=mask.nearest(i,at) ?? at;
+        dot.setAttribute('cx',exposed[0]);dot.setAttribute('cy',exposed[1]);dot.dataset.vaAnchor=exposed.slice(0,2).join(' ');
         const outline=mask.outline(i);
         if (outline) dot.dataset.vaSilhouette=outline;
         else delete dot.dataset.vaSilhouette;
@@ -1021,11 +1039,12 @@ export function mount(root, spec, runtime) {
         const ps=link.route.map(p=>cam.project(p).slice(0,2));
         const runs=ps.slice(1).map((b,j)=>[Math.hypot(b[0]-ps[j][0],b[1]-ps[j][1]),mix(ps[j],b,.5)]).sort(([a],[b])=>b-a);
         el.setAttribute('d',`M${ps.map(p=>p.join(' ')).join('L')}`);
-        el.dataset.vaAnchor=runs[0][1].join(' ');
+        const exposed=mask.nearest(-1-i,runs[0][1]);
+        el.dataset.vaAnchor=(exposed??runs[0][1]).join(' ');
         const outline=mask.outline(-1-i);
         if(outline) el.dataset.vaSilhouette=outline; else delete el.dataset.vaSilhouette;
         el.dataset.vaReading=JSON.stringify([['Connection',link.text??'Conduit'],...(s?[['State',active.includes(i)?'Live':'Inactive']]:[])]);
-        el.toggleAttribute('hidden',selected!==null);
+        el.toggleAttribute('hidden',selected!==null||!exposed);
       }
       panel.dispatchEvent(new view.Event('va-inspect-project'));
       const d=spinIt||selected!==null?'':arrows(cam,active,s?.highlight).map(([a,b,c])=>`M${a.join(' ')} L${b.join(' ')} ${c.join(' ')}`).join(' ');
@@ -1082,7 +1101,12 @@ export function mount(root, spec, runtime) {
   on(pause,'click',()=>{paused=!paused;updateMotion();});
   on(forced,'change',sync); on(reduction,'change',updateMotion);
   const resize=new view.ResizeObserver(()=>{
-    if(lastSize!==`${stage.clientWidth}:${stage.clientHeight}`) { cachedDims=null; refresh(); }
+    if(stage.clientWidth && stage.clientHeight && lastSize!==`${stage.clientWidth}:${stage.clientHeight}`) {
+      cachedDims=null;
+      // Resize changes both the camera and the accessible hit geometry, even
+      // for a figure just outside the viewport (or about to be printed).
+      refresh(true);
+    }
   }); resize.observe(stage);
   const visibility=new view.IntersectionObserver(([entry])=>{
     onscreen=entry.isIntersecting;

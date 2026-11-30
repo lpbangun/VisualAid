@@ -101,7 +101,7 @@ test('media atlas: every marked part, non-intersecting readouts and stable layou
           await figure.locator('[data-va-reveal]').click();
         }
         if (id==='playback') await figure.locator('[data-va-step]').click();
-        if (['source-photo','sourced-photo','generated-illustration'].includes(id)) {
+        if (['source-photo','sourced-photo','generated-illustration','image-pair','image-sequence'].includes(id)) {
           assert.equal(await figure.locator('[data-va-inspection]').count(),0,label);
           continue;
         }

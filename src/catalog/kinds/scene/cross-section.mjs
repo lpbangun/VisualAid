@@ -71,7 +71,7 @@ function texture(type, x, y, w, h) {
 export function render({ layers, notes, scaleText }) {
   const W=326, height=Math.max(192,layers.length*35), x=16, cut=207, depth=24, top=25;
   return plate(W,height+top+4,'Cut face and layer key',({w,xy,group})=>{
-    let y=top;
+    let y=top, lastLabel=-Infinity;
     const bands=[], detail=[], labels=[];
     const cap=path(`M${x} ${top}l${depth} -16h${cut}l-${depth} 16Z`,'pa-scene-face');
     for (const [i,p] of layers.entries()) {
@@ -81,6 +81,7 @@ export function render({ layers, notes, scaleText }) {
       bands.push(d(`<g>${side}${face}</g>`,key,xy([x+cut/2,center]),p.label,[...(p.value?[['Thickness',p.value]]:[]),...info(p.description)],{hue,geometry:'fill',series:i}));
       detail.push(`<g pointer-events="none" color="${mark(hue)}">${texture(p.texture==='plain'&&i>0?'strata':p.texture,x,y,cut,h)}</g>`);
       const a=xy([x+cut+depth,center-16]), v=xy([x+cut+depth+16,center-16]);
+      v[1]=lastLabel=Math.max(v[1],lastLabel+25);
       const labelled=w>=540;
       labels.push(`<path class="pa-scene-leader" d="M${a.join(' ')}L${v[0]-2} ${v[1]}"/><circle class="pa-scene-terminal" cx="${a[0]}" cy="${a[1]}" r="2.1"/>`+
         (labelled ? text(v[0]+3,v[1]+5,p.label,'start',key,'pa-label') : `<g data-va-inspect-key="${key}"><circle class="pa-scene-badge" cx="${v[0]+7}" cy="${v[1]}" r="10"/>${text(v[0]+7,v[1]+5,String(i+1),'middle',undefined,'pa-ordinal')}</g>`));

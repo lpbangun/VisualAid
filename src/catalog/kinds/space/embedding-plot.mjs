@@ -2,7 +2,7 @@ import { identifier, list, object, paragraph, requireAt, table } from '../../con
 import { axisName } from '../../drawing.mjs';
 import { bindEdge, componentPair, edgeField, numeric, pairedPlane, pointIndex, pointsAlt, tuple } from '../../lib/space/data.mjs';
 import { padded } from '../../lib/space/figure.mjs';
-import { chart, coord, d, info, keyList, labelledPoints, lineSample, mark, mid, obstaclesOn, partsFigure, partsStyles, tint, vector } from '../../lib/spatial/parts.mjs';
+import { chart, coord, d, info, keyList, labelledPoints, mark, mid, obstaclesOn, partsFigure, partsStyles, tint, vector } from '../../lib/spatial/parts.mjs';
 export { mount } from '../../lib/spatial/parts.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
@@ -69,7 +69,7 @@ export function compile({ datasets, clusters = [], analogy, planes }, ctx) {
 export function render({points,groups,compare,x,y}) {
   const colors=['blue','green','magenta','teal'], dashes=['none','9 5','5 3','1 5'];
   return partsFigure(w=>{
-    const p=chart(w,padded(points.map(o=>o.x),.20),padded(points.map(o=>o.y),.24),{xTitle:axisName(x),yTitle:axisName(y),grid:false,h:w<400?312:420});
+    const p=chart(w,padded(points.map(o=>o.x),.20),padded(points.map(o=>o.y),.24),{xTitle:axisName(x),yTitle:axisName(y),grid:false,h:w<400?365:470});
     const xy=points.map(o=>p.pos(o.x,o.y)), keys=[], obstacles=[], groupOf=points.map((_,i)=>groups.findIndex(g=>g.indexes.includes(i)));
     const hulls=groups.map((g,i)=>{
       const ps=g.indexes.map(k=>xy[k]), hue=colors[i], key=100+i;
@@ -87,7 +87,12 @@ export function render({points,groups,compare,x,y}) {
       keys.push({key,name,icon:`<svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true">${vector([1,7],[24,7],hue,dashes[i],7)}</svg>`});
       return d(vector(mid(a,b,trim),mid(a,b,1-trim),hue,dashes[i]),key,mid(a,b,.36),name,[['Offset',coord(points[to].x-points[from].x,points[to].y-points[from].y)],...info(note||compare.note)],{hue,geometry:'stroke'});
     }).join('');
-    const labels=labelledPoints(p,points,{obstacles,values:false,hues:groupOf.map(i=>colors[i]),groups:groupOf.map(i=>i<0?null:{i,name:groups[i].label})});
+    const offsets=points.map((o,i)=>{
+      const pad=24+o.label.length*3.8;
+      const side=xy[i][0]<w/2 ? 1 : -1;
+      return [[side*pad,5],[-side*pad,5],[0,-27],[0,35],[side*pad,-19],[-side*pad,-19],[side*pad,29],[-side*pad,29],[16,-35],[-16,-35],[16,40],[-16,40]];
+    });
+    const labels=labelledPoints(p,points,{obstacles,offsets,leaders:true,values:false,hues:groupOf.map(i=>colors[i]),groups:groupOf.map(i=>i<0?null:{i,name:groups[i].label})});
     return {h:p.h,body:p.frame+hulls+arrows+labels.body,top:keyList(keys),keys:keyList(labels.keys)};
   },{title:'Projected coordinates'});
 }

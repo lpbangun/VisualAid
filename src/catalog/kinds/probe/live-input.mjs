@@ -87,7 +87,7 @@ export function render({ text, tokens, maxLength, rule, mode }) {
     <p class="va-live-rule">${escape(rule)}${mode==='characters' ? ' Bytes shown in hexadecimal.' : ''}</p><p class="va-live-count" role="status" aria-atomic="true">${countLabel(tokens.length)}</p>
     ${plate('Inspect segments', `<dl class="va-token-tally" aria-label="Segments by category">${classes.map(({code,name}) => `<div data-type="${code}" data-va-link="type-${code}"><dt>${displayType(name,mode)}</dt><dd>${tokens.filter(t=>t.code===code).length}</dd></div>`).join('')}</dl>
     <ol class="va-live-strip" aria-label="Segments in order" tabindex="0">${tokens.map(({ display, code, name, bytes },i) => `<li data-type="${code}" ${reading(`token-${i}`,`Segment ${i+1}`,[['Type',displayType(name,mode)],['Text',display.replaceAll('␠','⎵')],...(mode==='characters' ? [['UTF-8',bytes]] : [])],paintHue[code],`type-${code}`)}>
-      <span class="va-live-type">${displayType(name,mode)}</span><bdi>${escape(display.replaceAll('␠','⎵'))}</bdi>${mode==='characters' ? `<span class="va-live-bytes">${escape(bytes)}</span>` : ''}</li>`).join('')}</ol>`)}
+      <span class="va-live-type">${displayType(name,mode)}</span><bdi>${escape(display.replaceAll('␠','⎵'))}</bdi>${mode==='characters' ? `<span class="va-live-bytes">${escape(bytes)}</span>` : ''}</li>`).join('')}</ol><p class="va-live-more" hidden>Scroll the segment list to see the remaining chips.</p>`)}
     `;
 }
 
@@ -102,9 +102,11 @@ export function mount(root, spec, runtime) {
   const inspect = strip.closest('[data-va-inspection]');
   let dispose;
   function mountInspection() { dispose = runtime?.mountKind?.('bar',inspect,spec); }
+  const more=inspect.querySelector('.va-live-more');
   const observer = new root.ownerDocument.defaultView.ResizeObserver(() => {
     const overflow=strip.scrollHeight>strip.clientHeight+1;
     strip.toggleAttribute('data-overflow',overflow);
+    more.hidden=!overflow;
     strip.setAttribute('aria-label',overflow?'Segments in order. Scroll to read all segments.':'Segments in order');
   });
   observer.observe(strip);
@@ -197,7 +199,7 @@ export function mount(root, spec, runtime) {
   return () => {
     input.removeEventListener('input', show);
     reset.removeEventListener('click', resetExample);
-    controls.hidden = true; observer.disconnect(); strip.removeAttribute('data-overflow'); strip.setAttribute('aria-label','Segments in order'); restore();
+    controls.hidden = true; observer.disconnect(); more.hidden=true; strip.removeAttribute('data-overflow'); strip.setAttribute('aria-label','Segments in order'); restore();
   };
 }
 
@@ -216,9 +218,10 @@ ${scope} [data-type="P"] .va-live-type { color:var(--va-amber-ink); }
 ${scope} .va-live-rule, ${scope} .va-live-legend { font-size: .85rem; color: var(--va-ink-3); }
 ${scope} .va-live-count { font-size: .86rem; font-weight: 700; }
 ${scope} .va-live-strip { display:flex; flex-wrap:wrap; align-content:start; padding:2px; list-style:none; gap:.35rem; }
-${scope}:has(.va-live-editor:not([hidden])) .va-live-strip { max-block-size:24rem; overflow:auto; scrollbar-width:auto; overscroll-behavior:contain; padding:6px; }
+${scope}:has(.va-live-editor:not([hidden])) .va-live-strip { max-block-size:31rem; overflow:auto; scrollbar-width:auto; overscroll-behavior:contain; padding:6px; }
 ${scope} .va-live-strip li { scroll-margin:6px; }
 ${scope} .va-live-strip[data-overflow] { border:1px solid var(--va-rule); border-radius:6px; }
+${scope} .va-live-more { font-size:14px; color:var(--va-ink-3); margin:4px 0 0; }
 ${scope}:has(.va-live-editor:not([hidden])) [data-va-tip-lane]:empty { display:block; block-size:26px; }
 @media(max-width:450px) { ${scope}:has(.va-live-editor:not([hidden])) [data-va-tip-lane]:empty { block-size:62px; } }
 ${scope} .va-live-strip li { display:grid; grid-template-rows: auto 1fr; align-items:center; justify-items:start; min-block-size:59px; min-inline-size:68px; max-inline-size:100%; padding:.28rem .45rem; background:var(--va-blue-tint); border:1px solid var(--va-blue-mark); border-radius:.35rem; }

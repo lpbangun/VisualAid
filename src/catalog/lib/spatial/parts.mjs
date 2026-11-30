@@ -57,7 +57,7 @@ export const labelBox = (x,y,value,font) => ({left:x-(value.length*font*.61+4)/2
 
 // Conservative boxes; a name must be locally associated with its own mark.
 // If no safe slot exists, the caller can paint an ordinal and a visible key.
-export function placeLabels(w,h,items,{obstacles=[],limits=[5,4,w-5,h-4],maxDistance=40}={}) {
+export function placeLabels(w,h,items,{obstacles=[],limits=[5,4,w-5,h-4],maxDistance=40, leaders=false}={}) {
   const font=w<400?15:16, used=[...obstacles];
   const overlap=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
   const boxes=[], out=[], missed=[];
@@ -68,6 +68,11 @@ export function placeLabels(w,h,items,{obstacles=[],limits=[5,4,w-5,h-4],maxDist
       Math.hypot(u-x,v-y+font*.3)<=maxDistance && b.left>=limits[0]&&b.top>=limits[1]&&b.right<=limits[2]&&b.bottom<=limits[3]&&!used.some(c=>overlap(b,c)));
     if (!place) { missed.push(a); continue; }
     used.push(place.box); boxes.push(place.box);
+    if (leaders && Math.hypot(place.x-x,place.y-5-y)>18) {
+      const end=[Math.max(place.box.left+2,Math.min(x,place.box.right-2)),Math.max(place.box.top+3,Math.min(y,place.box.bottom-4))];
+      const start=mid([x,y],end,Math.min(1,6/(Math.hypot(end[0]-x,end[1]-y)||1)));
+      out.push(`<path d="M${start.join(' ')}L${end.join(' ')}" fill="none" stroke="var(--va-rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>`);
+    }
     out.push(text(place.x,place.y,a.name,'middle',a.key,a.cls??'pa-label'));
   }
   return {body:out.join(''),missed,boxes};
@@ -104,12 +109,12 @@ export const curveRecord = (key, color, name, axes, segments, dash='none') => {
   return d(shape,key,anchor,name,axes.map(([axis,unit],i)=>[axis,num(anchor[i+2]),unit]),{hue:color,trace:{axes,segments}});
 };
 
-export function labelledPoints(p, points, { hues=[], groups=[], obstacles=[], values=true, offsets, keyValues=false }={}) {
+export function labelledPoints(p, points, { hues=[], groups=[], obstacles=[], values=true, offsets, keyValues=false, leaders=false }={}) {
   const ps=points.map(o=>p.pos(o.x,o.y));
   const entries=points.map((o,i)=>({key:i,xy:ps[i],name:o.label??`Point ${i+1}`,value:coord(o.x,o.y),offsets:offsets?.[i]}));
   const axisGutter={left:0,right:p.l+2,top:p.t-9,bottom:p.b+4};
   const avoid=[...obstacles,...ps.map(a=>boxAt(a)),axisGutter];
-  const named = placeLabels(p.w,p.h,entries.map(e=>({...e,name:values?`${e.name} ${e.value}`:e.name})),{obstacles:avoid,limits:[4,27,p.w-4,p.b-4]});
+  const named = placeLabels(p.w,p.h,entries.map(e=>({...e,name:values?`${e.name} ${e.value}`:e.name})),{obstacles:avoid,limits:[4,27,p.w-4,p.b-4],leaders,maxDistance:leaders?74:40});
   const misses = new Set(named.missed.map(o=>o.key));
   const short = placeLabels(p.w,p.h,entries.filter(e=>misses.has(e.key)),{obstacles:[...avoid,...named.boxes],limits:[4,23,p.w-4,p.b-3],maxDistance:55});
   return {body:entries.map(({key,xy,name,value})=>{

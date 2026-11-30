@@ -40,14 +40,20 @@ async function examine(page, figure, info) {
 async function staticOverlaps(figure) {
   return figure.evaluate(el=>{
     const boxes=[];
-    const push=(b,s)=>{if(b.width && b.height) boxes.push([b,s]);};
+    const push=(b,s,scroller)=>{
+      if (scroller) {
+        const {left,top,right,bottom}=scroller.getBoundingClientRect();
+        b={left:Math.max(b.left,left),right:Math.min(b.right,right),top:Math.max(b.top,top),bottom:Math.min(b.bottom,bottom)};
+      }
+      if(b.right>b.left && b.bottom>b.top) boxes.push([b,s]);
+    };
     const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
     while(walker.nextNode()) {
       const node=walker.currentNode, p=node.parentElement;
       if (!node.textContent.trim() || p.closest('[hidden], .va-alt, .va-inspect-readout, .va-inspect-tip, .va-probe-sr, title, desc') || p.matches('style,script') || p.closest('math')) continue;
       if (!p.checkVisibility({checkVisibilityCSS:true,checkOpacity:true}) || p.closest('.va-setting')?.getBoundingClientRect().width===1) continue;
       if (p instanceof SVGElement) { if (p.matches('text:not(:has(tspan)),tspan')) push(p.getBoundingClientRect(),node.textContent); }
-      else { const r=document.createRange(); r.selectNodeContents(node); for (const b of r.getClientRects()) push(b,node.textContent); }
+      else { const r=document.createRange(); r.selectNodeContents(node); for (const b of r.getClientRects()) push(b,node.textContent,p.closest('.va-live-strip')); }
     }
     const overlaps=[];
     for(let i=0;i<boxes.length;i++) for(let j=i+1;j<boxes.length;j++){

@@ -56,15 +56,17 @@ export function render({ vectors, axes, unit }) {
     const p=chart(w,[xMid-dx/2,xMid+dx/2],yd,{equal:true,h,xTitle:axisName(axes[0]),yTitle:axisName(axes[1]),grid:false});
     const entries=vectors.map((v,i)=>{
       const a=p.pos(v.x,v.y),b=p.pos(v.tipX,v.tipY);
-      const [u,t]=[b[0]-a[0],b[1]-a[1]],len=Math.hypot(u,t)||1;
+      const [u,t]=[b[0]-a[0],b[1]-a[1]];
       const hue=colors[i%colors.length],dash=dashes[i%dashes.length],xy=mid(a,b), value=formatValue(num(v.magnitude),unit);
-      const reach=20+Math.abs(t/len)*(v.label.length*3+12);
-      const offsets=[[-reach*t/len,reach*u/len+5],[reach*t/len,-reach*u/len+5],[0,-18],[0,26]];
+      const normal=Math.atan2(u,-t);
+      const offsets=[24,36,50,65,82,98].flatMap(r=>[0,Math.PI,-.45,.45,Math.PI-.45,Math.PI+.45].map(offset=>[
+        r*Math.cos(normal+offset),r*Math.sin(normal+offset)+5,
+      ]));
       return {key:i,name:`${v.label} · ${value}`,value,xy,a,b,hue,dash,offsets,datum:d(vector(a,b,hue,dash),i,xy,v.label,[['Tail',coord(v.x,v.y),unit],['Components',coord(v.u,v.v),unit],['Length',num(v.magnitude),unit],...info(v.note)],{hue,geometry:'stroke',series:i})};
     });
     const obstacles=entries.flatMap(e=>obstaclesOn(e.a,e.b,5));
-    const limits=[5,31,w-5,p.b-5];
-    const labels=placeLabels(w,p.h,entries,{obstacles,limits,maxDistance:84,leaders:true});
+    const limits=[p.l+7,31,w-5,p.b-5];
+    const labels=placeLabels(w,p.h,entries,{obstacles,limits,maxDistance:108,leaders:true});
     return {h:p.h,body:p.frame+entries.map(e=>e.datum).join('')+labels.body, keys:keyList(labels.missed.map(e=>({key:e.key,name:e.name,icon:lineSample(e.hue,e.dash)})))};
   },{title:'Vector displacements'});
 }

@@ -39,8 +39,8 @@ export function partsFigure(draw, { title, before='' }={}) {
 export function chart(w, xd, yd, { xTitle='', yTitle='', h=w<400?246:w<600?325:410, equal=false, grid=true, xTicks, yTicks }={}) {
   const yCandidates=yTicks??ticks(yd,w<400?4:6);
   const xCandidates=xTicks??ticks(xd,w<400?4:7);
-  const tickWidth=v=>num(v).length*(w<400?8:9);
-  let l=Math.max(46,15+Math.max(0,...yCandidates.map(tickWidth))),
+  const tickWidth=v=>num(v).length*10;
+  let l=Math.max(46,17+Math.max(0,...yCandidates.map(tickWidth))),
     r=w-Math.max(16,2+Math.ceil(tickWidth(xCandidates.at(-1)??0)/2)),t=yTitle?44:16,b=h-(xTitle?51:33);
   if (equal) {
     const dx=xd[1]-xd[0],dy=yd[1]-yd[0], s=Math.min((r-l)/dx,(b-t)/dy);

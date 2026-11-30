@@ -256,3 +256,38 @@ The sticky requirement supersedes the older `CATALOG.md` edge-chip policy. The u
 - With the same path and `BENCH_BROWSER=1`, `node --test --test-reporter=tap --test-concurrency=2 tests/catalog/*.test.mjs tests/catalog/*/*.test.mjs` — not confirmed green. The latest completed integration run had 372 passes and two failures: the narrow furnace label on its wire (subsequently fixed and retested) and an atlas consistency timeout. A final full rerun was started; see the handoff for its status.
 
 No installs, network requests, legacy implementation changes, frozen fixture edits, or pushes.
+
+## Fix pass 7
+
+Scatter no longer moves observations or adds leaders to spread them out. A paper edge and distinct translucent shapes expose overlap; exact ties share the coordinates and a `×N` badge, and the keyboard still reaches independent records. The advanced reading for Loam at 9 mm/h now points to 0.9 mm/h. Box whiskers receive a stroke highlight with no invented dot. Inline contour labels knock out the curve beneath the type and select their authored curve anchor; the zero label no longer selects the far branch. The point regression reconstructs numeric XY scales from painted ticks, checks marks within 0.5 CSS px at both widths, and checks geometry/inspection agreement across Quantity and Space. This is not an independent scale proof for every categorical layout or a WebGL pixel readback.
+
+The phone line and multi-line reserve the width for data and move their series names above the plot. Event leaders avoid other series’ points. Heatmap ticks centre on their cells, and the reading names the field rather than showing a stray separator or a misleading swatch. The exact-value table right-aligns tabular figures and pads to a common decimal count per column. The meter specimen places the annotated photo and its key side by side on desktop and preserves the original raster; pins and leaders use reserved clear areas around printed text. Grid badges use the pin style. The hex chip shows literal `0x10`; live input wraps into an internally scrollable, bounded area. Space ticks use the mathematical minus, some authoring descriptions stay in the alternative rather than in the dock, and surface readings name all three axes. Desktop vector labels fit beside the arrows; on the phone two still use the key on the advanced specimen.
+
+I opened the chosen-layout reference and reviewed the 60 paired viewport PNGs (1200 × 800 and 390 × 844, DPR 2) in [fix-pass-7](screenshots/fix-pass-7/), individually for key states and by contact sheet for the full set. The first round showed a selected scatter symbol partly overpainted by a nearby mark, a contour ring too far from its label, and vector labels crossing axis ink. I corrected the selected scatter paint, ringed the anchored contour label, and reserved the vector axis gutter before re-shooting. The meter key now fills the unused desktop column; the photograph alone does not span the whole frame. The 390 × 844 dock sweep found a complete on-screen reading in 287 sampled hovers on 38 kinds (both levels, up to four targets per figure), but did not replay every original scroll position, touch, or exact reported mark. No print-readiness claim for the whole atlas.
+
+### Audit 4 disposition
+
+One-based record numbers, excluding entries already marked `fixed` and clean summaries. `Partial` includes related improvements without complete evidence. Files were re-read, including Scene (68 records, 45 non-fixed findings).
+
+| File | Addressed in the named specimens | Partial / open |
+|---|---|---|
+| Quantity A | 8, 19–20, 22–23 | 9, 14, 17–18, 21, 24–26. Dock sampled at 390; off-tick chips remain conditional. |
+| Quantity B | 9, 34–39 | 8, 11–12, 14–21, 23–33, 40–47. Dock sampled at 390; not every original target replayed. Scatter retains the checked all-pairs palette. |
+| Image | 12, 25–26, 30–32, 38 in the reviewed views | 1, 4, 13, 15–16, 18–24, 27–29, 33–37. Some leaders exceed the requested range, and image width, overall caption/credit placement, and all 100% grip variants are not closed. |
+| Language/Probe | 1–2, 56–57 | 3–4, 8, 11–12, 14–15, 17–19, 31–32, 36–37, 40, 42–43, 45–55, 58–60. Sampled dock visibility improved; math overlay, reveal placeholder, cutoff/label clearance and other control findings still need dedicated work. |
+| Space | 23, 27, 54–56, 61–62, 66 in reviewed examples | 1, 7–8, 11–13, 16–17, 25, 30–31, 33–35, 37–38, 40, 42–53, 57–60, 63–65, 67–70. Formula and contour key alignment improved; phone 3D labels and ticks, geometry spacing, and exhaustive target/negative-sign review remain open. |
+| Process | No new per-record closures. The furnace assertions pass. | 18, 23, 28–50 retain the pass 6 disposition or need more evidence. |
+| Structure | No new per-record closures. | 1–2, 4–7, 22–24, 27–48 were not fully replayed. Representative tall dock cases passed. |
+| Scene | No new per-record closures. | 2–7, 10, 12, 14–19, 29, 35–36, 38–39, 43–68 remain open or unverified, including picker artefacts, callouts and orbit/zoom states. |
+
+The audit’s request to make scatter use the ordinary line palette conflicts with the catalog’s checked all-pairs rule for freely positioned marks. Conditional axis chips are also part of the catalog contract: available gutter space and printed labels take priority. The sticky dock stays; the viewport-edge chip was not restored.
+
+### Verification
+
+- `BENCH_BROWSER=1 PLAYWRIGHT_MODULE="$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs" node --test --test-concurrency=2 tests/catalog/*.test.mjs tests/catalog/*/*.test.mjs` — exit 0; **384 passed, 0 failed, 0 skipped, 0 cancelled** in 490.8 seconds. The eight family consistency checks took 13.9–25.8 seconds each; they still check both widths and share a bar reference to compare styles across families. The separately timed Image, Language and Probe checks inspect every marked part; they now batch pointer dispatch through Chromium’s painted hit test and scroll token chips into view before probing them.
+- `node --test tests/*.test.mjs` — exit 0; **103 passed**, none failed, skipped or cancelled.
+- `node scripts/catalog-check.mjs --write` and `node scripts/catalog-check.mjs` — exit 0; 80 kinds and a closest simulated red–green neighbour distance of 20.0 (minimum 8). The accent blue was already retuned.
+- `node examples/catalog-atlas/build.mjs`, `node examples/catalog-a2ui/build.mjs`, `node examples/catalog-explainers/build.mjs`, and `node examples/catalog-benchmark/build.mjs` — completed offline. The atlas reported no missing or failing examples; benchmark layout still reports overlap observations, not fresh writer or judge scores.
+- `PLAYWRIGHT_MODULE="$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs" node examples/catalog-atlas/capture-fix-pass-7.mjs` — 60 viewport captures. Re-shot the changed planar Space views with `contour coordinate-plane vector-diagram embedding-plot function-plot number-line parametric-curve geometry-figure vector-field` as arguments after the final gutter change.
+
+No installs, network requests, v1/v2 changes, frozen fixture edits, or pushes.

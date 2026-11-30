@@ -68,7 +68,9 @@ export function render({ parts, segments, routes, crossing, notes }) {
   return plate(W,H,'Circuit and terminal connections',({w,h,xy,group,scale})=>{
     const project=p=>xy(pos(p).map((v,i)=>v-[left,top][i]));
     const obstacles=segments.flatMap(s=>obstaclesOn(project(s.a),project(s.b),5));
-    const entries=parts.map((p,i)=>({key:i,xy:project(p.at),name:p.label,at:project(p.keyAt),bounds:[12*scale,12*scale],value:p.state==='open'?'Open':p.state?'Closed':''}));
+    const entries=parts.map((p,i)=>({key:i,xy:project(p.at),name:p.label,at:project(p.keyAt),
+      ...(p.symbol==='junction'?{attach:project(p.at)}:p.symbol==='earth'?{attach:project({x:p.at.x,y:p.at.y+9/STEP})}:{bounds:[12*scale,12*scale]}),
+      value:p.state==='open'?'Open':p.state?'Closed':''}));
     obstacles.push(...entries.map(e=>boxAt(e.xy,12)));
     const wires=routes.map((r,i)=>{
       const ss=segments.filter(s=>s.i===i);
@@ -80,7 +82,7 @@ export function render({ parts, segments, routes, crossing, notes }) {
       const hue=p.state==='open'?'magenta':p.state?'green':'blue';
       return d(`<g class="scene-component" color="${mark(hue)}">${drawSymbol(p)}</g>`,i,project(p.at),p.label,[['Symbol',labels[p.symbol]],...(p.state?[['Position',p.state]]:[]),...info(p.description)],{hue,geometry:'fill'});
     }).join('');
-    return {body:group(`<g transform="translate(${-left} ${-top})">${wires}${symbols}</g>`)+badges(w,h,entries,obstacles),keys:sceneKeys(entries)+[crossing,...notes].map(noteLine).join('')};
+    return {body:group(`<g transform="translate(${-left} ${-top})">${wires}${symbols}</g>`)+badges(w,h,entries,obstacles,{direct:parts.length<=6}),keys:sceneKeys(entries)+[crossing,...notes].map(noteLine).join('')};
   });
 }
 

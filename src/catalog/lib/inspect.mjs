@@ -147,12 +147,6 @@ export function mount(root) {
       host.removeAttribute('data-va-pinned');
       host.removeAttribute('data-va-status-only');
     }
-    function label(text, x, y, anchor) {
-      const el = shape('text', { x, y, 'text-anchor': anchor, class: 'va-inspect-axis-value' });
-      el.textContent = text;
-      overlay.append(el);
-      return el;
-    }
     // Lines and polylines leave real empty space inside their bounding boxes.
     // Clip their segments against the candidate instead of blocking that space.
     const crosses = (a, b, box) => {
@@ -283,33 +277,20 @@ export function mount(root) {
       if (p.crosshair) {
         const [left, bottom, top = r.axisY ?? r.y] = p.crosshair;
         const x=r.axisX ?? r.x, y=r.axisY ?? r.y;
+        // The axes remain readable at every datum. Give exact values in the
+        // readout instead of showing chips only at some positions.
         overlay.append(shape('path', { class: 'va-inspect-guide', d: `M ${left} ${y} H ${x} M ${x} ${top} V ${bottom}` }));
-        const box = p.svg.getBoundingClientRect();
-        const corner = point(ctm,left,bottom);
-        const scale = Math.hypot(ctm.c,ctm.d), px = 1/scale;
-        const addValue = (row, x, y, align, side) => {
-          if (!row) return;
-          const bounds = side === 'x' ? {left:box.left, right:box.right, top:corner.y+3, bottom:box.bottom} :
-            {left:box.left, right:corner.x-3, top:box.top, bottom:corner.y};
-          const node = label(String(row[1]),x,y,align);
-          node.style.fontSize = `${14*px}px`;
-          const screen = padBox(node.getBoundingClientRect(),2);
-          if (!contains(bounds,screen) || [...avoid,...marks].some(other => overlaps(screen,other,2))) { node.remove(); return; }
-          const b = node.getBBox();
-          overlay.insertBefore(shape('rect', {x:b.x-2*px,y:b.y-2*px,width:b.width+4*px,height:b.height+4*px,rx:3*px,class:'va-inspect-axis-chip'}),node);
-          avoid.push(screen);
-        };
-        addValue(r.rows[0],x,bottom+21*px,'middle','x');
-        addValue(r.rows[1],left-7*px,y+5*px,'end','y');
       }
       if (r.traceAt) {
         const { x, y, labelRadius = 5 } = r.traceAt;
         overlay.append(shape('circle', { cx: x, cy: y, r: labelRadius, class: 'va-inspect-halo' }));
         overlay.append(shape('circle', { cx: x, cy: y, r: labelRadius, class: 'va-inspect-ring' }));
       } else if (overlay && r.el.dataset.vaSilhouette) {
+        const front = p.svg.querySelector('[data-va-callout-layer]');
+        if (front) p.svg.insertBefore(overlay,front);
         for (const cls of ['va-inspect-halo', 'va-inspect-ring']) overlay.append(shape('path', {d:r.el.dataset.vaSilhouette,class:cls,'stroke-linecap':'round'}));
       } else if (overlay && (r.route || r.geometry === 'stroke' || r.el.classList.contains('scene-component'))) {
-        const nodes=r.el.matches('g') ? [...r.el.querySelectorAll('path,line,polyline,circle,rect')] : [r.el];
+        const nodes=r.el.matches('g') ? [...r.el.querySelectorAll('path,line,polyline,polygon,circle,ellipse,rect')].filter(el=>!r.el.hasAttribute('data-va-edge-only')||el.hasAttribute('data-va-part-edge')) : [r.el];
         edgeOverlay=shape('g',{class:'va-inspect-overlay va-inspect-edge-ink','aria-hidden':'true'});
         // Keep the untouched centre and arrowhead in their original stacking
         // context. This layer cannot paint over labels drawn after the edge.

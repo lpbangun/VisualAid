@@ -32,7 +32,13 @@ export const profileNames = Object.keys(profiles);
 export const labelName = value => value.replaceAll('-', ' ');
 export const materials = ['rock','soil','water','air','metal'];
 export function symbol2d(kind, x, y, w, h) {
-  return `<g data-scene-symbol="${kind}" transform="translate(${x} ${y}) scale(${w/100} ${h/100})">${profiles[kind]()}</g>`;
+  const body=profiles[kind]();
+  // Use the first painted profile as the silhouette; valves also have a
+  // control stem, while line-only symbols retain all of their strokes.
+  const outer=kind==='valve' || !/<path class="s2-(face|glass|paper)"/.test(body)
+    ? body.replace(/<(path|circle)\b/g,'<$1 data-va-part-edge')
+    : body.replace(/<path\b/,'<path data-va-part-edge');
+  return `<g data-scene-symbol="${kind}" transform="translate(${x} ${y}) scale(${w/100} ${h/100})">${outer}</g>`;
 }
 export const arrow2d = ([x,y], [u,v], size = 8) => {
   const a = Math.atan2(y-v,x-u) * 180 / Math.PI;
@@ -72,7 +78,8 @@ export function symbolStyles(id) {
 ${s} :is(.s2-edge,.s2-face,.s2-paper,.s2-glass,.s2-leader,.s2-guide,.s2-ray,.s2-flow) { fill:none; stroke:var(--va-ink-2); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
 ${s} .s2-face { fill:var(--va-hue-tint); }
 ${s} .s2-paper, ${s} .s2-back { fill:var(--va-paper); }
-${s} .s2-glass { fill:var(--va-teal-tint); }
+${s} .s2-glass { fill:var(--va-hue-tint,var(--va-teal-tint)); }
+${s} [data-va-edge-only] :is(.s2-face,.s2-glass,.s2-paper,.scene-face) {stroke:var(--va-hue-mark);fill:var(--va-hue-tint);vector-effect:non-scaling-stroke;}
 ${s} .s2-guide { stroke:var(--va-muted); stroke-dasharray:5 4; }
 ${s} .s2-leader { stroke:var(--va-muted); stroke-width:1; }
 ${s} .s2-ray { stroke:var(--va-hue-ink); stroke-width:1.6; }

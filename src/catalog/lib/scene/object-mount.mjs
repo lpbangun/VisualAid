@@ -360,8 +360,8 @@ export function mount(root, spec, runtime) {
       const a=current.map(p=>p[i]); center[i]=(Math.min(...a)+Math.max(...a))*.5;
     }
     const modelW=Math.max(.001,hiX-loX), modelH=Math.max(.001,hiY-loY);
-    const margin=w<440 ? 72 : 192;
-    const vertical=w<440 ? 105 : 110;
+    const margin=w<440 ? 48 : 200;
+    const vertical=w<440 ? 130 : 118;
     const k=Math.min((w-margin)/modelW,(h-vertical)/modelH)*zoom;
     const shift=[w*.5+pan[0]-center[0]*k,h*.5+pan[1]+center[1]*k];
     const depth=Math.max(worldScale,norm(sub(overall.max,overall.min)))*12;
@@ -402,21 +402,23 @@ export function mount(root, spec, runtime) {
       const {box,a,p}=blobs[i], [bw,bh]=dims[i];
       if(allowOffscreen && (box.max[0]<1 || box.min[0]>w-1 || box.max[1]<1 || box.min[1]>h-1)) continue;
       const [x,y]=a;
-      const ys=[box.min[1]-14-bh,box.max[1]+14, y-bh*.5,y-bh-16,y+16,8,h-bh-8,32,h-bh-32];
-      const xs=[x-bw*.5,box.min[0]-15-bw,box.max[0]+15,x-bw-28,x+28,8,w-bw-8];
+      const ys=[box.min[1]-14-bh,box.max[1]+14, y-bh*.5,y-bh-16,y+16,8,h-bh-8,36,h-bh-36];
+      const xs=[x-bw*.5,box.min[0]-15-bw,box.max[0]+15,x-bw-28,x+28,8,w-bw-8,(w-bw)/2];
       let best=Infinity, chosen;
       const candidates = [];
       for(const y0 of ys) for(const x0 of xs) {
         const q=[clamp(x0,6,Math.max(6,w-bw-6)),clamp(y0,6,Math.max(6,h-bh-6)),bw,bh];
+        if (!mask.clear(q,5) || boxes.some(r=>overlap(q,r,5))) continue;
         const center=[q[0]+bw*.5,q[1]+bh*.5];
-        const b=[clamp(x,q[0]+5,q[0]+bw-5),clamp(y,q[1]+3,q[1]+bh-3)];
+        const v=[x-center[0],y-center[1]];
+        const k=1/Math.max(Math.abs(v[0])/(bw/2),Math.abs(v[1])/(bh/2));
+        const b=[center[0]+k*v[0],center[1]+k*v[1]];
         const gap=Math.hypot(x-b[0],y-b[1]);
         const score=gap*1.4 + Math.hypot(x-center[0],y-center[1])*.20 + (gap<10 ? 100:0) +
           12*blobs.reduce((cost,{box})=>cost+overlap(q,[box.min[0],box.min[1],box.max[0]-box.min[0],box.max[1]-box.min[1]],5),0) +
           .66*exposedRoutes.reduce((cost,route)=>cost+overlap(q,route,4),0) +
-          5000*boxes.reduce((cost,r)=>cost+overlap(q,r,4),0) +
-          100*leaders.reduce((cost,[c,d])=>cost+(crosses(a,b,c,d)?1:0)+(obscures(q,c,d)?2:0),0)+
-          210*boxes.filter(q=>obscures(q,a,b)).length + (small ? Math.abs(b[1]-y)*.02 : 0);
+          100*leaders.reduce((cost,[c,d])=>cost+(crosses(a,b,c,d)?1:0)+(obscures(q,c,d)?8:0),0)+
+          810*boxes.filter(q=>obscures(q,a,b)).length + (small ? Math.abs(b[1]-y)*.02 : 0);
         candidates.push({q,b,score});
       }
       for (const {q,b,score} of candidates.sort((a,b)=>a.score-b.score)) {
@@ -427,7 +429,7 @@ export function mount(root, spec, runtime) {
         for(const candidate of p) {
           const [u,v,z]=candidate;
           const d=Math.hypot(u-aim[0],v-aim[1])+(box.max[2]-z)*cam.k*.12;
-          if(d<distance && u>=2 && v>=2 && u<=w-2 && v<=h-2 && !mask.crossesPart(i,candidate,b)) { target=candidate;distance=d; }
+          if(d<distance && u>=2 && v>=2 && u<=w-2 && v<=h-2 && !mask.crossesPart(i,candidate,b) && !boxes.some(q=>obscures(q,candidate,b))) { target=candidate;distance=d; }
         }
         if (!target) continue;
         const cost = score + distance * .4;
@@ -436,9 +438,13 @@ export function mount(root, spec, runtime) {
       // An assembled/occluded layer still has a name. Its dashed leader
       // stops at the first visible face, rather than drawing a false seam.
       if (!chosen && candidates.length) {
-        const {q,b}=candidates[0];
-        const target=mask.edge(b,a) ?? a;
-        chosen={q,b,target,occluded:true};
+        const rest=candidates.sort((a,b)=>a.score-b.score).find(({b,q})=>
+          !boxes.some(box=>obscures(box,b,a)) && !leaders.some(([c,d])=>obscures(q,c,d)));
+        if (rest) {
+          const {q,b}=rest;
+          const target=mask.edge(b,a) ?? a;
+          chosen={q,b,target,occluded:true};
+        }
       }
       if (!chosen) continue;
       boxes.push(chosen.q); leaders.push([chosen.target,chosen.b]); result[i]=chosen;
@@ -518,6 +524,24 @@ export function mount(root, spec, runtime) {
       const i=Math.floor(x*scale),j=Math.floor(y*scale);
       return i<0||i>=w||j<0||j>=h ? -127 : owner[j*w+i];
     };
+    // Conservative tile occupancy makes label clearance checks independent
+    // of mesh density and catches outlines even where the camera crops a part.
+    const tile=4, cols=Math.ceil(cam.w/tile), rows=Math.ceil(cam.h/tile);
+    let occupancy;
+    const clear=([x,y,bw,bh],margin)=>{
+      if (!occupancy) {
+        occupancy=new Uint8Array(cols*rows);
+        for(let j=0;j<h;j++) for(let i=0;i<w;i++) if(owner[j*w+i]!==-127) {
+          occupancy[Math.floor(j/(tile*scale))*cols+Math.floor(i/(tile*scale))]=1;
+        }
+      }
+      for(let j=Math.max(0,Math.floor((y-margin)/tile));j<Math.min(rows,Math.ceil((y+bh+margin)/tile));j++) {
+        for(let i=Math.max(0,Math.floor((x-margin)/tile));i<Math.min(cols,Math.ceil((x+bw+margin)/tile));i++) {
+          if(occupancy[j*cols+i]) return false;
+        }
+      }
+      return true;
+    };
     const nearest=(id,[x,y])=>{
       const pad=Math.ceil(scale);
       const interior=i=>owner[i]===id && owner[i-pad]===id && owner[i+pad]===id && owner[i-pad*w]===id && owner[i+pad*w]===id;
@@ -583,7 +607,7 @@ export function mount(root, spec, runtime) {
       }
       return outlines.get(id);
     }
-    faceVisibility={cam,t,visible,crossesPart,at,edge,nearest,outline}; return faceVisibility;
+    faceVisibility={cam,t,visible,crossesPart,at,edge,nearest,outline,clear}; return faceVisibility;
   }
   function arrows(cam, live, highlight=[]) {
     const result=[];
@@ -880,13 +904,18 @@ export function mount(root, spec, runtime) {
   const partLife=groups.map((_,i)=>initialPart(i));
   const posed=partLife.slice(), angles=groups.map(()=>0);
   const linkLife=spec.links.map((_,i)=>states.length && states[0].live.includes(i) ? 1 : 0);
+  const calloutLayer=doc.createElementNS(NS,'g');
+  calloutLayer.setAttribute('data-va-callout-layer','');
+  svg.append(calloutLayer);
   const dots=groups.map((_,i)=>{
     const {label,description}=spec.solids[i];
-    const line=doc.createElementNS(NS,'path'), dot=doc.createElementNS(NS,'circle'), badge=doc.createElementNS(NS,'text');
+    const line=doc.createElementNS(NS,'path'), dot=doc.createElementNS(NS,'circle'), badge=doc.createElementNS(NS,'text'), backing=doc.createElementNS(NS,'rect');
+    backing.setAttribute('class','va3-tag'); backing.setAttribute('rx','5');
+    const callout=doc.createElementNS(NS,'g');callout.dataset.vaInspectKey=i;
     line.setAttribute('class','va3-leader'); dot.setAttribute('r','4'); dot.setAttribute('class','va3-dot');
-    badge.setAttribute('class','va3-badge');badge.setAttribute('text-anchor','middle');badge.textContent=label;badge.dataset.vaInspectKey=i;
+    badge.setAttribute('class','va3-badge');badge.setAttribute('text-anchor','middle');badge.textContent=label;
     dot.dataset.vaDatum=JSON.stringify({key:i,order:i,series:0,x:0,y:0,name:label,rows:[['Part',description]],hue:names[i]==='neutral'?'blue':names[i]});
-    svg.append(line,dot,badge);return {line,dot,badge};
+    callout.append(backing,badge);calloutLayer.append(line,dot,callout);return {line,dot,badge,backing,callout};
   });
   const wireMarks=spec.links.flatMap((link,i)=>{
     if(!link.route?.length) return [];
@@ -1014,14 +1043,18 @@ export function mount(root, spec, runtime) {
     const cam=cachedCamera;
     engine.draw(cam,slide,selected,posed,linkLife,angles,spinIt?phase:-1);
     if(redrawLabels) {
-      cachedDims ??= spec.solids.map(({label})=>[Math.min(w-12,Math.max(28,label.length*7.4+10)),24]);
+      cachedDims ??= dots.map(({badge})=>{
+        const probe=badge.cloneNode(true); probe.setAttribute('visibility','hidden'); svg.append(probe);
+        const width=probe.getComputedTextLength();probe.remove();
+        return [Math.min(w-12,Math.max(28,width+14)),24];
+      });
       svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
       const labels=placement(cam,w,h,cachedDims,slide,true);
       const mask=visibilityMap(cam,slide);
-      dots.forEach(({line,dot,badge},i)=>{
+      dots.forEach(({line,dot,badge,backing,callout},i)=>{
         const l=labels[i], at=l?.target??cam.project(add(groups[i].center,offset(i,slide)));
-        const visible=(selected===null||selected===i)&&!!(l||selected===i)&&at[0]>4&&at[1]>4&&at[0]<w-4&&at[1]<h-4;
-        dot.toggleAttribute('hidden',!visible); line.toggleAttribute('hidden',!visible||!l);badge.toggleAttribute('hidden',!visible||!l);
+        const visible=(selected===null||selected===i)&&at[0]>4&&at[1]>4&&at[0]<w-4&&at[1]<h-4;
+        dot.toggleAttribute('hidden',!visible); line.toggleAttribute('hidden',!visible||!l);callout.toggleAttribute('hidden',!visible||!l);
         const exposed=mask.nearest(i,at) ?? at;
         dot.setAttribute('cx',exposed[0]);dot.setAttribute('cy',exposed[1]);dot.dataset.vaAnchor=exposed.slice(0,2).join(' ');
         const outline=mask.outline(i);
@@ -1029,9 +1062,14 @@ export function mount(root, spec, runtime) {
         else delete dot.dataset.vaSilhouette;
         dot.dataset.vaReading=JSON.stringify([['Part',spec.solids[i].description],...(operative(i)?[['State',s?.highlight.includes(i)?'Live':'Inactive']]:[])]);
         if(l){
+          // The visible anchor remains an inspection target; do not paint a
+          // false attachment dot on the covering part for an occluded leader.
+          dot.toggleAttribute('data-occluded',!!l.occluded);
           line.setAttribute('d',`M${l.b[0]} ${l.b[1]}L${at[0]} ${at[1]}`);
           line.toggleAttribute('data-occluded',!!l.occluded);
-          badge.setAttribute('x',l.q[0]+l.q[2]/2);badge.setAttribute('y',l.q[1]+17);
+          const [x,y,w,h]=l.q;
+          backing.setAttribute('x',x); backing.setAttribute('y',y); backing.setAttribute('width',w); backing.setAttribute('height',h);
+          badge.setAttribute('x',x+w/2);badge.setAttribute('y',y+17);
         }
       });
       const active=s?.live ?? [];

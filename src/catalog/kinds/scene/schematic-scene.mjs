@@ -64,6 +64,12 @@ export function compile({ parts, relations = [], traces = [], notes }, ctx) {
 }
 
 const STEP = 13, PAD = 12;
+// Ports in the same 100 × 100 profiles used by symbol2d. These are
+// points on the visible outline, not on the enclosing layout box.
+const calloutPorts = {
+  tank: [[50,91]], valve:[[72,12]], pipe:[[68,66]],
+  tube:[[50,8],[50,92]], 'convex-lens':[[50,98],[50,2]], sensor:[[66,85],[66,15]],
+};
 const at = p => [PAD + p.x*STEP, PAD + p.y*STEP];
 const center = b => [(b.x + b.width / 2) * STEP + PAD, (b.y + b.height / 2) * STEP + PAD];
 function terminal(a, b) {
@@ -85,14 +91,23 @@ export function render(spec) {
       const hue=colors[i%colors.length], box=p.box, [x,y]=at(box), [cx,cy]=center(box), W=box.width*STEP,H=box.height*STEP;
       const enclosing=links.some(r=>r.kind==='inside'&&r.to===p.id);
       const target=p.labelAt?at(p.labelAt):[cx,y+H+22];
+      // Stagger the low optical callouts on the compact plate.
+      if(w<400 && p.symbol==='convex-lens' && target[1]>cy) target[1]+=STEP;
+      if(w<400 && p.symbol==='tube' && enclosing && target[1]>cy) target[1]+=STEP;
       const anchor=xy(enclosing?[cx,y+H*.78]:[cx,cy]);
       const a=xy([x,y]),b=xy([x+W,y+H]);
-      entries.push({key:i,xy:xy([cx,cy]),name:p.label,at:xy(target),bounds:[(b[0]-a[0])/2,(b[1]-a[1])/2]});
+      const ports=calloutPorts[p.symbol]?.map(([u,v])=>[x+W*u/100,y+H*v/100]);
+      const attach=ports?.reduce((a,b)=>Math.hypot(a[0]-target[0],a[1]-target[1])<Math.hypot(b[0]-target[0],b[1]-target[1])?a:b);
+      entries.push({key:i,xy:xy([cx,cy]),name:p.label,at:xy(target),bounds:[(b[0]-a[0])/2,(b[1]-a[1])/2],attach:attach&&xy(attach),maxGap:attach?47:Infinity});
       obstacles.push({left:a[0],right:b[0],top:a[1],bottom:b[1]});
-      const body=p.symbol?symbol2d(p.symbol,x,y,W,H):p.shape==='ellipse'?`<ellipse class="scene-face" cx="${cx}" cy="${cy}" rx="${W/2}" ry="${H/2}"/>`:`<rect class="scene-face" x="${x}" y="${y}" width="${W}" height="${H}" rx="4"/>`;
-      return {area:W*H,markup:d(`<g style="--va-hue-mark:${mark(hue)};--va-hue-tint:${tint(hue)}">${body}</g>`,i,anchor,p.label,[...(p.symbol?[['Part',labelName(p.symbol)]]:[]),...info(p.description)],{hue,geometry:'fill',series:i})};
+      const body=p.symbol?symbol2d(p.symbol,x,y,W,H):p.shape==='ellipse'?`<ellipse data-va-part-edge class="scene-face" cx="${cx}" cy="${cy}" rx="${W/2}" ry="${H/2}"/>`:`<rect data-va-part-edge class="scene-face" x="${x}" y="${y}" width="${W}" height="${H}" rx="4"/>`;
+      return {area:W*H,markup:d(`<g class="scene-component" data-va-edge-only style="--va-hue-mark:${mark(hue)};--va-hue-tint:${tint(hue)}">${body}</g>`,i,anchor,p.label,info(p.description),{hue,geometry:'fill',series:i})};
     }).sort((a,b)=>b.area-a.area).map(a=>a.markup).join('');
-    const routes=[...paths.map(t=>({...t,ps:t.points.map(at)})),...links.filter(r=>['linked','flow'].includes(r.kind)&&!paths.some(t=>t.relation===r.id)).map(r=>({...r,relation:r.id,ps:[terminal(byId.get(r.from),byId.get(r.to)),terminal(byId.get(r.to),byId.get(r.from))]}))];
+    const routes=[...paths.map(t=>{
+      const ps=t.points.map(at), source=byId.get(links.find(r=>r.id===t.relation)?.from);
+      if(t.kind==='flow'&&source?.symbol==='tank'&&t.points[0].x===right(source.box)&&ps[1][0]>ps[0][0]) ps[0][0]-=source.box.width*STEP*.10;
+      return {...t,ps};
+    }),...links.filter(r=>['linked','flow'].includes(r.kind)&&!paths.some(t=>t.relation===r.id)).map(r=>({...r,relation:r.id,ps:[terminal(byId.get(r.from),byId.get(r.to)),terminal(byId.get(r.to),byId.get(r.from))]}))];
     const art=routes.map((t,i)=>{
       const seg=t.ps.slice(1).map((b,j)=>[t.ps[j],b]);
       const anchorSeg=t.kind==='light-ray'?seg[0]:seg.reduce((a,b)=>Math.hypot(b[1][0]-b[0][0],b[1][1]-b[0][1])>Math.hypot(a[1][0]-a[0][0],a[1][1]-a[0][1])?b:a);
@@ -103,7 +118,8 @@ export function render(spec) {
       return d(shape,100+i,xy(mid(...anchorSeg)),name,info(t.text),{hue,geometry:'stroke'});
     }).join('');
     const rayKey=routes.some(t=>t.kind==='light-ray')?'<p class="pa-scene-meta">Dashed arrows: light rays</p>':'';
-    return {body:group(top ? `<g transform="translate(0 ${-top})">${marks+art}</g>` : marks+art)+badges(w,h,entries,obstacles),keys:sceneKeys(entries)+rayKey+notes.map(noteLine).join('')};
+    const callouts=badges(w,h,entries,obstacles);
+    return {body:group(top ? `<g transform="translate(0 ${-top})">${marks+art}</g>` : marks+art)+callouts,keys:sceneKeys(entries,callouts)+rayKey+notes.map(noteLine).join('')};
   });
 }
 
@@ -124,6 +140,6 @@ export const examples = [
     parts: [['tube', 'Main tube', 'The optical barrel holds the objective on the same axis as the detector.'], ['objective', 'Convex objective', 'Parallel on-axis rays bend at the converging lens and meet at a real focus.'], ['camera', 'Sensor at focus', 'The science camera is positioned so its detector is at the focal plane.'], ['guide', 'Guide scope', 'A separate small telescope tracks a guide star.']],
     links: [['objective-in', 'inside', 'objective', 'tube', 'The objective sits at the entrance of the main tube.'], ['focus-light', 'flow', 'objective', 'camera', 'Parallel rays pass through the objective and converge on the camera detector.'], ['guide-above', 'above', 'guide', 'tube', 'The guide scope is mounted above the main tube.']],
     notes: { optical: 'Side cutaway · rays and parts are schematic, not to scale.' },
-    fields: { parts: [part('tube','tube',3,6,17,10,12,20),part('objective','convex-lens',4,7,2,8,4,17),part('camera','sensor',19,8,5,6,20,17),part('guide','tube',7,2,10,3,12,1)], relations: ['objective-in','focus-light','guide-above'], notes: ['optical'], traces: [8,11,14].map(y=>route('focus-light','light-ray',[[0,y],[2,y],[5,y],[21,11]])) },
+    fields: { parts: [part('tube','tube',3,6,17,10,12,19),part('objective','convex-lens',4,7,2,8,4,17),part('camera','sensor',19,8,5,6,21,16),part('guide','tube',7,2,10,3,12,0)], relations: ['objective-in','focus-light','guide-above'], notes: ['optical'], traces: [8,11,14].map(y=>route('focus-light','light-ray',[[0,y],[2,y],[5,y],[21,11]])) },
   }),
 ];

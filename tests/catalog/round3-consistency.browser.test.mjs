@@ -104,8 +104,15 @@ test('scene highlights follow painted geometry and photo badges clear their targ
       await picker.locator('summary').press('Enter');
       const panel=await picker.locator('[role=group]').boundingBox(), frame=await system.locator('.va-visual').boundingBox();
       assert.ok(panel.x>=frame.x && panel.x+panel.width<=frame.x+frame.width && panel.y>=frame.y && panel.y+panel.height<=frame.y+frame.height);
-      assert.equal(await count(),height);
+      const trigger=await picker.locator('summary').boundingBox(), key=await system.locator('.va3-live-key').boundingBox();
+      assert.ok(Math.abs(panel.x-trigger.x)<1 && panel.y>=trigger.y+trigger.height && panel.y<=trigger.y+trigger.height+8);
+      assert.ok(panel.y>=key.y+key.height, 'The expanded picker cannot cover a part name or the model');
+      for (const button of await picker.locator('button').all()) {
+        const b=await button.boundingBox();
+        assert.ok(b && b.y+b.height<=panel.y+panel.height, 'Every option has a complete row');
+      }
       await picker.locator('summary').press('Escape');
+      assert.equal(await count(),height);
       await system.getByRole('button',{name:'Lighting tripped'}).press('Enter');
       assert.equal(await count(),height);
       const exploded=figure('exploded-view');

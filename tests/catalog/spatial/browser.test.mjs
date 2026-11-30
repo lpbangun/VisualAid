@@ -116,12 +116,16 @@ test('Chromium draws every spatial kind, supports navigation, and keeps a static
     const height=locator=>locator.evaluate(el=>el.getBoundingClientRect().height);
     const modelHeight=await height(model.locator('xpath=..'));
     await summary.press('Enter');
-    assert.equal(await height(model.locator('xpath=..')),modelHeight,'part picker changed frame height');
+    const opened=await picker.locator('[role=group]').boundingBox();
+    const view=await modelCanvas.boundingBox();
+    assert.ok(opened.y>=view.y+view.height,'The picker must not overlay the model');
+    assert.ok(await height(model.locator('xpath=..'))>=modelHeight+opened.height,'The picker uses its own space');
     await part.press('Space');
     assert.match(await model.locator('[data-sp-detail]').textContent(),/round shaft/);
     assert.notEqual((await pixels(modelCanvas)).hash,whole.hash);
     await summary.press('Enter');
     await picker.getByRole('button',{name:'All parts',exact:true}).press('Space');
+    assert.equal(await height(model.locator('xpath=..')),modelHeight,'The closed picker must not reserve space');
     assert.deepEqual(await pixels(modelCanvas),whole);
 
     const system = page.locator('[data-va-kind="system-3d"]').first();

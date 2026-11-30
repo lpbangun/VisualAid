@@ -111,7 +111,7 @@ export function mount(root) {
       el.toggleAttribute(el.hasAttribute('data-va-inspect-key') ? 'data-va-key-focused' : 'data-va-linked', !!r && linked(el, r));
     });
     const traceCache = new WeakMap();
-    const obstacleSelector = `svg text:not(.va-inspect-axis-value), foreignObject, .va-legend, .q-part-key, ${keys}, button, summary, input, output, canvas, img`;
+    const obstacleSelector = `svg text:not(.va-inspect-axis-value), foreignObject, .va-legend, .q-part-key, ${keys}, button, summary, input, select, textarea, output, canvas, img`;
     const padBox = (b, n) => ({ left:b.left-n, right:b.right+n, top:b.top-n, bottom:b.bottom+n });
     const hasArea = b => b.right > b.left && b.bottom > b.top;
     function visibleMediaBox(el) {
@@ -338,7 +338,11 @@ export function mount(root) {
         let ringLayer=overlay, ringMatrix=ctm;
         if ((parts && r.geometry==='fill') || r.el.hasAttribute('data-va-ring-under')) {
           ringLayer=edgeOverlay=shape('g',{class:'va-inspect-overlay','aria-hidden':'true'});
-          r.el.before(ringLayer);
+          // A polygon with a stroke can hide its whole 2px ring when it
+          // paints after it. Keep that ring above its boundary, but below
+          // the rest of the plot (notably points and annotations).
+          if (r.el.localName==='polygon') r.el.after(ringLayer);
+          else r.el.before(ringLayer);
           ringMatrix=ringLayer.getScreenCTM();
         }
         for (const cls of ['va-inspect-halo', 'va-inspect-ring']) for (const el of shapes) {
@@ -368,7 +372,7 @@ export function mount(root) {
       const swatch = make('span', 'va-inspect-swatch');
       swatch.dataset.vaHue = media ? 'blue' : r.hue ?? 'blue';
       swatch.toggleAttribute('data-va-neutral', !!r.neutral);
-      swatch.dataset.vaGlyph = r.glyph ?? 'square';
+      swatch.dataset.vaGlyph = media ? 'pin' : r.glyph ?? ({green:'chevron',violet:'diamond',amber:'frame',magenta:'bar',orange:'hexagon',teal:'circle',red:'triangle'}[r.hue] ?? 'square');
       head.append(swatch, make('bdi', '', r.name || r.rows.at(-1)?.[0] || 'Reading'));
       const peers = p.together ? p.records.filter(q => q.x === r.x && q.series !== r.series).sort((a,b)=>a.series-b.series) : [];
       const compare = peers.length && peers.length < 4 ? peers : [];
@@ -388,7 +392,7 @@ export function mount(root) {
       comparisons.append(...compare.map(q => row(q.name, amount(q.rows[1], '\u00a0'))));
       tip.replaceChildren(head, values, ...(compare.length ? [comparisons] : []));
       const exact = joinReading([reading({ ...r, rows }), ...compare.map(q => `${q.name}: ${amount(q.rows[1],'\u00a0')}`)]);
-      if (status.textContent !== exact || status.firstElementChild?.dataset.vaHue !== swatch.dataset.vaHue) {
+      if (status.textContent !== exact || !status.firstElementChild?.isEqualNode(swatch)) {
         const prefix = r.name ? exact.split(' · ',1)[0] : '';
         status.replaceChildren(swatch.cloneNode(), make('strong','va-inspect-status-name',prefix), doc.createTextNode(exact.slice(prefix.length)));
       }
@@ -451,7 +455,12 @@ export function mount(root) {
     function pick(e, p) {
       const fromKey = e.target.closest(keys);
       const linkedRecord = fromKey && owns(fromKey) && p.records.find(r=>linked(fromKey,r) && isVisible(r.el));
-      if (linkedRecord && !(media && fromKey.matches('.im-region-hit'))) return linkedRecord;
+      if (linkedRecord && !(media && fromKey.matches('.im-region-hit'))) {
+        if (p.svg && fromKey.ownerSVGElement===p.svg && linkedRecord.el.hasAttribute('data-va-trace')) {
+          linkedRecord.traceAt = tracePoint(linkedRecord, point(p.svg.getScreenCTM().inverse(), e.clientX, e.clientY));
+        }
+        return linkedRecord;
+      }
       if (direct || dedicated || !p.svg) {
         const target = e.target.closest('[data-va-datum], [data-va-part-datum]');
         const r = p.records.find(r => r.el === target);

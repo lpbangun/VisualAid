@@ -178,6 +178,11 @@
 .va-inspect-swatch:is([data-va-glyph="circle"],[data-va-glyph="ellipse"]) { border-radius: 50%; }
 .va-inspect-swatch[data-va-glyph="diamond"] { clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); }
 .va-inspect-swatch[data-va-glyph="triangle"] { clip-path: polygon(50% 0,100% 100%,0 100%); }
+.va-inspect-swatch[data-va-glyph="chevron"] { clip-path: polygon(0 0,100% 50%,0 100%,25% 50%); }
+.va-inspect-swatch[data-va-glyph="hexagon"] { clip-path: polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); }
+.va-inspect-swatch[data-va-glyph="bar"] { border-radius:50% / 30%; }
+.va-inspect-swatch:is([data-va-glyph="frame"],[data-va-glyph="pin"]) { box-sizing:border-box; background:var(--va-paper); border:1.5px solid var(--va-hue-ink); }
+.va-inspect-swatch[data-va-glyph="pin"] { border-radius:50%; }
 .va-inspect-peers { border-block-start: 1px solid var(--va-grid); margin-block-start: 5px; padding-block-start: 5px; }
 .va-inspect-tip[data-va-caret]::after {
   content: ''; position: absolute; width: 8px; height: 8px; rotate: 45deg;

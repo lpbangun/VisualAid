@@ -46,7 +46,7 @@ async function staticOverlaps(figure) {
     const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
     while(walker.nextNode()) {
       const node=walker.currentNode, p=node.parentElement;
-      if (!node.textContent.trim() || p.closest('[hidden], .va-alt, .va-inspect-status, .va-inspect-tip, .va-probe-sr, title, desc') || p.matches('style,script') || p.closest('math')) continue;
+      if (!node.textContent.trim() || p.closest('[hidden], .va-alt, .va-inspect-readout, .va-inspect-tip, .va-probe-sr, title, desc') || p.matches('style,script') || p.closest('math')) continue;
       if (!p.checkVisibility({checkVisibilityCSS:true,checkOpacity:true}) || p.closest('.va-setting')?.getBoundingClientRect().width===1) continue;
       if (p instanceof SVGElement) { if (p.matches('text:not(:has(tspan)),tspan')) push(p.getBoundingClientRect(),node.textContent); }
       else { const r=document.createRange(); r.selectNodeContents(node); for (const b of r.getClientRects()) push(b,node.textContent); }

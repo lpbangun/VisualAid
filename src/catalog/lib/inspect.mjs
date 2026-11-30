@@ -71,7 +71,6 @@ export function mount(root) {
       return !el.hasAttribute('hidden') && el.getClientRects().length && win.getComputedStyle(el).visibility === 'visible';
     };
     const visible = () => plots.find(p => isVisible(p.surface) && p.order.some(r => isVisible(r.el)));
-    const suppliedLane = [...host.querySelectorAll('[data-va-tip-lane]')].find(owns);
     const media = host.classList.contains('im-figure');
     const silent = host.hasAttribute('data-va-inspect-silent');
     const listen = (node, type, fn) => {
@@ -84,17 +83,20 @@ export function mount(root) {
     const status = make('div', 'va-inspect-status');
     status.setAttribute('role', 'status');
     status.setAttribute('aria-atomic', 'true');
-    const stage = make('div', 'va-inspect-stage');
-    stage.textContent = 'Point at a part, or use the arrow keys to inspect.';
+    const stage = make('div', 'va-inspect-stage', 'Point at a part, or use the arrow keys to inspect.');
     stage.setAttribute('aria-hidden', 'true');
+    const pin = make('span', 'va-inspect-pin');
+    pin.setAttribute('role', 'img');
+    pin.setAttribute('aria-label', 'Pinned');
+    pin.hidden = true;
+    const panel = make('div', 'va-inspect-panel');
+    panel.append(stage, status, pin);
+    // The sticky box reserves space in normal flow; its single reading can
+    // grow upward without changing the flow height or duplicating live text.
     const readout = make('div', 'va-inspect-readout');
-    readout.append(stage, status);
-    (suppliedLane ?? host).append(readout);
+    readout.append(panel);
     readout.hidden = silent;
-    const edgeReading = make('div','va-inspect-edge');
-    edgeReading.hidden = true;
-    edgeReading.setAttribute('aria-hidden','true');
-    host.append(tip,edgeReading);
+    host.append(tip, readout);
     const prior = new Map(['tabindex', 'role', 'aria-label', 'aria-description'].map(k => [k, host.getAttribute(k)]));
     host.tabIndex = 0;
     host.setAttribute('role', 'group');
@@ -124,44 +126,15 @@ export function mount(root) {
       return {left,right,top,bottom};
     }
     const contains = (a,b) => a.left <= b.left && a.right >= b.right && a.top <= b.top && a.bottom >= b.bottom;
-    function updateEdgeReading() {
-      edgeReading.hidden = true;
-      readout.removeAttribute('data-va-edge-reading');
-      if (!active || active.noEdge || !readout.hasAttribute('data-va-docked')) return;
-      const {clientHeight:height,clientWidth:width} = doc.documentElement;
-      const row=status.getBoundingClientRect();
-      if (row.top < height && row.bottom > 0) return;
-      const frame=visual.getBoundingClientRect(), content=host.getBoundingClientRect();
-      const focus=markBounds(plot,active);
-      if (focus.bottom<0 || focus.top>height) return;
-      // The rail must be outside the drawing and key. If all its padding
-      // is clipped or too narrow, the dock remains the only reading.
-      const top=Math.max(4,frame.top+4),bottom=Math.min(height-4,frame.bottom-4);
-      const left=Math.max(4,frame.left+4),right=Math.min(width-4,frame.right-4);
-      const mediaTop = media && plot.svg?.parentElement.querySelector('img')?.getBoundingClientRect().top;
-      const slots=[[left,top,right,Math.min(bottom,(mediaTop || content.top)-3)],
-        [left,Math.max(top,content.bottom+3),right,bottom],
-        [left,top,Math.min(right,content.left-3),bottom],
-        [Math.max(left,content.right+3),top,right,bottom]];
-      edgeReading.replaceChildren(...[...status.childNodes].map(node=>node.cloneNode(true)));
-      edgeReading.hidden=false;
-      for (const [l,t,r,b] of slots) {
-        if (r-l<112 || b-t<22) continue;
-        edgeReading.style.maxWidth=`${r-l}px`;
-        edgeReading.style.left=`${l}px`;
-        const {width:w,height:h}=edgeReading.getBoundingClientRect();
-        const y=clamp(focus.top,t,b-h);
-        const box={left:l,right:l+w,top:y,bottom:y+h};
-        if (h>b-t || w>r-l || overlaps(box,focus,7) || (media && [...host.querySelectorAll(obstacleSelector)].some(el=>isVisible(el) && overlaps(box,el.getBoundingClientRect(),2)))) continue;
-        edgeReading.style.left=`${l}px`; edgeReading.style.top=`${y}px`;
-        readout.setAttribute('data-va-edge-reading','');
-        return;
+    function onScroll() {
+      if (!tip.hidden && overlaps(tip.getBoundingClientRect(), panel.getBoundingClientRect(), 5)) {
+        tip.hidden = true;
+        readout.setAttribute('data-va-docked', '');
       }
-      edgeReading.hidden=true;
     }
     function clear() {
-      win.removeEventListener('scroll',updateEdgeReading,true);
-      edgeReading.hidden=true;
+      win.removeEventListener('scroll', onScroll, true);
+      pin.hidden = true;
       if (active) active.el.removeAttribute('data-va-focused');
       active = undefined;
       selectKeys();
@@ -169,8 +142,6 @@ export function mount(root) {
       tip.hidden = true;
       tip.removeAttribute('data-va-docked');
       readout.removeAttribute('data-va-docked');
-      readout.removeAttribute('data-va-edge-reading');
-      status.scrollTop = 0;
       status.textContent = '';
       stage.hidden = false;
       host.removeAttribute('data-va-pinned');
@@ -195,10 +166,11 @@ export function mount(root) {
       return true;
     };
     function place(r, p, anchor, avoid, marks) {
-      const origin = host.getBoundingClientRect(), reserve = readout.getBoundingClientRect();
+      const origin = host.getBoundingClientRect(), reserve = panel.getBoundingClientRect();
       const plotRect = (p.svg ?? p.surface).getBoundingClientRect();
-      const bounds = { left:Math.max(origin.left,plotRect.left)+2, right:Math.min(origin.right,plotRect.right)-2,
-        top:Math.max(origin.top,plotRect.top)+2, bottom:Math.min(reserve.top,plotRect.bottom)-2 };
+      const viewport = doc.documentElement;
+      const bounds = { left:Math.max(0,origin.left,plotRect.left)+2, right:Math.min(viewport.clientWidth,origin.right,plotRect.right)-2,
+        top:Math.max(0,origin.top,plotRect.top)+2, bottom:Math.min(viewport.clientHeight,reserve.top,plotRect.bottom)-2 };
       const mark = markBounds(p,r);
       const cursorBox = cursor && padBox({left:cursor.x,right:cursor.x,top:cursor.y,bottom:cursor.y},7);
       const occupied = [...avoid, ...marks, mark, ...(cursorBox ? [cursorBox] : [])];
@@ -276,7 +248,7 @@ export function mount(root) {
       }
       return cache.boxes.map(b=>({left:b.left+x,right:b.right+x,top:b.top+y,bottom:b.bottom+y}));
     }
-    function show(p, r) {
+    function show(p, r, reveal = false) {
       if (!isVisible(r.el)) return;
       if (!r.traceAt && r.el.hasAttribute('data-va-trace')) r.traceAt = tracePoint(r,{x:r.x,y:r.y});
       const ctm = p.svg?.getScreenCTM();
@@ -288,10 +260,11 @@ export function mount(root) {
       r.el.setAttribute('data-va-focused', '');
       selectKeys(r);
       host.toggleAttribute('data-va-pinned', pinned);
+      pin.hidden = !pinned;
       removeOverlay();
       if (p.svg) {
         overlay = shape('g', { class: 'va-inspect-overlay', 'aria-hidden': 'true' });
-        p.svg.append(overlay);
+        p.svg.insertBefore(overlay, p.svg.querySelector(':scope > [data-va-arrowheads]'));
       }
       const avoid = [...host.querySelectorAll(`${obstacleSelector}, [data-va-inspect-obstacle]:not(line,polyline)`)]
         .filter(isVisible).map(el => el.matches('img,canvas') ? visibleMediaBox(el) : el.getBoundingClientRect()).filter(hasArea);
@@ -300,7 +273,7 @@ export function mount(root) {
       const walker = doc.createTreeWalker(host, win.NodeFilter.SHOW_TEXT);
       for (let node; (node = walker.nextNode());) {
         const el = node.parentElement;
-        if (!node.textContent.trim() || el.closest('svg, .va-inspect-tip, .va-inspect-readout, .va-inspect-edge, script, style, option') || !isVisible(el)) continue;
+        if (!node.textContent.trim() || el.closest('svg, .va-inspect-tip, .va-inspect-readout, script, style, option') || !isVisible(el)) continue;
         const box = el.getBoundingClientRect();
         if (box.width <= 1 && box.height <= 1 && win.getComputedStyle(el).overflow === 'hidden') continue;
         const range = doc.createRange(); range.selectNodeContents(node);
@@ -354,7 +327,7 @@ export function mount(root) {
           copy.setAttribute('transform',`matrix(${x.a} ${x.b} ${x.c} ${x.d} ${x.e} ${x.f})`);
           if (!layer) copy.classList.add('va-inspect-ring');
           Object.assign(copy.style,{fill:'none',stroke:paint,strokeWidth:`${width}px`,strokeDasharray:css.strokeDasharray,strokeDashoffset:css.strokeDashoffset,
-            strokeLinecap:css.strokeLinecap,strokeLinejoin:css.strokeLinejoin,vectorEffect:css.vectorEffect,pointerEvents:'none'});
+            strokeLinecap:layer===2 ? css.strokeLinecap : 'butt',strokeLinejoin:css.strokeLinejoin,vectorEffect:css.vectorEffect,pointerEvents:'none'});
           edgeOverlay.append(copy);
         }
       } else if (overlay && r.el.dataset.vaOutline) {
@@ -363,7 +336,7 @@ export function mount(root) {
       } else if (overlay) {
         const shapes = r.el.localName === 'g' ? [...r.el.querySelectorAll('path, line, polyline, polygon, circle, ellipse, rect')] : [r.el];
         let ringLayer=overlay, ringMatrix=ctm;
-        if (parts && r.geometry==='fill') {
+        if ((parts && r.geometry==='fill') || r.el.hasAttribute('data-va-ring-under')) {
           ringLayer=edgeOverlay=shape('g',{class:'va-inspect-overlay','aria-hidden':'true'});
           r.el.before(ringLayer);
           ringMatrix=ringLayer.getScreenCTM();
@@ -380,7 +353,12 @@ export function mount(root) {
             for (const k of ['width','height']) attrs[k]=Number(attrs[k])+2*pad;
           } else if (el.localName==='circle') attrs.r=Number(attrs.r)+pad;
           else if (el.localName==='ellipse') for (const k of ['rx','ry']) attrs[k]=Number(attrs[k])+pad;
-          ringLayer.append(shape(el.localName, { ...attrs, class:cls, transform:transformAttr }));
+          else if (el.hasAttribute('data-va-ring-expand')) {
+            const b=el.getBBox();
+            const sx=1+2*pad/b.width, sy=1+2*pad/b.height;
+            attrs.transform=`translate(${b.x+b.width/2} ${b.y+b.height/2}) scale(${sx} ${sy}) translate(${-b.x-b.width/2} ${-b.y-b.height/2})`;
+          }
+          ringLayer.append(shape(el.localName, { ...attrs, class:cls, transform:`${transformAttr}${attrs.transform ? ` ${attrs.transform}` : ''}` }));
         }
       }
       if (overlay && r.spotlight) {
@@ -389,6 +367,7 @@ export function mount(root) {
       const head = make('div', 'va-inspect-heading');
       const swatch = make('span', 'va-inspect-swatch');
       swatch.dataset.vaHue = media ? 'blue' : r.hue ?? 'blue';
+      swatch.toggleAttribute('data-va-neutral', !!r.neutral);
       swatch.dataset.vaGlyph = r.glyph ?? 'square';
       head.append(swatch, make('bdi', '', r.name || r.rows.at(-1)?.[0] || 'Reading'));
       const peers = p.together ? p.records.filter(q => q.x === r.x && q.series !== r.series).sort((a,b)=>a.series-b.series) : [];
@@ -412,7 +391,6 @@ export function mount(root) {
       if (status.textContent !== exact || status.firstElementChild?.dataset.vaHue !== swatch.dataset.vaHue) {
         const prefix = r.name ? exact.split(' · ',1)[0] : '';
         status.replaceChildren(swatch.cloneNode(), make('strong','va-inspect-status-name',prefix), doc.createTextNode(exact.slice(prefix.length)));
-        status.scrollTop = 0;
       }
       stage.hidden = true;
       tip.hidden = silent;
@@ -420,10 +398,40 @@ export function mount(root) {
         (el.innerText ?? el.textContent).replace(/\s+/g,' ').trim());
       const repeats = compare.length===0 && rows.every(v=>visibleCopy.some(s=>s.includes(amount(v).replace(/\s+/g,' '))));
       if (!silent) {
+        // Move only on deliberate selection. Remeasure after moving so a
+        // near-mark tip never uses stale pre-scroll geometry.
+        if (reveal && revealMark(p, r, anchor)) return show(p, r);
         place(repeats ? {...r,readoutOnly:true} : r, p, anchor, avoid, marks);
-        win.addEventListener('scroll',updateEdgeReading,{capture:true,passive:true});
-        updateEdgeReading();
+        win.addEventListener('scroll', onScroll, {capture:true, passive:true});
       }
+    }
+    function revealMark(p, r, anchor) {
+      const dock = panel.getBoundingClientRect();
+      const box = markBounds(p, r);
+      const bottom = Math.min(doc.documentElement.clientHeight, dock.top) - 5;
+      // A long edge/curve may span more than the available window. In that
+      // case bring its selected reading anchor into view, not the whole path.
+      const useAnchor = r.traceAt || box.bottom-box.top > bottom-6;
+      const top = useAnchor ? anchor.y-6 : box.top;
+      const end = useAnchor ? anchor.y+6 : box.bottom;
+      const delta = top < 6 ? top-6 : Math.max(0, end-bottom);
+      const clipped = visibleMediaBox(r.el);
+      if (!delta && clipped.right >= box.right && clipped.left <= box.left) return false;
+      const target = r.el;
+      const style = target.style;
+      const previous = style.getPropertyValue('scroll-margin-bottom');
+      const priority = style.getPropertyPriority('scroll-margin-bottom');
+      // scrollIntoView takes care of horizontally scrolling tables/strips.
+      // For tall paths its element box is not the reading's anchor.
+      if (useAnchor && delta) win.scrollBy({top:delta, behavior:'instant'});
+      else {
+        style.setProperty('scroll-margin-bottom', `${Math.ceil(dock.height+5)}px`);
+        target.scrollIntoView({block:'nearest', inline:'nearest', behavior:'instant'});
+        if (previous) style.setProperty('scroll-margin-bottom', previous, priority);
+        else style.removeProperty('scroll-margin-bottom');
+      }
+      cursor = undefined;
+      return true;
     }
     // Interpolate on the rendered segment, never between disconnected paths.
     function tracePoint(r, local) {
@@ -529,8 +537,7 @@ export function mount(root) {
       cursor = e.pointerType === 'touch' ? undefined : { x: e.clientX, y: e.clientY };
       pinned = !!next && !(pinned && next === active);
       if (pinned) {
-        show(p,next);
-        updateEdgeReading();
+        show(p, next, e.pointerType === 'touch');
       } else clear();
     });
     listen(host, 'va-inspection-reset', () => { pinned = false; cursor = undefined; clear(); });
@@ -559,7 +566,7 @@ export function mount(root) {
         const dx = Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft');
         const dy = Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp');
         const next = order.find(r=>r.cell?.[0]===col+dx && r.cell?.[1]===row+dy);
-        e.preventDefault(); cursor=undefined; if (next) show(plot,next); return;
+        e.preventDefault(); cursor=undefined; if (next) show(plot,next,true); return;
       }
       if (parts && active?.traceAt && e.shiftKey && ['ArrowLeft','ArrowRight'].includes(e.key)) {
         const data=traceCache.get(active);
@@ -567,7 +574,7 @@ export function mount(root) {
         const t=active.traceAt.a[2]+active.traceAt.t*(active.traceAt.b[2]-active.traceAt.a[2]);
         const next=e.key==='ArrowRight' ? samples.find(a=>a[2]>t+1e-9) ?? samples.at(-1) : samples.slice().reverse().find(a=>a[2]<t-1e-9) ?? samples[0];
         active.traceAt={x:next[0],y:next[1],a:next,b:next,t:0,rows:data.axes.map(([label,unit],j)=>[label,shortNumber(next[j+2]),unit])};
-        e.preventDefault(); cursor=undefined; show(plot,active); return;
+        e.preventDefault(); cursor=undefined; show(plot,active,true); return;
       }
       const current = order.includes(active) ? active : undefined;
       const i = order.indexOf(current);
@@ -585,17 +592,14 @@ export function mount(root) {
         next = candidates?.[0] ?? order[clamp(i + dir, 0, order.length - 1)];
       } else return;
       e.preventDefault(); cursor = undefined;
-      if (dedicated || direct) next.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      show(entries.find(({ r }) => r === next).p, next);
+      show(entries.find(({ r }) => r === next).p, next, true);
     });
     function alignReadout() {
-      if (visual===host || !isVisible(host) || host.hasAttribute('data-va-local-readout')) return;
-      const parent = readout.parentElement.getBoundingClientRect(), outer = visual.getBoundingClientRect();
-      const css = win.getComputedStyle(visual);
-      const left = outer.left + visual.clientLeft + parseFloat(css.paddingLeft);
-      const right = outer.right - (visual.offsetWidth - visual.clientWidth - visual.clientLeft) - parseFloat(css.paddingRight);
-      readout.style.marginLeft = `${left-parent.left}px`;
-      readout.style.width = `${right-left}px`;
+      if (visual === host || !isVisible(host)) return;
+      const content = host.getBoundingClientRect(), outer = visual.getBoundingClientRect();
+      const left = outer.left + visual.clientLeft;
+      readout.style.marginLeft = `${left - content.left - host.clientLeft - parseFloat(win.getComputedStyle(host).paddingLeft)}px`;
+      readout.style.width = `${visual.clientWidth}px`;
     }
     alignReadout();
     const observer = new win.ResizeObserver(() => {
@@ -612,7 +616,7 @@ export function mount(root) {
     });
     observer.observe(host);
     cleanup.push(() => {
-      observer.disconnect(); clear(); tip.remove(); readout.remove(); edgeReading.remove();
+      observer.disconnect(); clear(); tip.remove(); readout.remove();
       for (const [k, v] of prior) if (v === null) host.removeAttribute(k); else host.setAttribute(k, v);
     });
   }

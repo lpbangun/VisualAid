@@ -222,8 +222,7 @@ ${scope}:has(.va-live-editor:not([hidden])) .va-live-strip { max-block-size:31re
 ${scope} .va-live-strip li { scroll-margin:6px; }
 ${scope} .va-live-strip[data-overflow] { border:1px solid var(--va-rule); border-radius:6px; }
 ${scope} .va-live-more { font-size:14px; color:var(--va-ink-3); margin:4px 0 0; }
-${scope}:has(.va-live-editor:not([hidden])) [data-va-tip-lane]:empty { display:block; block-size:26px; }
-@media(max-width:450px) { ${scope}:has(.va-live-editor:not([hidden])) [data-va-tip-lane]:empty { block-size:62px; } }
+
 ${scope} .va-live-strip li { display:grid; grid-template-rows: auto 1fr; align-items:center; justify-items:start; min-block-size:59px; min-inline-size:68px; max-inline-size:100%; padding:.28rem .45rem; background:var(--va-blue-tint); border:1px solid var(--va-blue-mark); border-radius:.35rem; }
 ${scope} .va-live-strip li[data-type="N"] { background:var(--va-green-tint); border-color:var(--va-green-mark); }
 ${scope} .va-live-strip li[data-type="S"] { background:var(--va-paper); border-color:var(--va-violet-mark); border-style:dashed; }

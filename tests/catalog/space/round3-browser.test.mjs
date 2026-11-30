@@ -35,7 +35,11 @@ test('Space and Scene parts inspect at both reader widths without covering the m
         const bounds=frame.getBoundingClientRect();
         for(const el of parts){
           const {x,y,name}=JSON.parse(el.dataset.vaDatum);
-          const pt=new DOMPoint(...(el.dataset.vaAnchor?.split(' ').map(Number)??[x,y])).matrixTransform(plot.getScreenCTM());
+          const anchor=new DOMPoint(...(el.dataset.vaAnchor?.split(' ').map(Number)??[x,y]));
+          const first=anchor.matrixTransform(plot.getScreenCTM());
+          scrollBy(0,first.y-innerHeight/2);
+          const pt=anchor.matrixTransform(plot.getScreenCTM());
+          const before=frame.getBoundingClientRect();
           surface.dispatchEvent(new PointerEvent('pointermove',{clientX:pt.x,clientY:pt.y,pointerType:'mouse',bubbles:true}));
           const focused=plot.querySelector('[data-va-focused]');
           if(focused!==el) { issues.push(`${name} selected ${focused?JSON.parse(focused.dataset.vaDatum).name:'nothing'}`); continue; }
@@ -43,8 +47,10 @@ test('Space and Scene parts inspect at both reader widths without covering the m
           const status=host.querySelector('.va-inspect-status');
           if(!status?.textContent||!ring) issues.push(`${name}: missing readout or ring`);
           else if(touches((tip.hidden?status:tip).getBoundingClientRect(),el.getBoundingClientRect())) issues.push(`${name}: covered by reading`);
+          const reading=status?.getBoundingClientRect();
+          if(reading && (reading.top<0 || reading.bottom>innerHeight || status.scrollHeight>status.clientHeight || status.scrollWidth>status.clientWidth)) issues.push(`${name}: reading outside viewport or clipped`);
           const after=frame.getBoundingClientRect();
-          if(after.height!==bounds.height||after.width!==bounds.width||after.y!==bounds.y||after.x!==bounds.x) issues.push(`${name}: layout shifted`);
+          if(after.height!==bounds.height||after.width!==bounds.width||after.y!==before.y||after.x!==before.x) issues.push(`${name}: layout shifted`);
         }
         surface.dispatchEvent(new PointerEvent('pointerleave'));
         return {id,issues};

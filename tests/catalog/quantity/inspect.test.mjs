@@ -56,7 +56,7 @@ test('datum inspection follows real marks at notebook and phone widths', { skip:
               const focus=els.indexOf(svg.querySelector('[data-va-focused]'));
               if (focus!==i) problems.push([i,'focus',focus]);
               else if (!ring || Math.abs(ring.x+ring.width/2-x)>1.5 || Math.abs(ring.y+ring.height/2-(body?box.y+box.height/2:y))>1.5) problems.push([i,'ring']);
-              else if (tip.hidden ? (!status.textContent || !status.parentElement.hasAttribute('data-va-docked') || hits(readout,box)) :
+              else if (tip.hidden ? (!status.textContent || !status.closest('.va-inspect-readout').hasAttribute('data-va-docked') || hits(readout,box)) :
                 (hits(ti,box) || ti.left < frame.left || ti.right>frame.right || ti.top<frame.top || ti.bottom>frame.bottom || hits(ti,{left:x-1,right:x+1,top:y-1,bottom:y+1}))) problems.push([i,'tooltip']);
               else if (hits(ti,readout)||labels.some(l=>hits(l,ti)||hits(l,readout))) problems.push([i,'label overlap']);
               else if (data.some(q=>hits(ti,q.box)) || keys.some(k=>hits(ti,k)) || [...svg.querySelectorAll('.va-inspect-axis-value')].some(el=>hits(ti,el.getBoundingClientRect()))) problems.push([i,'ink covered']);

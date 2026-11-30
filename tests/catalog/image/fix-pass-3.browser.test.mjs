@@ -14,21 +14,23 @@ test('an off-screen hotspot reading stays visible on the phone without obscuring
     const pin=frame.locator('svg:visible .im-pin').first();
     await pin.evaluate(el=>{
       el.scrollIntoView({block:'center'});
-      window.scrollBy(0,el.getBoundingClientRect().top-(innerHeight-80));
+      window.scrollBy(0,el.getBoundingClientRect().top-(innerHeight-106));
     });
-    assert.ok(await frame.locator('.va-inspect-readout').evaluate(el=>el.getBoundingClientRect().top>innerHeight));
+    const reserve=frame.locator('.va-inspect-readout');
+    assert.ok(await reserve.evaluate(el=>getComputedStyle(el).position==='sticky' && Math.abs(el.getBoundingClientRect().bottom-innerHeight)<1));
+    const height = await frame.evaluate(el=>el.getBoundingClientRect().height);
     const before=await pin.boundingBox();
     await page.touchscreen.tap(before.x+before.width/2,before.y+before.height/2);
     assert.equal(await pin.getAttribute('data-va-focused'),'');
     const result=await frame.evaluate(frame=>{
       const mark=frame.querySelector('[data-va-focused]').getBoundingClientRect();
-      const chip=frame.querySelector('.va-inspect-edge:not([hidden])');
       const status=frame.querySelector('.va-inspect-status');
-      const r=(chip??status).getBoundingClientRect();
-      return {chip:!!chip,match:(chip??status).textContent===status.textContent, reading:status.textContent,
+      const r=status.closest('.va-inspect-panel').getBoundingClientRect();
+      return {height:frame.getBoundingClientRect().height, reading:status.textContent,
         visible:r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth,
-        apart:r.right<=mark.left||mark.right<=r.left||r.bottom<=mark.top||mark.bottom<=r.top};
+        apart:r.right<=mark.left||mark.right<=r.left||r.bottom<=mark.top||mark.bottom<=r.top,
+        wrapped:status.scrollWidth<=status.clientWidth && status.scrollHeight<=status.clientHeight};
     });
-    assert.ok(result.chip && result.match && result.reading && result.visible && result.apart,JSON.stringify(result));
+    assert.ok(result.height===height && result.reading && result.visible && result.apart && result.wrapped,JSON.stringify(result));
   } finally { await browser.close(); }
 });

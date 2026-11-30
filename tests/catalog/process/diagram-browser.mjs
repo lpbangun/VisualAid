@@ -52,7 +52,7 @@ export const textCollisions = frame => frame.evaluate(frame => {
   const walker=document.createTreeWalker(frame,NodeFilter.SHOW_TEXT), words=[];
   for(let node=walker.nextNode();node;node=walker.nextNode()) {
     const el=node.parentElement;
-    if(!node.textContent.trim()||el.closest('.va-inspect-status, .va-inspect-tip, .va-alt > :not(summary), option, script, style')||!visible(el)) continue;
+    if(!node.textContent.trim()||el.closest('.va-inspect-readout, .va-inspect-tip, .va-alt > :not(summary), option, script, style')||!visible(el)) continue;
     const range=document.createRange(); range.selectNodeContents(node);
     const rects=el.namespaceURI==='http://www.w3.org/2000/svg' ? el.getClientRects() : range.getClientRects();
     for(const {left,top,right,bottom,width,height} of rects) if(width>1&&height>1) words.push({left,top,right,bottom,text:node.textContent.trim(),el});

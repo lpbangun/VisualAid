@@ -124,12 +124,8 @@ ${scope} .va-predict-value[hidden] { display:block !important; visibility:hidden
 ${scope} .va-predict-bars [data-va-result]:empty::before { content:'\u00a0'; }
 ${scope} .va-revelation[hidden] { display:block !important; visibility:hidden; }
 ${scope} .va-revelation[hidden] * { visibility:hidden !important; }
-${scope} [data-va-inspection]:has(.va-predict-bars) [data-va-tip-lane]:empty { display:block; block-size:26px; }
-${scope} .va-revelation:has([data-va-inspection]):not(:has(.va-inspect-readout)) .va-probe-inner { padding-block-end:26px; }
-@media(max-width:450px) {
-  ${scope} [data-va-inspection]:has(.va-predict-bars) [data-va-tip-lane]:empty { block-size:44px; }
-  ${scope} .va-revelation:has([data-va-inspection]):not(:has(.va-inspect-readout)) .va-probe-inner { padding-block-end:44px; }
-}
+${scope} [data-va-inspection]:has(.va-predict-bars):not(:has(>.va-inspect-readout)) [data-va-tip-lane]:empty,
+${scope} .va-revelation:has([data-va-inspection]):not(:has(.va-inspect-readout)) .va-probe-inner::after { content:''; display:block; block-size:calc(var(--va-dock-reserve) + 8px); }
 ${scope} .va-predict-track span { display:block; block-size:100%; background:var(--va-hue-mark); }
 ${scope} .va-predict-bars button[aria-pressed="true"] .va-predict-track { border-style:solid; }
 ${scope} [aria-disabled="true"] [data-va-measured] { color:var(--va-ink); }

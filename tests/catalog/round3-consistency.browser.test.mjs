@@ -57,12 +57,10 @@ test('the built atlas shares inspection and legible labels across families', { s
             }
             for (const row of f.querySelectorAll('.va-inspect-readout')) {
               if (!visible(row)) continue;
-              const b=rect(row), host=row.closest('[data-va-inspection]'), visual=row.closest('.va-probe-inner, .va-visual');
-              if (b.height > (width===390 ? 62 : 26)+.2) issues.push(`${specimen}: oversized readout row at rest`);
-              const expected = host.hasAttribute('data-va-local-readout') ? rect(host).left : rect(visual).left + visual.clientLeft + parseFloat(getComputedStyle(visual).paddingLeft);
-              if (Math.abs(expected-b.left)>1) issues.push(`${specimen}: inconsistent readout inset`);
-              const previous = row.parentElement.matches('[data-va-tip-lane]') ? row.parentElement.previousElementSibling : row.previousElementSibling;
-              if (previous && visible(previous) && b.top-rect(previous).bottom>48) issues.push(`${specimen}: empty space before the readout`);
+              const b=rect(row), host=row.closest('[data-va-inspection]'), visual=row.closest('.va-probe-inner, .va-visual') ?? host;
+              if (Math.abs(b.height - (width===390 ? 71 : 53))>.2) issues.push(`${specimen}: incorrect readout reserve`);
+              if (getComputedStyle(row).position !== 'sticky') issues.push(`${specimen}: readout is not sticky`);
+              if (Math.abs(rect(visual).left + visual.clientLeft-b.left)>1 || Math.abs(visual.clientWidth-b.width)>1) issues.push(`${specimen}: inconsistent readout width`);
               if (rect(host).height < b.height) issues.push(`${specimen}: readout outside host flow`);
             }
             const parts = [...f.querySelectorAll('[data-va-datum], [data-va-part-datum]')].filter(el => {
@@ -93,7 +91,7 @@ test('the built atlas shares inspection and legible labels across families', { s
                 return [r.x+r.width/2,r.y+r.height/2];
               }; 
               let [x,y] = center();
-              if (y < 4 || y > innerHeight-4 || x < 4 || x > innerWidth-4) { el.scrollIntoView({block:'center',inline:'center'}); [x,y] = center(); }
+              if (y < 4 || y > innerHeight-160 || x < 4 || x > innerWidth-4) { el.scrollIntoView({block:'center',inline:'center'}); [x,y] = center(); }
               const { name } = data;
               const original = JSON.stringify(rect(f));
               // Browser hit-test the actual painted centre, including non-scaling
@@ -123,7 +121,7 @@ test('the built atlas shares inspection and legible labels across families', { s
                 const ink=edge ? (parseFloat(style.strokeWidth)-parseFloat(getComputedStyle(ring.nextElementSibling).strokeWidth))*scale/2 : parseFloat(style.strokeWidth);
                 if (Math.abs(ink-(edge?1.25:2))>.08 || style.stroke!=='rgb(29, 78, 216)') issues.push(`${specimen}: inconsistent SVG ring`);
               }
-              if (rect(readout).height > (width===390 ? 62 : 26)+.2) issues.push(`${specimen}: oversized readout row`);
+              if (status.scrollWidth > status.clientWidth+1 || status.scrollHeight > status.clientHeight+1) issues.push(`${specimen}: ${name}: truncated reading`);
               if (JSON.stringify(rect(f)) !== original) issues.push(`${specimen}: inspection changed figure bounds`);
             }
           }

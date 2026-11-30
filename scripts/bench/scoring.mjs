@@ -1,15 +1,19 @@
 import { catalog } from '../../src/catalog/index.mjs';
 import { parseResponse } from './writers.mjs';
-import { kinds } from './run.mjs';
+import { kinds, proposalsFrom } from './run.mjs';
 
 // Count actual requests, even if a proposal failed binding, was replaced in
 // repair, or was in an array that failed the response-count check.
 function proposedKinds(run) {
   const proposed = new Set();
-  for (const { raw } of run?.turns ?? []) {
-    const candidates = parseResponse(raw);
+  for (const [i, { raw }] of (run?.turns ?? []).entries()) {
+    const candidates = proposalsFrom(raw, i === 0 && run.format >= 2);
     if (!Array.isArray(candidates)) continue;
     for (const candidate of candidates) if (kinds.has(candidate?.kind)) proposed.add(candidate.kind);
+  }
+  if (run?.selfCheck) {
+    const checks = parseResponse(run.selfCheck.raw);
+    for (const check of Array.isArray(checks) ? checks : []) if (check?.action === 'revise' && kinds.has(check.proposal?.kind)) proposed.add(check.proposal.kind);
   }
   return [...proposed].sort();
 }
@@ -23,7 +27,7 @@ export function scoreCell(run, capture, writerIssue = null) {
     score.attempted++;
     score.submissions += history.filter(a => a.proposal !== null).length;
     if (!end.ok) { score.failed++; continue; }
-    if (end.turn === 0) score.compiledFirstTry++;
+    if (history[0].ok) score.compiledFirstTry++;
     else score.compiledAfterRepair++;
     if (end.kind !== end.requestedKind) score.fellBack++;
     score.requestedKinds.push(end.requestedKind);
@@ -39,11 +43,20 @@ export function scoreMatrix(writer, matrix, records) {
   const totals = { cells: 0, completeCells: 0, matrixCells: matrix.length, writerBlockedCells: 0, attempted: 0, submissions: 0,
     compiledFirstTry: 0, compiledAfterRepair: 0, fellBack: 0, failed: 0, screenshots: 0, layoutFlags: 0 };
   const used = new Set(), proposed = new Set();
+  const selfCheck = { turns: 0, confirmed: 0, revised: 0, rejected: 0, unchanged: 0, 'invalid-response': 0, pending: 0 };
+  let plannedProtocol = false;
   for (const id of matrix) {
     const data = records.get(id);
     if (!data) continue;
     const score = cells[id] = scoreCell(data.run, data.capture, data.writerIssue);
     totals.cells++;
+    if (data.run?.format >= 2) {
+      plannedProtocol = true;
+      selfCheck.turns += Number(!!data.run.selfCheck);
+      selfCheck.pending += data.run.slots.filter(slot => slot.at(-1).ok).length - (data.run.checks?.length ?? 0);
+      for (const check of data.run.checks ?? []) selfCheck[check.status]++;
+      score.selfCheck = data.run.checks ?? [];
+    }
     if (score.writerIssue) totals.writerBlockedCells++;
     else if (data.run) totals.completeCells++;
     for (const key of ['attempted', 'submissions', 'compiledFirstTry', 'compiledAfterRepair', 'fellBack', 'failed']) totals[key] += score[key];
@@ -59,7 +72,7 @@ export function scoreMatrix(writer, matrix, records) {
   totals.compileRate = totals.attempted ? (totals.compiledFirstTry + totals.compiledAfterRepair) / totals.attempted : null;
   const unusedFamiliesBySubject = Object.fromEntries(Object.entries(familyCoverage).map(([subject, families]) =>
     [subject, catalog.families.map(f => f.id).filter(id => !families.includes(id))]));
-  return { format: 2, writer, totals, cells, familyCoverage, unusedFamiliesBySubject,
+  return { format: plannedProtocol ? 3 : 2, writer, totals, cells, familyCoverage, unusedFamiliesBySubject, ...(plannedProtocol && { selfCheck }),
     neverProposedKinds: [...kinds.keys()].filter(k => !proposed.has(k)), unusedKinds: [...kinds.keys()].filter(k => !used.has(k)) };
 }
 const hasLayoutFlag = m => m.empty || m.belowFontFloor || m.overlaps.length || m.clips.length || m.invalidImages.length;
@@ -120,6 +133,38 @@ ${familyRows.join('\n')}
 
 **Never rendered (${scores.unusedKinds.length}):** ${scores.unusedKinds.join(', ') || 'none'}. Some kinds cannot be used with the declared capabilities or evidence in this matrix.
 
+${qualityReport(scores)}
+
 ${review?.trim() || '## Poor answers that compiled\n\nNo manual review recorded. A successful compile is not evidence that the visual answers the question.'}
 `;
+}
+
+const pct = (n, d) => d ? `${(100 * n / d).toFixed(1)}%` : '—';
+const verdictCounts = s => `${s.strong} | ${s.adequate} | ${s.weak} | ${s.pending}`;
+function qualityReport(scores) {
+  const { quality: q, baseline: b, totals: t, selfCheck: sc, pending } = scores;
+  const sections = [];
+  if (sc) sections.push(`## Writer self-check\n\n${t.compiledFirstTry} compiled on first try; ${t.compiledAfterRepair} compiled after compiler repair. ${sc.turns} self-check turns: ${sc.confirmed} confirmed, ${sc.revised} revised and recompiled, ${sc.rejected} revisions rejected (original kept), ${sc.unchanged} unchanged revisions, ${sc['invalid-response']} invalid responses, ${sc.pending} pending. Self-check does not turn a failed compile into a success.`);
+  if (b) {
+    const summary = (t, qt, kinds) => `${pct(t.compiledFirstTry + t.compiledAfterRepair,t.attempted)} (${t.compiledFirstTry + t.compiledAfterRepair}/${t.attempted}) | ${qt ? `${qt.strong} / ${qt.adequate} / ${qt.weak} (${qt.pending} pending)` : '—'} | ${qt ? `${qt.passed}/${qt.cells} (${qt.evaluated} decided)` : '—'} | ${kinds.length}`;
+    const used = [...new Set(Object.values(scores.cells).flatMap(c => c.kinds))].sort();
+    sections.push(`## Before and after\n\n| Run | Compiled | Strong / adequate / weak (judge) | Passed cells | Kinds rendered |\n|---|---|---|---|---|\n| [Round 2](../claude-r2/report.md) | ${summary(b.totals, b.quality?.totals, b.kinds)} |\n| Round 3 | ${summary(t, q?.totals, used)} |\n\n**Round 2 kinds:** ${b.kinds.join(', ')}.\n\n**Round 3 kinds:** ${used.join(', ') || 'none yet'}.`);
+  }
+  if (q) {
+    const cellRows = Object.entries(q.cells).map(([id, s]) => `| ${id} | ${verdictCounts(s)} | ${s.pass === null ? 'Pending' : s.pass ? 'Pass' : 'Fail'} |`);
+    const ratesBy = (key, heading) => Object.entries(q[key]).map(([id, s]) => {
+      const earlier = b?.quality?.[key][id];
+      return `| ${heading} | ${id} | ${verdictCounts(s)} | ${s.passed}/${s.cells} (${pct(s.passed,s.cells)}; ${s.evaluated} decided) | ${earlier ? `${earlier.passed}/${earlier.cells} (${pct(earlier.passed,earlier.cells)}; ${earlier.evaluated} decided)` : '—'} |`;
+    });
+    const reasons = Object.entries(q.cells).flatMap(([id,s]) => s.figures.map(f => f.status === 'judged' ?
+      `- [${id} · ${f.slot}](${id}/screenshots/${f.slot}-1200.png) (${f.kind}): **${f.verdict}** — ${md(f.reason)}${f.better_kind ? ` Better kind: \`${f.better_kind}\`.` : ''}` :
+      `- ${id} · ${f.slot} (${f.kind}): ${md(f.status)}${f.message ? ` — ${md(f.message)}` : ''}`));
+    sections.push(`## Claude figure judgments\n\nA cell passes only if every slot compiles, every figure is at least adequate and at least one is strong. Pending cells do not count as passes; the rates use all matrix cells in the group. Judgments are for the initial wide picture, not mobile or all interactive states. Dimension scores are in \`scores.json\`.\n\n| Cell | Strong | Adequate | Weak | Ungraded figures | Result |\n|---|---:|---:|---:|---:|---|\n${cellRows.join('\n')}\n\n| Group | Name | Strong | Adequate | Weak | Ungraded | R3 passes | R2 passes |\n|---|---|---:|---:|---:|---:|---|---|\n${[...ratesBy('subjects','Subject'), ...ratesBy('levels','Level')].join('\n')}\n\n| Kind | Strong | Adequate | Weak | Ungraded |\n|---|---:|---:|---:|---:|\n${Object.entries(q.kinds).sort().map(([k,s]) => `| ${k} | ${verdictCounts(s)} |`).join('\n')}\n\n### Figure notes\n\n${reasons.join('\n') || 'No judgments yet.'}`);
+  }
+  if (b) {
+    const c = b.calibration;
+    sections.push(`## Calibration against the Round 2 manual review\n\nThe [original manual review](../claude-r2/report.md#poor-answers-that-compiled) listed ${c?.humanListedWeak ?? 60} of 98 compiled figures as weak. Unlisted means **not flagged**, not certified strong. Agreement uses the same archived figure IDs and screenshots. ${c?.compared ? `${c.compared}/98 judged: ${pct(c.bothWeak+c.neitherWeak,c.compared)} binary agreement; ${c.bothWeak} flagged by both, ${c.judgeWeakOnly} by judge only, ${c.humanWeakOnly} by human only, ${c.neitherWeak} by neither.` : 'No comparable judgments are cached yet.'}`);
+  }
+  if (pending?.writer.length || pending?.judge.length) sections.push(`## Work remaining in this selection\n\n- Writer: ${pending.writer.join(', ') || 'none'}\n- Judge: ${pending.judge.join(', ') || 'none'}`);
+  return sections.join('\n\n');
 }

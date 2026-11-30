@@ -3,43 +3,52 @@ import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { root, author, assess, listCells, loadCell, optionalJSON, writeJSON } from './bench/run.mjs';
-import { createWriter, writerNames } from './bench/writers.mjs';
+import { root, author, assess, replaySelfCheck, listCells, loadCell, optionalJSON, writeJSON } from './bench/run.mjs';
+import { createJudge, createWriter, writerNames } from './bench/writers.mjs';
+import { judgeFigure, qualityMatrix, calibrationAgainst } from './bench/judging.mjs';
 import { cellPage, indexPage } from './bench/pages.mjs';
 import { capture, launchBrowser, widths } from './bench/browser.mjs';
 import { report, scoreMatrix } from './bench/scoring.mjs';
 
 async function main() {
   const { values: args } = parseArgs({ options: { writer: { type: 'string' }, only: { type: 'string', multiple: true },
-    concurrency: { type: 'string', default: '2' }, offline: { type: 'boolean', default: false }, help: { type: 'boolean' } } });
+    judge: { type: 'string' }, calibrate: { type: 'boolean' }, concurrency: { type: 'string', default: '2' },
+    offline: { type: 'boolean', default: false }, help: { type: 'boolean' } } });
   if (args.help) {
-    console.log('Usage: node scripts/catalog-bench.mjs --writer claude|pi [--only subject/level …] [--concurrency N] [--offline]');
+    console.log('Usage: node scripts/catalog-bench.mjs --writer claude|pi [--judge claude] [--calibrate] [--only subject/level …] [--concurrency N] [--offline]');
     return;
   }
   const matrix = await listCells();
   const selected = [...new Set(args.only ?? matrix)];
   const concurrency = Number(args.concurrency);
   if (!writerNames.includes(args.writer) || selected.some(id => !matrix.includes(id)) ||
-      !Number.isInteger(concurrency) || concurrency < 1 || concurrency > 12) throw new Error('Invalid --writer, --only or --concurrency. Use --help.');
+      (args.judge && args.judge !== 'claude') || (args.calibrate && (args.judge !== 'claude' || args.writer !== 'claude')) ||
+      !Number.isInteger(concurrency) || concurrency < 1 || concurrency > 12) throw new Error('Invalid benchmark options. Use --help.');
   const writer = args.offline ? null : createWriter(args.writer);
-  const out = join(root, 'out', args.writer);
+  const judge = args.judge && !args.offline ? createJudge() : null;
+  const out = join(root, 'out', args.writer === 'pi' ? 'pi-r3' : args.writer);
   await mkdir(out, { recursive: true });
   // Acquire the writer records first. Completed cells skip the paid runtime
   // even if a previous render/capture was interrupted.
   let exit = 0;
   let quotaError;
-  const guardedWriter = writer && (async prompt => {
+  const guard = fn => fn && (async (...params) => {
     if (quotaError) throw quotaError;
-    try { return await writer(prompt); }
+    try { return await fn(...params); }
     catch (error) {
       if (error.code === 'writer-rate-limited') quotaError = error;
       throw error;
     }
   });
-  const queue = selected.slice();
-  await Promise.all(Array.from({ length: Math.min(queue.length, concurrency) }, async () => {
-    for (let id; !quotaError && (id = queue.shift());) {
-      if (!guardedWriter) continue;
+  const guardedWriter = guard(writer), guardedJudge = guard(judge);
+  async function pool(items, work) {
+    const queue = items.slice();
+    await Promise.all(Array.from({ length: Math.min(queue.length, concurrency) }, async () => {
+      for (let item; (item = queue.shift());) await work(item);
+    }));
+  }
+  if (guardedWriter) await pool(selected, async id => {
+      if (quotaError) return;
       const dir = join(out, id);
       const cell = await loadCell(id);
       let issue = null;
@@ -50,8 +59,7 @@ async function main() {
         exit = 1;
       }
       await writeJSON(join(dir, 'writer-status.json'), { issue });
-    }
-  }));
+  });
 
   const records = new Map();
   let browser;
@@ -61,7 +69,10 @@ async function main() {
       const [run, status] = await Promise.all([optionalJSON(join(dir, 'run.json')), optionalJSON(join(dir, 'writer-status.json'))]);
       if (!run && !status) continue;
       const cell = await loadCell(id);
-      if (run) run.slots = assess(cell, run.turns);
+      if (run) {
+        run.slots = assess(cell, run.turns, run.format);
+        replaySelfCheck(cell, run);
+      }
       const writerIssue = status?.issue ?? null;
       if (writerIssue || run?.slots.some(s => !s.at(-1).ok)) exit = 1;
       const data = { run, writerIssue, capture: await optionalJSON(join(dir, 'capture.json')) };
@@ -79,10 +90,59 @@ async function main() {
       console.log(`${id}: ${slotIds.length} rendered; ${run?.turns.length ?? 0} writer turns`);
     }
   } finally { await browser?.close(); }
+  async function judgeRecords(dataset, screenshotRoot, cacheRoot, archived = false) {
+    const work = [];
+    for (const [id, data] of dataset) {
+      const cell = await loadCell(id);
+      data.judgments = {};
+      for (const [i, slot] of (data.run?.slots ?? []).entries()) {
+        const end = slot.at(-1);
+        if (end.ok) work.push({ id, slot: i + 1, cell, end, data });
+      }
+    }
+    await pool(work, async ({ id, slot, cell, end, data }) => {
+      const dir = join(cacheRoot, id);
+      const live = selected.includes(id) && !quotaError ? guardedJudge : null;
+      if (live) await mkdir(dir, { recursive: true });
+      try {
+        data.judgments[slot] = await judgeFigure({ cell, end, screenshot: join(screenshotRoot, id, 'screenshots', `${slot}-1200.png`),
+          cachePath: join(dir, `judge-claude-${slot}.json`), judge: live, archived });
+      } catch (error) {
+        data.judgments[slot] = { status: error.code === 'writer-rate-limited' ? 'quota-blocked' : 'judge-error', message: error.message };
+        console.error(`${id} proposal ${slot}: ${error.message}`);
+      }
+      if (selected.includes(id) && data.judgments[slot].status !== 'judged') exit = 1;
+    });
+    return qualityMatrix(matrix, dataset);
+  }
   const scores = scoreMatrix(args.writer, matrix, records);
+  if (args.judge) scores.quality = await judgeRecords(records, out, out);
+  const readReview = dir => readFile(join(dir, 'review.md'), 'utf8').catch(error => { if (error.code !== 'ENOENT') throw error; return ''; });
+  const review = await readReview(out);
+  let baselineReview = '';
+  if (args.writer === 'claude') {
+    const baseline = join(root, 'out', 'claude-r2');
+    const previous = await optionalJSON(join(baseline, 'scores.json'));
+    baselineReview = await readReview(baseline);
+    if (previous) scores.baseline = { totals: previous.totals, kinds: previous.cells && [...new Set(Object.values(previous.cells).flatMap(c => c.kinds))].sort() };
+    if (args.calibrate) {
+      const archived = new Map();
+      for (const id of matrix) {
+        const run = await optionalJSON(join(baseline, id, 'run.json'));
+        if (run) archived.set(id, { run });
+      }
+      scores.baseline.quality = await judgeRecords(archived, baseline, join(out, 'calibration-r2'), true);
+      scores.baseline.calibration = calibrationAgainst(baselineReview, scores.baseline.quality);
+    }
+  }
+  if (quotaError) exit = 1;
+  const writerPending = selected.filter(id => !records.get(id)?.run || records.get(id)?.writerIssue);
+  const judgePending = scores.quality ? selected.filter(id => scores.quality.cells[id].pass === null) : [];
+  scores.pending = { writer: writerPending, judge: judgePending };
   await writeJSON(join(out, 'scores.json'), scores);
-  const review = await readFile(join(out, 'review.md'), 'utf8').catch(error => { if (error.code !== 'ENOENT') throw error; return ''; });
   await writeFile(join(out, 'report.md'), report(scores, records, review));
+  if (writerPending.length) console.log(`Writer still pending: ${writerPending.join(', ')}`);
+  if (judgePending.length) console.log(`Quality not determined: ${judgePending.join(', ')}`);
   await writeFile(join(out, 'index.html'), indexPage(args.writer, scores));
   console.log(`${args.writer}: ${scores.totals.completeCells}/${matrix.length} complete, ${scores.totals.writerBlockedCells} blocked, ${scores.totals.screenshots} screenshots.`);
   process.exitCode = exit;

@@ -80,13 +80,17 @@ export function render({ placed, orientation, distance, notes }) {
         obstacles.push(boxAt(anchor,8));
         shape=`<path class="pa-mark" fill="${paint(hue)}" d="M${x} ${y-7}l7 7 -7 7 -7 -7Z"/>`;
       }
-      entries.push({key:i,xy:anchor,name:p.label,at,bounds});
+      // When a building's preferred label is above the building, give its
+      // pill clearance from enclosing map outlines as well as its roof.
+      const labelAt=p.kind==='building'&&p.keyAt.y<p.box.y?[at[0],Math.max(15,at[1]-20)]:at;
+      entries.push({key:i,xy:anchor,name:p.label,at:labelAt,bounds});
       return {z,body:d(shape,i,anchor,p.label,[[p.waypoints?'Route':'Feature',tag[p.kind]],...info(p.description)],{hue,geometry:p.waypoints?'stroke':'fill'})};
     });
     const a=project([W-PAD+1,4]), scaleA=project([PAD,H+3]), scaleB=project([PAD+4*STEP,H+3]);
     obstacles.push(boxAt(a,20));
     const guides=(orientation?text(a[0],a[1]-4,'N')+`<path class="pa-scene-leader" d="M${a[0]} ${a[1]+19}v-15m-4 5 4 -5 4 5"/>`:'')+(distance?`<path class="pa-scene-leader" d="M${scaleA.join(' ')}v-6m0 6H${scaleB[0]}v-6"/>`+text((scaleA[0]+scaleB[0])/2,scaleA[1]+18,distance):text(scaleA[0],scaleA[1]+10,'Not to scale','start'));
-    return {body:group(features.sort((a,b)=>a.z-b.z).map(a=>a.body).join(''))+badges(w,h,features.length<=4?[...entries].sort((a,b)=>Number(!!b.bounds)-Number(!!a.bounds)):entries,obstacles,{direct:features.length<=4})+guides,keys:sceneKeys(entries)+notes.map(noteLine).join('')};
+    const callouts=badges(w,h,features.length<=4?[...entries].sort((a,b)=>Number(!!b.bounds)-Number(!!a.bounds)):entries,obstacles,{direct:features.length<=4});
+    return {body:group(features.sort((a,b)=>a.z-b.z).map(a=>a.body).join(''))+callouts+guides,keys:sceneKeys(entries,callouts)+notes.map(noteLine).join('')};
   });
 }
 

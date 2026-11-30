@@ -1,8 +1,22 @@
+import { catalog } from '../../src/catalog/index.mjs';
+import { parseResponse } from './writers.mjs';
 import { kinds } from './run.mjs';
+
+// Count actual requests, even if a proposal failed binding, was replaced in
+// repair, or was in an array that failed the response-count check.
+function proposedKinds(run) {
+  const proposed = new Set();
+  for (const { raw } of run?.turns ?? []) {
+    const candidates = parseResponse(raw);
+    if (!Array.isArray(candidates)) continue;
+    for (const candidate of candidates) if (kinds.has(candidate?.kind)) proposed.add(candidate.kind);
+  }
+  return [...proposed].sort();
+}
 
 export function scoreCell(run, capture, writerIssue = null) {
   const score = { attempted: 0, submissions: 0, writerTurns: run?.turns.length ?? 0, compiledFirstTry: 0,
-    compiledAfterRepair: 0, fellBack: 0, failed: 0, requestedKinds: [], kinds: [], families: [], writerIssue,
+    compiledAfterRepair: 0, fellBack: 0, failed: 0, proposedKinds: proposedKinds(run), requestedKinds: [], kinds: [], families: [], writerIssue,
     layout: capture?.layout ?? {}, browserDiagnostics: capture?.diagnostics ?? [] };
   for (const history of run?.slots ?? []) {
     const end = history.at(-1);
@@ -24,7 +38,7 @@ export function scoreMatrix(writer, matrix, records) {
   const cells = {}, familyCoverage = Object.fromEntries([...new Set(matrix.map(id => id.split('/')[0]))].map(id => [id, []]));
   const totals = { cells: 0, completeCells: 0, matrixCells: matrix.length, writerBlockedCells: 0, attempted: 0, submissions: 0,
     compiledFirstTry: 0, compiledAfterRepair: 0, fellBack: 0, failed: 0, screenshots: 0, layoutFlags: 0 };
-  const used = new Set();
+  const used = new Set(), proposed = new Set();
   for (const id of matrix) {
     const data = records.get(id);
     if (!data) continue;
@@ -38,11 +52,15 @@ export function scoreMatrix(writer, matrix, records) {
       if (hasLayoutFlag(measure)) totals.layoutFlags++;
     }
     score.kinds.forEach(k => used.add(k));
+    score.proposedKinds.forEach(k => proposed.add(k));
     const subject = id.split('/')[0];
     familyCoverage[subject] = [...new Set([...familyCoverage[subject], ...score.families])].sort();
   }
   totals.compileRate = totals.attempted ? (totals.compiledFirstTry + totals.compiledAfterRepair) / totals.attempted : null;
-  return { format: 1, writer, totals, cells, familyCoverage, unusedKinds: [...kinds.keys()].filter(k => !used.has(k)) };
+  const unusedFamiliesBySubject = Object.fromEntries(Object.entries(familyCoverage).map(([subject, families]) =>
+    [subject, catalog.families.map(f => f.id).filter(id => !families.includes(id))]));
+  return { format: 2, writer, totals, cells, familyCoverage, unusedFamiliesBySubject,
+    neverProposedKinds: [...kinds.keys()].filter(k => !proposed.has(k)), unusedKinds: [...kinds.keys()].filter(k => !used.has(k)) };
 }
 const hasLayoutFlag = m => m.empty || m.belowFontFloor || m.overlaps.length || m.clips.length || m.invalidImages.length;
 const md = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('|', '\\|').replaceAll('\n', ' ');
@@ -66,7 +84,10 @@ export function report(scores, records, review) {
       viewFlags.push(`- [${id} · proposal ${slot} · ${width}px](${id}/screenshots/${slot}-${width}.png): ${flags.join('; ')}.`);
     }
   }
-  const unseen = Object.keys(scores.familyCoverage).filter(s => !Object.keys(cells).some(id => id.startsWith(s + '/')));
+  const familyRows = Object.entries(scores.familyCoverage).map(([subject, families]) => {
+    const count = Object.keys(cells).filter(id => id.startsWith(subject + '/') && !cells[id].writerIssue).length;
+    return `| ${subject} | ${count}/3 | ${families.join(', ') || '—'} | ${scores.unusedFamiliesBySubject[subject].join(', ') || '—'} |`;
+  });
   return `# Subject × level benchmark: ${scores.writer}
 
 ${t.completeCells}/${t.matrixCells} cells completed; ${t.writerBlockedCells} writer-blocked. ${t.attempted} scored slots (${t.submissions} JSON submissions, including repairs). ${t.compileRate === null ? 'No compile rate' : `${(100 * t.compileRate).toFixed(1)}% compiled`} **among scored slots**; blocked cells without proposals are not in that denominator. Fallbacks are a subset of successfully compiled slots.
@@ -87,12 +108,18 @@ ${viewFlags.join('\n') || 'No measured findings.'}
 
 ## Family coverage by subject
 
-${Object.entries(scores.familyCoverage).map(([id, families]) => `- ${id}: ${families.join(', ') || (unseen.includes(id) ? 'not selected' : 'none rendered')}`).join('\n')}
+Coverage is based on rendered kinds, not failed or replaced requests. Missing families are gaps in this run, not proof that a subject cannot use those families.
 
-Never rendered: ${scores.unusedKinds.join(', ') || 'none'}. Some of these kinds cannot be used with the declared capabilities or evidence in this matrix.
+| Subject | Writer completed | Families used | Families never used |
+|---|---:|---|---|
+${familyRows.join('\n')}
 
-## Visual review
+## Kind coverage
 
-${review?.trim() || 'No manual review recorded. A successful compile is not evidence that the visual answers the question.'}
+**Never proposed (${scores.neverProposedKinds.length}):** ${scores.neverProposedKinds.join(', ') || 'none'}. This counts named catalog kinds in parseable proposal arrays from any turn, including failed or replaced requests. Unknown names and non-array responses do not count.
+
+**Never rendered (${scores.unusedKinds.length}):** ${scores.unusedKinds.join(', ') || 'none'}. Some kinds cannot be used with the declared capabilities or evidence in this matrix.
+
+${review?.trim() || '## Poor answers that compiled\n\nNo manual review recorded. A successful compile is not evidence that the visual answers the question.'}
 `;
 }

@@ -27,14 +27,23 @@ async function main() {
   // Acquire the writer records first. Completed cells skip the paid runtime
   // even if a previous render/capture was interrupted.
   let exit = 0;
+  let quotaError;
+  const guardedWriter = writer && (async prompt => {
+    if (quotaError) throw quotaError;
+    try { return await writer(prompt); }
+    catch (error) {
+      if (error.code === 'writer-rate-limited') quotaError = error;
+      throw error;
+    }
+  });
   const queue = selected.slice();
   await Promise.all(Array.from({ length: Math.min(queue.length, concurrency) }, async () => {
-    for (let id; (id = queue.shift());) {
-      if (!writer) continue;
+    for (let id; !quotaError && (id = queue.shift());) {
+      if (!guardedWriter) continue;
       const dir = join(out, id);
       const cell = await loadCell(id);
       let issue = null;
-      try { await author(cell, writer, dir); }
+      try { await author(cell, guardedWriter, dir); }
       catch (error) {
         issue = { code: error.code === 'writer-rate-limited' ? error.code : 'writer-or-checkpoint-error', message: error.message };
         console.error(`${id}: ${issue.message}`);

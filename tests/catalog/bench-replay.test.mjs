@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { test } from 'node:test';
 import { assess, listCells, loadCell, optionalJSON, promptFor, readJSON, root } from '../../scripts/bench/run.mjs';
-import { scoreMatrix } from '../../scripts/bench/scoring.mjs';
+import { scoreCell, scoreMatrix } from '../../scripts/bench/scoring.mjs';
 import { render } from '../../src/catalog/index.mjs';
 
 const matrix = await listCells();
@@ -63,6 +63,11 @@ for (const writer of ['claude', 'pi']) test(`${writer} scores replay offline fro
   }
   const actual = scoreMatrix(writer, matrix, records);
   assert.ok(actual.totals.compiledFirstTry > 0);
+  if (writer === 'claude') {
+    assert.equal(actual.totals.completeCells, matrix.length);
+    assert.ok(Object.values(actual.cells).every(cell => cell.kinds.length > 0));
+    assert.ok(actual.unusedKinds.includes('network-schematic') && !actual.neverProposedKinds.includes('network-schematic'));
+  }
   assert.deepEqual(actual, expected);
 });
 
@@ -80,6 +85,13 @@ test('repairs preserve successes, reject duplicates and are capped at two turns'
   assert.equal(two[0].ok, false);
   assert.equal(two[1].diagnostics.at(-1).code, 'duplicate-kind');
   assert.equal(two[2].turn, 2);
+});
+
+test('kind coverage counts known requests even when their proposals did not compile', () => {
+  const raw = JSON.stringify([{ kind: 'network-schematic' }, { kind: 'unknown-kind' }]);
+  const score = scoreCell({ turns: [{ raw }], slots: [] });
+  assert.deepEqual(score.proposedKinds, ['network-schematic']);
+  assert.deepEqual(score.kinds, []);
 });
 
 test('prompt is the task, lesson text, cleared IDs and discovery, not the brief or repository', async () => {

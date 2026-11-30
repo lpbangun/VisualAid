@@ -88,6 +88,9 @@
 .va-caption { display: block; font: 600 19px/1.3 var(--va-serif); margin-block: 8px 4px; }
 .va-visual { order: -1; min-inline-size: 0; padding: 16px; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 12px; }
 .va-visual:has(> [data-va-inspection]) { padding-block-end: 12px; }
+/* Tall media may have a dock below the fold even at its first feature. A
+   real empty rail is preferable to putting its note on the image. */
+.va-visual:has(> .im-figure[data-va-inspection]) { padding-block-start: 49px; }
 .va-visual > svg { display: block; max-inline-size: 100%; block-size: auto; }
 .va-marker { flex: none; fill: var(--va-hue-mark); stroke: var(--va-hue-mark); }
 .va-alt > summary { color: var(--va-ink-2); cursor: pointer; width: fit-content; font-size: 14px; }
@@ -198,9 +201,13 @@
 .va-inspect-readout { position:relative; padding-block-start:8px; }
 .va-inspect-status { height:18px; overscroll-behavior:contain; scrollbar-width:thin; }
 .va-inspect-stage { position:absolute; inset:8px 0 0; pointer-events:none; }
+.va-inspect-status, .va-inspect-edge { color:var(--va-ink); overflow-wrap:normal; }
+.va-inspect-status-name { font-weight:650; }
+:is(.va-inspect-status,.va-inspect-edge) > .va-inspect-swatch { display:inline-block; inline-size:10px; margin-inline-end:6px; vertical-align:1px; }
+.va-inspect-readout[data-va-edge-reading] .va-inspect-status { opacity:0; }
 .va-inspect-edge { position:fixed; z-index:11; pointer-events:none; box-sizing:border-box; inline-size:max-content;
-  padding:6px 9px; border:1px solid var(--va-rule); border-radius:6px; background:var(--va-paper); color:var(--va-ink);
-  font:14px/18px var(--va-sans); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; max-block-size:68px; overflow:hidden; }
+  padding:2px 8px; border:1px solid var(--va-rule); border-radius:6px; background:var(--va-paper);
+  font:14px/18px var(--va-sans); font-variant-numeric:tabular-nums; }
 .va-inspect-edge[hidden] { display:none; }
 .va-frame math :is(mi, mn, mo) { font-family:var(--va-serif); }
 .va-frame math mi { font-style:italic; mathvariant:normal; }
@@ -216,7 +223,7 @@ svg .va-inspect-overlay .va-inspect-axis-value {
   font: 600 14px var(--va-sans); fill: var(--va-ink);
 }
 .va-inspect-axis-chip { fill: var(--va-paper); }
-@media (max-width:450px) { .va-inspect-status { height:54px; } }
+@media (max-width:450px) { .va-inspect-status { height:36px; } }
 @media (forced-colors: active) {
   .va-inspect-ring, .va-inspect-guide { stroke: currentColor; }
   .va-inspect-halo { stroke: var(--va-paper); }

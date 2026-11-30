@@ -37,7 +37,8 @@ export function mount(root) {
     if (!unit || unit === '1' || unit.toLowerCase() === label?.toLowerCase()) return text;
     return unit === '%' ? `${text}%` : unit.endsWith('$') ? `$${text}${unit === '$' ? '' : space + unit.slice(0,-1).trimEnd()}` : `${text}${space}${unit}`;
   };
-  const reading = r => [r.name, ...r.rows.map(row => row[0] ? `${row[0]}: ${amount(row)}` : amount(row))].filter(Boolean).join(' · ');
+  const joinReading = fields => fields.filter(Boolean).map((value,i,list) => i < list.length-1 ? value.replace(/\.$/u,'') : value).join(' · ');
+  const reading = r => joinReading([r.name, ...r.rows.map(row => row[0] ? `${row[0]}: ${amount(row,'\u00a0')}` : amount(row,'\u00a0'))]);
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const overlaps = (a, b, pad = 0) => a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
   const point = (m, x, y) => ({ x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f });
@@ -100,7 +101,9 @@ export function mount(root) {
     host.setAttribute('aria-label', prior.get('aria-label') || plots[0].svg?.getAttribute('aria-label') || 'Inspect figure');
     const traces = plots.some(p => p.records.some(r => r.el.hasAttribute('data-va-trace')));
     host.setAttribute('aria-description', `Arrow keys inspect parts. Home and End jump to the first and last part.${traces ? ' Shift and left or right traces the selected curve.' : ''} Enter pins; Escape releases.`);
-    let plot, active, overlay, pinned = false, cursor;
+    let plot, active, overlay, edgeOverlay, pinned = false, cursor;
+    const visual = host.closest('.va-probe-inner, .va-visual') ?? host;
+    const removeOverlay = () => { overlay?.remove(); edgeOverlay?.remove(); overlay = edgeOverlay = undefined; };
     const selectKeys = r => keyNodes.forEach(el => {
       el.toggleAttribute(el.hasAttribute('data-va-inspect-key') ? 'data-va-key-focused' : 'data-va-linked', !!r && linked(el, r));
     });
@@ -122,24 +125,36 @@ export function mount(root) {
     const contains = (a,b) => a.left <= b.left && a.right >= b.right && a.top <= b.top && a.bottom >= b.bottom;
     function updateEdgeReading() {
       edgeReading.hidden = true;
+      readout.removeAttribute('data-va-edge-reading');
       if (!active || !readout.hasAttribute('data-va-docked')) return;
-      const viewport = doc.documentElement;
-      const row=readout.getBoundingClientRect(), height=viewport.clientHeight, width=viewport.clientWidth;
-      if (row.top>=0 && row.bottom<=height) return;
-      const frame=(host.closest('.va-probe-inner, .va-visual') ?? host).getBoundingClientRect();
+      const {clientHeight:height,clientWidth:width} = doc.documentElement;
+      const row=status.getBoundingClientRect();
+      if (row.top < height && row.bottom > 0) return;
+      const frame=visual.getBoundingClientRect(), content=host.getBoundingClientRect();
       const focus=markBounds(plot,active);
-      const top=Math.max(8,frame.top+8), bottom=Math.min(height-8,frame.bottom-8);
-      const left=Math.max(8,frame.left+8), right=Math.min(width-8,frame.right-8);
-      if (top>=bottom || right-left<112 || focus.bottom<0 || focus.top>height) return;
-      edgeReading.textContent=status.textContent;
-      edgeReading.style.left=`${left}px`;
-      edgeReading.style.maxWidth=`${right-left}px`;
+      if (focus.bottom<0 || focus.top>height) return;
+      // The rail must be outside the drawing and key. If all its padding
+      // is clipped or too narrow, the dock remains the only reading.
+      const top=Math.max(4,frame.top+4),bottom=Math.min(height-4,frame.bottom-4);
+      const left=Math.max(4,frame.left+4),right=Math.min(width-4,frame.right-4);
+      const mediaTop = media && plot.svg?.parentElement.querySelector('img')?.getBoundingClientRect().top;
+      const slots=[[left,top,right,Math.min(bottom,(mediaTop || content.top)-3)],
+        [left,Math.max(top,content.bottom+3),right,bottom],
+        [left,top,Math.min(right,content.left-3),bottom],
+        [Math.max(left,content.right+3),top,right,bottom]];
+      edgeReading.replaceChildren(...[...status.childNodes].map(node=>node.cloneNode(true)));
       edgeReading.hidden=false;
-      const box=edgeReading.getBoundingClientRect(), w=box.width,h=box.height;
-      const ys=row.bottom>height ? [bottom-h,top] : [top,bottom-h];
-      for (const y of ys) for (const x of [left,right-w]) {
-        if (y<top || y+h>bottom || overlaps({left:x,right:x+w,top:y,bottom:y+h},focus,7)) continue;
-        edgeReading.style.left=`${x}px`; edgeReading.style.top=`${y}px`; return;
+      for (const [l,t,r,b] of slots) {
+        if (r-l<112 || b-t<22) continue;
+        edgeReading.style.maxWidth=`${r-l}px`;
+        edgeReading.style.left=`${l}px`;
+        const {width:w,height:h}=edgeReading.getBoundingClientRect();
+        const y=clamp(focus.top,t,b-h);
+        const box={left:l,right:l+w,top:y,bottom:y+h};
+        if (h>b-t || w>r-l || overlaps(box,focus,7) || (media && [...host.querySelectorAll(obstacleSelector)].some(el=>isVisible(el) && overlaps(box,el.getBoundingClientRect(),2)))) continue;
+        edgeReading.style.left=`${l}px`; edgeReading.style.top=`${y}px`;
+        readout.setAttribute('data-va-edge-reading','');
+        return;
       }
       edgeReading.hidden=true;
     }
@@ -149,10 +164,11 @@ export function mount(root) {
       if (active) active.el.removeAttribute('data-va-focused');
       active = undefined;
       selectKeys();
-      overlay?.remove(); overlay = undefined;
+      removeOverlay();
       tip.hidden = true;
       tip.removeAttribute('data-va-docked');
       readout.removeAttribute('data-va-docked');
+      readout.removeAttribute('data-va-edge-reading');
       status.scrollTop = 0;
       status.textContent = '';
       stage.hidden = false;
@@ -267,7 +283,7 @@ export function mount(root) {
       r.el.setAttribute('data-va-focused', '');
       selectKeys(r);
       host.toggleAttribute('data-va-pinned', pinned);
-      overlay?.remove(); overlay = undefined;
+      removeOverlay();
       if (p.svg) {
         overlay = shape('g', { class: 'va-inspect-overlay', 'aria-hidden': 'true' });
         p.svg.append(overlay);
@@ -287,8 +303,9 @@ export function mount(root) {
       }
       const marks = plots.filter(q=>isVisible(q.surface)).flatMap(plotMarks);
       if (p.crosshair) {
-        const [left, bottom, top = r.y] = p.crosshair;
-        overlay.append(shape('path', { class: 'va-inspect-guide', d: `M ${left} ${r.y} H ${r.x} M ${r.x} ${top} V ${bottom}` }));
+        const [left, bottom, top = r.axisY ?? r.y] = p.crosshair;
+        const x=r.axisX ?? r.x, y=r.axisY ?? r.y;
+        overlay.append(shape('path', { class: 'va-inspect-guide', d: `M ${left} ${y} H ${x} M ${x} ${top} V ${bottom}` }));
         const box = p.svg.getBoundingClientRect();
         const corner = point(ctm,left,bottom);
         const scale = Math.hypot(ctm.c,ctm.d), px = 1/scale;
@@ -304,8 +321,8 @@ export function mount(root) {
           overlay.insertBefore(shape('rect', {x:b.x-2*px,y:b.y-2*px,width:b.width+4*px,height:b.height+4*px,rx:3*px,class:'va-inspect-axis-chip'}),node);
           avoid.push(screen);
         };
-        addValue(r.rows[0],r.x,bottom+21*px,'middle','x');
-        addValue(r.rows[1],left-7*px,r.y+5*px,'end','y');
+        addValue(r.rows[0],x,bottom+21*px,'middle','x');
+        addValue(r.rows[1],left-7*px,y+5*px,'end','y');
       }
       if (r.traceAt) {
         const { x, y } = r.traceAt;
@@ -313,6 +330,23 @@ export function mount(root) {
         overlay.append(shape('circle', { cx: x, cy: y, r: 5, class: 'va-inspect-ring' }));
       } else if (overlay && r.el.dataset.vaSilhouette) {
         for (const cls of ['va-inspect-halo', 'va-inspect-ring']) overlay.append(shape('path', {d:r.el.dataset.vaSilhouette,class:cls,'stroke-linecap':'round'}));
+      } else if (overlay && (r.route || r.geometry === 'stroke') && r.el instanceof win.SVGGeometryElement) {
+        const el=r.el, css=win.getComputedStyle(el);
+        edgeOverlay=shape('g',{class:'va-inspect-overlay va-inspect-edge-ink','aria-hidden':'true'});
+        // Keep the untouched centre and arrowhead in their original stacking
+        // context. This layer cannot paint over labels drawn after the edge.
+        el.before(edgeOverlay);
+        const stroke=Number.parseFloat(css.strokeWidth) || 1;
+        const m=el.getScreenCTM();
+        const scale=css.vectorEffect==='non-scaling-stroke' ? 1 : 1/(Math.hypot(m.a,m.b)||1);
+        for (const [paint,width] of [['var(--va-blue-mark)',stroke+5*scale],['var(--va-paper)',stroke+2.5*scale],[css.stroke,stroke+.75*scale]]) {
+          const copy=el.cloneNode(false);
+          for (const a of [...copy.attributes]) if (!/^(d|points|cx|cy|r|rx|ry|x|y|width|height|x1|x2|y1|y2|transform)$/.test(a.name)) copy.removeAttribute(a.name);
+          if (paint==='var(--va-blue-mark)') copy.classList.add('va-inspect-ring');
+          Object.assign(copy.style,{fill:'none',stroke:paint,strokeWidth:`${width}px`,strokeDasharray:css.strokeDasharray,strokeDashoffset:css.strokeDashoffset,
+            strokeLinecap:css.strokeLinecap,strokeLinejoin:css.strokeLinejoin,vectorEffect:css.vectorEffect,pointerEvents:'none'});
+          edgeOverlay.append(copy);
+        }
       } else if (overlay && r.el.dataset.vaOutline) {
         const [x,y,width,height] = r.el.dataset.vaOutline.split(' ').map(Number);
         for (const cls of ['va-inspect-halo', 'va-inspect-ring']) overlay.append(shape('rect', { x,y,width,height,rx:4,class:cls }));
@@ -324,20 +358,13 @@ export function mount(root) {
           const matrix = ctm.inverse().multiply(transform);
           const attrs = Object.fromEntries([...el.attributes].filter(a => /^(d|points|cx|cy|r|rx|ry|x|y|width|height|x1|x2|y1|y2)$/.test(a.name)).map(a => [a.name, a.value]));
           const transformAttr = `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e} ${matrix.f})`;
+          const pad = 3.5 / (Math.hypot(transform.a,transform.b) || 1);
+          if (el.localName==='rect') {
+            for (const k of ['x','y']) attrs[k]=Number(attrs[k]??0)-pad;
+            for (const k of ['width','height']) attrs[k]=Number(attrs[k])+2*pad;
+          } else if (el.localName==='circle') attrs.r=Number(attrs.r)+pad;
+          else if (el.localName==='ellipse') for (const k of ['rx','ry']) attrs[k]=Number(attrs[k])+pad;
           overlay.append(shape(el.localName, { ...attrs, class:cls, transform:transformAttr }));
-          if (cls === 'va-inspect-ring' && (r.route || r.geometry === 'stroke')) {
-            const css = win.getComputedStyle(el);
-            const original = shape(el.localName,{...attrs,transform:transformAttr,fill:'none',stroke:css.stroke,
-              'stroke-width':css.strokeWidth,'stroke-dasharray':css.strokeDasharray,'stroke-linecap':css.strokeLinecap,
-              'stroke-linejoin':css.strokeLinejoin,'vector-effect':css.vectorEffect});
-            if (el.hasAttribute('marker-end')) original.setAttribute('marker-end',el.getAttribute('marker-end'));
-            overlay.append(original);
-            for (const end of keyNodes.filter(k => linked(k,r) && k.matches('.dg-tip,.ring-tip,.ex-tip') && k.ownerSVGElement===p.svg)) {
-              const copy=end.cloneNode(true);
-              copy.removeAttribute('data-va-link'); copy.removeAttribute('data-va-linked');
-              overlay.append(copy);
-            }
-          }
         }
       }
       if (overlay && r.spotlight) {
@@ -347,8 +374,8 @@ export function mount(root) {
       const swatch = make('span', 'va-inspect-swatch');
       swatch.dataset.vaHue = media ? 'blue' : r.hue ?? 'blue';
       swatch.dataset.vaGlyph = r.glyph ?? 'square';
-      head.append(swatch, make('bdi', '', r.name));
-      const peers = p.together ? p.records.filter(q => q.x === r.x && q.series !== r.series) : [];
+      head.append(swatch, make('bdi', '', r.name || r.rows.at(-1)?.[0] || 'Reading'));
+      const peers = p.together ? p.records.filter(q => q.x === r.x && q.series !== r.series).sort((a,b)=>a.series-b.series) : [];
       const compare = peers.length && peers.length < 4 ? peers : [];
       const row = (key, value) => {
         const node = make('div', 'va-inspect-row');
@@ -365,8 +392,12 @@ export function mount(root) {
       const comparisons = make('div','va-inspect-peers');
       comparisons.append(...compare.map(q => row(q.name, amount(q.rows[1], '\u00a0'))));
       tip.replaceChildren(head, values, ...(compare.length ? [comparisons] : []));
-      const exact = [reading({ ...r, rows }), ...compare.map(q => `${q.name}: ${amount(q.rows[1])}`)].join(' · ');
-      if (status.textContent !== exact) { status.textContent = exact; status.scrollTop = 0; }
+      const exact = joinReading([reading({ ...r, rows }), ...compare.map(q => `${q.name}: ${amount(q.rows[1],'\u00a0')}`)]);
+      if (status.textContent !== exact || status.firstElementChild?.dataset.vaHue !== swatch.dataset.vaHue) {
+        const prefix = r.name ? exact.split(' · ',1)[0] : '';
+        status.replaceChildren(swatch.cloneNode(), make('strong','va-inspect-status-name',prefix), doc.createTextNode(exact.slice(prefix.length)));
+        status.scrollTop = 0;
+      }
       stage.hidden = true;
       tip.hidden = silent;
       const visibleCopy = [r.el,...keyNodes.filter(el=>linked(el,r) && isVisible(el))].map(el=>
@@ -541,9 +572,8 @@ export function mount(root) {
       if (dedicated || direct) next.el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       show(entries.find(({ r }) => r === next).p, next);
     });
-    const visual = host.closest('.va-probe-inner, .va-visual');
     function alignReadout() {
-      if (!visual || !isVisible(host)) return;
+      if (visual===host || !isVisible(host)) return;
       const parent = readout.parentElement.getBoundingClientRect(), outer = visual.getBoundingClientRect();
       const css = win.getComputedStyle(visual);
       const left = outer.left + visual.clientLeft + parseFloat(css.paddingLeft);

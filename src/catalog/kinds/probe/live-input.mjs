@@ -102,6 +102,12 @@ export function mount(root, spec, runtime) {
   const inspect = strip.closest('[data-va-inspection]');
   let dispose;
   function mountInspection() { dispose = runtime?.mountKind?.('bar',inspect,spec); }
+  const observer = new root.ownerDocument.defaultView.ResizeObserver(() => {
+    const overflow=strip.scrollHeight>strip.clientHeight+1;
+    strip.toggleAttribute('data-overflow',overflow);
+    strip.setAttribute('aria-label',overflow?'Segments in order. Scroll to read all segments.':'Segments in order');
+  });
+  observer.observe(strip);
   mountInspection();
   function tally(tokens = []) {
     totals.forEach((node,i) => { node.textContent = String(tokens.filter(t=>t.code===spec.classes[i].code).length); });
@@ -191,7 +197,7 @@ export function mount(root, spec, runtime) {
   return () => {
     input.removeEventListener('input', show);
     reset.removeEventListener('click', resetExample);
-    controls.hidden = true; restore();
+    controls.hidden = true; observer.disconnect(); strip.removeAttribute('data-overflow'); strip.setAttribute('aria-label','Segments in order'); restore();
   };
 }
 
@@ -210,8 +216,9 @@ ${scope} [data-type="P"] .va-live-type { color:var(--va-amber-ink); }
 ${scope} .va-live-rule, ${scope} .va-live-legend { font-size: .85rem; color: var(--va-ink-3); }
 ${scope} .va-live-count { font-size: .86rem; font-weight: 700; }
 ${scope} .va-live-strip { display:flex; flex-wrap:wrap; align-content:start; padding:2px; list-style:none; gap:.35rem; }
-${scope}:has(.va-live-editor:not([hidden])) .va-live-strip { block-size:160px; overflow:auto; scrollbar-width:thin; }
-@media(max-width:450px) { ${scope}:has(.va-live-editor:not([hidden])) .va-live-strip { block-size:406px; } }
+${scope}:has(.va-live-editor:not([hidden])) .va-live-strip { max-block-size:24rem; overflow:auto; scrollbar-width:auto; overscroll-behavior:contain; padding:6px; }
+${scope} .va-live-strip li { scroll-margin:6px; }
+${scope} .va-live-strip[data-overflow] { border:1px solid var(--va-rule); border-radius:6px; }
 ${scope}:has(.va-live-editor:not([hidden])) [data-va-tip-lane]:empty { display:block; block-size:26px; }
 @media(max-width:450px) { ${scope}:has(.va-live-editor:not([hidden])) [data-va-tip-lane]:empty { block-size:62px; } }
 ${scope} .va-live-strip li { display:grid; grid-template-rows: auto 1fr; align-items:center; justify-items:start; min-block-size:59px; min-inline-size:68px; max-inline-size:100%; padding:.28rem .45rem; background:var(--va-blue-tint); border:1px solid var(--va-blue-mark); border-radius:.35rem; }

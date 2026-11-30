@@ -3,11 +3,12 @@ import { hueById } from '../../tokens.mjs';
 import { chartStyles, axisTitle, dot, horizontalAxis, hueGroup, line, record, rect, responsive, svg, text, textBox, widthOf } from '../quantity/chart.mjs';
 
 export const probePlotStyles = id => chartStyles(id, `
-& .q-chart .probe-reading { stroke:var(--va-paper-2); stroke-width:5; paint-order:stroke; stroke-linejoin:round; }
+& .q-chart .probe-reading { stroke:var(--va-paper-2); stroke-width:7; paint-order:stroke; stroke-linejoin:round; }
 & .q-chart .probe-reference { stroke:var(--va-ink-2); stroke-width:1.5; stroke-dasharray:5 4; }
 & .q-chart .probe-zero, & .q-chart .probe-last { stroke:var(--va-hue-ink); stroke-width:2; }
 & .q-chart .probe-previous { fill:var(--va-paper); stroke:var(--va-ink-2); stroke-width:1.5; }
-& .q-chart .probe-changed { stroke:var(--va-ink); stroke-width:2; }
+& .q-chart .probe-changed { stroke:var(--va-hue-ink); stroke-width:2; stroke-dasharray:3 2; vector-effect:non-scaling-stroke; }
+& .q-chart .probe-latest { stroke:var(--va-blue-ink); stroke-width:2; stroke-dasharray:3 2; }
 `);
 
 // One horizontal scale for the same evidence through panels, playback and
@@ -21,17 +22,20 @@ export function probePlot(spec, { dots=false, panel, compact=false } = {}) {
     const labelWidth = Math.max(35, ...values.map(v=>widthOf(format(v))+14));
     const left = gutter + (Math.min(...values)<0 ? labelWidth : 0), right = w-labelWidth-4;
     const top = cutoff === undefined ? 32 : 60, stride = compact ? 31 : 38, bottom = top + rows.length*stride;
-    const a = horizontalAxis(values,left,right,top,bottom,{zero:true,divisions:narrow?3:5});
+    const signed=values.some(v=>v<0)&&values.some(v=>v>0);
+    const a = horizontalAxis(values,left,right,top,bottom,{zero:true,tight:signed,divisions:narrow?4:5});
     const base = a.scale(0);
     const marks = rows.map(({label,values:[v]},i)=>{
-      const cy = top+(i+.5)*stride, q = a.scale(v), h = hueById[/^red$/i.test(label) ? 'red' : /^green$/i.test(label) ? 'green' : /^blue$/i.test(label) ? 'blue' : (cutoff === undefined ? v<0 : v<cutoff) ? 'magenta' : 'blue'];
-      const mark = dots ? dot(q,cy,v<0?2:0) : v ? rect(Math.min(base,q),cy-8,Math.abs(q-base),16,'q-bar') : line(q,cy-8,q,cy+8,'probe-zero');
+      const cy = top+(i+.5)*stride, q = a.scale(v);
+      const namedChannel = rows.some(r=>r.label==='Blue') && (label==='Blue'?'blue':label==='Red'?'red':label==='Lamp'?'violet':null);
+      const h = hueById[namedChannel || ((cutoff === undefined ? v<0 : v<cutoff) ? 'magenta' : 'blue')];
+      const mark = dots ? dot(q,cy,v<0?2:0) : v ? rect(Math.min(base,q),cy-8,Math.abs(q-base),16,'q-bar') : `<circle class="probe-zero" cx="${q}" cy="${cy}" r="3.5" fill="var(--va-paper)"/>`;
       const unit = y.unit === '$' ? undefined : y.unit;
       const data = record(mark,q,cy,0,panel ? `${panel} · ${label}` : label,h,[[y.label,unit ? format(v) : format(v),unit],...(cutoff === undefined ? [] : [['Cutoff',v<cutoff?'Below':v===cutoff?'At':'Above']]),...(ghost ? [['Previous',format(ghost[i][0]),unit]] : [])],{key:`row-${i}`,order:i,hit:[gutter,cy-stride/2,w,cy+stride/2]});
       const previous = ghost && ghost[i][0] !== v ? `<circle class="probe-previous" cx="${a.scale(ghost[i][0])}" cy="${cy}" r="3.5"/>` : '';
       return textBox(0,cy-stride/2,gutter-8,stride,label,'end')+hueGroup(h,data+previous+text(q+(v<0?-10:10),cy+5,format(v),v<0?'end':'start','q-value probe-reading'));
     }).join('');
-    const k = cutoff === undefined ? '' : line(a.scale(cutoff),top-5,a.scale(cutoff),bottom,'probe-reference')+text(a.scale(cutoff),44,`Cutoff ${formatValue(cutoff,'%')}`,a.scale(cutoff)>w-95?'end':'middle','q-strong','data-va-axis-label');
+    const k = cutoff === undefined ? '' : line(a.scale(cutoff),top-5,a.scale(cutoff),bottom,'probe-reference').replace('<line','<line data-va-inspect-obstacle')+text(a.scale(cutoff),44,`Cutoff ${formatValue(cutoff,'%')}`,a.scale(cutoff)>w-95?'end':'middle','q-strong','data-va-axis-label');
     return svg(w,bottom+30,axisName(y),axisTitle(0,16,y,'start',w-3)+a.markup+k+marks,{axis:'y'});
   });
 }

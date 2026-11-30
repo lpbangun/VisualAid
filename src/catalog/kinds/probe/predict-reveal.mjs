@@ -38,7 +38,7 @@ export function render({ prompt, options, answer, view, plot }, ctx) {
     <ul data-va-static-choices>${options.map(option => `<li><bdi>${escape(option)}</bdi></li>`).join('')}</ul>
     <div class="va-predict-controls" data-va-predict-controls hidden>
       ${measurement ? `<p class="va-predict-axis">${escape(plot.title)}</p>` : ''}
-      ${plate('Inspect observed outcomes',`<div role="group" aria-label="Prediction candidates" class="va-predict-plot${measurement ? ' va-predict-bars' : ''}">${options.map((option,i) => `<button type="button" data-va-choice="${i}" aria-pressed="false"><bdi>${escape(option)}</bdi>${measurement ? `<span aria-hidden="true" class="va-predict-track"><span hidden data-va-measured ${reading(`observation-${i}`,option,[[plot.title,formatValue(plot.values[i],plot.unit)]])} data-va-hue="${ctx.tokens.hues[i % ctx.tokens.hues.length].id}" style="inline-size:${100*plot.values[i]/measurement}%"></span></span><span hidden data-va-measured>${escape(formatValue(plot.values[i],plot.unit))}</span>` : '<span aria-hidden="true" class="va-predict-symbol">◇</span>'}<small data-va-result></small></button>`).join('')}</div>`)}
+      ${plate('Inspect observed outcomes',`<div role="group" aria-label="Prediction candidates" class="va-predict-plot${measurement ? ' va-predict-bars' : ''}">${options.map((option,i) => `<button type="button" data-va-choice="${i}" aria-pressed="false"><bdi>${escape(option)}</bdi>${measurement ? `<span aria-hidden="true" class="va-predict-track"><span hidden data-va-measured ${reading(`observation-${i}`,option,[['Absolute gap',formatValue(plot.values[i],plot.unit)]])} data-va-hue="blue" style="inline-size:${100*plot.values[i]/measurement}%"></span></span><span class="va-predict-value" hidden data-va-measured>${escape(formatValue(plot.values[i],plot.unit))}</span>` : '<span aria-hidden="true" class="va-predict-symbol">◇</span>'}<small data-va-result></small></button>`).join('')}</div>`)}
       <div><button type="button" data-va-reveal class="va-primary" disabled>Reveal answer</button></div>
       <p data-va-predict-status role="status" aria-atomic="true" class="va-probe-sr"></p>
     </div></section>
@@ -116,11 +116,21 @@ export const styles = inspectionStyles(scope) + compactPlots(scope) + `
 ${scope} .va-predict-axis { font-size:.875rem; color:var(--va-ink-3); margin:0; }
 ${scope} .va-predict-plot.va-predict-bars { grid-template-columns: minmax(0,1fr); }
 ${scope} .va-predict-bars button { grid-template-columns:minmax(9rem,23%) minmax(0,1fr) 5.5rem; gap:4px 12px; justify-items:start; min-block-size:48px; text-align:start; }
-${scope} .va-predict-track { grid-column:2; inline-size:100%; min-block-size:18px; background:var(--va-paper-3); border:1px dashed var(--va-rule); border-inline-start:2px solid var(--va-ink-2); }
+${scope} .va-predict-track { grid-column:2; inline-size:100%; block-size:20px; background:var(--va-paper-3); border:1px dashed var(--va-rule); border-inline-start:2px solid var(--va-ink-2); }
 ${scope} .va-predict-bars [data-va-result] { grid-column:2 / -1; }
 ${scope} [data-va-result] { font-size:14px; text-decoration:none; }
-${scope} [data-va-result]:empty { display:none; }
-${scope} .va-predict-track span { display:block; min-block-size:1.125rem; background:var(--va-hue-mark); }
+${scope} [data-va-result] { min-block-size:1lh; }
+${scope} .va-predict-value[hidden] { display:block !important; visibility:hidden; }
+${scope} .va-predict-bars [data-va-result]:empty::before { content:'\u00a0'; }
+${scope} .va-revelation[hidden] { display:block !important; visibility:hidden; }
+${scope} .va-revelation[hidden] * { visibility:hidden !important; }
+${scope} [data-va-inspection]:has(.va-predict-bars) [data-va-tip-lane]:empty { display:block; block-size:26px; }
+${scope} .va-revelation:has([data-va-inspection]):not(:has(.va-inspect-readout)) .va-probe-inner { padding-block-end:26px; }
+@media(max-width:450px) {
+  ${scope} [data-va-inspection]:has(.va-predict-bars) [data-va-tip-lane]:empty { block-size:44px; }
+  ${scope} .va-revelation:has([data-va-inspection]):not(:has(.va-inspect-readout)) .va-probe-inner { padding-block-end:44px; }
+}
+${scope} .va-predict-track span { display:block; block-size:100%; background:var(--va-hue-mark); }
 ${scope} .va-predict-bars button[aria-pressed="true"] .va-predict-track { border-style:solid; }
 ${scope} [aria-disabled="true"] [data-va-measured] { color:var(--va-ink); }
 ${scope} .va-prediction:has(.va-predict-controls:not([hidden])) + [data-va-plotted] .va-probe-inner { display:none; }
@@ -130,8 +140,8 @@ ${scope} .va-predict-controls { display: grid; gap: .75rem; }
 ${scope} .va-predict-plot { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap: .45rem; }
 ${scope} .va-predict-plot button { min-block-size: 74px; display:grid; place-items:center; align-content:center; gap:.2rem; }
 ${scope} .va-predict-symbol { color:var(--va-blue-ink); font-size:1.2rem; }
-${scope} .va-predict-plot button:has([data-va-result]:not(:empty)) { border-block-end: 3px solid var(--va-blue-mark); }
-${scope} [data-va-predict-status]:not(:empty) { position:static; inline-size:auto; block-size:auto; clip-path:none; margin:0; color:var(--va-ink-3); font-size:.875rem; }
+${scope} .va-predict-plot button:has([data-va-result]:not(:empty)) { box-shadow:inset 0 -2px var(--va-blue-mark); }
+${scope} .va-predict-controls [data-va-predict-status] { position:static; inline-size:auto; block-size:2lh; clip-path:none; margin:0; color:var(--va-ink-3); font-size:14px; overflow:auto; }
 ${scope} .va-revelation { margin-block-start: 1rem; border-inline-start: 4px double var(--va-hue-mark); padding-inline-start: .75rem; }
 ${scope} h3 { margin: 0; font:650 17px var(--va-sans); }
 ${scope} .va-probe-sr { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; }

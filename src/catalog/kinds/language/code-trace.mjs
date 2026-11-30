@@ -36,7 +36,7 @@ export function render({ series, lines }) {
 }
 const scope = '[data-va-kind="code-trace"]';
 export const styles = inspectionStyles(scope) + `
-${scope} .trace-wrap { container-type:inline-size; max-width:46rem; }
+${scope} .trace-wrap { container-type:inline-size; }
 ${scope} .trace-grid { display:grid; grid-template-columns:minmax(0,3fr) repeat(var(--trace-columns),minmax(0,.8fr)); border:1px solid var(--va-rule); border-radius:6px; }
 ${scope} :is(.trace-head,.trace-lines > li) { display:grid; grid-column:1/-1; grid-template-columns:subgrid; align-items:start; }
 ${scope} .trace-lines { display:contents; list-style:none; }

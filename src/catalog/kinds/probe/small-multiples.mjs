@@ -1,5 +1,5 @@
 import { identifier, list, object, requireAt } from '../../contracts.mjs';
-import { escape, marker } from '../../drawing.mjs';
+import { escape } from '../../drawing.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { bindPanels, compactPlots, renderView, view, viewSchema } from '../../lib/probe/inner.mjs';
 
@@ -29,10 +29,16 @@ export function render({ panels }, ctx) {
   const y=panels[0].spec.y;
   const shared=panels.every(p=>p.kind==='bar' && p.spec.y.label===y?.label && p.spec.y.unit===y.unit);
   const values=shared ? panels.flatMap(p=>p.spec.rows.flatMap(r=>r.values)) : [];
-  return `<div class="va-multiples" data-va-panel-count="${panels.length}">${panels.map(panel => `<section class="va-multiple">
-    <h3>${marker(ctx.hue)} <bdi>${escape(panel.label)}</bdi></h3>${renderView(shared ? {...panel,spec:{...panel.spec,domainValues:values}} : panel, ctx)}</section>`).join('')}</div>`;
+  const panelMarkup = panel => {
+    const html=renderView(shared ? {...panel,spec:{...panel.spec,domainValues:values}} : panel,ctx);
+    return shared ? html.replace(/ data-va-inspection(?=[\s>])/g,'') : html;
+  };
+  return `<div class="va-multiples-wrap"${shared?' data-va-inspection data-va-inspect-all aria-label="Compare panels"':''}><div class="va-multiples" data-va-panel-count="${panels.length}">${panels.map(panel => `<section class="va-multiple">
+    <h3><bdi>${escape(panel.label)}</bdi></h3>${panelMarkup(panel)}</section>`).join('')}</div></div>`;
 }
 export function mount(root, {panels}, runtime) {
+  const shared=root.querySelector('[data-va-inspect-all]');
+  if(shared) return runtime?.mountKind?.('bar',shared,{});
   const cleanups = [...root.querySelectorAll('.va-multiple > .va-probe-inner')].map((node,i)=>runtime?.mountKind?.(panels[i].kind,node,panels[i].spec));
   return () => cleanups.forEach(fn=>fn?.());
 }
@@ -41,7 +47,9 @@ const scope = '[data-va-kind="small-multiples"]';
 export const styles = probePlotStyles(id) + compactPlots(scope) + `
 ${scope} { container-type: inline-size; }
 ${scope} .va-multiples { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap: .9rem; }
-${scope} .va-multiple { min-inline-size: 0; border-block-start: 2px solid var(--va-hue-mark); background: var(--va-paper-2); padding: .75rem; }
+${scope} [data-va-panel-count="4"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+${scope} .va-multiple { min-inline-size:0; padding:12px; }
+@container (max-width:640px) { ${scope} [data-va-panel-count="4"] { grid-template-columns:minmax(0,1fr); } }
 ${scope} h3 { display: flex; align-items: baseline; gap: .4em; font:650 17px/1.35 var(--va-sans); margin: 0 0 .65rem; }
 ${scope} .va-observation-label { font-size: .8rem; gap: .16em; }
 @container (min-width: 62rem) {

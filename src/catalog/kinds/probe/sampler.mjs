@@ -69,7 +69,7 @@ export function mount(root, spec, runtime) {
     state = seed; count = 0;
     trail.replaceChildren(); trail.start = 1;
     numbers.fill(0); totals.forEach(t => { t.textContent = '0 · 0%'; t.parentElement.style.removeProperty('--sample-share'); });
-    highlights.forEach(mark => mark.classList.remove('probe-changed'));
+    highlights.forEach(mark => mark.classList.remove('probe-latest'));
     status.textContent = `Seed ${seed} · Ready to draw`;
   }
   function sample() {
@@ -83,7 +83,7 @@ export function mount(root, spec, runtime) {
       el.textContent = `${numbers[i]} · ${Math.round(percent)}%`;
       el.parentElement.style.setProperty('--sample-share',`${percent}%`);
     });
-    highlights.forEach(mark => mark.classList.toggle('probe-changed',JSON.parse(mark.dataset.vaDatum).order === at));
+    highlights.forEach(mark => mark.classList.toggle('probe-latest',JSON.parse(mark.dataset.vaDatum).order === at));
     const entry = root.ownerDocument.createElement('li');
     const text = root.ownerDocument.createElement('bdi');
     text.textContent = row.label;
@@ -112,7 +112,12 @@ ${scope} [data-va-sample-controls] { display: flex; flex-wrap: wrap; gap: .5rem;
 ${scope} .va-tally { display: grid; grid-template-columns: repeat(auto-fit,minmax(3rem,1fr)); gap: .35rem; margin-block: .75rem; }
 ${scope} .va-tally div { display:grid; padding:6px; background:var(--va-paper); border-radius:4px; }
 ${scope} .va-tally div::after { content:''; display:block; width:var(--sample-share,0%); height:3px; background:var(--va-blue-mark); }
-${scope} .va-tally dd { margin:0; font:650 14px var(--va-sans); }
+${scope} .va-tally dd { margin:0; font:650 14px var(--va-sans); white-space:nowrap; font-variant-numeric:tabular-nums; }
+${scope} .va-tally { grid-template-columns:repeat(auto-fit,minmax(4rem,1fr)); }
+${scope} [data-va-draw-status] { block-size:2lh; margin-block:8px; overflow:auto; }
+${scope} .va-control-panel:has([data-va-sample-controls]:not([hidden])) [data-va-trail] { grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(2,1.65rem); overflow:auto; }
+${scope} [data-va-trail] li:last-child { border-inline-start:2px dashed var(--va-blue-ink); }
+${scope} .va-control-panel:has([data-va-sample-controls]:not([hidden])) h3::after { content:' · dashed edge: latest draw'; color:var(--va-ink-3); font-weight:400; }
 ${scope} .va-tally dt, ${scope} h3 { font:650 15px var(--va-sans); margin:4px 0; }
 ${scope} [data-va-trail] { display:grid; grid-template-columns:repeat(auto-fit,minmax(5rem,1fr)); gap:6px; margin:6px 0; padding:0; }
 ${scope} [data-va-trail] li { list-style-position:inside; padding:4px; background:var(--va-paper); border-radius:4px; }

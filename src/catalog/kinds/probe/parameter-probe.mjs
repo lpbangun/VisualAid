@@ -155,7 +155,7 @@ export function mount(root, spec, runtime) {
     const cutoffChanged = Number.isFinite(current.cutoff) && previous.cutoff !== current.cutoff;
     if (cutoffChanged) panel.querySelectorAll('.q-limit').forEach(node => node.classList.add('q-limit-changed'));
     changeNote.hidden = !changed.length && !cutoffChanged;
-    changeNote.textContent = changed.length ? `${changed.length} ${changed.length === 1 ? 'bar differs' : 'bars differ'} from the default setting` :
+    changeNote.textContent = changed.length ? `${changed.length} ${changed.length === 1 ? 'bar differs' : 'bars differ'} from default (dashed edge).` :
       cutoffChanged ? `Cutoff moved from ${previous.cutoff} to ${current.cutoff}` : 'Chart updated';
     outputsFor(values);
     status.textContent = spec.panels[at].label;
@@ -186,11 +186,15 @@ ${scope} .va-ends .va-tick { display: grid; justify-items: center; gap: .05rem; 
 ${scope} .va-tick::before { content: ''; display:block; block-size:.35rem; border-inline-start:1px solid var(--va-rule); }
 ${scope} [data-current] { color:var(--va-blue-ink); font-weight:650; }
 ${scope} .va-tick small { font-size:14px; }
-${scope} [data-va-change] { font-size:.85rem; color:var(--va-ink-3); }
+${scope} .va-knobs:not([hidden]) ~ [data-va-change] { display:block !important; block-size:2lh; margin:6px 0 0; overflow:auto; font-size:14px; color:var(--va-ink-3); }
+${scope} [data-va-change][hidden] { visibility:hidden; }
 ${scope} .q-chart .q-limit.q-limit-changed { stroke-width:3; }
 ${scope} .va-ends, ${scope} .va-setting { color: var(--va-ink-3); font-size: .84rem; }
 ${scope} .va-knobs:not([hidden]) + .va-setting { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; }
 ${scope} .va-knobs:not([hidden]) ~ [data-va-current] { margin-block-start: .7rem; }
+@media(max-width:540px) {
+  ${scope} [data-va-current] .va-legend { min-block-size:calc(2lh + 4px); }
+}
 `;
 
 const intro = dataExample(id, 'introductory', { caption: 'How incline affects travel distance', prompt: 'In a classroom mechanics trial, vary the ramp angle and compare the rolling distance across three floor surfaces.',

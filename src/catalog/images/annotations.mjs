@@ -165,27 +165,33 @@ export function renderAnnotationOverlay(input, width, height) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true" focusable="false" style="forced-color-adjust:none;pointer-events:none" stroke-linejoin="round" stroke-linecap="round">${shapes}${regions}${badges}</svg>`;
 }
 
-// Keep the reader's numbered plate on a single raster. Offset a badge only
-// when necessary; a short leader then resolves it to the admitted location.
+// Keep every numeral off its evidence. Connect all badges to their
+// admitted location with the same cased leader and terminal.
 function renderNumberedPlate(input,width,height,options) {
   const w=Math.min(width,options.widthLimit ?? width,(options.heightLimit ?? Infinity)*width/height);
-  const h=height*w/width, x0=(width-w)/2, r=12;
+  const h=height*w/width, x0=0, r=12;
   const used=[], leaders=[], pins=[], regions=[];
   const clamp=(v,lo,hi)=>Math.min(Math.max(v,lo),hi);
-  for (const {entity,number,geometry:g} of readBound(input)) {
+  const marks=readBound(input);
+  const targets=marks.map(({geometry})=>{const [u,v]=geometryAnchor(geometry); return [u*w,v*h];});
+  for (const {entity,number,geometry:g} of marks) {
     const [u,v]=geometryAnchor(g), ax=x0+u*w, ay=v*h, link=`data-va-link="${entity.id}"`;
     let pick, best=Infinity;
-    for (let ring=0;ring<=8;ring++) for (let step=0;step<(ring?16:1);step++) {
+    for (let ring=2;ring<=10;ring++) for (let step=0;step<16;step++) {
       const a=step*Math.PI/8, x=clamp(ax+ring*10*Math.cos(a),x0+r+1,x0+w-r-1), y=clamp(ay+ring*10*Math.sin(a),r+1,h-r-1);
       const d=Math.hypot(x-ax,y-ay);
-      if (d>=best || used.some(([u,v])=>Math.hypot(u-x,v-y)<2*r+3)) continue;
-      pick=[x,y]; best=d;
+      if (d<r+7 || used.some(([u,v])=>Math.hypot(u-x,v-y)<2*r+8) || targets.some(([u,v])=>Math.hypot(u-x,v-y)<r+6)) continue;
+      const box=g.type==='box' ? [g.x*w,g.y*h,(g.x+g.width)*w,(g.y+g.height)*h] : null;
+      const covers=box && Math.hypot(x-clamp(x,box[0],box[2]),y-clamp(y,box[1],box[3]))<r+3;
+      const score=d+(covers?180:0);
+      if(score>=best) continue;
+      pick=[x,y]; best=score;
     }
     const [x,y]=pick ?? [clamp(ax,x0+r+1,x0+w-r-1),clamp(ay,r+1,h-r-1)];
     used.push([x,y]);
     if (Math.hypot(x-ax,y-ay)>2) {
       const d=`M${ax} ${ay}L${x} ${y}`;
-      leaders.push(`<path class="im-leader im-casing" d="${d}"/><path class="im-leader" d="${d}"/><path class="im-leader-hit" ${link} d="${d}"/>`);
+      leaders.push(`<path class="im-leader im-casing" d="${d}"/><path class="im-leader" d="${d}"/><circle class="im-terminal" cx="${ax}" cy="${ay}" r="1.8"/><path class="im-leader-hit" ${link} d="${d}"/>`);
     }
     if (g.type==='box') regions.push(`<rect class="im-region-hit" ${link} x="${x0+g.x*w}" y="${g.y*h}" width="${g.width*w}" height="${g.height*h}"/>`);
     if (g.type==='polygon') regions.push(`<polygon class="im-region-hit" ${link} points="${g.points.map(([u,v])=>`${x0+u*w},${v*h}`).join(' ')}"/>`);

@@ -69,8 +69,10 @@ const scope = '[data-va-kind="equation-breakdown"]';
 export const styles = inspectionStyles(scope) + `
 ${scope} .eq-formula { font-size: clamp(28px, 5vw, 44px); padding:16px 4px; margin:0 0 12px; background:var(--va-paper); border:1px solid var(--va-grid); border-radius:8px; overflow:auto; }
 ${scope} .eq-formula [data-va-part-datum] { cursor:default; }
-${scope} .eq-key { margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:8px 16px; }
-${scope} .eq-key > div { display:grid; grid-template-columns:minmax(52px,auto) minmax(0,1fr); align-items:start; gap:10px; padding:8px 4px; border-top:1px solid var(--va-grid); }
+${scope} .eq-key { margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 16px; }
+${scope} .eq-key > :last-child:nth-child(odd) { grid-column:1/-1; }
+@media(max-width:540px) { ${scope} .eq-key { grid-template-columns:minmax(0,1fr); } }
+${scope} .eq-key > div { display:grid; grid-template-columns:minmax(52px,auto) minmax(0,1fr); align-items:start; gap:10px; padding:8px; border-top:1px solid var(--va-grid); }
 ${scope} .eq-key dt { font-size:19px; color:var(--va-blue-ink); }
 ${scope} .eq-key dd { margin:0; }
 `;

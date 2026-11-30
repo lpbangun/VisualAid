@@ -18,7 +18,7 @@ const lane = '<div class="im-inspection-lane" data-va-tip-lane></div>';
 const part = (key, name, text) => ({ key, name, hue: 'blue', rows: [['', text]] });
 const picture = (m, raster, record, overlay = '') => `<div class="im-picture"${record ? ` ${inspectPart(record)}` : ''}>${rasterImage(m, raster)}${overlay}</div>`;
 const notes = key => `<ol class="im-key" aria-label="Image key">${key.map(k => `<li data-va-link="${escape(k.entity)}"><strong><span class="im-badge">${k.number}</span> <bdi>${escape(k.label)}</bdi></strong><p>${escape(k.description)}</p></li>`).join('')}</ol>`;
-const host = (title, body, max = 880) => `<div class="im-figure" data-va-inspection data-va-direct aria-label="${escape(title)}" style="--im-limit:${max}px">${body}</div>`;
+const host = (title, body, max = 880) => `<div class="im-figure" data-va-inspection data-va-direct data-va-local-readout aria-label="${escape(title)}" style="--im-limit:${max}px">${body}</div>`;
 
 export function renderPhoto({ media, description, annotations }, { raster }) {
   const stoma = media.id === 'stoma' && media.credit?.creator === 'Sydney Macek' && annotations?.length;
@@ -52,9 +52,9 @@ export function renderFrames(spec, { raster }, mode) {
   const compare = mode === 'compare';
   const [first, second] = spec.frames;
   const sameCredit = second && JSON.stringify(first.media.credit) === JSON.stringify(second.media.credit) && first.media.lane === second.media.lane;
-  const cards = spec.frames.map((f,i) => `<li><strong>${sequence?`<span class="im-badge">${i+1}</span> `:''}${escape(f.label)}</strong>${picture(f.media, raster, {...part(`frame-${i}`,sequence ? `Step ${i+1} · ${f.label}` : f.label,f.description),readoutOnly:true})}<p>${escape(f.description)}</p>${credit(f.media)}${sequence && spec.transitions[i] ? `<p class="im-transition" ${inspectPart(part(`transition-${i}`,'Next frame',spec.transitions[i]))}>→ ${escape(spec.transitions[i])}</p>` : ''}</li>`).join('');
-  const strip = host(sequence ? 'Inspect image sequence' : 'Inspect image pair', `<ol class="im-strip${sequence ? ' im-sequence' : ''}" data-img-strip>${cards}</ol>${lane}`, 1050);
-  if (!compare) return strip + (spec.comparison ? `<p>${escape(spec.comparison)}</p>` : '');
+  const cards = spec.frames.map((f,i) => `<li><strong><span class="im-badge">${i+1}</span> ${escape(f.label)}</strong>${picture(f.media,raster)}<p>${escape(f.description)}</p>${credit(f.media)}${sequence && spec.transitions[i] ? `<p class="im-transition">→ ${escape(spec.transitions[i])}</p>` : ''}</li>`).join('');
+  const strip = `<div class="im-figure" style="--im-limit:1050px"><ol class="im-strip${sequence ? ' im-sequence' : ''}" data-img-strip>${cards}</ol>${!compare&&spec.comparison?`<p>${escape(spec.comparison)}</p>`:''}</div>`;
+  if (!compare) return strip;
   return `<div data-img-static>${strip}</div><div data-img-compare hidden style="--im-limit:${Math.min(limit(first.media),limit(second.media))}px">
     <div class="im-split-labels"><bdi>${escape(first.label)}</bdi><bdi>${escape(second.label)}</bdi></div>
     <div class="im-picture im-split" data-img-drag dir="ltr">${rasterImage(second.media,raster)}<div class="im-reveal">${rasterImage(first.media,raster)}</div><div class="im-divider" aria-hidden="true"><span>‹ ›</span></div></div>
@@ -81,11 +81,13 @@ export function renderGrid({ media, description, rows, columns, key }, { raster 
 export function imageStyles(id) {
   const s = `[data-va-kind="${id}"]`;
   return `
-${s} :is(.im-figure,[data-img-compare]) { max-inline-size:var(--im-limit); margin-inline:auto; }
+${s} :is(.im-figure,[data-img-compare]) { max-inline-size:var(--im-limit); }
+${s} .im-picture:has(.im-grid) { overflow:hidden; border-radius:8px; }
+${s} .im-terminal { fill:var(--va-ink); stroke:var(--va-paper); stroke-width:1; }
 ${s} .im-picture { position:relative; min-width:0; }
 ${s} .im-picture > img, ${s} .im-reveal > img { display:block; width:100%; height:auto; border-radius:8px; }
 ${s} .im-picture::after { content:''; position:absolute; inset:0; border:1px solid var(--va-rule); border-radius:8px; pointer-events:none; }
-${s} .im-credit { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.5rem; margin:8px 0 0; color:var(--va-ink-3); font:14px/1.45 var(--va-sans); }
+${s} .im-credit { display:grid; gap:0; margin:8px 0 0; color:var(--va-ink-3); font:14px/1.45 var(--va-sans); }
 ${s} .im-credit-terms { display:inline-block; white-space:nowrap; }
 ${s} .im-credit strong { color:var(--va-ink); font-weight:650; }
 ${s} .im-credit a { color:var(--va-blue-ink); display:inline-flex; align-items:center; min-height:24px; text-underline-offset:.2em; }
@@ -101,7 +103,7 @@ ${s} .im-casing { stroke:var(--va-paper); stroke-width:4; }
 ${s} .im-leader-hit { fill:none; stroke:transparent; stroke-width:14; vector-effect:non-scaling-stroke; pointer-events:stroke; }
 ${s} .im-region-hit { fill:transparent; stroke:none; pointer-events:fill; }
 ${s} .im-region-hit[data-va-linked] { stroke:var(--va-hue-ink); stroke-width:2; vector-effect:non-scaling-stroke; stroke-dasharray:5 4; paint-order:stroke; }
-${s} .im-pin { fill:var(--va-paper); stroke:var(--va-ink); stroke-width:1.5; vector-effect:non-scaling-stroke; pointer-events:all; }
+${s} .im-pin { fill:var(--va-paper); stroke:var(--va-blue-ink); stroke-width:1.5; vector-effect:non-scaling-stroke; pointer-events:all; }
 ${s} .im-pin-number { pointer-events:none; }
 ${s} .im-pin-number text { font:650 14px var(--va-sans); fill:var(--va-ink); }
 ${s} .im-label { pointer-events:all; }
@@ -115,7 +117,7 @@ ${s} .im-key > li { border-top:1px solid var(--va-grid); padding:8px; }
 ${s} .im-key p { margin:4px 0 0; color:var(--va-ink-3); }
 [data-va-kind="hotspot-photo"]${s} [tabindex] .im-key p { display:none; }
 ${s} .im-key [data-va-linked], ${s} .im-transition[data-va-focused] { background:var(--va-hue-tint); }
-${s} .im-badge { display:inline-grid; place-items:center; min-width:24px; min-height:24px; padding:0 4px; border:1px solid var(--va-hue-ink); border-radius:6px; background:var(--va-paper); color:var(--va-ink); font:650 14px var(--va-sans); }
+${s} .im-badge { display:inline-grid; place-items:center; min-width:24px; min-height:24px; padding:0 4px; border:1px solid var(--va-blue-ink); border-radius:50%; background:var(--va-paper); color:var(--va-ink); font:650 14px var(--va-sans); }
 ${s} .im-strip { grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); align-items:start; }
 ${s} .im-strip > li { min-width:0; display:grid; gap:4px; }
 ${s} .im-strip > li > strong { font:650 17px var(--va-sans); padding-bottom:4px; }
@@ -126,10 +128,11 @@ ${s} .im-crop-stoma img { position:absolute; inset:0; width:156.25%; max-width:n
 ${s} .im-crop-start { object-fit:fill; transform:translateX(-1.5%) scaleX(1.01523); transform-origin:left; }
 ${s} .im-picture:has(.im-crop-start), ${s} .im-split { overflow:hidden; border-radius:8px; }
 ${s} .im-split { cursor:ew-resize; touch-action:pan-y; user-select:none; }
+${s} .im-split::before { content:'‹ ›'; position:absolute; z-index:1; left:clamp(19px,var(--va-img-position,50%),calc(100% - 19px)); top:50%; transform:translate(-50%,-50%); padding:2px 8px; border:1px solid var(--va-ink); border-radius:6px; background:var(--va-paper); pointer-events:none; }
+${s} .im-divider > span { display:none; }
 ${s} .im-split img { pointer-events:none; }
 ${s} .im-reveal { position:absolute; inset:0; clip-path:inset(0 calc(100% - var(--va-img-position,50%)) 0 0); }
 ${s} .im-divider { position:absolute; inset-block:0; left:clamp(2px,var(--va-img-position,50%),calc(100% - 2px)); border-inline:1px solid var(--va-ink); width:4px; background:var(--va-paper); transform:translateX(-50%); display:grid; place-content:center; }
-${s} .im-divider > span { padding:2px 8px; border:1px solid var(--va-ink); border-radius:6px; white-space:nowrap; background:var(--va-paper); }
 ${s} :is(.im-split-labels,.im-split-credits) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 16px; }
 ${s} .im-split-labels { font-weight:650; margin-bottom:8px; }
 ${s} .im-split-labels > :last-child { text-align:right; }

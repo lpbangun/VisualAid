@@ -58,10 +58,11 @@ export async function checkFamily(family) {
             }
             for (const row of f.querySelectorAll('.va-inspect-readout')) {
               if (!visible(row)) continue;
-              const b=rect(row), host=row.closest('[data-va-inspection]'), visual=row.closest('.va-probe-inner, .va-visual') ?? host;
+              const b=rect(row), host=row.closest('[data-va-inspection]'), visual=host.closest('.va-control-panel') ?? row.closest('.va-probe-inner, .va-visual') ?? host;
+              const {paddingLeft,paddingRight}=getComputedStyle(visual);
               if (Math.abs(b.height - 35)>.2) issues.push(`${specimen}: incorrect readout reserve`);
               if (getComputedStyle(row).position !== 'relative' || row.firstElementChild.hasAttribute('data-va-edge')) issues.push(`${specimen}: idle readout is not in flow`);
-              if (Math.abs(rect(visual).left + visual.clientLeft-b.left)>1 || Math.abs(visual.clientWidth-b.width)>1) issues.push(`${specimen}: inconsistent readout width`);
+              if (Math.abs(rect(visual).left + visual.clientLeft+parseFloat(paddingLeft)-b.left)>1 || Math.abs(visual.clientWidth-parseFloat(paddingLeft)-parseFloat(paddingRight)-b.width)>1) issues.push(`${specimen}: inconsistent readout width`);
               if (rect(host).height < b.height) issues.push(`${specimen}: readout outside host flow`);
             }
             const parts = [...f.querySelectorAll('[data-va-datum], [data-va-part-datum]')].filter(el => {
@@ -96,7 +97,7 @@ export async function checkFamily(family) {
               const scrolledOut = scroller && (x < rect(scroller).left || x > rect(scroller).right || y < rect(scroller).top || y > rect(scroller).bottom);
               if (scrolledOut || y < 4 || y > innerHeight-160 || x < 4 || x > innerWidth-4) { el.scrollIntoView({block:'center',inline:'center'}); [x,y] = center(); }
               const { name } = data;
-              const original = JSON.stringify(rect(f));
+              const original = rect(el);
               // Browser hit-test the actual painted centre, including non-scaling
               // strokes, clipped elements, and the projected canvas surface.
               document.elementFromPoint(x,y)?.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:x,clientY:y,pointerType:'mouse'}));
@@ -128,7 +129,8 @@ export async function checkFamily(family) {
                   Math.abs(ink-(edge?1.25:region?3.5:2))>.08 || style.stroke!==(region==='set' ? 'rgb(43, 48, 58)' : 'rgb(29, 78, 216)')) issues.push(`${specimen}: inconsistent SVG ring`);
               }
               if (status.scrollWidth > status.clientWidth+1 || status.scrollHeight > status.clientHeight+1) issues.push(`${specimen}: ${name}: truncated reading`);
-              if (JSON.stringify(rect(f)) !== original) issues.push(`${specimen}: inspection changed figure bounds`);
+              const after=rect(el);
+              if (['x','y','width','height'].some(k=>Math.abs(after[k]-original[k])>.25)) issues.push(`${specimen}: inspection moved the mark by ${after.x-original.x}, ${after.y-original.y} px`);
             }
           }
           return { issues, styles: [...styles] };

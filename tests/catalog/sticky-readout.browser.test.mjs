@@ -42,7 +42,7 @@ for (const [width,height] of [[1200,800],[390,844]]) {
               let found = false;
               for (const mark of candidates) {
                 host.dispatchEvent(new PointerEvent('pointerleave'));
-                const previous = rect(spec).height;
+                const previous = rect(spec).height, reserved=rect(row).height;
                 const record = JSON.parse(mark.dataset.vaDatum ?? mark.dataset.vaPartDatum);
                 const svg = mark.ownerSVGElement;
                 const centre = () => {
@@ -76,8 +76,11 @@ for (const [width,height] of [[1200,800],[390,844]]) {
                 if (!(status.textContent && box.top>=viewportTop-.5 && box.bottom<=innerHeight+.5 && box.left>=-.5 && box.right<=innerWidth+.5 &&
                     status.scrollWidth<=status.clientWidth+1 && status.scrollHeight<=status.clientHeight+1 && getComputedStyle(panel).pointerEvents==='none')) continue;
                 if (rings.length ? rings.some(r=>overlap(box,rect(r),1)) : overlap(box,rect(active),4)) continue;
-                if (document.elementFromPoint(x,y)!==target || scrollY!==yBefore || previous!==rect(spec).height) {
-                  issues.push(`${name}@${at}: hit target, scroll or frame height changed`); break;
+                const growth=rect(spec).height-previous;
+                const bandGrowth=rect(row).height-reserved;
+                if (document.elementFromPoint(x,y)!==target || scrollY!==yBefore || Math.abs(growth-bandGrowth)>.5 ||
+                    (panel.hasAttribute('data-va-edge') && Math.abs(growth)>.5)) {
+                  issues.push(`${name}@${at}: hover moved a hit target or changed layout outside the readout band`); break;
                 }
                 panel.hasAttribute('data-va-edge') ? floated++ : inFlow++;
                 found = true;

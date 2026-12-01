@@ -513,7 +513,7 @@ export function mount(root) {
       const exact = joinReading([reading({ ...r, rows }), ...compare.map(q => `${q.name}: ${amount(q.rows[1],'\u00a0')}`)]);
       if (status.textContent !== exact || status.childElementCount !== swatches.length+1 || swatches.some((swatch,i)=>!status.children[i]?.isEqualNode(swatch))) {
         const prefix = r.name ? exact.split(' · ',1)[0] : '';
-        status.replaceChildren(...swatches.map(swatch=>swatch.cloneNode()), make('strong','va-inspect-status-name',prefix), doc.createTextNode(exact.slice(prefix.length)));
+        status.replaceChildren(...swatches.map(swatch=>swatch.cloneNode(true)), make('strong','va-inspect-status-name',prefix), doc.createTextNode(exact.slice(prefix.length)));
       }
       stage.hidden = true;
       tip.hidden = silent;

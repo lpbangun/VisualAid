@@ -131,7 +131,7 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
         // a horizontal label. Align the baseline with its surrounding ink.
         for (const deg of [12,18,24,30,36,42,48,54,-12,-18]) {
           const rad=deg*Math.PI/180, c=Math.cos(rad), s=Math.sin(rad), half=event.width/2;
-          for(let dx=-100;dx<=100;dx+=3) for(let dy=-45;dy<=45;dy+=3) {
+          for(let dx=-110;dx<=135;dx+=3) for(let dy=-45;dy<=108;dy+=3) {
             const cx=event.x+dx, cy=event.y+dy;
             const world=(x,y)=>[cx+x*c-y*s,cy+x*s+y*c];
             const local=(x,y)=>[(x-cx)*c+(y-cy)*s,-(x-cx)*s+(y-cy)*c];

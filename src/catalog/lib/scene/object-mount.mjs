@@ -411,7 +411,8 @@ export function mount(root, spec, runtime) {
       for(let v=8;v+bh<h-8;v+=small?21:27) ys.push(v);
       let best=Infinity, chosen;
       const candidates = [];
-      for(const y0 of ys) for(const x0 of layered ? [railX] : xs) {
+      const railY=h*.50+(i-(blobs.length-1)/2)*30-bh/2;
+      for(const y0 of layered ? [railY-2,railY,railY+2] : ys) for(const x0 of layered ? [railX] : xs) {
         const q=[clamp(x0,6,Math.max(6,w-bw-6)),clamp(y0,6,Math.max(6,h-bh-6)),bw,bh];
         if (!mask.clear(q,5) || boxes.some(r=>overlap(q,r,5)) || leaders.some(([c,d])=>obscures(q,c,d)) ||
           (layered && (q[0]<x || boxes.length && q[1]<boxes.at(-1)[1]+bh+4))) continue;
@@ -436,12 +437,12 @@ export function mount(root, spec, runtime) {
         const blocked = (a,b) => boxes.some(q=>obscures(q,a,b)) || leaders.some(([c,d])=>crosses(a,b,c,d));
         // A visible part must use its own silhouette. Only a truly hidden
         // part may point to the first assembly pixel on the sightline.
-        const hiddenPoint = p.length ? null : mask.edge(startFor(a),a);
+        const hiddenPoint = mask.seen.has(i) ? null : mask.edge(startFor(a),a);
         for (const target of hiddenPoint ? [hiddenPoint] : p) {
           const b=startFor(target);
           const distance=Math.hypot(target[0]-b[0],target[1]-b[1]);
           const cost=distance + .06*score + (layered ? .55*Math.abs(target[1]-b[1]) : 0);
-          if(distance<7 || distance>120 || cost>=best || blocked(target,b) || (!hiddenPoint && mask.crossesInk(target,b))) continue;
+          if(distance<7 || distance>120 || cost>=best || blocked(target,b) || (!hiddenPoint && mask.crossesInk(target,b,i))) continue;
           best=cost; chosen={q,b,target,occluded:!!hiddenPoint};
         }
       }
@@ -508,21 +509,28 @@ export function mount(root, spec, runtime) {
       if(depth[j]>z+tolerance && owner[j]!==i) return false;
       return [0,-1,1,w,-w].some(a=>owner[j+a]===i && depth[j+a]<z+3*tolerance);
     };
+    const mountPlate = spec.solids.findIndex(p=>p.shape==='board');
     const borders = groups.map(() => []);
+    const seen = new Set();
     const hop = Math.max(1,Math.round(scale*2));
     for (let y=1;y<h-1;y+=hop) for(let x=1;x<w-1;x+=hop) {
       const j=y*w+x,id=owner[j];
-      if(id>=0 && [j-hop,j+hop,j-hop*w,j+hop*w].some(k=>owner[k]===-127)) borders[id].push([(x+.5)/scale,(y+.5)/scale,depth[j]]);
+      if(id<0) continue;
+      seen.add(id);
+      if([j-hop,j+hop,j-hop*w,j+hop*w].some(k=>owner[k]===-127 || (id!==mountPlate && owner[k]===mountPlate)))
+        borders[id].push([(x+.5)/scale,(y+.5)/scale,depth[j]]);
     }
     const boundary=i=>borders[i];
-    function crossesInk(a,b) {
+    function crossesInk(a,b,id) {
       const steps=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])*scale);
       // Start just outside the attachment's antialiased edge.
       for (let k=Math.ceil(2*scale); k<=steps; k++) {
         const x=Math.floor((a[0]+(b[0]-a[0])*k/steps)*scale), y=Math.floor((a[1]+(b[1]-a[1])*k/steps)*scale);
         if(x<0||y<0||x>=w||y>=h) continue;
         const part=owner[y*w+x];
-        if(part!==-127) return true;
+        // Pieces mounted on the board are visible even though the board
+        // surrounds them in projection. Other parts and conduits block leaders.
+        if(part!==-127 && (part!==mountPlate || id===mountPlate || mountPlate<0)) return true;
       }
       return false;
     }
@@ -613,7 +621,7 @@ export function mount(root, spec, runtime) {
       }
       return outlines.get(id);
     }
-    faceVisibility={cam,t,visible,crossesInk,boundary,at,edge,nearest,outline,clear}; return faceVisibility;
+    faceVisibility={cam,t,visible,crossesInk,boundary,seen,at,edge,nearest,outline,clear}; return faceVisibility;
   }
   function arrows(cam, live, highlight=[]) {
     const result=[];

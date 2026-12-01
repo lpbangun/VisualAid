@@ -61,7 +61,8 @@ test('datum inspection follows real marks at notebook and phone widths', { skip:
               else if (hits(ti,readout)||labels.some(l=>hits(l,ti)||hits(l,readout))) problems.push([i,'label overlap']);
               else if (data.some(q=>hits(ti,q.box)) || keys.some(k=>hits(ti,k)) || [...svg.querySelectorAll('.va-inspect-axis-value')].some(el=>hits(ti,el.getBoundingClientRect()))) problems.push([i,'ink covered']);
               else if (!tip.hidden && Math.hypot(Math.max(ti.left-box.right,box.left-ti.right,0),Math.max(ti.top-box.bottom,box.top-ti.bottom,0))>120) problems.push([i,'not local']);
-              if (figure.getBoundingClientRect().height !== frame.height) problems.push([i,'layout shifted']);
+              const after=els[i].getBoundingClientRect();
+              if (['x','y','width','height'].some(k=>Math.abs(after[k]-box[k])>.25)) problems.push([i,'mark moved']);
             }
             return problems;
           },data);

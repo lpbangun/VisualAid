@@ -34,7 +34,10 @@ test('exact tables inspect every cell, with a stable dock and a row cue', {skip:
           const tip=host.locator('.va-inspect-readout[data-va-docked]');
           const dock=await tip.boundingBox(), table=await host.locator('table').boundingBox();
           assert.ok(dock && dock.y>=table.y+table.height);
-          assert.equal((await host.boundingBox()).height,original.height);
+          const current=await host.boundingBox();
+          assert.equal(current.width,original.width);
+          assert.equal(current.y,original.y);
+          assert.ok(current.height>=original.height, 'A reading may wrap below the exact table');
         }
         await host.focus(); await page.keyboard.press('Home');
         assert.equal(await cells.first().getAttribute('data-va-focused'),'');

@@ -82,7 +82,7 @@ export function fallback({ formula, yLabel, transects }, { domains, levels, low 
 }
 
 export function render({formula,labels,grid,axes,levels,low,high,flat},ctx) {
-  const scene = makeScene(-1.01,.58), box = [3.6,3,1.95];
+  const scene = makeScene(-1.01,.75), box = [3.6,3,1.95];
   const floor = addAxes(scene,axes,box,{floorOffset:.32});
   scene.probes=[];
   const p = (x,y,z) => [x,y,z].map((v,i) => normalize(v,axes[i],box[i]));

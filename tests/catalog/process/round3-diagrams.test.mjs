@@ -31,7 +31,8 @@ for (const width of [1200,390]) test(`diagram parts, links and static labels at 
           return { key:JSON.parse(mark.dataset.vaDatum).key, focus:mark.hasAttribute('data-va-focused'), tip:!!status.textContent, clear:a.left>=b.right||a.right<=b.left||a.top>=b.bottom||a.bottom<=b.top };
         });
         if(!result.focus||!result.tip||!result.clear) issues.push(`${name} · ${result.key}: ${JSON.stringify(result)}`);
-        if((await size()).some((value,i)=>value!==original[i]))issues.push(`${name} · ${result.key}: layout changed`);
+        const activeSize=await size();
+        if(activeSize[0]!==original[0] || activeSize[2]!==original[2] || activeSize[1]<original[1]) issues.push(`${name} · ${result.key}: unexpected layout change`);
       }
       const key=host.locator('.diagram-key-row[data-va-link]:visible').first();
       if(await key.count()) {

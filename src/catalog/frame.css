@@ -151,6 +151,9 @@
   .va-zero, .va-zero-value, .va-step, .va-passage mark { border-color: currentColor; }
 }
 
+/* A wrapped reading may grow below the pointer. Do not let Chromium
+   anchor to the next figure and scroll the inspected mark away. */
+:root:has(.va-inspect-panel > .va-inspect-stage[hidden]) { overflow-anchor: none; }
 /* Optional inspection. The band can wrap downward in normal flow. */
 [data-va-inspection] { position: relative; min-width: 0; }
 .va-frame [data-va-inspection]:focus-visible { outline: 2px solid var(--va-blue-mark); outline-offset: 4px; border-radius: 6px; }

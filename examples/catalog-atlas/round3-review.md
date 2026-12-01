@@ -394,6 +394,7 @@ The 3D renderer uses the visible silhouette for shorter leaders, tests routes ag
 
 - `node --test tests/*.test.mjs`: 103 passed. `node scripts/catalog-check.mjs --write` and `node scripts/catalog-check.mjs`: passed, 80 kinds; closest simulated hue neighbours 20.0 (minimum 8).
 - `node examples/catalog-atlas/build.mjs`, `node examples/catalog-a2ui/build.mjs`, `node examples/catalog-explainers/build.mjs`, `node examples/catalog-benchmark/build.mjs`: regenerated offline. The benchmark still reports some layout observations; no writer or judge was run.
-- With `PLAYWRIGHT_MODULE="$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs"`, focused runs of the viewport-readout suite, pass-ten regressions, Space atlas consistency and the assembled-scene regression passed after the corresponding fixes.
+- `BENCH_BROWSER=1 PLAYWRIGHT_MODULE="$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs" node --test --test-concurrency=2 tests/catalog/*.test.mjs tests/catalog/*/*.test.mjs`: 389 passed, none failed, skipped or cancelled (552.0 s). An earlier full run found an incomplete assembled-lens key and a scroll shift on dense 3D scatter; both passed on the final run.
+- A separate Chromium geometry check measured the 390 px advanced signed axis at 61.7% of the frame width and the longest default labelled Scene 3D leader at 115.8 CSS px across six specimens and both viewports.
 
 No installs, network requests, v1/v2 changes, frozen fixture changes or pushes.

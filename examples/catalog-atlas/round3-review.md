@@ -373,3 +373,27 @@ Opened the Absolute Learning chosen layout and frozen notebook bar, ramp and sam
 - With the same path, `node examples/catalog-atlas/capture-fix-pass-9.mjs` captured 34 final PNGs (~6.5 MiB).
 
 No installs, network requests, v1/v2 code changes, frozen fixture changes, or pushes.
+
+## Fix pass 10
+
+The reading band now wraps down in flow rather than growing over the last row of content. It uses the complete active part bounds for edge placement. The prediction panel keeps its reading inside its own padding; short viewport slices can place the same band outside the current figure when neither in-frame edge clears the part. Hover preserves the selected mark's viewport position. The hexadecimal reading disables contextual substitutions, and the browser test checks `0x10` on the chip, note, reading and alternative.
+
+Charts now use a validated five-stop, even-lightness blue heatmap, a single-cell outline, and a protected colour key. The 2010 ring clears the nearby sample and trough label; the dashed guide breaks around the label. The pulse label attaches to the three-minute Pulsed flow sample in a diagonal gap between traces. The signed phone chart stacks names above rows, allowing more of its width for values. Sampler values sit beyond the bars and clear the cutoff. Grouped chart keys are squares; line keys use a line and its marker; some other keys reproduce actual marks. The box summary keeps its three distinct, directly labelled groups. The surface has a higher viewing angle, no isolated dark facet in the reviewed views, and at least three labelled ticks on each axis at 390.
+
+The 3D renderer uses the visible silhouette for shorter leaders, tests routes against foreground model pixels, and omits a callout when it cannot find a legal slot. Dashed leaders stop at the assembly boundary for obstructed parts. At 0% separation, the advanced lens retained all six labels in the reviewed captures. The intro distribution-board leads attach to their own parts; the board behind a mounted part is allowed under its leader. The introductory Lamp label now has padding. Leaf annotation pin placement and hit-radius tuning were made without changing the raster or its admitted annotation locations. The advanced phone attention diagram already preserves whole words in three projection boxes; the pass-nine check was rerun.
+
+### Visual review and remaining work
+
+[Pass-ten captures](screenshots/fix-pass-10/) contains 78 PNGs (about 13 MB) from local Chromium at DPR 2, 1200 × 800 and 390 × 844. Inspected contact sheets at both widths and individual images for the readings, charts, scenes and annotations needing rework. First captures showed an upward reading overlap, a pulse label relegated to a footnote on mobile, missing leaf rail labels, and a dark facet in the surface profile. Re-shot the changed views after adjusting the band, trace label routing, model rail and viewing angle. The set includes playback after a manual step, the lens at zero separation and two viewport-edge readings.
+
+- The 390 leaf model still has one layer labelled in the key but not by a direct callout. The hydraulic-loop relief valve is also key-only in the default capture. The callout solver favors omission over crossing a pipe or another part. Not every zoom, camera angle or operating state was reviewed. The exploded slider still shows short hairlines over the labels in some captures.
+- Extremely short slices can put an edge reading over an adjacent specimen or over inactive ink (see the edge-state captures). The selected part remains separate and the band never intercepts the pointer. Not every guard-cell/pore coordinate, chart end label, zero-line tooltip, or legend/readout swatch in the catalog was independently re-audited. The remaining audit minors were not closed as a group.
+- The previous invariant that the entire figure never changes height was incompatible with a reading band that grows downward, or with removing fixed empty control space. Updated the browser checks to verify that marks do not move and that a floating reading consumes no in-flow space; normal-flow height changes are allowed below the marks. Clarified the swatch rule in `CATALOG.md`: draw the real mark and encode identity on the plot or with named spatial order, not an unrelated icon in the key.
+
+### Verification
+
+- `node --test tests/*.test.mjs`: 103 passed. `node scripts/catalog-check.mjs --write` and `node scripts/catalog-check.mjs`: passed, 80 kinds; closest simulated hue neighbours 20.0 (minimum 8).
+- `node examples/catalog-atlas/build.mjs`, `node examples/catalog-a2ui/build.mjs`, `node examples/catalog-explainers/build.mjs`, `node examples/catalog-benchmark/build.mjs`: regenerated offline. The benchmark still reports some layout observations; no writer or judge was run.
+- With `PLAYWRIGHT_MODULE="$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs"`, focused runs of the viewport-readout suite, pass-ten regressions, Space atlas consistency and the assembled-scene regression passed after the corresponding fixes.
+
+No installs, network requests, v1/v2 changes, frozen fixture changes or pushes.

@@ -20,10 +20,28 @@ try {
     await page.goto(new URL('./index.html',import.meta.url).href);
     await page.waitForSelector('#atlas[data-ready]',{timeout:60_000});
     await page.evaluate(()=>document.fonts.ready);
+    const figure = (kind, level) => page.locator(`#kind-${kind} .specimen[data-level=${level}] > figure`).first();
+    if (process.argv.slice(2).includes('--states')) {
+      for (const [kind,selector] of [['definition-card','[data-va-part-datum]:visible'], ['code-trace','[data-va-part-datum]:visible']]) {
+        const fig=figure(kind,'advanced'), target=fig.locator(selector).first();
+        await target.evaluate(el=>{
+          const b=el.getBoundingClientRect();
+          scrollBy(0,b.top+b.height/2-innerHeight+44);
+        });
+        const b=await target.boundingBox();
+        await page.mouse.move(b.x+15,b.y+b.height/2);
+        await page.screenshot({path:fileURLToPath(new URL(`${kind}-edge-${width}.png`,output))});
+        await page.mouse.move(0,0);
+      }
+      const assembled=figure('exploded-view','advanced');
+      await assembled.locator('[data-va3-slider]').press('Home');
+      await assembled.locator('.va3-leader[data-occluded]:visible').first().waitFor();
+      await assembled.screenshot({path:fileURLToPath(new URL(`exploded-view-assembled-${width}.png`,output)),style:'.family-nav {visibility:hidden}'});
+    }
     for (const [kind,levels] of Object.entries(pairs)) {
       if (process.argv.length>2 && !process.argv.slice(2).includes(kind)) continue;
       for (const level of levels) {
-        const fig = page.locator(`#kind-${kind} .specimen[data-level=${level}] > figure`).first();
+        const fig = figure(kind,level);
         await fig.evaluate(el=>{el.scrollIntoView({block:'start',behavior:'instant'});scrollBy(0,-68);});
         if (kind==='predict-reveal') { await fig.locator('[data-va-choice]').first().click(); await fig.locator('[data-va-reveal]').click(); }
         if (kind==='playback' && await fig.locator('[data-va-step]').isVisible()) await fig.locator('[data-va-step]').click();

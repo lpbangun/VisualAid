@@ -1,4 +1,4 @@
-import { axis, axisName, escape, legend, linearScale, marker, zeroDomain } from '../../drawing.mjs';
+import { axis, axisName, escape, legend, linearScale, lineStyle, marker, zeroDomain } from '../../drawing.mjs';
 import { datum, inspectionPlot } from '../inspect.mjs';
 
 export const e = escape;
@@ -10,8 +10,10 @@ export const rect = (x, y, w, h, cls = '') => `<rect x="${size(x)}" y="${size(y)
 export const hueGroup = (h, body) => `<g data-va-hue="${h.id}">${body}</g>`;
 export const atMarker = (h, x, y, s = 12) => marker(h, { x: size(x - s / 2), y: size(y - s / 2), size: s });
 export const seriesKey = (hues, labels) => legend(hues.map((hue, i) => ({ hue, label: labels[i] })));
-export const dotKey = (hues, labels) => `<ul class="va-legend" aria-label="Series key">${labels.map((label,i)=>
-  `<li><svg class="q-chart q-key-dot" width="16" height="16" viewBox="0 0 16 16" data-va-hue="${hues[i].id}" aria-hidden="true">${dot(8,8,i)}</svg><bdi>${e(label)}</bdi></li>`).join('')}</ul>`;
+export const dotKey = (hues, labels, {trace=false}={}) => `<ul class="va-legend" aria-label="Series key">${labels.map((label,i)=>{
+  const w=trace?36:16;
+  return `<li><svg class="q-chart ${trace?'q-key-trace':'q-key-dot'}" width="${w}" height="16" viewBox="0 0 ${w} 16" data-va-hue="${hues[i].id}" aria-hidden="true">${trace?line(2,8,w-2,8,'q-trace',`stroke-dasharray="${lineStyle(hues[i])}"`):''}${dot(w/2,8,i)}</svg><bdi>${e(label)}</bdi></li>`;
+}).join('')}</ul>`;
 export const note = string => `<p class="q-note">${e(string)}</p>`;
 // Conservative 650-weight Inter Tight advances, in hundredths of an em.
 // Give every digit the largest advance for tabular figures; allow for fallback.
@@ -121,6 +123,7 @@ export function chartStyles(id, extra = '') {
 & :is(.q-note,.q-key,.va-legend) { font-size: 14px; color: var(--va-ink-2); }
 & .va-legend { padding: 0; margin: 0 0 10px; }
 & .q-chart.q-key-dot { width: 16px; height: 16px; flex: none; }
+& .q-chart.q-key-trace { width:36px; height:16px; flex:none; }
 & .q-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.7rem), 1fr)); column-gap: 1.3rem; margin-block: .25rem; }
 & + .va-alt table { table-layout: fixed; font-size: 14px; }
 @media (forced-colors: active) {

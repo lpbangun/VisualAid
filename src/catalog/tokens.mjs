@@ -95,6 +95,15 @@ export const tokens = freeze({
       "magenta",
       "teal"
     ]
+  },
+  "ramps": {
+    "heat": [
+      "#e8effb",
+      "#b0c3e8",
+      "#7998d3",
+      "#466dbb",
+      "#1d4397"
+    ]
   }
 });
 export const hueById = freeze(Object.fromEntries(tokens.hues.map(hue => [hue.id, hue])));

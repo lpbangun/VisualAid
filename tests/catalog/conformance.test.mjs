@@ -43,7 +43,7 @@ function colorsInMarkup(html) {
 }
 
 test('shared layout uses only generated palette tokens', () => {
-  assert.equal(colorNames.size, tokens.hues.length * 3 + Object.keys(tokens.ink).length + Object.keys(tokens.surfaces).length + 3);
+  assert.equal(colorNames.size, tokens.hues.length * 3 + Object.keys(tokens.ink).length + Object.keys(tokens.surfaces).length + Object.values(tokens.ramps).flat().length + 3);
   colorsInCss(style('frame'));
   colorsInCss(kindStyles());
   colorsInCss(readFileSync(new URL('../../examples/catalog-atlas/atlas.css', import.meta.url), 'utf8'));

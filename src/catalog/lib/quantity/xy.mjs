@@ -17,7 +17,7 @@ export function endLabels(rows, right, top, bottom) {
   return rows.slice().sort((a, b) => a.y - b.y).map((r,i) => {
     const yy = Math.min(bottom-(rows.length-i-1)*19,Math.max(r.y,prev+19));
     prev = yy;
-    return hueGroup(r.h, (Math.abs(yy-r.y)>6 ? line(r.x+8,r.y,right+9,yy,'q-leader','data-va-inspect-obstacle=""') : '') + text(right+13,yy+5,r.name,'start','q-strong q-ink','data-va-axis-label=""'));
+    return hueGroup(r.h, (Math.abs(yy-r.y)>6 ? line(r.x+8,r.y,right+9,yy,'q-leader','data-va-inspect-obstacle=""') : '') + text(right+21,yy+5,r.name,'start','q-strong q-ink','data-va-axis-label=""'));
   }).join('');
 }
 
@@ -30,9 +30,9 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
   return responsive((w, narrow) => {
     const left = narrow ? 49 : 63, top = (sharedAxes?.period ?? !!period) ? 62 : 38;
     const names = sharedAxes?.names ?? series.map(s=>s.title);
-    const labelSpace = Math.max(...names.map(s => widthOf(s))) + (narrow ? 25 : 18);
+    const labelSpace = Math.max(...names.map(s => widthOf(s))) + 26;
     const direct = !scatter && !narrow && labelSpace <= w*((sharedAxes?.multiple ?? series.length>1) ? .38 : .41);
-    const right = w - (direct ? labelSpace : 21), bottom = top + (narrow ? 215 : 264);
+    const right = w - (direct ? labelSpace : 21), bottom = top + (narrow ? (series.length>2 && events.length ? 292 : 215) : 264);
     const scatterScale = (values, divisions) => {
       const lo = Math.min(...values), hi = Math.max(...values);
       const pad = (hi-lo || Math.abs(lo) || 1) * .07;
@@ -45,6 +45,9 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
     const vx = horizontalAxis(valuesX,left,right,top,bottom,{divisions:narrow ? 4 : 6,grid:false,tight:true,...xTicks,...(scatter ? scatterScale(valuesX,narrow ? 4 : 6) : {})});
     const lineScale = nice(valuesY,{divisions:5});
     if (Math.min(...valuesY) === lineScale.domain[0]) lineScale.domain[0] -= (lineScale.domain[1]-lineScale.domain[0])*.045;
+    if (narrow && series.length===1 && events.length && Math.min(...valuesY)-lineScale.domain[0] < (lineScale.domain[1]-lineScale.domain[0])*.16) {
+      lineScale.domain[0] -= (lineScale.domain[1]-lineScale.domain[0])*.11;
+    }
     const vy = verticalAxis(valuesY,left,right,top,bottom,{zero,divisions:5,skipBottom:true,
       ...(scatter ? scatterScale(valuesY,5) : zero ? {} : lineScale)});
     const sx = vx.scale, sy = vy.scale;
@@ -74,11 +77,11 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
         markCenters.push([px,py]);
         // Draw a broad shape first, then smaller shapes. Keep every sample
         // at its checked coordinates, even when its ink overlaps a peer.
-        const mark = dot(px,py,i,scatter ? [1.05,.96,.94,.90][i] : narrow && series.length>2 ? .95 : 1)
+        const mark = dot(px,py,i,scatter ? [1.05,.96,.94,.90][i] : narrow ? (samples.length>12 ? .71 : .9) : 1)
           .replace('class="q-dot-mark"',`data-va-ring-expand="" class="q-dot-mark${scatter?' q-scatter-point':''}"`);
         markers.push({layer:[1,0,3,2][i%4],ink:hueGroup(h,record(mark,px,py,i,s.title,h,[reading(x,r.x),reading(y,r.value),
           ...(r.name ? [['Observation',r.name]] : []), ...(shared.length>1 ? [[`${shared.length} observations`,shared.map(a=>a.name).join(', ')]] : [])],
-          {glyph:dotGlyph(i),key:`sample-${i}-${j}`}))});
+          {glyph:dotGlyph(i),...(!scatter ? {lineDash:lineStyle(h)} : {}),key:`sample-${i}-${j}`}))});
       });
       ends.push({h,x:endX,y:endY,name:s.title});
     });
@@ -111,27 +114,59 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
       const words=event.label.split(/\s+/u);
       const stacked=words.length===2 ? {...event,lines:words,width:Math.max(...words.map(w=>widthOf(w)))+5,height:35} : null;
       let fit;
+      const boxes=[...obstacles,...placed], options=[];
       for (const o of [event,stacked].filter(Boolean)) {
-      const {placed:[local]} = directLabels([o],{width:direct ? right : w-1,height:bottom+1,gap:14,clearance:3,diagonal:true,obstacles:[...obstacles,...placed]});
-      fit = local && clearLeader(local) ? local : null;
-      for (let radius=20;radius<=160 && !fit;radius+=5) for (let i=0;i<24;i++) {
-        const x0=o.x+Math.cos(i*Math.PI/12)*radius, y0=o.y+Math.sin(i*Math.PI/12)*radius;
-        const x=Math.min(right-o.width,Math.max(left+5,x0-o.width/2)), y=y0-o.height/2;
-        if(y<top || y+o.height>bottom || [...obstacles,...placed].some(b=>x<b.x+b.width+3 && x+o.width>b.x-3 && y<b.y+b.height+3 && y+o.height>b.y-3)) continue;
-        const candidate={...o,x,y,anchor:[o.x,o.y]};
-        if (clearLeader(candidate)) { fit=candidate; break; }
+        for(let dy=-64;dy<=64;dy+=3) for(let dx=-105;dx<=105;dx+=3) {
+          const x=Math.max(left+2,Math.min(right-o.width,o.x+dx-o.width/2)), y=o.y+dy-o.height/2;
+          if(y<top || y+o.height>bottom || boxes.some(b=>x<b.x+b.width+3 && x+o.width>b.x-3 && y<b.y+b.height+3 && y+o.height>b.y-3)) continue;
+          const candidate={...o,x,y,anchor:[o.x,o.y]};
+          const [a,b,c,d]=path(candidate), length=Math.hypot(a-c,b-d);
+          if(length<8 || length>70 || !clearLeader(candidate)) continue;
+          options.push({candidate,score:length + (o.lines?5:0) + Math.hypot(dx,dy)*.05 + (narrow && series.length===1 && x>o.x ? 9 : 0)});
+        }
       }
-      if (fit) break;
+      fit=options.sort((a,b)=>a.score-b.score)[0]?.candidate;
+      if (!fit && series.length>2) {
+        // A sloping corridor between traces may be long but too shallow for
+        // a horizontal label. Align the baseline with its surrounding ink.
+        for (const deg of [12,18,24,30,36,42,48,54,-12,-18]) {
+          const rad=deg*Math.PI/180, c=Math.cos(rad), s=Math.sin(rad), half=event.width/2;
+          for(let dx=-100;dx<=100;dx+=3) for(let dy=-45;dy<=45;dy+=3) {
+            const cx=event.x+dx, cy=event.y+dy;
+            const world=(x,y)=>[cx+x*c-y*s,cy+x*s+y*c];
+            const local=(x,y)=>[(x-cx)*c+(y-cy)*s,-(x-cx)*s+(y-cy)*c];
+            const corners=[world(-half,-10),world(half,-10),world(half,10),world(-half,10)];
+            if(corners.some(([x,y])=>x<left+2 || x>right || y<top || y>bottom)) continue;
+            if(boxes.some(b=>{
+              const [u,v]=local(b.x+b.width/2,b.y+b.height/2);
+              return Math.abs(u)<half+Math.min(7,b.width/2) && Math.abs(v)<10+Math.min(7,b.height/2);
+            })) continue;
+            const [u,v]=local(event.x,event.y);
+            const end=world(Math.max(-half,Math.min(half,u)),Math.max(-10,Math.min(10,v)));
+            const d=Math.hypot(end[0]-event.x,end[1]-event.y);
+            if(d<13 || d>67) continue;
+            const [ax,ay]=[event.x+(end[0]-event.x)*6/d,event.y+(end[1]-event.y)*6/d];
+            const intersects=trackSegments.some(([x,y,z,w])=>{
+              const rx=end[0]-ax, ry=end[1]-ay, sx=z-x, sy=w-y, det=rx*sy-ry*sx;
+              if(Math.abs(det)<.001)return false;
+              const t=((x-ax)*sy-(y-ay)*sx)/det, q=((x-ax)*ry-(y-ay)*rx)/det;
+              return t>=0&&t<=1&&q>=0&&q<=1;
+            });
+            if(intersects)continue;
+            const score=d+Math.abs(deg)*.2;
+            if(!fit||score<fit.score)fit={...event,x:cx-half,y:cy-10,transform:`rotate(${deg} ${cx} ${cy})`,stroke:[ax,ay,...end],score};
+          }
+        }
       }
       if (fit) placed.push(fit); else omitted.push(event);
     }
-    const annotated = placed.map(o => hueGroup(o.hue,line(...path(o),'q-event-leader','data-va-inspect-obstacle=""')+
-      (o.lines??[o.label]).map((label,i)=>text(o.x,o.y+14+i*16,label,'start','q-event','data-va-axis-label=""')).join(''))).join('');
+    const annotated = placed.map(o => hueGroup(o.hue,line(...(o.stroke??path(o)),'q-event-leader','data-va-inspect-obstacle=""')+
+      (o.lines??[o.label]).map((label,i)=>text(o.x,o.y+14+i*16,label,'start','q-event',`data-va-axis-label=""${o.transform ? ` transform="${o.transform}"` : ''}`)).join(''))).join('');
     const ties=[...coincident.values()].filter(t=>t.records.length>1);
     const badges=directLabels(ties.map(({x,y,records})=>({x,y,width:25,height:16,label:`×${records.length}`,key:records[0].key})),
       {width:w-2,height:bottom,gap:8,clearance:1,diagonal:true,obstacles}).placed.map(o=>
       text(o.x,o.y+13,o.label,'start','q-scatter-count',`data-va-link="${o.key}" aria-label="${o.label.slice(1)} observations here"`)).join('');
-    const legend = !direct && (series.length > 1 || !scatter) ? dotKey(hues,series.map(s=>s.title)) : '';
+    const legend = !direct && (series.length > 1 || !scatter) ? dotKey(hues,series.map(s=>s.title),{trace:!scatter}) : '';
     return legend + svg(w,bottom+55,`${axisName(y)} by ${axisName(x)}`,axisTitle(left,17,y)+axisTitle((left+right)/2,bottom+46,x,'middle')+shade+fills.join('')+vx.markup+vy.markup+
       traces.join('')+markers.sort((a,b)=>scatter ? a.layer-b.layer : b.layer-a.layer).map(m=>m.ink).join('')+annotated+badges+(direct ? endLabels(ends,right,top,bottom) : ''),{axis:scatter || series.length > 1 ? 'xy' : 'x',crosshair:[left,bottom,...(!scatter ? [top] : [])],together:!scatter}) +
       (omitted.length ? note(omitted.map(o=>`${o.series ? `${o.series}, ` : ''}${o.sample}: ${o.label}`).join(' · ')) : '');

@@ -18,6 +18,7 @@
     { "id": "teal",    "mark": "#1f93b8", "ink": "#0e586f", "tint": "#e1f4fc", "dash": "1 5",        "glyph": "circle" },
     { "id": "red",     "mark": "#b00d10", "ink": "#a40b0e", "tint": "#ffe7e2", "dash": "8 3 2 3 2 3", "glyph": "triangle" }
   ],
+  "ramps": { "heat": ["#e8effb", "#b0c3e8", "#7998d3", "#466dbb", "#1d4397"] },
   "allPairsSets": { "3": ["blue", "magenta", "orange"], "4": ["blue", "green", "magenta", "teal"] },
 
   "capabilities": [

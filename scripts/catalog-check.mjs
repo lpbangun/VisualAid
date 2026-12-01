@@ -96,6 +96,14 @@ for (const [name, value] of Object.entries(catalog.ink)) {
   for (const [surfaceName, surface] of surfaces)
     if (contrast(value, surface) < need) fail(`${name} is ${contrast(value, surface).toFixed(2)}:1 on ${surfaceName}; it needs ${need}:1.`);
 }
+for (const [id, stops] of Object.entries(catalog.ramps)) {
+  const lightness = stops.map(stop => oklab(linear(stop))[0]);
+  const steps = lightness.slice(1).map((l, i) => lightness[i] - l);
+  if (steps.some(s => !(s > 0)) || Math.max(...steps) > 1.12 * Math.min(...steps))
+    fail(`${id} ramp needs strictly decreasing, approximately even OKLab lightness.`);
+  for (const [i, stop] of stops.entries()) if (contrast(stop, i < 3 ? catalog.ink.ink : catalog.surfaces.paper) < textContrast)
+    fail(`${id} level ${i} fails contrast for its printed values.`);
+}
 const checkPair = (a, b, where) => {
   const cvd = cvdDistance(a.mark, b.mark), normal = distance(a.mark, b.mark);
   if (cvd < cvdDeltaE) fail(`${where}: ${a.id} and ${b.id} are ${cvd.toFixed(1)} apart under red-green colour blindness; need ${cvdDeltaE}.`);

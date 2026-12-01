@@ -96,18 +96,14 @@ export function render(spec) {
   const legend = `<div class="q-heat-key"><svg width="240" height="12" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true">${steps.map((v,i) => rect(i*240/steps.length,0,240/steps.length,12,'q-heat-tint') + rect(i*240/steps.length,0,240/steps.length,12,`q-heat-level q-heat-${v}`)).join('')}</svg><div class="q-heat-scale" aria-label="Colour scale for ${e(y.label)}">${marks.map(n => `<bdi>${e(formatValue(+n.toPrecision(6), y.unit).replace(/^-(?=\d)/,'−'))}</bdi>`).join('')}</div></div>`;
   const dense = horizontal.length > 8 || vertical.length > 6;
   const inspect = dense ? `<details class="q-heat-inspect"><summary>Inspect exact cells</summary><p>Scroll for more rows and columns. Readings in ${e(y.unit)}.</p><div role="region" aria-label="Exact cells; scroll for more rows and columns" tabindex="0">${measurementTable({headers:[yLabel,...horizontal],rows:vertical.map((label,i)=>[label,...horizontal.map((_,j)=>formatValue(cellValue(i,j),y.unit))])},{value:y.unit},false,false)}</div></details>` : '';
-  return `<div class="q-heat-meta"><strong>${e(axisName(y))}</strong>${legend}</div>` + view + inspect;
+  return `<div class="q-heat-meta" data-va-readout-obstacle><strong>${e(axisName(y))}</strong>${legend}</div>` + view + inspect;
 }
 export const styles = chartStyles(id, `
 & .q-chart .q-heat-number { fill:var(--va-ink); font-weight:600; }
 & .q-chart .q-heat-reverse { fill:var(--va-paper); }
 & .q-heat-dot { pointer-events:none; }
 & .q-heat-tint { fill: var(--va-hue-tint); }
-& .q-heat-level { fill: var(--va-hue-ink); }
-& .q-heat-0 { opacity: .09; }
-& .q-heat-1 { opacity: .20; }
-& .q-heat-2 { opacity: .32; }
-& .q-heat-3 { fill: var(--va-hue-mark); }
+${[0,1,2,3,4].map(i=>`& .q-heat-${i} { fill: var(--va-heat-${i}); }`).join('\n')}
 & .q-heat-dot { fill: var(--va-ink); }
 & :is(.q-dot-3, .q-dot-4) { fill: var(--va-paper); }
 & .q-heat-meta { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .35rem 1rem; align-items: start; font-size: 14px; }

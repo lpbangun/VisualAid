@@ -3,7 +3,7 @@ import { object, paragraph } from '../../contracts.mjs';
 import { dataExample } from '../../reference/examples.mjs';
 import { bindSeries, exactFallback as fallback, individualAlt, result, seriesIds, unaligned } from '../../lib/quantity/data.mjs';
 import { distributionStyles, strips } from '../../lib/quantity/distributions.mjs';
-import { namedRelation, railChip, relationChip, relationPath, ring, selectedOperands } from '../../lib/relation-drawing.mjs';
+import { namedRelation, railChip, relationChip, relationPath, ring, segmentDistance, selectedOperands } from '../../lib/relation-drawing.mjs';
 import { dot, dotGlyph, line, reading, record } from '../../lib/quantity/chart.mjs';
 
 export const id = 'dot-strip';
@@ -16,7 +16,8 @@ export function compile({ datasets }, ctx) {
 }
 export const styles = distributionStyles(id);
 export const render = ({ series, relationMarks }, { hue }) => strips(series, hue, (s, x, h, i, left, right) => {
-  const sorted=s.rows.slice().sort((a,b)=>a.value-b.value), pitch=12, levels=[];
+  const local=(relationMarks??[]).filter(r=>r.type!=='reference'&&selectedOperands(r).every(p=>p.series===i));
+  const sorted=s.rows.slice().sort((a,b)=>a.value-b.value), pitch=local.length?15:12, levels=[];
   const positions=sorted.map(row=>{
     const px=x(row.value);
     let level=levels.findIndex(last=>px-last>=pitch);
@@ -25,9 +26,9 @@ export const render = ({ series, relationMarks }, { hue }) => strips(series, hue
     return {row,px,level};
   });
   const med=x((sorted[(sorted.length-1)>>1].value+sorted[sorted.length>>1].value)/2);
-  const local=(relationMarks??[]).filter(r=>r.type!=='reference'&&selectedOperands(r).every(p=>p.series===i));
   const width=right+23;
-  const labels=local.map(r=>namedRelation(r));
+  const labels=local.map(r=>r.type==='difference' && r.a.seriesName && r.a.seriesName===r.b?.seriesName ?
+    `${r.a.seriesName} · ${r.a.name} → ${r.b.name} · ${r.short}` : namedRelation(r));
   const cap=Math.min(width-6,310);
   const heights=local.map((r,i)=>relationChip(r,labels[i],0,0,width-4,'',cap).height+8);
   const brackets=base=>local.map((r,j)=>{
@@ -41,10 +42,14 @@ export const render = ({ series, relationMarks }, { hue }) => strips(series, hue
     const stem=p=>[0,-9,9,-16,16,-22,22].map(d=>[[p.px,yOf(p)],[p.px+d,yOf(p)-7],[p.px+d,y]])
       .find(ps=>ps.slice(1).every((q,i)=>clear(p,ps[i],q)));
     const first=stem(a), last=stem(b);
-    const anchor=first&&last?[(first[2][0]+last[2][0])/2,y]:[b.px,yOf(b)-8];
-    const marks=first&&last ? relationPath(r,a===b?[...first,[first[2][0]+12,y]]:[...first,...last.slice().reverse()]) :
-      [a,b].map(p=>relationPath(r,ring([p.px,yOf(p)]))).join('');
-    return marks+railChip(r,labels[j],anchor[0],y-heights[j],width,anchor,cap).html;
+    const crowded=positions.some(o=>!targets.includes(o) && o.px>=Math.min(a.px,b.px)-4 && o.px<=Math.max(a.px,b.px)+4);
+    const bracket=first && last && !crowded;
+    const rings=[...new Set([a,b])].map(p=>ring([p.px,yOf(p)],7));
+    const chipY=y-heights[j], chipBottom=y-8;
+    const tips=rings.flat().filter(t=>positions.every(o=>segmentDistance([o.px,yOf(o)],t,[t[0],chipBottom])>6));
+    const anchor=bracket?[(first[2][0]+last[2][0])/2,y]:tips.sort((p,q)=>p[1]-q[1])[0];
+    const marks=bracket ? relationPath(r,a===b?[...first,[first[2][0]+12,y]]:[...first,...last.slice().reverse()]) : rings.map(ps=>relationPath(r,ps)).join('');
+    return marks+(anchor?railChip(r,labels[j],anchor[0],chipY,width,anchor,cap):relationChip(r,labels[j],(a.px+b.px)/2,chipY,width-4,'',cap)).html;
   }).join('');
   return {height:levels.length*pitch+24+(local.length?12+heights.reduce((a,b)=>a+b,0):0),render:base=>
     line(med,base+1,med,base+9,'q-median','data-va-inspect-obstacle=""')+positions.map(({row,px,level})=>{

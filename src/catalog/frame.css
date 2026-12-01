@@ -254,6 +254,7 @@ svg .va-inspect-overlay .va-inspect-axis-value {
 /* Checked relation marks use the same accent and paper as the axes and dock. */
 .va-frame .va-rel-stroke { fill:none; stroke:var(--va-relation); stroke-width:1.5px; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; vector-effect:non-scaling-stroke; }
 .va-frame .va-rel-strong { stroke-width:2.5px; }
+.va-frame .va-rel-stroke[data-va-rel-leader] { stroke:var(--va-rule); stroke-width:1px; pointer-events:none; }
 .va-rel-fill { fill:var(--va-paper-3); pointer-events:none; }
 .va-rel-dot { fill:var(--va-relation); }
 .va-rel-unit-edge { fill:none; stroke:var(--va-paper); stroke-width:1.5; vector-effect:non-scaling-stroke; pointer-events:none; }
@@ -263,8 +264,9 @@ svg .va-inspect-overlay .va-inspect-axis-value {
 .va-frame .va-rel-table-note > td { text-align:center; background:var(--va-paper-2); white-space:normal; }
 .va-rel-table-note .va-rel-label { position:relative; }
 .va-rel-table-note .va-rel-label::before { content:''; position:absolute; inset-inline-start:50%; bottom:100%; height:8px; border-inline-start:1.5px solid var(--va-relation); }
-.va-rel-transition { display:flex; align-items:center; gap:8px; padding:6px 0; }
-.va-rel-transition::before { content:'↓'; align-self:stretch; display:grid; place-items:center; inline-size:20px; color:var(--va-relation); }
+.va-rel-transition { display:flex; align-items:center; gap:6px; }
+.va-rel-transition::before { content:'↓'; color:var(--va-relation); }
+.va-rel-stage-strip li:has(.va-rel-transition) { align-items:start; flex-direction:column; }
 .va-rel-stage-strip { list-style:none; padding:0; margin:12px 0; display:grid; gap:5px; }
 .va-rel-stage-strip li { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
 .va-rel-stage-strip [aria-current] > span:first-child { font-weight:650; text-decoration:underline; text-underline-offset:3px; }
@@ -309,7 +311,7 @@ svg .va-inspect-overlay .va-inspect-axis-value {
 .va-rel-scales { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr)); gap:10px 18px; }
 .va-rel-scale { display:block; inline-size:100%; }
 @media (forced-colors:active) {
-  .va-frame .va-rel-stroke, .va-frame .va-rel-label rect { stroke:currentColor; }
+  .va-frame .va-rel-stroke, .va-frame .va-rel-stroke[data-va-rel-leader], .va-frame .va-rel-label rect { stroke:currentColor; }
   .va-rel-dot, .va-frame svg .va-rel-label text { fill:currentColor; }
 }
 

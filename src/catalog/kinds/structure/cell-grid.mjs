@@ -49,11 +49,19 @@ function cell(mode, active, x, y, size) {
   return `<rect class="st-cell${active ? ' st-on' : ''}" x="${x + 1}" y="${y + 1}" width="${size - 2}" height="${size - 2}" rx="2"/>
     ${active ? `<path class="st-slash" d="M ${x + .27 * size} ${y + .73 * size} L ${x + .73 * size} ${y + .27 * size}"/>` : ''}`;
 }
-import { namedRelation, railChip, relationPath, selectedOperands } from '../../lib/relation-drawing.mjs';
+import { namedRelation, relationChip, relationLeader, relationPath, selectedOperands } from '../../lib/relation-drawing.mjs';
 
 export function render({ title, columns, columnLabels, mode, labels, rows, relationMarks }) {
-  const step = 24, top = 22, left = relationMarks?.length ? 41 : 25;
-  const width = left + columns * step + 4, height = top + rows.length * step + 4;
+  const marked=relationMarks?.length, step=24, left=marked?61:25;
+  const width=left+columns*step+4, drawingWidth=marked?Math.max(width,285):width;
+  let top=22;
+  const layouts=(relationMarks??[]).map(r=>{
+    const label=namedRelation(r);
+    const y=top-19, box=relationChip(r,label,0,y,drawingWidth-4);
+    top+=box.height+7;
+    return {r,label,y,box};
+  });
+  const height=top+rows.length*step+4;
   const intervals = length => Array.from({ length }, (_, i) => i + 1).filter(i => length <= 12 || i % Math.ceil(length/12) === 1);
   const tick = (x, y, value) => `<text class="st-coordinate" data-va-axis-label x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${value}</text>`;
   const field = rows.map(({ bits, row, label }, i) => [...bits].map((b, j) => {
@@ -62,24 +70,21 @@ export function render({ title, columns, columnLabels, mode, labels, rows, relat
     return part(cell(mode, b === '1', x, y, step), `cell-${i}-${j}`, name,
       [['State', labels[Number(b)]]], { x:x+step/2, y:y+step/2, hit:[x,y,x+step,y+step], order:i*columns+j, series:i, cell:[j,i], readoutOnly:true });
   }).join('')).join('');
-  let labelY=height+7;
-  const drawingWidth=relationMarks?.length ? Math.max(width,285) : width;
-  const brackets=(relationMarks??[]).map(r=>{
-    const ys=selectedOperands(r).map(p=>top+(p.row-.5)*step);
-    const a=Math.min(...ys),b=Math.max(...ys), x=left, edge=left-11;
-    const label=railChip(r,namedRelation(r),drawingWidth/2,labelY,drawingWidth,[edge,b]);
-    // Approach the chip from below the bed, never through cells.
-    const lead=`<path class="va-rel-stroke" data-va-rel-leader data-va-link="${r.key}" d="M${edge} ${b} V${labelY-4} H${Math.max(edge,label.left+8)} V${labelY}"/>`;
-    labelY+=label.height+8;
-    const chip=label.html.replace(/<path [^>]+\/>/,lead);
-    return relationPath(r,a===b?[[edge,a],[x,a]]:[[x,a],[edge,a],[edge,b],[x,b]])+chip;
+  const brackets=layouts.map(({r,label,y,box})=>{
+    const positions=selectedOperands(r).map(p=>p.row-1);
+    const first=Math.min(...positions), last=Math.max(...positions);
+    const a=top+(first+.5)*step, b=top+(last+.5)*step, edge=left-13;
+    const cap=i=>left+(mode==='dot'?step/2*(1-(rows[i].bits[0]==='1'?.53:.36)):1);
+    const ps=a===b?[[edge,a],[cap(first),a]]:[[cap(first),a],[edge,a],[edge,b],[cap(last),b]];
+    const lead=relationLeader([edge,(a+b)/2],[28,y+box.height]);
+    return relationPath(r,ps)+relationChip(r,label,box.width/2+2,y,drawingWidth-4,lead).html;
   }).join('');
-  const drawing = svg(drawingWidth, relationMarks?.length?labelY:height, `<rect class="st-bed" x="${left - 2}" y="${top - 2}" width="${columns * step + 4}" height="${rows.length * step + 4}" rx="4"/>
-    ${intervals(columns).map(n => tick(left + (n - .5) * step, 11, n)).join('')}${intervals(rows.length).map(n => tick(11, top + (n - .5) * step, n)).join('')}${field}${brackets}`).replace('<svg ', `<svg ${svgPlot} data-va-proximity `);
+  const drawing = svg(drawingWidth,height, `<rect class="st-bed" x="${left - 2}" y="${top - 2}" width="${columns * step + 4}" height="${rows.length * step + 4}" rx="4"/>
+    ${intervals(columns).map(n => tick(left + (n - .5) * step, top-11, n)).join('')}${intervals(rows.length).map(n => tick(11, top + (n - .5) * step, n)).join('')}${field}${brackets}`).replace('<svg ', `<svg ${svgPlot} data-va-proximity `);
   const key = labels.map((label, i) => `<li>${svg(18, 18, cell(mode, i === 1, 0, 0, 18))}${text(label)}</li>`).join('');
   const axisKey = (labels, name) => labels?.some((label,i) => label != null && label !== String(i+1)) ? `<p data-va-axis-label><strong>${name}:</strong> ${labels.map((label,i) => `${i+1} ${text(label ?? i+1)}`).join(' · ')}</p>` : '';
   return diagram(`<div class="st-grid-key"><ul aria-label="Cell states" data-va-axis-label>${key}</ul>${axisKey(rows.map(r=>r.label),'Rows')}${axisKey(columnLabels,'Columns')}</div>
-    <div class="st-grid-drawing" style="max-inline-size:${Math.max(256, Math.min(width * 1.85,560))}px">${drawing}</div>`, title, 'st-grid-layout');
+    <div class="st-grid-drawing" style="max-inline-size:${marked?drawingWidth*1.12:Math.max(256, Math.min(width * 1.85,560))}px">${drawing}</div>`, title, 'st-grid-layout');
 }
 export const fallback = ({ matrix, dataset }) => matrix ? { matrix } : { datasets: [dataset] };
 export const styles = stylesFor(id) + common(id) + scoped(id, `

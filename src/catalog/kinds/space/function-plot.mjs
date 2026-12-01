@@ -6,8 +6,8 @@ import { curveBudget, formula, gapAlt, packSegments, samplesAlt, take, verifyTra
 import { mathExpression } from '../../lib/space/math.mjs';
 import { adaptiveTrace } from '../../lib/space/adaptive.mjs';
 import { padded } from '../../lib/space/figure.mjs';
-import { relationLayers } from '../../lib/relation-drawing.mjs';
-import { chart, clipTrace, colors, curveRecord, keyList, labelledPoints, lineSample, partsFigure, partsStyles } from '../../lib/spatial/parts.mjs';
+import { relationLayers, secantCorner } from '../../lib/relation-drawing.mjs';
+import { chart, clipTrace, colors, curveRecord, keyList, labelledPoints, lineSample, obstaclesOn, partsFigure, partsStyles } from '../../lib/spatial/parts.mjs';
 export { mount } from '../../lib/spatial/parts.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
 
@@ -108,9 +108,15 @@ export function render({ x, y, domain, ys, plots, clipped, relationMarks }) {
         features.push({x:operand.x,y:operand.value,label:operand.name,hue:colors[operand.series]});
       }
     }
-    const labels=labelledPoints(p,features,{pointNotes:false,hues:features.map(m=>m.hue),obstacles:traces.flat(2).map(([x,y])=>({left:x-3,right:x+3,top:y-3,bottom:y+3}))});
-    const rel=relationLayers(relationMarks,{left:p.l,right:p.r,top:p.t,bottom:p.b,pos:p.pos,width:w,reserveTop:p.b+30,form:'rings',
-      obstacles:labels.obstacles ?? features.map(m=>{const [x,y]=p.pos(m.x,m.y);return {x:x-50,y:y-28,width:100,height:56};}),
+    const guides=(relationMarks??[]).flatMap(r=>{
+      if (r.type!=='slope') return [];
+      const a=p.pos(r.a.x,r.a.value), b=p.pos(r.b.x,r.b.value), corner=secantCorner(a,b);
+      return [...obstaclesOn(a,b,3),...obstaclesOn(a,corner,3),...obstaclesOn(corner,b,3)];
+    });
+    const labels=labelledPoints(p,features,{pointNotes:false,hues:features.map(m=>m.hue),obstacles:[...guides,...traces.flat(2).map(([x,y])=>({left:x-3,right:x+3,top:y-3,bottom:y+3}))]});
+    const obstacles=[...labels.boxes.map(b=>({x:b.left,y:b.top,width:b.right-b.left,height:b.bottom-b.top})),
+      ...features.map(m=>{const [x,y]=p.pos(m.x,m.y);return {x:x-7,y:y-7,width:14,height:14};})];
+    const rel=relationLayers(relationMarks,{left:p.l,right:p.r,top:p.t,bottom:p.b,pos:p.pos,width:w,reserveTop:p.b+30,form:'rings',obstacles,
       segments:relationMarks?.length ? traces.flatMap(o=>o.flatMap(path=>path.slice(1).map((q,i)=>[path[i],q]))) : []});
     return {h:p.h+rel.extraHeight,body:rel.under+p.frameWithoutX+p.xCaption(rel.extraHeight)+rel.over+paths.join('')+labels.body+rel.labels,keys:keyList(labels.keys)+rel.key+(clipped?'<p class="pa-key">Some curve values lie outside the window.</p>':'')};
   },{before:formulas,title:'Function curves and numerical features'});

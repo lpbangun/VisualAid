@@ -1,6 +1,6 @@
 import { axisName, formatValue, directLabels, lineStyle, seriesHues } from '../../drawing.mjs';
 import { relationLayers, relationScales } from '../relation-drawing.mjs';
-import { axisTitle, chartStyles, dot, dotGlyph, dotKey, horizontalAxis, hueGroup, line, nice, note, reading, record, rect, responsive, size, svg, text, verticalAxis, widthOf } from './chart.mjs';
+import { axisTitle, chartStyles, dot, dotGlyph, dotKey, horizontalAxis, hueGroup, line, nice, note, reading, record, rect, responsive, size, svg, text, tightAxis, verticalAxis, widthOf } from './chart.mjs';
 
 export const xyStyles = id => chartStyles(id, `
 & .q-chart .q-event-leader { stroke: var(--va-hue-ink); stroke-width:1.5; vector-effect:non-scaling-stroke; }
@@ -36,7 +36,7 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes, relati
     const names = sharedAxes?.names ?? series.map(s=>s.title);
     const labelSpace = Math.max(...names.map(s => widthOf(s))) + 26;
     const direct = !scatter && !narrow && labelSpace <= w*((sharedAxes?.multiple ?? series.length>1) ? .38 : .41);
-    const right = w - (direct ? labelSpace : 21), bottom = top + (narrow ? (series.length>2 && events.length ? 292 : 215) : 264);
+    const right = w - (direct ? labelSpace : 21), bottom = top + (narrow ? (series.length>2 && events.length ? 292 : 215) : !scatter && series.length>2 && relationMarks?.length ? 335 : 264);
     const scatterScale = (values, divisions) => {
       const lo = Math.min(...values), hi = Math.max(...values);
       const pad = (hi-lo || Math.abs(lo) || 1) * .07;
@@ -46,7 +46,15 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes, relati
     const regularlySpaced = samples.length>1 && samples.every((v,i)=>!i || Math.abs(v-samples[i-1]-(samples[1]-samples[0]))<1e-9);
     const unitStepFits = (right-left)/Math.max(1,samples.length-1) >= Math.max(...samples.map(v=>widthOf(formatValue(v))))+8;
     const xTicks = !scatter && regularlySpaced && unitStepFits ? {domain:[samples[0],samples.at(-1)],ticks:samples} : {};
-    const vx = horizontalAxis(valuesX,left,right,top,bottom,{divisions:narrow ? 4 : 6,grid:false,tight:true,...xTicks,...(scatter ? scatterScale(valuesX,narrow ? 4 : 6) : {})});
+    const divisions=narrow?4:6;
+    // A wide, dense comparison needs a label lane that does not thread
+    // through other series. Keep the data and their ticks on one scale.
+    const xLane=(!scatter && !narrow && series.length>2 && relationMarks?.length) ? (()=>{
+      const base=xTicks.domain?xTicks:tightAxis(valuesX,{divisions});
+      const [a,b]=base.domain;
+      return {...base,domain:[a-(b-a)*.37,b]};
+    })():{};
+    const vx = horizontalAxis(valuesX,left,right,top,bottom,{divisions,grid:false,tight:true,...xTicks,...xLane,...(scatter ? scatterScale(valuesX,divisions) : {})});
     const lineScale = nice(valuesY,{divisions:5});
     if (Math.min(...valuesY) === lineScale.domain[0]) lineScale.domain[0] -= (lineScale.domain[1]-lineScale.domain[0])*.045;
     if (narrow && series.length===1 && events.length && Math.min(...valuesY)-lineScale.domain[0] < (lineScale.domain[1]-lineScale.domain[0])*.16) {
@@ -71,13 +79,12 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes, relati
         if (events.length || relationMarks?.length) for (let j=1;j<data.length;j++) {
           const [x0,y0]=data[j-1], [x1,y1]=data[j];
           trackSegments.push([x0,y0,x1,y1]);
-          const steps=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/6));
-          for (let k=0;k<=steps;k++) obstacles.push({x:x0+(x1-x0)*k/steps-3,y:y0+(y1-y0)*k/steps-3,width:6,height:6});
+
         }
       }
       data.forEach(([px,py],j) => {
         const r=s.rows[j], shared=coincident.get(`${r.x},${r.value}`)?.records ?? [];
-        obstacles.push({x:px-6,y:py-6,width:12,height:12});
+        obstacles.push({x:px-6,y:py-6,width:12,height:12,point:true});
         markCenters.push([px,py]);
         // Draw a broad shape first, then smaller shapes. Keep every sample
         // at its checked coordinates, even when its ink overlaps a peer.
@@ -113,12 +120,16 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes, relati
         return Math.hypot(x-a-t*u,y-b-t*v)>=8;
       });
     };
+    const traceBoxes=trackSegments.flatMap(([x0,y0,x1,y1])=>{
+      const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/6));
+      return Array.from({length:n+1},(_,k)=>({x:x0+(x1-x0)*k/n-3,y:y0+(y1-y0)*k/n-3,width:6,height:6}));
+    });
     const placed = [], omitted = [];
     for (const event of candidates) {
       const words=event.label.split(/\s+/u);
       const stacked=words.length===2 ? {...event,lines:words,width:Math.max(...words.map(w=>widthOf(w)))+5,height:35} : null;
       let fit;
-      const boxes=[...obstacles,...placed], options=[];
+      const boxes=[...obstacles,...traceBoxes,...placed], options=[];
       for (const o of [event,stacked].filter(Boolean)) {
         for(let dy=-64;dy<=64;dy+=3) for(let dx=-105;dx<=105;dx+=3) {
           const x=Math.max(left+2,Math.min(right-o.width,o.x+dx-o.width/2)), y=o.y+dy-o.height/2;
@@ -158,7 +169,11 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes, relati
             });
             if(intersects)continue;
             const score=d+Math.abs(deg)*.2;
-            if(!fit||score<fit.score)fit={...event,x:cx-half,y:cy-10,transform:`rotate(${deg} ${cx} ${cy})`,stroke:[ax,ay,...end],score};
+            if(!fit||score<fit.score) {
+              const x=Math.min(...corners.map(q=>q[0])), y=Math.min(...corners.map(q=>q[1]));
+              const bounds={x,y,width:Math.max(...corners.map(q=>q[0]))-x,height:Math.max(...corners.map(q=>q[1]))-y};
+              fit={...event,x:cx-half,y:cy-10,bounds,transform:`rotate(${deg} ${cx} ${cy})`,stroke:[ax,ay,...end],score};
+            }
           }
         }
       }
@@ -168,10 +183,10 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes, relati
       (o.lines??[o.label]).map((label,i)=>text(o.x,o.y+14+i*16,label,'start','q-event',`data-va-axis-label=""${o.transform ? ` transform="${o.transform}"` : ''}`)).join(''))).join('');
     const ties=[...coincident.values()].filter(t=>t.records.length>1);
     const badges=directLabels(ties.map(({x,y,records})=>({x,y,width:25,height:16,label:`×${records.length}`,key:records[0].key})),
-      {width:w-2,height:bottom,gap:8,clearance:1,diagonal:true,obstacles}).placed.map(o=>
+      {width:w-2,height:bottom,gap:8,clearance:1,diagonal:true,obstacles:[...obstacles,...traceBoxes]}).placed.map(o=>
       text(o.x,o.y+13,o.label,'start','q-scatter-count',`data-va-link="${o.key}" aria-label="${o.label.slice(1)} observations here"`)).join('');
     const legend = !direct && (series.length > 1 || !scatter) ? dotKey(hues,series.map(s=>s.title),{trace:!scatter}) : '';
-    const rel=relationLayers(relationMarks,{left,right,top,bottom,pos:(x,y)=>[sx(x),sy(y)],obstacles:[...obstacles,...placed],width:w,reserveTop:bottom+30,form:scatter?'scatter':'step',xUnit:x.unit,points:markCenters});
+    const rel=relationLayers(relationMarks,{left,right,top,bottom,pos:(x,y)=>[sx(x),sy(y)],obstacles:[...obstacles,...placed.map(o=>o.bounds??o)],segments:trackSegments.map(([a,b,c,d])=>[[a,b],[c,d]]),width:w,reserveTop:bottom+30,form:scatter?'scatter':'step',xUnit:x.unit,points:markCenters});
     return legend + svg(w,bottom+55+rel.extraHeight,`${axisName(y)} by ${axisName(x)}`,axisTitle(left,17,y)+axisTitle((left+right)/2,bottom+46+rel.extraHeight,x,'middle')+shade+rel.under+fills.join('')+vx.markup+vy.markup+rel.over+
       traces.join('')+markers.sort((a,b)=>scatter ? a.layer-b.layer : b.layer-a.layer).map(m=>m.ink).join('')+annotated+badges+rel.labels+(direct ? endLabels(ends,right,top,bottom) : ''),{axis:scatter || series.length > 1 ? 'xy' : 'x',crosshair:[left,bottom,...(!scatter ? [top] : [])],together:!scatter}) + rel.key +
       (omitted.length ? note(omitted.map(o=>`${o.series ? `${o.series}, ` : ''}${o.sample}: ${o.label}`).join(' · ')) : '');

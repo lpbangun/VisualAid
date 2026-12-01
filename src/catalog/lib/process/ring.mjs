@@ -53,7 +53,7 @@ export function ringDiagram(steps, captions, relationMarks = []) {
     const candidates=Array.from({length:60},(_,i)=>3+i*6).flatMap(cx=>Array.from({length:78},(_,j)=>4+j*6).map(cy=>[cx,cy]));
     // Reserve the top-left margin for the restart. Interior captions
     // cannot then make the return trigger look like part of another arc.
-    let match=cause && cause===restart ? {position:[88,top+26],w:154,h:44,score:-1} : undefined;
+    let match=cause && cause===restart ? {position:[84,top+51],w:154,h:44,score:-1} : undefined;
     for (const w of widths) {
       let lines=1, line='';
       for (const word of words) {

@@ -40,6 +40,7 @@ export const renderWithRelations = (kind,module,spec,ctx) => {
 };
 
 const coord=n=>Number(n.toFixed(3));
+export const secantCorner=(a,b)=>a[1]<=b[1]?[b[0],a[1]]:[a[0],b[1]];
 
 export function relationPath(r, ps, emphasized=false) {
   const points=ps.map(p=>p.map(coord));
@@ -48,6 +49,24 @@ export function relationPath(r, ps, emphasized=false) {
     {...stamp(r),x,y,order:1e9,route:points,relationMark:true});
 }
 export const ring = ([x,y],radius=8)=>Array.from({length:13},(_,i)=>[x+Math.cos(i*Math.PI/6)*radius,y+Math.sin(i*Math.PI/6)*radius]);
+export const segmentDistance=([x,y],[a,b],[c,d])=>{
+  const u=c-a, v=d-b, t=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v||1)));
+  return Math.hypot(x-a-t*u,y-b-t*v);
+};
+// Open only the part of a ring that would strike a neighbouring datum.
+export function clearRing(center, radius, neighbors, clearance=6.9) {
+  const ps=ring(center,radius).slice(0,-1), arcs=[];
+  let run=[];
+  for (let i=0;i<ps.length;i++) {
+    const a=ps[i], b=ps[(i+1)%ps.length];
+    if (neighbors.every(q=>segmentDistance(q,a,b)>clearance)) {
+      if (!run.length) { run=[a]; arcs.push(run); }
+      run.push(b);
+    } else run=[];
+  }
+  if (arcs.length>1 && arcs[0][0]===arcs.at(-1).at(-1)) arcs[0]=[...arcs.pop(),...arcs[0].slice(1)];
+  return arcs;
+}
 const measure = s => [...s].reduce((w,c)=>w+(/[ilI.,: ]/.test(c)?4.4:/[A-ZMW×−]/u.test(c)?10:7.7),14);
 export function relationChip(r, label, x, y, width, leader='', wrapWidth=width) {
   const lines=[];
@@ -65,7 +84,7 @@ export function relationChip(r, label, x, y, width, leader='', wrapWidth=width) 
 }
 
 export const namedRelation = r => [r.type==='reference'?'':relationEnds(r),relationLabel(r)].filter(Boolean).join(' · ');
-export const relationLeader = ([x,y],[u,v]) => `<path class="va-rel-stroke" data-va-rel-leader data-va-inspect-obstacle d="M${coord(x)} ${coord(y)}L${coord(u)} ${coord(v)}"/>`;
+export const relationLeader = (a,b,...rest) => `<path class="va-rel-stroke" data-va-rel-leader data-va-inspect-obstacle d="M${[a,b,...rest].map(p=>p.map(coord).join(' ')).join('L')}"/>`;
 export function railChip(r, label, x, y, width, anchor, wrapWidth=width-4) {
   const box=relationChip(r,label,x,y,width-4,'',wrapWidth);
   const target=[Math.max(box.left,Math.min(box.left+box.width,anchor[0])),Math.max(y,Math.min(y+box.height,anchor[1]))];
@@ -106,7 +125,9 @@ export function relationLayers(marks, { left,right,top,bottom,pos,obstacles=[],s
   if (!marks?.length) return { under:'', over:'', labels:'', key:'', extraHeight:0 };
   const under=[],over=[],pending=[],key=[];
   const inside=([x,y])=>x>=left-.02 && x<=right+.02 && y>=top-.02 && y<=bottom+.02;
-  const seen=[...obstacles], strokes=[];
+  const seen=[...obstacles], strokes=[], routes=new Map(), curveBoxes=[];
+  const overlaps=(box,o,pad)=>o.x<box.x+box.width+pad && o.x+o.width>box.x-pad &&
+    o.y<box.y+box.height+pad && o.y+o.height>box.y-pad;
   const samples=(a,b)=>{
     const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4));
     return Array.from({length:n+1},(_,i)=>[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]);
@@ -114,7 +135,7 @@ export function relationLayers(marks, { left,right,top,bottom,pos,obstacles=[],s
   const avoidDot=([x,y])=>({x:x-7,y:y-7,width:14,height:14});
   for (const [a,b] of segments) {
     const count=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/7));
-    for(let j=0;j<=count;j++)seen.push(avoidDot([a[0]+(b[0]-a[0])*j/count,a[1]+(b[1]-a[1])*j/count]));
+    for(let j=0;j<=count;j++)curveBoxes.push(avoidDot([a[0]+(b[0]-a[0])*j/count,a[1]+(b[1]-a[1])*j/count]));
   }
   const route=(r,ps)=>{
     const points=ps.map(p=>p.map(coord));
@@ -122,12 +143,13 @@ export function relationLayers(marks, { left,right,top,bottom,pos,obstacles=[],s
     const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;
     if (!ps.some((p,i)=>i && Math.hypot(p[0]-ps[i-1][0],p[1]-ps[i-1][1])>1)) return null;
     over.push(relationPath(r,points));
+    if (!routes.has(r.key)) routes.set(r.key,[]);
+    routes.get(r.key).push(...points.slice(1).flatMap((p,i)=>samples(points[i],p)));
     strokes.push(...points.slice(1).flatMap((p,i)=>samples(points[i],p).map(([x,y])=>({x:x-2,y:y-2,width:4,height:4}))));
     return [x,y];
   };
   const pxy=p=>p && Number.isFinite(p.value) && Number.isFinite(p.x) ? pos(p.x,p.value) : null;
   const startLabel=([x,y])=>[Math.max(0,Math.min(x,right)),Math.max(top,Math.min(y,bottom))];
-  const insets=new Map();
   for (const r of marks) {
     let anchor;
     const a=pxy(r.a), b=pxy(r.b);
@@ -177,14 +199,15 @@ export function relationLayers(marks, { left,right,top,bottom,pos,obstacles=[],s
       } else if (b && inside(b)) {
         const [x,y]=a, [u,v]=b;
         if (r.type==='slope' && Math.abs(v-y)<.1) {
-          const yy=y-8>=top-1 ? y-8 : y+8;
-          anchor=route(r,[[x,y],[x,yy],[u,yy],[u,v]]);
+          const yy=y+38<=bottom ? y+8 : y-8;
+          const cap=yy>y?5:-5;
+          anchor=route(r,[[x,y+cap],[x,yy],[u,yy],[u,v+cap]]);
           // Anchor the chip to the middle of the visibly offset secant.
           if(anchor) anchor=[(x+u)/2,yy];
         } else if (r.type==='slope') {
           route(r,[[x,y],[u,v]]);
           // Put the run on the upper side so it cannot disappear into the bottom axis.
-          const corner=y<=v?[u,y]:[x,v];
+          const corner=secantCorner(a,b);
           route(r,[a,corner,b]);
           anchor=[(x+u)/2,corner[1]];
           route(r,ring(a,7)); route(r,ring(b,7));
@@ -193,6 +216,9 @@ export function relationLayers(marks, { left,right,top,bottom,pos,obstacles=[],s
             points.every(q=>[a,b].some(o=>Math.hypot(q[0]-o[0],q[1]-o[1])<1) || Math.hypot(q[0]-x,q[1]-y)>7)));
           const sides=[[a,b],[b,a]];
           const candidates=sides.flatMap(([f,t])=>[0,-8,8,-13,13].map(d=>[f,[f[0],f[1]+d],[t[0],f[1]+d],t]));
+          // For a short run, keep the annotation on the open side above
+          // the samples rather than sending its leader down across the axis.
+          if (Math.abs(x-u)<33 && x<=left+2) candidates.sort((a,b)=>a[2][1]-b[2][1]);
           const path=candidates.find(ps=>ps[2][0]>left+2 && ps[2][1]<bottom-3 && ps[2][1]>top-2 &&
             (ps[0][0]>left+2 || Math.abs(ps[0][1]-ps[1][1])<=8) && clear(ps));
           if (form==='step' && path && Math.abs(x-u)>1 && Math.abs(y-v)>1) {
@@ -202,8 +228,13 @@ export function relationLayers(marks, { left,right,top,bottom,pos,obstacles=[],s
             const ps=Math.abs(x-u)<=1 ? [a,[x+10,y],[u+10,v],b] : [a,[x,y-10],[u,v-10],b];
             if (clear(ps)) anchor=route(r,ps);
           }
-          if (form==='step' && r.type==='difference' && x!==u && y!==v && (!anchor || Math.min(Math.abs(x-u),Math.abs(y-v))<21)) insets.set(r,[u-x,v-y]);
-          if (!anchor) { route(r,ring(a)); route(r,ring(b)); anchor=[u,v-8]; }
+          // Rings identify the checked endpoints when no unobstructed
+          // rise/run fits. The chip still reports both exact changes.
+          if (!anchor) {
+            const neighbors=points.filter(q=>[a,b].every(o=>Math.hypot(o[0]-q[0],o[1]-q[1])>1));
+            for (const center of [a,b]) for (const arc of clearRing(center,8,neighbors)) route(r,arc);
+            anchor=[u,v-8];
+          }
         }
       }
     }
@@ -218,48 +249,58 @@ export function relationLayers(marks, { left,right,top,bottom,pos,obstacles=[],s
     const sameSeries=r.a?.seriesName===r.b?.seriesName ? r.a?.seriesName : null;
     const ends=xy && (sameSeries || !r.a.seriesName && !r.b.seriesName) ?
       [sameSeries,`${number(r.a.x)} → ${number(r.b.x,xUnit)}`].filter(Boolean).join(' · ') : relationEnds(r);
-    const full=compact ? relationLabel(r) : [r.type==='reference'?null:ends,
+    const full=r.type==='slope' && r.rise===0 ? `${ends} · ${relationLabel(r)}` : compact ? relationLabel(r) : [r.type==='reference'?null:ends,
       r.type==='slope' && r.rise!==0 ? `${relationLabel(r)}\nRise ${number(r.rise,r.unit)} · Run ${number(r.run,r.xUnit)}` :
       step ? `Rise ${relationLabel(r)} · Run ${number(r.b.x-r.a.x,xUnit)}` : relationLabel(r)].filter(Boolean).join('\n');
-    const inset=insets.get(r);
-    const detail=(x,y)=>{
-      const [dx,dy]=inset, zoom=32/Math.max(Math.abs(dx),Math.abs(dy)), wx=Math.abs(dx)*zoom/2, hy=Math.abs(dy)*zoom/2;
-      const a=[x-Math.sign(dx)*wx,y+21-Math.sign(dy)*hy], b=[x+Math.sign(dx)*wx,y+21+Math.sign(dy)*hy];
-      return `<g data-va-link="${r.key}" class="va-rel-detail"><rect x="${coord(x-58)}" y="${coord(y)}" width="116" height="42" rx="4"/>${relationPath(r,[[a[0]-31,a[1]],[b[0]-31,a[1]],[b[0]-31,b[1]]])}<text x="${coord(x-6)}" y="${coord(y+26)}">Detail</text></g>`;
-    };
+    const anchors=routes.get(r.key)??[[x,y]];
+    const operands=[pxy(r.a),pxy(r.b)].filter(Boolean);
+    const neighbors=points.filter(q=>operands.every(o=>Math.hypot(o[0]-q[0],o[1]-q[1])>1));
     const candidates=[];
-    for (const cap of new Set([Math.max(...full.split('\n').map(measure)),210,160,116].map(n=>Math.min(n,right-left-4)))) {
+    const texts=r.type==='slope' && r.rise===0 ? [full,relationLabel(r)] : step && sameSeries ? [full,`${sameSeries} · ${relationLabel(r)}`,relationLabel(r)] : [full];
+    for (const [variant,label] of texts.entries()) for (const cap of new Set([Math.max(...label.split('\n').map(measure)),210,160,116].map(n=>Math.min(n,right-left-4)))) {
       if(cap<48) continue;
-      const {width:tw,height:th}=relationChip(r,full,cap/2,0,cap);
-      const w=Math.max(tw,inset?116:0),h=th+(inset?42:0);
-      for(let cy=top;cy+h<=bottom-2;cy+=7) for(let cx=left+2;cx+w<=right-1;cx+=7) {
-        const ix=Math.max(cx,Math.min(x,cx+w)),iy=Math.max(cy,Math.min(y,cy+h)),length=Math.hypot(x-ix,y-iy);
-        if(length<8 || length>145 || seen.some(o=>o.x<cx+w+3&&o.x+o.width>cx-3&&o.y<cy+h+3&&o.y+o.height>cy-3) ||
-          strokes.some(o=>o.x<cx+w+2&&o.x+o.width>cx-2&&o.y<cy+h+2&&o.y+o.height>cy-2)) continue;
-        candidates.push({cx,cy,w,h,ix,iy,cap,score:length+h*.95+Math.abs(cx+w/2-x)*.08});
+      const {width:w,height:h}=relationChip(r,label,cap/2,0,cap);
+      // Reference labels can use the clear lane above the plot, but other
+      // labels stay inside the axes when there is a free route to their mark.
+      const firstY=r.type==='reference'||r.type==='slope' ? Math.max(24,top-21) : top;
+      for(let cy=firstY;cy+h<=bottom-2;cy+=5) for(let cx=left+2;cx+w<=right-1;cx+=5) {
+        const box={x:cx,y:cy,width:w,height:h};
+        if (seen.some(o=>overlaps(box,o,3)) || curveBoxes.some(o=>overlaps(box,o,1)) || strokes.some(o=>overlaps(box,o,1))) continue;
+        candidates.push({cx,cy,w,h,cap,label,score:w*.016+h*.8+variant*105});
       }
     }
-    const box=candidates.sort((a,b)=>a.score-b.score).find(({ix,iy})=>{
-      for(let i=2;i<=10;i++) {
-        const px=x+(ix-x)*i/10,py=y+(iy-y)*i/10;
-        if (Math.hypot(px-x,py-y)<11) continue;
-        if (seen.some(o=>px>o.x-1&&px<o.x+o.width+1&&py>o.y-1&&py<o.y+o.height+1)) return false;
+    let box;
+    for (const candidate of candidates) {
+      const {cx,cy,w,h,score}=candidate;
+      for (const a of anchors) {
+        const [u,v]=a, ix=Math.max(cx,Math.min(u,cx+w)),iy=Math.max(cy,Math.min(v,cy+h));
+        const length=Math.hypot(u-ix,v-iy);
+        const rank=score+length+Math.hypot(x-u,y-v)*.2;
+        if (length<4 || length>104 || rank>=(box?.rank??Infinity)) continue;
+        if (neighbors.some(q=>segmentDistance(q,a,[ix,iy])<7.3)) continue;
+        if (samples(a,[ix,iy]).some(([px,py],i)=>seen.some(o=>!(i===0&&o.point) && px>o.x-.75&&px<o.x+o.width+.75&&py>o.y-.75&&py<o.y+o.height+.75))) continue;
+        if (segments.some(([s,t])=>{
+          const cross=([px,py])=>(ix-u)*(py-v)-(iy-v)*(px-u);
+          const c=cross(s), d=cross(t);
+          if (c*d>=0) return false;
+          const f=c/(c-d), px=s[0]+f*(t[0]-s[0]),py=s[1]+f*(t[1]-s[1]);
+          return (px-u)*(px-ix)+(py-v)*(py-iy)<-.1;
+        })) continue;
+        box={...candidate,anchor:a,rank};
       }
-      return true;
-    });
+    }
     if (!box) {
       if (compact) continue;
       if (reserveY) {
-        const chip=railChip(r,full,Math.max(inset?60:0,x),reserveY,width,[x,y]);
-        labels+=chip.html+(inset?detail(chip.left+chip.width/2,reserveY+chip.height):'');
-        reserveY+=chip.height+5+(inset?42:0);
+        const chip=relationChip(r,full,x,reserveY,width-4);
+        labels+=chip.html;
+        reserveY+=chip.height+5;
       } else key.push(r);
       continue;
     }
-    const {cx,cy,w,h,ix,iy,cap}=box;
+    const {cx,cy,w,h,cap,label}=box;
     seen.push({x:cx,y:cy,width:w,height:h});
-    const chip=railChip(r,full,cx+w/2,coord(cy),width,[x,y],cap);
-    labels+=chip.html+(inset?detail(cx+w/2,cy+chip.height):'');
+    labels+=railChip(r,label,cx+w/2,coord(cy),width,box.anchor,cap).html;
   }
   return {under:under.join(''),over:over.join(''),labels,extraHeight:reserveY-reserveTop,key:key.length ? `<div class="va-rel-key">${key.map(r=>`<div data-va-link="${r.key}"><bdi>${e(r.text)}</bdi></div>`).join('')}</div>` : ''};
 }

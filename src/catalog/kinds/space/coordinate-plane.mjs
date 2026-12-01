@@ -48,7 +48,10 @@ export function render(spec) {
   const {points,faces,edges,x,y,relationMarks}=spec;
   const referenceValues=relationMarks?.filter(r=>r.type==='reference').flatMap(r=>[r.threshold,r.high ?? r.threshold]) ?? [];
   return partsFigure(w=>{
-    const p=chart(w,padded(points.map(o=>o.x),.18),padded([...points.map(o=>o.y),...referenceValues],.32),{h:w<400?300:420,xTitle:axisName(x),yTitle:axisName(y),equal:x.unit===y.unit});
+    const yd=padded([...points.map(o=>o.y),...referenceValues],.32);
+    const flat=relationMarks?.some(r=>r.type==='slope' && r.rise===0);
+    if (flat && w<400) yd[0]-=(yd[1]-yd[0])*.19;
+    const p=chart(w,padded(points.map(o=>o.x),.18),yd,{h:w<400?300:420,xTitle:axisName(x),yTitle:axisName(y),equal:x.unit===y.unit});
     const xy=points.map(o=>p.pos(o.x,o.y)), obstacles=[], keys=[];
     const name=i=>textOf(points[i],i);
     const shapes=faces.map(({ends,text},i)=>{

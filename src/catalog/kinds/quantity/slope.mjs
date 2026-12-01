@@ -5,7 +5,7 @@ import { dataExample } from '../../reference/examples.mjs';
 import { align, altOf, bindSeries, exactFallback as fallback, result, round, seriesIds, signed } from '../../lib/quantity/data.mjs';
 import { axisTitle, dot, dotGlyph, e, hueGroup, line, note, reading, record, responsive, seriesKey, svg, text, verticalAxis, widthOf } from '../../lib/quantity/chart.mjs';
 
-import { namedRelation, railChip, relationChip, relationPath } from '../../lib/relation-drawing.mjs';
+import { namedRelation, railChip, relationChip, relationLabel, relationLeader, relationPath } from '../../lib/relation-drawing.mjs';
 import { endLabels, xyStyles } from '../../lib/quantity/xy.mjs';
 
 export const id = 'slope';
@@ -31,7 +31,9 @@ export function render({ x, y, rows, series, relationMarks }, { hue }) {
   return responsive((w,narrow)=>{
     const left=narrow?44:57;
     let top=44;
+    const local=r=>r.b && r.a.series===r.b.series && r.a.series===0;
     const chips=(relationMarks??[]).map(r=>{
+      if (local(r)) return null;
       const y=top-14;
       top+=relationChip(r,namedRelation(r),w/2,y,w-4).height+9;
       return y;
@@ -66,8 +68,21 @@ export function render({ x, y, rows, series, relationMarks }, { hue }) {
       const edge=x-34, d=y<v?-10:10;
       const ps=!r.b ? [[x,y],[x-14,y]] : x===u ? [[x,y],[x,y+d],[edge,y+d],[edge,v-d],[u,v-d],[u,v]] :
         [[x,y],[x,y-9],[u,v-9],[u,v]];
-      const anchor = !r.b ? ps.at(-1) : x===u ? [edge,Math.min(y+d,v-d)] : ps[1];
-      const chip=railChip(r,namedRelation(r),left+114,chips[i],w,anchor);
+      // Put the analysis beside the lower marks, not above the entire plot.
+      // Same-column comparisons can leave from the bottom cap, below the
+      // traces and value labels.
+      const sameColumn=r.b && x===u;
+      let chip;
+      if (local(r)) {
+        const cy=bottom-30, label=`${series[0]} · ${r.a.name} → ${r.b.name} · ${relationLabel(r)}`;
+        const cx=x+109, box=relationChip(r,label,cx,cy,w-4);
+        // Stay outboard of the printed endpoint values until below them.
+        const capY=Math.max(y+d,v-d), turn=[edge-2,cy+box.height/2];
+        chip=relationChip(r,label,cx,cy,w-4,relationLeader([edge,capY],turn,[box.left,turn[1]]));
+      } else {
+        const anchor = !r.b ? ps.at(-1) : sameColumn ? [edge,Math.min(y+d,v-d)] : ps[1];
+        chip=railChip(r,namedRelation(r),left+114,chips[i],w,anchor);
+      }
       return relationPath(r,ps)+chip.html;
     }).join('');
     return (!direct && !shared ? seriesKey(hues,rows.map(r=>r.label)):'')+svg(w,bottom+38,`${axisName(y)} by ${axisName(x)}`,measureTitle+a.markup+

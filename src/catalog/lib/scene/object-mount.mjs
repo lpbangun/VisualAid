@@ -411,7 +411,7 @@ export function mount(root, spec, runtime) {
       for(let v=8;v+bh<h-8;v+=small?21:27) ys.push(v);
       let best=Infinity, chosen;
       const candidates = [];
-      const railY=h*.50+(i-(blobs.length-1)/2)*30-bh/2;
+      const railY=h*(small ? .54 : .50)+(i-(blobs.length-1)/2)*30-bh/2;
       for(const y0 of layered ? [railY-2,railY,railY+2] : ys) for(const x0 of layered ? [railX] : xs) {
         const q=[clamp(x0,6,Math.max(6,w-bw-6)),clamp(y0,6,Math.max(6,h-bh-6)),bw,bh];
         if (!mask.clear(q,5) || boxes.some(r=>overlap(q,r,5)) || leaders.some(([c,d])=>obscures(q,c,d)) ||

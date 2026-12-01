@@ -5,8 +5,10 @@ import { fontNotice, inlineFrame } from '../../src/catalog/fonts/inline.mjs';
 import { offlineModuleGraph } from '../../scripts/catalog-browser.mjs';
 import { escape, lineStyle, marker } from '../../src/catalog/drawing.mjs';
 import { extraImageExamples, realImageExamples } from '../catalog-images/specimens.mjs';
+import { relationExample } from '../../src/catalog/lib/relation-examples.mjs';
 const [imageExamples, imageStudies] = await Promise.all([realImageExamples(), extraImageExamples()]);
 
+const relationOnly = process.argv.includes('--relations');
 const capabilities = catalog.capabilities.map(c => c.id);
 const { kinds } = discover({ capabilities });
 const modules = new Map(registeredKinds.map(module => [module.id, module]));
@@ -29,7 +31,8 @@ const mounts = kinds.filter(k => k.built).map(k => {
   return `[${scriptJSON(k.id)}, { family: ${scriptJSON(catalog.families.find(f => f.id === k.family))}, requires: ${scriptJSON(k.requires)}, module: ${module} }]`;
 });
 const palette = tokens.hues.map(hue => `<li class="swatch" data-va-hue="${hue.id}">${marker(hue)} <span>${escape(hue.id)}</span><svg aria-hidden="true" width="48" height="12" viewBox="0 0 48 12"><path d="M 1 6 H 47" stroke="var(--va-hue-mark)" stroke-width="2" stroke-dasharray="${lineStyle(hue)}"/></svg></li>`).join('');
-const familyNav = catalog.families.map(f => `<li data-va-hue="${f.hue}"><a href="#${f.id}">${marker(hueFor(f))}${escape(f.name)}</a></li>`).join('');
+const shown = catalog.families.filter(f=>!relationOnly || kinds.some(k=>k.family===f.id&&k.relations));
+const familyNav = shown.map(f => `<li data-va-hue="${f.hue}"><a href="#${f.id}">${marker(hueFor(f))}${escape(f.name)}</a></li>`).join('');
 function hueFor(f) { return tokens.hues.find(h => h.id === f.hue); }
 const lessons = [
   ['how-a-language-model-reads', 'How a language model reads', 'Tokenize text, trace attention and sample the next token.', 'violet'],
@@ -38,12 +41,15 @@ const lessons = [
 ];
 const guided = lessons.map(([id, title, description, hue]) => `<a href="../catalog-explainers/${id}/index.html" data-va-hue="${hue}"><strong>${escape(title)} →</strong><span>${escape(description)}</span></a>`).join('');
 let failureCount = 0;
-const families = catalog.families.map((family, i) => {
-  const entries = kinds.filter(k => k.family === family.id);
+const families = shown.map((family, i) => {
+  const entries = kinds.filter(k => k.family === family.id && (!relationOnly || k.relations));
   const failures = [];
   const cards = entries.map(k => {
     if (!k.built) { failures.push([k.name, 'Not built']); return `<span id="kind-${k.id}"></span>`; }
-    const specimens = [...(imageExamples.get(k.id) ?? modules.get(k.id).examples), ...(imageStudies.get(k.id) ?? [])].map(example => {
+    const base = imageExamples.get(k.id) ?? modules.get(k.id).examples;
+    const examples = relationOnly ? ['introductory','advanced'].map(level=>relationExample(k.id,base.find(e=>e.level===level))).filter(Boolean) :
+      [...base,...(imageStudies.get(k.id) ?? [])];
+    const specimens = examples.map(example => {
       const note = message => failures.push([`${k.name} / ${example.level}`, message]);
       try {
         const host = createCatalogHost(example.brief, { capabilities, assets: example.assets, evidence: example.evidence });
@@ -57,7 +63,7 @@ const families = catalog.families.map((family, i) => {
           return attribute;
         });
         const { capabilities: declared } = mountPolicy(result);
-        const index = browserMountSource(k.id) ? instances.push({ kind: k.id, spec: result.spec, capabilities: declared }) - 1 : null;
+        const index = (browserMountSource(k.id) || result.spec.relationMarks) ? instances.push({ kind: k.id, spec: result.spec, capabilities: declared }) - 1 : null;
         try {
           // These two source lessons have no matching generated alternate; the
           // next available offline edge is their source-bound schematic.
@@ -66,7 +72,7 @@ const families = catalog.families.map((family, i) => {
           if (!fallback.ok || fallback.kind !== (textFirst ? 'schematic-scene' : k.fallback)) note(`Fallback: ${fallback.diagnostics.map(d => d.message).join(' ')}`);
           else render(fallback);
         } catch (error) { note(`Fallback: ${error.message}`); }
-        return `<article class="specimen" data-level="${escape(example.level)}"${index !== null ? ` data-specimen="${index}"` : ''}>
+        return `<article class="specimen" data-level="${escape(example.level)}"${example.relationSpecimen ? ' data-relation-specimen' : ''}${index !== null ? ` data-specimen="${index}"` : ''}>
           <p class="eyebrow">${escape(example.level)}</p>${example.imageFixture ? '<p>Offline stand-in · simulated image adapter and verdict</p>' : ''}${html}
           <details class="prompt"><summary>Writer prompt</summary><p>${escape(example.writerPrompt)}</p></details>
         </article>`;
@@ -87,7 +93,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VisualAid · Catalog atlas</title>
+<title>VisualAid · ${relationOnly?'Checked relation marks':'Catalog atlas'}</title>
 <!-- ${fontNotice} -->
 <style>
 ${readFileSync(new URL(assets.tokens), 'utf8')}
@@ -98,10 +104,10 @@ ${readFileSync(new URL('./atlas.css', import.meta.url), 'utf8')}
 </head>
 <body>
 <main id="atlas">
-  <header class="masthead"><p class="eyebrow">VisualAid · Catalog v${catalog.version}</p><h1>Catalog atlas</h1><p class="lead">Eight families, each for a different learner question.</p></header>
+  <header class="masthead"><p class="eyebrow">VisualAid · Catalog v${catalog.version}</p><h1>${relationOnly?'Checked relation marks':'Catalog atlas'}</h1><p class="lead">${relationOnly?'See the relation directly, then point at the mark to read the checked evidence.':'Eight families, each for a different learner question.'}</p><a href="${relationOnly?'index.html':'relations.html'}">${relationOnly?'Back to the full atlas':'Explore checked relation marks →'}</a></header>
   <nav class="family-nav" aria-label="Jump to a family"><ul>${familyNav}</ul></nav>
-  <section class="guided" aria-labelledby="guided-title"><p class="eyebrow">Interactive lessons</p><h2 id="guided-title">Guided explainers</h2><div>${guided}</div></section>
-  <section class="palette" aria-labelledby="palette-title"><h2 id="palette-title">Palette</h2><ul>${palette}</ul></section>
+  ${relationOnly?'':`<section class="guided" aria-labelledby="guided-title"><p class="eyebrow">Interactive lessons</p><h2 id="guided-title">Guided explainers</h2><div>${guided}</div></section>
+  <section class="palette" aria-labelledby="palette-title"><h2 id="palette-title">Palette</h2><ul>${palette}</ul></section>`}
   ${families}
 </main>
 <script type="application/json" id="va-atlas-specs">${scriptJSON(instances)}</script>
@@ -122,6 +128,6 @@ ${readFileSync(new URL('./atlas.css', import.meta.url), 'utf8')}
 </body>
 </html>
 `;
-const output = new URL('./index.html', import.meta.url);
+const output = new URL(relationOnly?'./relations.html':'./index.html', import.meta.url);
 writeFileSync(output, html.replace(/^[\t ]+$/gm, ''));
 console.log(`${fileURLToPath(output)} (${failureCount} not built or failing example checks)`);

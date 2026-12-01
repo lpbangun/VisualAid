@@ -4692,6 +4692,8 @@ h3 { margin-block: .2em 1.15rem; font-size: 1.5rem; }
 .eyebrow { margin-block: 0 .3rem; color: var(--va-muted); text-transform: uppercase; letter-spacing: .08em; font: 600 .75rem/1.5 var(--va-mono); }
 .family > header .eyebrow { color: var(--va-hue-ink); }
 .family-nav { position: sticky; inset-block-start: 0; z-index: 10; background: var(--va-paper-2); border-block-end: 1px solid var(--va-rule); }
+/* A reading can grow in flow; don't anchor to a later specimen. */
+:root { overflow-anchor: none; }
 #atlas { --va-inspect-viewport-top: 56px; }
 .family-nav ul, .palette ul { list-style: none; padding: 0; display: flex; gap: .5rem; }
 .family-nav ul { margin: 0; padding: .5rem; overflow-x: auto; scrollbar-color: var(--va-rule) var(--va-paper-2); }
@@ -8627,7 +8629,8 @@ const mount5 = (function mount(root, spec, runtime) {
         const blocked = (a,b) => boxes.some(q=>obscures(q,a,b)) || leaders.some(([c,d])=>crosses(a,b,c,d));
         // A visible part must use its own silhouette. Only a truly hidden
         // part may point to the first assembly pixel on the sightline.
-        const hiddenPoint = mask.seen.has(i) ? null : mask.edge(startFor(a),a);
+        const blockedByHousing = spec.assembly && t < .06 && !p.length;
+        const hiddenPoint = mask.seen.has(i) && !blockedByHousing ? null : mask.edge(startFor(a),a);
         for (const target of hiddenPoint ? [hiddenPoint] : p) {
           const b=startFor(target);
           const distance=Math.hypot(target[0]-b[0],target[1]-b[1]);

@@ -437,7 +437,8 @@ export function mount(root, spec, runtime) {
         const blocked = (a,b) => boxes.some(q=>obscures(q,a,b)) || leaders.some(([c,d])=>crosses(a,b,c,d));
         // A visible part must use its own silhouette. Only a truly hidden
         // part may point to the first assembly pixel on the sightline.
-        const hiddenPoint = mask.seen.has(i) ? null : mask.edge(startFor(a),a);
+        const blockedByHousing = spec.assembly && t < .06 && !p.length;
+        const hiddenPoint = mask.seen.has(i) && !blockedByHousing ? null : mask.edge(startFor(a),a);
         for (const target of hiddenPoint ? [hiddenPoint] : p) {
           const b=startFor(target);
           const distance=Math.hypot(target[0]-b[0],target[1]-b[1]);

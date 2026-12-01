@@ -10,6 +10,8 @@ h3 { margin-block: .2em 1.15rem; font-size: 1.5rem; }
 .eyebrow { margin-block: 0 .3rem; color: var(--va-muted); text-transform: uppercase; letter-spacing: .08em; font: 600 .75rem/1.5 var(--va-mono); }
 .family > header .eyebrow { color: var(--va-hue-ink); }
 .family-nav { position: sticky; inset-block-start: 0; z-index: 10; background: var(--va-paper-2); border-block-end: 1px solid var(--va-rule); }
+/* A reading can grow in flow; don't anchor to a later specimen. */
+:root { overflow-anchor: none; }
 #atlas { --va-inspect-viewport-top: 56px; }
 .family-nav ul, .palette ul { list-style: none; padding: 0; display: flex; gap: .5rem; }
 .family-nav ul { margin: 0; padding: .5rem; overflow-x: auto; scrollbar-color: var(--va-rule) var(--va-paper-2); }

@@ -143,16 +143,15 @@ export const styles = probePlotStyles(id) + rangeStyles(scope) + compactPlots(sc
 ${scope} .va-player { display: grid; grid-template-columns: minmax(0,1fr); justify-items: start; gap: .45rem; }
 ${scope} .va-stops { display:flex; gap:.35rem; flex-wrap:wrap; }
 ${scope} .va-stops button { font-size:14px; }
-${scope} .va-player:not([hidden]) ~ [data-va-ghost-note] { display:block !important; block-size:2lh; margin:4px 0 0; overflow:auto; color:var(--va-ink-3); font-size:14px; }
-${scope} [data-va-ghost-note][hidden] { visibility:hidden; }
+${scope} [data-va-ghost-note]:not([hidden]) { margin:4px 0 0; color:var(--va-ink-3); font-size:14px; }
 ${scope} .va-player-buttons { display: flex; gap: .4rem; flex-wrap: wrap; }
 ${scope} button[aria-disabled="true"] { color: var(--va-muted); background: var(--va-paper-3); }
 ${scope} label { inline-size: 100%; display: grid; font-size: .88rem; font-weight: 650; }
 ${scope} .va-player-ruler { display:none; }
-${scope} [data-va-player-status] { margin:0; font-size:14px; block-size:2lh; overflow:auto; }
+${scope} [data-va-player-status] { margin:0; font-size:14px; }
 ${scope} .va-player-frames { list-style: none; padding: 0; display: grid; gap: .85rem; }
 ${scope} .va-player-frames > li { border-inline-start: 2px solid var(--va-rule); padding-inline-start: .65rem; min-inline-size: 0; }
-${scope} .va-player-frames > li[aria-current="step"] { border-inline-start: 4px double var(--va-hue-mark); }
+${scope} .va-player-frames > li[aria-current="step"] { border-inline-start: 2px solid var(--va-blue-mark); }
 ${scope} h3 { display: flex; align-items: baseline; gap: .5em; margin: 0 0 .7rem; font:650 17px/1.3 var(--va-sans); }
 ${scope} h3 > span { color: var(--va-hue-ink); min-inline-size: 1.3em; font-variant-numeric: tabular-nums; }
 @media (forced-colors: active) {

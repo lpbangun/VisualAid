@@ -114,8 +114,8 @@ ${scope} .va-tally div { display:grid; padding:6px; background:var(--va-paper); 
 ${scope} .va-tally div::after { content:''; display:block; width:var(--sample-share,0%); height:3px; background:var(--va-blue-mark); }
 ${scope} .va-tally dd { margin:0; font:650 14px var(--va-sans); white-space:nowrap; font-variant-numeric:tabular-nums; }
 ${scope} .va-tally { grid-template-columns:repeat(auto-fit,minmax(4rem,1fr)); }
-${scope} [data-va-draw-status] { block-size:2lh; margin-block:8px; overflow:auto; }
-${scope} .va-control-panel:has([data-va-sample-controls]:not([hidden])) [data-va-trail] { grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(2,1.65rem); overflow:auto; }
+${scope} [data-va-draw-status] { margin-block:8px; }
+${scope} .va-control-panel:has([data-va-sample-controls]:not([hidden])) [data-va-trail] { grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:minmax(1.65rem,auto); max-block-size:calc(3.3rem + 6px); overflow:auto; }
 ${scope} [data-va-trail] li:last-child { border-inline-start:2px dashed var(--va-blue-ink); }
 ${scope} .va-control-panel:has([data-va-sample-controls]:not([hidden])) h3::after { content:' · dashed edge: latest draw'; color:var(--va-ink-3); font-weight:400; }
 ${scope} .va-tally dt, ${scope} h3 { font:650 15px var(--va-sans); margin:4px 0; }

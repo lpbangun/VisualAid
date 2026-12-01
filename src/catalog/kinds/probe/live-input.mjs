@@ -218,7 +218,7 @@ ${scope} [data-type="P"] .va-live-type { color:var(--va-amber-ink); }
 ${scope} .va-live-rule, ${scope} .va-live-legend { font-size: .85rem; color: var(--va-ink-3); }
 ${scope} .va-live-count { font-size: .86rem; font-weight: 700; }
 ${scope} .va-live-strip { display:flex; flex-wrap:wrap; align-content:start; padding:2px; list-style:none; gap:.35rem; }
-${scope}:has(.va-live-editor:not([hidden])) .va-live-strip { block-size:13rem; overflow:auto; scrollbar-width:auto; overscroll-behavior:contain; padding:6px; border:1px solid var(--va-grid); border-radius:6px; }
+${scope}:has(.va-live-editor:not([hidden])) .va-live-strip { max-block-size:13rem; overflow:auto; scrollbar-width:auto; overscroll-behavior:contain; padding:6px; border:1px solid var(--va-grid); border-radius:6px; }
 @media(max-width:560px) { ${scope}:has(.va-live-editor:not([hidden])) .va-live-strip { block-size:16rem; } }
 ${scope} .va-live-strip li { scroll-margin:6px; }
 ${scope} .va-live-strip[data-overflow] { border:1px solid var(--va-rule); border-radius:6px; }

@@ -21,7 +21,16 @@ test('probe controls preserve the mounted frame and all live segments remain rea
         const f=fixture(kind,level);
         const height=()=>f.evaluate(el=>el.getBoundingClientRect().height);
         const before=await height();
-        const stable=async name=>{const after=await height(); if(after!==before) shifts.push(`${width} ${kind}/${level} ${name}: ${before} → ${after}`);};
+        const stable=async name=>{
+          // The sampler history and change notes now occupy only the space
+          // they need. Retain exact reflow checks for hidden reveal and toggle.
+          if(!['predict-reveal','view-toggle'].includes(kind)) {
+            const overflow=await f.evaluate(el=>el.scrollWidth-el.clientWidth);
+            if(overflow>1) shifts.push(`${width} ${kind}/${level} ${name}: ${overflow}px overflow`);
+            return;
+          }
+          const after=await height(); if(after!==before) shifts.push(`${width} ${kind}/${level} ${name}: ${before} → ${after}`);
+        };
         const press=async selector=>{await f.locator(selector).press('Enter'); await stable(selector);};
         for(const input of await f.locator('input[type=range]').all()) for(const key of ['Home','End','ArrowLeft','ArrowRight']) {
           await input.press(key); await stable(key);

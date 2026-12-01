@@ -361,7 +361,7 @@ Opened the Absolute Learning chosen layout and frozen notebook bar, ramp and sam
 
 - The viewport sweep checks a painted target per mounted specimen/inspection wrapper at the top, middle and bottom at both requested sizes; kinds without inspection have no readout to exercise. Existing exact-datum tests cover additional marks. Not every possible datum, adjacent overlap, control state, camera angle, or browser engine was tested.
 - A viewport that shows less space than the wrapped reading plus the selected geometry cannot show both at full extent. The inspector favours a legal side slot, then keeping the mark centre exposed. A floating edge can still paint over *other* marks in the slice; it cannot intercept their pointer events. This is a limit of the requested overlay, not a claim that every screen position is completely unobscured.
-- Further audit items remain: some Process and Structure keys and spacing, plot annotation/axis refinements and dense series crossings, several 3D/circuit callout placements, and detailed Image pin, crop, grid, comparison, and credit variants. The advanced pulse annotation is explicitly keyed rather than direct. The benchmark still reports layout observations, not fresh writer or judge outcomes. Language/Probe and Quantity A audit files were not present at the final check unless noted below.
+- Further audit items remain: some Process and Structure keys and spacing, plot annotation/axis refinements and dense series crossings, several 3D/circuit callout placements, and detailed Image pin, crop, grid, comparison, and credit variants. The advanced pulse annotation is explicitly keyed rather than direct. The benchmark still reports layout observations, not fresh writer or judge outcomes. The final Audit 5 directory check found Process, Structure, Space, Quantity B, Image, and Scene; no Language/Probe or Quantity A findings file was present.
 
 ### Verification
 
@@ -369,6 +369,7 @@ Opened the Absolute Learning chosen layout and frozen notebook bar, ramp and sam
 - `node --test tests/*.test.mjs`: 103 passed, none failed or skipped.
 - `node examples/catalog-atlas/build.mjs`, `node examples/catalog-a2ui/build.mjs`, `node examples/catalog-explainers/build.mjs`, and `node examples/catalog-benchmark/build.mjs`: regenerated offline.
 - With `PLAYWRIGHT_MODULE="$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs"`, `node --test tests/catalog/sticky-readout.browser.test.mjs` passed all 3 tests, and `node --test tests/catalog/fix-pass-9.browser.test.mjs` passed the additional diagram, surface tick, exact-value, and meter-feature check at both widths.
-- With the same path, `node examples/catalog-atlas/capture-fix-pass-9.mjs` captured the final pairs.
+- With the same path and `BENCH_BROWSER=1`, `node --test --test-concurrency=2 tests/catalog/*.test.mjs tests/catalog/*/*.test.mjs` passed all 386 tests selected by that run (zero failures, skips or cancellations; 502.4 s). The additional `fix-pass-9.browser.test.mjs` file was added after that run started and passed separately as recorded above.
+- With the same path, `node examples/catalog-atlas/capture-fix-pass-9.mjs` captured 34 final PNGs (~6.5 MiB).
 
 No installs, network requests, v1/v2 code changes, frozen fixture changes, or pushes.

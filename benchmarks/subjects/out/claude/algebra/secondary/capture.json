@@ -1,0 +1,116 @@
+{
+  "signature": "50e118db391f6adce09f0e06cf83871f03728aedbdce189585d29ec30b9d754a",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Plan A · Cost ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Distance (km)",
+          "Cost ($)"
+        ],
+        "rows": [
+          [
+            "0 km",
+            "6 $"
+          ],
+          [
+            "2 km",
+            "8 $"
+          ],
+          [
+            "4 km",
+            "10 $"
+          ],
+          [
+            "6 km",
+            "12 $"
+          ],
+          [
+            "8 km",
+            "14 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Plan B · Cost ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Distance (km)",
+          "Cost ($)"
+        ],
+        "rows": [
+          [
+            "0 km",
+            "2 $"
+          ],
+          [
+            "2 km",
+            "6 $"
+          ],
+          [
+            "4 km",
+            "10 $"
+          ],
+          [
+            "6 km",
+            "14 $"
+          ],
+          [
+            "8 km",
+            "18 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "At 4 km both plans cost $10 · Distance 4 km (Plan A) ($10)."
+      },
+      {
+        "type": "paragraph",
+        "text": "At 4 km both plans cost $10 · Distance 4 km (Plan A) compared with Distance 4 km (Plan B): $10 = $10."
+      },
+      {
+        "type": "paragraph",
+        "text": "Before 4 km, B costs less · Distance 0 km (Plan A) compared with Distance 0 km (Plan B): $6 > $2."
+      },
+      {
+        "type": "paragraph",
+        "text": "After 4 km, A costs less · Distance 8 km (Plan A) compared with Distance 8 km (Plan B): $14 < $18."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 22,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 22,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

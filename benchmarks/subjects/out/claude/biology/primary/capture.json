@@ -1,0 +1,62 @@
+{
+  "signature": "ea15a6eb0ab5e0db4a5c7d26cd1039ccb653bd41b54ca3c6c6306544e3d115ec",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "True leaves — The first true leaves develop after the initial emergence.",
+          "Shoot — The shoot grows upwards towards the light.",
+          "Swollen seed — The bean takes up water.",
+          "Young root — The radicle emerges through the coat and extends down."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "Swollen seed — The bean takes up water. Focus: Swollen seed. The young root emerges first.",
+          "Young root — The radicle emerges through the coat and extends down. Focus: Swollen seed, Young root. The shoot grows upwards as the root extends.",
+          "Shoot — The shoot grows upwards towards the light. Focus: Swollen seed, Young root, Shoot. The first true leaves appear later.",
+          "True leaves — The first true leaves develop after the initial emergence. Focus: Swollen seed, Young root, Shoot, True leaves."
+        ],
+        "ordered": true
+      },
+      {
+        "type": "paragraph",
+        "text": "Swollen seed → Young root: The young root emerges first."
+      },
+      {
+        "type": "paragraph",
+        "text": "Young root → Shoot: The shoot grows upwards as the root extends."
+      },
+      {
+        "type": "paragraph",
+        "text": "Shoot → True leaves: The first true leaves appear later."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 26,
+        "minFontPx": 12.86,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 25,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

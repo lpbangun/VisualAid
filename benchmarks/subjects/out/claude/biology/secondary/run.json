@@ -1,0 +1,91 @@
+{
+  "format": 4,
+  "cell": "biology/secondary",
+  "fingerprint": "a45b431f169ad66270bc46901a3634d08204307857c32095a7bc3f13269800dc",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see, on the real Tradescantia micrograph, a pin on the narrow stomatal pore at (0.485, 0.510) and a pin on one of the paired guard cells beside it at (0.513, 0.537). This shows that the pore sits at a specific paired structure in the epidermis and that guard cells border it → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-photo\",\"caption\":\"caption\",\"fields\":{\"asset\":\"micrograph\",\"description\":\"image\",\"basis\":{\"sha256\":\"18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d\",\"width\":1120,\"height\":940},\"annotations\":[{\"type\":\"pin\",\"entity\":\"pore\",\"geometry\":{\"at\":[0.485,0.51]}},{\"type\":\"pin\",\"entity\":\"guards\",\"geometry\":{\"at\":[0.513,0.537]}}]}}}]}",
+      "elapsedMs": 6516
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-photo\",\"caption\":\"answer\",\"fields\":{\"asset\":\"micrograph\",\"description\":\"image\",\"basis\":{\"sha256\":\"18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d\",\"width\":1120,\"height\":940},\"annotations\":[{\"type\":\"pin\",\"entity\":\"pore\",\"geometry\":{\"at\":[0.485,0.51]}},{\"type\":\"pin\",\"entity\":\"guards\",\"geometry\":{\"at\":[0.513,0.537]}}]}}]",
+      "elapsedMs": 4402
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-photo",
+          "caption": "answer",
+          "fields": {
+            "asset": "micrograph",
+            "description": "image",
+            "basis": {
+              "sha256": "18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d",
+              "width": 1120,
+              "height": 940
+            },
+            "annotations": [
+              {
+                "type": "pin",
+                "entity": "pore",
+                "geometry": {
+                  "at": [
+                    0.485,
+                    0.51
+                  ]
+                }
+              },
+              {
+                "type": "pin",
+                "entity": "guards",
+                "geometry": {
+                  "at": [
+                    0.513,
+                    0.537
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "annotated-photo",
+        "kind": "annotated-photo",
+        "revision": "66021ae2ebadbc00ed1c2c1770bfc5e0fbfd43a8ac8a4159acb7c811f6e08246",
+        "identity": "f2f59873360d6e3bf0b630b70e5ec21e304b34899369c67bcc4af95855c94546",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3351
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

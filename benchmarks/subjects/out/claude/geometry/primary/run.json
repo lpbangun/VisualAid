@@ -1,0 +1,98 @@
+{
+  "format": 4,
+  "cell": "geometry/primary",
+  "fingerprint": "ff52ac7c2478b0c87a925736481f74494dec2ce9861ea699fceb9f5df7a7af1f",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see the two gardens drawn to their true tile proportions, a 2-by-6 strip and a 3-by-4 rectangle. Each has its outside edge traced as the fence. The notes count the same 12 square units inside both, but 16 versus 14 units along the outside edges → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"plan-map\",\"caption\":\"caption\",\"fields\":{\"marks\":[{\"entity\":\"strip\",\"kind\":\"area\",\"box\":{\"x\":1,\"y\":2,\"width\":6,\"height\":2}},{\"entity\":\"compact\",\"kind\":\"area\",\"box\":{\"x\":9,\"y\":2,\"width\":4,\"height\":3}}],\"relations\":[],\"notes\":[\"area\",\"long\",\"wide\"]}}},{\"readerMustSee\":\"The reader must see that the tiles-used bars for the long strip and the compact rectangle are equal at 12 square units, while their fence bars are unequal at 16 and 14 units, all on a shared zero baseline → comparison\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"coverage\",\"fence\"],\"relations\":[{\"type\":\"comparison\",\"from\":1,\"to\":2,\"operator\":\"equal\",\"series\":1,\"label\":\"area\"},{\"type\":\"comparison\",\"from\":1,\"to\":2,\"operator\":\"unequal\",\"series\":2,\"label\":\"fence-title\"}]}}}]}\n```",
+      "elapsedMs": 14901
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"plan-map\",\"caption\":\"caption\",\"fields\":{\"marks\":[{\"entity\":\"strip\",\"kind\":\"area\",\"box\":{\"x\":1,\"y\":2,\"width\":6,\"height\":2},\"badge\":{\"x\":4,\"y\":5}},{\"entity\":\"compact\",\"kind\":\"area\",\"box\":{\"x\":10,\"y\":2,\"width\":4,\"height\":3},\"badge\":{\"x\":12,\"y\":6}}],\"relations\":[],\"notes\":[\"area\",\"long\",\"wide\"]}}]",
+      "elapsedMs": 8842
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "plan-map",
+          "caption": "caption",
+          "fields": {
+            "marks": [
+              {
+                "entity": "strip",
+                "kind": "area",
+                "box": {
+                  "x": 1,
+                  "y": 2,
+                  "width": 6,
+                  "height": 2
+                },
+                "badge": {
+                  "x": 4,
+                  "y": 5
+                }
+              },
+              {
+                "entity": "compact",
+                "kind": "area",
+                "box": {
+                  "x": 10,
+                  "y": 2,
+                  "width": 4,
+                  "height": 3
+                },
+                "badge": {
+                  "x": 12,
+                  "y": 6
+                }
+              }
+            ],
+            "relations": [],
+            "notes": [
+              "area",
+              "long",
+              "wide"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "plan-map",
+        "kind": "plan-map",
+        "revision": "786c3facc78b0be025b0162964e5786c22da802d0272ca1cec36aa0ba59a3b83",
+        "identity": "94b931e4fa752016735a7b998bec4f6f29a346f41c1e8fd3f413d6f076029634",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 8733
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

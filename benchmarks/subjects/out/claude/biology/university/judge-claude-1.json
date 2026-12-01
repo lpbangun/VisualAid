@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "14e771dad8210dbecf616dc86165f3d58dcd83a2e5cc2d59f014d6c4d5cebf70",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The curve shows the rise-over-run triangles labeled 'Slope 2' from 1 to 2 mmol/L and 'Slope 0.4' from 4 to 8 mmol/L, with Km = 2 marked at 6 µmol/min, so the shrinking gain above Km is visible; however, the '×1.5' ratio label sits detached below the x-axis, the 'Slope 2' and Km callouts crowd each other, and the curve has no Vmax = 12 asymptote line.\"}",
+  "elapsedMs": 7142
+}

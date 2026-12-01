@@ -1,0 +1,81 @@
+{
+  "signature": "616dc8b68e00340e8bd37edadd6c2ee875ac3d44111de9e75ddacb633409fa16",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Bundles spending all twelve tickets"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Point",
+          "Rides",
+          "Snacks",
+          "Description"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "6",
+            "—"
+          ],
+          [
+            "2",
+            "2",
+            "3",
+            "—"
+          ],
+          [
+            "3",
+            "4",
+            "0",
+            "—"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Two more rides use the tickets for three snacks · Point 2: 3 → Point 3: 0. Change: −3."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 23,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "Two more rides use the tickets for three snacks.",
+            "Two more rides use the tickets for three snacks."
+          ]
+        ],
+        "clips": [
+          {
+            "item": "Two more rides use the tickets for three snacks · −3",
+            "at": "figure"
+          },
+          {
+            "item": "rect",
+            "at": "figure"
+          }
+        ],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 24,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

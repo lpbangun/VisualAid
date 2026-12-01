@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "ffba619798b642961b1f2ef13ce4247f11d338d3720e03191b7ab3b0f2cc09ec",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The V-shaped graph has nested rise/run triangles on each side of the origin, and the chips below list left slope −1 and right slope 1 next to 'The two-sided derivative does not exist', so the mismatch is visible; however, the chips are not attached to their triangles, the nested triangles are hard to tell apart, and the origin is labeled only 'Minimum (0, 0)', not as the point with no derivative.\"}",
+  "elapsedMs": 8555
+}

@@ -1,0 +1,135 @@
+{
+  "format": 4,
+  "cell": "earth-science/secondary",
+  "fingerprint": "95afbdc22c0f0bf967c0907d2d2d7a74687f4e3d36ef638b0cd9d52e2598d77e",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the altitude profile rising in equal 10 m steps, where each step is a 10 m contour crossing. Those crossings sit 20 m apart horizontally from 0 to 40 m but 60 m apart from 40 to 160 m. Rise/run triangles give 10/20 = 1/2 on the early stretch and 10/60 = 1/6 on the later stretch, so the early stretch is three times as steep even though the later stretch is higher → increment, slope\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"interpret\",\"fields\":{\"dataset\":\"profile\",\"relations\":[{\"type\":\"increment\",\"from\":1,\"to\":5,\"value\":10},{\"type\":\"slope\",\"from\":0,\"to\":40,\"value\":0.5,\"label\":\"first\"},{\"type\":\"slope\",\"from\":40,\"to\":160,\"value\":0.16666666666666666,\"label\":\"later\"}]}}}]}",
+      "elapsedMs": 15970
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"interpret\",\"fields\":{\"dataset\":\"profile\",\"relations\":[{\"type\":\"slope\",\"from\":0,\"to\":40,\"value\":0.5,\"label\":\"first\"},{\"type\":\"slope\",\"from\":40,\"to\":160,\"value\":0.16666666666666666,\"label\":\"later\"},{\"type\":\"increment\",\"from\":1,\"to\":5,\"value\":10}]}}]",
+      "elapsedMs": 8904
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"interpret\",\"fields\":{\"dataset\":\"profile\",\"relations\":[{\"type\":\"slope\",\"from\":1,\"to\":3,\"value\":0.5,\"label\":\"first\"},{\"type\":\"slope\",\"from\":3,\"to\":5,\"value\":0.16666666666666666,\"label\":\"later\"},{\"type\":\"increment\",\"from\":1,\"to\":5,\"value\":10}]}}]",
+      "elapsedMs": 5210
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "interpret",
+          "fields": {
+            "dataset": "profile",
+            "relations": [
+              {
+                "type": "slope",
+                "from": 0,
+                "to": 40,
+                "value": 0.5,
+                "label": "first"
+              },
+              {
+                "type": "slope",
+                "from": 40,
+                "to": 160,
+                "value": 0.16666666666666666,
+                "label": "later"
+              },
+              {
+                "type": "increment",
+                "from": 1,
+                "to": 5,
+                "value": 10
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "line",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-proposal",
+            "path": "/fields/relations/0/from",
+            "message": "Value is outside the declared bounds.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "interpret",
+          "fields": {
+            "dataset": "profile",
+            "relations": [
+              {
+                "type": "slope",
+                "from": 1,
+                "to": 3,
+                "value": 0.5,
+                "label": "first"
+              },
+              {
+                "type": "slope",
+                "from": 3,
+                "to": 5,
+                "value": 0.16666666666666666,
+                "label": "later"
+              },
+              {
+                "type": "increment",
+                "from": 1,
+                "to": 5,
+                "value": 10
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "ba8e24787f5648d0bdd4a9ab6023a4dda57a113d15b9f7ead4df6c8f43896fbf",
+        "identity": "18cd4353a6359457028cf84c4d6641778d20fa6866c0f0d5a678c05ddd699e8d",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 6522
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

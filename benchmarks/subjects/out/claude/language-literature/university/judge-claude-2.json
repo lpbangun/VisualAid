@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "c0fb145fbc8b1445357f257597450cb815da453cf1e694fa1639a36b70607282",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The graph shows 'Narrator’s grammar' and 'Mara’s idiom' linking to 'Combined sentence', with the notes 'retains third person and a past viewpoint' and 'evaluation can be heard as the character’s', but the cues the question asks about never appear in the initial view: 'she', 'would leave', 'Of course', 'just' and the missing quotation marks or reporting clause.\"}",
+  "elapsedMs": 6106
+}

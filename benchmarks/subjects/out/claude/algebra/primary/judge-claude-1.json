@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "dc9853b2efd82a2aad5040a8041f88e5fa44eb5ab130d837daeb67c6da800d26",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The table shows only totals of 1, 4, 7, 10 and 13, with no marks for the +3 steps or a 1 + 3s split, so the fixed and growing parts appear only in the text chips; the 'Beds 0 · entrance' chip suggests the fixed tile belongs to row 0 alone, and a wide empty column and the 'Growing garden' header make the table harder to read.\"}",
+  "elapsedMs": 8608
+}

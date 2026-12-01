@@ -1,0 +1,124 @@
+{
+  "format": 4,
+  "cell": "economics/university",
+  "fingerprint": "686a5e7bec5f7e8330d2d239826db4541135a4d7f32d16034d529077b61e516c",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see the demand, supply and supply-plus-tax lines on one quantity–price plane. The no-tax equilibrium is where demand meets supply at Q = 12 and $12. The with-tax equilibrium is where demand meets supply plus tax at Q = 8. At Q = 8 a vertical $6 wedge separates the buyer price of $16 on demand from the seller price of $10 on supply. Buyers pay $4 more along demand and sellers receive $2 less along supply, so buyers bear the larger share → landmark, difference\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"demand\",\"supply\",\"tax-inclusive\"],\"relations\":[{\"type\":\"landmark\",\"from\":4,\"series\":1,\"label\":\"none-label\"},{\"type\":\"landmark\",\"from\":3,\"series\":1,\"label\":\"tax-label\"},{\"type\":\"difference\",\"from\":3,\"to\":3,\"series\":2,\"otherSeries\":1,\"value\":6,\"label\":\"wedge\"},{\"type\":\"difference\",\"from\":4,\"to\":3,\"series\":1,\"value\":4,\"label\":\"buyers-title\"},{\"type\":\"difference\",\"from\":4,\"to\":3,\"series\":2,\"value\":-2,\"label\":\"sellers-title\"}]}}}]}\n```",
+      "elapsedMs": 14124
+    },
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"function-plot\",\n    \"caption\": \"burden\",\n    \"fields\": {\n      \"dataset\": \"demand\",\n      \"curves\": [\n        { \"formula\": \"demand\", \"name\": \"demand-title\" },\n        { \"formula\": \"supply\", \"name\": \"supply-title\" },\n        { \"formula\": \"shifted\", \"name\": \"tax-inclusive-title\" }\n      ],\n      \"domain\": [0, 16],\n      \"yDomain\": [0, 24],\n      \"relations\": [\n        { \"type\": \"landmark\", \"from\": 4, \"series\": 1, \"label\": \"none-label\" },\n        { \"type\": \"landmark\", \"from\": 3, \"series\": 1, \"label\": \"tax-label\" },\n        { \"type\": \"difference\", \"from\": 3, \"to\": 3, \"series\": 2, \"otherSeries\": 1, \"value\": 6, \"label\": \"wedge\" },\n        { \"type\": \"difference\", \"from\": 4, \"to\": 3, \"series\": 1, \"value\": 4, \"label\": \"buyers-title\" },\n        { \"type\": \"difference\", \"from\": 4, \"to\": 3, \"series\": 2, \"value\": -2, \"label\": \"sellers-title\" }\n      ]\n    }\n  }\n]\n```",
+      "elapsedMs": 13274
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "burden",
+          "fields": {
+            "dataset": "demand",
+            "curves": [
+              {
+                "formula": "demand",
+                "name": "demand-title"
+              },
+              {
+                "formula": "supply",
+                "name": "supply-title"
+              },
+              {
+                "formula": "shifted",
+                "name": "tax-inclusive-title"
+              }
+            ],
+            "domain": [
+              0,
+              16
+            ],
+            "yDomain": [
+              0,
+              24
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 4,
+                "series": 1,
+                "label": "none-label"
+              },
+              {
+                "type": "landmark",
+                "from": 3,
+                "series": 1,
+                "label": "tax-label"
+              },
+              {
+                "type": "difference",
+                "from": 3,
+                "to": 3,
+                "series": 2,
+                "otherSeries": 1,
+                "value": 6,
+                "label": "wedge"
+              },
+              {
+                "type": "difference",
+                "from": 4,
+                "to": 3,
+                "series": 1,
+                "value": 4,
+                "label": "buyers-title"
+              },
+              {
+                "type": "difference",
+                "from": 4,
+                "to": 3,
+                "series": 2,
+                "value": -2,
+                "label": "sellers-title"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "8c8bcc609b1f4e14c632a5c71ab6e65371590f7452604decb6944a97426626bc",
+        "identity": "9f70b3dc0746092d46e91c3fc0aae80740793fa8e259c50b0c3a60dd164caabe",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 6160
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

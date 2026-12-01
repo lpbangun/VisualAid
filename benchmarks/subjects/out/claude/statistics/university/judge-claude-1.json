@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "96ff23e37a4905e8cbeccdfd6f89f50975c290b13f007d4e991ee74de4c58634",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The bar and labels show that 18 true flags are fewer than 49 false flags, giving 18/67 ≈ 26.9%. The large gold segment hints that good parcels dominate, but the bar is not split into 20 defective and 980 good parcels, so the base-rate reason is never shown. The flag segments and brackets are tiny, the 2 misses are almost invisible, and the annotation repeats '18 + 49 = 67'.\"}",
+  "elapsedMs": 9616
+}

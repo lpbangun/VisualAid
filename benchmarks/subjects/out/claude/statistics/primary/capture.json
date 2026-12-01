@@ -1,0 +1,67 @@
+{
+  "signature": "9577b06199ba6f438ee53b5627d077b3ded9dfffd26036bdcd8a465629aa4918",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Spinner wedges by colour · Total: 8 wedges. Shares are rounded to two decimal places where needed."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Colour",
+          "Count",
+          "Share"
+        ],
+        "rows": [
+          [
+            "Blue",
+            "4 wedges",
+            "50%"
+          ],
+          [
+            "Green",
+            "3 wedges",
+            "37.5%"
+          ],
+          [
+            "Yellow",
+            "1 wedges",
+            "12.5%"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Spinner wedges by colour · Blue (4 wedges) + Green (3 wedges) + Yellow (1 wedge) = 8 wedges. 8 × 1 wedge = 8 wedges."
+      },
+      {
+        "type": "paragraph",
+        "text": "Blue is most likely because four of the eight equal wedges say blue · Blue (4 wedges)."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 16,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 12,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

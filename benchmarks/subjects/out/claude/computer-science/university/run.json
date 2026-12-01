@@ -1,0 +1,100 @@
+{
+  "format": 4,
+  "cell": "computer-science/university",
+  "fingerprint": "f1d0d557baff3f630eeec7a6400ec8f57d91db7a2f734bfabff98babf7bd2178",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see, for each argument F(0)–F(5) on one zero baseline, the naive computation count beside the memoized count. The repeated subproblems are F(3) with 2, F(2) with 3, F(1) with 5 and F(0) with 3. Memoization cuts each of these to exactly 1 computation, while F(5) and F(4) stay at 1. The cached series counts computations, not attempted calls → difference, comparison\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"naive\",\"cached\"],\"relations\":[{\"type\":\"difference\",\"from\":2,\"to\":2,\"series\":1,\"otherSeries\":2,\"value\":-4},{\"type\":\"difference\",\"from\":3,\"to\":3,\"series\":1,\"otherSeries\":2,\"value\":-2},{\"type\":\"difference\",\"from\":1,\"to\":1,\"series\":1,\"otherSeries\":2,\"value\":-2},{\"type\":\"comparison\",\"from\":4,\"to\":4,\"series\":1,\"otherSeries\":2,\"operator\":\"greater\"},{\"type\":\"comparison\",\"from\":6,\"to\":6,\"series\":1,\"otherSeries\":2,\"operator\":\"equal\"}]}}},{\"readerMustSee\":\"The reader must see the shared-subproblem graph from F(5) down to F(0), with one node per distinct argument. F(3) is reached from both F(5) and F(4), F(2) from both F(4) and F(3), and F(1) from both F(3) and F(2). The naive call tree re-expands every such multiply-reached node. Under memoization, each node is computed once into shared state and later calls read the stored result → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\"],\"entities\":[\"f5\",\"f4\",\"f3\",\"f2\",\"f1\",\"f0\"]}}}]}",
+      "elapsedMs": 14336
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"naive\",\"cached\"],\"relations\":[{\"type\":\"difference\",\"from\":1,\"to\":1,\"series\":1,\"otherSeries\":2,\"value\":-2},{\"type\":\"difference\",\"from\":2,\"to\":2,\"series\":1,\"otherSeries\":2,\"value\":-4},{\"type\":\"difference\",\"from\":3,\"to\":3,\"series\":1,\"otherSeries\":2,\"value\":-2},{\"type\":\"difference\",\"from\":4,\"to\":4,\"series\":1,\"otherSeries\":2,\"value\":-1}]}}]\n```",
+      "elapsedMs": 8883
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "grouped-bar",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "naive",
+              "cached"
+            ],
+            "relations": [
+              {
+                "type": "difference",
+                "from": 1,
+                "to": 1,
+                "series": 1,
+                "otherSeries": 2,
+                "value": -2
+              },
+              {
+                "type": "difference",
+                "from": 2,
+                "to": 2,
+                "series": 1,
+                "otherSeries": 2,
+                "value": -4
+              },
+              {
+                "type": "difference",
+                "from": 3,
+                "to": 3,
+                "series": 1,
+                "otherSeries": 2,
+                "value": -2
+              },
+              {
+                "type": "difference",
+                "from": 4,
+                "to": 4,
+                "series": 1,
+                "otherSeries": 2,
+                "value": -1
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "grouped-bar",
+        "kind": "grouped-bar",
+        "revision": "cc10d3dd218efcba47c805c39dd1399e18ffaf155ed9c6231eec5b90fe2d2d1d",
+        "identity": "814524d6e856bb5eb9dde6e18223ec635f141226fbb767b05dbb35c3613c6976",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 7713
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

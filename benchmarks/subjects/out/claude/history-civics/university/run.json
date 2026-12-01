@@ -1,0 +1,92 @@
+{
+  "format": 4,
+  "cell": "history-civics/university",
+  "fingerprint": "00009b43b53221f742ed608e0a0a7529692817153e87e3de83752e11006c2220",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see three separate stages in order: Congress's proposal on June 4, 1919, which sent the text to the states; Tennessee's ratification on August 18, 1920, marked as the step that reached 36 of 48 states; and certification on August 26, 1920, which follows and only records the completed threshold rather than adding a ratification → cause, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"proposal\",\"tennessee\",\"certify\"],\"links\":[\"a\",\"b\"],\"relations\":[{\"type\":\"cause\",\"from\":\"proposal\",\"to\":\"tennessee\",\"relation\":\"a\"},{\"type\":\"cause\",\"from\":\"tennessee\",\"to\":\"certify\",\"relation\":\"b\"},{\"type\":\"landmark\",\"from\":\"tennessee\",\"label\":\"threshold\"}]}}}]}",
+      "elapsedMs": 7483
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"proposal\",\"tennessee\",\"certify\"],\"links\":[\"a\",\"b\"],\"relations\":[{\"type\":\"cause\",\"from\":1,\"to\":2,\"relation\":\"a\",\"label\":\"a-fact\"},{\"type\":\"cause\",\"from\":2,\"to\":3,\"relation\":\"b\",\"label\":\"b-fact\"},{\"type\":\"landmark\",\"from\":2,\"label\":\"threshold\"}]}}]",
+      "elapsedMs": 5572
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "proposal",
+              "tennessee",
+              "certify"
+            ],
+            "links": [
+              "a",
+              "b"
+            ],
+            "relations": [
+              {
+                "type": "cause",
+                "from": 1,
+                "to": 2,
+                "relation": "a",
+                "label": "a-fact"
+              },
+              {
+                "type": "cause",
+                "from": 2,
+                "to": 3,
+                "relation": "b",
+                "label": "b-fact"
+              },
+              {
+                "type": "landmark",
+                "from": 2,
+                "label": "threshold"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "flow",
+        "kind": "flow",
+        "revision": "18f12c70b9832adf90d209f340b7005a3cb2a9aeda6aa554638cc1d7e9a88366",
+        "identity": "5e6351a73bdb39315d7a5b0f3d210b05a49fe240b8b83efb3b9ab55e0e18f8fc",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3106
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

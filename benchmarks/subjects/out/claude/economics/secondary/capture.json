@@ -1,0 +1,137 @@
+{
+  "signature": "db5cfb66473743b0c5e519c992b9517885c8ac939120c3df7d58078f6f5015e4",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Simple interest · Balance ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "End of year (years)",
+          "Balance ($)"
+        ],
+        "rows": [
+          [
+            "0 years",
+            "100 $"
+          ],
+          [
+            "1 years",
+            "110 $"
+          ],
+          [
+            "2 years",
+            "120 $"
+          ],
+          [
+            "3 years",
+            "130 $"
+          ],
+          [
+            "4 years",
+            "140 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Compound interest · Balance ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "End of year (years)",
+          "Balance ($)"
+        ],
+        "rows": [
+          [
+            "0 years",
+            "100 $"
+          ],
+          [
+            "1 years",
+            "110 $"
+          ],
+          [
+            "2 years",
+            "121 $"
+          ],
+          [
+            "3 years",
+            "133.1 $"
+          ],
+          [
+            "4 years",
+            "146.41 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Simple interest · +$10 each step: End of year 0 years ($100) → End of year 1 years ($110) → End of year 2 years ($120) → End of year 3 years ($130) → End of year 4 years ($140)."
+      },
+      {
+        "type": "paragraph",
+        "text": "End of year 1 years (Simple interest) compared with End of year 1 years (Compound interest): $110 = $110."
+      },
+      {
+        "type": "paragraph",
+        "text": "Compound interest in year two uses $110 as the base · End of year 1 years (Compound interest) ($110)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Compound interest · Balance: End of year 1 years (Compound interest): $110 → End of year 2 years (Compound interest): $121. Change: +$11."
+      },
+      {
+        "type": "paragraph",
+        "text": "Balances first differ at year two: $120 versus $121 · Balance: End of year 2 years (Simple interest): $120 → End of year 2 years (Compound interest): $121. Change: +$1."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 26,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [
+          {
+            "item": "Compound interest in year two uses $110 as the base",
+            "at": "figure"
+          },
+          {
+            "item": "Balances first differ at year two: $120 versus $121 · +$1",
+            "at": "figure"
+          },
+          {
+            "item": "rect",
+            "at": "figure"
+          },
+          {
+            "item": "rect",
+            "at": "figure"
+          }
+        ],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 27,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

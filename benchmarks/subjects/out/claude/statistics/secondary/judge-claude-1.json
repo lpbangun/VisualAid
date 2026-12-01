@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "e2f92c6624c8f4e4a05c42112f4b0a941862a82841ea8a088bb0e042b92f5d41",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":2,\"verdict\":\"strong\",\"reason\":\"Both boxes share a median line at 6, while Class B's box spans 2 to 10 and Class A's spans 4.5 to 7.5 on the same axis, so learners can see directly that B has the wider middle half even though the medians match; the floating 'Middle half' label and the stray 'Quantity' legend are minor distractions.\"}",
+  "elapsedMs": 4995
+}

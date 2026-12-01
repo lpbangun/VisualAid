@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "0fa19a068b56567d57705af7d392f3daabf36ef5f6a4d3b26630ba7cc833273f",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The sentence correctly marks 'Of course', 'just', 'would leave' and 'she' with numbered notes, but all four spans share the same underline style, so narrator grammar and Mara's idiom are linked only by repeated note text rather than shown as two visible groups, and the cue that there is no quotation mark or reporting clause is not annotated.\"}",
+  "elapsedMs": 5776
+}

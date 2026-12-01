@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "5bb757c817ad348910ec11d17afca4cdcef345a3ecf41e3b3e3412658722d095",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The figure gets the answer across: chips show ×0.5 and −4 mmol/L for 0→2 min, −0.5 mmol/L for 6→8 min, and −1 per step on the log₂ scale, and the small charts contrast a flattening concentration curve with a straight log line. But only one ×0.5 ratio is shown, the middle drops (2 and 1) are left out, the small charts have no axes, and the long repeated chip labels and the dominant tables mean the learner has to put the comparison together themselves.\"}",
+  "elapsedMs": 8275
+}

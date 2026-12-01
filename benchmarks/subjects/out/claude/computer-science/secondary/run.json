@@ -1,0 +1,223 @@
+{
+  "format": 4,
+  "cell": "computer-science/secondary",
+  "fingerprint": "104bccaf57acfb1c2151a3fc69cae2539d692068372ff26651d0d32efab7ba17",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see one fixed row of positions in which 3 is saved first, then 7 shifts into the last position and 5 shifts into the gap 7 left. The scan stops at 2 because 2 is no greater than 3, and 3 fills the gap just after 2 → cause, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"hold\",\"shape\":\"ellipse\",\"x\":320,\"y\":20,\"width\":96,\"height\":56},{\"entity\":\"fill\",\"shape\":\"rect\",\"x\":110,\"y\":140,\"width\":90,\"height\":64},{\"entity\":\"five\",\"shape\":\"rect\",\"x\":215,\"y\":140,\"width\":90,\"height\":64},{\"entity\":\"seven\",\"shape\":\"rect\",\"x\":320,\"y\":140,\"width\":90,\"height\":64}],\"order\":{\"sequence\":[\"hold\",\"seven\",\"five\",\"fill\"],\"links\":[\"a\",\"b\",\"c\"]},\"focus\":[[\"hold\"],[\"hold\",\"seven\"],[\"hold\",\"seven\",\"five\"],[\"hold\",\"five\",\"seven\",\"fill\"]],\"relations\":[{\"type\":\"cause\",\"from\":\"hold\",\"to\":\"seven\",\"relation\":\"a\"},{\"type\":\"cause\",\"from\":\"seven\",\"to\":\"five\",\"relation\":\"b\"},{\"type\":\"cause\",\"from\":\"five\",\"to\":\"fill\",\"relation\":\"c\"},{\"type\":\"landmark\",\"from\":\"fill\",\"label\":\"stop\"}]}}}]}",
+      "elapsedMs": 17966
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"fill\",\"shape\":\"rect\",\"x\":40,\"y\":140,\"width\":110,\"height\":60},{\"entity\":\"five\",\"shape\":\"rect\",\"x\":170,\"y\":140,\"width\":110,\"height\":60},{\"entity\":\"seven\",\"shape\":\"rect\",\"x\":300,\"y\":140,\"width\":110,\"height\":60},{\"entity\":\"hold\",\"shape\":\"ellipse\",\"x\":300,\"y\":20,\"width\":110,\"height\":60}],\"order\":{\"sequence\":[\"hold\",\"seven\",\"five\",\"fill\"],\"links\":[\"a\",\"b\",\"c\"]},\"focus\":[[\"hold\"],[\"hold\",\"seven\"],[\"hold\",\"five\"],[\"hold\",\"fill\"]],\"relations\":[\"a\",\"b\",\"c\"]}}]",
+      "elapsedMs": 10846
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "fill",
+                "shape": "rect",
+                "x": 40,
+                "y": 140,
+                "width": 110,
+                "height": 60
+              },
+              {
+                "entity": "five",
+                "shape": "rect",
+                "x": 170,
+                "y": 140,
+                "width": 110,
+                "height": 60
+              },
+              {
+                "entity": "seven",
+                "shape": "rect",
+                "x": 300,
+                "y": 140,
+                "width": 110,
+                "height": 60
+              },
+              {
+                "entity": "hold",
+                "shape": "ellipse",
+                "x": 300,
+                "y": 20,
+                "width": 110,
+                "height": 60
+              }
+            ],
+            "order": {
+              "sequence": [
+                "hold",
+                "seven",
+                "five",
+                "fill"
+              ],
+              "links": [
+                "a",
+                "b",
+                "c"
+              ]
+            },
+            "focus": [
+              [
+                "hold"
+              ],
+              [
+                "hold",
+                "seven"
+              ],
+              [
+                "hold",
+                "five"
+              ],
+              [
+                "hold",
+                "fill"
+              ]
+            ],
+            "relations": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "staged-scene",
+        "kind": "staged-scene",
+        "revision": "8738ec00fcbb4a44007bbff1df36962177e0cbba466fa759361a321e586c6d66",
+        "identity": "a1b45cd6d1532849d5374a9071a53cf869a00b304cf897145713cd80e3dcaf35",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "staged-scene",
+        "kind": "staged-scene",
+        "revision": "5f3140f099ae5ddaa95654e14761fb1e1a91ded16ae7f73bc7f86c18f31cf5f3",
+        "identity": "94e9a494dca4ed5c9c0cd618b76614e68547eb7246c6a884ae923bf617daabe3",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "fill",
+                "shape": "rect",
+                "x": 40,
+                "y": 140,
+                "width": 110,
+                "height": 60
+              },
+              {
+                "entity": "five",
+                "shape": "rect",
+                "x": 170,
+                "y": 140,
+                "width": 110,
+                "height": 60
+              },
+              {
+                "entity": "seven",
+                "shape": "rect",
+                "x": 300,
+                "y": 140,
+                "width": 110,
+                "height": 60
+              },
+              {
+                "entity": "hold",
+                "shape": "ellipse",
+                "x": 300,
+                "y": 20,
+                "width": 110,
+                "height": 60
+              }
+            ],
+            "order": {
+              "sequence": [
+                "hold",
+                "seven",
+                "five",
+                "fill"
+              ],
+              "links": [
+                "a",
+                "b",
+                "c"
+              ]
+            },
+            "focus": [
+              [
+                "hold"
+              ],
+              [
+                "hold",
+                "seven"
+              ],
+              [
+                "hold",
+                "five"
+              ],
+              [
+                "hold",
+                "fill"
+              ]
+            ],
+            "relations": [
+              "a",
+              "b",
+              "c",
+              {
+                "type": "landmark",
+                "from": 4,
+                "label": "stop"
+              }
+            ]
+          }
+        },
+        "turn": 2,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"fill\",\"shape\":\"rect\",\"x\":40,\"y\":140,\"width\":110,\"height\":60},{\"entity\":\"five\",\"shape\":\"rect\",\"x\":170,\"y\":140,\"width\":110,\"height\":60},{\"entity\":\"seven\",\"shape\":\"rect\",\"x\":300,\"y\":140,\"width\":110,\"height\":60},{\"entity\":\"hold\",\"shape\":\"ellipse\",\"x\":300,\"y\":20,\"width\":110,\"height\":60}],\"order\":{\"sequence\":[\"hold\",\"seven\",\"five\",\"fill\"],\"links\":[\"a\",\"b\",\"c\"]},\"focus\":[[\"hold\"],[\"hold\",\"seven\"],[\"hold\",\"five\"],[\"hold\",\"fill\"]],\"relations\":[\"a\",\"b\",\"c\",{\"type\":\"landmark\",\"from\":4,\"label\":\"stop\"}]}}}]",
+    "elapsedMs": 13436
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "revised"
+    }
+  ]
+}

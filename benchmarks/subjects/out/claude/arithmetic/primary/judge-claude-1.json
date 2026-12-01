@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "c12b7eb39982c3ee3830d8f7fcd17000522f25d6d14a7b131dc854221a520651",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The tray bar shows eight equal pieces, with Ada's 3 blue pieces visibly longer than Ben's 2 green pieces, and a callout says Ada gets one more eighth; however, the '+1 eighth' bracket runs from the middle of Ada's share to the middle of Ben's (about 2.5 pieces wide), and labels like 'Ada → Saved' and 'Ben → Ada' are confusing jargon for primary learners.\"}",
+  "elapsedMs": 7751
+}

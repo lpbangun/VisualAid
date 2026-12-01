@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "30a8430eb86b17dd878e8e7eeb6802509d2680830f3ac3bf241644ca00cd7259",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The nested triangles are drawn at the correct 1:3 proportions, but nothing in the picture shows why the area becomes nine times as large: there is no grid, no 3×3 tiling of small triangles and no side-length labels, so the only explanation is the text line 'Area scale = 3 × 3 = 9'. Large vertex circles cover the corners, and a stray row of letters (O A B A′ B′) adds clutter.\"}",
+  "elapsedMs": 8262
+}

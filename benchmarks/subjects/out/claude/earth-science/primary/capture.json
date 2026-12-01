@@ -1,0 +1,101 @@
+{
+  "signature": "f82e2d3668cb2ece0782a1916582694cd1ff3763c955bec7315a3488d0571137",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Plan view · not to scale. Layout coordinates increase to the right and downward from the top left."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Key",
+          "Feature",
+          "Plan position",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "1",
+            "West Brook",
+            "river: (1, 1) → (3, 2) → (5, 3) → (8, 5)",
+            "The west slope drains into a small brook."
+          ],
+          [
+            "2",
+            "East Brook",
+            "river: (15, 1) → (13, 2) → (11, 3) → (8, 5)",
+            "The east slope drains into a small brook."
+          ],
+          [
+            "3",
+            "Fork",
+            "point: (8, 5)",
+            "Both brooks meet at the fork."
+          ],
+          [
+            "4",
+            "Bigger Stream",
+            "river: (8, 5) → (8, 6) → (8, 8)",
+            "One channel carries water away from the fork."
+          ],
+          [
+            "5",
+            "Lake",
+            "water: (5, 8) to (11, 10)",
+            "The lake is downhill from the fork."
+          ]
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "West Brook → Fork: Water flows from the West Brook into the fork.",
+          "East Brook → Fork: Water flows from the East Brook into the fork.",
+          "Fork → Bigger Stream: Water leaves the fork in the Bigger Stream.",
+          "Bigger Stream → Lake: The Bigger Stream empties into the lake."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "paragraph",
+        "text": "Water flows from the West Brook into the fork."
+      },
+      {
+        "type": "paragraph",
+        "text": "Water flows from the East Brook into the fork."
+      },
+      {
+        "type": "paragraph",
+        "text": "Water leaves the fork in the Bigger Stream."
+      },
+      {
+        "type": "paragraph",
+        "text": "The Bigger Stream empties into the lake."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 24,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 24,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

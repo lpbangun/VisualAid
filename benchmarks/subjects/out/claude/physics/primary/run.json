@@ -1,0 +1,79 @@
+{
+  "format": 4,
+  "cell": "physics/primary",
+  "fingerprint": "1f8bc69e744e9bb67839df3d7a54e9dbd481e3dc53aef3550fdfae353c86a4df",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see one fixed loop in which one cell terminal joins the lamp, the lamp joins the switch, and the switch joins the other cell terminal. With the switch Closed, the wire path runs unbroken all the way round and the lamp is on. With the switch Open, the only change is a gap at the switch: it breaks the single loop, so the lamp goes out while the lamp itself stays the same → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"playback\",\"caption\":\"caption\",\"fields\":{\"frames\":[{\"label\":\"closed\",\"view\":{\"kind\":\"network-schematic\",\"fieldsJson\":\"{\\\"parts\\\":[{\\\"entity\\\":\\\"cell\\\",\\\"symbol\\\":\\\"cell\\\",\\\"at\\\":{\\\"x\\\":2,\\\"y\\\":6},\\\"facing\\\":\\\"up\\\"},{\\\"entity\\\":\\\"lamp\\\",\\\"symbol\\\":\\\"lamp\\\",\\\"at\\\":{\\\"x\\\":8,\\\"y\\\":2},\\\"facing\\\":\\\"right\\\"},{\\\"entity\\\":\\\"switch\\\",\\\"symbol\\\":\\\"switch\\\",\\\"at\\\":{\\\"x\\\":14,\\\"y\\\":6},\\\"facing\\\":\\\"down\\\",\\\"state\\\":\\\"closed-position\\\"}],\\\"wires\\\":[{\\\"relation\\\":\\\"feed\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":2,\\\"y\\\":2}]},{\\\"relation\\\":\\\"join\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":2}]},{\\\"relation\\\":\\\"return\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":10},{\\\"x\\\":2,\\\"y\\\":10}]}],\\\"notes\\\":[\\\"closed\\\",\\\"feed-fact\\\",\\\"join-fact\\\",\\\"return-fact\\\"]}\"}},{\"label\":\"open\",\"view\":{\"kind\":\"network-schematic\",\"fieldsJson\":\"{\\\"parts\\\":[{\\\"entity\\\":\\\"cell\\\",\\\"symbol\\\":\\\"cell\\\",\\\"at\\\":{\\\"x\\\":2,\\\"y\\\":6},\\\"facing\\\":\\\"up\\\"},{\\\"entity\\\":\\\"lamp\\\",\\\"symbol\\\":\\\"lamp\\\",\\\"at\\\":{\\\"x\\\":8,\\\"y\\\":2},\\\"facing\\\":\\\"right\\\"},{\\\"entity\\\":\\\"switch\\\",\\\"symbol\\\":\\\"switch\\\",\\\"at\\\":{\\\"x\\\":14,\\\"y\\\":6},\\\"facing\\\":\\\"down\\\",\\\"state\\\":\\\"open-position\\\"}],\\\"wires\\\":[{\\\"relation\\\":\\\"feed\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":2,\\\"y\\\":2}]},{\\\"relation\\\":\\\"join\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":2}]},{\\\"relation\\\":\\\"return\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":10},{\\\"x\\\":2,\\\"y\\\":10}]}],\\\"notes\\\":[\\\"open\\\",\\\"switch-detail\\\",\\\"lamp-detail\\\"]}\"}}],\"intervalMs\":2500}}}]}",
+      "elapsedMs": 15096
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"playback\",\"caption\":\"caption\",\"fields\":{\"frames\":[{\"label\":\"closed-position\",\"view\":{\"kind\":\"network-schematic\",\"fieldsJson\":\"{\\\"parts\\\":[{\\\"entity\\\":\\\"cell\\\",\\\"symbol\\\":\\\"cell\\\",\\\"at\\\":{\\\"x\\\":2,\\\"y\\\":6},\\\"facing\\\":\\\"up\\\"},{\\\"entity\\\":\\\"lamp\\\",\\\"symbol\\\":\\\"lamp\\\",\\\"at\\\":{\\\"x\\\":8,\\\"y\\\":2},\\\"facing\\\":\\\"right\\\"},{\\\"entity\\\":\\\"switch\\\",\\\"symbol\\\":\\\"switch\\\",\\\"at\\\":{\\\"x\\\":14,\\\"y\\\":6},\\\"facing\\\":\\\"down\\\",\\\"state\\\":\\\"closed-position\\\"}],\\\"wires\\\":[{\\\"relation\\\":\\\"feed\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":2,\\\"y\\\":2}]},{\\\"relation\\\":\\\"join\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":2}]},{\\\"relation\\\":\\\"return\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":10},{\\\"x\\\":2,\\\"y\\\":10}]}],\\\"notes\\\":[\\\"closed\\\",\\\"lamp-detail\\\",\\\"cell-detail\\\"]}\"}},{\"label\":\"open-position\",\"view\":{\"kind\":\"network-schematic\",\"fieldsJson\":\"{\\\"parts\\\":[{\\\"entity\\\":\\\"cell\\\",\\\"symbol\\\":\\\"cell\\\",\\\"at\\\":{\\\"x\\\":2,\\\"y\\\":6},\\\"facing\\\":\\\"up\\\"},{\\\"entity\\\":\\\"lamp\\\",\\\"symbol\\\":\\\"lamp\\\",\\\"at\\\":{\\\"x\\\":8,\\\"y\\\":2},\\\"facing\\\":\\\"right\\\"},{\\\"entity\\\":\\\"switch\\\",\\\"symbol\\\":\\\"switch\\\",\\\"at\\\":{\\\"x\\\":14,\\\"y\\\":6},\\\"facing\\\":\\\"down\\\",\\\"state\\\":\\\"open-position\\\"}],\\\"wires\\\":[{\\\"relation\\\":\\\"feed\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":2,\\\"y\\\":2}]},{\\\"relation\\\":\\\"join\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":2}]},{\\\"relation\\\":\\\"return\\\",\\\"fromPort\\\":\\\"b\\\",\\\"toPort\\\":\\\"a\\\",\\\"via\\\":[{\\\"x\\\":14,\\\"y\\\":10},{\\\"x\\\":2,\\\"y\\\":10}]}],\\\"notes\\\":[\\\"open\\\",\\\"switch-detail\\\",\\\"lamp-detail\\\"]}\"}}],\"intervalMs\":2500}}]",
+      "elapsedMs": 12676
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "playback",
+          "caption": "caption",
+          "fields": {
+            "frames": [
+              {
+                "label": "closed-position",
+                "view": {
+                  "kind": "network-schematic",
+                  "fieldsJson": "{\"parts\":[{\"entity\":\"cell\",\"symbol\":\"cell\",\"at\":{\"x\":2,\"y\":6},\"facing\":\"up\"},{\"entity\":\"lamp\",\"symbol\":\"lamp\",\"at\":{\"x\":8,\"y\":2},\"facing\":\"right\"},{\"entity\":\"switch\",\"symbol\":\"switch\",\"at\":{\"x\":14,\"y\":6},\"facing\":\"down\",\"state\":\"closed-position\"}],\"wires\":[{\"relation\":\"feed\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":2,\"y\":2}]},{\"relation\":\"join\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":14,\"y\":2}]},{\"relation\":\"return\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":14,\"y\":10},{\"x\":2,\"y\":10}]}],\"notes\":[\"closed\",\"lamp-detail\",\"cell-detail\"]}"
+                }
+              },
+              {
+                "label": "open-position",
+                "view": {
+                  "kind": "network-schematic",
+                  "fieldsJson": "{\"parts\":[{\"entity\":\"cell\",\"symbol\":\"cell\",\"at\":{\"x\":2,\"y\":6},\"facing\":\"up\"},{\"entity\":\"lamp\",\"symbol\":\"lamp\",\"at\":{\"x\":8,\"y\":2},\"facing\":\"right\"},{\"entity\":\"switch\",\"symbol\":\"switch\",\"at\":{\"x\":14,\"y\":6},\"facing\":\"down\",\"state\":\"open-position\"}],\"wires\":[{\"relation\":\"feed\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":2,\"y\":2}]},{\"relation\":\"join\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":14,\"y\":2}]},{\"relation\":\"return\",\"fromPort\":\"b\",\"toPort\":\"a\",\"via\":[{\"x\":14,\"y\":10},{\"x\":2,\"y\":10}]}],\"notes\":[\"open\",\"switch-detail\",\"lamp-detail\"]}"
+                }
+              }
+            ],
+            "intervalMs": 2500
+          }
+        },
+        "ok": true,
+        "requestedKind": "playback",
+        "kind": "playback",
+        "revision": "979af377061d5d5192870893ad8e5212cafbcda79a7083fe50a2de828dd03d98",
+        "identity": "a3aa0b61abaa4dcfbc5a1e7fc3e8197fb0b276486a14dc917a0b78264207804e",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 4707
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

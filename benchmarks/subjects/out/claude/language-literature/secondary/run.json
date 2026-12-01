@@ -1,0 +1,52 @@
+{
+  "format": 4,
+  "cell": "language-literature/secondary",
+  "fingerprint": "87697aaa3a57726cb6f474f13feddf292f0feda7b5041bdf1b2831aea4db8cb8",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the single phrase “with binoculars” linked two ways: to “saw”, where it names the speaker’s instrument, and to “the ranger”, where it identifies a ranger who has them → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"both\",\"fields\":{\"relationships\":[\"instrument\",\"noun\"],\"entities\":[\"seeing\",\"ranger\",\"phrase\"]}}}]}",
+      "elapsedMs": 7103
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "both",
+          "fields": {
+            "relationships": [
+              "instrument",
+              "noun"
+            ],
+            "entities": [
+              "seeing",
+              "ranger",
+              "phrase"
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see the single phrase “with binoculars” linked two ways: to “saw”, where it names the speaker’s instrument, and to “the ranger”, where it identifies a ranger who has them → built-in",
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "a661974c33269f0e4be0a2d75f7d7b842347fb9c8c96b045b24a8c1f0a5e5a9f",
+        "identity": "a2fd1e92ef69462c3ec75043563e09a4f8ae48b392b3fbb32854117c79560578",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3969
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

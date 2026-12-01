@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "750f801f092f27d0e0c09f1e29f3799517cd62490c9016a9db7f0c904987bb51",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":2,\"verdict\":\"strong\",\"reason\":\"Both speed–time lines start at the origin, and Cart A's line is visibly twice as steep: at 3 s it reaches 12 m/s while Cart B reaches 6 m/s, and the labels under the plot give 8 N ÷ 2 kg = 4 m/s², 8 N ÷ 4 kg = 2 m/s² and 'Cart A has twice the acceleration of cart B · ×2'; the only distractions are a stray generic 'Quantity' legend at the top and a rise marker at t = 3 s that looks like a plot border.\"}",
+  "elapsedMs": 10881
+}

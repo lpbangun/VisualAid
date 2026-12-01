@@ -1,0 +1,127 @@
+{
+  "format": 4,
+  "cell": "arithmetic/university",
+  "fingerprint": "55530d438ffaab7fb320d00154ed08db94f948012daa8b5ad87a0b1756171e3a",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see that every entry has a signed error of the same 0.05-dollar size under both methods. Under ties-to-even the two 45 entries are −0.05 and the two 55 entries are +0.05, and the four signed errors sum to 0.00. Under ties-up all four are +0.05 and sum to 0.20. So zero total comes from signs cancelling, not from smaller absolute errors → group\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"value-table\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"even\",\"higher\"],\"relations\":[{\"type\":\"group\",\"from\":1,\"to\":4,\"value\":0,\"series\":1,\"label\":\"zero\"},{\"type\":\"group\",\"from\":1,\"to\":4,\"value\":0.2,\"series\":2,\"label\":\"up\"}]}}},{\"readerMustSee\":\"The reader must see, against a shared zero baseline, that the ties-to-even bars point down at 2.45 and 3.45 and up at 2.55 and 3.55 by equal lengths. Those opposite bars cancel to a $0.00 signed total. The ties-up bars all point up by the same length, totalling $0.20. Equal bar lengths show identical absolute error; only the directions differ → built-in, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"even\",\"higher\"],\"relations\":[{\"type\":\"landmark\",\"from\":1,\"to\":4,\"series\":1,\"label\":\"zero\"},{\"type\":\"landmark\",\"from\":1,\"to\":4,\"series\":2,\"label\":\"up\"}]}}}]}\n```",
+      "elapsedMs": 18704
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"even\",\"higher\"],\"relations\":[{\"type\":\"landmark\",\"from\":1,\"to\":4,\"series\":1,\"label\":\"zero\"},{\"type\":\"landmark\",\"from\":1,\"to\":4,\"series\":2,\"label\":\"up\"}]}}]",
+      "elapsedMs": 7078
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"value-table\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"even\",\"higher\"],\"relations\":[{\"type\":\"group\",\"from\":1,\"to\":4,\"series\":1,\"value\":0,\"label\":\"zero\"},{\"type\":\"group\",\"from\":1,\"to\":4,\"series\":2,\"value\":0.2,\"label\":\"up\"}]}}]",
+      "elapsedMs": 6426
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "grouped-bar",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "even",
+              "higher"
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 1,
+                "to": 4,
+                "series": 1,
+                "label": "zero"
+              },
+              {
+                "type": "landmark",
+                "from": 1,
+                "to": 4,
+                "series": 2,
+                "label": "up"
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "grouped-bar",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "encoding-mismatch",
+            "path": "/fields/datasets/0",
+            "message": "Choose a categorical dataset.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "value-table",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "even",
+              "higher"
+            ],
+            "relations": [
+              {
+                "type": "group",
+                "from": 1,
+                "to": 4,
+                "series": 1,
+                "value": 0,
+                "label": "zero"
+              },
+              {
+                "type": "group",
+                "from": 1,
+                "to": 4,
+                "series": 2,
+                "value": 0.2,
+                "label": "up"
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "value-table",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "relation-mismatch",
+            "path": "/fields/relations/0/from",
+            "message": "Every selected part needs a nonnegative amount.",
+            "repair": "Use the referenced source rows and the type-specific fields in discovery.",
+            "severity": "error"
+          }
+        ]
+      }
+    ]
+  ]
+}

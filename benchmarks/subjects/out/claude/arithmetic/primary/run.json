@@ -1,0 +1,81 @@
+{
+  "format": 4,
+  "cell": "arithmetic/primary",
+  "fingerprint": "4578bed02d04b9a447f7fd5d7c932b7c34ab26b81fdd4b67e86527476ea73a1c",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see one rectangular tray split into eight equal pieces, with Ada's three eighths, Ben's two eighths and the three saved eighths filling the whole. Because the pieces are the same size, Ada's share is one eighth more than Ben's. → group, difference\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"shares\",\"mode\":\"bar\",\"relations\":[{\"type\":\"group\",\"from\":1,\"to\":3,\"value\":8,\"size\":1,\"label\":\"whole\"},{\"type\":\"difference\",\"from\":2,\"to\":1,\"value\":1,\"label\":\"answer\"}]}}}]}",
+      "elapsedMs": 5885
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"shares\",\"mode\":\"bar\",\"relations\":[{\"type\":\"group\",\"from\":1,\"to\":3,\"value\":8,\"size\":1,\"label\":\"whole\"},{\"type\":\"difference\",\"from\":2,\"to\":1,\"value\":1,\"label\":\"answer\"}]}}]",
+      "elapsedMs": 5079
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "caption",
+          "fields": {
+            "dataset": "shares",
+            "mode": "bar",
+            "relations": [
+              {
+                "type": "group",
+                "from": 1,
+                "to": 3,
+                "value": 8,
+                "size": 1,
+                "label": "whole"
+              },
+              {
+                "type": "difference",
+                "from": 2,
+                "to": 1,
+                "value": 1,
+                "label": "answer"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "99abdd7f7cb85c3f134bc3b43687926193aef4b7aace934dfb54cfb3a5e6d234",
+        "identity": "9f6039b25b4f77c31c9f557f61d251c101a52cb07f0d5c3dc68dbeccf307ef5e",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 2458
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

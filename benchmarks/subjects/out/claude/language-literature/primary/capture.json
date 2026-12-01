@@ -1,0 +1,44 @@
+{
+  "signature": "301cf60276515347f35b7b83729a97962a1a5114286f630c07c905d90fa55343",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "The sleepy cat chased the ribbon under the table."
+      },
+      {
+        "type": "list",
+        "items": [
+          "“The sleepy cat” — The naming part identifies the chaser.",
+          "“chased” — The action word tells what the cat did.",
+          "“the ribbon” — This names what is chased.",
+          "“under the table” — This names where the chasing happens."
+        ],
+        "ordered": true
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 25,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 25,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

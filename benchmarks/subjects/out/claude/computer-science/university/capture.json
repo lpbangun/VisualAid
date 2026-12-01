@@ -1,0 +1,90 @@
+{
+  "signature": "c32c50f365362825864e22f4249c6ab6ab72926f3c02fd97eb46dbf9feabef85",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Count (computations)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Argument",
+          "Naive recursive computations",
+          "Memoized computations, not calls"
+        ],
+        "rows": [
+          [
+            "F(0)",
+            "3 computations",
+            "1 computations"
+          ],
+          [
+            "F(1)",
+            "5 computations",
+            "1 computations"
+          ],
+          [
+            "F(2)",
+            "3 computations",
+            "1 computations"
+          ],
+          [
+            "F(3)",
+            "2 computations",
+            "1 computations"
+          ],
+          [
+            "F(4)",
+            "1 computations",
+            "1 computations"
+          ],
+          [
+            "F(5)",
+            "1 computations",
+            "1 computations"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Count: F(0) (Naive recursive computations): 3 computations → F(0) (Memoized computations, not calls): 1 computations. Change: −2 computations."
+      },
+      {
+        "type": "paragraph",
+        "text": "Count: F(1) (Naive recursive computations): 5 computations → F(1) (Memoized computations, not calls): 1 computations. Change: −4 computations."
+      },
+      {
+        "type": "paragraph",
+        "text": "Count: F(2) (Naive recursive computations): 3 computations → F(2) (Memoized computations, not calls): 1 computations. Change: −2 computations."
+      },
+      {
+        "type": "paragraph",
+        "text": "Count: F(3) (Naive recursive computations): 2 computations → F(3) (Memoized computations, not calls): 1 computations. Change: −1 computations."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 41,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 35,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

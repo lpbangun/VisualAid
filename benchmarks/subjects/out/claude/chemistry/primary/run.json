@@ -1,0 +1,204 @@
+{
+  "format": 4,
+  "cell": "chemistry/primary",
+  "fingerprint": "9d2fb2b1a5a2983b6c3b43a0555901056d238c05753f86c1fb00825930f40894",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see the same salt followed in one fixed cup frame: visible solid grains dissolve into a clear salt solution where the salt is still present, then enough water evaporates and solid salt forms again → cause, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"grains\",\"shape\":\"ellipse\",\"x\":180,\"y\":20,\"width\":110,\"height\":40},{\"entity\":\"solution\",\"shape\":\"rect\",\"x\":140,\"y\":76,\"width\":190,\"height\":104},{\"entity\":\"crystals\",\"shape\":\"rect\",\"x\":165,\"y\":188,\"width\":140,\"height\":32}],\"order\":{\"sequence\":[\"grains\",\"solution\",\"crystals\"],\"links\":[\"dissolve\",\"evaporate\"]},\"focus\":[[\"grains\"],[\"solution\"],[\"crystals\"]],\"relations\":[{\"type\":\"cause\",\"from\":\"grains\",\"to\":\"solution\",\"relation\":\"dissolve\"},{\"type\":\"cause\",\"from\":\"solution\",\"to\":\"crystals\",\"relation\":\"evaporate\"},{\"type\":\"landmark\",\"from\":\"solution\",\"label\":\"keep\"}]}}}]}\n```",
+      "elapsedMs": 10682
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"grains\",\"shape\":\"ellipse\",\"x\":180,\"y\":20,\"width\":110,\"height\":40},{\"entity\":\"solution\",\"shape\":\"rect\",\"x\":140,\"y\":76,\"width\":190,\"height\":104},{\"entity\":\"crystals\",\"shape\":\"rect\",\"x\":165,\"y\":188,\"width\":140,\"height\":32}],\"order\":{\"sequence\":[\"grains\",\"solution\",\"crystals\"],\"links\":[\"dissolve\",\"evaporate\"]},\"focus\":[[\"grains\"],[\"solution\"],[\"crystals\"]],\"relations\":[{\"type\":\"cause\",\"from\":1,\"to\":2,\"relation\":\"dissolve\"},{\"type\":\"cause\",\"from\":2,\"to\":3,\"relation\":\"evaporate\"},{\"type\":\"landmark\",\"from\":2,\"label\":\"keep\"}]}}]\n```",
+      "elapsedMs": 4817
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "grains",
+                "shape": "ellipse",
+                "x": 180,
+                "y": 20,
+                "width": 110,
+                "height": 40
+              },
+              {
+                "entity": "solution",
+                "shape": "rect",
+                "x": 140,
+                "y": 76,
+                "width": 190,
+                "height": 104
+              },
+              {
+                "entity": "crystals",
+                "shape": "rect",
+                "x": 165,
+                "y": 188,
+                "width": 140,
+                "height": 32
+              }
+            ],
+            "order": {
+              "sequence": [
+                "grains",
+                "solution",
+                "crystals"
+              ],
+              "links": [
+                "dissolve",
+                "evaporate"
+              ]
+            },
+            "focus": [
+              [
+                "grains"
+              ],
+              [
+                "solution"
+              ],
+              [
+                "crystals"
+              ]
+            ],
+            "relations": [
+              {
+                "type": "cause",
+                "from": "grains",
+                "to": "solution",
+                "relation": "dissolve"
+              },
+              {
+                "type": "cause",
+                "from": "solution",
+                "to": "crystals",
+                "relation": "evaporate"
+              },
+              {
+                "type": "landmark",
+                "from": "solution",
+                "label": "keep"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see the same salt followed in one fixed cup frame: visible solid grains dissolve into a clear salt solution where the salt is still present, then enough water evaporates and solid salt forms again → cause, landmark",
+        "ok": false,
+        "requestedKind": "staged-scene",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-proposal",
+            "path": "/fields/relations/0/from",
+            "message": "Expected integer.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "grains",
+                "shape": "ellipse",
+                "x": 180,
+                "y": 20,
+                "width": 110,
+                "height": 40
+              },
+              {
+                "entity": "solution",
+                "shape": "rect",
+                "x": 140,
+                "y": 76,
+                "width": 190,
+                "height": 104
+              },
+              {
+                "entity": "crystals",
+                "shape": "rect",
+                "x": 165,
+                "y": 188,
+                "width": 140,
+                "height": 32
+              }
+            ],
+            "order": {
+              "sequence": [
+                "grains",
+                "solution",
+                "crystals"
+              ],
+              "links": [
+                "dissolve",
+                "evaporate"
+              ]
+            },
+            "focus": [
+              [
+                "grains"
+              ],
+              [
+                "solution"
+              ],
+              [
+                "crystals"
+              ]
+            ],
+            "relations": [
+              {
+                "type": "cause",
+                "from": 1,
+                "to": 2,
+                "relation": "dissolve"
+              },
+              {
+                "type": "cause",
+                "from": 2,
+                "to": 3,
+                "relation": "evaporate"
+              },
+              {
+                "type": "landmark",
+                "from": 2,
+                "label": "keep"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "staged-scene",
+        "kind": "staged-scene",
+        "revision": "3c6fe02934be264fb2bb0b916cb66cf73d22bbdf8ef4b4c2afca43169c607c87",
+        "identity": "3cf8496d7a93e522ee50145d2ef602d035fa6eee0b161865764b647349aa6853",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3044
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

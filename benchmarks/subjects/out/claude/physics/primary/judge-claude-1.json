@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "1fce883dbcb02d7eddb9a24ae9d9d4979e94e33dad8f3a6ed2328dcbcddcff8d",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The stacked Closed and Open frames show the same single loop, with the switch tilted open to make a small gap on the right. The lamp symbol looks the same in both frames, so only the caption 'Open switch: broken loop, lamp off' tells the learner the lamp goes out. The small gap sits right against the 'Switch' label, and primary learners may not know the abstract cell and lamp symbols.\"}",
+  "elapsedMs": 9149
+}

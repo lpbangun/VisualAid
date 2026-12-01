@@ -1,0 +1,129 @@
+{
+  "signature": "9d89a9cb600e0cd696558fdd72f460a1e7ccc5e1a17ed495dbc86ba2b79c4d32",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Whiskers reach the minimum and maximum. Quartiles are medians of the two halves, excluding the middle observation when the sample size is odd."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Group",
+          "Minimum",
+          "Q1",
+          "Median",
+          "Q3",
+          "Maximum"
+        ],
+        "rows": [
+          [
+            "Class A",
+            "4 min",
+            "4.5 min",
+            "6 min",
+            "7.5 min",
+            "8 min"
+          ],
+          [
+            "Class B",
+            "1 min",
+            "2 min",
+            "6 min",
+            "10 min",
+            "11 min"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Class A · Time (min)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Rank",
+          "Time (min)"
+        ],
+        "rows": [
+          [
+            "1",
+            "4 min"
+          ],
+          [
+            "2",
+            "5 min"
+          ],
+          [
+            "3",
+            "6 min"
+          ],
+          [
+            "4",
+            "7 min"
+          ],
+          [
+            "5",
+            "8 min"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Class B · Time (min)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Rank",
+          "Time (min)"
+        ],
+        "rows": [
+          [
+            "1",
+            "1 min"
+          ],
+          [
+            "2",
+            "3 min"
+          ],
+          [
+            "3",
+            "6 min"
+          ],
+          [
+            "4",
+            "9 min"
+          ],
+          [
+            "5",
+            "11 min"
+          ]
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 16,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 16,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

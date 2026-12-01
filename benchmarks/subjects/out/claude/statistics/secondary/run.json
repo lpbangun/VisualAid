@@ -1,0 +1,47 @@
+{
+  "format": 4,
+  "cell": "statistics/secondary",
+  "fingerprint": "decd5356b90173451df3fbb8bf94f6d941e6b7f8daef10cee03e39017fced276",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that the Class A and Class B boxes share the same median line at 6 minutes, while the Class B box (quartiles 2 to 10) is much wider than the Class A box (quartiles 4.5 to 7.5) on one aligned time scale → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"box\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"class-a\",\"class-b\"]}}}]}",
+      "elapsedMs": 5921
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "box",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "class-a",
+              "class-b"
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see that the Class A and Class B boxes share the same median line at 6 minutes, while the Class B box (quartiles 2 to 10) is much wider than the Class A box (quartiles 4.5 to 7.5) on one aligned time scale → built-in",
+        "ok": true,
+        "requestedKind": "box",
+        "kind": "box",
+        "revision": "6dd26a69b9a8f43973c2cc03ada946148c6c1761a0f00b98993b11332ed646df",
+        "identity": "9ef4636b48ba965bd73953753c6a089919a9e7dc5fee09d9de79cd13871517d4",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 2792
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

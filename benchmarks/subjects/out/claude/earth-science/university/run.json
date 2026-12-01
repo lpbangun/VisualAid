@@ -1,0 +1,395 @@
+{
+  "format": 4,
+  "cell": "earth-science/university",
+  "fingerprint": "fbd6911a370bdbab67eecff0b434e8b866495709d8e7824c1de44de4bd43f836",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see a cut through the solid mantle around the liquid outer core. The S path stops at the core boundary, while the P path continues into the core and bends at the boundary → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"schematic-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"mantle\",\"box\":{\"x\":2,\"y\":2,\"width\":20,\"height\":20},\"shape\":\"ellipse\",\"labelAt\":{\"x\":4,\"y\":4}},{\"entity\":\"core\",\"box\":{\"x\":7,\"y\":7,\"width\":10,\"height\":10},\"shape\":\"ellipse\",\"labelAt\":{\"x\":12,\"y\":12}},{\"entity\":\"s\",\"box\":{\"x\":9,\"y\":1,\"width\":2,\"height\":2},\"shape\":\"ellipse\",\"labelAt\":{\"x\":7,\"y\":1}},{\"entity\":\"p\",\"box\":{\"x\":13,\"y\":1,\"width\":2,\"height\":2},\"shape\":\"ellipse\",\"labelAt\":{\"x\":17,\"y\":1}}],\"relations\":[\"mc\",\"sc\",\"pc\"],\"traces\":[{\"relation\":\"sc\",\"kind\":\"flow\",\"points\":[{\"x\":10,\"y\":3},{\"x\":11,\"y\":7}]},{\"relation\":\"pc\",\"kind\":\"flow\",\"points\":[{\"x\":14,\"y\":3},{\"x\":13,\"y\":7},{\"x\":11,\"y\":17},{\"x\":9,\"y\":21}]}],\"notes\":[\"mantle-detail\",\"core-detail\",\"s-detail\",\"p-detail\",\"sc-fact\",\"pc-fact\"]}}}]}",
+      "elapsedMs": 15973
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"schematic-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"mantle\",\"box\":{\"x\":4,\"y\":4,\"width\":16,\"height\":18},\"shape\":\"rect\",\"labelAt\":{\"x\":5,\"y\":5}},{\"entity\":\"core\",\"box\":{\"x\":8,\"y\":9,\"width\":8,\"height\":8},\"shape\":\"ellipse\",\"labelAt\":{\"x\":12,\"y\":13}},{\"entity\":\"s\",\"box\":{\"x\":6,\"y\":0,\"width\":2,\"height\":2},\"shape\":\"ellipse\",\"labelAt\":{\"x\":3,\"y\":1}},{\"entity\":\"p\",\"box\":{\"x\":16,\"y\":0,\"width\":2,\"height\":2},\"shape\":\"ellipse\",\"labelAt\":{\"x\":20,\"y\":1}}],\"relations\":[\"mc\",\"sc\",\"pc\"],\"traces\":[{\"relation\":\"sc\",\"kind\":\"flow\",\"points\":[{\"x\":7,\"y\":2},{\"x\":9,\"y\":10}]},{\"relation\":\"pc\",\"kind\":\"flow\",\"points\":[{\"x\":17,\"y\":2},{\"x\":15,\"y\":10},{\"x\":12,\"y\":15},{\"x\":10,\"y\":21}]}],\"notes\":[\"mantle-detail\",\"core-detail\",\"s-detail\",\"p-detail\",\"sc-fact\",\"pc-fact\"]}}]",
+      "elapsedMs": 14250
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"schematic-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"mantle\",\"box\":{\"x\":4,\"y\":4,\"width\":16,\"height\":18},\"shape\":\"rect\",\"labelAt\":{\"x\":5,\"y\":5}},{\"entity\":\"core\",\"box\":{\"x\":8,\"y\":9,\"width\":8,\"height\":8},\"shape\":\"ellipse\",\"labelAt\":{\"x\":12,\"y\":13}},{\"entity\":\"s\",\"box\":{\"x\":6,\"y\":0,\"width\":2,\"height\":2},\"shape\":\"ellipse\",\"labelAt\":{\"x\":3,\"y\":1}},{\"entity\":\"p\",\"box\":{\"x\":16,\"y\":0,\"width\":2,\"height\":2},\"shape\":\"ellipse\",\"labelAt\":{\"x\":20,\"y\":1}}],\"relations\":[\"mc\",\"sc\",\"pc\"],\"notes\":[\"mantle-detail\",\"core-detail\",\"s-detail\",\"p-detail\",\"sc-fact\",\"pc-fact\"]}}]",
+      "elapsedMs": 12413
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "schematic-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "mantle",
+                "box": {
+                  "x": 2,
+                  "y": 2,
+                  "width": 20,
+                  "height": 20
+                },
+                "shape": "ellipse",
+                "labelAt": {
+                  "x": 4,
+                  "y": 4
+                }
+              },
+              {
+                "entity": "core",
+                "box": {
+                  "x": 7,
+                  "y": 7,
+                  "width": 10,
+                  "height": 10
+                },
+                "shape": "ellipse",
+                "labelAt": {
+                  "x": 12,
+                  "y": 12
+                }
+              },
+              {
+                "entity": "s",
+                "box": {
+                  "x": 9,
+                  "y": 1,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse",
+                "labelAt": {
+                  "x": 7,
+                  "y": 1
+                }
+              },
+              {
+                "entity": "p",
+                "box": {
+                  "x": 13,
+                  "y": 1,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse",
+                "labelAt": {
+                  "x": 17,
+                  "y": 1
+                }
+              }
+            ],
+            "relations": [
+              "mc",
+              "sc",
+              "pc"
+            ],
+            "traces": [
+              {
+                "relation": "sc",
+                "kind": "flow",
+                "points": [
+                  {
+                    "x": 10,
+                    "y": 3
+                  },
+                  {
+                    "x": 11,
+                    "y": 7
+                  }
+                ]
+              },
+              {
+                "relation": "pc",
+                "kind": "flow",
+                "points": [
+                  {
+                    "x": 14,
+                    "y": 3
+                  },
+                  {
+                    "x": 13,
+                    "y": 7
+                  },
+                  {
+                    "x": 11,
+                    "y": 17
+                  },
+                  {
+                    "x": 9,
+                    "y": 21
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              "mantle-detail",
+              "core-detail",
+              "s-detail",
+              "p-detail",
+              "sc-fact",
+              "pc-fact"
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see a cut through the solid mantle around the liquid outer core. The S path stops at the core boundary, while the P path continues into the core and bends at the boundary → built-in",
+        "ok": false,
+        "requestedKind": "schematic-scene",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "geometry-conflict",
+            "path": "/fields/relations/0",
+            "message": "The drawn arrangement contradicts or obscures the bound relationship.",
+            "repair": "Use complete placement boxes. Fit inner parts within a rectangle; leave a gap for separated parts or connectors.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "schematic-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "mantle",
+                "box": {
+                  "x": 4,
+                  "y": 4,
+                  "width": 16,
+                  "height": 18
+                },
+                "shape": "rect",
+                "labelAt": {
+                  "x": 5,
+                  "y": 5
+                }
+              },
+              {
+                "entity": "core",
+                "box": {
+                  "x": 8,
+                  "y": 9,
+                  "width": 8,
+                  "height": 8
+                },
+                "shape": "ellipse",
+                "labelAt": {
+                  "x": 12,
+                  "y": 13
+                }
+              },
+              {
+                "entity": "s",
+                "box": {
+                  "x": 6,
+                  "y": 0,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse",
+                "labelAt": {
+                  "x": 3,
+                  "y": 1
+                }
+              },
+              {
+                "entity": "p",
+                "box": {
+                  "x": 16,
+                  "y": 0,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse",
+                "labelAt": {
+                  "x": 20,
+                  "y": 1
+                }
+              }
+            ],
+            "relations": [
+              "mc",
+              "sc",
+              "pc"
+            ],
+            "traces": [
+              {
+                "relation": "sc",
+                "kind": "flow",
+                "points": [
+                  {
+                    "x": 7,
+                    "y": 2
+                  },
+                  {
+                    "x": 9,
+                    "y": 10
+                  }
+                ]
+              },
+              {
+                "relation": "pc",
+                "kind": "flow",
+                "points": [
+                  {
+                    "x": 17,
+                    "y": 2
+                  },
+                  {
+                    "x": 15,
+                    "y": 10
+                  },
+                  {
+                    "x": 12,
+                    "y": 15
+                  },
+                  {
+                    "x": 10,
+                    "y": 21
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              "mantle-detail",
+              "core-detail",
+              "s-detail",
+              "p-detail",
+              "sc-fact",
+              "pc-fact"
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "schematic-scene",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields/traces/0/relation",
+            "message": "Trace a checked relationship with the matching route kind.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "schematic-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "mantle",
+                "box": {
+                  "x": 4,
+                  "y": 4,
+                  "width": 16,
+                  "height": 18
+                },
+                "shape": "rect",
+                "labelAt": {
+                  "x": 5,
+                  "y": 5
+                }
+              },
+              {
+                "entity": "core",
+                "box": {
+                  "x": 8,
+                  "y": 9,
+                  "width": 8,
+                  "height": 8
+                },
+                "shape": "ellipse",
+                "labelAt": {
+                  "x": 12,
+                  "y": 13
+                }
+              },
+              {
+                "entity": "s",
+                "box": {
+                  "x": 6,
+                  "y": 0,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse",
+                "labelAt": {
+                  "x": 3,
+                  "y": 1
+                }
+              },
+              {
+                "entity": "p",
+                "box": {
+                  "x": 16,
+                  "y": 0,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse",
+                "labelAt": {
+                  "x": 20,
+                  "y": 1
+                }
+              }
+            ],
+            "relations": [
+              "mc",
+              "sc",
+              "pc"
+            ],
+            "notes": [
+              "mantle-detail",
+              "core-detail",
+              "s-detail",
+              "p-detail",
+              "sc-fact",
+              "pc-fact"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "schematic-scene",
+        "kind": "schematic-scene",
+        "revision": "46918bc7812066a14228ad8865574dd601d68a2321c3f3bbc691a71e4db2d40b",
+        "identity": "e855b12bfb6a3e88e8613634b522575b187720ed3ccb293a417cd54131be0595",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"schematic-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"mantle\",\"box\":{\"x\":4,\"y\":4,\"width\":16,\"height\":18},\"shape\":\"rect\",\"labelAt\":{\"x\":5,\"y\":5}},{\"entity\":\"core\",\"box\":{\"x\":8,\"y\":9,\"width\":8,\"height\":8},\"shape\":\"ellipse\",\"labelAt\":{\"x\":12,\"y\":13}},{\"entity\":\"s\",\"box\":{\"x\":6,\"y\":0,\"width\":2,\"height\":2},\"shape\":\"ellipse\",\"labelAt\":{\"x\":3,\"y\":1}},{\"entity\":\"p\",\"box\":{\"x\":16,\"y\":0,\"width\":2,\"height\":2},\"shape\":\"ellipse\",\"labelAt\":{\"x\":20,\"y\":1}}],\"relations\":[\"mc\",\"sc\",\"pc\"],\"traces\":[{\"relation\":\"sc\",\"kind\":\"flow\",\"points\":[{\"x\":7,\"y\":2},{\"x\":9,\"y\":10}]},{\"relation\":\"pc\",\"kind\":\"flow\",\"points\":[{\"x\":17,\"y\":2},{\"x\":15,\"y\":10},{\"x\":12,\"y\":17},{\"x\":11,\"y\":22}]}],\"notes\":[\"mantle-detail\",\"core-detail\",\"s-detail\",\"p-detail\",\"sc-fact\",\"pc-fact\"]}}}]",
+    "elapsedMs": 12927
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "rejected",
+      "diagnostics": [
+        {
+          "code": "invalid-field",
+          "path": "/fields/traces/0/relation",
+          "message": "Trace a checked relationship with the matching route kind.",
+          "repair": "Use the discovered schema and the current host brief.",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}

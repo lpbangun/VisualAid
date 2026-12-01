@@ -1,0 +1,77 @@
+{
+  "signature": "ca2f7ff0620e2343299431534e703944d431c6c8796f627bdc7846234d2a7036",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "O: Origin (0, 0).",
+          "A: Point (4, 0).",
+          "B: Point (0, 3).",
+          "A′: Point (12, 0).",
+          "B′: Point (0, 9)."
+        ],
+        "ordered": true
+      },
+      {
+        "type": "list",
+        "items": [
+          "O — A: OA is the original base.",
+          "O — B: OB is the original height.",
+          "A — B: AB is the original hypotenuse.",
+          "O — A′: OA′ is the enlarged base.",
+          "O — B′: OB′ is the enlarged height.",
+          "A′ — B′: A′B′ is the enlarged hypotenuse."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "wire: OA is the original base. Path in diagram coordinates: (2, 22) → (6, 22)",
+          "wire: OB is the original height. Path in diagram coordinates: (2, 22) → (2, 19)",
+          "wire: AB is the original hypotenuse. Path in diagram coordinates: (6, 22) → (2, 19)",
+          "wire: OA′ is the enlarged base. Path in diagram coordinates: (2, 22) → (14, 22)",
+          "wire: OB′ is the enlarged height. Path in diagram coordinates: (2, 22) → (2, 13)",
+          "wire: A′B′ is the enlarged hypotenuse. Path in diagram coordinates: (14, 22) → (2, 13)"
+        ],
+        "ordered": false
+      },
+      {
+        "type": "paragraph",
+        "text": "Area = 4 × 3 ÷ 2 = 6"
+      },
+      {
+        "type": "paragraph",
+        "text": "Area = 12 × 9 ÷ 2 = 54"
+      },
+      {
+        "type": "paragraph",
+        "text": "Area scale = 3 × 3 = 9"
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 17,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 17,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

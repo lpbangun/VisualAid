@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "324f16965a6d00e782d35856c9dcf0121ec571e3d174ec98cbd334049464fc8a",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The demand, supply and supply-plus-tax lines are correct, and diamonds mark (12,12) and (8,16), but the plot never marks the $6 gap between $16 and $10 at Q = 8 or the $10 seller price. The 'No tax', 'With tax', '+$6' and 'Buyers pay +$4' labels sit in boxes below the plot with nothing linking them to the graph, and the 'Sellers receive −$2' bracket spans quantity from 8 to 12 and hangs from the buyer-price diamond instead of showing a fall in price from $12 to $10.\",\"better_kind\":\"function-plot\"}",
+  "elapsedMs": 8984
+}

@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "f73c94b5e7d27e61cc28a959183117532504a99cf573095b95683110a16bc0b5",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"Pin 1 marks the slit in the centre of the green paired structure below the pointer tip, and pin 2 marks a spot on the cell beside it, so the learner can find one pore and a cell that borders it; however, the 'Guard cells' pin marks only one point, the pair of cells around the pore is not outlined, and the two small pins sit close together on a blurry micrograph, so the learner must work out that two cells border the pore.\"}",
+  "elapsedMs": 9413
+}

@@ -1,0 +1,149 @@
+{
+  "format": 4,
+  "cell": "computer-science/primary",
+  "fingerprint": "a3564ad78bb5efac0c598887743121a13620c580da9686502f09cbe7b6a0ea4f",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the seven cards as bars that rise from left to right, which shows the row is sorted. After the middle card (8) is turned, it and every card to its left are ruled out because they are 8 or less and the target 12 is greater than 8. Only positions 5, 6 and 7 stay in the search, and card 12 is found at position 6 → exclude, landmark, comparison, reference\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"threshold-bars\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"cards\",\"cutoff\":{\"dataset\":\"cards\",\"row\":4},\"relations\":[{\"type\":\"exclude\",\"from\":1,\"to\":4,\"operator\":\"lte\",\"claim\":\"d-label\",\"value\":8,\"label\":\"start\"},{\"type\":\"comparison\",\"from\":6,\"to\":4,\"operator\":\"greater\"},{\"type\":\"landmark\",\"from\":5,\"to\":7,\"label\":\"narrow\"},{\"type\":\"landmark\",\"from\":6,\"label\":\"finish\"},{\"type\":\"reference\",\"claim\":\"f-label\",\"value\":12,\"label\":\"target\"}]}}}]}",
+      "elapsedMs": 14743
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"threshold-bars\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"cards\",\"cutoff\":{\"dataset\":\"cards\",\"row\":4},\"relations\":[{\"type\":\"exclude\",\"from\":1,\"to\":4,\"operator\":\"lte\",\"claim\":\"d-label\",\"value\":8,\"label\":\"start\"},{\"type\":\"comparison\",\"from\":6,\"to\":4,\"operator\":\"greater\",\"label\":\"target\"},{\"type\":\"landmark\",\"from\":5,\"to\":7,\"label\":\"narrow\"},{\"type\":\"landmark\",\"from\":6,\"label\":\"finish\"}]}}]",
+      "elapsedMs": 14822
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"number-line\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"cards\",\"relations\":[{\"type\":\"exclude\",\"from\":1,\"to\":4,\"operator\":\"lte\",\"claim\":\"d-label\",\"value\":8,\"label\":\"start\"},{\"type\":\"comparison\",\"from\":6,\"to\":4,\"operator\":\"greater\",\"label\":\"target\"},{\"type\":\"landmark\",\"from\":5,\"to\":7,\"label\":\"narrow\"},{\"type\":\"landmark\",\"from\":6,\"label\":\"finish\"}]}}]",
+      "elapsedMs": 10153
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "threshold-bars",
+          "caption": "caption",
+          "fields": {
+            "dataset": "cards",
+            "cutoff": {
+              "dataset": "cards",
+              "row": 4
+            },
+            "relations": [
+              {
+                "type": "exclude",
+                "from": 1,
+                "to": 4,
+                "operator": "lte",
+                "claim": "d-label",
+                "value": 8,
+                "label": "start"
+              },
+              {
+                "type": "comparison",
+                "from": 6,
+                "to": 4,
+                "operator": "greater",
+                "label": "target"
+              },
+              {
+                "type": "landmark",
+                "from": 5,
+                "to": 7,
+                "label": "narrow"
+              },
+              {
+                "type": "landmark",
+                "from": 6,
+                "label": "finish"
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "threshold-bars",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "encoding-mismatch",
+            "path": "/fields/dataset",
+            "message": "Choose a categorical dataset.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "number-line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "cards",
+            "relations": [
+              {
+                "type": "exclude",
+                "from": 1,
+                "to": 4,
+                "operator": "lte",
+                "claim": "d-label",
+                "value": 8,
+                "label": "start"
+              },
+              {
+                "type": "comparison",
+                "from": 6,
+                "to": 4,
+                "operator": "greater",
+                "label": "target"
+              },
+              {
+                "type": "landmark",
+                "from": 5,
+                "to": 7,
+                "label": "narrow"
+              },
+              {
+                "type": "landmark",
+                "from": 6,
+                "label": "finish"
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "number-line",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields/dataset",
+            "message": "Use a categorical dataset of named positions.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      }
+    ]
+  ]
+}

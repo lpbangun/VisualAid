@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "e1484d355b57e9e40512ad54614a2d2acac9044d7c129a18b42e6a92f1d11511",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The strip shows eight equal segments, with four blue, three green and one more, and the callout says blue is most likely because four of the eight equal wedges are blue; however, the 'Yellow' segment is drawn in purple, the label reads '1 wedges', the 'Blue → Yellow · … 8 × 1 wedge' bracket text is cryptic for primary learners, and a straight bar is less direct than showing the spinner itself.\"}",
+  "elapsedMs": 7822
+}

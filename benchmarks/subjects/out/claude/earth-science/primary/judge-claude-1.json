@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "9014f92f92bd9772fcb29ce9fcb4b3918cb2e91079566433bb2ee81597c17c9c",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The Y-shaped map clearly shows brooks 1 and 2 meeting at the red fork (3) and one channel (4) running into the lake box (5), but no direction arrows are drawn, so a primary learner must rely on the sentences below to know that water flows down into the lake and not up into both brooks, and the numbered key adds a lookup step.\"}",
+  "elapsedMs": 7630
+}

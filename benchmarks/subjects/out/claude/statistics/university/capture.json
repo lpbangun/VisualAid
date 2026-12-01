@@ -1,0 +1,72 @@
+{
+  "signature": "1d797446b0632605790fc98befb9823a94a849e3000222015277764362639ef0",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Screening outcomes · Total: 1000 parcels. Shares are rounded to two decimal places where needed."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Outcome",
+          "Count",
+          "Share"
+        ],
+        "rows": [
+          [
+            "True flags",
+            "18 parcels",
+            "1.8%"
+          ],
+          [
+            "False flags",
+            "49 parcels",
+            "4.9%"
+          ],
+          [
+            "Misses",
+            "2 parcels",
+            "0.2%"
+          ],
+          [
+            "Correct clears",
+            "931 parcels",
+            "93.1%"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "18 + 49 = 67 flags · True flags (18 parcels) + False flags (49 parcels) = 67 parcels."
+      },
+      {
+        "type": "paragraph",
+        "text": "18/67 ≈ 26.9% of flags are true · True flags compared with False flags: 18 parcels < 49 parcels."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 17,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 14,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

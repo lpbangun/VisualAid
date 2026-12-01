@@ -1,0 +1,69 @@
+{
+  "format": 4,
+  "cell": "language-literature/primary",
+  "fingerprint": "ca3ca30b781b0374c618d80844b518af4c30d9197a23bf16bc9751a121cc7631",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the sentence with 'The sleepy cat' marked as the naming part that does the chasing and 'chased' marked as the action word, while 'the ribbon' is marked as what is chased and 'under the table' as where it happens, so the ribbon is visibly not the chaser → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-text\",\"caption\":\"what\",\"fields\":{\"passage\":\"text\",\"annotations\":[\"cat\",\"verb\",\"ribbon\",\"place\"]}}}]}",
+      "elapsedMs": 5038
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-text\",\"caption\":\"what\",\"fields\":{\"passage\":\"text\",\"annotations\":[\"cat\",\"verb\",\"ribbon\",\"place\"]}}]",
+      "elapsedMs": 3667
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-text",
+          "caption": "what",
+          "fields": {
+            "passage": "text",
+            "annotations": [
+              "cat",
+              "verb",
+              "ribbon",
+              "place"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "annotated-text",
+        "kind": "annotated-text",
+        "revision": "0265b57db7eca62dc093aee2c5e9eb76eca1f155cbd1dd86727b3566d0c1afc9",
+        "identity": "30be95020f3e90754de03980d234df3f02d5f5f3e0765f6193a8a58fefcd2423",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3610
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

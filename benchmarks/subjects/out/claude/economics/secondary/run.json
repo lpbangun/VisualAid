@@ -1,0 +1,107 @@
+{
+  "format": 4,
+  "cell": "economics/secondary",
+  "fingerprint": "c08bd0ad437034d94aeca7f877aba1b581a4e750d6a8610b19b541f042413b82",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the simple and compound balances share every point through year one ($110), then split at year two ($120 versus $121) because the compound account adds $11 on the $110 base while the simple account keeps adding $10 each year → comparison, landmark, difference, increment\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"simple\",\"compound\"],\"relations\":[{\"type\":\"comparison\",\"from\":3,\"to\":3,\"series\":1,\"otherSeries\":2,\"operator\":\"less\",\"label\":\"split\"},{\"type\":\"landmark\",\"from\":2,\"series\":2,\"label\":\"base\"},{\"type\":\"difference\",\"from\":2,\"to\":3,\"series\":2,\"value\":11},{\"type\":\"increment\",\"from\":1,\"to\":5,\"series\":1,\"value\":10}]}}}]}",
+      "elapsedMs": 8990
+    },
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"multi-line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"simple\", \"compound\"],\n      \"relations\": [\n        {\n          \"type\": \"increment\",\n          \"from\": 1,\n          \"to\": 5,\n          \"value\": 10,\n          \"series\": 1,\n          \"label\": \"simple-title\"\n        },\n        {\n          \"type\": \"comparison\",\n          \"from\": 2,\n          \"to\": 2,\n          \"series\": 1,\n          \"otherSeries\": 2,\n          \"operator\": \"equal\"\n        },\n        {\n          \"type\": \"landmark\",\n          \"from\": 2,\n          \"series\": 2,\n          \"label\": \"base\"\n        },\n        {\n          \"type\": \"difference\",\n          \"from\": 2,\n          \"to\": 3,\n          \"series\": 2,\n          \"value\": 11,\n          \"label\": \"compound-title\"\n        },\n        {\n          \"type\": \"difference\",\n          \"from\": 3,\n          \"to\": 3,\n          \"series\": 1,\n          \"otherSeries\": 2,\n          \"value\": 1,\n          \"label\": \"split\"\n        }\n      ]\n    }\n  }\n]\n```",
+      "elapsedMs": 8220
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "multi-line",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "simple",
+              "compound"
+            ],
+            "relations": [
+              {
+                "type": "increment",
+                "from": 1,
+                "to": 5,
+                "value": 10,
+                "series": 1,
+                "label": "simple-title"
+              },
+              {
+                "type": "comparison",
+                "from": 2,
+                "to": 2,
+                "series": 1,
+                "otherSeries": 2,
+                "operator": "equal"
+              },
+              {
+                "type": "landmark",
+                "from": 2,
+                "series": 2,
+                "label": "base"
+              },
+              {
+                "type": "difference",
+                "from": 2,
+                "to": 3,
+                "series": 2,
+                "value": 11,
+                "label": "compound-title"
+              },
+              {
+                "type": "difference",
+                "from": 3,
+                "to": 3,
+                "series": 1,
+                "otherSeries": 2,
+                "value": 1,
+                "label": "split"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "multi-line",
+        "kind": "multi-line",
+        "revision": "df272e2f6516bec6b386a71ed1b4f0a5cc124936ffce9ab21aa8182bd494b82e",
+        "identity": "4892c340c1aa88acbd12d54bf61902d4b5bbf6aac7c771fc0f293e21d550ee04",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 4668
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

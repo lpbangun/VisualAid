@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "39d7270c56a4634b3462e15fe6d3cb65325cc9c4b74acaf2c93e6250aa6640dd",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":0,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The S and P waves show up as identical floating circles joined to the core by matching blue lines, so the diagram doesn't show that S is blocked and P passes through with refraction. The mantle is a square box with no label, the core is also unlabeled, and the actual answer appears only in the text list below the diagram.\",\"better_kind\":\"schematic-scene\"}",
+  "elapsedMs": 4475
+}

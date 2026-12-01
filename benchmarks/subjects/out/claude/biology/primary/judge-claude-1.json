@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "bb413ea9850f550c1e9365720c7251d047e63d6ddd475afd85af35c8eb7b38d3",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":0,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The drawing does put true leaves at the top, the shoot (2) above the seed and the root (4) below, and the step list says 'The young root emerges first.' But the first view is the 'Swollen seed' stage and already shows every part, including the true leaves. The numbers 3 for the seed and 4 for the root, with no 1, go against the order a primary learner is supposed to recognize.\"}",
+  "elapsedMs": 10855
+}

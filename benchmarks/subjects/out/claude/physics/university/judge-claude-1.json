@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "70945786c2b3f5062af3e86dbc630fa5f2f08f8113e50e96a6698a61aaf370fd",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The correct 10(1−e^−x) curve has a callout at t/τ=1 saying one time constant closes about 63.2% of the remaining gap, and the rise triangles get smaller from 0–1 to 2–3. However, there is no 10 V asymptote or drawn gap to show the shrinking difference, and two of the three slope labels (6.3212 and 0.85548) sit below the axis away from their triangles, with too many decimal places.\"}",
+  "elapsedMs": 7690
+}

@@ -1,0 +1,95 @@
+{
+  "format": 4,
+  "cell": "statistics/primary",
+  "fingerprint": "bff97c8d15defe643d828366f349ac98d3e1154f16fb4925cd1320e11b137591",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see the spinner as eight equal units, with four units blue, three green and one yellow, so blue covers the most equal chances (four of eight) even though there are only three colour names → group, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"wedges\",\"mode\":\"grid\",\"relations\":[{\"type\":\"group\",\"from\":1,\"to\":3,\"value\":8,\"size\":1,\"label\":\"wedges-title\"},{\"type\":\"landmark\",\"from\":1,\"label\":\"answer\"}]}}}]}\n```",
+      "elapsedMs": 8985
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "caption",
+          "fields": {
+            "dataset": "wedges",
+            "mode": "grid",
+            "relations": [
+              {
+                "type": "group",
+                "from": 1,
+                "to": 3,
+                "value": 8,
+                "size": 1,
+                "label": "wedges-title"
+              },
+              {
+                "type": "landmark",
+                "from": 1,
+                "label": "answer"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see the spinner as eight equal units, with four units blue, three green and one yellow, so blue covers the most equal chances (four of eight) even though there are only three colour names → group, landmark",
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "1a0029e9f4ee6c0eac55e1c1b4059740281318a409846ffd25b98294828e1add",
+        "identity": "b2b3e5e2066d394bc8917c2d08aec02d3910a2395443a99d8316f9f9814e78d2",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "026c0e1b5296b21e2929dd4380038a29abfc85e0f67765f1a3323ac35e0c234c",
+        "identity": "81cc2da0b0caec09fe576679d8a7aa53f88f999a8ad6f47620a0b889d086d4a4",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "caption",
+          "fields": {
+            "dataset": "wedges",
+            "mode": "bar",
+            "relations": [
+              {
+                "type": "group",
+                "from": 1,
+                "to": 3,
+                "value": 8,
+                "size": 1,
+                "label": "wedges-title"
+              },
+              {
+                "type": "landmark",
+                "from": 1,
+                "label": "answer"
+              }
+            ]
+          }
+        },
+        "turn": 1,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"wedges\",\"mode\":\"bar\",\"relations\":[{\"type\":\"group\",\"from\":1,\"to\":3,\"value\":8,\"size\":1,\"label\":\"wedges-title\"},{\"type\":\"landmark\",\"from\":1,\"label\":\"answer\"}]}}}]",
+    "elapsedMs": 4986
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "revised"
+    }
+  ]
+}

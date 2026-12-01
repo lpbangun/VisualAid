@@ -1,0 +1,263 @@
+{
+  "format": 4,
+  "cell": "biology/primary",
+  "fingerprint": "080570e90e1b58c242f3951b01950c54d358b812e728dc1dee74b42dced0490b",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the same bean in one fixed frame, with the young root coming out first and growing down below the seed, then the shoot growing up above the seed, and the first true leaves appearing last at the top of the shoot → cause, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"leaves\",\"shape\":\"ellipse\",\"x\":180,\"y\":10,\"width\":120,\"height\":34},{\"entity\":\"shoot\",\"shape\":\"channel\",\"x\":223,\"y\":48,\"width\":34,\"height\":62},{\"entity\":\"seed\",\"shape\":\"ellipse\",\"x\":195,\"y\":112,\"width\":90,\"height\":50},{\"entity\":\"root\",\"shape\":\"channel\",\"x\":223,\"y\":164,\"width\":34,\"height\":64}],\"order\":{\"sequence\":[\"seed\",\"root\",\"shoot\",\"leaves\"],\"links\":[\"a\",\"b\",\"c\"]},\"focus\":[[\"seed\"],[\"seed\",\"root\"],[\"root\",\"shoot\"],[\"shoot\",\"leaves\"]],\"relations\":[{\"type\":\"cause\",\"from\":\"seed\",\"to\":\"root\",\"relation\":\"a\"},{\"type\":\"cause\",\"from\":\"root\",\"to\":\"shoot\",\"relation\":\"b\"},{\"type\":\"cause\",\"from\":\"shoot\",\"to\":\"leaves\",\"relation\":\"c\"},{\"type\":\"landmark\",\"from\":\"root\",\"label\":\"a-fact\"}]}}}]}",
+      "elapsedMs": 11277
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"leaves\",\"shape\":\"ellipse\",\"x\":180,\"y\":8,\"width\":120,\"height\":40},{\"entity\":\"shoot\",\"shape\":\"channel\",\"x\":222,\"y\":50,\"width\":34,\"height\":66},{\"entity\":\"seed\",\"shape\":\"ellipse\",\"x\":204,\"y\":118,\"width\":70,\"height\":44},{\"entity\":\"root\",\"shape\":\"channel\",\"x\":222,\"y\":164,\"width\":34,\"height\":62}],\"order\":{\"sequence\":[\"seed\",\"root\",\"shoot\",\"leaves\"],\"links\":[\"a\",\"b\",\"c\"]},\"focus\":[[\"seed\"],[\"seed\",\"root\"],[\"seed\",\"root\",\"shoot\"],[\"seed\",\"root\",\"shoot\",\"leaves\"]],\"relations\":[{\"type\":\"cause\",\"from\":\"seed\",\"to\":\"root\",\"relation\":\"a\"},{\"type\":\"cause\",\"from\":\"root\",\"to\":\"shoot\",\"relation\":\"b\"},{\"type\":\"cause\",\"from\":\"shoot\",\"to\":\"leaves\",\"relation\":\"c\"}]}}]",
+      "elapsedMs": 10303
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"staged-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"leaves\",\"shape\":\"ellipse\",\"x\":180,\"y\":8,\"width\":120,\"height\":40},{\"entity\":\"shoot\",\"shape\":\"channel\",\"x\":222,\"y\":50,\"width\":34,\"height\":66},{\"entity\":\"seed\",\"shape\":\"ellipse\",\"x\":204,\"y\":118,\"width\":70,\"height\":44},{\"entity\":\"root\",\"shape\":\"channel\",\"x\":222,\"y\":164,\"width\":34,\"height\":62}],\"order\":{\"sequence\":[\"seed\",\"root\",\"shoot\",\"leaves\"],\"links\":[\"a\",\"b\",\"c\"]},\"focus\":[[\"seed\"],[\"seed\",\"root\"],[\"seed\",\"root\",\"shoot\"],[\"seed\",\"root\",\"shoot\",\"leaves\"]],\"relations\":[{\"type\":\"cause\",\"from\":1,\"to\":2,\"relation\":\"a\"},{\"type\":\"cause\",\"from\":2,\"to\":3,\"relation\":\"b\"},{\"type\":\"cause\",\"from\":3,\"to\":4,\"relation\":\"c\"}]}}]",
+      "elapsedMs": 4533
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "leaves",
+                "shape": "ellipse",
+                "x": 180,
+                "y": 8,
+                "width": 120,
+                "height": 40
+              },
+              {
+                "entity": "shoot",
+                "shape": "channel",
+                "x": 222,
+                "y": 50,
+                "width": 34,
+                "height": 66
+              },
+              {
+                "entity": "seed",
+                "shape": "ellipse",
+                "x": 204,
+                "y": 118,
+                "width": 70,
+                "height": 44
+              },
+              {
+                "entity": "root",
+                "shape": "channel",
+                "x": 222,
+                "y": 164,
+                "width": 34,
+                "height": 62
+              }
+            ],
+            "order": {
+              "sequence": [
+                "seed",
+                "root",
+                "shoot",
+                "leaves"
+              ],
+              "links": [
+                "a",
+                "b",
+                "c"
+              ]
+            },
+            "focus": [
+              [
+                "seed"
+              ],
+              [
+                "seed",
+                "root"
+              ],
+              [
+                "seed",
+                "root",
+                "shoot"
+              ],
+              [
+                "seed",
+                "root",
+                "shoot",
+                "leaves"
+              ]
+            ],
+            "relations": [
+              {
+                "type": "cause",
+                "from": "seed",
+                "to": "root",
+                "relation": "a"
+              },
+              {
+                "type": "cause",
+                "from": "root",
+                "to": "shoot",
+                "relation": "b"
+              },
+              {
+                "type": "cause",
+                "from": "shoot",
+                "to": "leaves",
+                "relation": "c"
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "staged-scene",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-proposal",
+            "path": "/fields/relations/0/from",
+            "message": "Expected integer.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "staged-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "leaves",
+                "shape": "ellipse",
+                "x": 180,
+                "y": 8,
+                "width": 120,
+                "height": 40
+              },
+              {
+                "entity": "shoot",
+                "shape": "channel",
+                "x": 222,
+                "y": 50,
+                "width": 34,
+                "height": 66
+              },
+              {
+                "entity": "seed",
+                "shape": "ellipse",
+                "x": 204,
+                "y": 118,
+                "width": 70,
+                "height": 44
+              },
+              {
+                "entity": "root",
+                "shape": "channel",
+                "x": 222,
+                "y": 164,
+                "width": 34,
+                "height": 62
+              }
+            ],
+            "order": {
+              "sequence": [
+                "seed",
+                "root",
+                "shoot",
+                "leaves"
+              ],
+              "links": [
+                "a",
+                "b",
+                "c"
+              ]
+            },
+            "focus": [
+              [
+                "seed"
+              ],
+              [
+                "seed",
+                "root"
+              ],
+              [
+                "seed",
+                "root",
+                "shoot"
+              ],
+              [
+                "seed",
+                "root",
+                "shoot",
+                "leaves"
+              ]
+            ],
+            "relations": [
+              {
+                "type": "cause",
+                "from": 1,
+                "to": 2,
+                "relation": "a"
+              },
+              {
+                "type": "cause",
+                "from": 2,
+                "to": 3,
+                "relation": "b"
+              },
+              {
+                "type": "cause",
+                "from": 3,
+                "to": 4,
+                "relation": "c"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "staged-scene",
+        "kind": "staged-scene",
+        "revision": "f8133d2b7e69c95ef814de71dc458b5e755632d945ceff009a3e50b1eb0d4825",
+        "identity": "d6fb59e61f1230fb061c87ea559287100f0af564849b532e509a5ff7ddb2ac84",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3706
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

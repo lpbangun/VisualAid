@@ -1,0 +1,101 @@
+{
+  "format": 4,
+  "cell": "algebra/secondary",
+  "fingerprint": "f72a65e34694d82a218a8b2b6841f3ce1febb6324fb5b737235cd3936ce822a2",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the Plan A and Plan B cost lines on one distance–cost scale. They cross at 4 km, where both cost $10. Plan B's line sits below Plan A's before 4 km, and Plan A's line sits below Plan B's after 4 km. → landmark, comparison\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"plan-a\",\"plan-b\"],\"relations\":[{\"type\":\"landmark\",\"from\":3,\"series\":1,\"label\":\"meet\"},{\"type\":\"comparison\",\"from\":2,\"to\":2,\"series\":2,\"otherSeries\":1,\"operator\":\"less\",\"label\":\"below\"},{\"type\":\"comparison\",\"from\":4,\"to\":4,\"series\":1,\"otherSeries\":2,\"operator\":\"less\",\"label\":\"above\"}]}}}]}",
+      "elapsedMs": 10164
+    },
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"multi-line\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"plan-a\", \"plan-b\"],\n      \"relations\": [\n        {\n          \"type\": \"landmark\",\n          \"from\": 3,\n          \"series\": 1,\n          \"label\": \"meet\"\n        },\n        {\n          \"type\": \"comparison\",\n          \"from\": 3,\n          \"to\": 3,\n          \"series\": 1,\n          \"otherSeries\": 2,\n          \"operator\": \"equal\",\n          \"label\": \"meet\"\n        },\n        {\n          \"type\": \"comparison\",\n          \"from\": 1,\n          \"to\": 1,\n          \"series\": 1,\n          \"otherSeries\": 2,\n          \"operator\": \"greater\",\n          \"label\": \"below\"\n        },\n        {\n          \"type\": \"comparison\",\n          \"from\": 5,\n          \"to\": 5,\n          \"series\": 1,\n          \"otherSeries\": 2,\n          \"operator\": \"less\",\n          \"label\": \"above\"\n        }\n      ]\n    }\n  }\n]\n```",
+      "elapsedMs": 8611
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "multi-line",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "plan-a",
+              "plan-b"
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 3,
+                "series": 1,
+                "label": "meet"
+              },
+              {
+                "type": "comparison",
+                "from": 3,
+                "to": 3,
+                "series": 1,
+                "otherSeries": 2,
+                "operator": "equal",
+                "label": "meet"
+              },
+              {
+                "type": "comparison",
+                "from": 1,
+                "to": 1,
+                "series": 1,
+                "otherSeries": 2,
+                "operator": "greater",
+                "label": "below"
+              },
+              {
+                "type": "comparison",
+                "from": 5,
+                "to": 5,
+                "series": 1,
+                "otherSeries": 2,
+                "operator": "less",
+                "label": "above"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "multi-line",
+        "kind": "multi-line",
+        "revision": "6a96b7cab567cad2f6cd68792d7da4c9cc3870a5ae51f6e4f025e978f3f1180c",
+        "identity": "76ac1852c00aca8f7f325415ead2444b64e474f38074d53aa7862e1c122c11bb",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3927
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

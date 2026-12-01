@@ -1,0 +1,101 @@
+{
+  "signature": "d4a6e141b4ff3196fa08c4c5a079a30c19694027c39201c58cdbdbddab7d8a5c",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Hillside profile · Altitude (m)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Horizontal distance (m)",
+          "Altitude (m)"
+        ],
+        "rows": [
+          [
+            "0 m",
+            "100 m"
+          ],
+          [
+            "20 m",
+            "110 m"
+          ],
+          [
+            "40 m",
+            "120 m"
+          ],
+          [
+            "100 m",
+            "130 m"
+          ],
+          [
+            "160 m",
+            "140 m"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Early gradient = 10/20 = 1/2 · Secant from (0, 100) to (40, 120): rise 20 m ÷ run 40 m = 0.5."
+      },
+      {
+        "type": "paragraph",
+        "text": "Late gradient = 10/60 = 1/6 · Secant from (40, 120) to (160, 140): rise 20 m ÷ run 120 m ≈ 0.16667."
+      },
+      {
+        "type": "paragraph",
+        "text": "+10 m each step: Horizontal distance 0 m (100 m) → Horizontal distance 20 m (110 m) → Horizontal distance 40 m (120 m) → Horizontal distance 100 m (130 m) → Horizontal distance 160 m (140 m)."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 23,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "The early stretch is three times as steep.",
+            "The early stretch is three times as steep."
+          ]
+        ],
+        "clips": [
+          {
+            "item": "Early gradient = 10/20 = 1/2 · Slope 0.5 · Rise 20 m · Run 40 m",
+            "at": "figure"
+          },
+          {
+            "item": "Late gradient = 10/60 = 1/6 · Slope ≈ 0.16667 · Rise 20 m · Run 120 m",
+            "at": "figure"
+          },
+          {
+            "item": "rect",
+            "at": "figure"
+          },
+          {
+            "item": "rect",
+            "at": "figure"
+          }
+        ],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 22,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,63 @@
+{
+  "signature": "a5ed90a73f4bbb89f0d7112d5fc8e6272b76e0a741a4dd5f58243d67567ef815",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "Fill gap — Stop at 2 and fill the gap just after it.",
+          "Move 5 — Move 5 into the gap created by moving 7.",
+          "Move 7 — Move 7 into the last position.",
+          "Save 3 — Keep the value while other entries move."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "Save 3 → Move 7: Saving 3 leaves room for 7.",
+          "Move 7 → Move 5: Moving 7 creates a gap for 5.",
+          "Move 5 → Fill gap: Moving 5 opens the position for 3."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "Save 3 — Keep the value while other entries move. Focus: Save 3. Saving 3 leaves room for 7.",
+          "Move 7 — Move 7 into the last position. Focus: Save 3, Move 7. Moving 7 creates a gap for 5.",
+          "Move 5 — Move 5 into the gap created by moving 7. Focus: Save 3, Move 5. Moving 5 opens the position for 3.",
+          "Fill gap — Stop at 2 and fill the gap just after it. Focus: Save 3, Fill gap."
+        ],
+        "ordered": true
+      },
+      {
+        "type": "paragraph",
+        "text": "Stop at 2 because 2 is no greater than 3 · Fill gap."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 17,
+        "minFontPx": 12.86,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 17,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

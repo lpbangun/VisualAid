@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "588995ee232d95a485e2c94c47d9cb9d2363302d731c9adef4cd0c615c39ad87",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The sentence clearly marks 'The sleepy cat' (1) as the chaser and 'chased' (2) as the action, and the caption says 'The cat does the chasing', but all four spans look the same, so the ribbon and the place get as much attention as the naming and action parts the learner is meant to find.\"}",
+  "elapsedMs": 4719
+}

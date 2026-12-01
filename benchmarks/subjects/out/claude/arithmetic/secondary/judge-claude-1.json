@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "61807a76755112f0d1745a8983cb495073369d6ec4c07a0bf62795cb10442d9a",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The bars correctly show 100→80→64 against a single 60, and the labels '$64 > $60' and 'The second 20% discount subtracts $16, not $20' answer the question, but the change of base comes mostly from stacked text boxes whose brackets float far above the bars, and the figure never shows the $16 against $20 or 0.64 against 0.60 directly.\"}",
+  "elapsedMs": 10197
+}

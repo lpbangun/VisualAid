@@ -1,0 +1,79 @@
+{
+  "format": 4,
+  "cell": "algebra/primary",
+  "fingerprint": "2785efd70a05055e4228a1b85d9d7d277983ba359272ef39e0566e0ec9f66b2a",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the Beds → Tiles input-output table where the 0-bed row keeps the one shared entrance tile as the fixed part, and every step from one row to the next adds exactly 3 tiles as the growing part (1, 4, 7, 10, 13) → landmark, increment\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"value-table\",\"caption\":\"rule\",\"fields\":{\"datasets\":[\"tiles\"],\"relations\":[{\"type\":\"landmark\",\"from\":1,\"label\":\"fixed\"},{\"type\":\"increment\",\"from\":1,\"to\":5,\"value\":3,\"label\":\"grow\"}]}}}]}",
+      "elapsedMs": 8351
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"value-table\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"tiles\"],\"relations\":[{\"type\":\"landmark\",\"from\":1,\"label\":\"fixed\"},{\"type\":\"increment\",\"from\":1,\"to\":5,\"value\":3,\"label\":\"grow\"}]}}]",
+      "elapsedMs": 4567
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "value-table",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "tiles"
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 1,
+                "label": "fixed"
+              },
+              {
+                "type": "increment",
+                "from": 1,
+                "to": 5,
+                "value": 3,
+                "label": "grow"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "value-table",
+        "kind": "value-table",
+        "revision": "4b508789327758b79dfaa02676ba5391f4fc16a85125a1db3a71cf1af90b2a31",
+        "identity": "5a76b7857a39be65c042373900645cfaa4e9dcfa6179a5fdc1e5c76568373ddb",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 5153
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

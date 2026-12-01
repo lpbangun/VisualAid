@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "1dbbce2a30e4825873f4f94130eed7078f65bd3059a822b41d8f5a9ee15ca040",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The paired bars correctly show which calls repeat in naive recursion (F(0)=3, F(1)=5, F(2)=3, F(3)=2) and that memoization computes each argument once (all green bars = 1), but there is no call tree or shared-state structure showing which call asks for which, cache reads are not separated from computed results, and the four long difference boxes with detached brackets above the chart crowd the bars they describe.\"}",
+  "elapsedMs": 8907
+}

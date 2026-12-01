@@ -1,0 +1,53 @@
+{
+  "format": 4,
+  "cell": "economics/primary",
+  "fingerprint": "9c9b32023a6f4f7b557069094402144309cd531362e15dbb1771cf92cc79088c",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the three complete twelve-ticket bundles as points, and a bracket showing that moving from the 2-ride bundle to the 4-ride bundle drops snacks from 3 to 0, a change of −3 snacks → difference\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"coordinate-plane\",\"caption\":\"trade\",\"fields\":{\"dataset\":\"bundles\",\"relations\":[{\"type\":\"difference\",\"from\":2,\"to\":3,\"value\":-3,\"label\":\"trade\"}]}}}]}",
+      "elapsedMs": 11747
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "coordinate-plane",
+          "caption": "trade",
+          "fields": {
+            "dataset": "bundles",
+            "relations": [
+              {
+                "type": "difference",
+                "from": 2,
+                "to": 3,
+                "value": -3,
+                "label": "trade"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see the three complete twelve-ticket bundles as points, and a bracket showing that moving from the 2-ride bundle to the 4-ride bundle drops snacks from 3 to 0, a change of −3 snacks → difference",
+        "ok": true,
+        "requestedKind": "coordinate-plane",
+        "kind": "coordinate-plane",
+        "revision": "c070cc00776f1c9fff17787cfada39f98ed4d36cead66d132c0ac0044eae6f48",
+        "identity": "e9fad478b0e734db24a078e15522f02f1e5d9eee7936366da8fd0e68deb30c1b",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 5603
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

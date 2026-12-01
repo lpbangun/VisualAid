@@ -1,0 +1,116 @@
+{
+  "signature": "b4f678c1bec83e5191dd9678e924d493e5e203c789b3b5e7d15abf7494610269",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Concentration · Concentration (mmol/L)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Time (min)",
+          "Concentration (mmol/L)"
+        ],
+        "rows": [
+          [
+            "0 min",
+            "8 mmol/L"
+          ],
+          [
+            "2 min",
+            "4 mmol/L"
+          ],
+          [
+            "4 min",
+            "2 mmol/L"
+          ],
+          [
+            "6 min",
+            "1 mmol/L"
+          ],
+          [
+            "8 min",
+            "0.5 mmol/L"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Log₂ concentration ratio · Log₂ ratio"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Time (min)",
+          "Log₂ ratio"
+        ],
+        "rows": [
+          [
+            "0 min",
+            "3"
+          ],
+          [
+            "2 min",
+            "2"
+          ],
+          [
+            "4 min",
+            "1"
+          ],
+          [
+            "6 min",
+            "0"
+          ],
+          [
+            "8 min",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The log₂ ratio falls by 1 every 2 min · Concentration on the original scale and Log₂ concentration ratio on the log2 scale: Time 0 min: 8 mmol/L ↔ 3; Time 2 min: 4 mmol/L ↔ 2; Time 4 min: 2 mmol/L ↔ 1; Time 6 min: 1 mmol/L ↔ 0; Time 8 min: 0.5 mmol/L ↔ −1."
+      },
+      {
+        "type": "paragraph",
+        "text": "Every 2 min halves the concentration, but the absolute loss shrinks · Time 2 min (Concentration) (4 mmol/L) is 0.5 times Time 0 min (Concentration) (8 mmol/L)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Every 2 min halves the concentration, but the absolute loss shrinks · Concentration: Time 0 min (Concentration): 8 mmol/L → Time 2 min (Concentration): 4 mmol/L. Change: −4 mmol/L."
+      },
+      {
+        "type": "paragraph",
+        "text": "Every 2 min halves the concentration, but the absolute loss shrinks · Concentration: Time 6 min (Concentration): 1 mmol/L → Time 8 min (Concentration): 0.5 mmol/L. Change: −0.5 mmol/L."
+      },
+      {
+        "type": "paragraph",
+        "text": "The log₂ ratio falls by 1 every 2 min · −1 each step: Time 0 min (3) → Time 2 min (2) → Time 4 min (1) → Time 6 min (0) → Time 8 min (−1)."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 71,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 58,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "de610b46728fc26cfb80daf0e5b131304fb79163f85f7abe330c9d0f1fabdfe3",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"strong\",\"reason\":\"The solid blue Plan A line and dashed green Plan B line cross at the marked (4 km, $10) point, with B below A to the left and above it to the right; the only flaws are a stray 'Quantity' legend and inequality labels like '$6 > $2' that do not say which plan each amount belongs to.\"}",
+  "elapsedMs": 6749
+}

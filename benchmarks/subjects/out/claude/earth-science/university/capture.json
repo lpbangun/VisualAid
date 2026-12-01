@@ -1,0 +1,73 @@
+{
+  "signature": "021e3852d4423fe7f9b4925ad39f73dc8a3e5950735f23e97f2ddfd68b341ddb",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "Mantle: The surrounding mantle behaves as a solid for seismic waves.",
+          "Outer core: The outer core is liquid and lacks static shear rigidity.",
+          "S wave: A shear wave: transverse deformation.",
+          "P wave: A compressional wave: longitudinal deformation."
+        ],
+        "ordered": true
+      },
+      {
+        "type": "list",
+        "items": [
+          "Outer core — Mantle: The mantle surrounds the outer core.",
+          "S wave — Outer core: A direct S path cannot cross the liquid outer core.",
+          "P wave — Outer core: A P wave can cross the core, with refraction at its boundary."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "paragraph",
+        "text": "The surrounding mantle behaves as a solid for seismic waves."
+      },
+      {
+        "type": "paragraph",
+        "text": "The outer core is liquid and lacks static shear rigidity."
+      },
+      {
+        "type": "paragraph",
+        "text": "A shear wave: transverse deformation."
+      },
+      {
+        "type": "paragraph",
+        "text": "A compressional wave: longitudinal deformation."
+      },
+      {
+        "type": "paragraph",
+        "text": "A direct S path cannot cross the liquid outer core."
+      },
+      {
+        "type": "paragraph",
+        "text": "A P wave can cross the core, with refraction at its boundary."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 18,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 16,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

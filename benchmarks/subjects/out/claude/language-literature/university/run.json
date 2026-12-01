@@ -1,0 +1,83 @@
+{
+  "format": 4,
+  "cell": "language-literature/university",
+  "fingerprint": "20d3f2b326981f6a03eb46c31747e1cc664f235d84a7b78afe27406f24274541",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the narrator's grammar spans she and would leave, and Mara's evaluative spans Of course and just, marked in the one unquoted sentence. → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-text\",\"caption\":\"caption\",\"fields\":{\"passage\":\"excerpt\",\"annotations\":[\"course-span\",\"timing-span\",\"pronoun-span\",\"tense-span\"]}}},{\"readerMustSee\":\"The reader must see the narrator's grammar (third person, past-oriented) and Mara's idiom (resigned evaluation) both feeding one combined sentence that has neither quotation nor an explicit reporting clause. → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"rule\",\"fields\":{\"relationships\":[\"a\",\"b\"],\"entities\":[\"frame\",\"voice\",\"line\"]}}}]}",
+      "elapsedMs": 8177
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-text",
+          "caption": "caption",
+          "fields": {
+            "passage": "excerpt",
+            "annotations": [
+              "course-span",
+              "timing-span",
+              "pronoun-span",
+              "tense-span"
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see the narrator's grammar spans she and would leave, and Mara's evaluative spans Of course and just, marked in the one unquoted sentence. → built-in",
+        "ok": true,
+        "requestedKind": "annotated-text",
+        "kind": "annotated-text",
+        "revision": "3f94b80f932a01d84ffefb0989508d9f5fc3bd7bcbd025d786ceef68989f4920",
+        "identity": "154a45a318a037521936fa94900e2fa96f0ef71c36fba4574c34ac4e5fba50d0",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "rule",
+          "fields": {
+            "relationships": [
+              "a",
+              "b"
+            ],
+            "entities": [
+              "frame",
+              "voice",
+              "line"
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see the narrator's grammar (third person, past-oriented) and Mara's idiom (resigned evaluation) both feeding one combined sentence that has neither quotation nor an explicit reporting clause. → built-in",
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "1d242e2e28108de59b05f1bca416e15678809006633915333b3adde6594dba27",
+        "identity": "3dbb17e0281e15dc952b1156bac4a7cd96c3b18b6d0577cb343861f7fdafeb8c",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 3415
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

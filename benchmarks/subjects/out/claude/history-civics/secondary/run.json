@@ -1,0 +1,83 @@
+{
+  "format": 4,
+  "cell": "history-civics/secondary",
+  "fingerprint": "fa5946195de793fe4777047b28f79bd6036cddce0d0af839e500d47a1bd408fa",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the Congress route and the Convention route both converging on a separate Proposed amendment stage, noted as not yet part of the Constitution. That stage is followed by a separate Ratification stage, where three fourths of the states ratify, and only then by Amendment takes effect. A successful proposal is therefore only the first of two decisions → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"block-diagram\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\",\"c\",\"d\"],\"stages\":[[\"houses\",\"convention\"],[\"proposal\"],[\"ratify\"],[\"effect\"]]}}}]}",
+      "elapsedMs": 6347
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"block-diagram\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\",\"c\",\"d\"],\"stages\":[[\"houses\",\"convention\"],[\"proposal\"],[\"ratify\"],[\"effect\"]]}}]",
+      "elapsedMs": 3889
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "block-diagram",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "stages": [
+              [
+                "houses",
+                "convention"
+              ],
+              [
+                "proposal"
+              ],
+              [
+                "ratify"
+              ],
+              [
+                "effect"
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "block-diagram",
+        "kind": "block-diagram",
+        "revision": "ce9aa8735ea544c0f769ed0c0a376454b4b01e72df8a44eb581a10291a19fe06",
+        "identity": "5a549d9d52ada26475f749643048e61bd957a1a6f900a476e031401e0e65c20f",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3567
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

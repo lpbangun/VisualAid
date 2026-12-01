@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "09b1cea7f58abc55227c0fa00c1a4ebafa6f41e9f20cc8d2f6632851fa4da050",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The flow shows the right order, Request → Proposal → Public comments → Council vote → Signs, and the link 'If the proposal passes, staff put up signs' shows that the vote must pass first; however, the labels repeat the box text (for example, 'Councillors vote after hearing comments · Councillors vote after hearing comments.'), which clutters the figure for primary learners, and the figure does not label the proposing, deciding and putting-into-practice stages as separate roles.\"}",
+  "elapsedMs": 6238
+}

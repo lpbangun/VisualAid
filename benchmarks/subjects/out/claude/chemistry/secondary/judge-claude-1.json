@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "d64ce068ad91ee1965e7af7a8457a2f7300c62520116bb09f0cf636d8f0d218f",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The bars show the correct answer: O₂ falls from 2 to 0 and H₂O rises from 0 to 4. However, the chart doesn't show the 2 H₂ + 1 O₂ → 2 H₂O groups or why oxygen allows only 2 groups while hydrogen could supply 3, so the limiting relation is only stated in text. The difference callouts also sit above the chart, away from their rows, so the reader has to work out which bars they refer to.\"}",
+  "elapsedMs": 9103
+}

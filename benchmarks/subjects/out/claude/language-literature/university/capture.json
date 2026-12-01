@@ -1,0 +1,92 @@
+{
+  "signature": "0ac607f2591b9912a2cdabdfdaffc4ac95328bbcee71f467d6598f43bb0552d9",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Of course the last train would leave just as she arrived."
+      },
+      {
+        "type": "list",
+        "items": [
+          "“Of course” — Of course and just can express Mara’s resignation.",
+          "“would leave” — Third person she and past-oriented would leave.",
+          "“just” — Of course and just can express Mara’s resignation.",
+          "“she” — Third person she and past-oriented would leave."
+        ],
+        "ordered": true
+      }
+    ],
+    "2": [
+      {
+        "type": "list",
+        "items": [
+          "1. Narrator’s grammar: Third person she and past-oriented would leave.",
+          "2. Mara’s idiom: Of course and just can express Mara’s resignation.",
+          "3. Combined sentence: There is neither quotation nor explicit reporting clause."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. Narrator’s grammar · 3. Combined sentence (Link): The sentence retains third person and a past viewpoint.",
+          "2. Mara’s idiom · 3. Combined sentence (Link): The evaluation can be heard as the character’s."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 31,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 31,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    },
+    "2": {
+      "390": {
+        "textBoxes": 19,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "Narrator grammar coexists with Mara’s evaluative idiom.",
+            "Narrator grammar coexists with Mara’s evaluative idiom."
+          ],
+          [
+            "Narrator’s grammar",
+            "Narrator’s grammar"
+          ]
+        ],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 15,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

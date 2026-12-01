@@ -1,0 +1,168 @@
+{
+  "format": 4,
+  "cell": "history-civics/primary",
+  "fingerprint": "e7fb8b356049b90f2d63de1da77c67afa85250dac81fb936d795c98763697b61",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see one ordered chain: Request → Proposal → Public comments → Council vote → Signs. Three steps are picked out. The Proposal is where the rule is written. The Council vote is where it is decided. The Signs are where it is put into practice. The arrows show that the signs come only after the vote passes, and the vote comes only after the comments → cause, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"idea\",\"draft\",\"hear\",\"vote\",\"sign\"],\"links\":[\"a\",\"b\",\"c\",\"d\"],\"relations\":[{\"type\":\"landmark\",\"from\":2,\"label\":\"draft-label\"},{\"type\":\"landmark\",\"from\":4,\"label\":\"vote-label\"},{\"type\":\"landmark\",\"from\":5,\"label\":\"sign-label\"},{\"type\":\"cause\",\"from\":3,\"to\":4,\"relation\":\"c\",\"label\":\"c-fact\"},{\"type\":\"cause\",\"from\":4,\"to\":5,\"relation\":\"d\",\"label\":\"d-fact\"}]}}}]}\n```",
+      "elapsedMs": 8943
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"idea\",\"draft\",\"hear\",\"vote\",\"sign\"],\"links\":[\"a\",\"b\",\"c\",\"d\"],\"relations\":[{\"type\":\"landmark\",\"from\":2,\"label\":\"draft-label\"},{\"type\":\"landmark\",\"from\":4,\"label\":\"vote-label\"},{\"type\":\"landmark\",\"from\":5,\"label\":\"sign-label\"},{\"type\":\"cause\",\"from\":3,\"to\":4,\"relation\":\"c\",\"label\":\"c-fact\"},{\"type\":\"cause\",\"from\":4,\"to\":5,\"relation\":\"d\",\"label\":\"d-fact\"}]}}]",
+      "elapsedMs": 6112
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "idea",
+              "draft",
+              "hear",
+              "vote",
+              "sign"
+            ],
+            "links": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 2,
+                "label": "draft-label"
+              },
+              {
+                "type": "landmark",
+                "from": 4,
+                "label": "vote-label"
+              },
+              {
+                "type": "landmark",
+                "from": 5,
+                "label": "sign-label"
+              },
+              {
+                "type": "cause",
+                "from": 3,
+                "to": 4,
+                "relation": "c",
+                "label": "c-fact"
+              },
+              {
+                "type": "cause",
+                "from": 4,
+                "to": 5,
+                "relation": "d",
+                "label": "d-fact"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "flow",
+        "kind": "flow",
+        "revision": "7e1a1b3585508018fb6e790c6d86c9c925251798e0b23e33005bb3e30ce94bc8",
+        "identity": "4d64060ea3a47045fc6ce498fd045c33253398e05d0cd627823703647568cb54",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "flow",
+        "kind": "flow",
+        "revision": "9e8b9a949354a2140fdb94aabda6f99055c4ab8af5dbd832b4fd75130eb3b7d7",
+        "identity": "056ad23115a203443c79cfc1d554b2d8d21b8176dd6bec6c43d530330e6d159a",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "idea",
+              "draft",
+              "hear",
+              "vote",
+              "sign"
+            ],
+            "links": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 2,
+                "label": "draft-detail"
+              },
+              {
+                "type": "landmark",
+                "from": 4,
+                "label": "vote-detail"
+              },
+              {
+                "type": "landmark",
+                "from": 5,
+                "label": "sign-detail"
+              },
+              {
+                "type": "cause",
+                "from": 3,
+                "to": 4,
+                "relation": "c",
+                "label": "c-fact"
+              },
+              {
+                "type": "cause",
+                "from": 4,
+                "to": 5,
+                "relation": "d",
+                "label": "d-fact"
+              }
+            ]
+          }
+        },
+        "turn": 2,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"idea\",\"draft\",\"hear\",\"vote\",\"sign\"],\"links\":[\"a\",\"b\",\"c\",\"d\"],\"relations\":[{\"type\":\"landmark\",\"from\":2,\"label\":\"draft-detail\"},{\"type\":\"landmark\",\"from\":4,\"label\":\"vote-detail\"},{\"type\":\"landmark\",\"from\":5,\"label\":\"sign-detail\"},{\"type\":\"cause\",\"from\":3,\"to\":4,\"relation\":\"c\",\"label\":\"c-fact\"},{\"type\":\"cause\",\"from\":4,\"to\":5,\"relation\":\"d\",\"label\":\"d-fact\"}]}}}]",
+    "elapsedMs": 7445
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "revised"
+    }
+  ]
+}

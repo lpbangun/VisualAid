@@ -1,0 +1,154 @@
+{
+  "format": 4,
+  "cell": "chemistry/secondary",
+  "fingerprint": "ee08c325dc917fbe6a664cc1b420662cf4c6373501f9ff785266ab134ef7b37b",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see each species before and after on one zero-based count scale. Oxygen falls from 2 to 0 and is marked as the species that runs out. Hydrogen falls by 4 and leaves 2. Water rises by 4. The 2 oxygen molecules are marked as setting two complete reaction groups → difference, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"before\",\"after\"],\"relations\":[{\"type\":\"difference\",\"from\":2,\"series\":1,\"to\":2,\"otherSeries\":2,\"value\":-2},{\"type\":\"difference\",\"from\":1,\"series\":1,\"to\":1,\"otherSeries\":2,\"value\":-4},{\"type\":\"difference\",\"from\":3,\"series\":1,\"to\":3,\"otherSeries\":2,\"value\":4},{\"type\":\"landmark\",\"from\":2,\"series\":2,\"label\":\"limiting\"},{\"type\":\"landmark\",\"from\":2,\"series\":1,\"label\":\"groups\"}]}}},{\"readerMustSee\":\"The reader must see the starting tokens split into reaction-group shares. The 6 H₂ divide into three pairs, enough for 3 groups. The 2 O₂ divide into two single shares, enough for only 2 groups. The smaller allowed number of groups, set by oxygen, is marked as limiting, with four water molecules forming → group, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"bar\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"before\",\"relations\":[{\"type\":\"group\",\"from\":1,\"to\":1,\"value\":6,\"size\":2},{\"type\":\"group\",\"from\":2,\"to\":2,\"value\":2,\"size\":1},{\"type\":\"landmark\",\"from\":1,\"to\":2,\"label\":\"groups\"},{\"type\":\"landmark\",\"from\":2,\"label\":\"limiting\"}]}}}]}\n```",
+      "elapsedMs": 24353
+    },
+    {
+      "raw": "```json\n[\n  {\n    \"version\": 1,\n    \"task\": \"answer\",\n    \"kind\": \"grouped-bar\",\n    \"caption\": \"caption\",\n    \"fields\": {\n      \"datasets\": [\"before\", \"after\"],\n      \"relations\": [\n        {\n          \"type\": \"difference\",\n          \"from\": 1,\n          \"to\": 1,\n          \"series\": 1,\n          \"otherSeries\": 2,\n          \"value\": -4\n        },\n        {\n          \"type\": \"difference\",\n          \"from\": 2,\n          \"to\": 2,\n          \"series\": 1,\n          \"otherSeries\": 2,\n          \"value\": -2\n        },\n        {\n          \"type\": \"difference\",\n          \"from\": 3,\n          \"to\": 3,\n          \"series\": 1,\n          \"otherSeries\": 2,\n          \"value\": 4,\n          \"label\": \"groups\"\n        },\n        {\n          \"type\": \"landmark\",\n          \"from\": 2,\n          \"series\": 2,\n          \"label\": \"limiting\"\n        }\n      ]\n    }\n  }\n]\n```",
+      "elapsedMs": 12296
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "grouped-bar",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "before",
+              "after"
+            ],
+            "relations": [
+              {
+                "type": "difference",
+                "from": 1,
+                "to": 1,
+                "series": 1,
+                "otherSeries": 2,
+                "value": -4
+              },
+              {
+                "type": "difference",
+                "from": 2,
+                "to": 2,
+                "series": 1,
+                "otherSeries": 2,
+                "value": -2
+              },
+              {
+                "type": "difference",
+                "from": 3,
+                "to": 3,
+                "series": 1,
+                "otherSeries": 2,
+                "value": 4,
+                "label": "groups"
+              },
+              {
+                "type": "landmark",
+                "from": 2,
+                "series": 2,
+                "label": "limiting"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "grouped-bar",
+        "kind": "grouped-bar",
+        "revision": "d723d8ee42d545eb934b35f1fe1613df4d29b9d4101a46763beeeafe21335a9e",
+        "identity": "24179e3ed1df41bb96d6806d14ebbb5dbbf5b05e7b808be1bd5ea27189b6045a",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "grouped-bar",
+        "kind": "grouped-bar",
+        "revision": "9c1704b9a9d84fe59657a5bdae6028c6b0b3de2058cec831684020002077d051",
+        "identity": "10b7c242d9d7c75342e3f837d6471358bc3cfe5eaa9688d3bdb166081676fe98",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "grouped-bar",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "before",
+              "after"
+            ],
+            "relations": [
+              {
+                "type": "difference",
+                "from": 1,
+                "to": 1,
+                "series": 1,
+                "otherSeries": 2,
+                "value": -4
+              },
+              {
+                "type": "difference",
+                "from": 2,
+                "to": 2,
+                "series": 1,
+                "otherSeries": 2,
+                "value": -2,
+                "label": "groups"
+              },
+              {
+                "type": "difference",
+                "from": 3,
+                "to": 3,
+                "series": 1,
+                "otherSeries": 2,
+                "value": 4
+              },
+              {
+                "type": "landmark",
+                "from": 2,
+                "series": 2,
+                "label": "limiting"
+              }
+            ]
+          }
+        },
+        "turn": 2,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"before\",\"after\"],\"relations\":[{\"type\":\"difference\",\"from\":1,\"to\":1,\"series\":1,\"otherSeries\":2,\"value\":-4},{\"type\":\"difference\",\"from\":2,\"to\":2,\"series\":1,\"otherSeries\":2,\"value\":-2,\"label\":\"groups\"},{\"type\":\"difference\",\"from\":3,\"to\":3,\"series\":1,\"otherSeries\":2,\"value\":4},{\"type\":\"landmark\",\"from\":2,\"series\":2,\"label\":\"limiting\"}]}}}]",
+    "elapsedMs": 8050
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "revised"
+    }
+  ]
+}

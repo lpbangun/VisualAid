@@ -1,0 +1,116 @@
+{
+  "format": 4,
+  "cell": "statistics/university",
+  "fingerprint": "449e018f85e371e3e6f75d602177594a74778830ac66d82cff41159dcb2d1e3f",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see all 1000 parcels as equal units, where the 18 true flags and 49 false flags together form the 67-flag denominator. Inside that group, 18 is less than 49, so only 18/67 ≈ 26.9% of flags are true. The few defective parcels are swamped by false flags drawn from the much larger good pool → group, comparison, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"all\",\"mode\":\"grid\",\"relations\":[{\"type\":\"group\",\"from\":1,\"to\":2,\"value\":67,\"label\":\"sum\"},{\"type\":\"comparison\",\"from\":1,\"to\":2,\"operator\":\"less\"},{\"type\":\"landmark\",\"from\":1,\"label\":\"posterior\"}]}}},{\"readerMustSee\":\"The reader must see the restricted denominator of 67 positive flags only, with 18 true and 49 false flags as equal units. The true flags are the smaller part, giving 18/67 ≈ 26.9% → group, comparison, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"posterior\",\"fields\":{\"dataset\":\"flags\",\"mode\":\"grid\",\"relations\":[{\"type\":\"group\",\"from\":1,\"to\":2,\"value\":67,\"label\":\"sum\"},{\"type\":\"comparison\",\"from\":1,\"to\":2,\"operator\":\"less\"},{\"type\":\"landmark\",\"from\":1,\"label\":\"posterior\"}]}}}]}",
+      "elapsedMs": 17807
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"posterior\",\"fields\":{\"dataset\":\"all\",\"mode\":\"grid\",\"relations\":[{\"type\":\"group\",\"from\":1,\"to\":2,\"value\":67,\"label\":\"sum\"},{\"type\":\"comparison\",\"from\":1,\"to\":2,\"operator\":\"less\",\"label\":\"posterior\"}]}}]",
+      "elapsedMs": 10534
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "posterior",
+          "fields": {
+            "dataset": "all",
+            "mode": "grid",
+            "relations": [
+              {
+                "type": "group",
+                "from": 1,
+                "to": 2,
+                "value": 67,
+                "label": "sum"
+              },
+              {
+                "type": "comparison",
+                "from": 1,
+                "to": 2,
+                "operator": "less",
+                "label": "posterior"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "b1f3c27afd16f68e7f38cf56e8aa4937b620a57cf2f483ce1805db59c0f7edc1",
+        "identity": "b2bd40d56d96174c634bd503ad3118a3b09bfd9c1ba9ba4cd38afb01cd06240b",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "b1742b4a1abfbe33e0bbf073694d85ee3f5c2f8bc640170710f2d3021c62a029",
+        "identity": "9b7a77b56d7dcb55c6f13e172b3870acb347914a25b081ff0a8ce83b38c79d59",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "posterior",
+          "fields": {
+            "dataset": "all",
+            "mode": "bar",
+            "relations": [
+              {
+                "type": "group",
+                "from": 1,
+                "to": 2,
+                "value": 67,
+                "label": "sum"
+              },
+              {
+                "type": "comparison",
+                "from": 1,
+                "to": 2,
+                "operator": "less",
+                "label": "posterior"
+              }
+            ]
+          }
+        },
+        "turn": 2,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"posterior\",\"fields\":{\"dataset\":\"all\",\"mode\":\"bar\",\"relations\":[{\"type\":\"group\",\"from\":1,\"to\":2,\"value\":67,\"label\":\"sum\"},{\"type\":\"comparison\",\"from\":1,\"to\":2,\"operator\":\"less\",\"label\":\"posterior\"}]}}}]",
+    "elapsedMs": 14160
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "revised"
+    }
+  ]
+}

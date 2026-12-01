@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "36e718533387fdc0c3201521c07eb79d789a3ac7126a0c852a89056f4d0a675e",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The text flow shows the answer clearly: 'Solid grains ↓ The grains dissolve in the water', then 'Salt solution', then the evaporation arrow to 'Solid salt', plus a note that the salt is still present in the clear solution; but the picture above it is just an ellipse marked '1' stacked on two plain boxes with no arrows, which could read as salt sitting at the bottom of the cup, and several label borders cut through the text.\"}",
+  "elapsedMs": 9328
+}

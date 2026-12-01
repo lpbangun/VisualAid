@@ -1,0 +1,188 @@
+{
+  "format": 4,
+  "cell": "chemistry/university",
+  "fingerprint": "bf863b997491c47478955700388cb46ddf140213de805557ac7101524123bab2",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see that the concentration curve halves over each 2 min interval (8 to 4) while its absolute drops shrink (−4 mmol/L in the first half-life versus −0.5 mmol/L in the last), and that the paired log₂ ratio series turns the same samples into a straight line falling with slope −0.5 per minute → ratio, difference, slope, paired-scale\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"concentration\",\"logarithm\"],\"relations\":[{\"type\":\"paired-scale\",\"series\":1,\"otherSeries\":2,\"operator\":\"log2\"},{\"type\":\"ratio\",\"series\":1,\"from\":1,\"to\":2,\"value\":0.5,\"label\":\"delta\"},{\"type\":\"difference\",\"series\":1,\"from\":1,\"to\":2,\"value\":-4},{\"type\":\"difference\",\"series\":1,\"from\":4,\"to\":5,\"value\":-0.5},{\"type\":\"slope\",\"series\":2,\"from\":1,\"to\":5,\"value\":-0.5,\"label\":\"log\"}]}}}]}\n```",
+      "elapsedMs": 17958
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"concentration\",\"logarithm\"],\"relations\":[{\"type\":\"paired-scale\",\"series\":1,\"otherSeries\":2,\"operator\":\"log2\",\"label\":\"log\"},{\"type\":\"ratio\",\"from\":1,\"to\":2,\"value\":0.5,\"series\":1,\"label\":\"delta\"},{\"type\":\"difference\",\"from\":1,\"to\":2,\"value\":-4,\"series\":1,\"label\":\"delta\"},{\"type\":\"difference\",\"from\":4,\"to\":5,\"value\":-0.5,\"series\":1,\"label\":\"delta\"},{\"type\":\"slope\",\"from\":1,\"to\":5,\"value\":-0.5,\"series\":2,\"label\":\"log\"}]}}]",
+      "elapsedMs": 8713
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"value-table\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"concentration\",\"logarithm\"],\"relations\":[{\"type\":\"paired-scale\",\"series\":1,\"otherSeries\":2,\"operator\":\"log2\",\"label\":\"log\"},{\"type\":\"ratio\",\"from\":1,\"to\":2,\"value\":0.5,\"series\":1,\"label\":\"delta\"},{\"type\":\"difference\",\"from\":1,\"to\":2,\"value\":-4,\"series\":1,\"label\":\"delta\"},{\"type\":\"difference\",\"from\":4,\"to\":5,\"value\":-0.5,\"series\":1,\"label\":\"delta\"},{\"type\":\"increment\",\"from\":1,\"to\":5,\"value\":-1,\"series\":2,\"label\":\"log\"}]}}]\n```",
+      "elapsedMs": 7918
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "multi-line",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "concentration",
+              "logarithm"
+            ],
+            "relations": [
+              {
+                "type": "paired-scale",
+                "series": 1,
+                "otherSeries": 2,
+                "operator": "log2",
+                "label": "log"
+              },
+              {
+                "type": "ratio",
+                "from": 1,
+                "to": 2,
+                "value": 0.5,
+                "series": 1,
+                "label": "delta"
+              },
+              {
+                "type": "difference",
+                "from": 1,
+                "to": 2,
+                "value": -4,
+                "series": 1,
+                "label": "delta"
+              },
+              {
+                "type": "difference",
+                "from": 4,
+                "to": 5,
+                "value": -0.5,
+                "series": 1,
+                "label": "delta"
+              },
+              {
+                "type": "slope",
+                "from": 1,
+                "to": 5,
+                "value": -0.5,
+                "series": 2,
+                "label": "log"
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "multi-line",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "dataset-mismatch",
+            "path": "/fields/datasets/1",
+            "message": "Choose series with the same measure and units, and the same x axis if it is plotted.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "value-table",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "concentration",
+              "logarithm"
+            ],
+            "relations": [
+              {
+                "type": "paired-scale",
+                "series": 1,
+                "otherSeries": 2,
+                "operator": "log2",
+                "label": "log"
+              },
+              {
+                "type": "ratio",
+                "from": 1,
+                "to": 2,
+                "value": 0.5,
+                "series": 1,
+                "label": "delta"
+              },
+              {
+                "type": "difference",
+                "from": 1,
+                "to": 2,
+                "value": -4,
+                "series": 1,
+                "label": "delta"
+              },
+              {
+                "type": "difference",
+                "from": 4,
+                "to": 5,
+                "value": -0.5,
+                "series": 1,
+                "label": "delta"
+              },
+              {
+                "type": "increment",
+                "from": 1,
+                "to": 5,
+                "value": -1,
+                "series": 2,
+                "label": "log"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "value-table",
+        "kind": "value-table",
+        "revision": "14819e7471e6e8b764f7711a6b59237ebd571777125dbf8a6e7f55ea35d08808",
+        "identity": "89d6a2559c8fd20008a05651d63af9e74e84ae409cc65ca27e0bc716ccab780e",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"concentration\",\"logarithm\"],\"relations\":[{\"type\":\"paired-scale\",\"series\":1,\"otherSeries\":2,\"operator\":\"log2\",\"label\":\"log\"},{\"type\":\"ratio\",\"from\":1,\"to\":2,\"value\":0.5,\"series\":1,\"label\":\"delta\"},{\"type\":\"difference\",\"from\":1,\"to\":2,\"value\":-4,\"series\":1,\"label\":\"delta\"},{\"type\":\"difference\",\"from\":4,\"to\":5,\"value\":-0.5,\"series\":1,\"label\":\"delta\"},{\"type\":\"slope\",\"from\":1,\"to\":5,\"value\":-0.5,\"series\":2,\"label\":\"log\"}]}}}]",
+    "elapsedMs": 12337
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "rejected",
+      "diagnostics": [
+        {
+          "code": "dataset-mismatch",
+          "path": "/fields/datasets/1",
+          "message": "Choose series with the same measure and units, and the same x axis if it is plotted.",
+          "repair": "Use the discovered schema and the current host brief.",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "3d5efe4b6ad78f0408bae968ed0c0a5b0dcc0f548303fcdb2f54196fa30249e6",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The plot shows the bundles (0,6), (2,3) and (4,0), and a step bracket goes from Point 2 down to Point 3 with the label 'Two more rides use the tickets for three snacks · −3', so the 3-snack trade is visible. However, the bracket starts slightly above the Point 2 dot, the +2 rides step has no label, Point 1 has no label on the plot, and the abstract 'Point 2/Point 3' labels and the '−3' are a stretch for primary learners.\"}",
+  "elapsedMs": 7427
+}

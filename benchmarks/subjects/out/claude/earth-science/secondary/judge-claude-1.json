@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "ed0569fdb572f6a73a66002d2066da143affe176c4bf9617541fa3e72b3b5b3c",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The profile clearly shows the steeper early stretch and labels the gradients 1/2 and 1/6 with the 'three times as steep' takeaway, but the contour part is only implied: the +10 m steps show 20 m versus 60 m of horizontal distance, yet nothing labels these as contour spacing, and the stacked '+10 m each step' bracket near the origin is cluttered.\"}",
+  "elapsedMs": 8092
+}

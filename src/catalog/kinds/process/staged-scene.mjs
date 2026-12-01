@@ -88,6 +88,7 @@ export function render({ parts, relations, stages, lock }) {
     if (r.kind==='flow') tips.push(`<g ${link(key)}>${arrow(ex,ey,dx,dy,'p-connector-tip')}</g>`);
     return part(`<path class="p-connector" data-va-hue="blue" d="M ${sx} ${sy} L ${ex} ${ey}"${r.kind==='linked'?' stroke-dasharray="6 4"':''}/>`,key,`${a.label} ${r.kind==='flow'?'→':'—'} ${b.label}`,[['',r.text]],{x:(sx+ex)/2,y:(sy+ey)/2,route:[[sx,sy],[ex,ey]],order:parts.length+i,readoutOnly:true});
   }).join('');
+  const keyed = [];
   const drawings = [...parts].sort((a,b)=>b.width*b.height-a.width*a.height).map(p=>{
     const [x,y]=center(p),i=parts.indexOf(p),contains=relations.some(r=>r.kind==='inside'&&r.to===p.id);
     const available=p.width*(p.shape==='diamond'?.60:p.shape==='ellipse'?.82:.93)-4;
@@ -95,31 +96,32 @@ export function render({ parts, relations, stages, lock }) {
     const wrap=words.slice(1).map((_,j)=>[words.slice(0,j+1).join(' '),words.slice(j+1).join(' ')]);
     const labels=contains ? [i+1] : [[p.label],...wrap].find(lines=>lines.every(line=>widthOf(line,17)<=available)) ?? [i+1];
     const lines = labels.length>1 && p.height<53 ? [i+1]:labels;
+    if (typeof lines[0] === 'number') keyed.push(p);
+    const [dotX,dotY] = p.shape==='box' ? [p.x+8,p.y+8] : [x,p.y+8];
+    const marker=`<circle class="p-active-dot" cx="${dotX}" cy="${dotY}" r="3.5" aria-hidden="true" pointer-events="none"/>`;
     const geometry=shape(p).replace(/^<[a-z]+/,tag=>`${tag} data-va-ring-under${p.shape==='diamond'?' data-va-ring-expand':''}`);
-    return `<g data-scene-part="${p.id}"${stages[0].focus.includes(p.id)?' class="p-active"':''}>${part(geometry,p.id,p.label,[['',p.description]],{x,y,order:i,readoutOnly:true})}<g ${link(p.id)}>${lines.map((label,j)=>text(x,(contains?p.y+13:y)+(j-(lines.length-1)/2)*25,String(label),'p-direct')).join('')}</g></g>`;
+    return `<g data-scene-part="${p.id}"${stages[0].focus.includes(p.id)?' class="p-active"':''}>${part(geometry,p.id,p.label,[['',p.description]],{x,y,order:i,readoutOnly:true})}<g ${link(p.id)}>${lines.map((label,j)=>text(x,(contains?p.y+13:y)+(j-(lines.length-1)/2)*25,String(label),'p-direct')).join('')}</g>${marker}</g>`;
   }).join('');
   // Keep the authored coordinate system (including inspector anchors) while
   // trimming unused rows. Both the crop and its clearance stay fixed by stage.
   const top = Math.max(0, Math.min(...parts.map(p => p.y)) - 22);
   const bottom = Math.min(260, Math.max(...parts.map(p => p.y + p.height)) + 22);
   const renderScene=`<svg ${svgPlot} class="p-figure" viewBox="0 ${top} 480 ${bottom-top}" aria-hidden="true">${connectors}${drawings}<g data-va-arrowheads>${tips.join('')}</g></svg>`;
-  const controls=`<div class="p-stage-deck"><form data-scene-control hidden>${segments('Stage', stages.map(({label},i)=>[i,label]))}</form><div class="va-segmented" data-scene-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>`;
+  const controls=`<div class="p-stage-deck" data-scene-navigation hidden><button type="button" aria-label="← Previous">←</button><select data-scene-control aria-label="Stage">${stages.map(({label},i)=>`<option value="${i}">${escape(label)}</option>`).join('')}</select><button type="button" aria-label="Next →">→</button></div>`;
   const frames=lock?stages.map((_,i)=>`<div data-canal-stage="${i}"${i?' hidden':''}>${canalLock(lock,parts,i)}</div>`).join(''):renderScene;
-  const keys=lock?'':`<ul class="diagram-key" aria-label="Scene parts">${parts.map((p,i)=>`<li class="diagram-key-row" ${link(p.id)}>${p.shape==='diamond'?'◇ ':p.shape==='ellipse'?'○ ':''}${bdi(p.label)}</li>`).join('')}</ul>`;
+  const keys=lock||!keyed.length?'':`<ul class="diagram-key" aria-label="Scene parts">${keyed.map(p=>`<li class="diagram-key-row" ${link(p.id)}><strong>${parts.indexOf(p)+1}</strong> ${bdi(p.label)}</li>`).join('')}</ul>`;
   return controls+diagram(frames+`<div data-va-tip-lane></div>`+keys+`<ol class="p-scene-static" data-scene-static>${stages.map(s=>`<li><strong>${bdi(s.label)}</strong> — ${bdi(s.description)}</li>`).join('')}</ol>
     <div class="p-scene-note" data-scene-note data-va-axis-label aria-live="polite" hidden><strong></strong><p></p></div>`, 'Inspect the scene parts', 'p-scene-diagram');
 }
-import { segments } from '../../lib/presentation.mjs';
-
 export function mount(root, spec, runtime) {
-  const control = root.querySelector('[data-scene-control]'), choices = [...control.querySelectorAll('input')];
-  const selected = () => Number(control.querySelector('input:checked').value);
+  const control = root.querySelector('[data-scene-control]');
+  const selected = () => control.selectedIndex;
   const note = root.querySelector('[data-scene-note]'), summary = root.querySelector('[data-scene-static]');
   const navigation = root.querySelector('[data-scene-navigation]');
   const [previous, next] = navigation.querySelectorAll('button');
   const parts = Array.from(root.querySelectorAll('[data-scene-part]'));
   const frames = [...root.querySelectorAll('[data-canal-stage]')];
-  if (!choices.length || !note || !summary) throw new TypeError('Missing staged scene markup or data.');
+  if (!control.options.length || !note || !summary) throw new TypeError('Missing staged scene markup or data.');
   const [label, description] = note.children;
   function show() {
     const i = selected(), stage = spec.stages[i];
@@ -133,23 +135,22 @@ export function mount(root, spec, runtime) {
     description.textContent = stage.description;
   }
   const move = delta => {
-    const choice = choices[Math.max(0, Math.min(spec.stages.length - 1, selected() + delta))];
-    choice.checked = true;
+    control.selectedIndex = Math.max(0, Math.min(spec.stages.length - 1, selected() + delta));
     show();
-    if ((delta < 0 ? previous : next).disabled) choice.focus();
+    if ((delta < 0 ? previous : next).disabled) control.focus();
   };
   const back = () => move(-1), advance = () => move(1);
-  choices[0].checked = true;
-  show(); summary.hidden = true; control.hidden = false; note.hidden = false; navigation.hidden = false;
+  control.selectedIndex = 0;
+  show(); summary.hidden = true; note.hidden = false; navigation.hidden = false;
   const dispose = runtime?.mountKind('flow',root,null);
   control.addEventListener('change', show);
   previous.addEventListener('click', back); next.addEventListener('click', advance);
   return () => {
     dispose?.();
     control.removeEventListener('change', show);
-    choices[0].checked = true; show();
+    control.selectedIndex = 0; show();
     previous.removeEventListener('click', back); next.removeEventListener('click', advance);
-    control.hidden = true; summary.hidden = false; note.hidden = true; navigation.hidden = true;
+    summary.hidden = false; note.hidden = true; navigation.hidden = true;
     previous.disabled = next.disabled = false;
     for (const child of note.children) child.textContent = '';
   };
@@ -158,17 +159,17 @@ export const styles = stylesFor(id) + canalStyles + visualStyles(id, `
 & .p-scene-diagram, & .p-stage-deck { max-inline-size: 36rem; margin-inline:auto; }
 & .p-figure { max-inline-size: 31rem; }
 & .p-figure.canal-lock { max-inline-size: 28rem; }
-& .p-figure .p-direct { font: 600 18px var(--va-sans); }
+& .p-figure .p-direct { font: 600 19px var(--va-sans); }
 @media (min-width: 600px) { & .p-figure .p-direct { font-size:17px; } }
 & .p-connector { fill:none; stroke:var(--va-blue-ink); stroke-width:2; stroke-linecap:round; vector-effect:non-scaling-stroke; pointer-events:stroke; }
 & .p-connector-tip { fill:var(--va-blue-ink); }
-& .p-stage-deck:has([data-scene-control]:not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-block: 0 10px; }
-& .p-stage-deck label { margin: 0; min-inline-size: 0; font: 500 14px/1.45 var(--va-sans); }
-& .p-stage-deck :is(button, select) { min-block-size: 36px; font: 14px/1.35 'Inter Tight', system-ui, sans-serif; }
-& .p-step-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+& .p-stage-deck { display:grid; grid-template-columns:36px minmax(0,1fr) 36px; align-items:center; gap:8px; padding-block-end:10px; }
+& .p-stage-deck :is(button, select) { min-block-size:36px; min-inline-size:0; border-radius:6px; border:1px solid var(--va-rule); padding-inline:6px; background:var(--va-paper); color:var(--va-ink); font:14px/1.35 var(--va-sans); }
 & .p-part { fill: var(--va-paper-2); stroke: var(--va-rule); stroke-width: 1.7; stroke-linejoin: round; transition: fill 180ms ease; }
 @media (prefers-reduced-motion: reduce) { & .p-part { transition: none; } }
-& .p-active .p-part { fill: var(--va-hue-tint); stroke: var(--va-hue-mark); stroke-width: 3.2; stroke-dasharray: 9 5; }
+& .p-active .p-part { fill: var(--va-hue-tint); stroke: var(--va-hue-mark); stroke-width: 3.2; }
+& .p-active-dot { display:none; fill:var(--va-blue-mark); }
+& .p-active .p-active-dot { display:block; }
 & .p-scene-note { border-inline-start: 3px solid var(--va-blue-mark); padding: 8px 10px; margin-block: 5px 0; min-block-size:5em; background:var(--va-paper); }
 & .p-scene-note strong { font-weight:650; color:var(--va-blue-ink); }
 & .p-scene-note > p { margin-block: .15rem; }

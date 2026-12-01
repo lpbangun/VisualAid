@@ -45,7 +45,7 @@ export function render({ sets, regions }) {
   const fill = regions.map(({ mask, code, members }) => {
     const includes=membership(mask), hue=hues[includes[0]]??palette(0,1), [x,y]=positions[mask];
     const label=includes.map(i=>sets[i].name).join(' + ')||'Outside all sets';
-    return part(`<path class="st-region st-region-${includes.length}" data-va-hue="${hue.id}" fill-rule="evenodd" d="${paths[mask]}"/>`, `region-${mask}`, `${code} · ${label}`, [['Count',members.length],['Members',members.join(', ')||'None']],{x,y,order:sets.length+mask,hue:hue.id});
+    return part(`<path data-va-region-highlight="set" class="st-region st-region-${includes.length}" data-va-hue="${hue.id}" fill-rule="evenodd" d="${paths[mask]}"/>`, `region-${mask}`, `${code} · ${label}`, [['Count',members.length],['Members',members.join(', ')||'None']],{x,y,order:sets.length+mask,hue:hue.id,swatches:includes.length ? includes.map(i=>hues[i].id) : ['neutral']});
   }).join('');
   const labels = regions.map(({mask,members})=>{
     const [x,y]=positions[mask];

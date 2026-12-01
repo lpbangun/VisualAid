@@ -37,6 +37,12 @@ export async function aim(page, mark) {
     if (m && x != null && y != null) return [m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f];
     return [rect.x+rect.width/2,rect.y+rect.height/2];
   };
+  await mark.evaluate(el=>{
+    const viewport=el.closest('.p-strip-scroll');
+    if (!viewport) return;
+    const box=el.getBoundingClientRect(), clip=viewport.getBoundingClientRect();
+    if (box.left<clip.left || box.right>clip.right) viewport.scrollLeft += (box.left+box.right-clip.left-clip.right)/2;
+  });
   const [x,y]=await mark.evaluate(locate);
   let at = [x,y];
   if (y < 80 || y > page.viewportSize().height - 80) {

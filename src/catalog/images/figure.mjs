@@ -34,19 +34,20 @@ export function renderPhoto({ media, description, annotations }, { raster }) {
   // remains the admitted geometry. These are paint exclusions, not facts.
   const avoid = meter ? [[.39,.196,.758,.26],[.132,.28,.299,.311],[.62,.268,.72,.309],
     [.207,.478,.695,.616],[.23,.65,.652,.729],[.407,.862,.554,1],[.143,.373,.308,.419]] : [];
-  const directions = meter ? {register:[0,-1],brand:[0,1],unit:[0,1],plate:[-1,0],disc:[0,-1],arrow:[1,0]} : {};
+  const leaf = media.id === 'leaf-anatomy';
+  const directions = meter ? {register:[0,-1],brand:[0,1],unit:[0,1],plate:[-1,0],disc:[0,-1],arrow:[1,0]} : leaf ? {guard:[-1,0],pore:[1,0]} : {};
   const widths = [310, 345, 395, 455, 520, 590, 680, 780, 880, 990];
   const overlays = widths.map((width, size) => {
     const cap = meter ? width : limit(media) * width / (widths[size+1] ?? 1120);
     return `<div class="im-overlay-${size}">${[marks].map(group => {
       const {svg, raster:r, fullHeight, missing} = renderMarginAnnotations(group, width, ratio * width,
-        {reader:true, avoid, directions, heightLimit:!meter && ratio>1.06 && width>455 ? 480 : Infinity, widthLimit:canCrop ? Math.min(cap,540) : cap});
+        {reader:true, avoid, directions, deepLeaders:leaf, heightLimit:!meter && ratio>1.06 && width>455 ? 480 : Infinity, widthLimit:canCrop ? Math.min(cap,540) : cap});
       const pct = v => `${100*v/width}%`;
       return `<div class="im-annotated" style="--im-offset:${pct(r.y)};--im-left:${pct(r.x)};--im-width:${pct(r.w)};--im-depth:${pct(fullHeight)}"><div class="im-picture${canCrop ? ' im-crop-stoma' : ''}"${canCrop ? ` style="--im-aspect:${1/ratio}"` : ''}>${rasterImage(media,raster)}</div>${svg}</div>${missing}`;
     }).join('')}</div>`;
   }).join('');
   const pictureAndKey = `<div class="im-annotation-stage">${overlays}</div><div class="im-annotation-copy"><p>${escape(description)}</p>${credit(media)}${notes(numberedTextKey(annotations))}</div>`;
-  return host('Inspect image features', `${meter ? `<div class="im-meter-layout">${pictureAndKey}</div>` : pictureAndKey}${lane}`, 1110);
+  return host('Inspect image features', `<div class="im-annotation-layout">${pictureAndKey}</div>${lane}`, 1110);
 }
 
 export function renderFrames(spec, { raster }, mode) {
@@ -145,9 +146,9 @@ ${s} .im-grid, ${s} .im-grid-badges { position:absolute; inset:0; width:100%; he
 ${s} .im-grid-badges { display:grid; place-items:start; padding:0; pointer-events:none; }
 ${s} .im-grid-badges span { margin:4px; }
 ${s} .im-badge { border-width:1.5px; }
-@media (min-width:800px) { ${s} .im-meter-layout { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:24px; align-items:start; } }
-${s} .im-meter-layout .im-annotation-copy > p:first-child { margin-block-start:0; }
-${s} .im-meter-layout .im-annotation-copy { padding-block-start:10px; }
+@media (min-width:800px) { ${s} .im-annotation-layout { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:24px; align-items:start; } }
+${s} .im-annotation-layout .im-annotation-copy > p:first-child { margin-block-start:0; }
+${s} .im-annotation-layout .im-annotation-copy { padding-block-start:10px; }
 ${s} .im-tile { fill:transparent; stroke:var(--va-paper); stroke-width:1.5; paint-order:stroke; vector-effect:non-scaling-stroke; filter:drop-shadow(0 0 1px var(--va-ink)); }
 @media(max-width:620px) { ${s} .im-strip, ${s} .im-split-credits { grid-template-columns:1fr; } }
 `;

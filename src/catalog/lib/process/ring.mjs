@@ -1,11 +1,12 @@
 import { escape } from '../../drawing.mjs';
 import { chip, diagram, link, palette, part, stylesFor, svgPlot } from './inspection.mjs';
+import { widthOf } from '../quantity/chart.mjs';
 
-const xy = (a,r) => [180+r*.87*Math.cos(a),211+r*Math.sin(a)];
+const xy = (a,r) => [180+r*.79*Math.cos(a),235+r*Math.sin(a)];
 const fmt = p => p.map(n=>+n.toFixed(3)).join(' ');
 export function ringDiagram(steps, captions) {
-  const r=140, d=2*Math.PI/steps.length, angle=i=>d*i-Math.PI/2;
-  const halfW=53, halfH=22, height=422, width=360;
+  const r=158, d=2*Math.PI/steps.length, angle=i=>d*i-Math.PI/2;
+  const halfW=53, halfH=22, height=470, width=360;
   const boxes=steps.map((_,i)=>xy(angle(i),r));
   const color=palette(0,1);
   const labelBoxes=[], tips=[], keyed=new Set();
@@ -18,7 +19,7 @@ export function ringDiagram(steps, captions) {
       return out;
     };
     const mid=(a+b)/2,u=border(a,mid,start),v=border(b,mid,end),key=`arc-${i}`;
-    const tip=xy(v,r),t=[-Math.sin(v), Math.cos(v)],n=[-t[1],t[0]];
+    const tip=xy(v,r),t=[-.79*Math.sin(v), Math.cos(v)],n=[-t[1],t[0]];
     const triangle=[tip,[tip[0]-9*t[0]+4*n[0],tip[1]-9*t[1]+4*n[1]],[tip[0]-9*t[0]-4*n[0],tip[1]-9*t[1]-4*n[1]]];
     const [x,y]=xy((u+v)/2,r);
     const samples=Array.from({length:37},(_,j)=>xy(u+j*(v-u)/36,r));
@@ -31,23 +32,47 @@ export function ringDiagram(steps, captions) {
       !labelBoxes.some(b=>Math.abs(cx-b.cx)<(w+b.w)/2+6 && Math.abs(cy-b.cy)<(h+b.h)/2+6);
     let label=captions[i];
     const words=label.split(' ');
-    let w=Math.min(168,Math.max(72,18+Math.max(...words.map(word=>word.length*9)),18+label.length*8.5));
-    let lines=1, line=0;
-    for (const word of words) { const n=word.length*9; if (line && line+n>w-14) {lines++;line=0;} line+=n+4; }
-    let h=Math.max(27,lines*18+9);
-    const candidates=Array.from({length:34},(_,i)=>15+i*10).flatMap(cx=>Array.from({length:40},(_,j)=>16+j*10).map(cy=>[cx,cy]));
-    const distance=([cx,cy])=>Math.hypot(Math.max(0,Math.abs(cx-x)-w/2),Math.max(0,Math.abs(cy-y)-h/2));
-    const penalty=([cx,cy])=>distance([cx,cy]) + .35*Math.hypot(cx-x,cy-y);
-    candidates.sort((a,b)=>penalty(a)-penalty(b));
-    let position=candidates.find(([x,y])=>fits(x,y,w,h));
-    if (!position) { keyed.add(i); label=String(i+1); w=24; h=24; position=candidates.find(([x,y])=>fits(x,y,w,h)); }
+    const widths = [...new Set([120,100,150,85,168].map(w=>Math.ceil(Math.max(...words.map(word=>widthOf(word,16)+10),Math.min(w,widthOf(label,16)+15)))))];
+    const lead = (cx,cy,w,h) => [Math.max(cx-w/2,Math.min(cx+w/2,x)),Math.max(cy-h/2,Math.min(cy+h/2,y))];
+    function locally([cx,cy],w,h) {
+      if (!fits(cx,cy,w,h)) return false;
+      const [tx,ty]=lead(cx,cy,w,h), n=Math.hypot(tx-x,ty-y);
+      if (n>44) return false;
+      for (let j=1;j<=10;j++) {
+        const px=x+(tx-x)*j/10, py=y+(ty-y)*j/10;
+        if (boxes.some(([nx,ny])=>Math.abs(nx-px)<halfW+4 && Math.abs(ny-py)<halfH+4) ||
+          arcs.some(arc=>arc.i!==i && arc.samples.some(([ax,ay])=>Math.hypot(ax-px,ay-py)<6))) return false;
+      }
+      return true;
+    }
+    const candidates=Array.from({length:60},(_,i)=>3+i*6).flatMap(cx=>Array.from({length:78},(_,j)=>4+j*6).map(cy=>[cx,cy]));
+    let match;
+    for (const w of widths) {
+      let lines=1, line='';
+      for (const word of words) {
+        if (line && widthOf(`${line} ${word}`,16)>w-10) {lines++;line=word;}
+        else line=`${line} ${word}`.trimStart();
+      }
+      const h=Math.max(27,lines*18+8);
+      for (const position of candidates) {
+        const [cx,cy]=position,[tx,ty]=lead(cx,cy,w,h);
+        const score=Math.hypot(tx-x,ty-y)+.4*Math.hypot(cx-x,cy-y)+9*lines;
+        if ((!match || score<match.score) && locally(position,w,h)) match={position,w,h,score};
+      }
+    }
+    if (!match) {
+      keyed.add(i); label=String(i+1);
+      const position=candidates.filter(p=>locally(p,24,24)).sort((a,b)=>Math.hypot(a[0]-x,a[1]-y)-Math.hypot(b[0]-x,b[1]-y))[0];
+      match={position,w:24,h:24};
+    }
+    const {position,w,h}=match;
     const [cx,cy]=position ?? [x,y];
     if (position) labelBoxes.push({cx,cy,w,h});
     const tx=Math.max(cx-w/2,Math.min(cx+w/2,x)),ty=Math.max(cy-h/2,Math.min(cy+h/2,y));
     const len=Math.hypot(tx-x,ty-y)||1;
-    const leader=position && len>12 ? `<line class="ring-leader" x1="${x+(tx-x)*6/len}" y1="${y+(ty-y)*6/len}" x2="${tx}" y2="${ty}"/>` : '';
+    const leader=position && len>5 ? `<line class="ring-leader" x1="${x+(tx-x)*6/len}" y1="${y+(ty-y)*6/len}" x2="${tx}" y2="${ty}"/>` : '';
     tips.push(`<path class="ring-tip" ${link(key)} d="M${triangle.map(fmt).join(' L')}Z"/>`);
-    return part(`<path class="ring-arc" d="M${fmt(xy(u,r))} A${r*.87} ${r} 0 0 1 ${fmt(tip)}"/>`,key,captions[i], [['',`${s.label} → ${steps[(i+1)%steps.length].label}`]],{x,y,route:samples,order:2*i+1,readoutOnly:true})+
+    return part(`<path class="ring-arc" d="M${fmt(xy(u,r))} A${r*.79} ${r} 0 0 1 ${fmt(tip)}"/>`,key,captions[i], [['',`${s.label} → ${steps[(i+1)%steps.length].label}`]],{x,y,route:samples,order:2*i+1,readoutOnly:true})+
       (position?`${leader}<foreignObject x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}"><div class="ring-label" ${link(key)}>${escape(label)}</div></foreignObject>`:'');
   }).join('');
   const nodes=steps.map(({label,description},i)=>{
@@ -63,7 +88,7 @@ export const ringStyles = id => {
   return `
 ${s} .diagram-inspection { max-inline-size:790px; }
 ${s} .ring-sheet { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); align-items:center; gap:16px; }
-${s} .ring-diagram { display:block; inline-size:100%; block-size:auto; max-inline-size:400px; margin:auto; }
+${s} .ring-diagram { display:block; inline-size:100%; block-size:auto; max-inline-size:440px; margin:auto; }
 ${s} .ring-arc { fill:none; stroke:var(--va-blue-ink); stroke-width:2; stroke-linecap:round; pointer-events:stroke; }
 ${s} .ring-tip { fill:var(--va-blue-ink); }
 ${s} .ring-leader { stroke:var(--va-rule); stroke-width:1; pointer-events:none; }

@@ -43,7 +43,9 @@ export function mount(root, spec, runtime) {
   }
   function advance() {
     const edge=available[Number(route.value)]; if(!edge)return;
-    state.value=edge.to; show(); state.focus();
+    state.value=edge.to; show();
+    if (next.disabled) state.focus({preventScroll:true});
+    nodes.find(n=>n.dataset.dgNode===edge.to && n.getClientRects().length)?.scrollIntoView({block:'center',behavior:'instant'});
   }
   state.selectedIndex=0; show(); desk.hidden=false;
   const dispose=runtime?.mountKind('flow',root,null);
@@ -55,7 +57,9 @@ export const styles = layeredStyles(id) + `
 [data-va-kind="state-machine"] .sm-desk label { display:grid; gap:4px; font-weight:650; }
 [data-va-kind="state-machine"] .sm-desk :is(select,button) { min-block-size:36px; min-inline-size:0; border-radius:6px; border:1px solid var(--va-rule); background:var(--va-paper); color:var(--va-ink); font:500 14px var(--va-sans); padding-inline:8px; }
 [data-va-kind="state-machine"] .sm-chosen { stroke-width:3.5; }
-[data-va-kind="state-machine"] .dg-current .dg-block { stroke-width:3; stroke-dasharray:7 3; }
+[data-va-kind="state-machine"] .dg-current .dg-block { stroke-width:3; stroke:var(--va-blue-mark); }
+[data-va-kind="state-machine"] .dg-current-dot { display:none; fill:var(--va-blue-mark); }
+[data-va-kind="state-machine"] .dg-current .dg-current-dot { display:block; }
 @media (max-width:540px) { [data-va-kind="state-machine"] .sm-desk { grid-template-columns:minmax(0,1fr) auto; } [data-va-kind="state-machine"] .sm-desk label:nth-child(2) { grid-column:1; } }
 `;
 

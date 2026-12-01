@@ -25,7 +25,8 @@ test('offline catalog atlas reflows, mounts by keyboard and preserves forced-col
     const stateControls = page.locator('[data-va-kind="state-machine"]');
     assert.equal(await stateControls.getByLabel('Current state').count(), 2);
     assert.equal(await stateControls.getByLabel('Available transition').count(), 2);
-    assert.equal(await page.locator('select').count(), 4);
+    assert.equal(await stateControls.locator('select').count(), 4);
+    assert.equal(await page.locator('[data-va-kind="staged-scene"]').getByLabel('Stage',{exact:true}).count(), 2);
     assert.equal(await page.locator('section.kind').count(), 80);
     assert.equal(await page.locator('.specimen .prompt').count(), await page.locator('.specimen').count());
     await page.locator('.va-alt').evaluateAll(details => details.forEach(d => { d.open = true; }));

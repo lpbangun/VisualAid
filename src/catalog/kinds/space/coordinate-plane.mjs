@@ -55,7 +55,7 @@ export function render(spec) {
       const xy0=ps[0];
       const anchor=mid(xy0,ps[1]);
       keys.push({key,name:text,icon:lineSample()});
-      return d(`<polygon class="pa-mark" points="${ps.map(a=>a.join(',')).join(' ')}" stroke="${mark()}" stroke-width="2" fill="${tint()}"/>`,key,anchor,text,[['Boundary',ends.map(name).join(' → ')]],{geometry:'fill'});
+      return d(`<polygon class="pa-mark" data-va-region-highlight="plane" points="${ps.map(a=>a.join(',')).join(' ')}" stroke="${mark()}" stroke-width="2" fill="${tint()}"/>`,key,anchor,text,[['Boundary',ends.map(name).join(' → ')]],{geometry:'fill'});
     });
     const chords=edges.map((e,i)=>{
       const a=xy[e.from],b=xy[e.to],key=200+i,label=`${name(e.from)}–${name(e.to)}`;

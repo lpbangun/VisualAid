@@ -99,7 +99,7 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
         const mark = !v ? line(q,yy-height/2,q,yy+height/2,'q-baseline-mark') : rect(Math.min(p+gap,q),yy-height/2,Math.abs(q-p)-gap,height,'q-bar');
         const hit = stack ? [p,starts[i],q,starts[i]+rowSize[i]] : [0,group ? yy-12 : starts[i],w,group ? yy+12 : starts[i]+rowSize[i]];
         const data = record(mark,stack ? (p+q)/2 : q,yy,series.length > 1 ? j : bands ? bandIndex(i) : 0,
-          threshold ? row.label : bands ? bands[bandIndex(i)].label : series[j],h,describe(i,j,v),{hit,order:i,...(!v && {spotlight:true})});
+          threshold ? row.label : bands ? bands[bandIndex(i)].label : series[j],h,describe(i,j,v),{hit,order:i,glyph:'square',...(!v && {spotlight:true})});
         const exact = formatValue(v);
         let label = '';
         if (!stack) {

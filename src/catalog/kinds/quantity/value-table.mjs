@@ -60,7 +60,7 @@ export function measurementTable({headers,rows}, meta, inspection = false, showU
     const tag=i?'td':'th', n=numeric(s,i);
     const part = inspection ? ` ${inspectPart({name:row[0],hue:'blue',cell:[i,rows.indexOf(row)],rows:i ? [[headers[i],n??s,n===null?undefined:column(i)]] : row.slice(1).map((v,j)=>[headers[j+1],v]),readoutOnly:true})}` : '';
     const [whole,fraction] = n===null ? [] : n.replace(/^-/u,'−').split('.');
-    const printed = n===null ? escape(s) : decimals[i] ? `${escape(whole)}<span class="q-fraction">.${(fraction??'').padEnd(decimals[i],'0')}</span>` : escape(whole);
+    const printed = n===null ? escape(s) : decimals[i] ? `${escape(whole)}<span class="q-fraction" style="--q-decimals:${decimals[i]}">${fraction ? `.${escape(fraction)}` : ''}</span>` : escape(whole);
     return `<${tag}${i?'':' scope="row"'}${n===null?'':' class="q-decimal"'}${part}><bdi>${printed}</bdi></${tag}>`;
   }).join('')}</tr>`).join('')}</tbody></table>`;
 }
@@ -88,6 +88,7 @@ export const styles = chartStyles(id, `
 & .q-sheet .va-table :is(.q-decimal,.q-col-number) { text-align:right; }
 & .q-sheet .va-table :is(th, td) { padding: .5rem .55rem; }
 & .q-decimal bdi { white-space:nowrap; font-variant-numeric:tabular-nums lining-nums; direction:ltr; }
+& .q-fraction { display:inline-block; min-inline-size:calc(var(--q-decimals) * 1ch + .45ch); text-align:start; }
 & .q-sheet .va-table th.q-shared-unit { text-align:center; border-block-end-color:var(--va-rule); }
 & .q-sheet .va-table tr:has([data-va-focused]) { background:var(--va-blue-tint); }
 & .q-sheet .va-table [data-va-focused] { outline-offset:-2px; border-radius:0; box-shadow:none; }

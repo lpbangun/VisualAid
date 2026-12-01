@@ -91,7 +91,7 @@ export function graphFigure(layoutGraph, { nodes, edges, stages, spine, stageNam
     const labels = [], tips = [];
     const wires = connections.map(({ edge, points, feedback }) => {
       const color = paint(edge.from), key = edgeId(edge.i), [x,y] = anchor(points);
-      const dash = feedback ? '7 5' : tree ? 'none' : edge.kind !== 'flow' && color.id === 'blue' ? '3 5' : lineStyle(color);
+      const dash = feedback && !states ? '7 5' : tree ? 'none' : edge.kind !== 'flow' && color.id === 'blue' ? '3 5' : lineStyle(color);
       const description = `${byId.get(edge.from).label} ${edge.kind === 'flow' ? '→' : '—'} ${byId.get(edge.to).label}`;
       labels.push((edge.label && !compact && !states && badge(points,`${edge.i+1} · ${edge.label.replace('Over-temperature', 'Over-\u200btemperature')}`,key,color,true)) || badge(points,edge.i+1,key,color));
       if (edge.kind === 'flow' && !tree) tips.push(arrow(points,key,color));
@@ -109,7 +109,7 @@ export function graphFigure(layoutGraph, { nodes, edges, stages, spine, stageNam
       const {x,y,w,h,center} = b;
       return `<g data-dg-node="${escape(id)}" data-va-hue="${color.id}">`+
         part(`<rect data-va-ring-under class="dg-block" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`,key,node.label,[['',node.description]], {x:center,y:y+h/2,order:node.i,hue:color.id,readoutOnly:true})+
-        `<foreignObject class="dg-copy-box" x="${x+12}" y="${y+4}" width="${w-24}" height="${h-8}"><div class="dg-copy" ${link(key)}><bdi>${escape(node.label)}</bdi></div></foreignObject></g>`;
+        `<foreignObject class="dg-copy-box" x="${x+(compact?4:12)}" y="${y+4}" width="${w-(compact?8:24)}" height="${h-8}"><div class="dg-copy" ${link(key)}><bdi>${escape(node.label)}</bdi></div></foreignObject>${states ? `<circle class="dg-current-dot" cx="${x+9}" cy="${y+9}" r="3.5" pointer-events="none"/>` : ''}</g>`;
     }).join('');
     return `<div class="dg-variant dg-${compact ? 'compact' : 'wide'}"><svg ${svgPlot} class="dg-sheet" viewBox="0 0 ${sheetWidth} ${height}" width="${sheetWidth}" height="${height}" aria-hidden="true" focusable="false">${meta}${wires}${trunk}${blocks}<g data-va-arrowheads>${tips.join('')}</g>${labels.join('')}</svg></div>`;
   }

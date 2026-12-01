@@ -28,15 +28,17 @@ export function compile(fields, ctx) {
 }
 export const fallback = ({ order }) => order;
 
-function rowFigure({ row, width }, { start }) {
+function rowFigure({ row, width, frames }, { start }, frameIndex) {
+  const previous = frames[frameIndex-1]?.start;
   return `<div class="p-strip-scroll" tabindex="0" role="region" aria-label="Sequence; scroll across items"><ol ${domPlot} class="p-strip" style="--strip-count:${row.length}">${row.map((item,i)=>{
     const inside=i>=start&&i<start+width;
-    return part(`<li${inside?' class="p-in-window"':''}><span class="p-position">${i+1}</span><strong>${bdi(item.label)}</strong>${item.value?`<span>${bdi(item.value)}</span>`:''}</li>`,i,item.label,[['Position',i+1],['Value',item.value],['Window',inside?'Inside':'Outside'],['Description',item.description]],{order:i});
+    const shared=inside && previous!==undefined && i>=previous && i<previous+width;
+    return part(`<li${inside?` class="p-in-window${shared?' p-overlap':''}"`:''}><span class="p-position">${i+1}</span><strong>${bdi(item.label)}</strong>${item.value?`<span>${bdi(item.value)}</span>`:''}</li>`,i,item.label,[['Position',i+1],['Value',item.value],['Window',shared?'Also in previous window':inside?'Inside':'Outside'],['Description',item.description]],{order:i});
   }).join('')}</ol></div>`;
 }
 export function render(spec) {
   return `<div class="p-window-deck"><form data-strip-control hidden>${segments('Window', spec.frames.map(({ label }, i) => [i, label]))}</form><div class="va-segmented" data-strip-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>`+
-    diagram(`<div class="p-frames" aria-live="polite">${spec.frames.map(f=>`<section data-strip-frame><p class="p-step-title" data-va-axis-label><strong>${bdi(f.label)}</strong></p>${rowFigure(spec,f)}<p class="p-step-note" data-va-axis-label>${bdi(f.description)}</p></section>`).join('')}</div>`, 'Inspect the sequence items', 'p-strip-diagram');
+    diagram(`<div class="p-frames" aria-live="polite">${spec.frames.map((f,i)=>`<section data-strip-frame><p class="p-step-title" data-va-axis-label><strong>${bdi(f.label)}</strong>${i && f.start<spec.frames[i-1].start+spec.width ? '<span class="p-overlap-key">Also in previous window</span>' : ''}</p>${rowFigure(spec,f,i)}<p class="p-step-note" data-va-axis-label>${bdi(f.description)}</p></section>`).join('')}</div>`, 'Inspect the sequence items', 'p-strip-diagram');
 }
 export function mount(root, spec, runtime) {
   const control = root.querySelector('[data-strip-control]'), choices = [...control.querySelectorAll('input')];
@@ -86,7 +88,9 @@ export const styles = stylesFor(id)+`
 [data-va-kind="sequence-strip"] .p-step-title { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 10px; }
 [data-va-kind="sequence-strip"] .p-step-title strong { font-size:17px; }
 [data-va-kind="sequence-strip"] .p-strip-scroll { overflow-x:auto; padding:5px; }
-[data-va-kind="sequence-strip"] .p-strip { grid-template-columns:repeat(var(--strip-count),minmax(0,1fr)); }
+[data-va-kind="sequence-strip"] .p-strip { grid-template-columns:repeat(var(--strip-count),minmax(36px,1fr)); }
+[data-va-kind="sequence-strip"] .p-strip li.p-overlap, [data-va-kind="sequence-strip"] .p-overlap-key { border-block-end:3px double var(--va-blue-ink); }
+[data-va-kind="sequence-strip"] .p-overlap-key { color:var(--va-ink-3); font-size:14px; }
 [data-va-kind="sequence-strip"] .p-step-note { min-block-size:3em; }
 [data-va-kind="sequence-strip"] .p-strip li[data-va-focused] { outline-offset:-4px; box-shadow:inset 0 0 0 2px var(--va-paper); }
 @media(max-width:450px) { [data-va-kind="sequence-strip"] .p-strip { gap:4px; } }

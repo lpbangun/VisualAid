@@ -2,7 +2,8 @@ import { axisName, formatValue, directLabels, lineStyle, seriesHues } from '../.
 import { axisTitle, chartStyles, dot, dotGlyph, dotKey, horizontalAxis, hueGroup, line, nice, note, reading, record, rect, responsive, size, svg, text, verticalAxis, widthOf } from './chart.mjs';
 
 export const xyStyles = id => chartStyles(id, `
-& .q-chart .q-event { fill: var(--va-ink); paint-order: stroke; stroke: var(--va-paper-2); stroke-width: 4px; stroke-linejoin: round; }
+& .q-chart .q-event-leader { stroke: var(--va-hue-ink); stroke-width:1.5; vector-effect:non-scaling-stroke; }
+& .q-chart .q-event { fill: var(--va-hue-ink); paint-order: stroke; stroke: var(--va-paper-2); stroke-width: 4px; stroke-linejoin: round; }
 & .q-chart .q-leader { stroke: var(--va-rule); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
 & .q-chart .q-period { fill: var(--va-hue-tint); }
 & .q-chart .q-scatter-point { fill-opacity: .94; }
@@ -47,7 +48,7 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
     const vy = verticalAxis(valuesY,left,right,top,bottom,{zero,divisions:5,skipBottom:true,
       ...(scatter ? scatterScale(valuesY,5) : zero ? {} : lineScale)});
     const sx = vx.scale, sy = vy.scale;
-    const traces = [], markers = [], fills = [], ends = [], coincident = new Map(), markCenters = [];
+    const traces = [], markers = [], fills = [], ends = [], coincident = new Map(), markCenters = [], trackSegments = [];
     if (scatter) series.forEach((s,i) => s.rows.forEach((r,j) => {
       const k = `${r.x},${r.value}`;
       if (!coincident.has(k)) coincident.set(k,{ x:sx(r.x), y:sy(r.value), records:[] });
@@ -62,6 +63,7 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
         traces.push(hueGroup(h,`<polyline points="${pairs}" class="q-trace" stroke-dasharray="${lineStyle(h)}"/>`));
         if (events.length) for (let j=1;j<data.length;j++) {
           const [x0,y0]=data[j-1], [x1,y1]=data[j];
+          trackSegments.push([x0,y0,x1,y1]);
           const steps=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/6));
           for (let k=0;k<=steps;k++) obstacles.push({x:x0+(x1-x0)*k/steps-3,y:y0+(y1-y0)*k/steps-3,width:6,height:6});
         }
@@ -83,14 +85,21 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
     const bandLeft = period ? sx(period.start) : 0, bandRight = period ? sx(period.end) : 0;
     const shade = period ? rect(bandLeft,top,bandRight-bandLeft,bottom-top,'q-period') +
       text(Math.max(left+widthOf(period.name)/2,Math.min(right-widthOf(period.name)/2,(bandLeft+bandRight)/2)),top-12,period.name,'middle','q-ink','data-va-axis-label=""') : '';
-    const candidates = events.map(o => ({ x:sx(o.x), y:sy(o.value), width:widthOf(o.name)+5, height:19, label:o.name, sample:formatValue(o.x,x.unit) }));
+    const candidates = events.map(o => ({ x:sx(o.x), y:sy(o.value), width:widthOf(o.name)+5, height:19, label:o.name, sample:formatValue(o.x,x.unit), series:series[o.series]?.title, hue:hues[o.series] ?? hues[0] }));
     const path = ({x,y,anchor,width,height}) => {
       const [ax,ay]=anchor, tx=Math.max(x-2,Math.min(ax,x+width)),ty=Math.max(y-2,Math.min(ay,y+height));
       const length=Math.hypot(tx-ax,ty-ay)||1;
-      return [ax+(tx-ax)*7/length,ay+(ty-ay)*7/length,tx,ty];
+      return [ax+(tx-ax)*4/length,ay+(ty-ay)*4/length,tx,ty];
     };
     const clearLeader = o => {
       const [a,b,c,d]=path(o), u=c-a, v=d-b;
+      const cross = (x,y,dx,dy) => x*dy-y*dx;
+      if (trackSegments.some(([x,y,z,w])=>{
+        const denom=cross(u,v,z-x,w-y);
+        if (Math.abs(denom)<.001) return false;
+        const t=cross(x-a,y-b,z-x,w-y)/denom, s=cross(x-a,y-b,u,v)/denom;
+        return t>=0 && t<=1 && s>=0 && s<=1;
+      })) return false;
       return markCenters.every(([x,y])=>{
         if (Math.hypot(x-o.anchor[0],y-o.anchor[1])<.01) return true;
         const t=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v||1)));
@@ -98,9 +107,13 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
       });
     };
     const placed = [], omitted = [];
-    for (const o of candidates) {
+    for (const event of candidates) {
+      const words=event.label.split(/\s+/u);
+      const stacked=words.length===2 ? {...event,lines:words,width:Math.max(...words.map(w=>widthOf(w)))+5,height:35} : null;
+      let fit;
+      for (const o of [event,stacked].filter(Boolean)) {
       const {placed:[local]} = directLabels([o],{width:direct ? right : w-1,height:bottom+1,gap:14,clearance:3,diagonal:true,obstacles:[...obstacles,...placed]});
-      let fit = local && clearLeader(local) ? local : null;
+      fit = local && clearLeader(local) ? local : null;
       for (let radius=20;radius<=160 && !fit;radius+=5) for (let i=0;i<24;i++) {
         const x0=o.x+Math.cos(i*Math.PI/12)*radius, y0=o.y+Math.sin(i*Math.PI/12)*radius;
         const x=Math.min(right-o.width,Math.max(left+5,x0-o.width/2)), y=y0-o.height/2;
@@ -108,10 +121,12 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
         const candidate={...o,x,y,anchor:[o.x,o.y]};
         if (clearLeader(candidate)) { fit=candidate; break; }
       }
-      if (fit) placed.push(fit); else omitted.push(o);
+      if (fit) break;
+      }
+      if (fit) placed.push(fit); else omitted.push(event);
     }
-    const annotated = placed.map(o => line(...path(o),'q-leader','data-va-inspect-obstacle=""')+
-      text(o.x,o.y+14,o.label,'start','q-event','data-va-axis-label=""')).join('');
+    const annotated = placed.map(o => hueGroup(o.hue,line(...path(o),'q-event-leader','data-va-inspect-obstacle=""')+
+      (o.lines??[o.label]).map((label,i)=>text(o.x,o.y+14+i*16,label,'start','q-event','data-va-axis-label=""')).join(''))).join('');
     const ties=[...coincident.values()].filter(t=>t.records.length>1);
     const badges=directLabels(ties.map(({x,y,records})=>({x,y,width:25,height:16,label:`×${records.length}`,key:records[0].key})),
       {width:w-2,height:bottom,gap:8,clearance:1,diagonal:true,obstacles}).placed.map(o=>
@@ -119,6 +134,6 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
     const legend = !direct && (series.length > 1 || !scatter) ? dotKey(hues,series.map(s=>s.title)) : '';
     return legend + svg(w,bottom+55,`${axisName(y)} by ${axisName(x)}`,axisTitle(left,17,y)+axisTitle((left+right)/2,bottom+46,x,'middle')+shade+fills.join('')+vx.markup+vy.markup+
       traces.join('')+markers.sort((a,b)=>scatter ? a.layer-b.layer : b.layer-a.layer).map(m=>m.ink).join('')+annotated+badges+(direct ? endLabels(ends,right,top,bottom) : ''),{axis:scatter || series.length > 1 ? 'xy' : 'x',crosshair:[left,bottom,...(!scatter ? [top] : [])],together:!scatter}) +
-      (omitted.length ? note(omitted.map(o=>`${o.sample}: ${o.label}`).join(' · ')) : '');
+      (omitted.length ? note(omitted.map(o=>`${o.series ? `${o.series}, ` : ''}${o.sample}: ${o.label}`).join(' · ')) : '');
   });
 }

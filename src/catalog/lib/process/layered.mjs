@@ -185,8 +185,7 @@ export function layoutGraph(nodes, edges, fixedRanks, spine, compact = false, {s
         const [x,y]=extent(other);
         return n+Number(a<x && x<b && b<y || x<a && a<y && y<b);
       },0);
-      const cost = lane => 5*conflicts(lane) + lane.filter(other =>
-        feedback.has(e) !== feedback.has(other) && [e.from,e.to].some(id => id===other.from || id===other.to)).length*3 + lane.length;
+      const cost = lane => 5*conflicts(lane) + lane.length;
       const side = cost(lanes[0]) < cost(lanes[1]) ? 0 : 1;
       lanes[side].push(e);
     }

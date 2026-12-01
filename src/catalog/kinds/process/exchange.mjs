@@ -2,8 +2,8 @@ import { identifier, items, list, object, requireAt } from '../../contracts.mjs'
 import { sequenceSchema } from '../../reference/sequence.mjs';
 import { bindEntities, checkSequence, describe, directed, edgeText, lesson, orderedLesson, sequenceOf } from '../../lib/process/evidence.mjs';
 import { arrow, bdi } from '../../lib/process/visual.mjs';
-import { escape, lineStyle } from '../../drawing.mjs';
-import { chip, diagram, link, palette, part, stylesFor, svgPlot } from '../../lib/process/inspection.mjs';
+import { lineStyle } from '../../drawing.mjs';
+import { diagram, link, palette, part, stylesFor, svgPlot } from '../../lib/process/inspection.mjs';
 export { mount } from '../../lib/process/inspection.mjs';
 
 export const id = 'exchange';
@@ -23,7 +23,8 @@ export function compile({ actors, messages, order }, ctx) {
 }
 export const fallback = ({ order }) => order ?? null;
 export function render({ people, exchanges }) {
-  const width=332, step=width/people.length, row=60, height=70+exchanges.length*row;
+  function layout(width, variant) {
+  const step=width/people.length, row=58, height=75+exchanges.length*row;
   const get=new Map(people.map((p,i)=>[p.id,{x:step*(i+.5),hue:palette(i,people.length)}]));
   const actors=people.map(p=>{
     const {x,hue}=get.get(p.id), key=`actor-${p.id}`, w=step-8;
@@ -33,30 +34,33 @@ export function render({ people, exchanges }) {
   const arrows=exchanges.map((m,i)=>{
     const {x:start,hue}=get.get(m.from), end=get.get(m.to).x, y=78+row*i, key=`msg-${i}`, x=(start+end)/2;
     const route=[[start,y],[end,y]], title=m.message||`Message ${i+1}`;
-    const label=people.length>2 ? String(i+1) : `${i+1} · ${title}`;
-    const labelWidth=Math.min(step-14,Math.max(24,label.length*7.3+8));
-    const labelX=Math.max(4,Math.min(width-labelWidth-4,Math.min(start,end)+step/2-labelWidth/2));
+    const label=`${i+1} · ${title}`;
+    const labelWidth=Math.min(step-12,Math.max(48,label.length*8+10));
+    const labelX=x-labelWidth/2;
     // Use a separate reading lane even on the widest specimen: this keeps
     // lifeline-to-lifeline direction readable as the labels grow.
     return `<g data-va-hue="${hue.id}">${part(`<path class="ex-line" stroke-dasharray="${lineStyle(hue)}" d="M${start} ${y}H${end}"/>`,key,title,[['From',m.fromEntity.label],['To',m.toEntity.label],['Message',m.text]],{x,y,route,order:people.length+i,hue:hue.id,readoutOnly:true})}<g ${link(key)}>${arrow(end,y,Math.sign(end-start),0,'ex-tip')}</g><circle class="ex-tip" ${link(key)} cx="${start}" cy="${y}" r="3"/>
-      <foreignObject x="${labelX}" y="${y+8}" width="${labelWidth}" height="32"><div class="ex-number" ${link(key)}>${bdi(label)}</div></foreignObject></g>`;
+      <foreignObject x="${labelX}" y="${y+8}" width="${labelWidth}" height="40"><div class="ex-number" ${link(key)}>${bdi(label)}</div></foreignObject></g>`;
   }).join('');
-  const key=exchanges.map((m,i)=>`<li class="diagram-key-row" ${link(`msg-${i}`)}>${chip(get.get(m.from).hue,i+1)}<div><strong>${bdi(m.message || `${m.fromEntity.label} → ${m.toEntity.label}`)}</strong><div>${bdi(m.text)}</div></div></li>`).join('');
-  return diagram(`<div class="ex-sequence"><svg ${svgPlot} class="p-figure" viewBox="0 0 ${width} ${height}" aria-hidden="true">${actors}${arrows}</svg><div data-va-tip-lane></div><ol class="diagram-key" aria-label="Messages in order">${key}</ol></div>`, 'Inspect actors and messages');
+  return `<svg ${svgPlot} class="p-figure ex-${variant}" viewBox="0 0 ${width} ${height}" aria-hidden="true">${actors}${arrows}</svg>`;
+  }
+  return diagram(`<div class="ex-sequence">${layout(332,'compact')}${layout(800,'wide')}</div>`, 'Inspect actors and messages');
 }
 export const styles = stylesFor(id)+`
-[data-va-kind="exchange"] .diagram-inspection { max-inline-size:760px; }
-[data-va-kind="exchange"] .ex-sequence { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:12px; align-items:start; }
-[data-va-kind="exchange"] .ex-sequence > [data-va-tip-lane] { grid-column:1 / -1; grid-row:2; }
-@media(max-width:675px) { [data-va-kind="exchange"] .ex-sequence > [data-va-tip-lane] { grid-row: auto; } }
-[data-va-kind="exchange"] .ex-sequence > svg { width:100%; height:auto; max-inline-size:410px; margin-inline:auto; }
-[data-va-kind="exchange"] .ex-sequence ol { grid-template-columns:1fr; margin:0; }
+[data-va-kind="exchange"] .ex-sequence { container-type:inline-size; }
+[data-va-kind="exchange"] .ex-sequence > svg { width:100%; height:auto; margin-inline:auto; }
+[data-va-kind="exchange"] .ex-sequence > .ex-compact { max-inline-size:460px; }
+[data-va-kind="exchange"] .ex-sequence > .ex-wide { display:none; }
+@container (min-width:740px) {
+  [data-va-kind="exchange"] .ex-sequence > .ex-compact { display:none; }
+  [data-va-kind="exchange"] .ex-sequence > .ex-wide { display:block; }
+}
 [data-va-kind="exchange"] .ex-life { fill:none; stroke:var(--va-rule); stroke-width:1; stroke-dasharray:5 4; }
-[data-va-kind="exchange"] .ex-line { fill:none; stroke:var(--va-hue-ink); stroke-width:2; pointer-events:stroke; }
+[data-va-kind="exchange"] .ex-line { fill:none; stroke:var(--va-hue-ink); stroke-width:2; vector-effect:non-scaling-stroke; pointer-events:stroke; }
 [data-va-kind="exchange"] .ex-tip { fill:var(--va-hue-ink); }
 [data-va-kind="exchange"] .ex-actor { fill:var(--va-hue-tint); stroke:var(--va-hue-mark); stroke-width:1.4; }
 [data-va-kind="exchange"] :is(.ex-label,.ex-number) { display:flex; align-items:center; justify-content:center; gap:4px; block-size:100%; font:650 15px/1.15 var(--va-sans); text-align:center; overflow-wrap:anywhere; }
-[data-va-kind="exchange"] .ex-number { border:1px solid var(--va-rule); border-radius:5px; background:var(--va-paper); }
+[data-va-kind="exchange"] .ex-number { border:1px solid var(--va-rule); border-radius:5px; background:var(--va-paper); box-sizing:border-box; padding-inline:3px; }
 @media (forced-colors:active) { [data-va-kind="exchange"] :is(.ex-life,.ex-line,.ex-actor) { stroke:currentColor; } [data-va-kind="exchange"] .ex-tip { fill:currentColor; } }
 `;
 

@@ -157,11 +157,12 @@ export function mount(root, spec, runtime) {
     el.className = `sp-overlay sp-${label.kind}-label`;
     el.textContent = label.text;
     let leader;
+    if (label.kind === 'key' || label.kind === 'point') el.dataset.vaInspectKey=label.index;
     if (label.kind === 'key' || label.kind === 'point') {
-      el.dataset.vaInspectKey=label.index;
       leader = doc.createElement('span'); leader.className = 'sp-overlay-leader';
       labels.append(leader);
     }
+    if (label.kind==='tick') el.dataset.spTickAxis=label.axis;
     if(label.kind==='tick'||label.kind==='axis') el.setAttribute('data-va-axis-label','');
     labels.append(el);
     return {el,leader};
@@ -229,7 +230,8 @@ export function mount(root, spec, runtime) {
       el.setAttribute('cx',a[0]);el.setAttribute('cy',a[1]);el.dataset.vaAnchor=a.join(' ');
     });
     const used = [];
-    if(probes.some(p=>!p.glyph)){
+    const surface=probes.some(p=>!p.glyph);
+    if(surface){
       // Keep axis text outside conservative projected surface extents.
       const rows=new Map();
       for (const a of samplePositions.filter(Boolean)) {
@@ -249,9 +251,13 @@ export function mount(root, spec, runtime) {
     const numbered=w<460&&spatial.hasAttribute('data-sp-direct')&&probes.length>12;
     spatial.toggleAttribute('data-sp-numbered',numbered);
     const priority = data.labels.map((l,i) => ({...l,i}));
-    const score = l => l.kind === 'axis' ? 0 : l.index !== undefined && l.index === hover ? 1 : l.kind === 'tick' ? 2 : 3;
+    if (surface && w<460) for (const axis of [0,1,2]) {
+      const ticks = priority.filter(l=>l.kind==='tick' && l.axis===axis);
+      for (const i of [0, Math.floor(ticks.length/2), ticks.length-1]) if (ticks[i]) ticks[i].essential=true;
+    }
+    const score = l => l.kind === 'axis' ? 0 : l.index !== undefined && l.index === hover ? 1 : l.essential ? 2 : l.kind === 'tick' ? 3 : 4;
     priority.sort((a,b) => score(a)-score(b));
-    for (const {p,text,kind,index,i,from} of priority) {
+    for (const {p,text,kind,index,i,from,essential} of priority) {
       const {el,leader} = vb[i], point = project(p);
       el.hidden = true;
       if (leader) leader.hidden = true;
@@ -281,8 +287,14 @@ export function mount(root, spec, runtime) {
         const a=project(from);
         if (a) {
           const dx=x-a[0],dy=y-a[1],len=Math.hypot(dx,dy)||1;
-          slots.splice(0,slots.length,...[7,11].map(gap=>[
-            dx/len*(gap+tw/2)-tw/2,dy/len*(gap+th/2)-th/2]));
+          const outward = (essential ? [7,11,16,23,30,38,46] : [7,11]).map(gap=>[dx/len*(gap+tw/2)-tw/2,dy/len*(gap+th/2)-th/2]);
+          if (!essential) slots.splice(0,slots.length,...outward);
+          else {
+            slots.unshift(...outward);
+            for (const gap of [16,24,32,44,60]) for (const offset of [0,-9,9]) {
+              slots.push([dx/len*(gap+tw/2)-tw/2 - dy/len*offset,dy/len*(gap+th/2)-th/2 + dx/len*offset]);
+            }
+          }
         }
       }
       const slot = slots.map(([dx,dy]) => [x+dx,y+dy]).find(([a,b]) => a >= 0 && a+tw <= w && b >= 0 && b+th <= h &&

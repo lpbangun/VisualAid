@@ -184,7 +184,7 @@ function renderNumberedPlate(input,width,height,options) {
     const [ax,ay]=targets[i], link=`data-va-link="${entity.id}"`;
     const direction=options.directions?.[entity.id];
     let pick, best=Infinity;
-    for (const radius of [34,38,42,47,52,56]) for (let step=0;step<64;step++) {
+    for (const radius of [34,38,42,47,52,56,...(options.deepLeaders ? [62,70] : [])]) for (let step=0;step<64;step++) {
       const a=step*Math.PI/32, x=clamp(ax+radius*Math.cos(a),x0+r+1,x0+w-r-1), y=clamp(ay+radius*Math.sin(a),r+1,h-r-1);
       const d=Math.hypot(x-ax,y-ay);
       if (d<r+20 || used.some(([u,v])=>Math.hypot(u-x,v-y)<2*r+6) || targets.some(([u,v])=>Math.hypot(u-x,v-y)<r+6)) continue;
@@ -204,7 +204,8 @@ function renderNumberedPlate(input,width,height,options) {
     }
     if (g.type==='box') regions.push(`<rect class="im-region-hit" ${link} x="${x0+g.x*w}" y="${g.y*h}" width="${g.width*w}" height="${g.height*h}"/>`);
     if (g.type==='polygon') regions.push(`<polygon class="im-region-hit" ${link} points="${g.points.map(([u,v])=>`${x0+u*w},${v*h}`).join(' ')}"/>`);
-    const glyph=datum(`<circle class="im-pin" cx="${x}" cy="${y}" r="${r}"/>`,{key:entity.id,x,y,order:number,series:0,name:entity.label,hue:'blue',rows:[['',entity.description]],readoutOnly:true});
+    const feature = geometryAnchor(g).map((n,j)=>n*(j ? h : w));
+    const glyph=datum(`<circle class="im-pin" cx="${x}" cy="${y}" r="${r}"/>`,{key:entity.id,x,y,feature,order:number,series:0,name:entity.label,hue:'blue',rows:[['',entity.description]],readoutOnly:true});
     pins.push(`${glyph}<g class="im-pin-number"><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${number}</text></g>`);
   }
   return {raster:{x:x0,y:0,w,h},fullHeight:h,missing:'',svg:`<svg ${inspectionPlot()} data-va-proximity width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" aria-hidden="true" focusable="false">${regions.join('')}${leaders.join('')}${pins.join('')}</svg>`};

@@ -103,11 +103,14 @@ Coverage is based on rendered kinds, not failed or replaced requests. Missing fa
 | Run | Compiled | Strong / adequate / weak (judge) | Passed cells | Kinds rendered |
 |---|---|---|---|---|
 | [Round 3](../claude-r3/report.md) | 98.6% (72/73) | 4 / 35 / 33 (0 pending) | 2/36 (36 decided) | 29 |
-| Round 4 | 91.9% (34/37) | 4 / 22 / 8 (0 pending) | 4/36 (33 decided) | 18 |
+| [Round 4](../claude-r4/report.md) | 97.4% (38/39) | 5 / 26 / 6 (1 pending) | 4/36 (35 decided) | 20 |
+| Round 4b | 91.9% (34/37) | 4 / 22 / 8 (0 pending) | 4/36 (33 decided) | 18 |
 
 **Round 3 kinds:** annotated-photo, annotated-text, bar, block-diagram, box, concept-graph, cross-section, definition-card, dot-strip, flow, function-plot, grouped-bar, line, multi-line, network-schematic, number-line, ordered-list, part-whole, plan-map, playback, predict-reveal, relation-list, scatter, schematic-scene, slope, split-diagram, staged-scene, stat, value-table.
 
-**Round 4 kinds:** annotated-photo, annotated-text, bar, block-diagram, box, concept-graph, coordinate-plane, flow, function-plot, grouped-bar, line, multi-line, part-whole, plan-map, playback, schematic-scene, staged-scene, value-table.
+**Round 4b kinds:** annotated-photo, annotated-text, bar, block-diagram, box, concept-graph, coordinate-plane, flow, function-plot, grouped-bar, line, multi-line, part-whole, plan-map, playback, schematic-scene, staged-scene, value-table.
+
+See [the Round 4b review](review.md) for direct Round 4 comparisons by subject, learner level and relation type.
 
 ## Claude figure judgments
 
@@ -152,7 +155,7 @@ A cell passes only if every slot compiles, every figure is at least adequate and
 | statistics/secondary | 1 | 0 | 0 | 0 | Pass |
 | statistics/university | 0 | 1 | 0 | 0 | Fail |
 
-| Group | Name | Strong | Adequate | Weak | Ungraded | R4 passes | R3 passes |
+| Group | Name | Strong | Adequate | Weak | Ungraded | R4b passes | R3 passes |
 |---|---|---:|---:|---:|---:|---|---|
 | Subject | algebra | 1 | 1 | 1 | 0 | 1/3 (33.3%; 3 decided) | 1/3 (33.3%; 3 decided) |
 | Subject | arithmetic | 0 | 2 | 0 | 0 | 0/3 (0.0%; 2 decided) | 0/3 (0.0%; 3 decided) |

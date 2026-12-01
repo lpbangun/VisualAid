@@ -92,7 +92,9 @@ test('relation rails do not capture the bar hit; focal mark has an equivalent ke
       const bar=frame.locator('.q-bar:visible').first(), mark=frame.locator('.va-rel-label:visible rect').first();
       await bar.hover();
       assert.ok(await bar.getAttribute('data-va-focused')!==null);
-      await mark.hover();
+      // The paper backing and its child text are both valid hit surfaces.
+      const box=await mark.boundingBox();
+      await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
       const active=frame.locator('[data-va-relation][data-va-focused]');
       assert.equal(await active.count(),1);
       assert.match(await host.locator('.va-inspect-status').innerText(),/Mina: 20 min.+Sol: 25 min.+5 min/);

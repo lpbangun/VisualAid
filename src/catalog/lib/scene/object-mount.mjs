@@ -360,10 +360,10 @@ export function mount(root, spec, runtime) {
       const a=current.map(p=>p[i]); center[i]=(Math.min(...a)+Math.max(...a))*.5;
     }
     const modelW=Math.max(.001,hiX-loX), modelH=Math.max(.001,hiY-loY);
-    const margin=w<440 ? 48 : 200;
+    const margin=leaf ? (w<440 ? 166 : 290) : w<440 ? 48 : 200;
     const vertical=w<440 ? 130 : 118;
     const k=Math.min((w-margin)/modelW,(h-vertical)/modelH)*zoom;
-    const shift=[w*.5+pan[0]-center[0]*k,h*.5+pan[1]+center[1]*k];
+    const shift=[w*.5-(leaf ? margin*(w<440 ? .44 : .36) : 0)+pan[0]-center[0]*k,h*.5+pan[1]+center[1]*k];
     const depth=Math.max(worldScale,norm(sub(overall.max,overall.min)))*12;
     const project = p => [shift[0]+dot(right,p)*k,shift[1]-dot(up,p)*k,dot(dir,p)-center[2]];
     const matrix=new Float32Array([
@@ -380,7 +380,7 @@ export function mount(root, spec, runtime) {
     const mask=visibilityMap(cam,t);
     const blobs=groups.map((g,i)=>{
       const projected=g.vertices.map(v=>cam.project(add(v,offset(i,t))));
-      const p=projected.filter(v=>mask.visible(i,v));
+      const p=mask.boundary(i);
       const box=bounds(p.length ? p : projected);
       return {p,box,a:box.center};
     });
@@ -397,7 +397,9 @@ export function mount(root, spec, runtime) {
       const [x,y,w,h]=box, p=[x,y],q=[x+w,y],r=[x+w,y+h],s=[x,y+h];
       return crosses(a,b,p,q)||crosses(a,b,q,r)||crosses(a,b,r,s)||crosses(a,b,s,p);
     };
-    const sorted=blobs.map((_,i)=>i).sort((a,b)=>dims[b][0]-dims[a][0]);
+    const railX=Math.max(...blobs.map(({box})=>box.max[0]))+14;
+    const layered=leaf && railX+Math.max(...dims.map(([w])=>w))+6<w;
+    const sorted=blobs.map((_,i)=>i).sort((a,b)=>layered ? a-b : dims[b][0]-dims[a][0]);
     for(const i of sorted) {
       const {box,a,p}=blobs[i], [bw,bh]=dims[i];
       if(allowOffscreen && (box.max[0]<1 || box.min[0]>w-1 || box.max[1]<1 || box.min[1]>h-1)) continue;
@@ -405,15 +407,14 @@ export function mount(root, spec, runtime) {
       const ys=[box.min[1]-14-bh,box.max[1]+14, y-bh*.5,y-bh-16,y+16,8,h-bh-8,36,h-bh-36];
       const xs=[x-bw*.5,box.min[0]-15-bw,box.max[0]+15,x-bw-28,x+28,8,w-bw-8,(w-bw)/2];
       // Give dense phone models side slots and two full bands above/below.
-      if (small) {
-        for(let u=8;u+bw<w-8;u+=24) xs.push(u);
-        for(let v=8;v+bh<h-8;v+=28) ys.push(v);
-      }
+      for(let u=8;u+bw<w-8;u+=small?18:32) xs.push(u);
+      for(let v=8;v+bh<h-8;v+=small?21:27) ys.push(v);
       let best=Infinity, chosen;
       const candidates = [];
-      for(const y0 of ys) for(const x0 of xs) {
+      for(const y0 of ys) for(const x0 of layered ? [railX] : xs) {
         const q=[clamp(x0,6,Math.max(6,w-bw-6)),clamp(y0,6,Math.max(6,h-bh-6)),bw,bh];
-        if (!mask.clear(q,5) || boxes.some(r=>overlap(q,r,5)) || leaders.some(([c,d])=>obscures(q,c,d))) continue;
+        if (!mask.clear(q,5) || boxes.some(r=>overlap(q,r,5)) || leaders.some(([c,d])=>obscures(q,c,d)) ||
+          (layered && (q[0]<x || boxes.length && q[1]<boxes.at(-1)[1]+bh+4))) continue;
         const center=[q[0]+bw*.5,q[1]+bh*.5];
         const v=[x-center[0],y-center[1]];
         const k=1/Math.max(Math.abs(v[0])/(bw/2),Math.abs(v[1])/(bh/2));
@@ -426,29 +427,22 @@ export function mount(root, spec, runtime) {
           810*boxes.filter(q=>obscures(q,a,b)).length + (small ? Math.abs(b[1]-y)*.02 : 0);
         candidates.push({q,b,score});
       }
-      for (const {q,b,score} of candidates.sort((a,b)=>a.score-b.score)) {
-        if (score >= best) break;
-        const toward=unit([b[0]-x,b[1]-y]);
-        const aim=[x+toward[0]*(box.max[0]-box.min[0])*.43,y+toward[1]*(box.max[1]-box.min[1])*.43];
-        let target, distance=Infinity;
-        for(const candidate of p) {
-          const [u,v,z]=candidate;
-          const d=Math.hypot(u-aim[0],v-aim[1])+(box.max[2]-z)*cam.k*.12;
-          if(d<distance && u>=2 && v>=2 && u<=w-2 && v<=h-2 && !mask.crossesPart(i,candidate,b) && !boxes.some(q=>obscures(q,candidate,b))) { target=candidate;distance=d; }
-        }
-        if (!target) continue;
-        const cost = score + distance * .4;
-        if (cost < best) { best=cost; chosen={q,b,target}; }
-      }
-      // An assembled/occluded layer still has a name. Its dashed leader
-      // stops at the first visible face, rather than drawing a false seam.
-      if (!chosen && candidates.length) {
-        const rest=candidates.sort((a,b)=>a.score-b.score).find(({b,q})=>
-          !boxes.some(box=>obscures(box,b,a)) && !leaders.some(([c,d])=>obscures(q,c,d)));
-        if (rest) {
-          const {q,b}=rest;
-          const target=mask.edge(b,a) ?? a;
-          chosen={q,b,target,occluded:true};
+      for (const {q,score} of candidates.sort((a,b)=>a.score-b.score).slice(0,120)) {
+        const center=[q[0]+bw/2,q[1]+bh/2];
+        const startFor = ([u,v]) => {
+          const dx=u-center[0],dy=v-center[1],k=1/Math.max(Math.abs(dx)/(bw/2),Math.abs(dy)/(bh/2));
+          return [center[0]+k*dx,center[1]+k*dy];
+        };
+        const blocked = (a,b) => boxes.some(q=>obscures(q,a,b)) || leaders.some(([c,d])=>crosses(a,b,c,d));
+        // A visible part must use its own silhouette. Only a truly hidden
+        // part may point to the first assembly pixel on the sightline.
+        const hiddenPoint = p.length ? null : mask.edge(startFor(a),a);
+        for (const target of hiddenPoint ? [hiddenPoint] : p) {
+          const b=startFor(target);
+          const distance=Math.hypot(target[0]-b[0],target[1]-b[1]);
+          const cost=distance + .06*score + (layered ? .55*Math.abs(target[1]-b[1]) : 0);
+          if(distance<7 || distance>120 || cost>=best || blocked(target,b) || (!hiddenPoint && mask.crossesInk(target,b))) continue;
+          best=cost; chosen={q,b,target,occluded:!!hiddenPoint};
         }
       }
       if (!chosen) continue;
@@ -514,14 +508,21 @@ export function mount(root, spec, runtime) {
       if(depth[j]>z+tolerance && owner[j]!==i) return false;
       return [0,-1,1,w,-w].some(a=>owner[j+a]===i && depth[j+a]<z+3*tolerance);
     };
-    function crossesPart(i,a,b) {
+    const borders = groups.map(() => []);
+    const hop = Math.max(1,Math.round(scale*2));
+    for (let y=1;y<h-1;y+=hop) for(let x=1;x<w-1;x+=hop) {
+      const j=y*w+x,id=owner[j];
+      if(id>=0 && [j-hop,j+hop,j-hop*w,j+hop*w].some(k=>owner[k]===-127)) borders[id].push([(x+.5)/scale,(y+.5)/scale,depth[j]]);
+    }
+    const boundary=i=>borders[i];
+    function crossesInk(a,b) {
       const steps=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])*scale);
       // Start just outside the attachment's antialiased edge.
-      for (let k=2; k<=steps; k++) {
+      for (let k=Math.ceil(2*scale); k<=steps; k++) {
         const x=Math.floor((a[0]+(b[0]-a[0])*k/steps)*scale), y=Math.floor((a[1]+(b[1]-a[1])*k/steps)*scale);
         if(x<0||y<0||x>=w||y>=h) continue;
         const part=owner[y*w+x];
-        if(part>=0 && part!==i) return true;
+        if(part!==-127) return true;
       }
       return false;
     }
@@ -612,7 +613,7 @@ export function mount(root, spec, runtime) {
       }
       return outlines.get(id);
     }
-    faceVisibility={cam,t,visible,crossesPart,at,edge,nearest,outline,clear}; return faceVisibility;
+    faceVisibility={cam,t,visible,crossesInk,boundary,at,edge,nearest,outline,clear}; return faceVisibility;
   }
   function arrows(cam, live, highlight=[]) {
     const result=[];
@@ -920,7 +921,7 @@ export function mount(root, spec, runtime) {
     const callout=doc.createElementNS(NS,'g');callout.dataset.vaInspectKey=i;
     line.setAttribute('class','va3-leader'); dot.setAttribute('r','4'); dot.setAttribute('class','va3-dot');
     badge.setAttribute('class','va3-badge');badge.setAttribute('text-anchor','middle');badge.textContent=label;
-    dot.dataset.vaDatum=JSON.stringify({key:i,order:i,series:0,x:0,y:0,name:label,rows:[['Part',description]],hue:names[i]==='neutral'?'blue':names[i]});
+    dot.dataset.vaDatum=JSON.stringify({key:i,order:i,series:0,x:0,y:0,name:label,rows:[['Part',description]],glyph:'square',neutral:names[i]==='neutral',hue:names[i]==='neutral'?'blue':names[i]});
     callout.append(backing,badge);calloutLayer.append(line,dot,callout);
     on(callout,'click',()=>select(selected===i?null:i));
     return {line,dot,badge,backing,callout};
@@ -939,8 +940,7 @@ export function mount(root, spec, runtime) {
     const item=doc.createElement('li');item.dataset.vaInspectKey=i;
     const labelText=doc.createElement('bdi'); labelText.textContent=label;
     const marker=doc.createElement('span'); marker.setAttribute('aria-hidden','true');marker.className=`va3-symbol va3-${names[i]}`;
-    const glyph={square:'■',chevron:'▲',diamond:'◆',frame:'■',bar:'▮',hexagon:'⬢',circle:'●',triangle:'▲'};
-    marker.textContent=glyph[JSON.parse(panel.dataset.glyphs)[names[i]]] || '▪';
+    marker.dataset.vaHue=names[i];
     item.append(marker,labelText);html.append(item);return item;
   });
   canvas.removeAttribute('tabindex');
@@ -1063,7 +1063,8 @@ export function mount(root, spec, runtime) {
         const l=labels[i], at=l?.target??cam.project(add(groups[i].center,offset(i,slide)));
         const visible=(selected===null||selected===i)&&at[0]>4&&at[1]>4&&at[0]<w-4&&at[1]<h-4;
         dot.toggleAttribute('hidden',!visible); line.toggleAttribute('hidden',!visible||!l);callout.toggleAttribute('hidden',!visible||!l);
-        const exposed=mask.nearest(i,at) ?? at;
+        dot.toggleAttribute('data-unlabelled',!l);
+        const exposed=l && !l.occluded ? at : mask.nearest(i,at) ?? at;
         dot.setAttribute('cx',exposed[0]);dot.setAttribute('cy',exposed[1]);dot.dataset.vaAnchor=exposed.slice(0,2).join(' ');
         const outline=mask.outline(i);
         if (outline) dot.dataset.vaSilhouette=outline;
@@ -1092,6 +1093,8 @@ export function mount(root, spec, runtime) {
         el.dataset.vaReading=JSON.stringify([['Connection',link.text??'Conduit'],...(s?[['State',active.includes(i)?'Live':'Inactive']]:[])]);
         el.toggleAttribute('hidden',selected!==null||!exposed);
       }
+      const occlusion=panel.querySelector('.va3-occlusion-note');
+      occlusion.hidden=!labels.some((l,i)=>l?.occluded&&(selected===null||selected===i));
       panel.dispatchEvent(new view.Event('va-inspect-project'));
       const d=spinIt||selected!==null?'':arrows(cam,active,s?.highlight).map(([a,b,c])=>`M${a.join(' ')} L${b.join(' ')} ${c.join(' ')}`).join(' ');
       directions.setAttribute('d',d); arrowHalo.setAttribute('d',d);

@@ -38,7 +38,7 @@ export function renderObject(spec,{tokens}) {
     <div class="va3-state-wrap"${states.length ? ' data-va3-states' : ' hidden'}>${statesHTML}</div>
     <div class="sp-stage">${primary}</div>
     <div data-va-tip-lane></div>
-    <ul class="va3-live-key" aria-label="Model parts" hidden></ul>
+    <ul class="va3-live-key" aria-label="Model parts" hidden></ul><p class="va3-occlusion-note" hidden>Dashed leaders indicate parts hidden behind the visible assembly.</p>
     <div class="va3-tools" data-va3-controls hidden>
       <div class="va3-toolbar"><button type="button" data-va3-reset>Reset view</button>${states.length ? '<button type="button" data-va3-pause aria-pressed="false">Pause motion</button>' : ''}
         <details class="va-picker" data-va3-parts><summary>Part: <span data-part-current>All parts</span></summary><div role="group" aria-label="Choose a part"><button type="button" data-part-choice="" aria-pressed="true">All parts</button>${options}</div></details></div>
@@ -53,6 +53,11 @@ export function objectStyles(id) {
   const s=`[data-va-kind="${id}"]`;
   return `
 ${s} { container-type: inline-size; }
+${s} .va3.spatial { max-inline-size:none; }
+${s} .va3 .va-tick::before { display:none; }
+${s} .va3 .va3-symbol { inline-size:10px; block-size:10px; flex:none; background:var(--va-hue-mark); }
+${s} .va3 .va3-symbol[data-va-hue="neutral"] { background:var(--va-ink-3); }
+${s} .va3-occlusion-note { font-size:14px; color:var(--va-ink-3); }
 ${s} .va3 { font: .875rem/1.4 'Inter Tight', system-ui, sans-serif; font-variant-numeric:tabular-nums lining-nums; }
 ${s} .va3-live-key {display:flex;flex-wrap:wrap;gap:5px 12px;list-style:none;padding:0;margin:8px 0;}
 ${s} .va3-live-key > li {min-height:25px;padding-inline:5px;display:inline-flex;align-items:center;gap:6px;}
@@ -63,7 +68,8 @@ ${s} .va3-live-key [data-running="inactive"]::after {content:'Inactive';border-s
 ${s} .va3 .va3-badge {font:650 15px var(--va-sans);fill:var(--va-ink);}
 ${s} .va3 [data-va-key-focused] > .va3-tag {stroke:var(--va-blue-mark);stroke-width:2;}
 ${s} .va3 [hidden], ${s} [hidden] { display:none !important; }
-${s} .va3 .sp-stage { position:relative; isolation:isolate; aspect-ratio:1.85; max-block-size:470px; overflow:hidden; }
+${s} .va3 .sp-stage { position:relative; inline-size:100%; isolation:isolate; aspect-ratio:1.85; max-block-size:470px; overflow:hidden; }
+${s} .va3-dot[data-unlabelled] { opacity:0; }
 ${s} .va3 [data-va-tip-lane] { margin-block-end:6px; }
 ${s} .va3 .va3-badge[data-va-key-focused] { fill:var(--va-blue-ink); }
 ${s} .va3 .va3-leader[data-occluded] { stroke-dasharray:3 3; }

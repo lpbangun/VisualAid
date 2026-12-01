@@ -192,7 +192,11 @@ function renderNumberedPlate(input,width,height,options) {
         .some(t=>distance(ax+t*(x-ax),ay+t*(y-ay),box)<2))) continue;
       const box=g.type==='box' ? [g.x*w,g.y*h,(g.x+g.width)*w,(g.y+g.height)*h] : null;
       const covers=box && distance(x,y,box)<r+3;
-      const score=d+(covers?180:0)+(direction ? 18*(1-(direction[0]*(x-ax)+direction[1]*(y-ay))/d) : 0);
+      const otherFeature=options.deepLeaders && /^(guard|pore)$/.test(entity.id) && marks.some(({entity:other,geometry:g})=>
+        other.id!==entity.id && /^(guard|pore)$/.test(other.id) && (g.type==='box' ?
+          distance(x,y,[g.x*w,g.y*h,(g.x+g.width)*w,(g.y+g.height)*h])<r+3 :
+          Math.hypot(x-geometryAnchor(g)[0]*w,y-geometryAnchor(g)[1]*h)<r+8));
+      const score=d+(covers||otherFeature?180:0)+(direction ? (options.deepLeaders?65:18)*(1-(direction[0]*(x-ax)+direction[1]*(y-ay))/d) : 0);
       if(score>=best) continue;
       pick=[x,y]; best=score;
     }
@@ -205,7 +209,7 @@ function renderNumberedPlate(input,width,height,options) {
     if (g.type==='box') regions.push(`<rect class="im-region-hit" ${link} x="${x0+g.x*w}" y="${g.y*h}" width="${g.width*w}" height="${g.height*h}"/>`);
     if (g.type==='polygon') regions.push(`<polygon class="im-region-hit" ${link} points="${g.points.map(([u,v])=>`${x0+u*w},${v*h}`).join(' ')}"/>`);
     const feature = geometryAnchor(g).map((n,j)=>n*(j ? h : w));
-    const glyph=datum(`<circle class="im-pin" cx="${x}" cy="${y}" r="${r}"/>`,{key:entity.id,x,y,feature,order:number,series:0,name:entity.label,hue:'blue',rows:[['',entity.description]],readoutOnly:true});
+    const glyph=datum(`<circle class="im-pin" cx="${x}" cy="${y}" r="${r}"/>`,{key:entity.id,x,y,feature,featureRadius:options.deepLeaders && /^(guard|pore)$/.test(entity.id) ? 5 : 18,order:number,series:0,name:entity.label,hue:'blue',rows:[['',entity.description]],readoutOnly:true});
     pins.push(`${glyph}<g class="im-pin-number"><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${number}</text></g>`);
   }
   return {raster:{x:x0,y:0,w,h},fullHeight:h,missing:'',svg:`<svg ${inspectionPlot()} data-va-proximity width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" aria-hidden="true" focusable="false">${regions.join('')}${leaders.join('')}${pins.join('')}</svg>`};

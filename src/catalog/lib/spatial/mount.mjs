@@ -117,7 +117,7 @@ export function mount(root, spec, runtime) {
       vec3 paint = base;
       if (mode == 2) {
         paint = mix(tint,base,min(1.0,.42+height*1.18));
-        t = min(1.0,.05*(1.0-light) + max(0.0,2.0*height-1.0)*.74);
+        t = max(0.0,2.0*height-1.0)*.65;
       }
       gl_FragColor = vec4(mix(paint,ink,t),1.0);
     }`;

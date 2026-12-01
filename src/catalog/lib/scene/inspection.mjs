@@ -1,6 +1,7 @@
 import { escape } from '../../drawing.mjs';
 import { boxAt, keyList, mid, obstaclesOn, partsFigure, partsStyles, text } from '../spatial/parts.mjs';
 import { n } from './core.mjs';
+import { widthOf } from '../quantity/chart.mjs';
 export { d, info, colors, mark, tint, point, stroke, vector, lineSample, keyList, text, mid } from '../spatial/parts.mjs';
 export { mount } from '../inspect.mjs';
 
@@ -22,7 +23,7 @@ export function badges(w,h, entries, obstacles=[], {direct=true,uniform=false}={
   let abbreviated=false;
   const markup=entries.map(({key,xy,name,at,number,bounds,attach,maxGap=Infinity},i)=>{
     const font=w<400?15:16;
-    let named=direct, label=name, width=Math.max(12,label.length*font*.51/2+5);
+    let named=direct, label=name, width=Math.max(12,widthOf(label,font)/2+8);
     const clear=(u,v)=>u-width>=3&&u+width<=w-3&&v-12>=3&&v+12<=h-3&&!used.some(b=>u-width<b.right&&u+width>b.left&&v-12<b.bottom&&v+12>b.top);
     const edgeOf=(center,q,hw,hh)=>mid(center,q,Math.min(1,1/Math.max(Math.abs(q[0]-center[0])/hw,Math.abs(q[1]-center[1])/hh)));
     const ends=q=>{

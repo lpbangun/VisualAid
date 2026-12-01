@@ -35,7 +35,7 @@ export function renderPhoto({ media, description, annotations }, { raster }) {
   const avoid = meter ? [[.39,.196,.758,.26],[.132,.28,.299,.311],[.62,.268,.72,.309],
     [.207,.478,.695,.616],[.23,.65,.652,.729],[.407,.862,.554,1],[.143,.373,.308,.419]] : [];
   const leaf = media.id === 'leaf-anatomy';
-  const directions = meter ? {register:[0,-1],brand:[0,1],unit:[0,1],plate:[-1,0],disc:[0,-1],arrow:[1,0]} : leaf ? {guard:[-1,0],pore:[1,0]} : {};
+  const directions = meter ? {register:[0,-1],brand:[0,1],unit:[0,1],plate:[-1,0],disc:[0,-1],arrow:[1,0]} : leaf ? {guard:[-1,0],pore:[0,1]} : {};
   const widths = [310, 345, 395, 455, 520, 590, 680, 780, 880, 990];
   const overlays = widths.map((width, size) => {
     const cap = meter ? width : limit(media) * width / (widths[size+1] ?? 1120);

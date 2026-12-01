@@ -339,8 +339,9 @@ export function mount(root) {
       }
       return cache.boxes.map(b=>({left:b.left+x,right:b.right+x,top:b.top+y,bottom:b.bottom+y}));
     }
-    function show(p, r, reveal = false) {
+    function show(p, r, reveal = false, restoredScroll = false) {
       if (!isVisible(r.el)) return;
+      const scrollY = win.scrollY;
       if (!r.traceAt && r.el.hasAttribute('data-va-trace')) r.traceAt = tracePoint(r,{x:r.x,y:r.y});
       const ctm = p.svg?.getScreenCTM();
       if (p.svg && !ctm) return;
@@ -525,6 +526,12 @@ export function mount(root) {
         // near-mark tip never uses stale pre-scroll geometry.
         if (reveal && revealMark(p, r, anchor)) return show(p, r);
         positionReadout();
+        // Some Chromium layouts compensate for a longer row synchronously
+        // despite overflow-anchor. A pointer reading must stay at its hit.
+        if (cursor && !reveal && !restoredScroll && win.scrollY!==scrollY) {
+          win.scrollTo({top:scrollY,behavior:'instant'});
+          return show(p,r,false,true);
+        }
         place(repeats ? {...r,readoutOnly:true} : r, p, anchor, avoid, marks);
         win.addEventListener('scroll', onScroll, {capture:true, passive:true});
         win.addEventListener('resize', onScroll, {passive:true});

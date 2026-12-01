@@ -42,7 +42,7 @@ test('capacitor checkpoints round to admitted precision; mismatching formulas st
 test('planned authoring caches a single quality check and replays a revision without mutating first try', async () => {
   const cell = await loadCell('arithmetic/primary');
   const dir = await mkdtemp(join(tmpdir(), 'va-author-'));
-  const planned = { figures: [bar, part].map((p, i) => ({ readerMustSee: `The reader must see the relation ${i}.`, proposal: p })) };
+  const planned = { figures: [bar, part].map((p, i) => ({ readerMustSee: `The reader must see the relation ${i} → built-in`, proposal: p })) };
   const revised = { ...part, fields: { ...part.fields, mode: 'grid' } };
   const check = [{ slot: 1, action: 'confirm' }, { slot: 2, action: 'revise', proposal: revised }];
   const prompts = [];

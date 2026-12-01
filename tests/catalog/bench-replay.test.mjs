@@ -79,7 +79,7 @@ for (const writer of ['claude', 'pi']) test(`${writer} scores replay offline fro
 });
 
 test('Round 3 scores replay from writer text, self-check and exact judge screenshots', async () => {
-  const dir = join(root, 'out', 'claude');
+  const dir = join(root, 'out', 'claude-r3');
   const { quality, baseline, pending, ...expected } = await readJSON(join(dir, 'scores.json'));
   const alternatives = await readJSON(join(dir, 'judge-alternatives.json'));
   const records = new Map();

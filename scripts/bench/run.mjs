@@ -57,8 +57,13 @@ export async function loadCell(id) {
 
 export function promptFor(cell, repair) {
   const discovery = { ...cell.discovery, kinds: cell.discovery.kinds.filter(k => k.available)
-    .map(({ id, schema, useWhen, notWhen, mustShow }) => ({ id, schema, useWhen, notWhen, mustShow })) };
-  return `${repair ? `Return a JSON array of exactly ${repair.failed.length} replacement proposals, in order.` : 'Follow discovery.plan. Return {"figures":[{"readerMustSee":"The reader must see …","proposal":{...}}, ...]} with 2 or 3 figures.'} Each figure must independently answer the question at the learner’s level. The plan stays in this transport, never in a proposal. Use only the available kinds below. No markup, SVG, scripts, A2UI, URLs, invented labels or invented facts. A proposal has exactly version (1), task (cleared task ID), kind, caption (cleared claim ID), and fields (matching its schema). Bind the primary dataset and each keep ID if present.\n\nTASK\n${cell.task}\nPASSAGE\n${cell.passage}\nCLEARED IDS\n${JSON.stringify(cell.clearance)}\nCLEARED EVIDENCE\n${JSON.stringify(cell.evidence)}\nDISCOVERY\n${JSON.stringify(discovery)}${repair ? `\nREPAIR\nThese figures succeeded and are locked: ${JSON.stringify(repair.used)}. Fix or replace these entries:\n${JSON.stringify(repair.failed)}` : ''}`;
+    .map(({ id, schema, useWhen, notWhen, mustShow, relations }) => {
+      if (!relations) return { id, schema, useWhen, notWhen, mustShow };
+      const { relations: relationSchema, ...properties } = schema.properties;
+      return { id, schema: { ...schema, properties:{...properties, relations:id==='staged-scene' ?
+        'Array of legacy part relation IDs and/or up to five annotation records' : 'Optional array of 1–5 annotation records'} }, useWhen, notWhen, mustShow, relations };
+    }) };
+  return `${repair ? `Return a JSON array of exactly ${repair.failed.length} replacement proposals, in order.` : 'Follow discovery.plan. Return {"figures":[{"readerMustSee":"The reader must see …","proposal":{...}}, ...]} with 1–3 figures; prefer one strong figure. readerMustSee must end with → followed by comma-separated relation types or built-in.'} Each figure must independently answer the question at the learner’s level. The plan stays in this transport, never in a proposal. Use only the available kinds below. No markup, SVG, scripts, A2UI, URLs, invented labels or invented facts. A proposal has exactly version (1), task (cleared task ID), kind, caption (cleared claim ID), and fields (matching its schema). Bind the primary dataset and each keep ID if present.\n\nTASK\n${cell.task}\nPASSAGE\n${cell.passage}\nCLEARED IDS\n${JSON.stringify(cell.clearance)}\nCLEARED EVIDENCE\n${JSON.stringify(cell.evidence)}\nDISCOVERY\n${JSON.stringify(discovery)}${repair ? `\nREPAIR\nThese figures succeeded and are locked: ${JSON.stringify(repair.used)}. Fix or replace these entries:\n${JSON.stringify(repair.failed)}` : ''}`;
 }
 
 const error = (code, path, message, repair) => ({ code, path, severity: 'error', message, repair });
@@ -98,14 +103,21 @@ export function assess(cell, turns, format = 1) {
   const slots = [];
   for (const [turn, { raw }] of turns.entries()) {
     const candidates = proposalsFrom(raw, turn === 0 && format >= 2);
-    const valid = Array.isArray(candidates) && (turn === 0 ? [2, 3].includes(candidates.length) : candidates.length === slots.filter(s => !s.at(-1).ok).length);
-    if (turn === 0) for (let i = 0; i < (valid ? candidates.length : 2); i++) slots.push([]);
+    const counts=format>=3 ? [1,2,3] : [2,3];
+    const valid = Array.isArray(candidates) && (turn === 0 ? counts.includes(candidates.length) : candidates.length === slots.filter(s => !s.at(-1).ok).length);
+    const plan = turn===0 && format>=3 && valid ? parseResponse(raw).figures.map(f=>f.readerMustSee) : [];
+    if (turn === 0) for (let i = 0; i < (valid ? candidates.length : format>=3 ? 1 : 2); i++) slots.push([]);
     const open = slots.filter(s => !s.at(-1)?.ok);
     const used = new Set(slots.filter(s => s.at(-1)?.ok).map(s => s.at(-1).requestedKind));
     for (const [i, slot] of open.entries()) {
       const proposal = valid ? candidates[i] : null;
-      slot.push({ turn, proposal, ...(valid ? evaluate(cell, proposal, used) : { ok: false, requestedKind: null, kind: null,
-        diagnostics: [shapeError(turn === 0 ? '2 or 3' : open.length)] }) });
+      const line=plan[i];
+      const types = line?.split('→').at(1)?.trim().split(/\s*,\s*/);
+      const actual = proposal?.fields?.relations;
+      const marks = Array.isArray(actual) ? [...new Set(actual.filter(r=>r && typeof r==='object').map(r=>r.type))] : [];
+      const planMismatch=line && (!types || line.split('→').length!==2 || (marks.length ? types.length!==marks.length || !marks.every(type=>types.includes(type)) : types.join('')!=='built-in'));
+      slot.push({ turn, proposal, ...(line && {readerMustSee:line}), ...(valid && !planMismatch ? evaluate(cell, proposal, used) : { ok: false, requestedKind: null, kind: null,
+        diagnostics: [planMismatch ? error('relation-plan-mismatch','','The plan line must name the types actually used.','Use a matching plan and relation types.') : shapeError(turn === 0 ? (format>=3 ? '1–3' : '2 or 3') : open.length)] }) });
     }
   }
   return slots;
@@ -120,13 +132,13 @@ export async function author(cell, writer, dir) {
   await mkdir(dir, { recursive: true });
   const path = join(dir, 'run.json');
   const fingerprint = createHash('sha256').update(promptFor(cell)).digest('hex');
-  const run = await optionalJSON(path) ?? { format: 2, cell: cell.id, fingerprint, turns: [], slots: [] };
+  const run = await optionalJSON(path) ?? { format: 3, cell: cell.id, fingerprint, turns: [], slots: [] };
   if (run.fingerprint !== fingerprint) throw new Error('Cell inputs changed; move its output directory aside before rerunning.');
   run.slots = assess(cell, run.turns, run.format);
   while (run.turns.length < 3 && (!run.turns.length || run.slots.some(s => !s.at(-1).ok))) {
     const final = run.slots.map(s => s.at(-1));
     const repair = run.turns.length ? { used: final.filter(s => s.ok).map(s => s.proposal), failed: final.filter(s => !s.ok).map(s => ({
-      proposal: cleanValue(s.proposal),
+      proposal: cleanValue(s.proposal), readerMustSee: s.readerMustSee ? clean(s.readerMustSee) : undefined,
       diagnostics: s.diagnostics.map(d => ({ ...d, path: clean(d.path), message: clean(d.message), repair: clean(d.repair) })),
     })) } : null;
     run.turns.push(await writer(promptFor(cell, repair)));
@@ -135,7 +147,7 @@ export async function author(cell, writer, dir) {
   }
   const figures = readyForSelfCheck(cell, run.slots);
   if (figures.length && !run.selfCheck) {
-    run.selfCheck = await writer(`${promptFor(cell)}\n\nSELF-CHECK (supersedes earlier output instructions)\nFor each supplied figure, identify the mark that actually makes the answer visible. Read the compiled text alternative and mustShow; compare with the task and the other figures. If a figure misses the relation, is misleading, or repeats another view, revise once. Return an ordered JSON array, one entry per supplied slot: {"slot":1,"action":"confirm"} or {"slot":1,"action":"revise","proposal":{...}}. Do not add or remove slots.\n${JSON.stringify(figures)}`);
+    run.selfCheck = await writer(`${promptFor(cell)}\n\nSELF-CHECK (supersedes earlier output instructions)\nFor each supplied figure, compare the relation types actually used and the bound text alternative against its readerMustSee line, mustShow, the task and other figures. Identify the mark that actually makes the answer visible. If a figure misses the relation, is misleading, or repeats another view, revise once. Return an ordered JSON array, one entry per supplied slot: {"slot":1,"action":"confirm"} or {"slot":1,"action":"revise","proposal":{...}}. Do not add or remove slots.\n${JSON.stringify(figures)}`);
     replaySelfCheck(cell, run);
     await writeJSON(path, run);
   } else replaySelfCheck(cell, run);
@@ -149,7 +161,8 @@ function readyForSelfCheck(cell, slots) {
     const result = cell.host.compile(last.proposal);
     if (!result.ok || !modelClear(cell, result)) return [];
     return [{ slot: i + 1, proposal: last.proposal, renderedKind: result.kind, alt: result.alt,
-      mustShow: kinds.get(result.kind)?.mustShow ?? kinds.get(last.requestedKind).mustShow }];
+      ...(history[0].readerMustSee && {readerMustSee:history[0].readerMustSee}),
+      mustShow: cell.discovery.kinds.find(k=>k.id===result.kind)?.mustShow ?? kinds.get(last.requestedKind).mustShow }];
   });
 }
 

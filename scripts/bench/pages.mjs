@@ -78,7 +78,7 @@ export function cellPage(cell, run, writerIssue = null) {
     if (!final.ok) return `<article><h2>Proposal ${slot}: did not compile</h2><ul>${final.diagnostics.map(d => `<li>${escape(d.code)} ${escape(d.path)}: ${escape(d.message)}</li>`).join('')}</ul></article>`;
     const result = cell.host.compile(final.proposal);
     if (!result.ok || result.revision !== final.revision) throw new Error('Committed proposal changed under replay.');
-    if (browserMountSource(result.kind)) instances.push({ slot, kind: result.kind, spec: result.spec, capabilities: mountPolicy(result).capabilities });
+    if (browserMountSource(result.kind) || result.spec.relationMarks || result.spec.relationTracks) instances.push({ slot, kind: result.kind, spec: result.spec, capabilities: mountPolicy(result).capabilities });
     return `<article aria-label="Proposal ${slot}" data-slot="${slot}"><p class="eyebrow">Proposal ${slot} · ${escape(result.kind)}${result.kind !== result.requestedKind ? ` (from ${escape(result.requestedKind)})` : ''}</p>${render(result)}</article>`;
   }).join('\n');
   return page(cell.brief.title, `<header><a href="../../index.html">All benchmark lessons</a><p class="eyebrow">${escape(cell.id.replace('/', ' · '))}</p>

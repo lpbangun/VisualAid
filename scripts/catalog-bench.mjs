@@ -114,9 +114,12 @@ async function main() {
         const original = data.originalSlots?.[slot - 1]?.at(-1);
         const sameProposal = original?.ok && isDeepStrictEqual(original.proposal, end.proposal);
         const alt = data.capture?.judgeAlternatives?.[slot] ?? originalAlternatives?.[id]?.[slot];
-        data.judgments[slot] = replayCapture && !sameProposal ? { status: 'not-cleared-or-stale' } :
-          await judgeFigure({ cell, end: replayCapture ? { ...original, alt } : end, screenshot: join(screenshotRoot, id, 'screenshots', `${slot}-1200.png`),
-            cachePath: join(dir, `judge-claude-${slot}.json`), judge: live, archived, replayCapture });
+        // A targeted refresh must not grade an unselected cell's old PNG
+        // against a new alternative. Replay its original sealed reading.
+        const replay = replayCapture || (!archived && !selected.includes(id));
+        data.judgments[slot] = replay && !sameProposal ? { status: 'not-cleared-or-stale' } :
+          await judgeFigure({ cell, end: replay ? { ...original, alt } : end, screenshot: join(screenshotRoot, id, 'screenshots', `${slot}-1200.png`),
+            cachePath: join(dir, `judge-claude-${slot}.json`), judge: live, archived, replayCapture:replay });
       } catch (error) {
         data.judgments[slot] = { status: error.code === 'writer-rate-limited' ? 'quota-blocked' : 'judge-error', message: error.message };
         console.error(`${id} proposal ${slot}: ${error.message}`);
@@ -135,6 +138,9 @@ async function main() {
     const previous = await optionalJSON(join(baseline, 'scores.json'));
     baselineReview = await readReview(baseline);
     if (previous) scores.baseline = { totals: previous.totals, kinds: previous.cells && [...new Set(Object.values(previous.cells).flatMap(c => c.kinds))].sort() };
+    const round3 = await optionalJSON(join(root, 'out', 'claude-r3', 'scores.json'));
+    if (round3) scores.round3 = { totals:round3.totals, kinds:[...new Set(Object.values(round3.cells).flatMap(c=>c.kinds))].sort(),
+      quality:{totals:round3.quality.totals,subjects:round3.quality.subjects,levels:round3.quality.levels} };
     if (args.calibrate) {
       const archived = new Map();
       for (const id of matrix) {

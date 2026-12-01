@@ -29,7 +29,7 @@ try {
           const m=el.getScreenCTM(), length=el.getTotalLength();
           return [.32,.52,.72].map(t=>el.getPointAtLength(length*t).matrixTransform(m)).map(({x,y})=>[x,y]);
         }
-        const target=el.querySelector('.va-rel-title,.va-rel-bridge,.va-rel-equation')?.getBoundingClientRect() ?? box;
+        const target=el.querySelector('rect,.va-rel-title,.va-rel-bridge,.va-rel-equation')?.getBoundingClientRect() ?? box;
         return [[target.left+target.width/2,target.top+target.height/2]];
       }));
       let selected=false;

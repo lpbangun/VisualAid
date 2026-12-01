@@ -23,6 +23,7 @@ export function relationExample(kind, example) {
   };
   let relation;
   if (['flow','ordered-list','cycle','staged-scene'].includes(kind)) {
+    if (kind==='staged-scene' && advanced) fields.parts.find(p=>p.entity==='sensor').firstStage=2;
     const {sequence,links}=fields.order ?? fields;
     relation=kind==='cycle' ? {type:'cause',from:sequence.length,to:1,relation:fields.restart} :
       {type:'cause',from:advanced?sequence.length-1:1,to:advanced?sequence.length:2,relation:advanced?links.at(-1):links[0]};

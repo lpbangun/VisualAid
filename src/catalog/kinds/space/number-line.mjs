@@ -1,7 +1,7 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { axis, axisName, escape, formatValue, linearScale } from '../../drawing.mjs';
 import { padded, ticks } from '../../lib/space/figure.mjs';
-import { horizontalRelations, relationPath, ring, selectedOperands } from '../../lib/relation-drawing.mjs';
+import { horizontalRelations, relationPath, selectedOperands } from '../../lib/relation-drawing.mjs';
 import { colors, d, info, keyList, num, partsFigure, partsStyles, placeLabels, point, stroke, text, vector } from '../../lib/spatial/parts.mjs';
 export { mount } from '../../lib/spatial/parts.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
@@ -67,12 +67,19 @@ export function render({ axis: scaleAxis, title, points, bands, relationMarks })
     });
     const focal=new Set((relationMarks??[]).filter(r=>r.type!=='reference').flatMap(r=>selectedOperands(r).map(p=>p.row-1)));
     const preferred=readings.filter((_,i)=>focal.has(i)).concat(readings.filter((_,i)=>!focal.has(i)));
-    const labels=placeLabels(w,y+33,preferred,{limits:[3,25,w-3,y-6],maxDistance:48});
-    const rail=horizontalRelations(relationMarks,{width:w,top:y+39,reference:x,anchor:p=>[x(p.value),y-5]});
+    const bracket=r=>selectedOperands(r).map(p=>x(p.value));
+    const compare=relationMarks?.some(r=>r.type!=='reference');
+    const labels=placeLabels(w,y+33,preferred,{limits:[3,25,w-3,y-(compare?13:6)],maxDistance:48});
+    const rail=horizontalRelations(relationMarks,{width:w,top:y+34,reference:x,attached:true,anchor:p=>[x(p.value)],labelAnchor:r=>{
+      const ps=bracket(r); return ps.length ? [(ps[0]+ps.at(-1))/2,y-10] : null;
+    }});
     const guides=rail.guides.map(({a,b,band})=>band ? `<rect class="va-rel-fill" x="${Math.min(a,b)}" y="${y-9}" width="${Math.abs(a-b)}" height="18"/>` :
       `<path class="va-rel-stroke va-rel-guide" d="M${a} ${y-9}v18"/>`).join('');
-    const ends=(relationMarks??[]).filter(r=>r.type!=='reference').flatMap(r=>selectedOperands(r).map(p=>relationPath(r,ring([x(p.value),y],7)))).join('');
-    return {h:y+(rail.offset?39+rail.offset:33),body:guides+body+labels.body+ends+rail.body,keys:keyList(readings)+(bands.length?'<p class="pa-key">● Inside at least one shown interval · ○ Outside every shown interval</p>':'')};
+    const ends=(relationMarks??[]).filter(r=>r.type!=='reference').map(r=>{
+      const ps=bracket(r), a=ps[0], b=ps.at(-1);
+      return relationPath(r,a===b?[[a,y],[a,y-10],[a+14,y-10]]:[[a,y],[a,y-10],[b,y-10],[b,y]]);
+    }).join('');
+    return {h:y+(rail.offset?34+rail.offset:33),body:guides+body+labels.body+ends+rail.body,keys:keyList(readings)+(bands.length?'<p class="pa-key">● Inside at least one shown interval · ○ Outside every shown interval</p>':'')};
   },{title});
 }
 

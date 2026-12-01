@@ -71,9 +71,9 @@ export function render(spec) {
       return [0,.45,-.45,.9,-.9].flatMap(d=>[17,23,29,37].map(r=>[Math.cos(angle+d)*r,Math.sin(angle+d)*r+5]));
     });
     const labels=labelledPoints(p,points,{obstacles,values:false,offsets,keyValues:true});
-    const rel=relationLayers(relationMarks,{left:p.l,right:p.r,top:p.t,bottom:p.b,pos:p.pos,width:w,reserveTop:p.h,
+    const rel=relationLayers(relationMarks,{left:p.l,right:p.r,top:p.t,bottom:p.b,pos:p.pos,width:w,reserveTop:p.b+30,form:'rings',
       obstacles:[...obstacles,...labels.boxes].map(b=>({x:b.left,y:b.top,width:b.right-b.left,height:b.bottom-b.top})).concat(xy.map(([x,y])=>({x:x-7,y:y-7,width:14,height:14})))});
-    return {h:p.h+rel.extraHeight,body:rel.under+p.frame+shapes.join('')+rel.over+chords.join('')+labels.body+rel.labels,top:keyList(keys),keys:keyList(labels.keys)+rel.key};
+    return {h:p.h+rel.extraHeight,body:rel.under+p.frameWithoutX+p.xCaption(rel.extraHeight)+shapes.join('')+rel.over+chords.join('')+labels.body+rel.labels,top:keyList(keys),keys:keyList(labels.keys)+rel.key};
   },{title:spec.titles[0]});
 }
 

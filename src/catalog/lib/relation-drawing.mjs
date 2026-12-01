@@ -64,7 +64,15 @@ export function relationChip(r, label, x, y, width, leader='', wrapWidth=width) 
   return {width:w,height,left,html:`<g class="va-rel-label" data-va-link="${r.key}">${leader}<rect x="${coord(left)}" y="${y}" width="${coord(w)}" height="${height}" rx="4"/>${lines.map((s,i)=>`<text x="${coord(left+w/2)}" y="${coord(y+16+i*17)}" text-anchor="middle" data-va-axis-label>${e(s)}</text>`).join('')}</g>`};
 }
 
-export function horizontalRelations(marks, { width, top, anchor, reference, attached=false }) {
+export const namedRelation = r => [r.type==='reference'?'':relationEnds(r),relationLabel(r)].filter(Boolean).join(' · ');
+export const relationLeader = ([x,y],[u,v]) => `<path class="va-rel-stroke" data-va-rel-leader data-va-inspect-obstacle d="M${coord(x)} ${coord(y)}L${coord(u)} ${coord(v)}"/>`;
+export function railChip(r, label, x, y, width, anchor, wrapWidth=width-4) {
+  const box=relationChip(r,label,x,y,width-4,'',wrapWidth);
+  const target=[Math.max(box.left,Math.min(box.left+box.width,anchor[0])),Math.max(y,Math.min(y+box.height,anchor[1]))];
+  return relationChip(r,label,x,y,width-4,relationLeader(anchor,target),wrapWidth);
+}
+
+export function horizontalRelations(marks, { width, top, anchor, reference, attached=false, labelAnchor }) {
   const visible=marks??[];
   let cursor=top;
   const chips=[], geometry=[], guides=[];
@@ -73,7 +81,9 @@ export function horizontalRelations(marks, { width, top, anchor, reference, atta
     const label=relationLabel(r), ends=r.type==='reference'?'':relationEnds(r);
     const a=points[0], b=points.at(-1);
     const pos=r.type==='reference' ? reference(r.threshold) : a&&b ? (a[0]+b[0])/2 : width/2;
-    const chip=relationChip(r,[ends,label].filter(Boolean).join(ends && measure(`${ends} · ${label}`)<=width-4?' · ':'\n'),pos,cursor,width-4);
+    const text=[ends,label].filter(Boolean).join(ends && measure(`${ends} · ${label}`)<=width-4?' · ':'\n');
+    const connect=labelAnchor?.(r);
+    const chip=connect ? railChip(r,text,connect[2]??pos,cursor,width,connect) : relationChip(r,text,pos,cursor,width-4);
     chips.push(chip.html);
     const railY=cursor+chip.height+8;
     if (r.type==='reference') {
@@ -92,11 +102,15 @@ export function horizontalRelations(marks, { width, top, anchor, reference, atta
   return {body:geometry.join('')+chips.join(''),offset:cursor-top,guides};
 }
 
-export function relationLayers(marks, { left,right,top,bottom,pos,obstacles=[],segments=[],width=right+5,reserveTop=0 }) {
+export function relationLayers(marks, { left,right,top,bottom,pos,obstacles=[],segments=[],width=right+5,reserveTop=0,form='step',xUnit='1',points=[] }) {
   if (!marks?.length) return { under:'', over:'', labels:'', key:'', extraHeight:0 };
   const under=[],over=[],pending=[],key=[];
   const inside=([x,y])=>x>=left-.02 && x<=right+.02 && y>=top-.02 && y<=bottom+.02;
-  const seen=[...obstacles];
+  const seen=[...obstacles], strokes=[];
+  const samples=(a,b)=>{
+    const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4));
+    return Array.from({length:n+1},(_,i)=>[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]);
+  };
   const avoidDot=([x,y])=>({x:x-7,y:y-7,width:14,height:14});
   for (const [a,b] of segments) {
     const count=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/7));
@@ -108,10 +122,12 @@ export function relationLayers(marks, { left,right,top,bottom,pos,obstacles=[],s
     const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;
     if (!ps.some((p,i)=>i && Math.hypot(p[0]-ps[i-1][0],p[1]-ps[i-1][1])>1)) return null;
     over.push(relationPath(r,points));
+    strokes.push(...points.slice(1).flatMap((p,i)=>samples(points[i],p).map(([x,y])=>({x:x-2,y:y-2,width:4,height:4}))));
     return [x,y];
   };
   const pxy=p=>p && Number.isFinite(p.value) && Number.isFinite(p.x) ? pos(p.x,p.value) : null;
   const startLabel=([x,y])=>[Math.max(0,Math.min(x,right)),Math.max(top,Math.min(y,bottom))];
+  const insets=new Map();
   for (const r of marks) {
     let anchor;
     const a=pxy(r.a), b=pxy(r.b);
@@ -169,27 +185,25 @@ export function relationLayers(marks, { left,right,top,bottom,pos,obstacles=[],s
           route(r,[[x,y],[u,v]]);
           // Put the run on the upper side so it cannot disappear into the bottom axis.
           const corner=y<=v?[u,y]:[x,v];
-          anchor=route(r,[a,corner,b]);
+          route(r,[a,corner,b]);
+          anchor=[(x+u)/2,corner[1]];
           route(r,ring(a,7)); route(r,ring(b,7));
         } else {
-          // Find an offset step without following the axis or intersecting a
-          // neighbour. If no clear corridor exists, highlight the two actual
-          // markers instead of drawing a misleading stem on a different line.
-          const blocked=(p,q)=>seen.some(o=>{
-            if ([a,b].some(([x,y])=>x>=o.x-1&&x<=o.x+o.width+1&&y>=o.y-1&&y<=o.y+o.height+1)) return false;
-            const n=Math.max(1,Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/4));
-            return Array.from({length:n+1},(_,i)=>i/n).some(t=>{
-              const x=p[0]+(q[0]-p[0])*t,y=p[1]+(q[1]-p[1])*t;
-              return x>o.x-1&&x<o.x+o.width+1&&y>o.y-1&&y<o.y+o.height+1;
-            });
-          });
-          const opts=[-8,8,-14,14,-22,22].flatMap(d=>[
-            [a,[x,y+d],[u,y+d],b], [a,[x,v+d],[u,v+d],b],
-            [a,[u+d,y],[u+d,v],b], [a,[x+d,y],[x+d,v],b],
-          ]);
-          const safe=opts.find(ps=>ps.slice(1,-1).every(p=>inside(p)&&p[1]<bottom-4)&&ps.slice(1).every((p,i)=>!blocked(ps[i],p)));
-          if(safe && Math.hypot(u-x,v-y)>=16) anchor=route(r,safe);
-          else {route(r,ring(a));route(r,ring(b));anchor=b;}
+          const clear = ps => ps.slice(1).every((p,i)=>samples(ps[i],p).every(([x,y])=>
+            points.every(q=>[a,b].some(o=>Math.hypot(q[0]-o[0],q[1]-o[1])<1) || Math.hypot(q[0]-x,q[1]-y)>7)));
+          const sides=[[a,b],[b,a]];
+          const candidates=sides.flatMap(([f,t])=>[0,-8,8,-13,13].map(d=>[f,[f[0],f[1]+d],[t[0],f[1]+d],t]));
+          const path=candidates.find(ps=>ps[2][0]>left+2 && ps[2][1]<bottom-3 && ps[2][1]>top-2 &&
+            (ps[0][0]>left+2 || Math.abs(ps[0][1]-ps[1][1])<=8) && clear(ps));
+          if (form==='step' && path && Math.abs(x-u)>1 && Math.abs(y-v)>1) {
+            route(r,path);
+            anchor=[(x+u)/2,path[2][1]];
+          } else if (form==='step' && (Math.abs(x-u)<=1 || Math.abs(y-v)<=1)) {
+            const ps=Math.abs(x-u)<=1 ? [a,[x+10,y],[u+10,v],b] : [a,[x,y-10],[u,v-10],b];
+            if (clear(ps)) anchor=route(r,ps);
+          }
+          if (form==='step' && r.type==='difference' && x!==u && y!==v && (!anchor || Math.min(Math.abs(x-u),Math.abs(y-v))<21)) insets.set(r,[u-x,v-y]);
+          if (!anchor) { route(r,ring(a)); route(r,ring(b)); anchor=[u,v-8]; }
         }
       }
     }
@@ -199,16 +213,30 @@ export function relationLayers(marks, { left,right,top,bottom,pos,obstacles=[],s
   }
   let labels='', reserveY=reserveTop;
   for (const {r,anchor:[x,y],compact} of pending.sort((a,b)=>Number(!!a.compact)-Number(!!b.compact))) {
-    const full=(r.type==='slope' && r.rise!==0) ? `${relationLabel(r)} · Rise ${number(r.rise,r.unit)} · Run ${number(r.run,r.xUnit)}` :
-      r.a?.seriesName && r.a.seriesName===r.b?.seriesName ? `${r.a.seriesName} · ${relationLabel(r)}` : relationLabel(r);
+    const step=r.type==='difference' && form==='step' && r.a?.x!==r.b?.x;
+    const xy=step || (form==='scatter' && r.a && r.b);
+    const sameSeries=r.a?.seriesName===r.b?.seriesName ? r.a?.seriesName : null;
+    const ends=xy && (sameSeries || !r.a.seriesName && !r.b.seriesName) ?
+      [sameSeries,`${number(r.a.x)} → ${number(r.b.x,xUnit)}`].filter(Boolean).join(' · ') : relationEnds(r);
+    const full=compact ? relationLabel(r) : [r.type==='reference'?null:ends,
+      r.type==='slope' && r.rise!==0 ? `${relationLabel(r)}\nRise ${number(r.rise,r.unit)} · Run ${number(r.run,r.xUnit)}` :
+      step ? `Rise ${relationLabel(r)} · Run ${number(r.b.x-r.a.x,xUnit)}` : relationLabel(r)].filter(Boolean).join('\n');
+    const inset=insets.get(r);
+    const detail=(x,y)=>{
+      const [dx,dy]=inset, zoom=32/Math.max(Math.abs(dx),Math.abs(dy)), wx=Math.abs(dx)*zoom/2, hy=Math.abs(dy)*zoom/2;
+      const a=[x-Math.sign(dx)*wx,y+21-Math.sign(dy)*hy], b=[x+Math.sign(dx)*wx,y+21+Math.sign(dy)*hy];
+      return `<g data-va-link="${r.key}" class="va-rel-detail"><rect x="${coord(x-58)}" y="${coord(y)}" width="116" height="42" rx="4"/>${relationPath(r,[[a[0]-31,a[1]],[b[0]-31,a[1]],[b[0]-31,b[1]]])}<text x="${coord(x-6)}" y="${coord(y+26)}">Detail</text></g>`;
+    };
     const candidates=[];
-    for (const cap of new Set([measure(full),160,116].map(n=>Math.min(n,right-left-4)))) {
+    for (const cap of new Set([Math.max(...full.split('\n').map(measure)),210,160,116].map(n=>Math.min(n,right-left-4)))) {
       if(cap<48) continue;
-      const {width:w,height:h}=relationChip(r,full,cap/2,0,cap);
+      const {width:tw,height:th}=relationChip(r,full,cap/2,0,cap);
+      const w=Math.max(tw,inset?116:0),h=th+(inset?42:0);
       for(let cy=top;cy+h<=bottom-2;cy+=7) for(let cx=left+2;cx+w<=right-1;cx+=7) {
         const ix=Math.max(cx,Math.min(x,cx+w)),iy=Math.max(cy,Math.min(y,cy+h)),length=Math.hypot(x-ix,y-iy);
-        if(length<8 || length>130 || seen.some(o=>o.x<cx+w+3&&o.x+o.width>cx-3&&o.y<cy+h+3&&o.y+o.height>cy-3)) continue;
-        candidates.push({cx,cy,w,h,ix,iy,cap,score:length+h*.55+Math.abs(cx+w/2-x)*.08});
+        if(length<8 || length>145 || seen.some(o=>o.x<cx+w+3&&o.x+o.width>cx-3&&o.y<cy+h+3&&o.y+o.height>cy-3) ||
+          strokes.some(o=>o.x<cx+w+2&&o.x+o.width>cx-2&&o.y<cy+h+2&&o.y+o.height>cy-2)) continue;
+        candidates.push({cx,cy,w,h,ix,iy,cap,score:length+h*.95+Math.abs(cx+w/2-x)*.08});
       }
     }
     const box=candidates.sort((a,b)=>a.score-b.score).find(({ix,iy})=>{
@@ -222,16 +250,16 @@ export function relationLayers(marks, { left,right,top,bottom,pos,obstacles=[],s
     if (!box) {
       if (compact) continue;
       if (reserveY) {
-        const chip=relationChip(r,full,x,reserveY,width-4);
-        labels+=chip.html;
-        reserveY+=chip.height+5;
+        const chip=railChip(r,full,Math.max(inset?60:0,x),reserveY,width,[x,y]);
+        labels+=chip.html+(inset?detail(chip.left+chip.width/2,reserveY+chip.height):'');
+        reserveY+=chip.height+5+(inset?42:0);
       } else key.push(r);
       continue;
     }
     const {cx,cy,w,h,ix,iy,cap}=box;
     seen.push({x:cx,y:cy,width:w,height:h});
-    const leader=`<path class="va-rel-stroke" data-va-inspect-obstacle d="M${coord(x)} ${coord(y)}L${coord(ix)} ${coord(iy)}"/>`;
-    labels+=relationChip(r,full,cx+w/2,coord(cy),width-4,leader,cap).html;
+    const chip=railChip(r,full,cx+w/2,coord(cy),width,[x,y],cap);
+    labels+=chip.html+(inset?detail(cx+w/2,cy+chip.height):'');
   }
   return {under:under.join(''),over:over.join(''),labels,extraHeight:reserveY-reserveTop,key:key.length ? `<div class="va-rel-key">${key.map(r=>`<div data-va-link="${r.key}"><bdi>${e(r.text)}</bdi></div>`).join('')}</div>` : ''};
 }

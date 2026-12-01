@@ -42,10 +42,10 @@ export function compile(fields, ctx) {
   return { spec: { blocks: alt, units }, alt, diagnostics: [] };
 }
 
-import { operandEdge, relationNotes, relationOperand, relationScales } from '../../lib/relation-drawing.mjs';
+import { namedRelation, operandEdge, relationOperand, relationPart, relationScales, selectedOperands } from '../../lib/relation-drawing.mjs';
 
 const suffix = unit => !unit || unit === '1' ? '' : unit === '%' ? '%' : ` ${unit}`;
-export function measurementTable({headers,rows}, meta, inspection = false, showUnits = true, relate = () => []) {
+export function measurementTable({headers,rows}, meta, inspection = false, showUnits = true, relate = () => [], afterRow = () => []) {
   const column = i => i===0 ? meta.x : !meta.last || i===headers.length-1 ? meta.value : undefined;
   const numeric = (s,i) => {
     const unit = suffix(column(i));
@@ -64,7 +64,7 @@ export function measurementTable({headers,rows}, meta, inspection = false, showU
     const [whole,fraction] = n===null ? [] : n.replace(/^-/u,'−').split('.');
     const printed = n===null ? escape(s) : decimals[i] ? `${escape(whole)}<span class="q-fraction" style="--q-decimals:${decimals[i]}">${fraction ? `.${escape(fraction)}` : ''}</span>` : escape(whole);
     return `<${tag}${i?'':' scope="row"'}${n===null?'':' class="q-decimal"'}${part}${operandEdge(relate(rows.indexOf(row),i))}><bdi>${printed}</bdi></${tag}>`;
-  }).join('')}</tr>`).join('')}</tbody></table>`;
+  }).join('')}</tr>${afterRow(rows.indexOf(row)).map(r=>`<tr class="va-rel-table-note"><td colspan="${headers.length}">${relationPart(r,namedRelation(r))}</td></tr>`).join('')}`).join('')}</tbody></table>`;
 }
 export function render({ blocks, text, units = [], relationMarks }) {
   let i=0;
@@ -76,10 +76,16 @@ export function render({ blocks, text, units = [], relationMarks }) {
     }
     const meta=units[i++];
     const relate=(row,col)=>col===0&&!text ? [] : relationOperand(marked,row,meta?.last ? i-1 : text ? col : col-1);
-    return `<div class="q-table-inspection"${relationMarks?.length?'':' data-va-inspection data-va-direct aria-label="Exact values"'}><div class="q-sheet${text ? ' q-sheet-text' : ''}"${block.headers.length > 4 ? ' tabindex="0" role="region" aria-label="Scroll across columns"' : ''}>${measurementTable(block,meta ?? {},true,true,relate)}</div><div data-va-tip-lane></div></div>`;
+    const afterRow=row=>(marked??[]).filter(r=>{
+      const ps=selectedOperands(r);
+      if (!ps.length) return i===1 && row===0;
+      const series=meta?.last?Math.max(...ps.map(p=>p.series)):null;
+      return (series===null || series===i-1) && row===Math.max(...ps.filter(p=>series===null || p.series===series).map(p=>p.row))-1;
+    });
+    return `<div class="q-table-inspection"${relationMarks?.length?'':' data-va-inspection data-va-direct aria-label="Exact values"'}><div class="q-sheet${text ? ' q-sheet-text' : ''}"${block.headers.length > 4 ? ' tabindex="0" role="region" aria-label="Scroll across columns"' : ''}>${measurementTable(block,meta ?? {},true,true,relate,afterRow)}</div><div data-va-tip-lane></div></div>`;
   }).join('');
   const scales=(relationMarks??[]).filter(r=>r.type==='paired-scale').map(relationScales).join('');
-  return relationMarks?.length ? `<div data-va-inspection data-va-direct aria-label="Exact values">${content}<div class="va-rel-inline">${relationNotes(marked)}${scales}</div></div>` : content;
+  return relationMarks?.length ? `<div data-va-inspection data-va-direct aria-label="Exact values">${content}${scales?`<div class="va-rel-inline">${scales}</div>`:''}</div>` : content;
 }
 export const styles = chartStyles(id, `
 & .q-table-inspection { margin-inline: 0; }

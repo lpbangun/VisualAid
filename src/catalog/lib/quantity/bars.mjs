@@ -53,11 +53,12 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
     const baseTop = group ? 12 : (threshold ? 61 : 38)+titleOffset;
     const axisOpts = {zero:true,divisions:narrow ? 4 : 5};
     const extent = horizontalAxis(values,left,right,0,0,axisOpts).scale;
-    const rel=horizontalRelations(relationMarks,{width:w,top:group?3:32+titleOffset,reference:extent,attached:true,anchor:p=>{
+    const layoutRelations=labelAnchor=>horizontalRelations(relationMarks,{width:w,top:group?3:32+titleOffset,reference:extent,attached:true,labelAnchor,anchor:p=>{
       const values=rows[p.row-1].values, j=p.series;
       const end=stack? values.slice(0,j).reduce((sum,v)=>sum+v,0)+p.value/2 : p.value;
       return [extent(end)];
     }});
+    const rel=layoutRelations();
     const top=baseTop+rel.offset;
     const narrowSegments = rows.map(row => {
       let acc=0;
@@ -133,6 +134,7 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
     const guides=rel.guides.map(({a,b,band})=>(band?rect(Math.min(a,b),top,Math.abs(b-a),bottom-top,'va-rel-fill'):'')+
       line(a,top,a,bottom,'va-rel-stroke va-rel-guide','data-va-inspect-obstacle=""')+
       (band?line(b,top,b,bottom,'va-rel-stroke va-rel-guide','data-va-inspect-obstacle=""'):'' )).join('');
+    const labelAnchors=new Map();
     const connectors=(relationMarks??[]).filter(r=>r.type!=='reference').map((r,i)=>{
       const points=selectedOperands(r).map(p=>anchors[p.row-1]?.[p.series??r.series]).filter(Boolean);
       if (!points.length) return '';
@@ -142,8 +144,10 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
       // gutter. Keeping the stem outside the plot avoids unrelated bars.
       const [[x,y],[u,v]]=[points[0],points.at(-1)];
       const sameRow=Math.abs(y-v)<.1;
+      // Lead down the right gutter, clear of the independently labelled cutoff.
+      if (threshold) labelAnchors.set(r,[sameRow?Math.max(x,u):rail-6,Math.min(y,v)-(sameRow?6:5),w]);
       return relationPath(r,sameRow?[[x,y],[x,y-6],[u,y-6],[u,v]]:[[x,y],[x,y-5],[rail,y-5],[rail,v-5],[u,v-5],[u,v]]);
     }).join('');
-    return key + svg(w,bottom+32,measure,(group?'':axisTitle(0,16,y,'start',w-5))+guides+a.markup+headings+limit+marks+connectors+rel.body,{axis:stack?'xy':'y'});
+    return key + svg(w,bottom+32,measure,(group?'':axisTitle(0,16,y,'start',w-5))+guides+a.markup+headings+limit+marks+connectors+(labelAnchors.size?layoutRelations(r=>labelAnchors.get(r)).body:rel.body),{axis:stack?'xy':'y'});
   });
 }

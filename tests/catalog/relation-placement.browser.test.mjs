@@ -13,7 +13,8 @@ for (const width of [1200, 390]) test(`relation specimens share the figure inspe
     await page.waitForSelector('#atlas[data-ready]');
     await page.addStyleTag({content:'.family-nav {position:static!important}'});
     await page.evaluate(()=>document.fonts.ready);
-    for (const kind of Object.keys(relationKinds)) for (const level of ['introductory','advanced']) {
+    const failures=[];
+    for (const kind of Object.keys(relationKinds)) for (const level of ['introductory','advanced']) try {
       const name = `${kind}/${level}`;
       const figure = page.locator(`#kind-${kind} [data-relation-specimen][data-level="${level}"] figure`);
       assert.equal(await figure.locator('.va-inspect-readout').count(),1,name);
@@ -32,6 +33,14 @@ for (const width of [1200, 390]) test(`relation specimens share the figure inspe
         }).map(el=>el.textContent);
       }));
       assert.deepEqual(overlaps,[],`${name}: labels intersect other text`);
+      const detached=await figure.locator('svg .va-rel-label:visible rect').evaluateAll(rects=>rects.flatMap(rect=>{
+        const label=rect.parentElement, key=label.dataset.vaLink, svg=label.ownerSVGElement, box=rect.getBoundingClientRect();
+        const paths=[...svg.querySelectorAll('[data-va-datum]')].filter(n=>JSON.parse(n.dataset.vaDatum).key===key && n instanceof SVGGeometryElement && !n.closest('.va-rel-detail'));
+        const distance=({x,y})=>Math.hypot(Math.max(box.left-x,0,x-box.right),Math.max(box.top-y,0,y-box.bottom));
+        const nearest=Math.min(...paths.flatMap(path=>Array.from({length:51},(_,i)=>distance(path.getPointAtLength(path.getTotalLength()*i/50).matrixTransform(path.getScreenCTM())))));
+        return nearest>24.75&&!label.querySelector('[data-va-rel-leader]') ? [Math.round(nearest)] : [];
+      }));
+      assert.deepEqual(detached,[],`${name}: detached SVG label (distance in px)`);
       const label=chips.first(), target=label.locator('rect').first();
       const hit=await target.count()?target:label;
       await page.mouse.move(1,1);
@@ -39,7 +48,77 @@ for (const width of [1200, 390]) test(`relation specimens share the figure inspe
       const box=await hit.boundingBox();
       await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
       assert.ok(await figure.locator('[data-va-relation][data-va-focused]').count(),`${name}: label does not activate its relation`);
-    }
+      const measured=await figure.evaluate((el,kind)=>{
+        const {spec}=JSON.parse(document.querySelector('#va-atlas-specs').textContent)[el.closest('[data-specimen]').dataset.specimen];
+        const r=spec.relationMarks[0], visible=node=>node.getBoundingClientRect().width>0 && node.getBoundingClientRect().height>0;
+        const selector='[data-va-datum],[data-va-part-datum]';
+        const data=[...el.querySelectorAll(selector)].filter(visible).map(node=>({node,...JSON.parse(node.dataset.vaDatum??node.dataset.vaPartDatum)})).filter(m=>!m.relationMark);
+        const near=(a,b)=>Math.abs(Number(a)-b)<1e-6;
+        const xy=['line','area','multi-line','scatter'];
+        const points=[r.a,r.b].filter(Boolean);
+        const related=node=>(node.closest('[data-va-rel-operand]')?.dataset.vaRelOperand??'').split(' ').includes(r.key);
+        const target=(p)=>{
+          if(xy.includes(kind)) return data.find(d=>d.key===`sample-${p.series}-${p.row-1}`);
+          if(kind==='slope') return data.find(d=>d.series===p.row-1&&d.rows[0][1]===p.seriesName);
+          if(kind==='dot-strip') return data.find(d=>d.series===p.series&&near(d.rows[1][1],p.value)&&(p.x===undefined||near(d.rows[0][1],p.x)));
+          if(kind==='part-whole') {
+            const cells=data.filter(d=>d.series===p.row-1);
+            return p===r.b ? cells.at(-1) : cells[0];
+          }
+          if(kind==='cell-grid') return data.find(d=>d.key===`cell-${p.row-1}-0`);
+          if(kind==='lookup') return data.find(d=>d.key===`${p.row-1}-2`);
+          if(kind==='value-table') return data.find(d=>related(d.node)&&d.cell?.[1]===p.row-1&&near(d.rows[0][1],p.value));
+          if(kind==='threshold-bars') return data.find(d=>d.name===p.name);
+          if(['bar','grouped-bar','stacked-bar'].includes(kind)) return data.find(d=>d.series===p.series&&d.rows.some(row=>row[1]===p.name));
+          if(kind==='function-plot') return data.find(d=>d.node.matches('circle')&&d.rows.some(row=>row[0]==='Position'&&row[1]===`(${p.x}, ${p.value})`.replaceAll('-','−')));
+          return data.find(d=>d.name===p.name);
+        };
+        const screen=(node,x,y)=>new DOMPoint(x,y).matrixTransform(node.getScreenCTM());
+        const paths=[...el.querySelectorAll('.va-rel-stroke[data-va-relation]')].filter(n=>visible(n)||n.getClientRects().length).filter(n=>n instanceof SVGGeometryElement && !n.closest('.va-rel-detail'));
+        const ends=paths.flatMap(n=>[0,n.getTotalLength()].map(a=>n.getPointAtLength(a).matrixTransform(n.getScreenCTM())));
+        const chart=paths[0]?.ownerSVGElement;
+        const grid=kind==='cell-grid' && chart?.querySelector('.st-bed')?.getBoundingClientRect();
+        const gridGap=grid ? Math.max(...ends.map(q=>Math.abs(q.x-grid.left))) : null;
+        const referenceLine=r.type==='reference' && paths[0]?.getBBox();
+        const yCaption=chart?.querySelector('.q-axis-title[text-anchor="middle"], .pa-axis-title[text-anchor="middle"]')?.getBoundingClientRect();
+        const chip=chart?.querySelector('.va-rel-label rect')?.getBoundingClientRect();
+        const collisions=kind==='dot-strip' ? paths.flatMap(path=>data.filter(d=>{
+          if (!d.node.matches('.q-dot-mark') || points.some(p=>target(p)===d)) return false;
+          const q=screen(d.node.ownerSVGElement,d.x,d.y), box=d.node.getBoundingClientRect();
+          const n=Math.ceil(path.getTotalLength());
+          return Array.from({length:n+1},(_,i)=>path.getPointAtLength(i).matrixTransform(path.getScreenCTM())).some(p=>Math.hypot(q.x-p.x,q.y-p.y)<Math.min(box.width,box.height)/2);
+        }).map(d=>d.name)) : [];
+        const results=points.map(p=>{
+          const d=target(p);
+          if(!d) return {missing:p.name};
+          const box=d.node.getBoundingClientRect();
+          const point=d.node.ownerSVGElement&&Number.isFinite(d.x) ? screen(d.node.ownerSVGElement,d.x,d.y) : null;
+          const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+          const radius=d.node.matches('circle,.q-dot-mark') ? Math.max(box.width,box.height)/2 : 0;
+          const nearest=ends.length && point ? Math.min(...ends.map(q=>radius ? Math.max(0,dist(q,point)-radius) :
+            Math.hypot(Math.max(box.left-q.x,0,q.x-box.right),Math.max(box.top-q.y,0,q.y-box.bottom)))) : null;
+          return {name:d.name,key:d.key,distance:nearest,related:related(d.node),x:point&&radius?point.x:box.left+box.width/2,y:point&&radius?point.y:box.top+box.height/2};
+        });
+        return {results,gridGap,referenceWidth:referenceLine?.width,collisions,captionClear:!yCaption||!chip||chip.bottom<=yCaption.top+1,hasOutline:!!el.querySelector('[data-va-rel-operand]'),type:r.type};
+      },kind);
+      assert.deepEqual(measured.collisions,[],`${name}: relation crosses unrelated samples`);
+      if (measured.gridGap!==null) assert.ok(measured.gridGap<=4,`${name}: row terminals do not reach the grid`);
+      if (measured.type==='reference') assert.ok(measured.referenceWidth>100,`${name}: missing reference rule across the scale`);
+      assert.ok(measured.captionClear,`${name}: chip is under or on the axis title`);
+      for (const point of measured.results) {
+        assert.ok(!point.missing,`${name}: missing operand ${point.missing}`);
+        if (point.distance!==null && kind!=='cell-grid') {
+          // Ring strokes sit just outside point paint; terminal ticks on the
+          // other forms touch the painted point, block, or segment edge.
+          const limit=['line','area','scatter','multi-line'].includes(kind)?4:2;
+          assert.ok(point.distance<=limit,`${name}: ${point.name} is ${point.distance.toFixed(1)}px from the relation`);
+        } else if(measured.hasOutline) assert.ok(point.related,`${name}: ${point.name} is not marked`);
+        await page.mouse.move(point.x,point.y);
+        const active=await figure.locator('[data-va-focused]').evaluateAll(nodes=>nodes.map(node=>JSON.parse(node.dataset.vaDatum??node.dataset.vaPartDatum)));
+        assert.ok(active.some(r=>!r.relationMark&&r.name===point.name&&(point.key==null||r.key===point.key)),`${name}: ${point.name} did not win at its centre`);
+      }
+    } catch(error) { failures.push(error.message); }
+    assert.deepEqual(failures,[]);
     for (const level of ['introductory','advanced']) {
       const figure=page.locator(`#kind-coordinate-plane [data-level="${level}"] figure`);
       const distances=await figure.locator('polyline[data-va-relation="slope"]:visible').first().evaluate(line=>{

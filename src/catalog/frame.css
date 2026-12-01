@@ -260,6 +260,9 @@ svg .va-inspect-overlay .va-inspect-axis-value {
 .va-frame .va-rel-label { cursor:default; font:600 14px/1.2 var(--va-sans); font-variant-numeric:tabular-nums lining-nums; color:var(--va-relation); }
 .va-frame :is(span,div).va-rel-label { display:inline-block; max-inline-size:100%; background:var(--va-paper); border:1px solid var(--va-rule); border-radius:4px; padding:3px 6px; overflow-wrap:break-word; }
 .va-rel-inline { margin-block-start:10px; }
+.va-frame .va-rel-table-note > td { text-align:center; background:var(--va-paper-2); white-space:normal; }
+.va-rel-table-note .va-rel-label { position:relative; }
+.va-rel-table-note .va-rel-label::before { content:''; position:absolute; inset-inline-start:50%; bottom:100%; height:8px; border-inline-start:1.5px solid var(--va-relation); }
 .va-rel-transition { display:flex; align-items:center; gap:8px; padding:6px 0; }
 .va-rel-transition::before { content:'↓'; align-self:stretch; display:grid; place-items:center; inline-size:20px; color:var(--va-relation); }
 .va-rel-stage-strip { list-style:none; padding:0; margin:12px 0; display:grid; gap:5px; }
@@ -267,12 +270,14 @@ svg .va-inspect-overlay .va-inspect-axis-value {
 .va-rel-stage-strip [aria-current] > span:first-child { font-weight:650; text-decoration:underline; text-underline-offset:3px; }
 .va-rel-proof { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-block:8px; }
 .va-rel-proof > .va-rel-label { flex-basis:100%; text-align:center; }
+.va-rel-proof > [data-va-rel-operand], .va-rel-stage-strip [data-va-rel-operand] { padding:4px 7px; display:inline-block; }
 .va-frame [data-va-rel-operand]:not(svg *) { outline:1.5px solid var(--va-relation); outline-offset:-2px; border-radius:4px; }
 .va-frame tr[data-va-rel-operand] { border-block:1.5px solid var(--va-relation); }
 .va-frame .va-rel-outline { stroke:var(--va-relation); stroke-width:1.5px; }
 .va-rel-cuts { display:block; block-size:0; position:relative; pointer-events:none; }
 .va-rel-cuts i { position:absolute; inset-block-end:0; block-size:51px; border-inline-start:1.5px solid var(--va-relation); }
-.va-rel-label rect { fill:var(--va-paper); stroke:var(--va-rule); stroke-width:1; vector-effect:non-scaling-stroke; }
+.va-rel-detail text { fill:var(--va-relation); font:600 14px var(--va-sans); }
+.va-rel-label rect, .va-rel-detail rect { fill:var(--va-paper); stroke:var(--va-rule); stroke-width:1; vector-effect:non-scaling-stroke; }
 .va-frame svg .va-rel-label text { fill:var(--va-relation); font:600 14px var(--va-sans); font-variant-numeric:tabular-nums lining-nums; }
 .va-rel-label[data-va-linked] rect { stroke:var(--va-blue-mark); stroke-width:2; }
 .va-rel-key { display:grid; gap:5px; padding:4px 0 0; color:var(--va-blue-ink); font-size:14px; }

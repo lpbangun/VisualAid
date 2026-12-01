@@ -23,7 +23,7 @@ export function compile({ dataset, row }, ctx) {
 }
 
 const pointer = () => svg(28, 26, '<path class="st-lookup-line" d="M 3 13 H 25"/>' + arrow(25, 13, 1, 0), 'st-lookup-arrow');
-import { operandEdge, relationNotes, relationOperand } from '../../lib/relation-drawing.mjs';
+import { namedRelation, operandEdge, relationPart, relationOperand, selectedOperands } from '../../lib/relation-drawing.mjs';
 
 export function render({ title, input, output, selected, rows, relationMarks }) {
   const current = rows[selected];
@@ -33,8 +33,9 @@ export function render({ title, input, output, selected, rows, relationMarks }) 
     <table class="st-lookup-table"><caption data-va-axis-label>${text(title)}</caption><thead data-va-axis-label><tr><th scope="col">Row</th><th scope="col">${text(input)}</th><th scope="col">${text(output)}</th></tr></thead><tbody>${rows.map(({ key, output: result }, i) => {
     const active = i === selected, notes=[[[input,key],[output,result]],[[input,key]],[[output,result]]];
     const cell=(mark,j)=>part(mark,`${i}-${j}`,`Row ${i+1}`,notes[j],{series:i,order:j,cell:[j,i],readoutOnly:true});
-    return `<tr${active ? ' class="st-match"' : ''}${operandEdge(relationOperand(relationMarks,i))}>${cell(`<td>${i+1}${active ? svg(16,16,keyLabel(8,8,'✓'),'st-match-mark'):''}</td>`,0)}${cell(`<th scope="row">${text(key)}</th>`,1)}${cell(`<td>${text(result)}</td>`,2)}</tr>`;
-  }).join('')}</tbody></table>${relationNotes(relationMarks)}</div>`, title, 'st-lookup-layout');
+    const annotations=(relationMarks??[]).filter(r=>i===Math.max(1,...selectedOperands(r).map(p=>p.row))-1);
+    return `<tr${active ? ' class="st-match"' : ''}${operandEdge(relationOperand(relationMarks,i))}>${cell(`<td>${i+1}${active ? svg(16,16,keyLabel(8,8,'✓'),'st-match-mark'):''}</td>`,0)}${cell(`<th scope="row">${text(key)}</th>`,1)}${cell(`<td>${text(result)}</td>`,2)}</tr>${annotations.map(r=>`<tr class="va-rel-table-note"><td colspan="3">${relationPart(r,namedRelation(r))}</td></tr>`).join('')}`;
+  }).join('')}</tbody></table></div>`, title, 'st-lookup-layout');
 }
 export const fallback = ({ dataset }) => ({ datasets: [dataset] });
 export const styles = stylesFor(id) + common(id) + scoped(id, `

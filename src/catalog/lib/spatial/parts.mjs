@@ -52,8 +52,9 @@ export function chart(w, xd, yd, { xTitle='', yTitle='', h=w<400?246:w<600?325:4
   const tx=xCandidates.filter(v=>x(v)>tickWidth(v)/2&&x(v)<w-tickWidth(v)/2),ty=yCandidates.filter((v,i,a)=>!i||Math.abs(y(v)-y(a[i-1]))>=20);
   const frame = (grid ? `<path class="pa-grid" d="${ty.map(k=>`M${l} ${y(k)}H${r}`).join(' ')}"/>` : '') +
     `<g transform="translate(${l} ${b})">${axis(k=>x(k)-l, tx, {length:r-l,format:num})}</g><g transform="translate(${l} ${t})">${axis(k=>y(k)-t,ty,{length:b-t,orientation:'left',format:num,tickSize:10})}</g>` +
-    (yTitle ? text(Math.max(8,l),19,yTitle,'start',undefined,'pa-axis-title') : '') + (xTitle ? text((l+r)/2,h-7,xTitle,'middle',undefined,'pa-axis-title') : '');
-  return {x,y,pos,frame,l,r,t,b,h,w,xd,yd};
+    (yTitle ? text(Math.max(8,l),19,yTitle,'start',undefined,'pa-axis-title') : '');
+  const xCaption=(offset=0)=>xTitle ? text((l+r)/2,h-7+offset,xTitle,'middle',undefined,'pa-axis-title') : '';
+  return {x,y,pos,frame:frame+xCaption(),frameWithoutX:frame,xCaption,l,r,t,b,h,w,xd,yd};
 }
 
 export const stroke = (points,hue='blue',dash='none',width=2.5) => `<path class="pa-mark" fill="none" stroke="${mark(hue)}" stroke-width="${width}" stroke-dasharray="${dash}" d="M${points.map(p=>p.join(' ')).join('L')}"/>`;

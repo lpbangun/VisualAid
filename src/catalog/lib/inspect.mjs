@@ -575,6 +575,31 @@ export function mount(root) {
     function pick(e, p) {
       const fromKey = e.target.closest(keys);
       const linkedRecord = fromKey && owns(fromKey) && p.records.find(r=>linked(fromKey,r) && isVisible(r.el));
+      const relationHit = e.target.closest('[data-va-relation][data-va-datum]');
+      const relation = linkedRecord?.relationMark ? linkedRecord : relationHit && p.records.find(r=>r.el===relationHit && r.relationMark);
+      if (relation && p.svg) {
+        // Protect actual data paint, not the 40px proximity target. Compare
+        // distances in screen space, including the four-pixel point halo.
+        let closest, best = Infinity;
+        for (const r of p.records) {
+          if (r.relationMark || !isVisible(r.el)) continue;
+          const el = r.el, pointMark = el.matches('circle,ellipse,.q-dot-mark');
+          const matrix = el.getScreenCTM();
+          if (!matrix) continue;
+          const local = point(matrix.inverse(), e.clientX, e.clientY);
+          if (pointMark && Number.isFinite(r.x) && Number.isFinite(r.y)) {
+            const svgMatrix = p.svg.getScreenCTM();
+            const a = point(svgMatrix,r.x,r.y), b = el.getBoundingClientRect();
+            const d = Math.hypot(a.x-e.clientX,a.y-e.clientY);
+            const radius = Math.max(b.width,b.height)/2;
+            if (d <= radius+4 && d < best) { best=d; closest=r; }
+          } else if (el instanceof win.SVGGeometryElement && el.isPointInFill(local) &&
+            el.matches('rect')) {
+            if (!closest) closest=r;
+          }
+        }
+        if (closest) return closest;
+      }
       if (linkedRecord && !(media && fromKey.matches('.im-region-hit'))) {
         if (p.svg && fromKey.ownerSVGElement===p.svg && linkedRecord.el.hasAttribute('data-va-trace')) {
           const anchor = fromKey.dataset.vaTraceAnchor?.split(' ').map(Number);
@@ -587,20 +612,7 @@ export function mount(root) {
         }
         return linkedRecord;
       }
-      const relationHit = e.target.closest('[data-va-relation][data-va-datum]');
-      if (relationHit) {
-        const matched=p.records.find(r=>r.el===relationHit && r.relationMark);
-        if (matched) {
-          const m=p.svg?.getScreenCTM();
-          // A short leader can touch a dot without taking away its original
-          // hover target. An explicit label hit still selects the relation.
-          const operand=m&&p.records.find(r=>!r.relationMark&&!r.route&&!r.geometry&&Number.isFinite(r.x)&&Number.isFinite(r.y)&&(()=>{
-            const a=point(m,r.x,r.y);
-            return Math.hypot(a.x-e.clientX,a.y-e.clientY)<4;
-          })());
-          return operand || matched;
-        }
-      }
+      if (relation) return relation;
       if (direct || dedicated || !p.svg) {
         const target = e.target.closest('[data-va-datum], [data-va-part-datum]');
         const r = p.records.find(r => r.el === target);

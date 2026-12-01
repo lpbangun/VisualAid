@@ -40,6 +40,7 @@ export function ringDiagram(steps, captions, relationMarks = []) {
     const lead = (cx,cy,w,h) => [Math.max(cx-w/2,Math.min(cx+w/2,x)),Math.max(cy-h/2,Math.min(cy+h/2,y))];
     function locally([cx,cy],w,h) {
       if (!fits(cx,cy,w,h)) return false;
+      if (cause && (cx-180)*(x-180)<0) return false;
       const [tx,ty]=lead(cx,cy,w,h), n=Math.hypot(tx-x,ty-y);
       if (n>(cause?105:44)) return false;
       for (let j=1;j<=10;j++) {
@@ -50,7 +51,9 @@ export function ringDiagram(steps, captions, relationMarks = []) {
       return true;
     }
     const candidates=Array.from({length:60},(_,i)=>3+i*6).flatMap(cx=>Array.from({length:78},(_,j)=>4+j*6).map(cy=>[cx,cy]));
-    let match;
+    // Reserve the top-left margin for the restart. Interior captions
+    // cannot then make the return trigger look like part of another arc.
+    let match=cause && cause===restart ? {position:[88,top+26],w:154,h:44,score:-1} : undefined;
     for (const w of widths) {
       let lines=1, line='';
       for (const word of words) {
@@ -64,11 +67,6 @@ export function ringDiagram(steps, captions, relationMarks = []) {
         if ((!match || score<match.score) && locally(position,w,h)) match={position,w,h,score};
       }
     }
-    if (!match && cause===restart && restart) {
-      // The return arc near the top-left has a clear route into a reserved
-      // band above the ring. Keep the sentence on its arrow, not in a key.
-      match={position:[Math.max(82,x-10),top+24],w:158,h:46};
-    }
     if (!match) {
       keyed.add(i); label=String(i+1);
       const position=candidates.filter(p=>locally(p,24,24)).sort((a,b)=>Math.hypot(a[0]-x,a[1]-y)-Math.hypot(b[0]-x,b[1]-y))[0];
@@ -79,9 +77,9 @@ export function ringDiagram(steps, captions, relationMarks = []) {
     if (position) labelBoxes.push({cx,cy,w,h});
     const tx=Math.max(cx-w/2,Math.min(cx+w/2,x)),ty=Math.max(cy-h/2,Math.min(cy+h/2,y));
     const len=Math.hypot(tx-x,ty-y)||1;
-    const leader=position && len>5 ? `<line class="ring-leader" x1="${x+(tx-x)*6/len}" y1="${y+(ty-y)*6/len}" x2="${tx}" y2="${ty}"/>` : '';
+    const leader=position && len>5 ? `<line class="ring-leader${cause?' va-rel-stroke':''}"${cause?' data-va-rel-leader':''} x1="${x}" y1="${y}" x2="${tx}" y2="${ty}"/>` : '';
     tips.push(`<path class="ring-tip${cause?' va-rel-dot':''}" ${link(key)} d="M${triangle.map(fmt).join(' L')}Z"/>`);
-    return part(`<path class="ring-arc${cause?' va-rel-stroke va-rel-strong':''}"${cause?' data-va-relation="cause"':''} d="M${fmt(xy(u,r))} A${r*.79} ${r} 0 0 1 ${fmt(tip)}"/>`,key,cause?'Transition':captions[i], [['',cause?.text ?? `${s.label} → ${steps[(i+1)%steps.length].label}`]],{x,y,route:samples,order:2*i+1,readoutOnly:true,...(cause&&{omitSwatch:true})})+
+    return part(`<path class="ring-arc${cause?' va-rel-stroke va-rel-strong':''}"${cause?' data-va-relation="cause"':''} d="M${fmt(xy(u,r))} A${r*.79} ${r} 0 0 1 ${fmt(tip)}"/>`,key,cause?'Transition':captions[i], [['',cause?.text ?? `${s.label} → ${steps[(i+1)%steps.length].label}`]],{x,y,route:samples,order:2*i+1,readoutOnly:true,...(cause&&{omitSwatch:true,relationMark:true})})+
       (position?`${leader}<foreignObject x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}"><div class="ring-label${cause&&!keyed.has(i)?' va-rel-label':''}" ${link(key)}>${escape(label)}</div></foreignObject>`:'');
   }).join('');
   const nodes=steps.map(({label,description},i)=>{
@@ -101,13 +99,14 @@ ${s} .ring-sheet { display:grid; grid-template-columns:repeat(auto-fit,minmax(mi
 ${s} .ring-diagram { display:block; inline-size:100%; block-size:auto; max-inline-size:440px; margin:auto; }
 ${s} .ring-arc:not(.va-rel-stroke) { fill:none; stroke:var(--va-blue-ink); stroke-width:2; stroke-linecap:round; pointer-events:stroke; }
 ${s} .ring-tip:not(.va-rel-dot) { fill:var(--va-blue-ink); }
-${s} .ring-leader { stroke:var(--va-rule); stroke-width:1; pointer-events:none; }
+${s} .ring-leader { pointer-events:none; }
+${s} .ring-leader:not(.va-rel-stroke) { stroke:var(--va-rule); stroke-width:1; }
 ${s} .ring-part { fill:var(--va-blue-tint); stroke:var(--va-blue-mark); stroke-width:1.4; }
 ${s} :is(.ring-name,.ring-label) { display:grid; place-content:center; text-align:center; block-size:100%; font:650 16px/1.2 var(--va-sans); overflow-wrap:anywhere; }
 ${s} .ring-label { border:1px solid var(--va-rule); border-radius:5px; background:var(--va-paper); }
 ${s} .ring-route { color:var(--va-ink-3); }
 ${s} .ring-sheet:not(:has(.ring-key)) { grid-template-columns:1fr; }
-${s} .ring-label { box-sizing:border-box; font-size:15px; line-height:1.15; padding-inline:4px; overflow-wrap:normal; }
+${s} .ring-label { box-sizing:border-box; font-size:14px; line-height:1.15; padding-inline:4px; overflow-wrap:normal; }
 ${s} .ring-sheet .ring-key { grid-template-columns:1fr; margin:0; }
 @media (forced-colors:active) { ${s} :is(.ring-arc,.ring-part) { stroke:currentColor; } ${s} .ring-tip { fill:currentColor; } }
 `;

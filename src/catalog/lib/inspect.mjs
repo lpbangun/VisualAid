@@ -43,7 +43,7 @@ export function mount(root) {
   const overlaps = (a, b, pad = 0) => a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
   const point = (m, x, y) => ({ x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f });
   const cleanup = [];
-  const containers = root.matches('[data-va-inspection]') ? [root] : [...root.querySelectorAll('[data-va-inspection]')];
+  const containers = root.matches('[data-va-inspection]') ? [root] : [...root.querySelectorAll('[data-va-inspection]:not([data-va-relation-tracks])')];
   for (const host of containers) {
     const parts = host.hasAttribute('data-va-part-inspection');
     const dedicated = host.hasAttribute('data-va-inspect-lane');
@@ -372,7 +372,7 @@ export function mount(root) {
         avoid.push(...[...range.getClientRects()].filter(hasArea));
       }
       const marks = plots.filter(q=>isVisible(q.surface)).flatMap(plotMarks);
-      if (p.crosshair) {
+      if (p.crosshair && !r.relationMark) {
         const [left, bottom, top = r.axisY ?? r.y] = p.crosshair;
         const x=r.axisX ?? r.x, y=r.axisY ?? r.y;
         // The axes remain readable at every datum. Give exact values in the
@@ -494,7 +494,7 @@ export function mount(root) {
         return swatch;
       });
       head.append(...swatches, make('bdi', '', r.name || r.rows.at(-1)?.[0] || 'Reading'));
-      const peers = p.together ? p.records.filter(q => q.x === r.x && q.series !== r.series).sort((a,b)=>a.series-b.series) : [];
+      const peers = p.together && !r.relationMark ? p.records.filter(q => !q.relationMark && q.x === r.x && q.series !== r.series).sort((a,b)=>a.series-b.series) : [];
       const compare = peers.length && peers.length < 4 ? peers : [];
       const row = (key, value) => {
         const node = make('div', 'va-inspect-row');
@@ -587,6 +587,11 @@ export function mount(root) {
         }
         return linkedRecord;
       }
+      const relationHit = e.target.closest('[data-va-relation][data-va-datum]');
+      if (relationHit) {
+        const matched=p.records.find(r=>r.el===relationHit && r.relationMark);
+        if (matched) return matched;
+      }
       if (direct || dedicated || !p.svg) {
         const target = e.target.closest('[data-va-datum], [data-va-part-datum]');
         const r = p.records.find(r => r.el === target);
@@ -624,7 +629,7 @@ export function mount(root) {
       const hinted = parts && p.surface.dataset.vaHit;
       let nearest, best = Infinity;
       for (const r of p.records) {
-        if (r.el.hasAttribute('hidden')) continue;
+        if (r.relationMark || r.el.hasAttribute('hidden')) continue;
         const at = parts && r.el.hasAttribute('data-va-trace') ? tracePoint(r, local) : null;
         const a = point(m, at?.x ?? r.x, at?.y ?? r.y);
         const dx = Math.abs(a.x - e.clientX), dy = Math.abs(a.y - e.clientY);

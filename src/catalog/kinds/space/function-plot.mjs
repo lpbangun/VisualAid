@@ -6,6 +6,7 @@ import { curveBudget, formula, gapAlt, packSegments, samplesAlt, take, verifyTra
 import { mathExpression } from '../../lib/space/math.mjs';
 import { adaptiveTrace } from '../../lib/space/adaptive.mjs';
 import { padded } from '../../lib/space/figure.mjs';
+import { relationLayers } from '../../lib/relation-drawing.mjs';
 import { chart, clipTrace, colors, curveRecord, keyList, labelledPoints, lineSample, partsFigure, partsStyles } from '../../lib/spatial/parts.mjs';
 export { mount } from '../../lib/spatial/parts.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
@@ -84,7 +85,7 @@ export function compile({ dataset, curves, domain, yDomain }, ctx) {
   ], diagnostics };
 }
 
-export function render({ x, y, domain, ys, plots, clipped }) {
+export function render({ x, y, domain, ys, plots, clipped, relationMarks }) {
   const programs=plots.map(o=>compileExpression(o.text,{variables:['x']}).program);
   const dashes=['none','9 5','2 6','12 4 2 4'];
   const formulas=`<div class="pa-formulas">${plots.map((o,i)=>`<span data-va-inspect-key="${100+i}"><span class="pa-formula-name">${lineSample(colors[i],dashes[i])}<bdi>${escape(o.label)}</bdi></span>${mathExpression(programs[i],'y')}</span>`).join('')}</div>`;
@@ -103,7 +104,10 @@ export function render({ x, y, domain, ys, plots, clipped }) {
       else features.push({...m,x:xValue,y:yValue,label,note,hue:colors[i]});
     }
     const labels=labelledPoints(p,features,{pointNotes:false,hues:features.map(m=>m.hue),obstacles:traces.flat(2).map(([x,y])=>({left:x-3,right:x+3,top:y-3,bottom:y+3}))});
-    return {h:p.h,body:p.frame+paths.join('')+labels.body,keys:keyList(labels.keys)+(clipped?'<p class="pa-key">Some curve values lie outside the window.</p>':'')};
+    const rel=relationLayers(relationMarks,{left:p.l,right:p.r,top:p.t,bottom:p.b,pos:p.pos,
+      obstacles:labels.obstacles ?? features.map(m=>{const [x,y]=p.pos(m.x,m.y);return {x:x-50,y:y-28,width:100,height:56};}),
+      segments:relationMarks?.length ? traces.flatMap(o=>o.flatMap(path=>path.slice(1).map((q,i)=>[path[i],q]))) : []});
+    return {h:p.h,body:rel.under+p.frame+rel.over+paths.join('')+labels.body+rel.labels,keys:keyList(labels.keys)+rel.key+(clipped?'<p class="pa-key">Some curve values lie outside the window.</p>':'')};
   },{before:formulas,title:'Function curves and numerical features'});
 }
 

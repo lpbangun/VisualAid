@@ -1,6 +1,7 @@
 import { axisName, formatValue, seriesHues } from '../../drawing.mjs';
 import { hueById } from '../../tokens.mjs';
 import { round } from './data.mjs';
+import { relationRails } from '../relation-drawing.mjs';
 import { axisTitle, chartStyles, e, horizontalAxis, hueGroup, line, record, reading, rect, responsive, svg, text, textBox, titleLines, verticalAxis, widthOf } from './chart.mjs';
 export { bars } from './legacy-bars.mjs';
 import { barStyles as probeStyles } from './legacy-bars.mjs';
@@ -16,11 +17,12 @@ export const barStyles = id => ['view-toggle', 'sampler'].includes(id) ? probeSt
 @media (forced-colors: active) { & .q-chart :is(.q-limit,.q-baseline-mark) { stroke: currentColor; } & .q-chart .q-value-paper { fill: currentColor; } }
 `);
 
-export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, bands }, { hue }, mode = 'single') {
+export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, bands, relationMarks }, { hue }, mode = 'single') {
   const stack = mode === 'stack', group = mode === 'group';
   const hues = seriesHues(hue.id, series.length);
   const totals = rows.map(r => round(r.values.reduce((a, b) => a + b, 0)));
-  const values = [...(stack ? totals : rows.flatMap(r => r.values)), ...(cutoff === undefined ? [] : [cutoff])];
+  const values = [...(stack ? totals : rows.flatMap(r => r.values)), ...(cutoff === undefined ? [] : [cutoff]),
+    ...(relationMarks?.filter(r=>r.type==='reference').flatMap(r=>[r.threshold,r.high??r.threshold]) ?? [])];
   const negative = values.some(v => v < 0), threshold = cutoff !== undefined;
   const bandHues = bands ? seriesHues(hue.id,bands.length).map((h,i)=> /^(Red|Blue)$/.test(bands[i].label) && (x.unit==='nm' || /\(nm\)$/u.test(x.label)) ? hueById[bands[i].label.toLowerCase()] : h) : [];
   const signHue = hueById.magenta;
@@ -48,9 +50,11 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
     const headroom = Math.max(33, ...values.map(v=>widthOf(formatValue(v))+11));
     const titleOffset = (titleLines(y,w-5).length-1)*18;
     const left = gutter + (negative ? Math.min(66, headroom) : 0), right = w - Math.min(76, headroom);
-    const top = group ? 12 : (threshold ? 61 : 38)+titleOffset;
+    const baseTop = group ? 12 : (threshold ? 61 : 38)+titleOffset;
     const axisOpts = {zero:true,divisions:narrow ? 4 : 5};
     const extent = horizontalAxis(values,left,right,0,0,axisOpts).scale;
+    const rel=stack ? {body:'',offset:0,guides:[]} : relationRails(relationMarks,{scale:extent,left,right,top:group?0:23+titleOffset});
+    const top=baseTop+rel.offset;
     const narrowSegments = rows.map(row => {
       let acc=0;
       return row.values.map(value => {
@@ -119,6 +123,9 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
     }).join('');
     const key = group ? `<div class="q-group-title">${e(axisName(y))}</div><ul class="va-legend" aria-label="Series in top to bottom order">${series.map((s,i)=>`<li data-va-hue="${hues[i].id}"><span class="q-rect-key" aria-hidden="true"></span>${e(s)}</li>`).join('')}</ul>` : threshold ? `<ul class="va-legend" aria-label="Cutoff key">${[signHue,hues[0]].map((h,i)=>`<li data-va-hue="${h.id}"><span class="q-rect-key" aria-hidden="true"></span>${i?'At or above cutoff':'Below cutoff'}</li>`).join('')}</ul>` :
       stack ? `<ul class="va-legend" aria-label="Stack key">${series.map((s,j)=>`<li data-va-hue="${hues[j].id}"><span class="q-rect-key" aria-hidden="true"></span>${e(s)}</li>`).join('')}</ul>` : '';
-    return key + svg(w,bottom+32,measure,(group?'':axisTitle(0,16,y,'start',w-5))+a.markup+headings+limit+marks,{axis:stack?'xy':'y'});
+    const guides=rel.guides.map(({a,b,band})=>(band?rect(Math.min(a,b),top,Math.abs(b-a),bottom-top,'va-rel-fill'):'')+
+      line(a,top,a,bottom,'va-rel-stroke va-rel-guide','data-va-inspect-obstacle=""')+
+      (band?line(b,top,b,bottom,'va-rel-stroke va-rel-guide','data-va-inspect-obstacle=""'):'' )).join('');
+    return key + svg(w,bottom+32,measure,(group?'':axisTitle(0,16,y,'start',w-5))+guides+a.markup+headings+limit+marks+rel.body,{axis:stack?'xy':'y'});
   });
 }

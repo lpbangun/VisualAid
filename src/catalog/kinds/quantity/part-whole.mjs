@@ -37,11 +37,12 @@ export const styles = chartStyles(id, `
 & .q-cell-light .va-marker { fill:var(--va-ink); stroke:var(--va-ink); }
 & .q-part-key .q-part-swatch { inline-size:16px; block-size:16px; }
 `);
-export function render({ mode, name, total, unit, parts }, { hue }) {
+export function render({ mode, name, total, unit, parts, relationMarks }, { hue }) {
+  const groups=relationMarks?.filter(r=>r.type==='group' && r.size) ?? [];
   const hues = seriesHues(hue.id, parts.length);
   const label = `${name} · Total ${formatValue(total, unit)}`;
   const rows = p => [['Part',p.value,unit],['Share',percent(p.share)],['Total',total,unit]];
-  const labelFor = p => `${percent(p.share)} · ${formatValue(p.value,unit)}`;
+  const labelFor = p => groups.length && mode==='bar' ? formatValue(p.value,unit) : `${percent(p.share)} · ${formatValue(p.value,unit)}`;
   const motifClass = h => ['green','amber'].includes(h.id)?'q-cell-light':'q-cell-glyph';
   const legend = `<ul class="q-part-key">${parts.map((p,i)=>`<li><svg class="q-chart q-part-swatch" viewBox="0 0 16 16" data-va-hue="${hues[i].id}" aria-hidden="true">${rect(0,0,16,16,'q-bar')}<g class="${motifClass(hues[i])}">${atMarker(hues[i],8,8,9)}</g></svg><bdi>${e(p.label)}</bdi><span class="q-part-metrics"><strong>${e(labelFor(p))}</strong>${mode==='grid'?`<span>${p.cells} squares</span>`:''}</span></li>`).join('')}</ul>`;
   return responsive((w,narrow)=>{
@@ -63,7 +64,12 @@ export function render({ mode, name, total, unit, parts }, { hue }) {
       left+=width;
       const h=hues[i],mark=rect(x,42,bw,36,'q-bar');
       const ink=motifClass(h);
-      return hueGroup(h,record(mark,cx,60,i,p.label,h,rows(p),{glyph:'square'})+(direct ? text(cx,32,p.label,'middle','q-strong q-ink')+
+      const group=groups.find(r=>i>=r.a.row-1&&i<=r.b.row-1);
+      const divisions=group ? Array.from({length:Math.max(0,p.value/group.size-1)},(_,j)=>{
+        const u=x+(j+1)*bw*group.size/p.value;
+        return `<path class="va-rel-unit-edge" d="M${u} 42v36"/>`;
+      }).join('') : '';
+      return hueGroup(h,record(mark,cx,60,i,p.label,h,rows(p),{glyph:'square'})+divisions+(direct ? text(cx,32,p.label,'middle','q-strong q-ink')+
         text(cx,100,labelFor(p),'middle','q-value') : bw >= 14 ? `<g class="${ink}" pointer-events="none">${atMarker(h,cx,60,12)}</g>` : ''));
     }).join('');
     return (direct?'':legend)+svg(w,direct?111:89,label,segments);

@@ -1,6 +1,7 @@
 import { identifier, list, object, paragraph, requireAt, table } from '../../contracts.mjs';
 import { axis, axisName, escape, formatValue, linearScale } from '../../drawing.mjs';
 import { padded, ticks } from '../../lib/space/figure.mjs';
+import { relationRails } from '../../lib/relation-drawing.mjs';
 import { colors, d, info, keyList, num, partsFigure, partsStyles, placeLabels, point, stroke, text, vector } from '../../lib/spatial/parts.mjs';
 export { mount } from '../../lib/spatial/parts.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
@@ -38,8 +39,9 @@ export function compile({ dataset, intervals = [] }, ctx) {
   return { spec: { axis: d.y, title: d.title, points, bands }, alt, diagnostics: [] };
 }
 
-export function render({ axis: scaleAxis, title, points, bands }) {
-  const bounds = padded([...points.map(p => p.value), ...bands.flatMap(({ lo, hi }) => [lo, hi].filter(x => x !== null))], .18);
+export function render({ axis: scaleAxis, title, points, bands, relationMarks }) {
+  const refs=relationMarks?.filter(r=>r.type==='reference').flatMap(r=>[r.threshold,r.high??r.threshold]) ?? [];
+  const bounds = padded([...points.map(p => p.value), ...bands.flatMap(({ lo, hi }) => [lo, hi].filter(x => x !== null)), ...refs], .18);
   const unit = scaleAxis.unit;
   return partsFigure(w => {
     const l=18,r=w-18,x=linearScale(bounds,[l,r]), y=57+bands.length*42;
@@ -64,7 +66,10 @@ export function render({ axis: scaleAxis, title, points, bands }) {
       return {key,xy,name:p.label,value:formatValue(p.value,unit)};
     });
     const labels=placeLabels(w,y+33,readings,{limits:[3,25,w-3,y-6],maxDistance:48});
-    return {h:y+33,body:body+labels.body,keys:keyList(readings)+(bands.length?'<p class="pa-key">● Inside at least one shown interval · ○ Outside every shown interval</p>':'')};
+    const rail=relationRails(relationMarks,{scale:x,left:l,right:r,top:y+30});
+    const guides=rail.guides.map(({a,b,band})=>band ? `<rect class="va-rel-fill" x="${Math.min(a,b)}" y="${y-9}" width="${Math.abs(a-b)}" height="18"/>` :
+      `<path class="va-rel-stroke va-rel-guide" d="M${a} ${y-9}v18"/>`).join('');
+    return {h:y+33+rail.offset,body:guides+body+labels.body+rail.body,keys:keyList(readings)+(bands.length?'<p class="pa-key">● Inside at least one shown interval · ○ Outside every shown interval</p>':'')};
   },{title});
 }
 

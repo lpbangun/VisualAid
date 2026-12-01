@@ -14,6 +14,9 @@ import { KindDiagnostic, identifier, requireAt } from './contracts.mjs';
 import { renderFrame } from './frame.mjs';
 import { assertSchema, rejectMarkup, validateFields } from './schema.mjs';
 import { hueById, tokens } from './tokens.mjs';
+import { bindKind, schemaWithRelations } from './lib/relations.mjs';
+import { relationGuide, relationKinds } from './lib/relation-fields.mjs';
+import { renderWithRelations } from './lib/relation-drawing.mjs';
 
 export { tokens };
 export const catalog = freeze(JSON.parse(readFileSync(new URL('./catalog.v1.json', import.meta.url), 'utf8')));
@@ -30,7 +33,7 @@ for (const entry of catalog.kinds) {
       (!catalog.terminalFallbacks.includes(entry.fallback) && typeof module.fallback !== 'function')) {
     throw new TypeError(`Bad kind module: ${entry.id}`);
   }
-  const schema = freeze(readJSON(module.schema));
+  const schema = freeze(readJSON(schemaWithRelations(entry.id, module.schema)));
   assertSchema(schema);
   modules.set(entry.id, { module, schema });
   definitions.set(entry.id, { ...entry, module, family: families.get(entry.family) });
@@ -63,13 +66,14 @@ function effective({ capabilities = [], reducedMotion = false } = {}, policy) {
 }
 function discovery(capabilities, allowVisuals = true) {
   return freeze({ version, plan: {
-    beforeProposing: 'Write one line per figure: “The reader must see ___.” Name the actual comparison, change, or mechanism, not just its topic.',
-    chooseKind: 'Choose an available kind whose mustShow can visibly encode that relation with checked evidence. Follow notWhen to a better kind if needed.',
-    additionalFigures: 'A second or third figure must provide a genuinely different view: do not re-chart the same numbers or redraw the same links.',
-    selfCheck: 'After compiling, use the text alternative and mustShow to identify the actual mark that answers the question. Confirm or revise once; the host compiles any revision again.',
-  }, capabilities: [...capabilities].sort(), kinds: catalog.kinds.map(entry => {
+    beforeProposing: 'Write one line per figure: “The reader must see [specific relation] → [relation type(s) used]”. Say “built-in” only when the kind’s own marks show the answer without annotations.',
+    chooseKind: 'Choose an available kind whose mustShow can visibly encode that relation with checked evidence. Use fields.relations and its type-specific required and optional keys. Indices are 1-based in source order (not visual rank); default series is 1. Follow notWhen if necessary.',
+    additionalFigures: 'Use 1–3 figures. Prefer one strong answer to multiple weaker ones. A second or third figure must answer the question independently and add a genuinely different view.',
+    selfCheck: 'Compare the drawn relation and its checked alternative against the plan line and mustShow. Confirm or revise once; the host compiles any revision again.',
+  }, relationTypes: relationGuide, capabilities: [...capabilities].sort(), kinds: catalog.kinds.map(entry => {
     const built = modules.has(entry.id), missing = entry.requires.filter(id => !capabilities.has(id));
-    return { ...entry, built, available: built && !missing.length && allowVisuals,
+    const supported = relationKinds[entry.id];
+    return { ...entry, ...(supported && {relations:supported, mustShow:[...entry.mustShow, `Make the task relation visible with the matching checked mark: ${supported.join(', ')}.`]}), built, available: built && !missing.length && allowVisuals,
       reason: !built ? 'unbuilt' : !allowVisuals ? 'visual-policy' : missing.length ? 'missing-capability' : null,
       missing, schema: modules.get(entry.id)?.schema ?? null };
   }) });
@@ -93,7 +97,7 @@ function prepare(entry, data, fields, captionId) {
   const { ctx, checkKeep, checkAssets, assetIssue, bindings, refs, rasterRefs, rasterMedia } = bindingContext({ ...data,
     lane: imageLane(entry.id), capabilityRequirements: requirements, staticChildren: entry.id === 'small-multiples' });
   const caption = ctx.claim(captionId, '/caption');
-  const result = compiledData(module.compile(freeze(fields), ctx));
+  const result = compiledData(bindKind(entry.id, module, freeze(fields), ctx));
   if (!keys(result, ['spec', 'alt', 'diagnostics']) || !result.spec || Array.isArray(result.spec) || typeof result.spec !== 'object' ||
     !Array.isArray(result.alt) || !result.alt.length || !result.alt.every(validAlt) || !Array.isArray(result.diagnostics) ||
     !result.diagnostics.every(d => keys(d, ['code', 'path', 'severity', 'message', 'repair']) && ['warning', 'info'].includes(d.severity) &&
@@ -149,7 +153,12 @@ function compileBound(data, raw, capabilities, forceFallback, skipImages = false
         diagnostics.push(issue('unbuilt-fallback', '/kind', 'warning', `${target.id} is not built in this registry.`, 'Use a built kind or continue with the source-bound alternative.'));
         selected = null;
       } else if (selected) {
-        const mapped = modules.get(entry.id).module.fallback(fields, selected.spec, target.id);
+        const adapted = selected.spec.relationMarks ? { ...fields } : fields;
+        if (selected.spec.relationMarks) {
+          if (entry.id === 'staged-scene') adapted.relations = fields.relations.filter(r => typeof r === 'string');
+          else delete adapted.relations;
+        }
+        const mapped = modules.get(entry.id).module.fallback(adapted, selected.spec, target.id);
         if (mapped === null) {
           diagnostics.push(issue('fallback-incompatible', '/fields', 'warning', `${target.id} cannot represent this input.`, 'Read the source-bound alternative.'));
           selected = null;
@@ -169,7 +178,8 @@ function compileBound(data, raw, capabilities, forceFallback, skipImages = false
     }
     if (entry) selected.checkAssets();
     const result = { ok: true, version, audience: 'host-only', requestedKind, kind: entry?.id ?? 'words',
-      caption: primary.caption, spec: entry ? selected.spec : {},
+      caption: primary.caption, spec: entry ? (selected === primary || !primary.spec.relationMarks ? selected.spec :
+        { ...selected.spec, relationTracks:primary.spec.relationMarks }) : {},
       alt: [...primary.alt, ...(entry ? imagePresentation(entry.id, selected.spec) : [])], bindings: primary.bindings, refs: primary.refs,
       media: entry ? selected.rasterRefs : [] };
     const compiled = freeze({ ...result, revision: hash(result), diagnostics });
@@ -214,7 +224,7 @@ export function render(result) {
   const plain = result.kind === 'words';
   const family = families.get(kinds.get(plain ? result.requestedKind : result.kind).family);
   const raster = id => rasterSource(result, id);
-  const visual = plain ? '' : modules.get(result.kind).module.render(result.spec, freeze({ family, hue: hueById.blue, tokens, raster }));
+  const visual = plain ? '' : renderWithRelations(result.kind, modules.get(result.kind).module, result.spec, freeze({ family, hue: hueById.blue, tokens, raster }));
   if (typeof visual !== 'string' || (!plain && !visual.trim())) throw new TypeError(`Invalid renderer output from ${result.kind}`);
   return renderFrame({ family, kind: result.kind, caption: result.caption, visual, alt: result.alt, plain });
 }

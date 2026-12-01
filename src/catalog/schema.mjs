@@ -16,6 +16,14 @@ const has = Object.hasOwn;
 export function assertSchema(schema, at = '$', root = true) {
   const check = (ok, message) => { if (!ok) throw new TypeError(`Invalid catalog schema at ${at}: ${message}`); };
   check(record(schema), 'expected a schema object');
+  // A type-disjoint union for the staged-scene transition from legacy edge
+  // IDs to relation records. Disjointness makes selection deterministic.
+  if (!root && has(schema, 'oneOf')) {
+    check(Object.keys(schema).length === 1 && Array.isArray(schema.oneOf) && schema.oneOf.length === 2 &&
+      schema.oneOf[0]?.type === 'string' && schema.oneOf[1]?.type === 'object', 'expected disjoint string and object branches');
+    schema.oneOf.forEach((sub, i) => assertSchema(sub, `${at}/oneOf/${i}`, false));
+    return;
+  }
   const { type, properties, required, additionalProperties, items, pattern } = schema;
   check(!root || type === 'object', 'root must be a closed object');
   check(has(types, type) || (!has(schema, 'type') && (has(schema, 'enum') || has(schema, 'const'))), 'provide a supported type, enum or const');
@@ -50,6 +58,7 @@ export function assertSchema(schema, at = '$', root = true) {
 
 export function validateFields(value, schema, at) {
   const check = (ok, message, p = at) => requireAt(ok, p, message, { code: 'invalid-proposal' });
+  if (schema.oneOf) return validateFields(value, schema.oneOf[typeof value === 'string' ? 0 : 1], at);
   const { type } = schema;
   if (type) check(typeOf(value, type), `Expected ${type}.`);
   if (schema.enum) check(schema.enum.includes(value), 'Use one of the declared values.');

@@ -1,4 +1,5 @@
 import { axisName, formatValue, directLabels, lineStyle, seriesHues } from '../../drawing.mjs';
+import { relationLayers } from '../relation-drawing.mjs';
 import { axisTitle, chartStyles, dot, dotGlyph, dotKey, horizontalAxis, hueGroup, line, nice, note, reading, record, rect, responsive, size, svg, text, verticalAxis, widthOf } from './chart.mjs';
 
 export const xyStyles = id => chartStyles(id, `
@@ -21,11 +22,13 @@ export function endLabels(rows, right, top, bottom) {
   }).join('');
 }
 
-export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hue }, mode) {
+export function xy({ series, x, y, events = [], band: period, sharedAxes, relationMarks }, { hue }, mode) {
   const scatter = mode === 'scatter', area = mode === 'area';
   const hues = seriesHues(hue.id, series.length, { scatter });
   const valuesX = sharedAxes?.x ?? series.flatMap(s => s.rows.map(r => r.x));
-  const valuesY = sharedAxes?.y ?? series.flatMap(s => s.rows.map(r => r.value));
+  const originals=sharedAxes?.y ?? series.flatMap(s => s.rows.map(r => r.value));
+  const references=relationMarks?.filter(r=>r.type==='reference').flatMap(r=>[r.threshold,r.high ?? r.threshold]) ?? [];
+  const valuesY = [...originals,...references];
   const zero = sharedAxes?.zero ?? area;
   return responsive((w, narrow) => {
     const left = narrow ? 49 : 63, top = (sharedAxes?.period ?? !!period) ? 62 : 38;
@@ -64,7 +67,7 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
       if (area) fills.push(hueGroup(h,`<polygon points="${data[0][0]},${size(sy(0))} ${pairs} ${endX},${size(sy(0))}" class="q-tint" data-va-inspect-obstacle=""/>`));
       if (!scatter) {
         traces.push(hueGroup(h,`<polyline points="${pairs}" class="q-trace" stroke-dasharray="${lineStyle(h)}"/>`));
-        if (events.length) for (let j=1;j<data.length;j++) {
+        if (events.length || relationMarks?.length) for (let j=1;j<data.length;j++) {
           const [x0,y0]=data[j-1], [x1,y1]=data[j];
           trackSegments.push([x0,y0,x1,y1]);
           const steps=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/6));
@@ -167,8 +170,9 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes }, { hu
       {width:w-2,height:bottom,gap:8,clearance:1,diagonal:true,obstacles}).placed.map(o=>
       text(o.x,o.y+13,o.label,'start','q-scatter-count',`data-va-link="${o.key}" aria-label="${o.label.slice(1)} observations here"`)).join('');
     const legend = !direct && (series.length > 1 || !scatter) ? dotKey(hues,series.map(s=>s.title),{trace:!scatter}) : '';
-    return legend + svg(w,bottom+55,`${axisName(y)} by ${axisName(x)}`,axisTitle(left,17,y)+axisTitle((left+right)/2,bottom+46,x,'middle')+shade+fills.join('')+vx.markup+vy.markup+
-      traces.join('')+markers.sort((a,b)=>scatter ? a.layer-b.layer : b.layer-a.layer).map(m=>m.ink).join('')+annotated+badges+(direct ? endLabels(ends,right,top,bottom) : ''),{axis:scatter || series.length > 1 ? 'xy' : 'x',crosshair:[left,bottom,...(!scatter ? [top] : [])],together:!scatter}) +
+    const rel=relationLayers(relationMarks,{left,right,top,bottom,pos:(x,y)=>[sx(x),sy(y)],obstacles:[...obstacles,...placed]});
+    return legend + svg(w,bottom+55,`${axisName(y)} by ${axisName(x)}`,axisTitle(left,17,y)+axisTitle((left+right)/2,bottom+46,x,'middle')+shade+rel.under+fills.join('')+vx.markup+vy.markup+rel.over+
+      traces.join('')+markers.sort((a,b)=>scatter ? a.layer-b.layer : b.layer-a.layer).map(m=>m.ink).join('')+annotated+badges+rel.labels+(direct ? endLabels(ends,right,top,bottom) : ''),{axis:scatter || series.length > 1 ? 'xy' : 'x',crosshair:[left,bottom,...(!scatter ? [top] : [])],together:!scatter}) + rel.key +
       (omitted.length ? note(omitted.map(o=>`${o.series ? `${o.series}, ` : ''}${o.sample}: ${o.label}`).join(' · ')) : '');
   });
 }

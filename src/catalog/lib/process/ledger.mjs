@@ -1,11 +1,12 @@
 import { escape } from '../../drawing.mjs';
 import { diagram, domPlot, glyph, palette, part, stylesFor } from './inspection.mjs';
 
-export function sequenceLedger({ steps, edges }, { layer = false, prose = false } = {}) {
+export function sequenceLedger({ steps, edges, relationMarks = [] }, { layer = false, prose = false } = {}) {
   return diagram(`<ol class="seq-ledger${layer ? ' seq-layer' : prose ? ' seq-prose' : ' seq-flow'}" ${domPlot}>${steps.map(({label,description},i) => {
     const color=palette(i,layer?steps.length:1), note=edges[i];
     const unit=part(`<div class="seq-unit" data-va-hue="${color.id}">${layer ? glyph(color) : `<span class="seq-index">${i+1}</span>`}<div><strong><bdi>${escape(label)}</bdi></strong><p><bdi>${escape(description)}</bdi></p></div></div>`, `step-${i}`, label, [['Description',description], ...(layer && note ? [['Next layer', note]] : [])], {order:2*i,hue:color.id,readoutOnly:!layer || !note});
-    const transition=note&&!layer ? part(`<div class="seq-transition">${prose?'':'<span aria-hidden="true">↓</span>'}<bdi>${escape(note)}</bdi></div>`, `edge-${i}`, `${label} → ${steps[i+1]?.label ?? ''}`, [['Transition',note]], {order:2*i+1,readoutOnly:true}) : '';
+    const cause=relationMarks.find(r=>r.type==='cause'&&r.a.row===i+1);
+    const transition=note&&!layer ? part(`<div class="seq-transition"${cause?' data-va-relation="cause"':''}>${prose&&!cause?'':'<span aria-hidden="true">↓</span>'}<bdi>${escape(note)}</bdi></div>`, `edge-${i}`, `${label} → ${steps[i+1]?.label ?? ''}`, [['Transition',note]], {order:2*i+1,readoutOnly:true}) : '';
     return `<li>${unit}${transition}</li>`;
   }).join('')}</ol>`,layer?'Inspect the layers':'Inspect the steps', 'seq-diagram');
 }

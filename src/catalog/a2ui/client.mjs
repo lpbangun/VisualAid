@@ -7,6 +7,7 @@ import { renderFrame } from '../frame.mjs';
 import { hueById, tokens } from '../tokens.mjs';
 import { escape } from '../drawing.mjs';
 import { createMountRuntime } from '../runtime.mjs';
+import { renderWithRelations } from '../lib/relation-drawing.mjs';
 import { idPattern, revisionPattern, wireJSON } from './wire.mjs';
 
 const text = z.string().min(1).regex(/\S/);
@@ -68,10 +69,10 @@ function registration({ name, tagName }) {
           const child = session.renderEntries.get(id);
           if (!child) throw new TypeError('Child kind is not registered in an advertised catalog.');
           const { family } = child;
-          return `<div class="va-probe-inner" data-va-kind="${escape(id)}" data-va-hue="blue">${child.module.render(data,
+          return `<div class="va-probe-inner" data-va-kind="${escape(id)}" data-va-hue="blue">${renderWithRelations(id, child.module, data,
             { family, hue: hueById.blue, tokens, raster, renderKind })}</div>`;
         };
-        const visual = renderer.render(spec.data, { family, hue: hueById.blue, tokens, raster, renderKind });
+        const visual = renderWithRelations(kind,renderer,spec.data,{ family, hue: hueById.blue, tokens, raster, renderKind });
         if (typeof visual !== 'string' || !visual.trim()) throw new Error('Invalid kind renderer output.');
         // Only registry-generated markup reaches this sink; no message field is HTML.
         container.innerHTML = renderFrame({ family, kind, caption: spec.caption, visual, alt });

@@ -2,6 +2,7 @@ import { identifier, list, object, paragraph, requireAt, table } from '../../con
 import { bindEdge, componentPair, edgeField, numericPlane, pairedPlane, pointIndex, pointsAlt, textOf, tuple } from '../../lib/space/data.mjs';
 import { axisName } from '../../drawing.mjs';
 import { padded } from '../../lib/space/figure.mjs';
+import { relationLayers } from '../../lib/relation-drawing.mjs';
 import { chart, d, info, keyList, labelledPoints, lineSample, mark, mid, obstaclesOn, partsFigure, partsStyles, stroke, tint } from '../../lib/spatial/parts.mjs';
 export { mount } from '../../lib/spatial/parts.mjs';
 import { spaceExample } from '../../lib/space/examples.mjs';
@@ -44,9 +45,10 @@ export function checkPolygon(points, at) {
 }
 
 export function render(spec) {
-  const {points,faces,edges,x,y}=spec;
+  const {points,faces,edges,x,y,relationMarks}=spec;
+  const referenceValues=relationMarks?.filter(r=>r.type==='reference').flatMap(r=>[r.threshold,r.high ?? r.threshold]) ?? [];
   return partsFigure(w=>{
-    const p=chart(w,padded(points.map(o=>o.x),.18),padded(points.map(o=>o.y),.32),{h:w<400?300:420,xTitle:axisName(x),yTitle:axisName(y),equal:x.unit===y.unit});
+    const p=chart(w,padded(points.map(o=>o.x),.18),padded([...points.map(o=>o.y),...referenceValues],.32),{h:w<400?300:420,xTitle:axisName(x),yTitle:axisName(y),equal:x.unit===y.unit});
     const xy=points.map(o=>p.pos(o.x,o.y)), obstacles=[], keys=[];
     const name=i=>textOf(points[i],i);
     const shapes=faces.map(({ends,text},i)=>{
@@ -69,7 +71,9 @@ export function render(spec) {
       return [0,.45,-.45,.9,-.9].flatMap(d=>[17,23,29,37].map(r=>[Math.cos(angle+d)*r,Math.sin(angle+d)*r+5]));
     });
     const labels=labelledPoints(p,points,{obstacles,values:false,offsets,keyValues:true});
-    return {h:p.h,body:p.frame+shapes.join('')+chords.join('')+labels.body,top:keyList(keys),keys:keyList(labels.keys)};
+    const rel=relationLayers(relationMarks,{left:p.l,right:p.r,top:p.t,bottom:p.b,pos:p.pos,
+      obstacles:[...obstacles.map(b=>({x:b.left,y:b.top,width:b.right-b.left,height:b.bottom-b.top})),...xy.map(([x,y])=>({x:x-26,y:y-23,width:52,height:46}))]});
+    return {h:p.h,body:rel.under+p.frame+shapes.join('')+rel.over+chords.join('')+labels.body+rel.labels,top:keyList(keys),keys:keyList(labels.keys)+rel.key};
   },{title:spec.titles[0]});
 }
 

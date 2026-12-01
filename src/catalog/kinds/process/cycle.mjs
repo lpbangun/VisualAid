@@ -16,8 +16,8 @@ export function compile({ sequence, links, restart }, ctx) {
     `${label} — ${description} ${i === edges.length - 1 ? `Back to ${spec.steps[0].label}: ` : ''}${edges[i]}`))], diagnostics: [] };
 }
 export const fallback = ({ sequence, links }) => ({ sequence, links });
-export function render({ steps, edges }) {
-  if (steps.length <= 6) return ringDiagram(steps, edges);
+export function render({ steps, edges, relationMarks }) {
+  if (steps.length <= 6) return ringDiagram(steps, edges, relationMarks);
   return layeredDiagram({ nodes: steps, spine: steps.map(step => step.id), label: 'Phase', edges: edges.map((text, i) => ({
     from: steps[i].id, to: steps[(i + 1) % steps.length].id, text, kind: 'flow', ...(i === steps.length - 1 ? { label: 'Repeat the cycle' } : {}),
   })) });

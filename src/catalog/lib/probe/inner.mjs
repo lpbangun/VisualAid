@@ -6,6 +6,8 @@ import { escape } from '../../drawing.mjs';
 import { rejectMarkup, validateFields } from '../../schema.mjs';
 import { hueById } from '../../tokens.mjs';
 import { probePlot } from './plot.mjs';
+import { bindKind, schemaWithRelations } from '../relations.mjs';
+import { renderWithRelations } from '../relation-drawing.mjs';
 
 // A single level keeps recursive proposals and repeated sampling bounded.
 const composites = new Set(['parameter-probe', 'small-multiples', 'playback', 'predict-reveal']);
@@ -29,7 +31,7 @@ export function decodeView(recipe, at) {
   const fields = compiledData(parsed);
   requireAt(fields && typeof fields === 'object' && !Array.isArray(fields), fieldsAt, 'Expected an inner fields object.');
   rejectMarkup(fields, fieldsAt);
-  validateFields(fields, entry.module.schema, fieldsAt);
+  validateFields(fields, schemaWithRelations(recipe.kind,entry.module.schema), fieldsAt);
   return fields;
 }
 
@@ -48,7 +50,7 @@ export function bindView(recipe, ctx, at) {
     return value;
   }]));
   let compiled;
-  try { compiled = module.compile(fields, Object.freeze({ ...ctx, ...bound })); }
+  try { compiled = bindKind(recipe.kind,module,fields,Object.freeze({ ...ctx, ...bound })); }
   catch (error) {
     if (error.issue && !error.issue.path.startsWith(at)) error.issue = { ...error.issue, path: rebase(error.issue.path) };
     throw error;
@@ -61,7 +63,7 @@ export function renderView({ kind, spec, label }, ctx) {
   if (ctx.renderKind) return ctx.renderKind(kind, spec);
   const { family, module } = entries.get(kind);
   const paint = 'blue';
-  const body = kind === 'bar' && (spec.domainValues || label) ? probePlot(spec,{panel:label}) : module.render(spec, { ...ctx, family, hue: hueById[paint] });
+  const body = kind === 'bar' && !spec.relationMarks && (spec.domainValues || label) ? probePlot(spec,{panel:label}) : renderWithRelations(kind,module,spec,{ ...ctx, family, hue: hueById[paint] });
   return `<div class="va-probe-inner" data-va-kind="${escape(kind)}" data-va-hue="${paint}">${body}</div>`;
 }
 

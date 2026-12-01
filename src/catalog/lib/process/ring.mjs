@@ -4,7 +4,7 @@ import { widthOf } from '../quantity/chart.mjs';
 
 const xy = (a,r) => [180+r*.79*Math.cos(a),235+r*Math.sin(a)];
 const fmt = p => p.map(n=>+n.toFixed(3)).join(' ');
-export function ringDiagram(steps, captions) {
+export function ringDiagram(steps, captions, relationMarks = []) {
   const r=158, d=2*Math.PI/steps.length, angle=i=>d*i-Math.PI/2;
   const halfW=53, halfH=22, height=470, width=360;
   const boxes=steps.map((_,i)=>xy(angle(i),r));
@@ -72,7 +72,8 @@ export function ringDiagram(steps, captions) {
     const len=Math.hypot(tx-x,ty-y)||1;
     const leader=position && len>5 ? `<line class="ring-leader" x1="${x+(tx-x)*6/len}" y1="${y+(ty-y)*6/len}" x2="${tx}" y2="${ty}"/>` : '';
     tips.push(`<path class="ring-tip" ${link(key)} d="M${triangle.map(fmt).join(' L')}Z"/>`);
-    return part(`<path class="ring-arc" d="M${fmt(xy(u,r))} A${r*.79} ${r} 0 0 1 ${fmt(tip)}"/>`,key,captions[i], [['',`${s.label} → ${steps[(i+1)%steps.length].label}`]],{x,y,route:samples,order:2*i+1,readoutOnly:true})+
+    const cause=relationMarks.some(r=>r.type==='cause'&&r.a.row===i+1);
+    return part(`<path class="ring-arc"${cause?' data-va-relation="cause"':''} d="M${fmt(xy(u,r))} A${r*.79} ${r} 0 0 1 ${fmt(tip)}"/>`,key,captions[i], [['',`${s.label} → ${steps[(i+1)%steps.length].label}`]],{x,y,route:samples,order:2*i+1,readoutOnly:true})+
       (position?`${leader}<foreignObject x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}"><div class="ring-label" ${link(key)}>${escape(label)}</div></foreignObject>`:'');
   }).join('');
   const nodes=steps.map(({label,description},i)=>{

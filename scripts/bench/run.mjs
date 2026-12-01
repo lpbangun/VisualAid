@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { catalog, createCatalogHost } from '../../src/catalog/index.mjs';
 import { parseResponse } from './writers.mjs';
+import { canonical } from '../../src/explainer/v2/validate.mjs';
 import { readAssets } from '../../src/explainer/v2/images.mjs';
 
 export const root = fileURLToPath(new URL('../../benchmarks/subjects/', import.meta.url));
@@ -63,12 +64,12 @@ export function promptFor(cell, repair) {
       return { id, schema: { ...schema, properties:{...properties, relations:id==='staged-scene' ?
         'Array of legacy part relation IDs and/or up to five annotation records' : 'Optional array of 1–5 annotation records'} }, useWhen, notWhen, mustShow, relations };
     }) };
-  return `${repair ? `Return a JSON array of exactly ${repair.failed.length} replacement proposals, in order.` : 'Follow discovery.plan. Return {"figures":[{"readerMustSee":"The reader must see …","proposal":{...}}, ...]} with 1–3 figures; prefer one strong figure. readerMustSee must end with → followed by comma-separated relation types or built-in.'} Each figure must independently answer the question at the learner’s level. The plan stays in this transport, never in a proposal. Use only the available kinds below. No markup, SVG, scripts, A2UI, URLs, invented labels or invented facts. A proposal has exactly version (1), task (cleared task ID), kind, caption (cleared claim ID), and fields (matching its schema). Bind the primary dataset and each keep ID if present.\n\nTASK\n${cell.task}\nPASSAGE\n${cell.passage}\nCLEARED IDS\n${JSON.stringify(cell.clearance)}\nCLEARED EVIDENCE\n${JSON.stringify(cell.evidence)}\nDISCOVERY\n${JSON.stringify(discovery)}${repair ? `\nREPAIR\nThese figures succeeded and are locked: ${JSON.stringify(repair.used)}. Fix or replace these entries:\n${JSON.stringify(repair.failed)}` : ''}`;
+  return `${repair ? `Return a JSON array of exactly ${repair.failed.length} replacement proposals, in order.` : 'Follow discovery.plan. Return {"figures":[{"readerMustSee":"The reader must see …","proposal":{...}}, ...]} with 1–3 figures; prefer one strong figure. readerMustSee must end with → followed by comma-separated relation types or built-in.'} Each figure must independently answer the question at the learner’s level. When the objective requires spatial form or a changing physical state, draw the actual boundary, path, arrangement or visible state in an available Space, Scene, Image or staged kind; a labelled box or quantities alone do not stand in for it. For advanced tasks expose the checked mechanism, derivation, rate or change in a distribution when requested, not just its result. Check every clause in the objective: a caption or alternative cannot do the work of a missing mark. Repeating a kind is allowed for genuinely different content, not for the same picture with a different caption. The plan stays in this transport, never in a proposal. Use only the available kinds below. No markup, SVG, scripts, A2UI, URLs, invented labels or invented facts. A proposal has exactly version (1), task (cleared task ID), kind, caption (cleared claim ID), and fields (matching its schema). Bind the primary dataset and each keep ID if present.\n\nTASK\n${cell.task}\nPASSAGE\n${cell.passage}\nCLEARED IDS\n${JSON.stringify(cell.clearance)}\nCLEARED EVIDENCE\n${JSON.stringify(cell.evidence)}\nDISCOVERY\n${JSON.stringify(discovery)}${repair ? `\nREPAIR\nThese figures succeeded and are locked: ${JSON.stringify(repair.used)}. Fix or replace these entries:\n${JSON.stringify(repair.failed)}` : ''}`;
 }
 
 const error = (code, path, message, repair) => ({ code, path, severity: 'error', message, repair });
 const shapeError = count => error('response-shape', '', `Expected ${count} proposals as one JSON array.`, 'Return an array with exactly the requested number of proposals.');
-export function evaluate(cell, candidate, used) {
+export function evaluate(cell, candidate, used, format = 3) {
   let result;
   try { result = cell.host.compile(candidate); } catch {
     return { ok: false, requestedKind: null, kind: null, diagnostics: [error('compiler-exception', '', 'Compiler threw unexpectedly.', 'Try a different representation.')] };
@@ -77,10 +78,13 @@ export function evaluate(cell, candidate, used) {
   if (result.ok && !modelClear(cell, result)) {
     diagnostics.push(error('uncleared-evidence', '/fields', 'Not all compiled content is cleared for model input.', 'Bind only cleared claims, datasets, entities, relations and assets.'));
   }
-  if (result.ok && used.has(result.requestedKind)) diagnostics.push(error('duplicate-kind', '/kind', 'This kind already succeeded in another slot.', 'Choose a different kind.'));
+  const identity = result.ok && format >= 4 ? createHash('sha256').update(canonical([result.kind, result.spec])).digest('hex') : result.requestedKind;
+  if (result.ok && used.has(identity)) diagnostics.push(format >= 4 ?
+    error('duplicate-figure', '/fields', 'This rendered content already succeeded in another slot; changing only the caption does not distinguish it.', 'Show a different relation or choose a distinct view.') :
+    error('duplicate-kind', '/kind', 'This kind already succeeded in another slot.', 'Choose a different kind.'));
   const ok = result.ok && !diagnostics.some(d => d.severity === 'error');
-  if (ok) used.add(result.requestedKind);
-  return { ok, requestedKind: result.requestedKind, kind: ok ? result.kind : null, ...(ok ? { revision: result.revision } : {}), diagnostics };
+  if (ok) used.add(identity);
+  return { ok, requestedKind: result.requestedKind, kind: ok ? result.kind : null, ...(ok ? { revision: result.revision, ...(format>=4 && {identity}) } : {}), diagnostics };
 }
 
 export function modelClear(cell, result) {
@@ -108,7 +112,7 @@ export function assess(cell, turns, format = 1) {
     const plan = turn===0 && format>=3 && valid ? parseResponse(raw).figures.map(f=>f.readerMustSee) : [];
     if (turn === 0) for (let i = 0; i < (valid ? candidates.length : format>=3 ? 1 : 2); i++) slots.push([]);
     const open = slots.filter(s => !s.at(-1)?.ok);
-    const used = new Set(slots.filter(s => s.at(-1)?.ok).map(s => s.at(-1).requestedKind));
+    const used = new Set(slots.filter(s => s.at(-1)?.ok).map(s => s.at(-1).identity ?? s.at(-1).requestedKind));
     for (const [i, slot] of open.entries()) {
       const proposal = valid ? candidates[i] : null;
       const line=plan[i];
@@ -116,7 +120,7 @@ export function assess(cell, turns, format = 1) {
       const actual = proposal?.fields?.relations;
       const marks = Array.isArray(actual) ? [...new Set(actual.filter(r=>r && typeof r==='object').map(r=>r.type))] : [];
       const planMismatch=line && (!types || line.split('→').length!==2 || (marks.length ? types.length!==marks.length || !marks.every(type=>types.includes(type)) : types.join('')!=='built-in'));
-      slot.push({ turn, proposal, ...(line && {readerMustSee:line}), ...(valid && !planMismatch ? evaluate(cell, proposal, used) : { ok: false, requestedKind: null, kind: null,
+      slot.push({ turn, proposal, ...(line && {readerMustSee:line}), ...(valid && !planMismatch ? evaluate(cell, proposal, used, format) : { ok: false, requestedKind: null, kind: null,
         diagnostics: [planMismatch ? error('relation-plan-mismatch','','The plan line must name the types actually used.','Use a matching plan and relation types.') : shapeError(turn === 0 ? (format>=3 ? '1–3' : '2 or 3') : open.length)] }) });
     }
   }
@@ -132,7 +136,7 @@ export async function author(cell, writer, dir) {
   await mkdir(dir, { recursive: true });
   const path = join(dir, 'run.json');
   const fingerprint = createHash('sha256').update(promptFor(cell)).digest('hex');
-  const run = await optionalJSON(path) ?? { format: 3, cell: cell.id, fingerprint, turns: [], slots: [] };
+  const run = await optionalJSON(path) ?? { format: 4, cell: cell.id, fingerprint, turns: [], slots: [] };
   if (run.fingerprint !== fingerprint) throw new Error('Cell inputs changed; move its output directory aside before rerunning.');
   run.slots = assess(cell, run.turns, run.format);
   while (run.turns.length < 3 && (!run.turns.length || run.slots.some(s => !s.at(-1).ok))) {
@@ -172,15 +176,17 @@ export function replaySelfCheck(cell, run) {
   if (!run.selfCheck) return;
   const checks = parseResponse(run.selfCheck.raw);
   const ready = readyForSelfCheck(cell, run.slots);
-  const used = new Set(ready.map(f => f.proposal.kind));
+  const identity = ({slot,proposal}) => run.slots[slot-1].at(-1).identity ?? proposal.kind;
+  const used = new Set(ready.map(identity));
   run.checks = ready.map(({ slot, proposal }, i) => {
     const entry = Array.isArray(checks) && checks.length === ready.length ? checks[i] : null;
     if (entry?.slot === slot && entry.action === 'confirm' && Object.keys(entry).length === 2) return { slot, status: 'confirmed' };
     if (entry?.slot !== slot || entry.action !== 'revise' || Object.keys(entry).length !== 3 || !Object.hasOwn(entry, 'proposal')) return { slot, status: 'invalid-response' };
-    used.delete(proposal.kind);
-    const revised = evaluate(cell, entry.proposal, used);
+    const prior = identity({slot,proposal});
+    used.delete(prior);
+    const revised = evaluate(cell, entry.proposal, used, run.format);
     if (!revised.ok) {
-      used.add(proposal.kind);
+      used.add(prior);
       return { slot, status: 'rejected', diagnostics: revised.diagnostics };
     }
     if (revised.revision === run.slots[slot - 1].at(-1).revision) return { slot, status: 'unchanged' };

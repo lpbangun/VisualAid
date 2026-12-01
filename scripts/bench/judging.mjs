@@ -41,13 +41,17 @@ export async function judgeFigure({ cell, end, screenshot, cachePath, judge, arc
   const cwd = await mkdtemp(join(tmpdir(), 'visualaid-judge-'));
   try {
     await writeFile(join(cwd, 'figure.png'), png);
-    const retry = old?.fingerprint === fingerprint;
-    const contract = retry ? `\n\nFORMAT RETRY: The last answer did not match the JSON contract. Omit better_kind unless it is exactly one of these IDs: ${[...kinds.keys()].join(', ')}. Do not wrap the object in a code fence.` : '';
-    const { raw, elapsedMs } = await judge(prompt + contract, './figure.png', cwd);
-    const earlier = retry ? [...(old.earlier ?? []), { raw: old.raw, elapsedMs: old.elapsedMs }] : [];
-    await writeJSON(cachePath, { format: 1, fingerprint, raw, elapsedMs, ...(earlier.length && { earlier }) });
-    const verdict = parseVerdict(raw);
-    return verdict ? { status: 'judged', ...verdict } : { status: 'invalid-response' };
+    const contract = `\n\nFORMAT RETRY: The last answer did not match the JSON contract. Omit the optional better_kind unless it is exactly one of these IDs: ${[...kinds.keys()].join(', ')}. Return exactly one JSON object with the six integer scores, verdict, and a single-line reason. No code fences.`;
+    const prior = old?.fingerprint === fingerprint ? old : null;
+    const earlier = prior ? [...(prior.earlier ?? []), { raw: prior.raw, elapsedMs: prior.elapsedMs }] : [];
+    while (earlier.length < 2) {
+      const { raw, elapsedMs } = await judge(prompt + (earlier.length ? contract : ''), './figure.png', cwd);
+      await writeJSON(cachePath, { format: 1, fingerprint, raw, elapsedMs, ...(earlier.length && { earlier }) });
+      const verdict = parseVerdict(raw);
+      if (verdict) return { status: 'judged', ...verdict };
+      earlier.push({ raw, elapsedMs });
+    }
+    return { status: 'invalid-response' };
   } finally { await rm(cwd, { recursive: true, force: true }); }
 }
 

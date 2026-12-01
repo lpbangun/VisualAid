@@ -66,6 +66,16 @@ test('planned authoring caches a single quality check and replays a revision wit
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
+test('new sessions admit different instances of the same kind, not a caption-only duplicate', async () => {
+  const cell = await loadCell('arithmetic/primary');
+  const grid = {...part, fields:{...part.fields, mode:'grid'}};
+  const make = proposals => [{ raw: JSON.stringify({ figures: proposals.map(proposal => ({readerMustSee:'The reader must see the shares → built-in',proposal})) }) }];
+  const distinct=assess(cell,make([part,grid]),4);
+  assert.deepEqual(distinct.map(s=>s.at(-1).ok),[true,true]);
+  const repeated=assess(cell,make([part,part]),4);
+  assert.equal(repeated[1].at(-1).diagnostics.at(-1).code,'duplicate-figure');
+});
+
 test('judge records use the exact PNG and strict verdicts; replay requires matching pixels', async () => {
   assert.deepEqual(parseVerdict(JSON.stringify(verdict('strong'))), verdict('strong'));
   assert.equal(parseVerdict(JSON.stringify({ ...verdict('strong'), reason: 'The visible relation shows 7>3.' })).verdict, 'strong');
@@ -80,12 +90,18 @@ test('judge records use the exact PNG and strict verdicts; replay requires match
     await writeFile(screenshot, png);
     const args = { cell, end, screenshot, cachePath };
     assert.equal((await judgeFigure(args)).status, 'not-cached');
+    let calls = 0;
     const live = await judgeFigure({ ...args, judge: async (prompt, path, cwd) => {
       assert.match(prompt, /PROPOSAL\n.*"kind":"bar"/);
       assert.ok(prompt.includes(cell.passage) && prompt.includes(cell.task));
       assert.deepEqual(await readFile(join(cwd, path)), png);
+      if (++calls===1) return { raw: '{oops', elapsedMs: 1 };
+      assert.match(prompt,/FORMAT RETRY/);
       return { raw: JSON.stringify(verdict('strong')), elapsedMs: 1 };
     } });
+    assert.equal(calls,2);
+    assert.equal(live.status,'judged');
+    assert.equal((await readJSON(cachePath)).earlier[0].raw,'{oops');
     assert.deepEqual(await judgeFigure(args), live);
     await writeFile(screenshot, Buffer.concat([png, Buffer.from([0])]));
     assert.equal((await judgeFigure(args)).status, 'not-cached');

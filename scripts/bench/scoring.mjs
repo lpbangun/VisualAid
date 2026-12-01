@@ -153,11 +153,12 @@ ${review?.trim() || '## Poor answers that compiled\n\nNo manual review recorded.
 const pct = (n, d) => d ? `${(100 * n / d).toFixed(1)}%` : '—';
 const verdictCounts = s => `${s.strong} | ${s.adequate} | ${s.weak} | ${s.pending}`;
 function qualityReport(scores) {
-  const { quality: q, baseline: b, totals: t, selfCheck: sc, pending, round3, relationUsage } = scores;
-  const before = round3 ?? b, previousRound = round3 ? 3 : 2, currentRound = previousRound + 1;
+  const { quality: q, baseline: b, totals: t, selfCheck: sc, pending, round3, round4, relationUsage } = scores;
+  const before = round4 ?? round3 ?? b, previousRound = round4 ? 4 : round3 ? 3 : 2, currentRound = previousRound + 1;
   const sections = [];
   if (sc) sections.push(`## Writer self-check\n\n${t.compiledFirstTry} compiled on first try; ${t.compiledAfterRepair} compiled after compiler repair. ${sc.turns} self-check turns: ${sc.confirmed} confirmed, ${sc.revised} revised and recompiled, ${sc.rejected} revisions rejected (original kept), ${sc.unchanged} unchanged revisions, ${sc['invalid-response']} invalid responses, ${sc.pending} pending. Self-check does not turn a failed compile into a success.`);
   if (relationUsage) sections.push(`## Relation marks used\n\n${Object.entries(relationUsage).sort(([a],[b])=>a.localeCompare(b)).map(([type,count])=>`\`${type}\`: ${count}`).join(' · ') || 'None'}. Counts use final compiled proposals.`);
+  if (round4?.relationUsage) sections.push(`Round 4 used: ${Object.entries(round4.relationUsage).sort(([a],[b])=>a.localeCompare(b)).map(([type,count])=>`\`${type}\`: ${count}`).join(' · ')}.`);
   if (before) {
     const summary = (t, qt, kinds) => `${pct(t.compiledFirstTry + t.compiledAfterRepair,t.attempted)} (${t.compiledFirstTry + t.compiledAfterRepair}/${t.attempted}) | ${qt ? `${qt.strong} / ${qt.adequate} / ${qt.weak} (${qt.pending} pending)` : '—'} | ${qt ? `${qt.passed}/${qt.cells} (${qt.evaluated} decided)` : '—'} | ${kinds.length}`;
     const used = [...new Set(Object.values(scores.cells).flatMap(c => c.kinds))].sort();

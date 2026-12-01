@@ -141,6 +141,9 @@ async function main() {
     const round3 = await optionalJSON(join(root, 'out', 'claude-r3', 'scores.json'));
     if (round3) scores.round3 = { totals:round3.totals, kinds:[...new Set(Object.values(round3.cells).flatMap(c=>c.kinds))].sort(),
       quality:{totals:round3.quality.totals,subjects:round3.quality.subjects,levels:round3.quality.levels} };
+    const round4 = await optionalJSON(join(root, 'out', 'claude-r4', 'scores.json'));
+    if (round4) scores.round4 = { totals:round4.totals, kinds:[...new Set(Object.values(round4.cells).flatMap(c=>c.kinds))].sort(),
+      relationUsage:round4.relationUsage, quality:{totals:round4.quality.totals,subjects:round4.quality.subjects,levels:round4.quality.levels} };
     if (args.calibrate) {
       const archived = new Map();
       for (const id of matrix) {

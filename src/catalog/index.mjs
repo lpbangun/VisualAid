@@ -67,9 +67,9 @@ function effective({ capabilities = [], reducedMotion = false } = {}, policy) {
 function discovery(capabilities, allowVisuals = true) {
   return freeze({ version, plan: {
     beforeProposing: 'Write one line per figure: “The reader must see [specific relation] → [relation type(s) used]”. Say “built-in” only when the kind’s own marks show the answer without annotations.',
-    chooseKind: 'Choose an available kind whose mustShow can visibly encode that relation with checked evidence. Use fields.relations and its type-specific required and optional keys. Indices are 1-based in source order (not visual rank); default series is 1. Follow notWhen if necessary.',
+    chooseKind: 'Choose an available kind whose mustShow can visibly encode that relation with checked evidence. Use a true spatial outline, path, image region or staged change when form or state is the question, not a table or node-link substitute. Use fields.relations where advertised. Indices are 1-based in source order (not visual rank); default series is 1. Follow notWhen if necessary.',
     additionalFigures: 'Use 1–3 figures. Prefer one strong answer to multiple weaker ones. A second or third figure must answer the question independently and add a genuinely different view.',
-    selfCheck: 'Compare the drawn relation and its checked alternative against the plan line and mustShow. Confirm or revise once; the host compiles any revision again.',
+    selfCheck: 'Compare the visible marks (not the caption alone) and the checked alternative against the plan, mustShow and every clause of the objective. Match the level: expose any requested mechanism, derivation, rate or distribution, not only the final value. Confirm or revise once; the host compiles any revision again.',
   }, relationTypes: relationGuide, capabilities: [...capabilities].sort(), kinds: catalog.kinds.map(entry => {
     const built = modules.has(entry.id), missing = entry.requires.filter(id => !capabilities.has(id));
     const supported = relationKinds[entry.id];

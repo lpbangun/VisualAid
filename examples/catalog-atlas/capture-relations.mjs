@@ -1,11 +1,15 @@
 import { mkdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { relationKinds } from '../../src/catalog/lib/relation-fields.mjs';
 
 const modulePath=process.env.PLAYWRIGHT_MODULE ?? `${process.env.HOME}/projects/Absolute Learning/node_modules/playwright/index.mjs`;
 const { chromium }=await import(pathToFileURL(modulePath).href);
-const out=new URL('./screenshots/relations/',import.meta.url);
+const out=process.env.RELATION_SCREENSHOTS ? pathToFileURL(resolve(process.env.RELATION_SCREENSHOTS)+'/') : new URL('./screenshots/relations/',import.meta.url);
 await mkdir(out,{recursive:true});
+const requested=process.argv.slice(2);
+if (requested.some(id=>!Object.hasOwn(relationKinds,id))) throw new Error('Unknown relation specimen');
+const kinds=requested.length?requested:Object.keys(relationKinds);
 const browser=await chromium.launch();
 try {
   for (const width of [1200,390]) {
@@ -14,8 +18,8 @@ try {
     await page.waitForSelector('#atlas[data-ready]');
     await page.addStyleTag({content:'.family-nav { position: static !important }'});
     await page.evaluate(()=>document.fonts.ready);
-    for (const id of Object.keys(relationKinds)) {
-      const figure=page.locator(`#kind-${id} [data-relation-specimen][data-level="introductory"] > figure`);
+    for (const id of kinds) for (const level of ['introductory','advanced']) {
+      const figure=page.locator(`#kind-${id} [data-relation-specimen][data-level="${level}"] > figure`);
       await page.mouse.move(1,1);
       await figure.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
       const hits=figure.locator('.va-rel-label:visible, [data-va-relation]:visible');
@@ -35,8 +39,8 @@ try {
         selected=await figure.locator('[data-va-relation][data-va-focused]').count()>0;
         if(selected) break;
       }
-      if (!selected) console.warn(`${id} at ${width}: no active relation`);
-      await figure.screenshot({path:new URL(`${id}-${width}.png`,out).pathname,animations:'disabled',timeout:12000});
+      if (!selected) console.warn(`${id}/${level} at ${width}: no active relation`);
+      await figure.screenshot({path:new URL(`${id}-${level}-${width}.png`,out).pathname,animations:'disabled',timeout:12000});
     }
     await page.close();
   }

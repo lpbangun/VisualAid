@@ -1,0 +1,15 @@
+# Round 4b relation review
+
+I used the local Absolute Learning `views-v2/chosen.html` and the notebook’s `minutes`, `ramp` and `readings` figures as references for hierarchy, neutral rules and inline readings. The [relation atlas](relations.html) uses the reviewed Round 3 figure styles and a shared neutral relation stroke and paper-backed label. The [captures](screenshots/relations/) contain the 24 existing relation kinds, both levels and both widths (96 PNGs, DPR 2). I compared the two viewport sets as contact sheets and opened the critical mobile cases at full size. Blue outlining in these captures is inspection focus, not the static relation accent.
+
+| Visible defect during review | Revision |
+|---|---|
+| A horizontal secant looked like the polygon edge. | The secant runs parallel to the edge, with terminal legs contacting both source points and a visible “Slope 0” chip. At 390 the advanced chip still uses the reserved figure margin. |
+| Bar labels could crowd the title; free-standing rails made it hard to tell which two bars they meant. | The series is named, the chip has a reserved row, and the bracket uses the two actual bar or segment edges. Stacked rows get extra separation from ledger values. |
+| Some charts had no comparison geometry; the small runoff bracket covered other observations. | Dot strips and slope plots now draw brackets. Crowded scatter marks highlight the two operands, and the reading distinguishes rainfall intensity from runoff. |
+| The reference lost its name on mobile, and the parabola’s secant lacked its legs. | The reference name wraps, the stroke stops short of the other series’ endpoint, and the introductory function draws and names the rise and run. |
+| The emphasized cycle arrow still looked optional and its label collapsed into a key. | A solid heavier return arc and a phrase-wrapped callout distinguish it from adjacent edges. |
+| The sequence bracket initially appeared as a stray tick, and split-ribbon cuts cut through labels. | The strip bracket spans its checked columns; ribbon cuts get the visual space and slice names remain in the adjacent key. |
+| Detached tracks produced a second readout. | Primary figures share a single inspector. Fallbacks can retain a text list of verified relations without replaying nonexistent geometry. |
+
+The capture includes hover, not every keyboard or stage state. The browser test checks the 96 specimen/viewport combinations for visible chips, shared stroke style, text clearance and hover, and checks the 2 px attachment tolerance specifically on the horizontal coordinate-plane secants. It does not certify every mark/label intersection or every valid relation combination. Some narrow designs still use a protected figure margin for the chip, some brackets remain long, and the general staged-scene geometry still highlights a stable set of parts rather than hiding not-yet-present parts. The [fresh benchmark](../../benchmarks/subjects/out/claude/review.md) did not improve the overall pass rate; its screenshots predate final placement refinements.

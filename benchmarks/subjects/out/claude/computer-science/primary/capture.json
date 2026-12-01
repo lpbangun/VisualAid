@@ -1,0 +1,83 @@
+{
+  "signature": "497675a175dc5ae216d91b3e514a6f3ea23800184f56578a9de35c55619e7db1",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Number"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Position",
+          "Sorted cards"
+        ],
+        "rows": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "4"
+          ],
+          [
+            "3",
+            "6"
+          ],
+          [
+            "4",
+            "8"
+          ],
+          [
+            "5",
+            "10"
+          ],
+          [
+            "6",
+            "12"
+          ],
+          [
+            "7",
+            "14"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The middle card is 8.. Ruled out: ≤ 8. Excluded: 1 (2), 2 (4), 3 (6), 4 (8). Kept: 5 (10), 6 (12), 7 (14)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Only positions 5, 6, and 7 remain.: 5 (10) through 7 (14)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Card 12 is at position 6.: 6 (12)."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 46,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 46,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,71 @@
+{
+  "signature": "ddc7bd9b41bee99294f600bed7d9627a2aa0daa9c34802f4ce8f606711e47941",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Tiles"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Beds",
+          "Growing garden"
+        ],
+        "rows": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "2",
+            "7"
+          ],
+          [
+            "3",
+            "10"
+          ],
+          [
+            "4",
+            "13"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The entrance always uses one tile.: 0 (1)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Each new bed adds three tiles.. +3 each step: 0 (1) → 1 (4) → 2 (7) → 3 (10) → 4 (13)."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 36,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 36,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

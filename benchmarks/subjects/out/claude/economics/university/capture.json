@@ -1,0 +1,153 @@
+{
+  "signature": "749facbb3c01b8f143ff040c18bcd085e40295dbd8443311f4d8b044e41177ce",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Demand · Price ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Quantity (units)",
+          "Price ($)"
+        ],
+        "rows": [
+          [
+            "0 units",
+            "24 $"
+          ],
+          [
+            "4 units",
+            "20 $"
+          ],
+          [
+            "8 units",
+            "16 $"
+          ],
+          [
+            "12 units",
+            "12 $"
+          ],
+          [
+            "16 units",
+            "8 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Supply · Price ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Quantity (units)",
+          "Price ($)"
+        ],
+        "rows": [
+          [
+            "0 units",
+            "6 $"
+          ],
+          [
+            "4 units",
+            "8 $"
+          ],
+          [
+            "8 units",
+            "10 $"
+          ],
+          [
+            "12 units",
+            "12 $"
+          ],
+          [
+            "16 units",
+            "14 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Supply plus tax · Price ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Quantity (units)",
+          "Price ($)"
+        ],
+        "rows": [
+          [
+            "0 units",
+            "12 $"
+          ],
+          [
+            "4 units",
+            "14 $"
+          ],
+          [
+            "8 units",
+            "16 $"
+          ],
+          [
+            "12 units",
+            "18 $"
+          ],
+          [
+            "16 units",
+            "20 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "At Q = 8, $16 − $10 = $6 per unit · 8 units (Supply): $10 → 8 units (Demand): $16. Change: +$6."
+      },
+      {
+        "type": "paragraph",
+        "text": "No tax · 12 units (Demand) ($12)."
+      },
+      {
+        "type": "paragraph",
+        "text": "With tax · 8 units (Demand) ($16)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Buyers bear $4 and sellers bear $2 per unit · 12 units (Demand): $12 → 8 units (Demand): $16. Change: +$4."
+      },
+      {
+        "type": "paragraph",
+        "text": "12 units (Supply): $12 → 8 units (Supply): $10. Change: −$2."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 24,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 24,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

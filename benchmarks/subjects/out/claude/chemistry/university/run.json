@@ -1,0 +1,215 @@
+{
+  "format": 3,
+  "cell": "chemistry/university",
+  "fingerprint": "5a7f793e10a6a4fcafadea799366c52a37d37e93365b1a008ec4a4685434064c",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see that each successive 2 min half-life multiplies concentration by the same factor 0.5, while the absolute drops shrink (−4, −2, −1, −0.5 mmol/L) instead of staying equal → ratio, difference\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"concentration\",\"relations\":[{\"type\":\"ratio\",\"from\":1,\"to\":2,\"value\":0.5,\"label\":\"delta\"},{\"type\":\"difference\",\"from\":1,\"to\":2,\"value\":-4},{\"type\":\"difference\",\"from\":2,\"to\":3,\"value\":-2},{\"type\":\"difference\",\"from\":3,\"to\":4,\"value\":-1},{\"type\":\"difference\",\"from\":4,\"to\":5,\"value\":-0.5}]}}},{\"readerMustSee\":\"The reader must see that on the log₂ ratio scale every 2 min half-life is an equal step of −1, so the samples lie on a straight line of slope −0.5 per minute → increment, slope\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"logarithm\",\"relations\":[{\"type\":\"increment\",\"from\":1,\"to\":5,\"value\":-1,\"label\":\"log\"},{\"type\":\"slope\",\"from\":1,\"to\":5,\"value\":-0.5}]}}}]}\n```",
+      "elapsedMs": 10743
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"logarithm\",\"concentration\"],\"relations\":[{\"type\":\"paired-scale\",\"series\":2,\"otherSeries\":1,\"operator\":\"log2\"},{\"type\":\"increment\",\"from\":1,\"to\":5,\"value\":-1,\"series\":1,\"label\":\"log\"},{\"type\":\"slope\",\"from\":1,\"to\":5,\"value\":-0.5,\"series\":1}]}}]",
+      "elapsedMs": 5425
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"logarithm\",\"relations\":[{\"type\":\"increment\",\"from\":1,\"to\":5,\"value\":-1,\"label\":\"log\"},{\"type\":\"slope\",\"from\":1,\"to\":5,\"value\":-0.5}]}}]",
+      "elapsedMs": 6208
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "concentration",
+            "relations": [
+              {
+                "type": "ratio",
+                "from": 1,
+                "to": 2,
+                "value": 0.5,
+                "label": "delta"
+              },
+              {
+                "type": "difference",
+                "from": 1,
+                "to": 2,
+                "value": -4
+              },
+              {
+                "type": "difference",
+                "from": 2,
+                "to": 3,
+                "value": -2
+              },
+              {
+                "type": "difference",
+                "from": 3,
+                "to": 4,
+                "value": -1
+              },
+              {
+                "type": "difference",
+                "from": 4,
+                "to": 5,
+                "value": -0.5
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see that each successive 2 min half-life multiplies concentration by the same factor 0.5, while the absolute drops shrink (−4, −2, −1, −0.5 mmol/L) instead of staying equal → ratio, difference",
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "cbd9ee89ae3331751d929bb3d73bbf1bb1147c729a3566349c2900f72f36e07a",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "logarithm",
+            "relations": [
+              {
+                "type": "increment",
+                "from": 1,
+                "to": 5,
+                "value": -1,
+                "label": "log"
+              },
+              {
+                "type": "slope",
+                "from": 1,
+                "to": 5,
+                "value": -0.5
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see that on the log₂ ratio scale every 2 min half-life is an equal step of −1, so the samples lie on a straight line of slope −0.5 per minute → increment, slope",
+        "ok": false,
+        "requestedKind": "line",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "duplicate-kind",
+            "path": "/kind",
+            "severity": "error",
+            "message": "This kind already succeeded in another slot.",
+            "repair": "Choose a different kind."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "multi-line",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "logarithm",
+              "concentration"
+            ],
+            "relations": [
+              {
+                "type": "paired-scale",
+                "series": 2,
+                "otherSeries": 1,
+                "operator": "log2"
+              },
+              {
+                "type": "increment",
+                "from": 1,
+                "to": 5,
+                "value": -1,
+                "series": 1,
+                "label": "log"
+              },
+              {
+                "type": "slope",
+                "from": 1,
+                "to": 5,
+                "value": -0.5,
+                "series": 1
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "multi-line",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "dataset-mismatch",
+            "path": "/fields/datasets/1",
+            "message": "Choose series with the same measure and units, and the same x axis if it is plotted.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "logarithm",
+            "relations": [
+              {
+                "type": "increment",
+                "from": 1,
+                "to": 5,
+                "value": -1,
+                "label": "log"
+              },
+              {
+                "type": "slope",
+                "from": 1,
+                "to": 5,
+                "value": -0.5
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "line",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "duplicate-kind",
+            "path": "/kind",
+            "severity": "error",
+            "message": "This kind already succeeded in another slot.",
+            "repair": "Choose a different kind."
+          }
+        ]
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3974
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "signature": "132ed23f05bf0fdf6ec71b462af254a12313501f4c6e5f36e1fbc9241c5ef0c5",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Price ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Stage",
+          "Prices under the two offers"
+        ],
+        "rows": [
+          [
+            "List",
+            "100 $"
+          ],
+          [
+            "After first 20%",
+            "80 $"
+          ],
+          [
+            "After second 20%",
+            "64 $"
+          ],
+          [
+            "After single 40%",
+            "60 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "$100 × 0.8 = $80 · After first 20% ($80) is 0.8 times List ($100)."
+      },
+      {
+        "type": "paragraph",
+        "text": "$80 × 0.8 = $64 · After second 20% ($64) is 0.8 times After first 20% ($80)."
+      },
+      {
+        "type": "paragraph",
+        "text": "The second 20% discount subtracts $16, not $20 · After first 20%: $80 → After second 20%: $64. Change: −$16."
+      },
+      {
+        "type": "paragraph",
+        "text": "$100 × 0.6 = $60 · After single 40% ($60) is 0.6 times List ($100)."
+      },
+      {
+        "type": "paragraph",
+        "text": "After second 20%: $64 → After single 40%: $60. Change: −$4."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 30,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "After second 20%",
+            "After second 20%"
+          ],
+          [
+            "After single 40%",
+            "After single 40%"
+          ]
+        ],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 29,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

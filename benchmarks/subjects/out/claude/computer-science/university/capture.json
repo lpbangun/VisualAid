@@ -1,0 +1,94 @@
+{
+  "signature": "ed434a1b3e953610bc148d2675b6040ec0f52a21f4dcacbb5da9ce141d908247",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Count (computations)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Argument",
+          "Naive recursive computations",
+          "Memoized computations, not calls"
+        ],
+        "rows": [
+          [
+            "F(0)",
+            "3 computations",
+            "1 computations"
+          ],
+          [
+            "F(1)",
+            "5 computations",
+            "1 computations"
+          ],
+          [
+            "F(2)",
+            "3 computations",
+            "1 computations"
+          ],
+          [
+            "F(3)",
+            "2 computations",
+            "1 computations"
+          ],
+          [
+            "F(4)",
+            "1 computations",
+            "1 computations"
+          ],
+          [
+            "F(5)",
+            "1 computations",
+            "1 computations"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "F(0) (Naive recursive computations) compared with F(0) (Memoized computations, not calls): 3 computations > 1 computations."
+      },
+      {
+        "type": "paragraph",
+        "text": "F(1) (Naive recursive computations): 5 computations → F(1) (Memoized computations, not calls): 1 computations. Change: −4 computations."
+      },
+      {
+        "type": "paragraph",
+        "text": "F(2) (Naive recursive computations) compared with F(2) (Memoized computations, not calls): 3 computations > 1 computations."
+      },
+      {
+        "type": "paragraph",
+        "text": "F(3) (Naive recursive computations) compared with F(3) (Memoized computations, not calls): 2 computations > 1 computations."
+      },
+      {
+        "type": "paragraph",
+        "text": "F(4) (Naive recursive computations) compared with F(4) (Memoized computations, not calls): 1 computations = 1 computations."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 219,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 72,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

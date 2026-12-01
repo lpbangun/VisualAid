@@ -1,0 +1,56 @@
+{
+  "signature": "3bba0f3e613981ca35f34b8f5d099b59d32e346127c3a5c8902b4e21de849587",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "1. Congress route: Two thirds in each house propose the amendment.",
+          "2. Convention route: Applications from two thirds of state legislatures prompt Congress to call a proposing convention.",
+          "3. Proposed amendment: A proposal is not yet part of the Constitution.",
+          "4. Ratification: Three fourths of the states ratify by the mode selected by Congress.",
+          "5. Amendment takes effect: A ratified amendment becomes part of the Constitution."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. Congress route → 3. Proposed amendment (Flow): Each house meets the congressional proposal threshold.",
+          "2. Convention route → 3. Proposed amendment (Flow): The convention is the alternative route to proposing.",
+          "3. Proposed amendment → 4. Ratification (Flow): After proposal comes ratification.",
+          "4. Ratification → 5. Amendment takes effect (Flow): Ratification by three fourths of the states completes the change."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 29,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "Amendment takes effect",
+            "Amendment takes effect"
+          ]
+        ],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 33,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

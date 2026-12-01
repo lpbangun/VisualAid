@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "895c9006a9d07963d5229a5678769b0fbc8271879c1153b3119362d121920a46",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":0,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"weak\",\"reason\":\"The text rows show Swollen seed → Young root → Shoot → True leaves and say 'The young root emerges first', but the main scene is misleading: at the 'Swollen seed' stage it already shows the true leaves, shoot and root as abstract shapes, and its markers (2 Shoot, 3 Swollen seed, 4 Young root, with no 1) suggest a different order, which a primary learner would struggle to understand.\"}",
+  "elapsedMs": 12179
+}

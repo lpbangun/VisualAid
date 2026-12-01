@@ -1,0 +1,3604 @@
+{
+  "format": 3,
+  "writer": "claude",
+  "totals": {
+    "cells": 36,
+    "completeCells": 36,
+    "matrixCells": 36,
+    "writerBlockedCells": 0,
+    "attempted": 39,
+    "submissions": 53,
+    "compiledFirstTry": 15,
+    "compiledAfterRepair": 23,
+    "fellBack": 0,
+    "failed": 1,
+    "screenshots": 76,
+    "layoutFlags": 5,
+    "compileRate": 0.9743589743589743
+  },
+  "cells": {
+    "algebra/primary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 1,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "value-table"
+      ],
+      "requestedKinds": [
+        "value-table"
+      ],
+      "kinds": [
+        "value-table"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 36,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 36,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "algebra/secondary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 1,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "multi-line"
+      ],
+      "requestedKinds": [
+        "multi-line"
+      ],
+      "kinds": [
+        "multi-line"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 23,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 21,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "algebra/university": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "function-plot"
+      ],
+      "requestedKinds": [
+        "function-plot"
+      ],
+      "kinds": [
+        "function-plot"
+      ],
+      "families": [
+        "space"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 24,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 22,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "arithmetic/primary": {
+      "attempted": 1,
+      "submissions": 2,
+      "writerTurns": 1,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "part-whole"
+      ],
+      "requestedKinds": [
+        "part-whole"
+      ],
+      "kinds": [
+        "part-whole"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 25,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 24,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "revised"
+        }
+      ]
+    },
+    "arithmetic/secondary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "bar"
+      ],
+      "requestedKinds": [
+        "bar"
+      ],
+      "kinds": [
+        "bar"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 30,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "After second 20%",
+                "After second 20%"
+              ],
+              [
+                "After single 40%",
+                "After single 40%"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 29,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "arithmetic/university": {
+      "attempted": 2,
+      "submissions": 4,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 2,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "grouped-bar",
+        "scatter",
+        "value-table"
+      ],
+      "requestedKinds": [
+        "scatter",
+        "value-table"
+      ],
+      "kinds": [
+        "scatter",
+        "value-table"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 30,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 28,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "2.25",
+                "−0.075"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 70,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 66,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "rejected",
+          "diagnostics": [
+            {
+              "code": "encoding-mismatch",
+              "path": "/fields/datasets/0",
+              "message": "Choose a categorical dataset.",
+              "repair": "Use the discovered schema and the current host brief.",
+              "severity": "error"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "status": "rejected",
+          "diagnostics": [
+            {
+              "code": "relation-mismatch",
+              "path": "/fields/relations/0/from",
+              "message": "Every selected part needs a nonnegative amount.",
+              "repair": "Use the referenced source rows and the type-specific fields in discovery.",
+              "severity": "error"
+            }
+          ]
+        }
+      ]
+    },
+    "biology/primary": {
+      "attempted": 1,
+      "submissions": 2,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "staged-scene"
+      ],
+      "requestedKinds": [
+        "staged-scene"
+      ],
+      "kinds": [
+        "staged-scene"
+      ],
+      "families": [
+        "process"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 54,
+            "minFontPx": 12.86,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 34,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "biology/secondary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 1,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "annotated-photo"
+      ],
+      "requestedKinds": [
+        "annotated-photo"
+      ],
+      "kinds": [
+        "annotated-photo"
+      ],
+      "families": [
+        "image"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 20,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 20,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "biology/university": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "function-plot"
+      ],
+      "requestedKinds": [
+        "function-plot"
+      ],
+      "kinds": [
+        "function-plot"
+      ],
+      "families": [
+        "space"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 19,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 24,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "chemistry/primary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "flow"
+      ],
+      "requestedKinds": [
+        "flow"
+      ],
+      "kinds": [
+        "flow"
+      ],
+      "families": [
+        "process"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 22,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 19,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "chemistry/secondary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "grouped-bar"
+      ],
+      "requestedKinds": [
+        "grouped-bar"
+      ],
+      "kinds": [
+        "grouped-bar"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 45,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 41,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "chemistry/university": {
+      "attempted": 2,
+      "submissions": 4,
+      "writerTurns": 3,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 1,
+      "proposedKinds": [
+        "line",
+        "multi-line"
+      ],
+      "requestedKinds": [
+        "line"
+      ],
+      "kinds": [
+        "line"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 25,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 22,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "computer-science/primary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "value-table"
+      ],
+      "requestedKinds": [
+        "value-table"
+      ],
+      "kinds": [
+        "value-table"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 46,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 46,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "computer-science/secondary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 1,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "flow"
+      ],
+      "requestedKinds": [
+        "flow"
+      ],
+      "kinds": [
+        "flow"
+      ],
+      "families": [
+        "process"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 24,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 24,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "computer-science/university": {
+      "attempted": 1,
+      "submissions": 2,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "grouped-bar"
+      ],
+      "requestedKinds": [
+        "grouped-bar"
+      ],
+      "kinds": [
+        "grouped-bar"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 219,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 72,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "revised"
+        }
+      ]
+    },
+    "earth-science/primary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "block-diagram"
+      ],
+      "requestedKinds": [
+        "block-diagram"
+      ],
+      "kinds": [
+        "block-diagram"
+      ],
+      "families": [
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 25,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 29,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "earth-science/secondary": {
+      "attempted": 1,
+      "submissions": 2,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "line"
+      ],
+      "requestedKinds": [
+        "line"
+      ],
+      "kinds": [
+        "line"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 25,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 22,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "revised"
+        }
+      ]
+    },
+    "earth-science/university": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "concept-graph"
+      ],
+      "requestedKinds": [
+        "concept-graph"
+      ],
+      "kinds": [
+        "concept-graph"
+      ],
+      "families": [
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 22,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 23,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "economics/primary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 1,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "coordinate-plane"
+      ],
+      "requestedKinds": [
+        "coordinate-plane"
+      ],
+      "kinds": [
+        "coordinate-plane"
+      ],
+      "families": [
+        "space"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 23,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 24,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "economics/secondary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "multi-line"
+      ],
+      "requestedKinds": [
+        "multi-line"
+      ],
+      "kinds": [
+        "multi-line"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 22,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 21,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "economics/university": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "multi-line"
+      ],
+      "requestedKinds": [
+        "multi-line"
+      ],
+      "kinds": [
+        "multi-line"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 24,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 24,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "geometry/primary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 1,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "value-table"
+      ],
+      "requestedKinds": [
+        "value-table"
+      ],
+      "kinds": [
+        "value-table"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 64,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 37,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "geometry/secondary": {
+      "attempted": 1,
+      "submissions": 2,
+      "writerTurns": 3,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "coordinate-plane",
+        "relation-list"
+      ],
+      "requestedKinds": [
+        "relation-list"
+      ],
+      "kinds": [
+        "relation-list"
+      ],
+      "families": [
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 33,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 33,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "rejected",
+          "diagnostics": [
+            {
+              "code": "invalid-field",
+              "path": "/fields",
+              "message": "Choose one numeric dataset or two categorical component datasets.",
+              "repair": "Use the discovered schema and the current host brief.",
+              "severity": "error"
+            }
+          ]
+        }
+      ]
+    },
+    "geometry/university": {
+      "attempted": 1,
+      "submissions": 2,
+      "writerTurns": 3,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "coordinate-plane",
+        "schematic-scene"
+      ],
+      "requestedKinds": [
+        "schematic-scene"
+      ],
+      "kinds": [
+        "schematic-scene"
+      ],
+      "families": [
+        "scene"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 20,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 20,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "history-civics/primary": {
+      "attempted": 1,
+      "submissions": 2,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "flow"
+      ],
+      "requestedKinds": [
+        "flow"
+      ],
+      "kinds": [
+        "flow"
+      ],
+      "families": [
+        "process"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 29,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 29,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "history-civics/secondary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 1,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "block-diagram"
+      ],
+      "requestedKinds": [
+        "block-diagram"
+      ],
+      "kinds": [
+        "block-diagram"
+      ],
+      "families": [
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 29,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "Amendment takes effect",
+                "Amendment takes effect"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 33,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "history-civics/university": {
+      "attempted": 1,
+      "submissions": 2,
+      "writerTurns": 3,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "flow"
+      ],
+      "requestedKinds": [
+        "flow"
+      ],
+      "kinds": [
+        "flow"
+      ],
+      "families": [
+        "process"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 54,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "Two clocks for the Nineteenth Amendment",
+                "Two clocks for the Nineteenth Amendment"
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 25,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "language-literature/primary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 1,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "annotated-text"
+      ],
+      "requestedKinds": [
+        "annotated-text"
+      ],
+      "kinds": [
+        "annotated-text"
+      ],
+      "families": [
+        "language"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 25,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 25,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "language-literature/secondary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 1,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "concept-graph"
+      ],
+      "requestedKinds": [
+        "concept-graph"
+      ],
+      "kinds": [
+        "concept-graph"
+      ],
+      "families": [
+        "structure"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 17,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 16,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "language-literature/university": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "annotated-text"
+      ],
+      "requestedKinds": [
+        "annotated-text"
+      ],
+      "kinds": [
+        "annotated-text"
+      ],
+      "families": [
+        "language"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 32,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [
+              [
+                "Narrator grammar coexists with Mara’s evaluative idiom.",
+                "Narrator grammar coexists with Mara’s evaluative idiom."
+              ]
+            ],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 31,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "physics/primary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "network-schematic"
+      ],
+      "requestedKinds": [
+        "network-schematic"
+      ],
+      "kinds": [
+        "network-schematic"
+      ],
+      "families": [
+        "scene"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 16,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 16,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "physics/secondary": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 1,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "multi-line"
+      ],
+      "requestedKinds": [
+        "multi-line"
+      ],
+      "kinds": [
+        "multi-line"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 22,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 21,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "physics/university": {
+      "attempted": 1,
+      "submissions": 2,
+      "writerTurns": 3,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "function-plot"
+      ],
+      "requestedKinds": [
+        "function-plot"
+      ],
+      "kinds": [
+        "function-plot"
+      ],
+      "families": [
+        "space"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 25,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 24,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "statistics/primary": {
+      "attempted": 1,
+      "submissions": 2,
+      "writerTurns": 2,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 1,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "part-whole"
+      ],
+      "requestedKinds": [
+        "part-whole"
+      ],
+      "kinds": [
+        "part-whole"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 22,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 21,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "revised"
+        }
+      ]
+    },
+    "statistics/secondary": {
+      "attempted": 2,
+      "submissions": 2,
+      "writerTurns": 1,
+      "compiledFirstTry": 2,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "box",
+        "dot-strip"
+      ],
+      "requestedKinds": [
+        "box",
+        "dot-strip"
+      ],
+      "kinds": [
+        "box",
+        "dot-strip"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 16,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 16,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        },
+        "2": {
+          "390": {
+            "textBoxes": 25,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 24,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        },
+        {
+          "slot": 2,
+          "status": "confirmed"
+        }
+      ]
+    },
+    "statistics/university": {
+      "attempted": 1,
+      "submissions": 1,
+      "writerTurns": 1,
+      "compiledFirstTry": 1,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [
+        "part-whole"
+      ],
+      "requestedKinds": [
+        "part-whole"
+      ],
+      "kinds": [
+        "part-whole"
+      ],
+      "families": [
+        "quantity"
+      ],
+      "writerIssue": null,
+      "layout": {
+        "1": {
+          "390": {
+            "textBoxes": 21,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          },
+          "1200": {
+            "textBoxes": 20,
+            "minFontPx": 14,
+            "belowFontFloor": false,
+            "overlaps": [],
+            "clips": [],
+            "invalidImages": [],
+            "empty": false
+          }
+        }
+      },
+      "browserDiagnostics": [],
+      "selfCheck": [
+        {
+          "slot": 1,
+          "status": "confirmed"
+        }
+      ]
+    }
+  },
+  "familyCoverage": {
+    "algebra": [
+      "quantity",
+      "space"
+    ],
+    "arithmetic": [
+      "quantity"
+    ],
+    "biology": [
+      "image",
+      "process",
+      "space"
+    ],
+    "chemistry": [
+      "process",
+      "quantity"
+    ],
+    "computer-science": [
+      "process",
+      "quantity"
+    ],
+    "earth-science": [
+      "quantity",
+      "structure"
+    ],
+    "economics": [
+      "quantity",
+      "space"
+    ],
+    "geometry": [
+      "quantity",
+      "scene",
+      "structure"
+    ],
+    "history-civics": [
+      "process",
+      "structure"
+    ],
+    "language-literature": [
+      "language",
+      "structure"
+    ],
+    "physics": [
+      "quantity",
+      "scene",
+      "space"
+    ],
+    "statistics": [
+      "quantity"
+    ]
+  },
+  "unusedFamiliesBySubject": {
+    "algebra": [
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "probe"
+    ],
+    "arithmetic": [
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "biology": [
+      "quantity",
+      "structure",
+      "language",
+      "scene",
+      "probe"
+    ],
+    "chemistry": [
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "computer-science": [
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "earth-science": [
+      "process",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "economics": [
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "probe"
+    ],
+    "geometry": [
+      "process",
+      "image",
+      "language",
+      "space",
+      "probe"
+    ],
+    "history-civics": [
+      "quantity",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "language-literature": [
+      "quantity",
+      "process",
+      "image",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "physics": [
+      "process",
+      "structure",
+      "image",
+      "language",
+      "probe"
+    ],
+    "statistics": [
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ]
+  },
+  "selfCheck": {
+    "turns": 36,
+    "confirmed": 31,
+    "revised": 4,
+    "rejected": 3,
+    "unchanged": 0,
+    "invalid-response": 0,
+    "pending": 0
+  },
+  "relationUsage": {
+    "landmark": 22,
+    "increment": 2,
+    "comparison": 13,
+    "slope": 8,
+    "group": 3,
+    "difference": 17,
+    "ratio": 5,
+    "cause": 10,
+    "exclude": 1
+  },
+  "neverProposedKinds": [
+    "stacked-bar",
+    "area",
+    "slope",
+    "histogram",
+    "heatmap",
+    "threshold-bars",
+    "banded-bars",
+    "stat",
+    "pipeline",
+    "cycle",
+    "timeline",
+    "sequence-strip",
+    "state-machine",
+    "exchange",
+    "routing",
+    "ordered-list",
+    "tree",
+    "layer-stack",
+    "set-diagram",
+    "cell-grid",
+    "split-diagram",
+    "lookup",
+    "comparison-matrix",
+    "side-by-side",
+    "source-photo",
+    "sourced-photo",
+    "hotspot-photo",
+    "generated-illustration",
+    "annotated-illustration",
+    "before-after",
+    "image-pair",
+    "image-grid",
+    "image-sequence",
+    "token-strip",
+    "equation-breakdown",
+    "worked-solution",
+    "code-trace",
+    "analogy-map",
+    "definition-card",
+    "cross-section",
+    "exploded-view",
+    "plan-map",
+    "model-3d",
+    "system-3d",
+    "number-line",
+    "geometry-figure",
+    "parametric-curve",
+    "vector-diagram",
+    "vector-field",
+    "embedding-plot",
+    "contour",
+    "surface-3d",
+    "scatter-3d",
+    "parameter-probe",
+    "sampler",
+    "view-toggle",
+    "predict-reveal",
+    "playback",
+    "live-input",
+    "small-multiples"
+  ],
+  "unusedKinds": [
+    "stacked-bar",
+    "area",
+    "slope",
+    "histogram",
+    "heatmap",
+    "threshold-bars",
+    "banded-bars",
+    "stat",
+    "pipeline",
+    "cycle",
+    "timeline",
+    "sequence-strip",
+    "state-machine",
+    "exchange",
+    "routing",
+    "ordered-list",
+    "tree",
+    "layer-stack",
+    "set-diagram",
+    "cell-grid",
+    "split-diagram",
+    "lookup",
+    "comparison-matrix",
+    "side-by-side",
+    "source-photo",
+    "sourced-photo",
+    "hotspot-photo",
+    "generated-illustration",
+    "annotated-illustration",
+    "before-after",
+    "image-pair",
+    "image-grid",
+    "image-sequence",
+    "token-strip",
+    "equation-breakdown",
+    "worked-solution",
+    "code-trace",
+    "analogy-map",
+    "definition-card",
+    "cross-section",
+    "exploded-view",
+    "plan-map",
+    "model-3d",
+    "system-3d",
+    "number-line",
+    "geometry-figure",
+    "parametric-curve",
+    "vector-diagram",
+    "vector-field",
+    "embedding-plot",
+    "contour",
+    "surface-3d",
+    "scatter-3d",
+    "parameter-probe",
+    "sampler",
+    "view-toggle",
+    "predict-reveal",
+    "playback",
+    "live-input",
+    "small-multiples"
+  ],
+  "quality": {
+    "totals": {
+      "strong": 5,
+      "adequate": 26,
+      "weak": 6,
+      "pending": 1,
+      "passed": 4,
+      "evaluated": 35,
+      "cells": 36
+    },
+    "subjects": {
+      "algebra": {
+        "strong": 1,
+        "adequate": 2,
+        "weak": 0,
+        "pending": 0,
+        "passed": 1,
+        "evaluated": 3,
+        "cells": 3
+      },
+      "arithmetic": {
+        "strong": 0,
+        "adequate": 4,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 3,
+        "cells": 3
+      },
+      "biology": {
+        "strong": 0,
+        "adequate": 2,
+        "weak": 1,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 3,
+        "cells": 3
+      },
+      "chemistry": {
+        "strong": 1,
+        "adequate": 2,
+        "weak": 0,
+        "pending": 0,
+        "passed": 1,
+        "evaluated": 3,
+        "cells": 3
+      },
+      "computer-science": {
+        "strong": 0,
+        "adequate": 3,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 3,
+        "cells": 3
+      },
+      "earth-science": {
+        "strong": 0,
+        "adequate": 2,
+        "weak": 1,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 3,
+        "cells": 3
+      },
+      "economics": {
+        "strong": 0,
+        "adequate": 3,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 3,
+        "cells": 3
+      },
+      "geometry": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 3,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 3,
+        "cells": 3
+      },
+      "history-civics": {
+        "strong": 2,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "passed": 2,
+        "evaluated": 3,
+        "cells": 3
+      },
+      "language-literature": {
+        "strong": 0,
+        "adequate": 3,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 3,
+        "cells": 3
+      },
+      "physics": {
+        "strong": 0,
+        "adequate": 3,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 3,
+        "cells": 3
+      },
+      "statistics": {
+        "strong": 1,
+        "adequate": 1,
+        "weak": 1,
+        "pending": 1,
+        "passed": 0,
+        "evaluated": 2,
+        "cells": 3
+      }
+    },
+    "levels": {
+      "primary": {
+        "strong": 2,
+        "adequate": 8,
+        "weak": 2,
+        "pending": 0,
+        "passed": 2,
+        "evaluated": 12,
+        "cells": 12
+      },
+      "secondary": {
+        "strong": 3,
+        "adequate": 8,
+        "weak": 1,
+        "pending": 1,
+        "passed": 2,
+        "evaluated": 11,
+        "cells": 12
+      },
+      "university": {
+        "strong": 0,
+        "adequate": 10,
+        "weak": 3,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 12,
+        "cells": 12
+      }
+    },
+    "kinds": {
+      "value-table": {
+        "strong": 0,
+        "adequate": 3,
+        "weak": 1,
+        "pending": 0
+      },
+      "multi-line": {
+        "strong": 1,
+        "adequate": 3,
+        "weak": 0,
+        "pending": 0
+      },
+      "function-plot": {
+        "strong": 0,
+        "adequate": 3,
+        "weak": 0,
+        "pending": 0
+      },
+      "part-whole": {
+        "strong": 0,
+        "adequate": 2,
+        "weak": 1,
+        "pending": 0
+      },
+      "bar": {
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0
+      },
+      "scatter": {
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0
+      },
+      "staged-scene": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 1,
+        "pending": 0
+      },
+      "annotated-photo": {
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0
+      },
+      "flow": {
+        "strong": 2,
+        "adequate": 2,
+        "weak": 0,
+        "pending": 0
+      },
+      "grouped-bar": {
+        "strong": 0,
+        "adequate": 2,
+        "weak": 0,
+        "pending": 0
+      },
+      "line": {
+        "strong": 0,
+        "adequate": 2,
+        "weak": 0,
+        "pending": 0
+      },
+      "block-diagram": {
+        "strong": 1,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0
+      },
+      "concept-graph": {
+        "strong": 0,
+        "adequate": 1,
+        "weak": 1,
+        "pending": 0
+      },
+      "coordinate-plane": {
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0
+      },
+      "relation-list": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 1,
+        "pending": 0
+      },
+      "schematic-scene": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 1,
+        "pending": 0
+      },
+      "annotated-text": {
+        "strong": 0,
+        "adequate": 2,
+        "weak": 0,
+        "pending": 0
+      },
+      "network-schematic": {
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0
+      },
+      "box": {
+        "strong": 1,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0
+      },
+      "dot-strip": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 1
+      }
+    },
+    "cells": {
+      "algebra/primary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "value-table",
+            "status": "judged",
+            "answers_question": 1,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 1,
+            "right_kind_for_job": 1,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The table values are correct, the card labelled 'The entrance always uses one tile' shows only 0 → 1, and the '+3 each step' chain (1→4→7→10→13) shows the growth, but none of the totals is split into 1 entrance tile plus groups of three, so a primary learner must infer that the one tile stays in every total; the stretched table and repeated 'Point at a part' prompts also make the layout harder to read."
+          }
+        ]
+      },
+      "algebra/secondary": {
+        "pass": true,
+        "strong": 1,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "multi-line",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 2,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 2,
+            "legible_layout": 2,
+            "verdict": "strong",
+            "reason": "The solid blue Plan A line and dashed green Plan B line visibly cross at the 4 km, $10 point, which is labelled \"At 4 km both plans cost $10\"; brackets show B below A at 2 km ($6 vs $8) and A below B at 6 km ($12 vs $14), with only minor text glitches (a stray \"Quantity\" legend and doubled periods)."
+          }
+        ]
+      },
+      "algebra/university": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "function-plot",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 2,
+            "correct_and_not_misleading": 1,
+            "level_appropriate": 2,
+            "right_kind_for_job": 2,
+            "legible_layout": 2,
+            "verdict": "adequate",
+            "reason": "The V-shaped graph shows slope triangles labeled \"Slope −1\" on the left and \"Slope 1\" on the right, meeting at the marked cusp at (0,0), so a learner can see that the one-sided slopes don't match; however, the note \"The two-sided derivative does not exist · 0 (0)\" ends in an unexplained value, and the figure never shows the secant slopes staying the same as h shrinks."
+          }
+        ]
+      },
+      "arithmetic/primary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "part-whole",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 2,
+            "correct_and_not_misleading": 1,
+            "level_appropriate": 2,
+            "right_kind_for_job": 2,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The top bar shows one tray cut into eight equal pieces, with 3 blue for Ada, 2 green for Ben and 3 purple saved, so a learner can see that Ada has more same-sized pieces; however, the lower comparison panel draws Ben's '2 eighths' and Ada's '3 eighths' as boxes of the same width, which weakens the size comparison, and the extra panels and empty strip add clutter."
+          }
+        ]
+      },
+      "arithmetic/secondary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "bar",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 2,
+            "correct_and_not_misleading": 1,
+            "level_appropriate": 2,
+            "right_kind_for_job": 1,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The bars and labelled brackets show the change of base directly: 100 → 80 → 64 by ×0.8 each time, with a note that the second cut subtracts $16, not $20. Against this, the single 40% offer gives $60 (×0.6), and a −$4 bracket marks the gap. However, the two offers use same-coloured bars in one sequence, so the single-discount bar looks like a third step, the overall ×0.64 factor is never shown, and the five stacked annotations sit far above the bars they refer to."
+          }
+        ]
+      },
+      "arithmetic/university": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 2,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "scatter",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 1,
+            "level_appropriate": 2,
+            "right_kind_for_job": 1,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The chart shows the ties-to-even errors split between two points at −0.05 and two at +0.05, labelled 'Ties-to-even signed total: $0.00', while the ties-up total of $0.20 appears only in a note under the chart; however, the ties-up squares at 2.55 and 3.55 are hidden under blue circles marked only '×2', so the four +0.05 ties-up errors are not all visible, the equal 0.05 absolute error is never shown directly, and the annotation boxes crowd the top of the chart."
+          },
+          {
+            "slot": 2,
+            "kind": "value-table",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 1,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The table correctly shows ties-to-even errors alternating −0.05/+0.05 against all +0.05 for ties-up, and the callouts state totals of $0.00 and $0.20, but the cancellation must be inferred from the signs because no sum row shows it, and the 2.45-versus-2.55 comparison boxes, elided '…' callouts and stray 'Quantity' and '$' headers add clutter."
+          }
+        ]
+      },
+      "biology/primary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 1,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "staged-scene",
+            "status": "judged",
+            "answers_question": 1,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 1,
+            "level_appropriate": 0,
+            "right_kind_for_job": 1,
+            "legible_layout": 1,
+            "verdict": "weak",
+            "reason": "The text rows show Swollen seed → Young root → Shoot → True leaves and say 'The young root emerges first', but the main scene is misleading: at the 'Swollen seed' stage it already shows the true leaves, shoot and root as abstract shapes, and its markers (2 Shoot, 3 Swollen seed, 4 Young root, with no 1) suggest a different order, which a primary learner would struggle to understand."
+          }
+        ]
+      },
+      "biology/secondary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "annotated-photo",
+            "status": "judged",
+            "answers_question": 1,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 2,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "Pin 1 marks the slit at the centre of the yellow-green stoma, and pin 2 marks a cell right next to it, so the learner can find the pore and a bordering cell. However, the guard-cell pair is not outlined, the surrounding pavement cells are not labelled, and the two pins sit very close together on a blurry crop, so the learner has to work out the 'pair borders the pore' relation for themselves."
+          }
+        ]
+      },
+      "biology/university": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "function-plot",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 2,
+            "correct_and_not_misleading": 1,
+            "level_appropriate": 2,
+            "right_kind_for_job": 2,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The plot shows a +2 µmol/min step for 1→2 mmol/L near Km and a smaller +1.6 µmol/min step for the larger 4→8 mmol/L addition, so diminishing returns are visible, but the Km point at (2, 6) is an unlabeled diamond, there is no line marking the Vmax = 12 µmol/min limit, and the Km note below repeats '2 mmol/L (6 µmol/min)' in a garbled way."
+          }
+        ]
+      },
+      "chemistry/primary": {
+        "pass": true,
+        "strong": 1,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "flow",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 2,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 2,
+            "legible_layout": 1,
+            "verdict": "strong",
+            "reason": "The numbered flow goes from Solid grains to Salt solution to Solid salt, with arrows labeled 'The grains dissolve in the water' and 'Removing enough water by evaporation allows visible salt to return'; step 2 says dissolved salt is present even though it can't be seen, which answers both parts of the question; the only layout flaws are that the 'still present' callout sits apart from step 2 and there is an empty panel below it."
+          }
+        ]
+      },
+      "chemistry/secondary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "grouped-bar",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 1,
+            "legible_layout": 2,
+            "verdict": "adequate",
+            "reason": "The grouped bars correctly show O₂ dropping from 2 to 0 and H₂O rising from 0 to 4, and a callout says oxygen is limiting, but nothing shows the reaction groups (2 H₂ + 1 O₂ → 2 H₂O) or that oxygen allows only 2 groups while hydrogen could supply 3, so the learner sees what happens but not why."
+          }
+        ]
+      },
+      "chemistry/university": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "line",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 1,
+            "level_appropriate": 2,
+            "right_kind_for_job": 1,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "Dashed step brackets over equal 2-min intervals visibly shrink as −4, −2, −1 mmol/L, which shows that losses are not equal, but the halving ratio and the final −0.5 drop appear only as caption text, the last step box overhangs to the left of the 6-min point without a label, straight segments stand in for the exponential curve, and the log₂ line with slope −0.5 is missing."
+          }
+        ]
+      },
+      "computer-science/primary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "value-table",
+            "status": "judged",
+            "answers_question": 1,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 1,
+            "right_kind_for_job": 1,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The card strip crosses out positions 1–4 (values 2–8) under 'Ruled out: ≤ 8' and keeps 10, 12 and 14, so the learner can see which cards go, but the reason is never shown: no panel says the target 12 is greater than 8 or that the ordering makes the left side safe to drop. Stray 'Quantity'/'Number' labels, a wide table with its two columns far apart, and the '5 … 7' ellipsis that hides card 6 also add clutter."
+          }
+        ]
+      },
+      "computer-science/secondary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "flow",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 1,
+            "legible_layout": 2,
+            "verdict": "adequate",
+            "reason": "The numbered flow shows Save 3, Move 7 and Move 5, and the separate callout says to stop at 2 because 2 is no greater than 3, but it never shows the list positions, the gap moving left or the final 2, 3, 5, 7, so the learner has to picture the array from the text."
+          }
+        ]
+      },
+      "computer-science/university": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "grouped-bar",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 1,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The paired bars correctly show naive repeats for F(3)=2, F(2)=3, F(1)=5 and F(0)=3 against one memoized computation each, but they do not show which call branches overlap or how calls read shared stored results, and the five repeated comparison cards make the figure long without adding much."
+          }
+        ]
+      },
+      "earth-science/primary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "block-diagram",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 2,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 1,
+            "right_kind_for_job": 1,
+            "legible_layout": 2,
+            "verdict": "adequate",
+            "reason": "Arrows clearly show West Brook and East Brook joining at Fork, then flowing through Bigger Stream to Lake, but the slopes and rain are not drawn and the abstract boxes give a primary learner no picture of a hill going downhill."
+          }
+        ]
+      },
+      "earth-science/secondary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "line",
+            "status": "judged",
+            "answers_question": 1,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 1,
+            "legible_layout": 2,
+            "verdict": "adequate",
+            "reason": "The profile directly shows the steeper early segment labeled \"Early gradient = 10/20 = 1/2 · Slope 0.5\" and the gentler later segment labeled \"Slope ≈ 0.16667\", and the +10 m step triangles imply equal-altitude crossings at 20 m versus 60 m spacing, but the figure does not show contour lines, label the later gradient as 1/6, or state the threefold comparison, so the contour-spacing part needs inference."
+          }
+        ]
+      },
+      "earth-science/university": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 1,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "concept-graph",
+            "status": "judged",
+            "answers_question": 1,
+            "essential_relation_visible": 0,
+            "correct_and_not_misleading": 1,
+            "level_appropriate": 1,
+            "right_kind_for_job": 0,
+            "legible_layout": 2,
+            "verdict": "weak",
+            "reason": "The graph uses the same dashed lines for S wave–Outer core and P wave–Outer core, so the difference appears only in the legend text ('cannot cross' vs 'can cross'), and it never shows the causal reason: a liquid has no shear rigidity and S waves deform transversely, so the material-property link the objective asks for is missing."
+          }
+        ]
+      },
+      "economics/primary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "coordinate-plane",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 1,
+            "level_appropriate": 1,
+            "right_kind_for_job": 1,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The plotted bundles (0,6), (2,3) and (4,0) are correct, and the note 'Point 2: 3 → Point 3: 0. Change: −3' answers the question, but the unlabeled dashed bracket extends past Point 3 instead of clearly showing a +2 rides step and a −3 snacks drop, and an abstract coordinate plane with an axis running below zero asks a lot of a primary learner."
+          }
+        ]
+      },
+      "economics/secondary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "multi-line",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 2,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The two lines overlap through year 1 and visibly separate at year 2, where the callout reads \"$120 < $121\". However, the $110 base appears only in a note below the plot, and the learner has to link that note to an unlabeled diamond at year 1, while a stray \"Quantity\" header and the tiny year-2 gap add some friction."
+          }
+        ]
+      },
+      "economics/university": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "multi-line",
+            "status": "judged",
+            "answers_question": 1,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 1,
+            "level_appropriate": 2,
+            "right_kind_for_job": 2,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The chart correctly shows the demand, supply and supply-plus-tax lines, with a +$6 wedge between $16 and $10 at Q = 8 and +$4/−$2 brackets back to the $12 equilibrium at Q = 12, but the +$4 and −$2 labels never say which belongs to buyers and which to sellers, the stray 'Quantity' legend and awkward captions add confusion, and the learner must infer that buyers bear more."
+          }
+        ]
+      },
+      "geometry/primary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 1,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "value-table",
+            "status": "judged",
+            "answers_question": 1,
+            "essential_relation_visible": 0,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 1,
+            "right_kind_for_job": 0,
+            "legible_layout": 2,
+            "verdict": "weak",
+            "reason": "The tables and comparison boxes correctly show '16 units ≠ 14 units' and '12 square units = 12 square units', but they never show the 2×6 and 3×4 tile gardens, so a primary learner can't see why: the fence follows only the outside edges, while the area counts every tile."
+          }
+        ]
+      },
+      "geometry/secondary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 1,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "relation-list",
+            "status": "judged",
+            "answers_question": 0,
+            "essential_relation_visible": 0,
+            "correct_and_not_misleading": 1,
+            "level_appropriate": 1,
+            "right_kind_for_job": 0,
+            "legible_layout": 1,
+            "verdict": "weak",
+            "reason": "The figure is a node-link graph of point labels (O, A, A′, B, B′) whose links only name segments like 'original base' or 'enlarged height'. It shows no lengths, no triangle shapes and no areas of 6 or 54, so it never shows why tripling both dimensions multiplies the area by 9. The caption 'Area scale = 3 × 3 = 9' only states the answer, and the tangled dashed routes for links 3, 4 and 6 are hard to follow."
+          }
+        ]
+      },
+      "geometry/university": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 1,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "schematic-scene",
+            "status": "judged",
+            "answers_question": 1,
+            "essential_relation_visible": 0,
+            "correct_and_not_misleading": 1,
+            "level_appropriate": 1,
+            "right_kind_for_job": 0,
+            "legible_layout": 1,
+            "verdict": "weak",
+            "reason": "The figure draws the mapped parallelogram through Origin, u, u + v and v, but the unit square is only four disconnected circles, with no vertex order, arrows or area comparison, so the area doubling and orientation reversal appear only in the text line 'Unsigned area doubles; orientation reverses.'"
+          }
+        ]
+      },
+      "history-civics/primary": {
+        "pass": true,
+        "strong": 1,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "flow",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 2,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 2,
+            "legible_layout": 1,
+            "verdict": "strong",
+            "reason": "The numbered flow runs Request → Proposal → Public comments → Council vote → Signs, and the highlighted arrow 'If the proposal passes, staff put up signs' shows directly that the vote must pass before the rule takes effect, though an empty strip and a repeated 'Council vote' panel below add a little clutter."
+          }
+        ]
+      },
+      "history-civics/secondary": {
+        "pass": true,
+        "strong": 1,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "block-diagram",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 2,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 2,
+            "legible_layout": 2,
+            "verdict": "strong",
+            "reason": "The Congress and Convention routes both lead into one 'Proposed amendment' box, and a separate 'Ratification' stage sits between that box and 'Amendment takes effect'. Legend item 4 states that ratification by three fourths of the states completes the change, so the learner can see directly that proposal alone does not make the amendment take effect, even though the two-thirds proposal threshold is described only in general terms."
+          }
+        ]
+      },
+      "history-civics/university": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "flow",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 1,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The numbered flow correctly marks Tennessee as the thirty-sixth state (August 18, 1920) and says certification on August 26 'recorded the completed threshold', but the 36-of-48 threshold only appears in a separate panel below the flow, the difference between ratification and certification is stated in text rather than shown, and the bottom panels repeat the same links, which clutters the layout."
+          }
+        ]
+      },
+      "language-literature/primary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "annotated-text",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 2,
+            "legible_layout": 2,
+            "verdict": "adequate",
+            "reason": "Note 1 says 'The sleepy cat' is 'the naming part [that] identifies the chaser', note 2 marks 'chased' as the action word, and the caption says 'The cat does the chasing.' However, 'the ribbon' and 'under the table' get the same underline and numbered-note styling, so the extra detail is not pushed into the background and the cat–chased link is shown only in text."
+          }
+        ]
+      },
+      "language-literature/secondary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "concept-graph",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 1,
+            "level_appropriate": 2,
+            "right_kind_for_job": 1,
+            "legible_layout": 2,
+            "verdict": "adequate",
+            "reason": "Dashed links from 'with binoculars' to 'saw' (1, the speaker's instrument) and to 'the ranger' (2, a ranger who has them) answer who holds the binoculars, but one graph shows both links together, so it doesn't clearly show two separate readings of the same word order."
+          }
+        ]
+      },
+      "language-literature/university": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "annotated-text",
+            "status": "judged",
+            "answers_question": 1,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 2,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The sentence correctly marks 'Of course' and 'just' as Mara's resignation and 'she' and 'would leave' as narrator grammar, but all four spans share one highlight style and the notes repeat in mixed order, so the learner must read each note to sort the two layers; the missing quotation marks or reporting clause are not marked at all."
+          }
+        ]
+      },
+      "physics/primary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "network-schematic",
+            "status": "judged",
+            "answers_question": 1,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 1,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The schematic shows one cell–lamp–switch loop with the switch blade lifted to leave a gap, but only the open state is drawn and the lamp looks the same, so the change from closed to open appears only in the text lines 'Closed switch: complete loop, lamp on' and 'Open switch: broken loop, lamp off'; the Switch and Cell labels also partly cover their terminal contacts.",
+            "better_kind": "before-after"
+          }
+        ]
+      },
+      "physics/secondary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "multi-line",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 1,
+            "level_appropriate": 2,
+            "right_kind_for_job": 2,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The plot correctly shows Cart A's line as steeper, with a ×2 bracket between 12 m/s and 6 m/s at 3 s. However, the bracket compares speeds rather than slopes, and Cart B's 2 m/s² slope appears only in the text line below the plot. The '8 N ÷ 2 kg = 4 m/s² · Slope 4' label sits just under Cart B's dashed line, and the legend just says 'Quantity', so learners need to infer which line has which acceleration."
+          }
+        ]
+      },
+      "physics/university": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "function-plot",
+            "status": "judged",
+            "answers_question": 1,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 2,
+            "legible_layout": 1,
+            "verdict": "adequate",
+            "reason": "The curve correctly marks the point at t/tau = 1 (about 6.32 V) with a '63.2% of the remaining gap' callout and draws a steep 0–1 secant (slope ≈ 6.32), but it never draws the 10 V target line or the shrinking gap at each tau, and the 4–5 secant (≈ 0.116) is barely visible near the top and is only readable in text below the plot, so the learner must infer the constant-factor shrinking."
+          }
+        ]
+      },
+      "statistics/primary": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 1,
+        "weak": 0,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "part-whole",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 1,
+            "correct_and_not_misleading": 1,
+            "level_appropriate": 1,
+            "right_kind_for_job": 1,
+            "legible_layout": 2,
+            "verdict": "adequate",
+            "reason": "The figure answers the question: the blue part fills half the bar, a line of 4+3+1 small squares shows 8 equal wedges, and a callout names Blue as most likely. But the main bar is not split into 8 equal wedges, the Yellow part is coloured purple, and labels like '37.5%' and '1 wedges' make it harder for primary learners to see that equal sectors, not colour names, are what is equally likely."
+          }
+        ]
+      },
+      "statistics/secondary": {
+        "pass": null,
+        "strong": 1,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 1,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "box",
+            "status": "judged",
+            "answers_question": 2,
+            "essential_relation_visible": 2,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 2,
+            "right_kind_for_job": 2,
+            "legible_layout": 2,
+            "verdict": "strong",
+            "reason": "The two box plots share one 0–12 axis, so you can see directly that both medians sit at 6 while Class B's box (2–10) is much wider than Class A's (4.5–7.5); the only small flaws are the stray 'Quantity' legend and a 'Middle half' label that sits between the boxes without pointing to either."
+          },
+          {
+            "slot": 2,
+            "kind": "dot-strip",
+            "status": "invalid-response"
+          }
+        ]
+      },
+      "statistics/university": {
+        "pass": false,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 1,
+        "pending": 0,
+        "figures": [
+          {
+            "slot": 1,
+            "kind": "part-whole",
+            "status": "judged",
+            "answers_question": 1,
+            "essential_relation_visible": 0,
+            "correct_and_not_misleading": 2,
+            "level_appropriate": 1,
+            "right_kind_for_job": 0,
+            "legible_layout": 2,
+            "verdict": "weak",
+            "reason": "The 100-square grid correctly shows that 73 squares are false flags (49 parcels) and 27 are true flags (18/67 ≈ 26.9%), but it shows only the 67 flagged parcels, so the reason is missing: the low base rate (20 defective vs 980 good parcels) and how 5% of the large good pool outnumbers 90% of the small defective group."
+          }
+        ]
+      }
+    }
+  },
+  "baseline": {
+    "totals": {
+      "cells": 36,
+      "completeCells": 36,
+      "matrixCells": 36,
+      "writerBlockedCells": 0,
+      "attempted": 101,
+      "submissions": 125,
+      "compiledFirstTry": 83,
+      "compiledAfterRepair": 15,
+      "fellBack": 0,
+      "failed": 3,
+      "screenshots": 196,
+      "layoutFlags": 21,
+      "compileRate": 0.9702970297029703
+    },
+    "kinds": [
+      "annotated-photo",
+      "annotated-text",
+      "bar",
+      "block-diagram",
+      "box",
+      "comparison-matrix",
+      "concept-graph",
+      "coordinate-plane",
+      "cross-section",
+      "dot-strip",
+      "flow",
+      "function-plot",
+      "grouped-bar",
+      "hotspot-photo",
+      "line",
+      "lookup",
+      "multi-line",
+      "number-line",
+      "parameter-probe",
+      "part-whole",
+      "plan-map",
+      "playback",
+      "predict-reveal",
+      "relation-list",
+      "scatter",
+      "schematic-scene",
+      "side-by-side",
+      "slope",
+      "split-diagram",
+      "staged-scene",
+      "stat",
+      "value-table"
+    ]
+  },
+  "round3": {
+    "totals": {
+      "cells": 36,
+      "completeCells": 36,
+      "matrixCells": 36,
+      "writerBlockedCells": 0,
+      "attempted": 73,
+      "submissions": 98,
+      "compiledFirstTry": 16,
+      "compiledAfterRepair": 56,
+      "fellBack": 0,
+      "failed": 1,
+      "screenshots": 144,
+      "layoutFlags": 10,
+      "compileRate": 0.9863013698630136
+    },
+    "kinds": [
+      "annotated-photo",
+      "annotated-text",
+      "bar",
+      "block-diagram",
+      "box",
+      "concept-graph",
+      "cross-section",
+      "definition-card",
+      "dot-strip",
+      "flow",
+      "function-plot",
+      "grouped-bar",
+      "line",
+      "multi-line",
+      "network-schematic",
+      "number-line",
+      "ordered-list",
+      "part-whole",
+      "plan-map",
+      "playback",
+      "predict-reveal",
+      "relation-list",
+      "scatter",
+      "schematic-scene",
+      "slope",
+      "split-diagram",
+      "staged-scene",
+      "stat",
+      "value-table"
+    ],
+    "quality": {
+      "totals": {
+        "strong": 4,
+        "adequate": 35,
+        "weak": 33,
+        "pending": 0,
+        "passed": 2,
+        "evaluated": 36,
+        "cells": 36
+      },
+      "subjects": {
+        "algebra": {
+          "strong": 1,
+          "adequate": 2,
+          "weak": 3,
+          "pending": 0,
+          "passed": 1,
+          "evaluated": 3,
+          "cells": 3
+        },
+        "arithmetic": {
+          "strong": 0,
+          "adequate": 5,
+          "weak": 1,
+          "pending": 0,
+          "passed": 0,
+          "evaluated": 3,
+          "cells": 3
+        },
+        "biology": {
+          "strong": 0,
+          "adequate": 4,
+          "weak": 2,
+          "pending": 0,
+          "passed": 0,
+          "evaluated": 3,
+          "cells": 3
+        },
+        "chemistry": {
+          "strong": 0,
+          "adequate": 2,
+          "weak": 4,
+          "pending": 0,
+          "passed": 0,
+          "evaluated": 3,
+          "cells": 3
+        },
+        "computer-science": {
+          "strong": 0,
+          "adequate": 1,
+          "weak": 5,
+          "pending": 0,
+          "passed": 0,
+          "evaluated": 3,
+          "cells": 3
+        },
+        "earth-science": {
+          "strong": 1,
+          "adequate": 2,
+          "weak": 3,
+          "pending": 0,
+          "passed": 0,
+          "evaluated": 3,
+          "cells": 3
+        },
+        "economics": {
+          "strong": 0,
+          "adequate": 4,
+          "weak": 3,
+          "pending": 0,
+          "passed": 0,
+          "evaluated": 3,
+          "cells": 3
+        },
+        "geometry": {
+          "strong": 0,
+          "adequate": 0,
+          "weak": 6,
+          "pending": 0,
+          "passed": 0,
+          "evaluated": 3,
+          "cells": 3
+        },
+        "history-civics": {
+          "strong": 1,
+          "adequate": 4,
+          "weak": 1,
+          "pending": 0,
+          "passed": 0,
+          "evaluated": 3,
+          "cells": 3
+        },
+        "language-literature": {
+          "strong": 0,
+          "adequate": 4,
+          "weak": 2,
+          "pending": 0,
+          "passed": 0,
+          "evaluated": 3,
+          "cells": 3
+        },
+        "physics": {
+          "strong": 0,
+          "adequate": 4,
+          "weak": 1,
+          "pending": 0,
+          "passed": 0,
+          "evaluated": 3,
+          "cells": 3
+        },
+        "statistics": {
+          "strong": 1,
+          "adequate": 3,
+          "weak": 2,
+          "pending": 0,
+          "passed": 1,
+          "evaluated": 3,
+          "cells": 3
+        }
+      },
+      "levels": {
+        "primary": {
+          "strong": 1,
+          "adequate": 11,
+          "weak": 13,
+          "pending": 0,
+          "passed": 0,
+          "evaluated": 12,
+          "cells": 12
+        },
+        "secondary": {
+          "strong": 3,
+          "adequate": 9,
+          "weak": 11,
+          "pending": 0,
+          "passed": 2,
+          "evaluated": 12,
+          "cells": 12
+        },
+        "university": {
+          "strong": 0,
+          "adequate": 15,
+          "weak": 9,
+          "pending": 0,
+          "passed": 0,
+          "evaluated": 12,
+          "cells": 12
+        }
+      }
+    }
+  },
+  "pending": {
+    "writer": [],
+    "judge": [
+      "statistics/secondary"
+    ],
+    "calibration": []
+  }
+}

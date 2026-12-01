@@ -1,0 +1,134 @@
+{
+  "format": 3,
+  "cell": "history-civics/university",
+  "fingerprint": "3b92c7cc5f39a718123b0709057aac4de92720313610ae76632bb4e4116c5e80",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that Congress's proposal (June 4, 1919) led to state ratifications. Tennessee's ratification on August 18, 1920 was the 36th of 48 and crossed the threshold. Certification on August 26 came afterward, recorded that completed threshold and was not another ratification → cause, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"proposal\",\"tennessee\",\"certify\"],\"links\":[\"a\",\"b\"],\"relations\":[{\"type\":\"cause\",\"from\":1,\"to\":2,\"relation\":\"a\",\"label\":\"a-fact\"},{\"type\":\"cause\",\"from\":2,\"to\":3,\"relation\":\"b\",\"label\":\"b-fact\"},{\"type\":\"landmark\",\"from\":2,\"label\":\"threshold\"}]}}}]}",
+      "elapsedMs": 7686
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"proposal\",\"tennessee\",\"certify\"],\"links\":[\"a\",\"b\"],\"relations\":[{\"type\":\"landmark\",\"from\":\"tennessee\",\"label\":\"threshold\"},{\"type\":\"cause\",\"from\":\"tennessee\",\"to\":\"certify\",\"relation\":\"b\",\"label\":\"certify-detail\"}]}}]",
+      "elapsedMs": 4111
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"proposal\",\"tennessee\",\"certify\"],\"links\":[\"a\",\"b\"],\"relations\":[{\"type\":\"landmark\",\"from\":2,\"label\":\"threshold\"},{\"type\":\"cause\",\"from\":2,\"to\":3,\"relation\":\"b\",\"label\":\"certify-detail\"}]}}]",
+      "elapsedMs": 4460
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "proposal",
+              "tennessee",
+              "certify"
+            ],
+            "links": [
+              "a",
+              "b"
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": "tennessee",
+                "label": "threshold"
+              },
+              {
+                "type": "cause",
+                "from": "tennessee",
+                "to": "certify",
+                "relation": "b",
+                "label": "certify-detail"
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "flow",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-proposal",
+            "path": "/fields/relations/0/from",
+            "message": "Expected integer.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "proposal",
+              "tennessee",
+              "certify"
+            ],
+            "links": [
+              "a",
+              "b"
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 2,
+                "label": "threshold"
+              },
+              {
+                "type": "cause",
+                "from": 2,
+                "to": 3,
+                "relation": "b",
+                "label": "certify-detail"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "flow",
+        "kind": "flow",
+        "revision": "09cfaacf517f928dc7eb3d973138359b6bf3eda52b647d5d50ec8054fe293a8d",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3400
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

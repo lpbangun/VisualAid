@@ -1,0 +1,82 @@
+{
+  "format": 3,
+  "cell": "earth-science/primary",
+  "fingerprint": "e94e527aa0845b7b152629b1aa66ca5960740d644a1833f795c72dadd924c7d2",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see two separate starting brooks, West Brook and East Brook, each with a flow arrow into the same Fork, and then a single path from the Fork through the Bigger Stream to the Lake. Following either brook's arrows ends at the Lake. → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"wf\",\"ef\",\"fs\",\"sl\"],\"entities\":[\"west\",\"east\",\"fork\",\"stream\",\"lake\"]}}}]}",
+      "elapsedMs": 6150
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"block-diagram\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"wf\",\"ef\",\"fs\",\"sl\"],\"stages\":[[\"west\",\"east\"],[\"fork\"],[\"stream\"],[\"lake\"]]}}]",
+      "elapsedMs": 4119
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "block-diagram",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "wf",
+              "ef",
+              "fs",
+              "sl"
+            ],
+            "stages": [
+              [
+                "west",
+                "east"
+              ],
+              [
+                "fork"
+              ],
+              [
+                "stream"
+              ],
+              [
+                "lake"
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "block-diagram",
+        "kind": "block-diagram",
+        "revision": "97d7ac1b7a6bc6d3b9fc5d4023f4de0071b32e9fde2e818c8de5fde97c5d418f",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 2454
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

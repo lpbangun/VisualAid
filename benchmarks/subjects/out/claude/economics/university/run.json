@@ -1,0 +1,104 @@
+{
+  "format": 3,
+  "cell": "economics/university",
+  "fingerprint": "a0948fcb379f06e7646ba06f0196f4a68c480924b02628be621d37b1bea59487",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see that without the tax demand and supply cross at quantity 12 and price $12. With the tax, quantity falls to 8, where the $6 wedge separates the $16 buyer price on demand from the $10 seller price on supply. Buyers pay $4 more and sellers receive $2 less, so buyers bear more of the tax → difference, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"demand\",\"supply\",\"tax-inclusive\"],\"relations\":[{\"type\":\"landmark\",\"from\":4,\"series\":1,\"label\":\"none-label\"},{\"type\":\"landmark\",\"from\":3,\"series\":1,\"label\":\"tax-label\"},{\"type\":\"difference\",\"from\":3,\"to\":3,\"series\":2,\"otherSeries\":1,\"value\":6,\"label\":\"wedge\"},{\"type\":\"difference\",\"from\":4,\"to\":3,\"series\":1,\"value\":4,\"label\":\"burden\"},{\"type\":\"difference\",\"from\":4,\"to\":3,\"series\":2,\"value\":-2}]}}}]}\n```",
+      "elapsedMs": 14198
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"demand\",\"supply\",\"tax-inclusive\"],\"relations\":[{\"type\":\"difference\",\"from\":3,\"to\":3,\"series\":2,\"otherSeries\":1,\"value\":6,\"label\":\"wedge\"},{\"type\":\"landmark\",\"from\":4,\"series\":1,\"label\":\"none-label\"},{\"type\":\"landmark\",\"from\":3,\"series\":1,\"label\":\"tax-label\"},{\"type\":\"difference\",\"from\":4,\"to\":3,\"series\":1,\"value\":4,\"label\":\"burden\"},{\"type\":\"difference\",\"from\":4,\"to\":3,\"series\":2,\"value\":-2}]}}]",
+      "elapsedMs": 14442
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "multi-line",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "demand",
+              "supply",
+              "tax-inclusive"
+            ],
+            "relations": [
+              {
+                "type": "difference",
+                "from": 3,
+                "to": 3,
+                "series": 2,
+                "otherSeries": 1,
+                "value": 6,
+                "label": "wedge"
+              },
+              {
+                "type": "landmark",
+                "from": 4,
+                "series": 1,
+                "label": "none-label"
+              },
+              {
+                "type": "landmark",
+                "from": 3,
+                "series": 1,
+                "label": "tax-label"
+              },
+              {
+                "type": "difference",
+                "from": 4,
+                "to": 3,
+                "series": 1,
+                "value": 4,
+                "label": "burden"
+              },
+              {
+                "type": "difference",
+                "from": 4,
+                "to": 3,
+                "series": 2,
+                "value": -2
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "multi-line",
+        "kind": "multi-line",
+        "revision": "6d6cf4371531e2bb4c241f3e8400d5246fa8bf260b9bbf04a6cfbe2c15b7c989",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 5123
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "signature": "20a85c7bf8b90cf65f7d6094f09dad85bcfb4d1a25148ced2ffc6403d10618ea",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Bundles spending all twelve tickets"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Point",
+          "Rides",
+          "Snacks",
+          "Description"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "6",
+            "—"
+          ],
+          [
+            "2",
+            "2",
+            "3",
+            "—"
+          ],
+          [
+            "3",
+            "4",
+            "0",
+            "—"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Two more rides use the tickets for three snacks.. Point 2: 3 → Point 3: 0. Change: −3."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 23,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 24,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

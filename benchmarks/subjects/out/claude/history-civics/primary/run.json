@@ -1,0 +1,123 @@
+{
+  "format": 3,
+  "cell": "history-civics/primary",
+  "fingerprint": "2319b494ac4ecc2bd6ea7114c6cc0eef61db0d64b81d65c0253a90b5efcbfb89",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the ordered chain request → proposal → public comments → council vote → signs, with the council vote marked as the deciding step and signs going up only if the proposal passes → cause, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"idea\",\"draft\",\"hear\",\"vote\",\"sign\"],\"links\":[\"a\",\"b\",\"c\",\"d\"],\"relations\":[{\"type\":\"landmark\",\"from\":4,\"label\":\"vote-detail\"},{\"type\":\"cause\",\"from\":4,\"to\":5,\"relation\":\"d\",\"label\":\"d-fact\"}]}}}]}",
+      "elapsedMs": 6165
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"idea\",\"draft\",\"hear\",\"vote\",\"sign\"],\"links\":[\"a\",\"b\",\"c\",\"d\"],\"relations\":[{\"type\":\"cause\",\"from\":4,\"to\":5,\"relation\":\"d\",\"label\":\"d-fact\"},{\"type\":\"landmark\",\"from\":4,\"label\":\"vote-detail\"}]}}]",
+      "elapsedMs": 5329
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "idea",
+              "draft",
+              "hear",
+              "vote",
+              "sign"
+            ],
+            "links": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 4,
+                "label": "vote-detail"
+              },
+              {
+                "type": "cause",
+                "from": 4,
+                "to": 5,
+                "relation": "d",
+                "label": "d-fact"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see the ordered chain request → proposal → public comments → council vote → signs, with the council vote marked as the deciding step and signs going up only if the proposal passes → cause, landmark",
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "relation-plan-mismatch",
+            "path": "",
+            "severity": "error",
+            "message": "The plan line must name the types actually used.",
+            "repair": "Use a matching plan and relation types."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "idea",
+              "draft",
+              "hear",
+              "vote",
+              "sign"
+            ],
+            "links": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "relations": [
+              {
+                "type": "cause",
+                "from": 4,
+                "to": 5,
+                "relation": "d",
+                "label": "d-fact"
+              },
+              {
+                "type": "landmark",
+                "from": 4,
+                "label": "vote-detail"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "flow",
+        "kind": "flow",
+        "revision": "675d50e0a3a25ee49048bad97319d4b7ca1e7a49308dfe35c4588f59db6ac201",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 4764
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

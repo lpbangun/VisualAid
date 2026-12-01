@@ -1,0 +1,51 @@
+{
+  "signature": "6014c1f715bb43cedcbfcddb85518db24c43b6856a7b622b9f98c8c5dbf8cbfa",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "1. West Brook: The west slope drains into a small brook.",
+          "2. East Brook: The east slope drains into a small brook.",
+          "3. Fork: Both brooks meet at the fork.",
+          "4. Bigger Stream: One channel carries water away from the fork.",
+          "5. Lake: The lake is downhill from the fork."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. West Brook → 3. Fork (Flow): Water flows from the West Brook into the fork.",
+          "2. East Brook → 3. Fork (Flow): Water flows from the East Brook into the fork.",
+          "3. Fork → 4. Bigger Stream (Flow): Water leaves the fork in the Bigger Stream.",
+          "4. Bigger Stream → 5. Lake (Flow): The Bigger Stream empties into the lake."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 25,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 29,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

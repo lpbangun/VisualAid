@@ -1,0 +1,61 @@
+{
+  "signature": "60d9f657e198e572f9c7e3abd6908f9d1e7fdf6395ba18794f65d899537767e9",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "Origin: Point (0, 0).",
+          "First basis: Point (1, 0).",
+          "Second basis: Point (0, 1).",
+          "Square corner: Point (1, 1).",
+          "u: Image point (2, 0).",
+          "v: Image point (1, −1).",
+          "u + v: Image point (3, −1)."
+        ],
+        "ordered": true
+      },
+      {
+        "type": "list",
+        "items": [
+          "Origin — u: The mapped base runs right twice the original length.",
+          "Origin — v: The mapped second vector points below the base.",
+          "u — u + v: This side runs parallel to the second image vector.",
+          "v — u + v: This side runs parallel to the image base."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "paragraph",
+        "text": "det = 2 × (−1) − 0 × 1 = −2"
+      },
+      {
+        "type": "paragraph",
+        "text": "Unsigned area doubles; orientation reverses."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 20,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 20,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,72 @@
+{
+  "format": 3,
+  "cell": "earth-science/university",
+  "fingerprint": "3e7a0e61980c01f44f83f41ebb1d9d530420d3fcb2055343ac1d9fbd6c4687a7",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that the S wave (transverse shear deformation) is linked to the liquid outer core, which lacks static shear rigidity, by the fact that a direct S path cannot cross it. The P wave (longitudinal compression) is linked to the same core by the fact that it can cross, with refraction at the boundary. The mantle, which is solid for seismic waves, surrounds the core → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"sc\",\"pc\",\"mc\"],\"entities\":[\"s\",\"p\",\"core\",\"mantle\"]}}}]}",
+      "elapsedMs": 4976
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"sc\",\"pc\",\"mc\"],\"entities\":[\"s\",\"p\",\"core\",\"mantle\"]}}]",
+      "elapsedMs": 3487
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "sc",
+              "pc",
+              "mc"
+            ],
+            "entities": [
+              "s",
+              "p",
+              "core",
+              "mantle"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "d3566c35e7bc351185eb00fa379361ee1c19e126f0edebed5d29e2e937ff4fef",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 2463
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

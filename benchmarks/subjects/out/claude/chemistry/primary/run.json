@@ -1,0 +1,91 @@
+{
+  "format": 3,
+  "cell": "chemistry/primary",
+  "fingerprint": "32ad3de3603094201a04ac27685d66bb770b1e8ce2e77002c14d9197cd0d2d19",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see the same salt move from visible solid grains into the clear salt solution by dissolving, with the solution stage marked to show the salt is still present there, and then return as solid salt when enough water evaporates → cause, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"grains\",\"solution\",\"crystals\"],\"links\":[\"dissolve\",\"evaporate\"],\"relations\":[{\"type\":\"cause\",\"from\":1,\"to\":2,\"relation\":\"dissolve\",\"label\":\"dissolve-fact\"},{\"type\":\"cause\",\"from\":2,\"to\":3,\"relation\":\"evaporate\",\"label\":\"evaporate-fact\"},{\"type\":\"landmark\",\"from\":2,\"label\":\"keep\"}]}}}]}\n```",
+      "elapsedMs": 6739
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"grains\",\"solution\",\"crystals\"],\"links\":[\"dissolve\",\"evaporate\"],\"relations\":[{\"type\":\"cause\",\"from\":1,\"to\":2,\"relation\":\"dissolve\",\"label\":\"dissolve-fact\"},{\"type\":\"landmark\",\"from\":2,\"label\":\"keep\"},{\"type\":\"cause\",\"from\":2,\"to\":3,\"relation\":\"evaporate\",\"label\":\"evaporate-fact\"}]}}]",
+      "elapsedMs": 5850
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "grains",
+              "solution",
+              "crystals"
+            ],
+            "links": [
+              "dissolve",
+              "evaporate"
+            ],
+            "relations": [
+              {
+                "type": "cause",
+                "from": 1,
+                "to": 2,
+                "relation": "dissolve",
+                "label": "dissolve-fact"
+              },
+              {
+                "type": "landmark",
+                "from": 2,
+                "label": "keep"
+              },
+              {
+                "type": "cause",
+                "from": 2,
+                "to": 3,
+                "relation": "evaporate",
+                "label": "evaporate-fact"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "flow",
+        "kind": "flow",
+        "revision": "d3b583e8697dc9657fc83000ce04c1f50562b500a37bafa4921a41a435811f10",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 2479
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

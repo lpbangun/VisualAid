@@ -1,0 +1,71 @@
+{
+  "signature": "70dc0bd54411242f071ac37e289d49c6ad6c9171e0a57effc1a15c5f55067dbc",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Count (molecules)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Species",
+          "Before reaction",
+          "After reaction"
+        ],
+        "rows": [
+          [
+            "H₂",
+            "6 molecules",
+            "2 molecules"
+          ],
+          [
+            "O₂",
+            "2 molecules",
+            "0 molecules"
+          ],
+          [
+            "H₂O",
+            "0 molecules",
+            "4 molecules"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Oxygen is limiting; four water molecules form.: O₂ (After reaction) (0 molecules)."
+      },
+      {
+        "type": "paragraph",
+        "text": "H₂O (Before reaction): 0 molecules → H₂O (After reaction): 4 molecules. Change: +4 molecules."
+      },
+      {
+        "type": "paragraph",
+        "text": "H₂ (Before reaction): 6 molecules → H₂ (After reaction): 2 molecules. Change: −4 molecules."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 45,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 41,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

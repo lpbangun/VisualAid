@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "6dcbea733ac5de4488d732d4050de2b3b392f2cda6e6e653b95cab08b76461cd",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":1,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The V-shaped graph shows slope triangles labeled \\\"Slope −1\\\" on the left and \\\"Slope 1\\\" on the right, meeting at the marked cusp at (0,0), so a learner can see that the one-sided slopes don't match; however, the note \\\"The two-sided derivative does not exist · 0 (0)\\\" ends in an unexplained value, and the figure never shows the secant slopes staying the same as h shrinks.\"}",
+  "elapsedMs": 8775
+}

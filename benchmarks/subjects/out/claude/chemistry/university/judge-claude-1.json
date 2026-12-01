@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "5ff8e08efec88b6825d24cb71c3cbff3be568113a161d3ebf8abdcf7dce4b1e8",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"Dashed step brackets over equal 2-min intervals visibly shrink as −4, −2, −1 mmol/L, which shows that losses are not equal, but the halving ratio and the final −0.5 drop appear only as caption text, the last step box overhangs to the left of the 6-min point without a label, straight segments stand in for the exponential curve, and the log₂ line with slope −0.5 is missing.\"}",
+  "elapsedMs": 9089
+}

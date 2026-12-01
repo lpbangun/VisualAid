@@ -1,0 +1,63 @@
+{
+  "format": 3,
+  "cell": "history-civics/secondary",
+  "fingerprint": "180c3772dcb3e755eb76f48ec2ed9558484360624050ec26c16f5da077574e46",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the Congress route and the convention route both arriving at the same proposed amendment, which is still separated from 'Amendment takes effect' by a later ratification stage by three fourths of the states → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"block-diagram\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\",\"c\",\"d\"],\"stages\":[[\"houses\",\"convention\"],[\"proposal\"],[\"ratify\"],[\"effect\"]]}}}]}",
+      "elapsedMs": 6029
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "block-diagram",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "stages": [
+              [
+                "houses",
+                "convention"
+              ],
+              [
+                "proposal"
+              ],
+              [
+                "ratify"
+              ],
+              [
+                "effect"
+              ]
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see the Congress route and the convention route both arriving at the same proposed amendment, which is still separated from 'Amendment takes effect' by a later ratification stage by three fourths of the states → built-in",
+        "ok": true,
+        "requestedKind": "block-diagram",
+        "kind": "block-diagram",
+        "revision": "ce9aa8735ea544c0f769ed0c0a376454b4b01e72df8a44eb581a10291a19fe06",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3190
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

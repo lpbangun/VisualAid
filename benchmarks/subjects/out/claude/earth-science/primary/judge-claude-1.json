@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "076fd6896ed8ef25cf5e52138cac5da269287a7f5ff355b1e5ec083c88e5c5ad",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"Arrows clearly show West Brook and East Brook joining at Fork, then flowing through Bigger Stream to Lake, but the slopes and rain are not drawn and the abstract boxes give a primary learner no picture of a hill going downhill.\"}",
+  "elapsedMs": 6730
+}

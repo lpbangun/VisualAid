@@ -1,0 +1,59 @@
+{
+  "format": 3,
+  "cell": "algebra/primary",
+  "fingerprint": "83e9508594520c2ed7c1e4764770c12e4d705803f0d5f2be816c9c8bc3736905",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that the 0-bed row starts at 1 tile, the shared entrance that stays, and that every later row adds exactly 3 tiles for each new bed → landmark, increment\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"value-table\",\"caption\":\"rule\",\"fields\":{\"datasets\":[\"tiles\"],\"relations\":[{\"type\":\"landmark\",\"from\":1,\"label\":\"fixed\"},{\"type\":\"increment\",\"from\":1,\"to\":5,\"value\":3,\"label\":\"grow\"}]}}}]}",
+      "elapsedMs": 7178
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "value-table",
+          "caption": "rule",
+          "fields": {
+            "datasets": [
+              "tiles"
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 1,
+                "label": "fixed"
+              },
+              {
+                "type": "increment",
+                "from": 1,
+                "to": 5,
+                "value": 3,
+                "label": "grow"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see that the 0-bed row starts at 1 tile, the shared entrance that stays, and that every later row adds exactly 3 tiles for each new bed → landmark, increment",
+        "ok": true,
+        "requestedKind": "value-table",
+        "kind": "value-table",
+        "revision": "55eb341d2c652da02a19ca00c1ebb0bd35063278e699f458694b8c607adbcc40",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3577
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

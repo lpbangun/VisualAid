@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "95a8e480190755cc74d851e732941936ddefce1a9f1cfaa4423751c12fae0c0e",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The chart shows the ties-to-even errors split between two points at −0.05 and two at +0.05, labelled 'Ties-to-even signed total: $0.00', while the ties-up total of $0.20 appears only in a note under the chart; however, the ties-up squares at 2.55 and 3.55 are hidden under blue circles marked only '×2', so the four +0.05 ties-up errors are not all visible, the equal 0.05 absolute error is never shown directly, and the annotation boxes crowd the top of the chart.\"}",
+  "elapsedMs": 9143
+}

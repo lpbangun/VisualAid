@@ -1,0 +1,104 @@
+{
+  "signature": "7f7c1a825205307da42784e747712d9d9f069c6d5940bfbe1ec83838b7add9a5",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Cart A · Speed (m/s)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Time (s)",
+          "Speed (m/s)"
+        ],
+        "rows": [
+          [
+            "0 s",
+            "0 m/s"
+          ],
+          [
+            "1 s",
+            "4 m/s"
+          ],
+          [
+            "2 s",
+            "8 m/s"
+          ],
+          [
+            "3 s",
+            "12 m/s"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Cart B · Speed (m/s)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Time (s)",
+          "Speed (m/s)"
+        ],
+        "rows": [
+          [
+            "0 s",
+            "0 m/s"
+          ],
+          [
+            "1 s",
+            "2 m/s"
+          ],
+          [
+            "2 s",
+            "4 m/s"
+          ],
+          [
+            "3 s",
+            "6 m/s"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "8 N ÷ 2 kg = 4 m/s² · Secant from (0, 0) to (3, 12): rise 12 m/s ÷ run 3 s = 4."
+      },
+      {
+        "type": "paragraph",
+        "text": "8 N ÷ 4 kg = 2 m/s² · Secant from (0, 0) to (3, 6): rise 6 m/s ÷ run 3 s = 2."
+      },
+      {
+        "type": "paragraph",
+        "text": "Cart A has twice the acceleration of cart B · 3 s (Cart A) (12 m/s) is 2 times 3 s (Cart B) (6 m/s)."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 22,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 21,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

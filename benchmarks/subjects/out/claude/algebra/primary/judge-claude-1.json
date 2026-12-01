@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "c16dd4590c206737a0eef4a3cad5b4cf0ae1ccacfe49795b150f2196d2cc81a5",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The table values are correct, the card labelled 'The entrance always uses one tile' shows only 0 → 1, and the '+3 each step' chain (1→4→7→10→13) shows the growth, but none of the totals is split into 1 entrance tile plus groups of three, so a primary learner must infer that the one tile stays in every total; the stretched table and repeated 'Point at a part' prompts also make the layout harder to read.\"}",
+  "elapsedMs": 7836
+}

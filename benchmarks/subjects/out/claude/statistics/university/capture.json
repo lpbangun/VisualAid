@@ -1,0 +1,69 @@
+{
+  "signature": "44cc38827543528abed6b2fe694043a5651f74dad6c9b7feaf4a9021765435f0",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Positive flags only · Total: 67 parcels. Shares are rounded to two decimal places where needed."
+      },
+      {
+        "type": "paragraph",
+        "text": "Each square is one percentage point. The 100 squares use largest-remainder rounding."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Outcome",
+          "Count",
+          "Share",
+          "Squares"
+        ],
+        "rows": [
+          [
+            "True flags",
+            "18 parcels",
+            "26.87%",
+            "27"
+          ],
+          [
+            "False flags",
+            "49 parcels",
+            "73.13%",
+            "73"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "18 + 49 = 67 flags. True flags (18 parcels) + False flags (49 parcels) = 67 parcels."
+      },
+      {
+        "type": "paragraph",
+        "text": "18/67 ≈ 26.9% of flags are true.: True flags (18 parcels)."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 21,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 20,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

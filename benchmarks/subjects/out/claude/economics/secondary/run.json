@@ -1,0 +1,82 @@
+{
+  "format": 3,
+  "cell": "economics/secondary",
+  "fingerprint": "b543cf7d153a5ff0e6ab326b57e6c36667c079d0bd86c5bf5c32ba1f6786e1c5",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that the simple and compound balances match at $110 after year one. The compound account's year-one balance of $110 is the base for its year-two interest. The two balances first diverge at year two, $120 versus $121 → landmark, comparison\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"simple\",\"compound\"],\"relations\":[{\"type\":\"landmark\",\"from\":2,\"series\":2,\"label\":\"base\"},{\"type\":\"comparison\",\"from\":3,\"to\":3,\"series\":1,\"otherSeries\":2,\"operator\":\"less\",\"label\":\"split\"}]}}}]}",
+      "elapsedMs": 5592
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"simple\",\"compound\"],\"relations\":[{\"type\":\"landmark\",\"from\":2,\"series\":2,\"label\":\"base\"},{\"type\":\"comparison\",\"from\":3,\"to\":3,\"series\":1,\"otherSeries\":2,\"operator\":\"less\",\"label\":\"split\"}]}}]",
+      "elapsedMs": 4972
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "multi-line",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "simple",
+              "compound"
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 2,
+                "series": 2,
+                "label": "base"
+              },
+              {
+                "type": "comparison",
+                "from": 3,
+                "to": 3,
+                "series": 1,
+                "otherSeries": 2,
+                "operator": "less",
+                "label": "split"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "multi-line",
+        "kind": "multi-line",
+        "revision": "5a648a4163e3cd59e9522692d40445c1fb655b6d28905afc8149bf999cacb411",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 4752
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

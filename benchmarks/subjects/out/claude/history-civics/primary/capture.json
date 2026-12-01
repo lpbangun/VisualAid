@@ -1,0 +1,49 @@
+{
+  "signature": "fd5217f7057531b2a81e1388d2d9eb9210be69267fd12868ebf0ac2dab18ba53",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "Request — Children ask for protection for the flowers. The request leads to a draft rule.",
+          "Proposal — A councillor writes the park rule. The draft is discussed at a meeting.",
+          "Public comments — Residents discuss the proposed rule. Councillors vote after hearing comments.",
+          "Council vote — Councillors decide whether it passes. If the proposal passes, staff put up signs.",
+          "Signs — Staff put up signs when the rule takes effect."
+        ],
+        "ordered": true
+      },
+      {
+        "type": "paragraph",
+        "text": "If the proposal passes, staff put up signs · Council vote → Signs: If the proposal passes, staff put up signs."
+      },
+      {
+        "type": "paragraph",
+        "text": "Councillors decide whether it passes · Council vote."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 29,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 29,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

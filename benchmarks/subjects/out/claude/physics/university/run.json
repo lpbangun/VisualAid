@@ -1,0 +1,158 @@
+{
+  "format": 3,
+  "cell": "physics/university",
+  "fingerprint": "8e4b29fdd07618e4d70ee0fc0b67494d941f2db7b76c87b3390291cba76a2044",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that the curve 10*(1-exp(-x)) is marked at one time constant (t/tau = 1, 6.321 V), where about 63.2% of the gap is closed. Secants over the first three tau intervals rise by 6.321, then 2.326, then 0.855 V, so the slope falls as the remaining gap shrinks rather than staying linear → landmark, slope\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"charging\",\"curves\":[{\"formula\":\"formula\",\"name\":\"charging-title\"}],\"domain\":[0,5],\"yDomain\":[0,10],\"relations\":[{\"type\":\"landmark\",\"from\":2,\"label\":\"tau\"},{\"type\":\"slope\",\"from\":1,\"to\":2,\"value\":6.321},{\"type\":\"slope\",\"from\":2,\"to\":3,\"value\":2.326,\"label\":\"slope\"},{\"type\":\"slope\",\"from\":3,\"to\":4,\"value\":0.855}]}}}]}",
+      "elapsedMs": 10664
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"charging\",\"curves\":[{\"formula\":\"formula\",\"name\":\"charging-title\"}],\"domain\":[0,5],\"yDomain\":[0,10],\"relations\":[{\"type\":\"landmark\",\"from\":2,\"label\":\"tau\"},{\"type\":\"slope\",\"from\":1,\"to\":2,\"value\":6.321,\"label\":\"slope\"},{\"type\":\"slope\",\"from\":5,\"to\":6,\"value\":0.116}]}}]",
+      "elapsedMs": 9594
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"charging\",\"curves\":[{\"formula\":\"formula\",\"name\":\"charging-title\"}],\"domain\":[0,5],\"yDomain\":[0,10],\"relations\":[{\"type\":\"landmark\",\"from\":2,\"label\":\"tau\"},{\"type\":\"slope\",\"from\":1,\"to\":2,\"value\":6.32120558829,\"label\":\"slope\"},{\"type\":\"slope\",\"from\":5,\"to\":6,\"value\":0.115776918896}]}}]",
+      "elapsedMs": 7783
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "charging",
+            "curves": [
+              {
+                "formula": "formula",
+                "name": "charging-title"
+              }
+            ],
+            "domain": [
+              0,
+              5
+            ],
+            "yDomain": [
+              0,
+              10
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 2,
+                "label": "tau"
+              },
+              {
+                "type": "slope",
+                "from": 1,
+                "to": 2,
+                "value": 6.321,
+                "label": "slope"
+              },
+              {
+                "type": "slope",
+                "from": 5,
+                "to": 6,
+                "value": 0.116
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "function-plot",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "relation-mismatch",
+            "path": "/fields/relations/1/value",
+            "message": "Expected 6.32120558829 from the bound evidence; received 6.321.",
+            "repair": "Use the referenced source rows and the type-specific fields in discovery.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "charging",
+            "curves": [
+              {
+                "formula": "formula",
+                "name": "charging-title"
+              }
+            ],
+            "domain": [
+              0,
+              5
+            ],
+            "yDomain": [
+              0,
+              10
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 2,
+                "label": "tau"
+              },
+              {
+                "type": "slope",
+                "from": 1,
+                "to": 2,
+                "value": 6.32120558829,
+                "label": "slope"
+              },
+              {
+                "type": "slope",
+                "from": 5,
+                "to": 6,
+                "value": 0.115776918896
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "dd546188cc2535efe3cc37c94f11797ddd404c71e45d80ae984bf3a29263b2ec",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 9683
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

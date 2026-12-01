@@ -1,0 +1,112 @@
+{
+  "signature": "2a10dccbac8e5e95f39aeac30258027f8e44e45160eda3b8e542d7c6b54393d9",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Plan A · Cost ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Distance (km)",
+          "Cost ($)"
+        ],
+        "rows": [
+          [
+            "0 km",
+            "6 $"
+          ],
+          [
+            "2 km",
+            "8 $"
+          ],
+          [
+            "4 km",
+            "10 $"
+          ],
+          [
+            "6 km",
+            "12 $"
+          ],
+          [
+            "8 km",
+            "14 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Plan B · Cost ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Distance (km)",
+          "Cost ($)"
+        ],
+        "rows": [
+          [
+            "0 km",
+            "2 $"
+          ],
+          [
+            "2 km",
+            "6 $"
+          ],
+          [
+            "4 km",
+            "10 $"
+          ],
+          [
+            "6 km",
+            "14 $"
+          ],
+          [
+            "8 km",
+            "18 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "At 4 km both plans cost $10.: 4 km (Plan A) (10 $)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Before 4 km, B costs less.. 2 km (Plan B) compared with 2 km (Plan A): 6 $ < 8 $."
+      },
+      {
+        "type": "paragraph",
+        "text": "After 4 km, A costs less.. 6 km (Plan A) compared with 6 km (Plan B): 12 $ < 14 $."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 23,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 21,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

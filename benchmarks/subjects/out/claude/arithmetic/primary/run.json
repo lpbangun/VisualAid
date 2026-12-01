@@ -1,0 +1,89 @@
+{
+  "format": 3,
+  "cell": "arithmetic/primary",
+  "fingerprint": "c30eaad7dc01b110de9aae8f7dade2d55f41f4cab25bb87fdd1ba33b0fdb9143",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see one tray of eight equal pieces, with Ada's three eighths exceeding Ben's two eighths by exactly one equal piece → difference\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"shares\",\"mode\":\"grid\",\"relations\":[{\"type\":\"difference\",\"from\":2,\"to\":1,\"value\":1,\"label\":\"answer\"}]}}}]}",
+      "elapsedMs": 4174
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "caption",
+          "fields": {
+            "dataset": "shares",
+            "mode": "grid",
+            "relations": [
+              {
+                "type": "difference",
+                "from": 2,
+                "to": 1,
+                "value": 1,
+                "label": "answer"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see one tray of eight equal pieces, with Ada's three eighths exceeding Ben's two eighths by exactly one equal piece → difference",
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "7486a42d1a657b100f970565c7093bd7f2c53075bb2e2efee357a66992d29afc",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "9a7225d7419bfdf0bd14d2c9d1280098280349c83c2872197771174522b5d911",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "caption",
+          "fields": {
+            "dataset": "shares",
+            "mode": "bar",
+            "relations": [
+              {
+                "type": "group",
+                "from": 1,
+                "to": 3,
+                "value": 8,
+                "size": 1,
+                "label": "whole"
+              },
+              {
+                "type": "difference",
+                "from": 2,
+                "to": 1,
+                "value": 1,
+                "label": "answer"
+              }
+            ]
+          }
+        },
+        "turn": 1,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"shares\",\"mode\":\"bar\",\"relations\":[{\"type\":\"group\",\"from\":1,\"to\":3,\"value\":8,\"size\":1,\"label\":\"whole\"},{\"type\":\"difference\",\"from\":2,\"to\":1,\"value\":1,\"label\":\"answer\"}]}}}]",
+    "elapsedMs": 4806
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "revised"
+    }
+  ]
+}

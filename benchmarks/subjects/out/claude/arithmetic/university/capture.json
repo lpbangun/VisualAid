@@ -1,0 +1,181 @@
+{
+  "signature": "c9f314acd65352cd1b0d0489e9679cc61638f367ad6430d04e7b492acbfaa756",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Ties-to-even · Signed error ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Exact amount ($)",
+          "Signed error ($)"
+        ],
+        "rows": [
+          [
+            "2.45 $",
+            "-0.05 $"
+          ],
+          [
+            "2.55 $",
+            "0.05 $"
+          ],
+          [
+            "3.45 $",
+            "-0.05 $"
+          ],
+          [
+            "3.55 $",
+            "0.05 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Ties-up · Signed error ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Exact amount ($)",
+          "Signed error ($)"
+        ],
+        "rows": [
+          [
+            "2.45 $",
+            "0.05 $"
+          ],
+          [
+            "2.55 $",
+            "0.05 $"
+          ],
+          [
+            "3.45 $",
+            "0.05 $"
+          ],
+          [
+            "3.55 $",
+            "0.05 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Ties-to-even signed total: $0.00.: 2.45 $ (Ties-to-even) (−0.05 $) through 3.55 $ (Ties-to-even) (0.05 $)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ties-up signed total: $0.20.: 2.45 $ (Ties-up) (0.05 $) through 3.55 $ (Ties-up) (0.05 $)."
+      },
+      {
+        "type": "paragraph",
+        "text": "2.45 $ (Ties-to-even): −0.05 $ → 2.45 $ (Ties-up): 0.05 $. Change: +0.1 $."
+      },
+      {
+        "type": "paragraph",
+        "text": "2.55 $ (Ties-to-even) compared with 2.55 $ (Ties-up): 0.05 $ = 0.05 $."
+      }
+    ],
+    "2": [
+      {
+        "type": "paragraph",
+        "text": "Signed error ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Exact amount ($)",
+          "Ties-to-even",
+          "Ties-up"
+        ],
+        "rows": [
+          [
+            "2.45 $",
+            "-0.05 $",
+            "0.05 $"
+          ],
+          [
+            "2.55 $",
+            "0.05 $",
+            "0.05 $"
+          ],
+          [
+            "3.45 $",
+            "-0.05 $",
+            "0.05 $"
+          ],
+          [
+            "3.55 $",
+            "0.05 $",
+            "0.05 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Ties-to-even signed total: $0.00.: 2.45 $ (Ties-to-even) (−0.05 $) through 3.55 $ (Ties-to-even) (0.05 $)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ties-up signed total: $0.20.: 2.45 $ (Ties-up) (0.05 $) through 3.55 $ (Ties-up) (0.05 $)."
+      },
+      {
+        "type": "paragraph",
+        "text": "2.45 $ (Ties-to-even) compared with 2.55 $ (Ties-to-even): −0.05 $ < 0.05 $."
+      },
+      {
+        "type": "paragraph",
+        "text": "2.45 $ (Ties-up) compared with 2.55 $ (Ties-up): 0.05 $ = 0.05 $."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 30,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 28,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "2.25",
+            "−0.075"
+          ]
+        ],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    },
+    "2": {
+      "390": {
+        "textBoxes": 70,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 66,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

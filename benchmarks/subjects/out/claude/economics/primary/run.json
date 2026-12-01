@@ -1,0 +1,52 @@
+{
+  "format": 3,
+  "cell": "economics/primary",
+  "fingerprint": "95cba79538660d10a74018d97b9a4bf7ca54a11c9b5fed86651d7887617ee45b",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the three bundles that spend all twelve tickets as points, with a bracket showing that going from 2 rides to 4 rides drops snacks from 3 to 0, a change of −3 snacks → difference\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"coordinate-plane\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"bundles\",\"relations\":[{\"type\":\"difference\",\"from\":2,\"to\":3,\"value\":-3,\"label\":\"trade\"}]}}}]}",
+      "elapsedMs": 9049
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "coordinate-plane",
+          "caption": "caption",
+          "fields": {
+            "dataset": "bundles",
+            "relations": [
+              {
+                "type": "difference",
+                "from": 2,
+                "to": 3,
+                "value": -3,
+                "label": "trade"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see the three bundles that spend all twelve tickets as points, with a bracket showing that going from 2 rides to 4 rides drops snacks from 3 to 0, a change of −3 snacks → difference",
+        "ok": true,
+        "requestedKind": "coordinate-plane",
+        "kind": "coordinate-plane",
+        "revision": "020e823b0bfaa886f8f4cadc0bcc358d49b8f4a5e06447017bc7376c6a084c20",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3442
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "fingerprint": "b32ac35ebb9c4d5fc4d4983b0f248c70c6cc0e859870fb79d61b4b396d9f17c3",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The schematic shows one cell–lamp–switch loop with the switch blade lifted to leave a gap, but only the open state is drawn and the lamp looks the same, so the change from closed to open appears only in the text lines 'Closed switch: complete loop, lamp on' and 'Open switch: broken loop, lamp off'; the Switch and Cell labels also partly cover their terminal contacts.\",\"better_kind\":\"before-after\"}",
+  "elapsedMs": 7602,
+  "earlier": [
+    {
+      "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The schematic shows one correctly wired loop (cell to lamp to switch and back to the cell) with a visible gap at the switch, but only the open state is drawn and the lamp is not shown as off, so the closed-versus-open change appears only in the two text lines; the Cell and Switch labels also cover their top terminals and the switch hinge.\",\"better_kind\":\"state-comparison\"}",
+      "elapsedMs": 6950
+    }
+  ]
+}

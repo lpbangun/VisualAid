@@ -1,0 +1,52 @@
+{
+  "signature": "3c7915cec298b17f2e4febd7d90827de8705cc14fba49fec1fe22b7dfc060711",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "Proposal — Congress completed proposal on June 4, 1919. Proposal was followed by state ratifications.",
+          "Tennessee ratifies — Tennessee was the thirty-sixth state on August 18, 1920. Certification followed the decisive ratification.",
+          "Certification — Certification on August 26 recorded the completed threshold."
+        ],
+        "ordered": true
+      },
+      {
+        "type": "paragraph",
+        "text": "36 of 48 states were required for ratification.: Tennessee ratifies."
+      },
+      {
+        "type": "paragraph",
+        "text": "Certification on August 26 recorded the completed threshold.. Tennessee ratifies → Certification: Certification followed the decisive ratification."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 54,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "Two clocks for the Nineteenth Amendment",
+            "Two clocks for the Nineteenth Amendment"
+          ]
+        ],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 25,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,54 @@
+{
+  "signature": "14a97474b64b23efc00426e7f5f80bac920599e94b8ac553a4e41a57e1ab4cdf",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Cropped light micrograph of a Tradescantia leaf epidermis."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Stomatal pore — A narrow opening between paired guard cells.",
+          "Guard cells — The paired cells border a pore and regulate its opening."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "paragraph",
+        "text": "Source photo. Creator: Sydney Macek. Licence: Creative Commons Attribution 4.0. Source: https://commons.wikimedia.org/wiki/File:Zebrina_pendula_stomata.jpg"
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. Stomatal pore (pin) — A narrow opening between paired guard cells. Point at 49% from the left and 51% from the top.",
+          "2. Guard cells (pin) — The paired cells border a pore and regulate its opening. Point at 51% from the left and 54% from the top."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 20,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 20,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

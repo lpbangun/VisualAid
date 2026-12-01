@@ -1,0 +1,80 @@
+{
+  "signature": "adbaf27b853d91c18092310f9ef417b0f37fc62c93e3134c77130badf5a88cef",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Fence required · Fence (units)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Garden",
+          "Fence (units)"
+        ],
+        "rows": [
+          [
+            "Long strip",
+            "16 units"
+          ],
+          [
+            "Compact rectangle",
+            "14 units"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Tiles used · Area (square units)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Garden",
+          "Area (square units)"
+        ],
+        "rows": [
+          [
+            "Long strip",
+            "12 square units"
+          ],
+          [
+            "Compact rectangle",
+            "12 square units"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Long strip (Fence required) compared with Compact rectangle (Fence required): 16 units ≠ 14 units."
+      },
+      {
+        "type": "paragraph",
+        "text": "2 × 6 = 3 × 4 = 12 square units.. Long strip (Tiles used) compared with Compact rectangle (Tiles used): 12 square units = 12 square units."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 64,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 37,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

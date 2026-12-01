@@ -1,0 +1,95 @@
+{
+  "format": 3,
+  "cell": "biology/university",
+  "fingerprint": "9fa10e267ab87557dcae324c4d15ff009f9ab30085edac30508dee8ac1dd316c",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that on the 12*x/(2+x) curve, doubling substrate below Km (1→2 mmol/L) raises the rate by 2 µmol/min, while doubling above Km (4→8 mmol/L) raises it by only 1.6 µmol/min even though more substrate is added. The Km point at 2 mmol/L sits at half of Vmax, and the curve levels off toward the 12 µmol/min ceiling. → difference, landmark, reference\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"rates\",\"curves\":[{\"formula\":\"expr\",\"name\":\"rates-title\"}],\"domain\":[0,22],\"yDomain\":[0,13],\"relations\":[{\"type\":\"difference\",\"from\":2,\"to\":3,\"value\":2},{\"type\":\"difference\",\"from\":4,\"to\":5,\"value\":1.6},{\"type\":\"landmark\",\"from\":3,\"label\":\"km\"},{\"type\":\"reference\",\"claim\":\"limit\",\"value\":12,\"label\":\"limit\"}]}}}]}",
+      "elapsedMs": 9394
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"rates\",\"curves\":[{\"formula\":\"expr\",\"name\":\"rates-title\"}],\"domain\":[0,22],\"yDomain\":[0,12],\"relations\":[{\"type\":\"difference\",\"from\":2,\"to\":3,\"value\":2},{\"type\":\"difference\",\"from\":4,\"to\":5,\"value\":1.6},{\"type\":\"landmark\",\"from\":3,\"label\":\"km\"}]}}]",
+      "elapsedMs": 6454
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "rates",
+            "curves": [
+              {
+                "formula": "expr",
+                "name": "rates-title"
+              }
+            ],
+            "domain": [
+              0,
+              22
+            ],
+            "yDomain": [
+              0,
+              12
+            ],
+            "relations": [
+              {
+                "type": "difference",
+                "from": 2,
+                "to": 3,
+                "value": 2
+              },
+              {
+                "type": "difference",
+                "from": 4,
+                "to": 5,
+                "value": 1.6
+              },
+              {
+                "type": "landmark",
+                "from": 3,
+                "label": "km"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "e2052a9e3f73638839e79943b1b013bc7864f400f666df7ae390c09890b99832",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 4286
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

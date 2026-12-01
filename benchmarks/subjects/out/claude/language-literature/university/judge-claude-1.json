@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "f459cffe4e31ae8a56dfcd8168a42c770950b6958792e57608d1edbca5f96e42",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The sentence correctly marks 'Of course' and 'just' as Mara's resignation and 'she' and 'would leave' as narrator grammar, but all four spans share one highlight style and the notes repeat in mixed order, so the learner must read each note to sort the two layers; the missing quotation marks or reporting clause are not marked at all.\"}",
+  "elapsedMs": 7897
+}

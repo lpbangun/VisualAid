@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "bb77869916a9a1cf504ff806a488322b0a47a721be0dba9fd85cc872172a09e1",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The numbered flow correctly marks Tennessee as the thirty-sixth state (August 18, 1920) and says certification on August 26 'recorded the completed threshold', but the 36-of-48 threshold only appears in a separate panel below the flow, the difference between ratification and certification is stated in text rather than shown, and the bottom panels repeat the same links, which clutters the layout.\"}",
+  "elapsedMs": 7066
+}

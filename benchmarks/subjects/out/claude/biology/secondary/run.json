@@ -1,0 +1,71 @@
+{
+  "format": 3,
+  "cell": "biology/secondary",
+  "fingerprint": "e7e92eb0a18c65f3ca9e621eb3db85f0e9c0fe4fc32bf8fad6c848a9389547ae",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the stomatal pore located on the real leaf surface and, right beside it, one of the paired guard cells that borders it → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-photo\",\"caption\":\"caption\",\"fields\":{\"asset\":\"micrograph\",\"description\":\"image\",\"basis\":{\"sha256\":\"18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d\",\"width\":1120,\"height\":940},\"annotations\":[{\"type\":\"pin\",\"entity\":\"pore\",\"geometry\":{\"at\":[0.485,0.51]}},{\"type\":\"pin\",\"entity\":\"guards\",\"geometry\":{\"at\":[0.513,0.537]}}]}}}]}",
+      "elapsedMs": 5125
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-photo",
+          "caption": "caption",
+          "fields": {
+            "asset": "micrograph",
+            "description": "image",
+            "basis": {
+              "sha256": "18679790f03c8ad6c4df5f7ad0bb8970d979446f533f1cf45da8135e4e9fde5d",
+              "width": 1120,
+              "height": 940
+            },
+            "annotations": [
+              {
+                "type": "pin",
+                "entity": "pore",
+                "geometry": {
+                  "at": [
+                    0.485,
+                    0.51
+                  ]
+                }
+              },
+              {
+                "type": "pin",
+                "entity": "guards",
+                "geometry": {
+                  "at": [
+                    0.513,
+                    0.537
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see the stomatal pore located on the real leaf surface and, right beside it, one of the paired guard cells that borders it → built-in",
+        "ok": true,
+        "requestedKind": "annotated-photo",
+        "kind": "annotated-photo",
+        "revision": "43583162500471379dca0af6a8e923fe51ee4d3c4616d27df08f21a3779a9c42",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 2682
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

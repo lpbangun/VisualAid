@@ -1,0 +1,67 @@
+{
+  "signature": "f5ff181607a3b05174af4a193509b2a98ce942d91e5966204f855f8177f4e104",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Shares of one tray · Total: 8 eighths. Shares are rounded to two decimal places where needed."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Share",
+          "Amount",
+          "Share"
+        ],
+        "rows": [
+          [
+            "Ada",
+            "3 eighths",
+            "37.5%"
+          ],
+          [
+            "Ben",
+            "2 eighths",
+            "25%"
+          ],
+          [
+            "Saved",
+            "3 eighths",
+            "37.5%"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "One tray contains eight equal pieces · Ada (3 eighths) + Ben (2 eighths) + Saved (3 eighths) = 8 eighths. 8 × 1 eighth = 8 eighths."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ada gets one more eighth than Ben · Ben: 2 eighths → Ada: 3 eighths. Change: +1 eighth."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 25,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 24,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

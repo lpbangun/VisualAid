@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "9dd7f04f8eebfaf52b722c2361899f97c5888d49ac14c8f8f5a395363a01c5f7",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The paired bars correctly show naive repeats for F(3)=2, F(2)=3, F(1)=5 and F(0)=3 against one memoized computation each, but they do not show which call branches overlap or how calls read shared stored results, and the five repeated comparison cards make the figure long without adding much.\"}",
+  "elapsedMs": 9748
+}

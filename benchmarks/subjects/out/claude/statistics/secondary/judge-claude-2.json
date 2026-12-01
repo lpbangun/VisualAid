@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "f0c96b627a0528ebddf07193d43b8a9a5ea9dcfe81ab9f440479f752eee71658",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The dot strips show that Class B's points are more spread out and that both medians sit at 6, but no quartiles (4.5/7.5 vs 2/10) or IQR spans (3 vs 8) are marked; the callout only compares medians, and its unexplained '3' labels are rank numbers.\",\"better_kind\":\"box-plot\"}",
+  "elapsedMs": 7264
+}

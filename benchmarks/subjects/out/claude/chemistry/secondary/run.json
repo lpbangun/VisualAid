@@ -1,0 +1,89 @@
+{
+  "format": 3,
+  "cell": "chemistry/secondary",
+  "fingerprint": "9bad1ec59fab243ffd97a27abd89e8f27ca7c010106c573e0739b00caa1ed884",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see, for each species on one zero baseline, the before and after molecule counts: O₂ falls from 2 to 0 and is marked as the limiting reactant, H₂ still has 2 left, and H₂O rises from 0 to 4 → landmark, difference\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"before\",\"after\"],\"relations\":[{\"type\":\"landmark\",\"from\":2,\"series\":2,\"label\":\"limiting\"},{\"type\":\"difference\",\"from\":3,\"to\":3,\"series\":1,\"otherSeries\":2,\"value\":4}]}}}]}",
+      "elapsedMs": 9559
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"grouped-bar\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"before\",\"after\"],\"relations\":[{\"type\":\"landmark\",\"from\":2,\"series\":2,\"label\":\"limiting\"},{\"type\":\"difference\",\"from\":3,\"to\":3,\"series\":1,\"otherSeries\":2,\"value\":4},{\"type\":\"difference\",\"from\":1,\"to\":1,\"series\":1,\"otherSeries\":2,\"value\":-4}]}}]",
+      "elapsedMs": 7378
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "grouped-bar",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "before",
+              "after"
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 2,
+                "series": 2,
+                "label": "limiting"
+              },
+              {
+                "type": "difference",
+                "from": 3,
+                "to": 3,
+                "series": 1,
+                "otherSeries": 2,
+                "value": 4
+              },
+              {
+                "type": "difference",
+                "from": 1,
+                "to": 1,
+                "series": 1,
+                "otherSeries": 2,
+                "value": -4
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "grouped-bar",
+        "kind": "grouped-bar",
+        "revision": "db29f9bbfdb4912ded0f74d153e9d0bd2135d4684976a445e13d6fbe26f88985",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "```json\n[{\"slot\":1,\"action\":\"confirm\"}]\n```",
+    "elapsedMs": 4355
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

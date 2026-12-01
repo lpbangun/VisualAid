@@ -1,0 +1,49 @@
+{
+  "signature": "45bf5d6b0a6375683497845936d3bd79fa5d18de331b6d3a4526340cc08f156b",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Of course the last train would leave just as she arrived."
+      },
+      {
+        "type": "list",
+        "items": [
+          "“Of course” — Of course and just can express Mara’s resignation.",
+          "“would leave” — Third person she and past-oriented would leave.",
+          "“just” — Of course and just can express Mara’s resignation.",
+          "“she” — Third person she and past-oriented would leave."
+        ],
+        "ordered": true
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 32,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "Narrator grammar coexists with Mara’s evaluative idiom.",
+            "Narrator grammar coexists with Mara’s evaluative idiom."
+          ]
+        ],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 31,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

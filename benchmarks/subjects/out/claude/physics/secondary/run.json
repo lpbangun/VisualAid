@@ -1,0 +1,73 @@
+{
+  "format": 3,
+  "cell": "physics/secondary",
+  "fingerprint": "b0e21ae7cc34f022637b0fb86780b6fbf571ca77d403499df5ff068a46371295",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see both carts' speed lines starting at 0, with Cart A's slope of 4 m/s² against Cart B's 2 m/s². At 3 s Cart A's 12 m/s is twice Cart B's 6 m/s, so Cart A accelerates twice as much → slope, ratio\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"cart-a\",\"cart-b\"],\"relations\":[{\"type\":\"slope\",\"from\":1,\"to\":4,\"value\":4,\"series\":1,\"label\":\"aa\"},{\"type\":\"slope\",\"from\":1,\"to\":4,\"value\":2,\"series\":2,\"label\":\"ba\"},{\"type\":\"ratio\",\"from\":4,\"to\":4,\"value\":2,\"series\":2,\"otherSeries\":1,\"label\":\"key\"}]}}}]}",
+      "elapsedMs": 7873
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "multi-line",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "cart-a",
+              "cart-b"
+            ],
+            "relations": [
+              {
+                "type": "slope",
+                "from": 1,
+                "to": 4,
+                "value": 4,
+                "series": 1,
+                "label": "aa"
+              },
+              {
+                "type": "slope",
+                "from": 1,
+                "to": 4,
+                "value": 2,
+                "series": 2,
+                "label": "ba"
+              },
+              {
+                "type": "ratio",
+                "from": 4,
+                "to": 4,
+                "value": 2,
+                "series": 2,
+                "otherSeries": 1,
+                "label": "key"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see both carts' speed lines starting at 0, with Cart A's slope of 4 m/s² against Cart B's 2 m/s². At 3 s Cart A's 12 m/s is twice Cart B's 6 m/s, so Cart A accelerates twice as much → slope, ratio",
+        "ok": true,
+        "requestedKind": "multi-line",
+        "kind": "multi-line",
+        "revision": "709c104153098cbf44874dbe0548c3d9a573ba61fe2e9fff1e53b75e5bbf258b",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 4153
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

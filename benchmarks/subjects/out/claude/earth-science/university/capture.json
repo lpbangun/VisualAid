@@ -1,0 +1,49 @@
+{
+  "signature": "4d465bbde76618b995f950e671fc1bef58c7c51586b5e5682c43d960fb267ac9",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "1. S wave: A shear wave: transverse deformation.",
+          "2. P wave: A compressional wave: longitudinal deformation.",
+          "3. Outer core: The outer core is liquid and lacks static shear rigidity.",
+          "4. Mantle: The surrounding mantle behaves as a solid for seismic waves."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. S wave · 3. Outer core (Link): A direct S path cannot cross the liquid outer core.",
+          "2. P wave · 3. Outer core (Link): A P wave can cross the core, with refraction at its boundary.",
+          "3. Outer core · 4. Mantle (Inside): The mantle surrounds the outer core."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 22,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 23,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

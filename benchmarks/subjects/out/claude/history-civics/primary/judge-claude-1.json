@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "3391b27e4009cdc71404123c88e1d3cb106a9366a5c6584187e3b4d0e7a0b28e",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"strong\",\"reason\":\"The numbered flow runs Request → Proposal → Public comments → Council vote → Signs, and the highlighted arrow 'If the proposal passes, staff put up signs' shows directly that the vote must pass before the rule takes effect, though an empty strip and a repeated 'Council vote' panel below add a little clutter.\"}",
+  "elapsedMs": 8444
+}

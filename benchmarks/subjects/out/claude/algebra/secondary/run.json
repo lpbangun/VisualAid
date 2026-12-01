@@ -1,0 +1,72 @@
+{
+  "format": 3,
+  "cell": "algebra/secondary",
+  "fingerprint": "9e0fa6f3e3981703bdad17bb0627598d4e699ced002f74569b5475361ff5bbaf",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see Plan A and Plan B cost lines cross at 4 km, where both cost $10, with B lower than A before the crossing and A lower than B after it → landmark, comparison\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"multi-line\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"plan-a\",\"plan-b\"],\"relations\":[{\"type\":\"landmark\",\"from\":3,\"series\":1,\"label\":\"meet\"},{\"type\":\"comparison\",\"from\":2,\"to\":2,\"series\":2,\"otherSeries\":1,\"operator\":\"less\",\"label\":\"below\"},{\"type\":\"comparison\",\"from\":4,\"to\":4,\"series\":1,\"otherSeries\":2,\"operator\":\"less\",\"label\":\"above\"}]}}}]}",
+      "elapsedMs": 8145
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "multi-line",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "plan-a",
+              "plan-b"
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 3,
+                "series": 1,
+                "label": "meet"
+              },
+              {
+                "type": "comparison",
+                "from": 2,
+                "to": 2,
+                "series": 2,
+                "otherSeries": 1,
+                "operator": "less",
+                "label": "below"
+              },
+              {
+                "type": "comparison",
+                "from": 4,
+                "to": 4,
+                "series": 1,
+                "otherSeries": 2,
+                "operator": "less",
+                "label": "above"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see Plan A and Plan B cost lines cross at 4 km, where both cost $10, with B lower than A before the crossing and A lower than B after it → landmark, comparison",
+        "ok": true,
+        "requestedKind": "multi-line",
+        "kind": "multi-line",
+        "revision": "64242ac029b3193e8c4be75cc98e4e5c44ed7e80d86d50351708b45f9c9d0738",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 2763
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

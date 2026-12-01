@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "9980e06fca826b2713979925b269fe2409509611a4517806580dd0b36b978d88",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":2,\"verdict\":\"strong\",\"reason\":\"The solid blue Plan A line and dashed green Plan B line visibly cross at the 4 km, $10 point, which is labelled \\\"At 4 km both plans cost $10\\\"; brackets show B below A at 2 km ($6 vs $8) and A below B at 6 km ($12 vs $14), with only minor text glitches (a stray \\\"Quantity\\\" legend and doubled periods).\"}",
+  "elapsedMs": 8621
+}

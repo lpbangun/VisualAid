@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "3ba9de96a46ccb8fbfe36e1af425d7434b8a9367c6bf868f37c130ac000e73cf",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The two lines overlap through year 1 and visibly separate at year 2, where the callout reads \\\"$120 < $121\\\". However, the $110 base appears only in a note below the plot, and the learner has to link that note to an unlabeled diamond at year 1, while a stray \\\"Quantity\\\" header and the tiny year-2 gap add some friction.\"}",
+  "elapsedMs": 7813
+}

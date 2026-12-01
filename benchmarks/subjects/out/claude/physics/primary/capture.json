@@ -1,0 +1,60 @@
+{
+  "signature": "2299061ae08ec486d5e056060aa226db3eeccff7efb39c2a902c3b0db2c111a3",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "Cell (Cell): The cell has two terminals.",
+          "Lamp (Lamp): The lamp lights when the circuit is closed.",
+          "Switch (Switch · open): The switch can break the loop."
+        ],
+        "ordered": true
+      },
+      {
+        "type": "paragraph",
+        "text": "Wired connections:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Cell (negative terminal (up)) — Lamp (left terminal): One cell terminal joins one lamp terminal.",
+          "Lamp (right terminal) — Switch (up terminal): The other lamp terminal joins the switch.",
+          "Switch (down terminal) — Cell (positive terminal (down)): The other switch terminal joins the other cell terminal."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "paragraph",
+        "text": "Closed switch: complete loop, lamp on."
+      },
+      {
+        "type": "paragraph",
+        "text": "Open switch: broken loop, lamp off."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 16,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 16,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,103 @@
+{
+  "format": 3,
+  "cell": "statistics/primary",
+  "fingerprint": "58c321be5d710ee0478cf27a00a0009a7f8779babaae75847c062f52de580142",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that the spinner is eight equal wedges (the denominator), and that blue covers four of those equal units, more than green's three or yellow's one. Counting equal wedges, not colour names, shows blue is most likely without spinning → landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"wedges\",\"mode\":\"grid\",\"relations\":[{\"type\":\"landmark\",\"from\":1,\"label\":\"answer\"}]}}}]}",
+      "elapsedMs": 5626
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"wedges\",\"mode\":\"grid\",\"relations\":[{\"type\":\"landmark\",\"from\":1,\"label\":\"answer\"}]}}]",
+      "elapsedMs": 5260
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "caption",
+          "fields": {
+            "dataset": "wedges",
+            "mode": "grid",
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 1,
+                "label": "answer"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "166608c5b8faea2918934fe44c880e079bd63b2c40e72486a58514fe7b1f0a44",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "499fa4ff1392fba654827b520a950a8535209b72e5f735a081924829915dfe99",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "caption",
+          "fields": {
+            "dataset": "wedges",
+            "mode": "bar",
+            "relations": [
+              {
+                "type": "group",
+                "from": 1,
+                "to": 3,
+                "value": 8,
+                "size": 1
+              },
+              {
+                "type": "landmark",
+                "from": 1,
+                "label": "answer"
+              }
+            ]
+          }
+        },
+        "turn": 2,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"wedges\",\"mode\":\"bar\",\"relations\":[{\"type\":\"group\",\"from\":1,\"to\":3,\"value\":8,\"size\":1},{\"type\":\"landmark\",\"from\":1,\"label\":\"answer\"}]}}}]",
+    "elapsedMs": 5438
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "revised"
+    }
+  ]
+}

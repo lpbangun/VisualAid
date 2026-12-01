@@ -1,0 +1,84 @@
+{
+  "format": 3,
+  "cell": "statistics/secondary",
+  "fingerprint": "6e960a06be0ec4dfac063b281546402655ffbd4d045af0e89a20420dac6ab359",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that both boxes share the same median line at 6 minutes while Class B's box, spanning its quartiles, is much wider than Class A's → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"box\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"class-a\",\"class-b\"]}}},{\"readerMustSee\":\"The reader must see that the middle times of Class A and Class B are equal at 6 minutes while Class B's other times sit much farther from that centre than Class A's → comparison\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"dot-strip\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"class-a\",\"class-b\"],\"relations\":[{\"type\":\"comparison\",\"from\":3,\"to\":3,\"series\":1,\"otherSeries\":2,\"operator\":\"equal\",\"label\":\"center\"}]}}}]}",
+      "elapsedMs": 12136
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "box",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "class-a",
+              "class-b"
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see that both boxes share the same median line at 6 minutes while Class B's box, spanning its quartiles, is much wider than Class A's → built-in",
+        "ok": true,
+        "requestedKind": "box",
+        "kind": "box",
+        "revision": "6dd26a69b9a8f43973c2cc03ada946148c6c1761a0f00b98993b11332ed646df",
+        "diagnostics": []
+      }
+    ],
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "dot-strip",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "class-a",
+              "class-b"
+            ],
+            "relations": [
+              {
+                "type": "comparison",
+                "from": 3,
+                "to": 3,
+                "series": 1,
+                "otherSeries": 2,
+                "operator": "equal",
+                "label": "center"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see that the middle times of Class A and Class B are equal at 6 minutes while Class B's other times sit much farther from that centre than Class A's → comparison",
+        "ok": true,
+        "requestedKind": "dot-strip",
+        "kind": "dot-strip",
+        "revision": "8ce1fd077b17297442adb8041ea1b08bd6fb22c603734f47209783b00ab5623d",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"},{\"slot\":2,\"action\":\"confirm\"}]",
+    "elapsedMs": 7885
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    },
+    {
+      "slot": 2,
+      "status": "confirmed"
+    }
+  ]
+}

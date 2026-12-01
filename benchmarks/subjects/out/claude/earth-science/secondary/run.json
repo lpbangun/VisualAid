@@ -1,0 +1,118 @@
+{
+  "format": 3,
+  "cell": "earth-science/secondary",
+  "fingerprint": "89144fc17b9ad818a17065eeef507be89c38563a8cdee090d72f2b9b610044e8",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that the altitude rises in equal 10 m steps at every surveyed point, which is where 10 m contours would cross. Those steps are 20 m apart horizontally on the early stretch and 60 m apart on the later one. The rise-to-run triangles give gradients of 1/2 and 1/6, so the early stretch is steeper even though it is lower. → increment, slope\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"profile\",\"relations\":[{\"type\":\"increment\",\"from\":1,\"to\":5,\"value\":10},{\"type\":\"slope\",\"from\":1,\"to\":2,\"value\":0.5,\"label\":\"first\"},{\"type\":\"slope\",\"from\":4,\"to\":5,\"value\":0.16666666666666666,\"label\":\"later\"}]}}}]}",
+      "elapsedMs": 8753
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"profile\",\"relations\":[{\"type\":\"slope\",\"from\":1,\"to\":2,\"value\":0.5,\"label\":\"first\"},{\"type\":\"slope\",\"from\":4,\"to\":5,\"value\":0.16666666666666666,\"label\":\"later\"}]}}]\n```",
+      "elapsedMs": 7210
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "profile",
+            "relations": [
+              {
+                "type": "slope",
+                "from": 1,
+                "to": 2,
+                "value": 0.5,
+                "label": "first"
+              },
+              {
+                "type": "slope",
+                "from": 4,
+                "to": 5,
+                "value": 0.16666666666666666,
+                "label": "later"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "dd353de2bc17536a2533cafc5cb376b2437df62276663fbabf115665f28886d0",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "line",
+        "kind": "line",
+        "revision": "d5521e3af4c7788dbf6be67d521c700941442aec0a07c9d44fbe61f82b35d569",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "line",
+          "caption": "caption",
+          "fields": {
+            "dataset": "profile",
+            "relations": [
+              {
+                "type": "slope",
+                "from": 1,
+                "to": 2,
+                "value": 0.5,
+                "label": "first"
+              },
+              {
+                "type": "slope",
+                "from": 4,
+                "to": 5,
+                "value": 0.16666666666666666,
+                "label": "later"
+              },
+              {
+                "type": "increment",
+                "from": 1,
+                "to": 5,
+                "value": 10
+              }
+            ]
+          }
+        },
+        "turn": 2,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"revise\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"line\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"profile\",\"relations\":[{\"type\":\"slope\",\"from\":1,\"to\":2,\"value\":0.5,\"label\":\"first\"},{\"type\":\"slope\",\"from\":4,\"to\":5,\"value\":0.16666666666666666,\"label\":\"later\"},{\"type\":\"increment\",\"from\":1,\"to\":5,\"value\":10}]}}}]",
+    "elapsedMs": 8503
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "revised"
+    }
+  ]
+}

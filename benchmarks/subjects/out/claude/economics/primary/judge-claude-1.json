@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "d2887b5e6efe5747c678633a23c7f9655ed6eca956f3467e58eb35072c520102",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The plotted bundles (0,6), (2,3) and (4,0) are correct, and the note 'Point 2: 3 → Point 3: 0. Change: −3' answers the question, but the unlabeled dashed bracket extends past Point 3 instead of clearly showing a +2 rides step and a −3 snacks drop, and an abstract coordinate plane with an axis running below zero asks a lot of a primary learner.\"}",
+  "elapsedMs": 8213
+}

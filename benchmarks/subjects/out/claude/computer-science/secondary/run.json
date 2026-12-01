@@ -1,0 +1,78 @@
+{
+  "format": 3,
+  "cell": "computer-science/secondary",
+  "fingerprint": "0fffb4a8527a12a417bd17ad787dd7af2a65d78e914c197e1bee06a096acbc8e",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that saving 3 frees the last slot, 7 and then 5 each shift one place right into the gap left behind, and the scan stops at 2 because 2 is no greater than 3, so 3 fills the gap just after 2 → cause, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"flow\",\"caption\":\"caption\",\"fields\":{\"sequence\":[\"hold\",\"seven\",\"five\",\"fill\"],\"links\":[\"a\",\"b\",\"c\"],\"relations\":[{\"type\":\"cause\",\"from\":1,\"to\":2,\"relation\":\"a\"},{\"type\":\"cause\",\"from\":2,\"to\":3,\"relation\":\"b\"},{\"type\":\"cause\",\"from\":3,\"to\":4,\"relation\":\"c\"},{\"type\":\"landmark\",\"from\":4,\"label\":\"stop\"}]}}}]}",
+      "elapsedMs": 6956
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "flow",
+          "caption": "caption",
+          "fields": {
+            "sequence": [
+              "hold",
+              "seven",
+              "five",
+              "fill"
+            ],
+            "links": [
+              "a",
+              "b",
+              "c"
+            ],
+            "relations": [
+              {
+                "type": "cause",
+                "from": 1,
+                "to": 2,
+                "relation": "a"
+              },
+              {
+                "type": "cause",
+                "from": 2,
+                "to": 3,
+                "relation": "b"
+              },
+              {
+                "type": "cause",
+                "from": 3,
+                "to": 4,
+                "relation": "c"
+              },
+              {
+                "type": "landmark",
+                "from": 4,
+                "label": "stop"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see that saving 3 frees the last slot, 7 and then 5 each shift one place right into the gap left behind, and the scan stops at 2 because 2 is no greater than 3, so 3 fills the gap just after 2 → cause, landmark",
+        "ok": true,
+        "requestedKind": "flow",
+        "kind": "flow",
+        "revision": "9fa1b4e4221f37e6b82ba41f740f12aa6702111f224357a327919c911efe3f00",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 2916
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

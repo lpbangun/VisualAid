@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "a417c8071f060c46449d05c2503e37d28de9b2a24d692f243325ecc2eecc4cae",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":0,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":0,\"legible_layout\":2,\"verdict\":\"weak\",\"reason\":\"The 100-square grid correctly shows that 73 squares are false flags (49 parcels) and 27 are true flags (18/67 ≈ 26.9%), but it shows only the 67 flagged parcels, so the reason is missing: the low base rate (20 defective vs 980 good parcels) and how 5% of the large good pool outnumbers 90% of the small defective group.\"}",
+  "elapsedMs": 7262
+}

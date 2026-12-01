@@ -1,0 +1,63 @@
+{
+  "format": 3,
+  "cell": "geometry/primary",
+  "fingerprint": "ebf616433494c326ac43a4e7fd323b97b13c1a383732f7e5aaa209a005c02a09",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see that both gardens use the same 12 square tiles (area equal) while the long strip needs 16 units of fence and the compact rectangle needs 14 (fence unequal), with each count kept in its own unit column → comparison\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"value-table\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"fence\",\"coverage\"],\"relations\":[{\"type\":\"comparison\",\"from\":1,\"to\":2,\"operator\":\"unequal\",\"series\":1},{\"type\":\"comparison\",\"from\":1,\"to\":2,\"operator\":\"equal\",\"series\":2,\"label\":\"area\"}]}}}]}",
+      "elapsedMs": 8726
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "value-table",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "fence",
+              "coverage"
+            ],
+            "relations": [
+              {
+                "type": "comparison",
+                "from": 1,
+                "to": 2,
+                "operator": "unequal",
+                "series": 1
+              },
+              {
+                "type": "comparison",
+                "from": 1,
+                "to": 2,
+                "operator": "equal",
+                "series": 2,
+                "label": "area"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see that both gardens use the same 12 square tiles (area equal) while the long strip needs 16 units of fence and the compact rectangle needs 14 (fence unequal), with each count kept in its own unit column → comparison",
+        "ok": true,
+        "requestedKind": "value-table",
+        "kind": "value-table",
+        "revision": "06dd22b5f1431219be78e1077113229f1bf0208cd2ab4292b48a6263c6b92db2",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3392
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

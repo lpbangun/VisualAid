@@ -1,0 +1,66 @@
+{
+  "signature": "f796d005e6d18fd191d58301c92d5aeda9867280ca0a32adae7f3b9b57e429b7",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "True leaves — The first true leaves develop after the initial emergence.",
+          "Shoot — The shoot grows upwards towards the light.",
+          "Swollen seed — The bean takes up water.",
+          "Young root — The radicle emerges through the coat and extends down."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "Swollen seed — The bean takes up water. Focus: Swollen seed. The young root emerges first.",
+          "Young root — The radicle emerges through the coat and extends down. Focus: Swollen seed, Young root. The shoot grows upwards as the root extends.",
+          "Shoot — The shoot grows upwards towards the light. Focus: Swollen seed, Young root, Shoot. The first true leaves appear later.",
+          "True leaves — The first true leaves develop after the initial emergence. Focus: Swollen seed, Young root, Shoot, True leaves."
+        ],
+        "ordered": true
+      },
+      {
+        "type": "paragraph",
+        "text": "Swollen seed → Young root: The young root emerges first."
+      },
+      {
+        "type": "paragraph",
+        "text": "Young root → Shoot: The shoot grows upwards as the root extends."
+      },
+      {
+        "type": "paragraph",
+        "text": "Shoot → True leaves: The first true leaves appear later."
+      },
+      {
+        "type": "paragraph",
+        "text": "The young root emerges first.: Young root."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 54,
+        "minFontPx": 12.86,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 34,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

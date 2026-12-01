@@ -1,0 +1,79 @@
+{
+  "signature": "45e1bf8d288385c0e783d857d99b4442e9176d2346670368118d000585c6c456",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Hillside profile · Altitude (m)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Horizontal distance (m)",
+          "Altitude (m)"
+        ],
+        "rows": [
+          [
+            "0 m",
+            "100 m"
+          ],
+          [
+            "20 m",
+            "110 m"
+          ],
+          [
+            "40 m",
+            "120 m"
+          ],
+          [
+            "100 m",
+            "130 m"
+          ],
+          [
+            "160 m",
+            "140 m"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Early gradient = 10/20 = 1/2 · Secant from (0, 100) to (20, 110): rise 10 m ÷ run 20 m = 0.5."
+      },
+      {
+        "type": "paragraph",
+        "text": "Late gradient = 10/60 = 1/6 · Secant from (100, 130) to (160, 140): rise 10 m ÷ run 60 m ≈ 0.16667."
+      },
+      {
+        "type": "paragraph",
+        "text": "+10 m each step: 0 m (100 m) → 20 m (110 m) → 40 m (120 m) → 100 m (130 m) → 160 m (140 m)."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 25,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 22,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

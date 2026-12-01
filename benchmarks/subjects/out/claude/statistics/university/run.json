@@ -1,0 +1,58 @@
+{
+  "format": 3,
+  "cell": "statistics/university",
+  "fingerprint": "568fdf7ddba0f91478473c8cc78f4271522720c8e63dee284184a44d26dbee92",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see that the 67 positive flags are made up of 18 true flags and 49 false flags, so only 18 of 67 (about 26.9%) of flags are true → group, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"part-whole\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"flags\",\"mode\":\"grid\",\"relations\":[{\"type\":\"group\",\"from\":1,\"to\":2,\"value\":67,\"label\":\"sum\"},{\"type\":\"landmark\",\"from\":1,\"label\":\"posterior\"}]}}}]}\n```",
+      "elapsedMs": 7636
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "part-whole",
+          "caption": "caption",
+          "fields": {
+            "dataset": "flags",
+            "mode": "grid",
+            "relations": [
+              {
+                "type": "group",
+                "from": 1,
+                "to": 2,
+                "value": 67,
+                "label": "sum"
+              },
+              {
+                "type": "landmark",
+                "from": 1,
+                "label": "posterior"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see that the 67 positive flags are made up of 18 true flags and 49 false flags, so only 18 of 67 (about 26.9%) of flags are true → group, landmark",
+        "ok": true,
+        "requestedKind": "part-whole",
+        "kind": "part-whole",
+        "revision": "3a67d419f5407344c316d0f04e7a9095949b9b3b9fd8d9ca9bc1cb0cc47dba71",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "```json\n[{\"slot\":1,\"action\":\"confirm\"}]\n```",
+    "elapsedMs": 8391
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

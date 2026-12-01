@@ -1,0 +1,212 @@
+{
+  "format": 3,
+  "cell": "geometry/university",
+  "fingerprint": "b1c3ca58bca0100ac59aa211f6db3e6501eb35878848ca2b85f9b32093f0b66b",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the unit square with vertices listed counterclockwise as (0, 0), (1, 0), (1, 1), (0, 1). Beside it is the image parallelogram with corresponding vertices (0, 0), (2, 0), (3, −1), (1, −1). That image has base two and height one, so its unsigned area doubles to 2. The same vertex order now runs clockwise, so orientation reverses and det = −2 → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"coordinate-plane\",\"caption\":\"caption\",\"fields\":{\"segments\":[{\"from\":\"o\",\"to\":\"e\"},{\"from\":\"e\",\"to\":\"one\"},{\"from\":\"one\",\"to\":\"f\"},{\"from\":\"f\",\"to\":\"o\"},{\"from\":\"o\",\"to\":\"u\",\"claim\":\"ou-fact\"},{\"from\":\"o\",\"to\":\"v\",\"claim\":\"ov-fact\"},{\"from\":\"u\",\"to\":\"w\",\"claim\":\"uw-fact\"},{\"from\":\"v\",\"to\":\"w\",\"claim\":\"vw-fact\"}],\"polygons\":[{\"vertices\":[\"o\",\"u\",\"w\",\"v\"],\"claim\":\"area\"}]}}}]}",
+      "elapsedMs": 11445
+    },
+    {
+      "raw": "```json\n[{\"version\":1,\"task\":\"answer\",\"kind\":\"coordinate-plane\",\"caption\":\"caption\",\"fields\":{\"polygons\":[{\"vertices\":[\"o\",\"e\",\"one\",\"f\"],\"claim\":\"det\"},{\"vertices\":[\"o\",\"u\",\"w\",\"v\"],\"claim\":\"area\"}],\"segments\":[{\"from\":\"o\",\"to\":\"u\",\"claim\":\"ou-fact\"},{\"from\":\"o\",\"to\":\"v\",\"claim\":\"ov-fact\"},{\"from\":\"u\",\"to\":\"w\",\"claim\":\"uw-fact\"},{\"from\":\"v\",\"to\":\"w\",\"claim\":\"vw-fact\"}]}}]\n```",
+      "elapsedMs": 7893
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"schematic-scene\",\"caption\":\"caption\",\"fields\":{\"parts\":[{\"entity\":\"o\",\"box\":{\"x\":2,\"y\":11,\"width\":2,\"height\":2},\"shape\":\"ellipse\"},{\"entity\":\"e\",\"box\":{\"x\":8,\"y\":11,\"width\":2,\"height\":2},\"shape\":\"ellipse\"},{\"entity\":\"f\",\"box\":{\"x\":2,\"y\":5,\"width\":2,\"height\":2},\"shape\":\"ellipse\"},{\"entity\":\"one\",\"box\":{\"x\":8,\"y\":5,\"width\":2,\"height\":2},\"shape\":\"ellipse\"},{\"entity\":\"u\",\"box\":{\"x\":14,\"y\":11,\"width\":2,\"height\":2},\"shape\":\"ellipse\"},{\"entity\":\"v\",\"box\":{\"x\":8,\"y\":17,\"width\":2,\"height\":2},\"shape\":\"ellipse\"},{\"entity\":\"w\",\"box\":{\"x\":20,\"y\":17,\"width\":2,\"height\":2},\"shape\":\"ellipse\"}],\"relations\":[\"ou\",\"ov\",\"uw\",\"vw\"],\"notes\":[\"det\",\"area\"]}}]",
+      "elapsedMs": 11984
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "coordinate-plane",
+          "caption": "caption",
+          "fields": {
+            "polygons": [
+              {
+                "vertices": [
+                  "o",
+                  "e",
+                  "one",
+                  "f"
+                ],
+                "claim": "det"
+              },
+              {
+                "vertices": [
+                  "o",
+                  "u",
+                  "w",
+                  "v"
+                ],
+                "claim": "area"
+              }
+            ],
+            "segments": [
+              {
+                "from": "o",
+                "to": "u",
+                "claim": "ou-fact"
+              },
+              {
+                "from": "o",
+                "to": "v",
+                "claim": "ov-fact"
+              },
+              {
+                "from": "u",
+                "to": "w",
+                "claim": "uw-fact"
+              },
+              {
+                "from": "v",
+                "to": "w",
+                "claim": "vw-fact"
+              }
+            ]
+          }
+        },
+        "ok": false,
+        "requestedKind": "coordinate-plane",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "invalid-field",
+            "path": "/fields",
+            "message": "Choose one numeric dataset or two categorical component datasets.",
+            "repair": "Use the discovered schema and the current host brief.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "schematic-scene",
+          "caption": "caption",
+          "fields": {
+            "parts": [
+              {
+                "entity": "o",
+                "box": {
+                  "x": 2,
+                  "y": 11,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "e",
+                "box": {
+                  "x": 8,
+                  "y": 11,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "f",
+                "box": {
+                  "x": 2,
+                  "y": 5,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "one",
+                "box": {
+                  "x": 8,
+                  "y": 5,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "u",
+                "box": {
+                  "x": 14,
+                  "y": 11,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "v",
+                "box": {
+                  "x": 8,
+                  "y": 17,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              },
+              {
+                "entity": "w",
+                "box": {
+                  "x": 20,
+                  "y": 17,
+                  "width": 2,
+                  "height": 2
+                },
+                "shape": "ellipse"
+              }
+            ],
+            "relations": [
+              "ou",
+              "ov",
+              "uw",
+              "vw"
+            ],
+            "notes": [
+              "det",
+              "area"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "schematic-scene",
+        "kind": "schematic-scene",
+        "revision": "5152ff5a18b197fc97ee383880a1a9d7635f7c41f1bc406feb50ff2a2bd36a52",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 17837
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "signature": "f7963aa7cb661dd30f583ed6bc6b3dc5d905ec10fc63b8f42d5f02a1e8b487fa",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "Solid grains — Before stirring, the solid grains are visible. The grains dissolve in the water.",
+          "Salt solution — Dissolved salt is present even when its grains cannot be seen. Removing enough water by evaporation allows visible salt to return.",
+          "Solid salt — After enough water evaporates, solid salt can form again."
+        ],
+        "ordered": true
+      },
+      {
+        "type": "paragraph",
+        "text": "The grains dissolve in the water · Solid grains → Salt solution: The grains dissolve in the water."
+      },
+      {
+        "type": "paragraph",
+        "text": "The salt is still present in the clear solution · Salt solution."
+      },
+      {
+        "type": "paragraph",
+        "text": "Removing enough water by evaporation allows visible salt to return · Salt solution → Solid salt: Removing enough water by evaporation allows visible salt to return."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 22,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 19,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

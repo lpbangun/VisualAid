@@ -1,0 +1,51 @@
+{
+  "format": 3,
+  "cell": "language-literature/secondary",
+  "fingerprint": "f8e42594b00c3d46589f4716ecb5e6dfe8f11e547b3cffab5089a2d73ef807bd",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see the one phrase \\\"with binoculars\\\" linked two ways: to \\\"saw\\\", where it names the instrument the speaker used, and to \\\"the ranger\\\", where it identifies a ranger who has the binoculars → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"instrument\",\"noun\"],\"entities\":[\"seeing\",\"phrase\",\"ranger\"]}}}]}\n```",
+      "elapsedMs": 6008
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "concept-graph",
+          "caption": "caption",
+          "fields": {
+            "relationships": [
+              "instrument",
+              "noun"
+            ],
+            "entities": [
+              "seeing",
+              "phrase",
+              "ranger"
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see the one phrase \"with binoculars\" linked two ways: to \"saw\", where it names the instrument the speaker used, and to \"the ranger\", where it identifies a ranger who has the binoculars → built-in",
+        "ok": true,
+        "requestedKind": "concept-graph",
+        "kind": "concept-graph",
+        "revision": "ddb38578d728cfdc21efa0b2e398e70057f9431f1e2c4e994cc841ee5cf0cd2d",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3353
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

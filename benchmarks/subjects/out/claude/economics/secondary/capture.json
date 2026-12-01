@@ -1,0 +1,108 @@
+{
+  "signature": "afa468100004e4c26872f82fe6dea59cbc6cc123a44daa1dba74f756feabcff3",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Simple interest · Balance ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "End of year (years)",
+          "Balance ($)"
+        ],
+        "rows": [
+          [
+            "0 years",
+            "100 $"
+          ],
+          [
+            "1 years",
+            "110 $"
+          ],
+          [
+            "2 years",
+            "120 $"
+          ],
+          [
+            "3 years",
+            "130 $"
+          ],
+          [
+            "4 years",
+            "140 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Compound interest · Balance ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "End of year (years)",
+          "Balance ($)"
+        ],
+        "rows": [
+          [
+            "0 years",
+            "100 $"
+          ],
+          [
+            "1 years",
+            "110 $"
+          ],
+          [
+            "2 years",
+            "121 $"
+          ],
+          [
+            "3 years",
+            "133.1 $"
+          ],
+          [
+            "4 years",
+            "146.41 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Compound interest in year two uses $110 as the base · 1 years (Compound interest) ($110)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Balances first differ at year two: $120 versus $121 · 2 years (Simple interest) compared with 2 years (Compound interest): $120 < $121."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 22,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 21,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

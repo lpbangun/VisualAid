@@ -1,0 +1,68 @@
+{
+  "format": 3,
+  "cell": "language-literature/university",
+  "fingerprint": "17847ce310a0b75c43b5e0bf4011e8c5b667782bc260f03f5ab32c05802a8283",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the four literal spans of the excerpt sorted into two sources: she and would leave as narrator's grammar (third person, past-oriented), and Of course and just as Mara's resigned idiom, all inside one sentence → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-text\",\"caption\":\"caption\",\"fields\":{\"passage\":\"excerpt\",\"annotations\":[\"course-span\",\"timing-span\",\"pronoun-span\",\"tense-span\"]}}},{\"readerMustSee\":\"The reader must see narrator's grammar and Mara's idiom each feeding into the combined sentence, which has neither quotation nor an explicit reporting clause, so the sentence keeps third person and a past viewpoint while its evaluation can be heard as Mara's → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"concept-graph\",\"caption\":\"caption\",\"fields\":{\"relationships\":[\"a\",\"b\"],\"entities\":[\"frame\",\"voice\",\"line\"]}}}]}",
+      "elapsedMs": 8315
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-text\",\"caption\":\"rule\",\"fields\":{\"passage\":\"excerpt\",\"annotations\":[\"pronoun-span\",\"tense-span\",\"course-span\",\"timing-span\"]}}]",
+      "elapsedMs": 4138
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-text",
+          "caption": "rule",
+          "fields": {
+            "passage": "excerpt",
+            "annotations": [
+              "pronoun-span",
+              "tense-span",
+              "course-span",
+              "timing-span"
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "annotated-text",
+        "kind": "annotated-text",
+        "revision": "66e9c4c47c0332f044147c48d4f526aad51e32b54e03f6f7f73da0748f11db33",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 3020
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

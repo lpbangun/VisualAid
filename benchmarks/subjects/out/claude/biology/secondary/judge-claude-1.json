@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "87082f9416d381a35010d65f1b611b860809200ad8d05ce5657a92192fa98612",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"Pin 1 marks the slit at the centre of the yellow-green stoma, and pin 2 marks a cell right next to it, so the learner can find the pore and a bordering cell. However, the guard-cell pair is not outlined, the surrounding pavement cells are not labelled, and the two pins sit very close together on a blurry crop, so the learner has to work out the 'pair borders the pore' relation for themselves.\"}",
+  "elapsedMs": 9411
+}

@@ -1,0 +1,87 @@
+{
+  "signature": "4718cae5d00114db7935256e65315127241074b4d4a67a776f5d68fd4815a18f",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "Straight segments guide the eye between measured points; they are not additional readings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Concentration · Concentration (mmol/L)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Time (min)",
+          "Concentration (mmol/L)"
+        ],
+        "rows": [
+          [
+            "0 min",
+            "8 mmol/L"
+          ],
+          [
+            "2 min",
+            "4 mmol/L"
+          ],
+          [
+            "4 min",
+            "2 mmol/L"
+          ],
+          [
+            "6 min",
+            "1 mmol/L"
+          ],
+          [
+            "8 min",
+            "0.5 mmol/L"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Every 2 min halves the concentration, but the absolute loss shrinks.. 2 min (4 mmol/L) is 0.5 times 0 min (8 mmol/L)."
+      },
+      {
+        "type": "paragraph",
+        "text": "0 min: 8 mmol/L → 2 min: 4 mmol/L. Change: −4 mmol/L."
+      },
+      {
+        "type": "paragraph",
+        "text": "2 min: 4 mmol/L → 4 min: 2 mmol/L. Change: −2 mmol/L."
+      },
+      {
+        "type": "paragraph",
+        "text": "4 min: 2 mmol/L → 6 min: 1 mmol/L. Change: −1 mmol/L."
+      },
+      {
+        "type": "paragraph",
+        "text": "6 min: 1 mmol/L → 8 min: 0.5 mmol/L. Change: −0.5 mmol/L."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 25,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 22,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

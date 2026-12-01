@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "69048904c509c2beb1ea13e4916c05311d49f7fbf223160a365689a11fa088a9",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":1,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The top bar shows one tray cut into eight equal pieces, with 3 blue for Ada, 2 green for Ben and 3 purple saved, so a learner can see that Ada has more same-sized pieces; however, the lower comparison panel draws Ben's '2 eighths' and Ada's '3 eighths' as boxes of the same width, which weakens the size comparison, and the extra panels and empty strip add clutter.\"}",
+  "elapsedMs": 9174
+}

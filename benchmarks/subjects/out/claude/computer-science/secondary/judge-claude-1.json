@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "d4d62275b59d7503956572dedd471e84a59b4a609c24297e3e3f0ba1b5970c40",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The numbered flow shows Save 3, Move 7 and Move 5, and the separate callout says to stop at 2 because 2 is no greater than 3, but it never shows the list positions, the gap moving left or the final 2, 3, 5, 7, so the learner has to picture the array from the text.\"}",
+  "elapsedMs": 9121
+}

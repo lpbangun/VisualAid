@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "e0371239ed891be3f45e40e4bbfbc0604b2b16cfb8910742006a4c87d232107d",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":1,\"correct_and_not_misleading\":1,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":2,\"verdict\":\"adequate\",\"reason\":\"The figure answers the question: the blue part fills half the bar, a line of 4+3+1 small squares shows 8 equal wedges, and a callout names Blue as most likely. But the main bar is not split into 8 equal wedges, the Yellow part is coloured purple, and labels like '37.5%' and '1 wedges' make it harder for primary learners to see that equal sectors, not colour names, are what is equally likely.\"}",
+  "elapsedMs": 7092
+}

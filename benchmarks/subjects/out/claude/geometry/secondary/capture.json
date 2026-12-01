@@ -1,0 +1,53 @@
+{
+  "signature": "0cdf12e020d0798fa60403e855688caea3f90a3ca4d03d7658f3be78dccf6195",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "O: Origin (0, 0).",
+          "A: Point (4, 0).",
+          "A′: Point (12, 0).",
+          "B: Point (0, 3).",
+          "B′: Point (0, 9)."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "O · A (Link): OA is the original base.",
+          "O · A′ (Link): OA′ is the enlarged base.",
+          "O · B (Link): OB is the original height.",
+          "O · B′ (Link): OB′ is the enlarged height.",
+          "A · B (Link): AB is the original hypotenuse.",
+          "A′ · B′ (Link): A′B′ is the enlarged hypotenuse."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 33,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 33,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

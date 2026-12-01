@@ -1,0 +1,49 @@
+{
+  "format": 3,
+  "cell": "language-literature/primary",
+  "fingerprint": "a3ffd09dc23e5881a41d61f26d8d393a2b7fcfb509fa768fafaa30cfb15bf156",
+  "turns": [
+    {
+      "raw": "{\"figures\":[{\"readerMustSee\":\"The reader must see the naming part The sleepy cat and the action word chased marked in the sentence, separate from the ribbon (what is chased) and under the table (where), so the cat is clearly the chaser → built-in\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"annotated-text\",\"caption\":\"what\",\"fields\":{\"passage\":\"text\",\"annotations\":[\"cat\",\"verb\",\"ribbon\",\"place\"]}}}]}",
+      "elapsedMs": 5679
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "annotated-text",
+          "caption": "what",
+          "fields": {
+            "passage": "text",
+            "annotations": [
+              "cat",
+              "verb",
+              "ribbon",
+              "place"
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see the naming part The sleepy cat and the action word chased marked in the sentence, separate from the ribbon (what is chased) and under the table (where), so the cat is clearly the chaser → built-in",
+        "ok": true,
+        "requestedKind": "annotated-text",
+        "kind": "annotated-text",
+        "revision": "0265b57db7eca62dc093aee2c5e9eb76eca1f155cbd1dd86727b3566d0c1afc9",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 2483
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

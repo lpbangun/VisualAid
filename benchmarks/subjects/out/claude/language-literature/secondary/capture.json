@@ -1,0 +1,47 @@
+{
+  "signature": "91431afd19ad0a1d7cb0baae6631c9b97da2bd3b9e49effbcf3dc83ddaa4f099",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "list",
+        "items": [
+          "1. saw: The act of seeing.",
+          "2. with binoculars: The phrase can modify either the act or the noun.",
+          "3. the ranger: The person who was seen."
+        ],
+        "ordered": false
+      },
+      {
+        "type": "list",
+        "items": [
+          "2. with binoculars · 1. saw (Link): With binoculars can name the instrument the speaker used.",
+          "2. with binoculars · 3. the ranger (Link): With binoculars can identify a ranger who has them."
+        ],
+        "ordered": false
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 17,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 16,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

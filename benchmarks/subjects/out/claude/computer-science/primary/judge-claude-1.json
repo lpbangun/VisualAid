@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "3448d4893d00b175cc6edb8def64b43e6a57ba4c743ae98d7439b62e45f01bbe",
+  "raw": "{\"answers_question\":1,\"essential_relation_visible\":1,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The card strip crosses out positions 1–4 (values 2–8) under 'Ruled out: ≤ 8' and keeps 10, 12 and 14, so the learner can see which cards go, but the reason is never shown: no panel says the target 12 is greater than 8 or that the ordering makes the left side safe to drop. Stray 'Quantity'/'Number' labels, a wide table with its two columns far apart, and the '5 … 7' ellipsis that hides card 6 also add clutter.\"}",
+  "elapsedMs": 7206
+}

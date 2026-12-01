@@ -1,0 +1,97 @@
+{
+  "format": 3,
+  "cell": "algebra/university",
+  "fingerprint": "185775890da1c34b81c48a62ea2b0c44945779afc287aca6e5ce3c99eb2d98b7",
+  "turns": [
+    {
+      "raw": "```json\n{\"figures\":[{\"readerMustSee\":\"The reader must see that on the graph of abs(x), the secant from the origin to the left (x = −0.5) has slope −1 and the secant to the right (x = 0.5) has slope 1, so the two sides meet at the origin at a corner with no single slope → slope, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"curve\",\"curves\":[{\"formula\":\"formula\",\"name\":\"curve-title\"}],\"domain\":[-2,2],\"yDomain\":[0,2],\"relations\":[{\"type\":\"slope\",\"from\":3,\"to\":4,\"value\":-1},{\"type\":\"slope\",\"from\":4,\"to\":5,\"value\":1},{\"type\":\"landmark\",\"from\":4,\"label\":\"answer\"}]}}},{\"readerMustSee\":\"The reader must see that the secant slopes stay at −1 for every negative h and at 1 for every positive h, even as h shrinks toward 0, so the left value (−1) and the right value (1) are unequal → comparison, landmark\",\"proposal\":{\"version\":1,\"task\":\"answer\",\"kind\":\"scatter\",\"caption\":\"caption\",\"fields\":{\"datasets\":[\"secants\"],\"relations\":[{\"type\":\"landmark\",\"from\":3,\"label\":\"left\"},{\"type\":\"landmark\",\"from\":4,\"label\":\"right\"},{\"type\":\"comparison\",\"from\":3,\"to\":4,\"operator\":\"unequal\",\"label\":\"answer\"}]}}}]}\n```",
+      "elapsedMs": 16354
+    },
+    {
+      "raw": "[{\"version\":1,\"task\":\"answer\",\"kind\":\"function-plot\",\"caption\":\"caption\",\"fields\":{\"dataset\":\"curve\",\"curves\":[{\"formula\":\"formula\",\"name\":\"curve-title\"}],\"domain\":[-2,2],\"yDomain\":[0,2],\"relations\":[{\"type\":\"slope\",\"from\":2,\"to\":4,\"value\":-1,\"label\":\"left\"},{\"type\":\"slope\",\"from\":4,\"to\":6,\"value\":1,\"label\":\"right\"},{\"type\":\"landmark\",\"from\":4,\"label\":\"answer\"}]}}]",
+      "elapsedMs": 6258
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": null,
+        "ok": false,
+        "requestedKind": null,
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "response-shape",
+            "path": "",
+            "severity": "error",
+            "message": "Expected 1–3 proposals as one JSON array.",
+            "repair": "Return an array with exactly the requested number of proposals."
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "function-plot",
+          "caption": "caption",
+          "fields": {
+            "dataset": "curve",
+            "curves": [
+              {
+                "formula": "formula",
+                "name": "curve-title"
+              }
+            ],
+            "domain": [
+              -2,
+              2
+            ],
+            "yDomain": [
+              0,
+              2
+            ],
+            "relations": [
+              {
+                "type": "slope",
+                "from": 2,
+                "to": 4,
+                "value": -1,
+                "label": "left"
+              },
+              {
+                "type": "slope",
+                "from": 4,
+                "to": 6,
+                "value": 1,
+                "label": "right"
+              },
+              {
+                "type": "landmark",
+                "from": 4,
+                "label": "answer"
+              }
+            ]
+          }
+        },
+        "ok": true,
+        "requestedKind": "function-plot",
+        "kind": "function-plot",
+        "revision": "4d779be6b94e760b6cbb10a658e7e529e3fc66923f46cd44c326a3847e13ac3d",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 7095
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

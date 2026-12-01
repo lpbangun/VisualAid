@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "fingerprint": "f816a55bb79c132a7082586191ee5d9518bc81bf2e6ebf4c7c827333b8fe6a65",
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"strong\",\"reason\":\"The numbered flow goes from Solid grains to Salt solution to Solid salt, with arrows labeled 'The grains dissolve in the water' and 'Removing enough water by evaporation allows visible salt to return'; step 2 says dissolved salt is present even though it can't be seen, which answers both parts of the question; the only layout flaws are that the 'still present' callout sits apart from step 2 and there is an empty panel below it.\"}",
+  "elapsedMs": 7908
+}

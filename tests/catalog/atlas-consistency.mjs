@@ -92,8 +92,8 @@ export async function checkFamily(family) {
                 return [r.x+r.width/2,r.y+r.height/2];
               }; 
               let [x,y] = center();
-              const scroller = el.closest('.va-live-strip');
-              const scrolledOut = scroller && (y < rect(scroller).top || y > rect(scroller).bottom);
+              const scroller = el.closest('.va-live-strip, .p-strip-scroll');
+              const scrolledOut = scroller && (x < rect(scroller).left || x > rect(scroller).right || y < rect(scroller).top || y > rect(scroller).bottom);
               if (scrolledOut || y < 4 || y > innerHeight-160 || x < 4 || x > innerWidth-4) { el.scrollIntoView({block:'center',inline:'center'}); [x,y] = center(); }
               const { name } = data;
               const original = JSON.stringify(rect(f));

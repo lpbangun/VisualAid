@@ -53,7 +53,7 @@ export function render({ x, y, rows, series }, { hue }) {
     }).join('');
     return (!direct && !shared ? seriesKey(hues,rows.map(r=>r.label)):'')+svg(w,bottom+38,`${axisName(y)} by ${axisName(x)}`,axisTitle(left,16,y)+a.markup+
       line(left,bottom,right,bottom,'q-axis')+series.map((s,j)=>text(j?right:start,bottom+24,stageNames?s:j+1,'middle','q-strong','data-va-axis-label=""')).join('')+
-      marks+(direct?endLabels(ends,right,top,bottom):''),{axis:'xy',crosshair:[left,bottom,top],together:!shared})+
+      marks+(direct?endLabels(ends,right,top,bottom):''),{axis:'xy'})+
       (!stageNames ? note(series.map((s,j)=>`${j+1} · ${s}`).join('   /   ')) : '')+
       (shared ? note('Some paths share an endpoint or overlap. Read each pair below.')+`<ul class="q-key q-slope-pairs" aria-label="${e(`${axisName(y)} before and after`)}">${rows.map(r=>`<li><bdi>${e(r.label)}</bdi><strong>${e(r.values.map(v=>formatValue(v)).join(' → '))}</strong></li>`).join('')}</ul>` : '');
   });

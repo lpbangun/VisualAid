@@ -346,3 +346,29 @@ Quantity B 8 retains the checked scatter palette by decision. Quantity A 9 and Q
 - `node --test tests/*.test.mjs` passed **103/103**. `node scripts/catalog-check.mjs --write` and `node scripts/catalog-check.mjs` both passed: 80 kinds, closest simulated hue neighbours 20.0 (threshold 8). No v1/v2 behavior or frozen fixtures changed.
 - `node examples/catalog-atlas/build.mjs` reported no failed examples. `node examples/catalog-a2ui/build.mjs`, `node examples/catalog-explainers/build.mjs` and `node examples/catalog-benchmark/build.mjs` regenerated offline. The benchmark still reports some layout observations; no writer or judge was run.
 - The committed directory contains 154 viewport PNGs, including the follow-up `node examples/catalog-atlas/capture-fix-pass-8.mjs playback predict-reveal before-after` for manual steps, revealed predictions and the 100% divider. In the inspected 100% state the divider grip still stacks its chevrons (Image 33).
+
+## Fix pass 9
+
+The shared inspection row stays in normal flow while idle and reserves one line at both widths. The existing live status panel is used in place if the reading fits onscreen and clears the ring. Otherwise it moves to the farther visible frame edge, with a 12 CSS px tie band, testing the other edge and then a compact side slot if needed. It wraps in opaque paper and never catches pointer events. It keeps the same text, swatches, status semantics and pin state when moving. Touch and keyboard now reveal only clipped selections; hover never scrolls. The atlas keeps its navigation and exposes its occupied top inset to the inspector.
+
+Process panels now name the water/rock transitions on the ring, associate exchange messages with their own arrows in both layouts, and show the current state with a solid outline and filled dot. Furnace routes 4 and 6 use opposite rails and distinct dash patterns. Following a transition reveals the new state. The advanced stage picker and arrows fit on a single row without a repeating key, and shared sequence tokens have a double edge plus a matching label. The three phone projection boxes in the attention diagram preserve whole words. Dashed routes retain their original dash pattern over one continuous focus underlay. Set regions use a dark outline, tint and all the matching set swatches; paired comparisons name the panel and measure. Cage polygons gain a visibly heavier, tinted focus highlight. The advanced surface shows three ticks on each axis at 390. Numeric tables align decimals without printing extra zeros; stacked rectangles have rectangular swatches. Meter features now pick against their admitted locations before the surrounding glass region, and annotated images share the desktop photo/key layout. No source raster or admitted geometry was replaced.
+
+### Screenshot review
+
+Opened the Absolute Learning chosen layout and frozen notebook bar, ramp and sampled-dot pages offline. In the first 1200 × 800 and 390 × 844 captures, the new bar could still meet a tall card in a short visible slice, the last exchange label was clipped, the sparse surface was missing an interior z tick, and the initial pulse leader had no legal route through the other series. Reworked short-slice placements, added room under the last exchange message and reserved slots for the surface ticks. Reviewed paired DPR 2 viewport captures and contact sheets in [fix-pass-9](screenshots/fix-pass-9/), including idle versus active flow and the actual bottom-of-viewport tree and photo selections. The advanced multi-line note now names Pulsed flow and 3 min without an ambiguous crossing leader; it is still printed below the chart, not on the trace.
+
+### Limits and open audit work
+
+- The viewport sweep checks a painted target per mounted specimen/inspection wrapper at the top, middle and bottom at both requested sizes; kinds without inspection have no readout to exercise. Existing exact-datum tests cover additional marks. Not every possible datum, adjacent overlap, control state, camera angle, or browser engine was tested.
+- A viewport that shows less space than the wrapped reading plus the selected geometry cannot show both at full extent. The inspector favours a legal side slot, then keeping the mark centre exposed. A floating edge can still paint over *other* marks in the slice; it cannot intercept their pointer events. This is a limit of the requested overlay, not a claim that every screen position is completely unobscured.
+- Further audit items remain: some Process and Structure keys and spacing, plot annotation/axis refinements and dense series crossings, several 3D/circuit callout placements, and detailed Image pin, crop, grid, comparison, and credit variants. The advanced pulse annotation is explicitly keyed rather than direct. The benchmark still reports layout observations, not fresh writer or judge outcomes. Language/Probe and Quantity A audit files were not present at the final check unless noted below.
+
+### Verification
+
+- `node scripts/catalog-check.mjs --write` and `node scripts/catalog-check.mjs`: passed; no palette change.
+- `node --test tests/*.test.mjs`: 103 passed, none failed or skipped.
+- `node examples/catalog-atlas/build.mjs`, `node examples/catalog-a2ui/build.mjs`, `node examples/catalog-explainers/build.mjs`, and `node examples/catalog-benchmark/build.mjs`: regenerated offline.
+- With `PLAYWRIGHT_MODULE="$HOME/projects/Absolute Learning/node_modules/playwright/index.mjs"`, `node --test tests/catalog/sticky-readout.browser.test.mjs` passed all 3 tests, and `node --test tests/catalog/fix-pass-9.browser.test.mjs` passed the additional diagram, surface tick, exact-value, and meter-feature check at both widths.
+- With the same path, `node examples/catalog-atlas/capture-fix-pass-9.mjs` captured the final pairs.
+
+No installs, network requests, v1/v2 code changes, frozen fixture changes, or pushes.

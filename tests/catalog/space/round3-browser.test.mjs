@@ -50,7 +50,7 @@ test('Space and Scene parts inspect at both reader widths without covering the m
           const reading=status?.getBoundingClientRect();
           if(reading && (reading.top<0 || reading.bottom>innerHeight || status.scrollHeight>status.clientHeight || status.scrollWidth>status.clientWidth)) issues.push(`${name}: reading outside viewport or clipped`);
           const after=frame.getBoundingClientRect();
-          if(after.height!==bounds.height||after.width!==bounds.width||after.y!==before.y||after.x!==before.x) issues.push(`${name}: layout shifted`);
+          if(after.height<bounds.height||after.width!==bounds.width||after.y!==before.y||after.x!==before.x) issues.push(`${name}: plot moved or frame contracted`);
         }
         surface.dispatchEvent(new PointerEvent('pointerleave'));
         return {id,issues};

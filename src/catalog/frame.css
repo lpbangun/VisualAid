@@ -89,7 +89,6 @@
 }
 .va-caption { display: block; font: 600 19px/1.3 var(--va-serif); margin-block: 8px 4px; }
 .va-visual { order: -1; min-inline-size: 0; padding: 16px; background: var(--va-paper-2); border: 1px solid var(--va-grid); border-radius: 12px; }
-.va-visual:has(> [data-va-inspection] > .va-inspect-readout:not([hidden])) { padding-block-end: 1px; }
 .va-visual > svg { display: block; max-inline-size: 100%; block-size: auto; }
 .va-marker { flex: none; fill: var(--va-hue-mark); stroke: var(--va-hue-mark); }
 .va-alt > summary { color: var(--va-ink-2); cursor: pointer; width: fit-content; font-size: 14px; }
@@ -152,8 +151,7 @@
   .va-zero, .va-zero-value, .va-step, .va-passage mark { border-color: currentColor; }
 }
 
-/* Optional chart inspection. The status lane is part of the mounted layout,
-   never added or resized by an individual pointer or keyboard event. */
+/* Optional inspection. The band can wrap downward in normal flow. */
 [data-va-inspection] { position: relative; min-width: 0; }
 .va-frame [data-va-inspection]:focus-visible { outline: 2px solid var(--va-blue-mark); outline-offset: 4px; border-radius: 6px; }
 .va-visual:has(> [data-va-inspection]:focus-visible) { outline:2px solid var(--va-blue-mark); outline-offset:-2px; }
@@ -168,7 +166,7 @@
 }
 .va-inspect-tip {
   position: absolute; z-index: 2; pointer-events: none;
-  width: max-content; max-width: min(290px, calc(100% - 8px)); box-sizing: border-box; overflow-wrap: anywhere;
+  width: max-content; max-width: min(290px, calc(100% - 8px)); box-sizing: border-box; overflow-wrap: normal;
   padding: 7px 10px; border: 1px solid var(--va-rule); border-radius: 6px;
   background: var(--va-paper); color: var(--va-ink);
   font: 14px/1.35 var(--va-sans); font-variant-numeric: lining-nums tabular-nums;
@@ -185,6 +183,11 @@
 .va-inspect-swatch[data-va-glyph="bar"] { border-radius:50% / 30%; }
 .va-inspect-swatch:is([data-va-glyph="frame"],[data-va-glyph="pin"]) { box-sizing:border-box; background:var(--va-paper); border:1.5px solid var(--va-hue-ink); }
 .va-inspect-swatch[data-va-glyph="pin"] { border-radius:50%; }
+.va-inspect-swatch.va-inspect-trace { display:inline-grid; position:relative; flex-basis:32px; inline-size:32px; block-size:12px; place-items:center; background:transparent; }
+.va-inspect-trace svg { position:absolute; inset:0; }
+.va-inspect-trace > .va-inspect-swatch { inline-size:9px; block-size:9px; z-index:1; }
+.va-inspect-swatch[data-va-glyph="box"] { background:var(--va-hue-tint); border:1px solid var(--va-hue-ink); }
+.va-inspect-swatch[data-va-glyph="whisker"] { block-size:2px; background:var(--va-hue-ink); }
 .va-inspect-peers { border-block-start: 1px solid var(--va-grid); margin-block-start: 5px; padding-block-start: 5px; }
 .va-inspect-tip[data-va-caret]::after {
   content: ''; position: absolute; width: 8px; height: 8px; rotate: 45deg;
@@ -204,20 +207,22 @@
 .va-inspect-row:not(:has(.va-inspect-number)) > :not(:only-child):first-child { min-inline-size: min-content; max-inline-size: 44%; overflow-wrap: normal; }
 .va-inspect-row:not(:has(.va-inspect-number)) > :last-child { text-align: start; }
 .va-inspect-readout {
-  position: relative; block-size: 35px; margin-block-start: 8px;
+  position: relative; min-block-size: 35px; margin-block-start: 8px; overflow-anchor: none;
 }
 .va-inspect-panel {
-  position: absolute; inset: auto 0 0; box-sizing: border-box; min-block-size: 100%;
-  border-block-start: 1px solid var(--va-grid); border-radius: 0 0 11px 11px;
-  padding: 8px 16px; background: var(--va-paper);
+  position: relative; box-sizing: border-box;
+  border-block: 1px solid var(--va-grid);
+  padding: 7px 10px 8px; background: var(--va-paper);
   font: 14px/18px var(--va-sans); font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'calt' 0;
   overflow-wrap: anywhere; color: var(--va-ink); pointer-events: none;
 }
 .va-inspect-panel[data-va-edge] {
-  z-index: 3; translate: 0 var(--va-readout-shift, 0px);
-  border-block: 1px solid var(--va-grid); border-radius: 0;
+  position: absolute; inset: 0 0 auto; z-index: 3; translate: 0 var(--va-readout-shift, 0px);
 }
 .va-inspect-panel[hidden] { display: none; }
+.va-inspect-overlay .va-inspect-halo[data-va-cell-ring] { stroke-width:3; }
+.va-inspect-status > .va-inspect-trace.va-inspect-swatch:not([hidden]) { display:inline-grid; inline-size:32px; }
 .va-inspect-stage { color: var(--va-ink-3); }
 .va-inspect-status-name { font-weight: 650; }
 .va-inspect-status > .va-inspect-swatch:not([hidden]) { display:inline-block; inline-size:10px; margin-inline-end:6px; vertical-align:1px; }

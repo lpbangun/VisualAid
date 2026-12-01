@@ -105,6 +105,7 @@ export function mount(root) {
     host.setAttribute('aria-description', `Arrow keys inspect parts. Home and End jump to the first and last part.${traces ? ' Shift and left or right traces the selected curve.' : ''} Enter pins; Escape releases.`);
     let plot, active, overlay, edgeOverlay, pinned = false, cursor;
     const visual = host.closest('.va-probe-inner, .va-visual') ?? host;
+    const bandFrame = host.closest('.va-control-panel') ?? visual;
     const allPlots=direct || host.hasAttribute('data-va-inspect-all');
     const removeOverlay = () => { overlay?.remove(); edgeOverlay?.remove(); overlay = edgeOverlay = undefined; };
     const selectKeys = r => keyNodes.forEach(el => {
@@ -150,32 +151,32 @@ export function mount(root) {
       if (!active || silent) return;
       const row = readout.getBoundingClientRect();
       const view = viewport();
-      const frame = visual.getBoundingClientRect();
-      const top = Math.max(view.top, frame.top + visual.clientTop);
-      const bottom = Math.min(view.bottom, frame.bottom - visual.clientTop);
+      const frame = bandFrame.getBoundingClientRect();
+      const top = Math.max(view.top, frame.top + bandFrame.clientTop);
+      const bottom = Math.min(view.bottom, frame.bottom - bandFrame.clientTop);
       panel.hidden = bottom <= top;
       if (panel.hidden) return;
-      // The edge treatment adds a second hairline; exclude it when measuring
-      // the normal position, so transitions between modes can't oscillate.
       panel.style.removeProperty('left');
       panel.style.removeProperty('width');
-      const height = panel.offsetHeight - Number(!!edge);
-      const natural = {left:row.left, right:row.right, top:row.bottom-height, bottom:row.bottom};
+      const height = panel.getBoundingClientRect().height;
+      const natural = {left:row.left, right:row.right, top:row.top, bottom:row.top+height};
       const m = plot.svg?.getScreenCTM(), b = active.el.getBoundingClientRect();
       const anchor = m ? point(m, active.traceAt?.x ?? active.x, active.traceAt?.y ?? active.y) :
         {x:(b.left+b.right)/2, y:(b.top+b.bottom)/2};
       const rings = [...(overlay?.querySelectorAll('.va-inspect-ring') ?? []), ...(edgeOverlay?.querySelectorAll('.va-inspect-ring') ?? [])];
       const ringBoxes = rings.length ? rings.map(el => padBox(el.getBoundingClientRect(), 3)) : [padBox(markBounds(plot,active),6)];
-      const clear = box => !ringBoxes.some(ring => overlaps(box, ring, 1));
-      if (contains(view,natural) && contains(view,row) && clear(natural)) {
+      const keepClear = [...ringBoxes, ...[...visual.querySelectorAll('[data-va-readout-obstacle]')].filter(isVisible).map(el=>el.getBoundingClientRect())];
+      const clear = box => !keepClear.some(obstacle => overlaps(box, obstacle, 1));
+      if (contains(view,natural) && clear(natural)) {
         setEdge();
         return;
       }
-      const h = height + 1;
-      const candidate = y => ({left:row.left, right:row.right, top:y, bottom:y+h});
-      const options = {top:candidate(top), bottom:candidate(bottom-h)};
+      const candidate = y => ({left:row.left, right:row.right, top:y, bottom:y+height});
+      const options = {top:candidate(top), bottom:candidate(bottom-height)};
       const grade = box => Number(contains(view,box))*4 + Number(clear(box))*2 + Number(anchor.y < box.top || anchor.y > box.bottom || anchor.x < box.left || anchor.x > box.right);
-      const preference = anchor.y - (top+bottom)/2;
+      const partTop = Math.min(...ringBoxes.map(b=>b.top));
+      const partBottom = Math.max(...ringBoxes.map(b=>b.bottom));
+      const preference = ((bottom-partBottom) - (partTop-top)) / -2;
       // A legal edge always beats one covering the ring. Remember the last
       // edge near the midpoint, but never preserve a collision for hysteresis.
       const next = grade(options.top) !== grade(options.bottom) ? (grade(options.top) > grade(options.bottom) ? 'top' : 'bottom') :
@@ -190,17 +191,27 @@ export function mount(root) {
           const width = end-start;
           if (width<140 || start<view.left || end>view.right) continue;
           panel.style.width = `${width}px`;
-          const h = panel.offsetHeight + Number(!edge);
+          const h = panel.getBoundingClientRect().height;
           if (h > bottom-top) continue;
           const y = next==='top' ? top : bottom-h;
           const box = {left:start,right:end,top:y,bottom:y+h};
           if (!clear(box)) continue;
-          setEdge(next,box.bottom-row.bottom,start-row.left,width);
+          setEdge(next,box.top-row.top,start-row.left,width);
           return;
         }
         panel.style.removeProperty('width');
       }
-      setEdge(next, options[next].bottom-row.bottom);
+      if (!clear(options[next]) || bottom-top < height) {
+        // A sliver of card may be shorter than the reading. Prefer available
+        // viewport space outside the card to covering the selected part.
+        const outside = [[next, next==='top' ? view.top : view.bottom-height],
+          [next==='top' ? 'bottom' : 'top', next==='top' ? view.bottom-height : view.top]];
+        for (const [side,y] of outside) {
+          const box = candidate(y);
+          if (contains(view,box) && clear(box)) { setEdge(side,y-row.top); return; }
+        }
+      }
+      setEdge(next, options[next].top-row.top);
     }
     function onScroll() {
       if (scrollFrame) return;
@@ -255,7 +266,7 @@ export function mount(root) {
       const cursorBox = cursor && padBox({left:cursor.x,right:cursor.x,top:cursor.y,bottom:cursor.y},7);
       const occupied = [...avoid, ...marks, mark, panel.getBoundingClientRect(), ...(cursorBox ? [cursorBox] : [])];
       const segments = [];
-      for (const el of p.svg?.querySelectorAll('polyline.q-trace, line[data-va-inspect-obstacle], polyline[data-va-inspect-obstacle], .va-axis path, path[data-va-inspect-obstacle]') ?? []) {
+      for (const el of p.svg?.querySelectorAll('polyline.q-trace, line[data-va-inspect-obstacle], polyline[data-va-inspect-obstacle], .va-axis path, line.q-base, path[data-va-inspect-obstacle]') ?? []) {
         if (!isVisible(el)) continue;
         const m = el.getScreenCTM();
         if (!m) continue;
@@ -277,7 +288,7 @@ export function mount(root) {
       if (!r.readoutOnly && !media && !p.surface.matches('canvas')) for (const width of ['', '205px']) {
         tip.style.inlineSize = width;
         const {width:w,height:h} = tip.getBoundingClientRect();
-        if (w > bounds.right-bounds.left || h > bounds.bottom-bounds.top) continue;
+        if (w > bounds.right-bounds.left || h > bounds.bottom-bounds.top || tip.scrollWidth > tip.clientWidth) continue;
         const gap = 10, N = mark.top-h-gap, S = mark.bottom+gap, W = mark.left-w-gap, E = mark.right+gap;
         const cx = clamp(anchor.x-w/2,bounds.left,bounds.right-w), cy = clamp(anchor.y-h/2,bounds.top,bounds.bottom-h);
         const options = [[cx,N,'bottom'],[cx,S,'top'],[W,cy,'right'],[E,cy,'left'],[W,N,'right'],[E,N,'left'],[W,S,'right'],[E,S,'left']];
@@ -365,7 +376,23 @@ export function mount(root) {
         const x=r.axisX ?? r.x, y=r.axisY ?? r.y;
         // The axes remain readable at every datum. Give exact values in the
         // readout instead of showing chips only at some positions.
-        overlay.append(shape('path', { class: 'va-inspect-guide', d: `M ${left} ${y} H ${x} M ${x} ${top} V ${bottom}` }));
+        const inverse = ctm.inverse();
+        const labels = [...p.svg.querySelectorAll('text, foreignObject')].filter(isVisible).map(el => {
+          const b=padBox(el.getBoundingClientRect(),4);
+          return [point(inverse,b.left,b.top),point(inverse,b.right,b.bottom)];
+        });
+        const guide = (start,end,blocked,segment) => {
+          let d='';
+          for (const [a,b] of blocked.sort((u,v)=>u[0]-v[0])) {
+            if (b<=start || a>=end) continue;
+            if (a>start) d+=segment(start,a);
+            start=Math.max(start,b);
+          }
+          return d+(start<end ? segment(start,end) : '');
+        };
+        const h=guide(left,x,labels.filter(([a,b])=>a.y<=y&&y<=b.y).map(([a,b])=>[a.x,b.x]),(a,b)=>`M ${a} ${y} H ${b} `);
+        const v=guide(top,bottom,labels.filter(([a,b])=>a.x<=x&&x<=b.x).map(([a,b])=>[a.y,b.y]),(a,b)=>`M ${x} ${a} V ${b} `);
+        overlay.append(shape('path', { class: 'va-inspect-guide', d:h+v }));
       }
       if (r.traceAt) {
         const { x, y, labelRadius = 5 } = r.traceAt;
@@ -423,8 +450,11 @@ export function mount(root) {
           const transformAttr = `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e} ${matrix.f})`;
           const pad = 3.5 / (Math.hypot(transform.a,transform.b) || 1);
           if (el.localName==='rect') {
-            for (const k of ['x','y']) attrs[k]=Number(attrs[k]??0)-pad;
-            for (const k of ['width','height']) attrs[k]=Number(attrs[k])+2*pad;
+            // A dense cell owns only its own ink. Centre the focus stroke
+            // just inside its boundary instead of extending to other cells.
+            const n = r.cell ? -Math.min(1.5 / (Math.hypot(transform.a,transform.b) || 1), Number(attrs.width)/4, Number(attrs.height)/4) : pad;
+            for (const k of ['x','y']) attrs[k]=Number(attrs[k]??0)-n;
+            for (const k of ['width','height']) attrs[k]=Number(attrs[k])+2*n;
           } else if (el.localName==='circle') attrs.r=Number(attrs.r)+pad;
           else if (el.localName==='ellipse') for (const k of ['rx','ry']) attrs[k]=Number(attrs[k])+pad;
           else if (el.hasAttribute('data-va-ring-expand')) {
@@ -432,7 +462,7 @@ export function mount(root) {
             const sx=1+2*pad/b.width, sy=1+2*pad/b.height;
             attrs.transform=`translate(${b.x+b.width/2} ${b.y+b.height/2}) scale(${sx} ${sy}) translate(${-b.x-b.width/2} ${-b.y-b.height/2})`;
           }
-          ringLayer.append(shape(el.localName, { ...attrs, class:cls, transform:`${transformAttr}${attrs.transform ? ` ${attrs.transform}` : ''}`,
+          ringLayer.append(shape(el.localName, { ...attrs, class:cls, ...(r.cell ? {'data-va-cell-ring':''} : {}), transform:`${transformAttr}${attrs.transform ? ` ${attrs.transform}` : ''}`,
             ...(el.hasAttribute('data-va-region-highlight') ? {'data-va-region-highlight':el.dataset.vaRegionHighlight} : {}) }));
         }
       }
@@ -452,6 +482,14 @@ export function mount(root) {
         swatch.dataset.vaHue = media || hue==='neutral' ? 'blue' : hue;
         swatch.toggleAttribute('data-va-neutral', !!r.neutral || hue==='neutral');
         swatch.dataset.vaGlyph = media ? 'pin' : r.glyph ?? ({green:'chevron',violet:'diamond',amber:'frame',magenta:'bar',orange:'hexagon',teal:'circle',red:'triangle'}[hue] ?? 'square');
+        if (r.lineDash) {
+          const sample=shape('svg',{width:32,height:12,viewBox:'0 0 32 12','aria-hidden':'true'});
+          sample.append(shape('path',{d:'M1 6H31',stroke:'var(--va-hue-mark)','stroke-width':2.5,'stroke-dasharray':r.lineDash}));
+          const marker = make('span','va-inspect-swatch'); marker.dataset.vaGlyph=swatch.dataset.vaGlyph;
+          swatch.removeAttribute('data-va-glyph');
+          swatch.classList.add('va-inspect-trace');
+          swatch.append(sample, marker);
+        }
         return swatch;
       });
       head.append(...swatches, make('bdi', '', r.name || r.rows.at(-1)?.[0] || 'Reading'));
@@ -569,8 +607,8 @@ export function mount(root) {
         const nearby = p.records.filter(r=>r.feature && isVisible(r.el)).map(r=>{
           const a=point(m,...r.feature);
           return {r,d:Math.hypot(a.x-e.clientX,a.y-e.clientY)};
-        }).sort((a,b)=>a.d-b.d)[0];
-        if (nearby?.d<=18) return nearby.r;
+        }).filter(({r,d})=>d<=(r.featureRadius??18)).sort((a,b)=>a.d-b.d)[0];
+        if (nearby) return nearby.r;
         const region = [...p.svg.querySelectorAll('.im-region-hit')].filter(el=>el.isPointInFill(local)).map(el=>{
           const b=el.getBBox(); return {key:el.dataset.vaLink,area:b.width*b.height};
         }).sort((a,b)=>a.area-b.area)[0];
@@ -699,11 +737,12 @@ export function mount(root) {
       show(entries.find(({ r }) => r === next).p, next, true);
     });
     function alignReadout() {
-      if (visual === host || !isVisible(host)) return;
-      const content = host.getBoundingClientRect(), outer = visual.getBoundingClientRect();
-      const left = outer.left + visual.clientLeft;
+      if (bandFrame === host || !isVisible(host)) return;
+      const content = host.getBoundingClientRect(), outer = bandFrame.getBoundingClientRect();
+      const {paddingLeft,paddingRight} = win.getComputedStyle(bandFrame);
+      const left = outer.left + bandFrame.clientLeft + parseFloat(paddingLeft);
       readout.style.marginLeft = `${left - content.left - host.clientLeft - parseFloat(win.getComputedStyle(host).paddingLeft)}px`;
-      readout.style.width = `${visual.clientWidth}px`;
+      readout.style.width = `${bandFrame.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight)}px`;
     }
     alignReadout();
     const observer = new win.ResizeObserver(() => {

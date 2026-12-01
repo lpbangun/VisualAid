@@ -22,14 +22,16 @@ async function examine(page, figure, info) {
       const host=el.closest('[data-va-inspection]');
       host.dispatchEvent(new PointerEvent('pointerleave'));
       el.scrollIntoView({block:'center',inline:'nearest'});
-      const b=el.getBoundingClientRect(), initial=f.getBoundingClientRect();
+      const b=el.getBoundingClientRect();
+      const row=host.querySelector('.va-inspect-readout'), reserved=row?.offsetHeight ?? 0;
       const x=b.x+b.width/2, y=b.y+b.height/2;
       document.elementFromPoint(x,y)?.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:x,clientY:y,pointerType:'mouse'}));
       const popup=host.querySelector(':scope > .va-inspect-tip:not([hidden])') ?? host.querySelector('.va-inspect-status');
-      const after=f.getBoundingClientRect();
+      const after=el.getBoundingClientRect();
       if (!el.hasAttribute('data-va-focused')) issues.push(`wrong focus on mark ${i}: ${JSON.parse(el.dataset.vaPartDatum ?? el.dataset.vaDatum).name}`);
       else if (!popup || intersects(b,popup.getBoundingClientRect())) issues.push(`readout overlaps mark ${i}`);
-      if (['width','height','x','y'].some(key=>Math.abs(after[key]-initial[key])>.25)) issues.push(`hover shifted figure at mark ${i}`);
+      if (['width','height','x','y'].some(key=>Math.abs(after[key]-b[key])>.25)) issues.push(`hover moved mark ${i}`);
+      if (row?.offsetHeight>reserved && row.getBoundingClientRect().top<b.bottom) issues.push(`readout grew over mark ${i}`);
     }
     if (!visible) issues.push('no inspectable parts');
     return issues;

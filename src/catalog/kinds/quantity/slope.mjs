@@ -5,6 +5,7 @@ import { dataExample } from '../../reference/examples.mjs';
 import { align, altOf, bindSeries, exactFallback as fallback, result, round, seriesIds, signed } from '../../lib/quantity/data.mjs';
 import { axisTitle, dot, dotGlyph, e, hueGroup, line, note, reading, record, responsive, seriesKey, svg, text, verticalAxis, widthOf } from '../../lib/quantity/chart.mjs';
 
+import { horizontalRelations, relationPath } from '../../lib/relation-drawing.mjs';
 import { endLabels, xyStyles } from '../../lib/quantity/xy.mjs';
 
 export const id = 'slope';
@@ -23,7 +24,7 @@ export const styles = xyStyles(id)+`
 [data-va-kind="slope"] .q-slope-pairs li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 10px; border-block-start:1px solid var(--va-grid); padding:4px 0; }
 @container (min-width:450px) { [data-va-kind="slope"] .q-slope-pairs { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 `;
-export function render({ x, y, rows, series }, { hue }) {
+export function render({ x, y, rows, series, relationMarks }, { hue }) {
   const palette = seriesHues(hue.id,4);
   const shared = [0, 1].some(j => new Set(rows.map(r => r.values[j])).size < rows.length);
   const hues = rows.map((_,i)=>palette[shared ? 0 : i%palette.length]);
@@ -37,6 +38,7 @@ export function render({ x, y, rows, series }, { hue }) {
     const paths = new Set(), endpoints = [new Set(), new Set()];
     const values=rows.flatMap(r=>r.values), low=Math.min(...values), high=Math.max(...values);
     const a=verticalAxis([low-((high-low || 1)*.05),high],left,right,top,bottom,{divisions:5,skipBottom:true});
+    const rail=horizontalRelations(relationMarks,{width:w,top:bottom+43,attached:true,anchor:p=>[p.series?right:start]});
     const ends=rows.map((r,i)=>({x:right,y:a.scale(r.values[1]),name:label(r),h:hues[i]}));
     const marks=rows.map((r,i)=>{
       const h=hues[i], [before,after]=r.values.map(a.scale);
@@ -51,9 +53,19 @@ export function render({ x, y, rows, series }, { hue }) {
           (showValue ? text(xx+(j?10:-9),yy+5,formatValue(v),j?'start':'end','q-value q-end-value'):'');
       }).join(''));
     }).join('');
-    return (!direct && !shared ? seriesKey(hues,rows.map(r=>r.label)):'')+svg(w,bottom+38,`${axisName(y)} by ${axisName(x)}`,axisTitle(left,16,y)+a.markup+
+    const brackets=(relationMarks??[]).map(r=>{
+      const p=op=>[op.series?right:start,a.scale(op.value)];
+      const [x,y]=p(r.a);
+      if(!r.b) return relationPath(r,[[x,y],[x-8,y-7],[x-15,y-7]]);
+      const [u,v]=p(r.b);
+      const edge=x-35;
+      const d=y<v?-12:12;
+      const ps=x===u?[[x,y],[x,y+d],[edge,y+d],[edge,v-d],[u,v-d],[u,v]]:[[x,y],[x,y-8],[u,v-8],[u,v]];
+      return relationPath(r,ps);
+    }).join('');
+    return (!direct && !shared ? seriesKey(hues,rows.map(r=>r.label)):'')+svg(w,bottom+(rail.offset?43+rail.offset:38),`${axisName(y)} by ${axisName(x)}`,axisTitle(left,16,y)+a.markup+
       line(left,bottom,right,bottom,'q-axis')+series.map((s,j)=>text(j?right:start,bottom+24,stageNames?s:j+1,'middle','q-strong','data-va-axis-label=""')).join('')+
-      marks+(direct?endLabels(ends,right,top,bottom):''),{axis:'xy'})+
+      marks+brackets+(direct?endLabels(ends,right,top,bottom):'')+rail.body,{axis:'xy'})+
       (!stageNames ? note(series.map((s,j)=>`${j+1} · ${s}`).join('   /   ')) : '')+
       (shared ? note('Some paths share an endpoint or overlap. Read each pair below.')+`<ul class="q-key q-slope-pairs" aria-label="${e(`${axisName(y)} before and after`)}">${rows.map(r=>`<li><bdi>${e(r.label)}</bdi><strong>${e(r.values.map(v=>formatValue(v)).join(' → '))}</strong></li>`).join('')}</ul>` : '');
   });

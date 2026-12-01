@@ -106,7 +106,7 @@ export function mount(root) {
     let plot, active, overlay, edgeOverlay, pinned = false, cursor;
     const visual = host.closest('.va-probe-inner, .va-visual') ?? host;
     const bandFrame = host.closest('.va-control-panel') ?? visual;
-    const allPlots=direct || host.hasAttribute('data-va-inspect-all');
+    const allPlots=direct || host.hasAttribute('data-va-inspect-all') || dom.some(r=>r.relationMark);
     const removeOverlay = () => { overlay?.remove(); edgeOverlay?.remove(); overlay = edgeOverlay = undefined; };
     const selectKeys = r => keyNodes.forEach(el => {
       el.toggleAttribute(el.hasAttribute('data-va-inspect-key') ? 'data-va-key-focused' : 'data-va-linked', !!r && linked(el, r));
@@ -590,7 +590,16 @@ export function mount(root) {
       const relationHit = e.target.closest('[data-va-relation][data-va-datum]');
       if (relationHit) {
         const matched=p.records.find(r=>r.el===relationHit && r.relationMark);
-        if (matched) return matched;
+        if (matched) {
+          const m=p.svg?.getScreenCTM();
+          // A short leader can touch a dot without taking away its original
+          // hover target. An explicit label hit still selects the relation.
+          const operand=m&&p.records.find(r=>!r.relationMark&&!r.route&&!r.geometry&&Number.isFinite(r.x)&&Number.isFinite(r.y)&&(()=>{
+            const a=point(m,r.x,r.y);
+            return Math.hypot(a.x-e.clientX,a.y-e.clientY)<4;
+          })());
+          return operand || matched;
+        }
       }
       if (direct || dedicated || !p.svg) {
         const target = e.target.closest('[data-va-datum], [data-va-part-datum]');

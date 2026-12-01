@@ -5,7 +5,7 @@
   "a2ui": { "protocol": "1.0", "componentPrefix": "Va" },
 
   "surfaces": { "paper": "#ffffff", "paper-2": "#f7f8fa", "paper-3": "#eef1f5" },
-  "ink": { "ink": "#12151a", "ink-2": "#2b303a", "ink-3": "#4a5262", "muted": "#5a6373", "rule": "#7a8394", "grid": "#dfe3e9" },
+  "ink": { "ink": "#12151a", "ink-2": "#2b303a", "ink-3": "#4a5262", "muted": "#5a6373", "rule": "#7a8394", "grid": "#dfe3e9", "relation": "#2b303a" },
   "thresholds": { "textContrast": 4.5, "markContrast": 3, "cvdDeltaE": 8, "normalDeltaE": 15 },
 
   "hues": [

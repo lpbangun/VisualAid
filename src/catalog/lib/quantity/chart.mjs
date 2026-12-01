@@ -21,7 +21,7 @@ const advances = [23,32,53,63,64,84,65,32,36,36,54,66,33,45,31,37,66,66,66,66,66
 export const widthOf = (str, font = 14) => Array.from(String(str)).reduce((a,c)=>a+(advances[c.charCodeAt(0)-32] ?? 105),0) * font / 100;
 export const fits = (str, space, font) => widthOf(str, font) <= space;
 export const svg = (w, h, label, body, inspect = {}) => `<svg class="q-chart" role="img" aria-label="${e(label)}" width="${w}" height="${size(h)}" viewBox="0 0 ${w} ${size(h)}" ${inspectionPlot(inspect)}>${body}</svg>`;
-export const responsive = draw => `<div class="q-responsive" data-va-inspection><div class="q-narrow">${draw(320, true)}</div><div class="q-wide">${draw(560, false)}</div><div class="q-full">${draw(700, false)}</div></div>`;
+export const responsive = (draw, inline = '') => `<div class="q-responsive" data-va-inspection><div class="q-narrow">${draw(320, true)}</div><div class="q-wide">${draw(560, false)}</div><div class="q-full">${draw(700, false)}</div>${inline}</div>`;
 export const key = labels => `<ol class="q-key" aria-label="Keyed labels">${labels.map(s => `<li><bdi>${e(s)}</bdi></li>`).join('')}</ol>`;
 export function titleLines(measure, max = Infinity) {
   const title = measure.label.toLowerCase() === measure.unit?.toLowerCase() ? measure.label : axisName(measure), lines = [];

@@ -37,6 +37,8 @@ export const styles = chartStyles(id, `
 & .q-cell-light .va-marker { fill:var(--va-ink); stroke:var(--va-ink); }
 & .q-part-key .q-part-swatch { inline-size:16px; block-size:16px; }
 `);
+import { horizontalRelations, relationPath, selectedOperands } from '../../lib/relation-drawing.mjs';
+
 export function render({ mode, name, total, unit, parts, relationMarks }, { hue }) {
   const groups=relationMarks?.filter(r=>r.type==='group' && r.size) ?? [];
   const hues = seriesHues(hue.id, parts.length);
@@ -55,7 +57,11 @@ export function render({ mode, name, total, unit, parts, relationMarks }, { hue 
         return record(rect(x+1,y+1,cell-2,cell-2,'q-bar'),cx,cy,s,p.label,h,[...rows(p),['Square',`${j+1} of ${p.cells}`]],{glyph:'square',hit:[x,y,x+cell,y+cell]})+
           `<g class="${ink}" pointer-events="none">${atMarker(h,cx,cy,8)}</g>`;
       }).join(''))).join('');
-      return legend+svg(w,10*cell+21,label,cells)+note('One square ≈ 1 percentage point (largest-remainder rounding).');
+      const rail=horizontalRelations(relationMarks,{width:w,top:10*cell+19,anchor:p=>{
+        const index=parts.slice(0,p.row-1).reduce((sum,part)=>sum+part.cells,0);
+        return [left+cell*(index%10+.5),8+cell*Math.floor(index/10)-4];
+      }});
+      return legend+svg(w,10*cell+21+rail.offset,label,cells+rail.body)+note('One square ≈ 1 percentage point (largest-remainder rounding).');
     }
     const direct = parts.every(p=>fits(p.label,p.share*w-4) && fits(labelFor(p),p.share*w-4));
     let left=0;
@@ -72,7 +78,19 @@ export function render({ mode, name, total, unit, parts, relationMarks }, { hue 
       return hueGroup(h,record(mark,cx,60,i,p.label,h,rows(p),{glyph:'square'})+divisions+(direct ? text(cx,32,p.label,'middle','q-strong q-ink')+
         text(cx,100,labelFor(p),'middle','q-value') : bw >= 14 ? `<g class="${ink}" pointer-events="none">${atMarker(h,cx,60,12)}</g>` : ''));
     }).join('');
-    return (direct?'':legend)+svg(w,direct?111:89,label,segments);
+    const outer=direct?111:89;
+    const position=(p,r)=>{
+      const start=parts.slice(0,p.row-1).reduce((sum,part)=>sum+part.share,0)*w;
+      const size=parts[p.row-1].share*w;
+      return start+(r.type==='group'?(p.row===r.a.row?2:size-2):size/2);
+    };
+    const brackets=(relationMarks??[]).map((r,i)=>{
+      const points=selectedOperands(r), first=position(points[0],r), last=position(points.at(-1),r), base=42;
+      const y=base-7-i*4;
+      return relationPath(r,first===last?[[first,base],[first,y],[first+5,y]]:[[first,base],[first,y],[last,y],[last,base]]);
+    }).join('');
+    const rail=horizontalRelations(relationMarks,{width:w,top:outer,attached:true,anchor:(p,r)=>[position(p,r)]});
+    return (direct?'':legend)+svg(w,outer+rail.offset,label,segments+brackets+rail.body);
   });
 }
 export const examples = [

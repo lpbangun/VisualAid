@@ -3,7 +3,6 @@ import { rejectMarkup, validateFields } from './schema.mjs';
 import { hueById, tokens } from './tokens.mjs';
 import { bindKind, schemaWithRelations } from './lib/relations.mjs';
 import { renderWithRelations } from './lib/relation-drawing.mjs';
-import { mount as inspect } from './lib/inspect.mjs';
 
 const lookups = ['claim', 'entity', 'relation', 'dataset', 'asset', 'textTable', 'matrix', 'code', 'codeEntity'];
 export const replayLookups = Object.freeze(lookups);
@@ -34,9 +33,7 @@ export function createMountRuntime({ entries, capabilities = [], computeLive, re
     const entry = entries.get(kind);
     if (!caps.has('render.interact') || !root || !canUse(entry)) return undefined;
     if (entry.requires.includes('compute.live') && !computeLive) return undefined;
-    const tracks = spec?.relationMarks || spec?.relationTracks ? [...root.querySelectorAll('[data-va-relation-tracks]')]
-      .filter(t=>t.closest('.va-visual, .va-probe-inner') === root) : [];
-    if (!entry.module.mount && !tracks.length) return undefined;
+    if (!entry.module.mount) return undefined;
     const runtime = { mountKind, recompile, reducedMotion: reducedMotion === true };
     if (kind === 'parameter-probe') {
       // The parameter control passes the exact child spec from its compiled
@@ -62,8 +59,7 @@ export function createMountRuntime({ entries, capabilities = [], computeLive, re
     };
     const cleanup = entry.module.mount?.(root, spec, Object.freeze(runtime));
     if (entry.module.mount && typeof cleanup !== 'function') throw new TypeError(`Expected a mount cleanup for ${kind}.`);
-    const tracksCleanup = tracks.map(node=>inspect(node));
-    return () => { tracksCleanup.forEach(dispose=>dispose()); cleanup?.(); };
+    return cleanup;
   }
   return Object.freeze({ mountKind, recompile });
 }

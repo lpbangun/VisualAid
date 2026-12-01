@@ -28,7 +28,9 @@ export function compile({ dataset }, ctx) {
   return { spec: { title: data.title, unit: data.y.unit, total: totalText, portions }, alt, diagnostics: [] };
 }
 
-export function render({ title, unit, total, portions }) {
+import { operandEdge, relationNotes, relationOperand } from '../../lib/relation-drawing.mjs';
+
+export function render({ title, unit, total, portions, relationMarks }) {
   const fractions = portions.map(({ start,end }) => end-start);
   const minimum = Math.min(.07, .8/portions.length);
   const narrow = fractions.map(value => value < minimum);
@@ -37,10 +39,13 @@ export function render({ title, unit, total, portions }) {
   const tracks = fractions.map((f,i) => `${100*(narrow[i]?minimum:f/remainder*(1-minimum*promoted))}%`).join(' ');
   const slices = portions.map(({label, note, value}, i) => {
     const hue = palette(i,portions.length), n=i+1;
-    const rect = part(`<div class="st-slice" data-va-hue="${hue.id}">${narrow[i]?'':`<span class="st-slice-number">${n}</span><span class="st-slice-direct">${n} · ${text(label)}<br>${escape(formatValue(value,unit))}</span>`}</div>`, n,label,[['Size',value,unit],['Description',note?.endsWith('is one category in the source.') ? null : note]], {order:i,hue:hue.id,readoutOnly:true});
-    return `<div class="st-slice-column">${rect}${narrow[i]?`<span ${link(n)} class="st-leader" data-va-hue="${hue.id}">${n}</span>`:''}</div>`;
+    const marks=relationOperand(relationMarks,i), grouped=marks.find(r=>r.type==='group'&&r.size);
+    const rect = part(`<div class="st-slice" data-va-hue="${hue.id}">${narrow[i]||grouped?'':`<span class="st-slice-number">${n}</span><span class="st-slice-direct">${n} · ${text(label)}<br>${escape(formatValue(value,unit))}</span>`}</div>`, n,label,[['Size',value,unit],['Description',note?.endsWith('is one category in the source.') ? null : note]], {order:i,hue:hue.id,readoutOnly:true});
+    const count=grouped ? value/grouped.size : 1;
+    const cuts=count>1 ? `<span class="va-rel-cuts" aria-hidden="true">${Array.from({length:count-1},(_,i)=>`<i style="left:${100*(i+1)/count}%"></i>`).join('')}</span>` : '';
+    return `<div class="st-slice-column"${operandEdge(marks)}>${rect}${cuts}${narrow[i]?`<span ${link(n)} class="st-leader" data-va-hue="${hue.id}">${n}</span>`:''}</div>`;
   }).join('');
-  return diagram(`<div class="st-split-title" data-va-axis-label>${text(title)}<strong>${text(total)} total</strong></div><div class="st-slice-track" ${domPlot} style="grid-template-columns:${tracks}">${slices}</div>
+  return diagram(`<div class="st-split-title" data-va-axis-label>${text(title)}<strong>${text(total)} total</strong></div><div class="st-slice-track" ${domPlot} style="grid-template-columns:${tracks}">${slices}</div>${relationNotes(relationMarks)}
     ${promoted?'<p class="st-slice-note" data-va-axis-label>Leader marks a slice widened for visibility.</p>':''}
     <ol class="diagram-key" aria-label="Slices, left to right">${portions.map(({label,value},i) => `<li class="diagram-key-row" ${link(i+1)}>${chip(palette(i,portions.length),i+1)}<div><strong>${text(label)}</strong> · <span class="st-amount">${escape(formatValue(value,unit))}</span></div></li>`).join('')}</ol>`, title, 'st-split-sheet');
 }

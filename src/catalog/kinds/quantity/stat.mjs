@@ -18,10 +18,15 @@ export function compile({ dataset, headline, comparison }, ctx) {
     [['Headline', spec.current.label, formatValue(a.y, d.y.unit)], ['Comparison', spec.baseline.label, formatValue(b.y, d.y.unit)]]),
     paragraph(`Headline minus comparison: ${signed(spec.delta, deltaUnit(spec.unit))}${spec.unit === '%' ? ' (percentage points)' : ''}.`)]);
 }
-export function render({ title, measure, current, baseline, unit, delta, basis }) {
+import { operandEdge, relationNotes, relationPart } from '../../lib/relation-drawing.mjs';
+export { mount } from '../../lib/inspect.mjs';
+
+export function render({ title, measure, current, baseline, unit, delta, basis, relationMarks }) {
   const suffix = ` (${unit})`;
   const label = unit && unit !== '1' && measure.endsWith(suffix) ? measure.slice(0, -suffix.length) : measure;
-  return `<div class="q-stat"><header>${e(title)} · ${e(label)}</header><div class="q-headline"><strong>${e(formatValue(current.value,unit))}</strong><bdi>${e(basis ? `${basis}: ${current.label}` : current.label)}</bdi></div><div class="q-comparison"><strong>${delta > 0 ? '↑' : delta < 0 ? '↓' : '—'} ${e(signed(delta,deltaUnit(unit)).replace(/^-/,'−'))}</strong> vs <bdi>${e(baseline.label)}</bdi> (${e(formatValue(baseline.value,unit))})</div></div>`;
+  const proof=relationMarks?.filter(r=>r.type==='derivation') ?? [];
+  const relations=proof.map(r=>`<div class="va-rel-proof">${[r.a,r.b].map(p=>`<span${operandEdge([r])}>${e(p.name)} <strong>${e(formatValue(p.value,unit))}</strong></span>`).join('')}${relationPart(r)}</div>`).join('')+relationNotes(relationMarks?.filter(r=>r.type!=='derivation'));
+  return `<div class="q-stat"${relations?' data-va-inspection data-va-direct':''}><header>${e(title)} · ${e(label)}</header><div class="q-headline"><strong>${e(formatValue(current.value,unit))}</strong><bdi>${e(basis ? `${basis}: ${current.label}` : current.label)}</bdi></div>${proof.length?'':`<div class="q-comparison"><strong>${delta > 0 ? '↑' : delta < 0 ? '↓' : '—'} ${e(signed(delta,deltaUnit(unit)).replace(/^-/,'−'))}</strong> vs <bdi>${e(baseline.label)}</bdi> (${e(formatValue(baseline.value,unit))})</div>`}${relations}</div>`;
 }
 export const styles = chartStyles(id, `
 & .q-stat { max-inline-size: 460px; margin-inline: auto; padding: 8px; }

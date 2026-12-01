@@ -76,7 +76,8 @@ export const tokens = freeze({
     "ink-3": "#4a5262",
     "muted": "#5a6373",
     "rule": "#7a8394",
-    "grid": "#dfe3e9"
+    "grid": "#dfe3e9",
+    "relation": "#2b303a"
   },
   "surfaces": {
     "paper": "#ffffff",

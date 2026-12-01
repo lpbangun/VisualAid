@@ -28,17 +28,19 @@ export function compile(fields, ctx) {
 }
 export const fallback = ({ order }) => order;
 
-function rowFigure({ row, width, frames }, { start }, frameIndex) {
+function rowFigure({ row, width, frames, relationMarks }, { start }, frameIndex) {
   const previous = frames[frameIndex-1]?.start;
   return `<div class="p-strip-scroll" tabindex="0" role="region" aria-label="Sequence; scroll across items"><ol ${domPlot} class="p-strip" style="--strip-count:${row.length}">${row.map((item,i)=>{
     const inside=i>=start&&i<start+width;
     const shared=inside && previous!==undefined && i>=previous && i<previous+width;
-    return part(`<li${inside?` class="p-in-window${shared?' p-overlap':''}"`:''}><span class="p-position">${i+1}</span><strong>${bdi(item.label)}</strong>${item.value?`<span>${bdi(item.value)}</span>`:''}</li>`,i,item.label,[['Position',i+1],['Value',item.value],['Window',shared?'Also in previous window':inside?'Inside':'Outside'],['Description',item.description]],{order:i});
-  }).join('')}</ol></div>`;
+    return part(`<li${operandEdge(relationOperand(relationMarks,i))}${inside?` class="p-in-window${shared?' p-overlap':''}"`:''}><span class="p-position">${i+1}</span><strong>${bdi(item.label)}</strong>${item.value?`<span>${bdi(item.value)}</span>`:''}</li>`,i,item.label,[['Position',i+1],['Value',item.value],['Window',shared?'Also in previous window':inside?'Inside':'Outside'],['Description',item.description]],{order:i});
+  }).join('')}${(relationMarks??[]).map(r=>`<li class="p-strip-relation" style="grid-column:${r.a.row}/${(r.b?.row??r.a.row)+1}"><span class="p-strip-bracket" aria-hidden="true"></span></li>`).join('')}</ol></div>`;
 }
+import { operandEdge, relationNotes, relationOperand } from '../../lib/relation-drawing.mjs';
+
 export function render(spec) {
   return `<div class="p-window-deck"><form data-strip-control hidden>${segments('Window', spec.frames.map(({ label }, i) => [i, label]))}</form><div class="va-segmented" data-strip-navigation hidden><button type="button">← Previous</button><button type="button">Next →</button></div></div>`+
-    diagram(`<div class="p-frames" aria-live="polite">${spec.frames.map((f,i)=>`<section data-strip-frame><p class="p-step-title" data-va-axis-label><strong>${bdi(f.label)}</strong>${i && f.start<spec.frames[i-1].start+spec.width ? '<span class="p-overlap-key">Also in previous window</span>' : ''}</p>${rowFigure(spec,f,i)}<p class="p-step-note" data-va-axis-label>${bdi(f.description)}</p></section>`).join('')}</div>`, 'Inspect the sequence items', 'p-strip-diagram');
+    diagram(`<div class="p-frames" aria-live="polite">${spec.frames.map((f,i)=>`<section data-strip-frame><p class="p-step-title" data-va-axis-label><strong>${bdi(f.label)}</strong>${i && f.start<spec.frames[i-1].start+spec.width ? '<span class="p-overlap-key">Also in previous window</span>' : ''}</p>${rowFigure(spec,f,i)}${relationNotes(spec.relationMarks)}<p class="p-step-note" data-va-axis-label>${bdi(f.description)}</p></section>`).join('')}</div>`, 'Inspect the sequence items', 'p-strip-diagram');
 }
 export function mount(root, spec, runtime) {
   const control = root.querySelector('[data-strip-control]'), choices = [...control.querySelectorAll('input')];
@@ -83,6 +85,8 @@ export const styles = stylesFor(id)+`
 [data-va-kind="sequence-strip"] .p-window-deck { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; }
 [data-va-kind="sequence-strip"] .p-strip { display:grid; grid-template-columns:repeat(var(--strip-count),minmax(0,1fr)); list-style:none; margin:0; padding:0; gap:6px; }
 [data-va-kind="sequence-strip"] .p-strip li { display:grid; align-content:start; justify-items:center; gap:2px; padding:5px 2px; border:1px solid var(--va-rule); border-block-start:3px solid var(--va-rule); border-radius:6px; background:var(--va-paper); overflow-wrap:anywhere; text-align:center; }
+[data-va-kind="sequence-strip"] .p-strip li.p-strip-relation { display:block; background:none; border:0; padding:0; }
+[data-va-kind="sequence-strip"] .p-strip-bracket { display:block; inline-size:100%; height:6px; border:1.5px solid var(--va-relation); border-block-start:0; border-radius:0 0 4px 4px; }
 [data-va-kind="sequence-strip"] .p-strip li.p-in-window { border-block-start:3px solid var(--va-blue-mark); background:var(--va-blue-tint); }
 [data-va-kind="sequence-strip"] .p-position, [data-va-kind="sequence-strip"] .p-step-note { color:var(--va-ink-3); }
 [data-va-kind="sequence-strip"] .p-step-title { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 10px; }

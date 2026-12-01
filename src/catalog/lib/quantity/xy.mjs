@@ -1,5 +1,5 @@
 import { axisName, formatValue, directLabels, lineStyle, seriesHues } from '../../drawing.mjs';
-import { relationLayers } from '../relation-drawing.mjs';
+import { relationLayers, relationScales } from '../relation-drawing.mjs';
 import { axisTitle, chartStyles, dot, dotGlyph, dotKey, horizontalAxis, hueGroup, line, nice, note, reading, record, rect, responsive, size, svg, text, verticalAxis, widthOf } from './chart.mjs';
 
 export const xyStyles = id => chartStyles(id, `
@@ -24,6 +24,7 @@ export function endLabels(rows, right, top, bottom) {
 
 export function xy({ series, x, y, events = [], band: period, sharedAxes, relationMarks }, { hue }, mode) {
   const scatter = mode === 'scatter', area = mode === 'area';
+  const paired=relationMarks?.filter(r=>r.type==='paired-scale') ?? [];
   const hues = seriesHues(hue.id, series.length, { scatter });
   const valuesX = sharedAxes?.x ?? series.flatMap(s => s.rows.map(r => r.x));
   const originals=sharedAxes?.y ?? series.flatMap(s => s.rows.map(r => r.value));
@@ -170,9 +171,9 @@ export function xy({ series, x, y, events = [], band: period, sharedAxes, relati
       {width:w-2,height:bottom,gap:8,clearance:1,diagonal:true,obstacles}).placed.map(o=>
       text(o.x,o.y+13,o.label,'start','q-scatter-count',`data-va-link="${o.key}" aria-label="${o.label.slice(1)} observations here"`)).join('');
     const legend = !direct && (series.length > 1 || !scatter) ? dotKey(hues,series.map(s=>s.title),{trace:!scatter}) : '';
-    const rel=relationLayers(relationMarks,{left,right,top,bottom,pos:(x,y)=>[sx(x),sy(y)],obstacles:[...obstacles,...placed]});
-    return legend + svg(w,bottom+55,`${axisName(y)} by ${axisName(x)}`,axisTitle(left,17,y)+axisTitle((left+right)/2,bottom+46,x,'middle')+shade+rel.under+fills.join('')+vx.markup+vy.markup+rel.over+
+    const rel=relationLayers(relationMarks,{left,right,top,bottom,pos:(x,y)=>[sx(x),sy(y)],obstacles:[...obstacles,...placed],width:w,reserveTop:bottom+55});
+    return legend + svg(w,bottom+55+rel.extraHeight,`${axisName(y)} by ${axisName(x)}`,axisTitle(left,17,y)+axisTitle((left+right)/2,bottom+46,x,'middle')+shade+rel.under+fills.join('')+vx.markup+vy.markup+rel.over+
       traces.join('')+markers.sort((a,b)=>scatter ? a.layer-b.layer : b.layer-a.layer).map(m=>m.ink).join('')+annotated+badges+rel.labels+(direct ? endLabels(ends,right,top,bottom) : ''),{axis:scatter || series.length > 1 ? 'xy' : 'x',crosshair:[left,bottom,...(!scatter ? [top] : [])],together:!scatter}) + rel.key +
       (omitted.length ? note(omitted.map(o=>`${o.series ? `${o.series}, ` : ''}${o.sample}: ${o.label}`).join(' · ')) : '');
-  });
+  }, paired.map(relationScales).join(''));
 }

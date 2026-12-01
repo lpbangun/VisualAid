@@ -125,7 +125,7 @@ export function labelledPoints(p, points, { hues=[], groups=[], obstacles=[], va
   return {body:entries.map(({key,xy,name,value})=>{
     const h=hues[key]??'blue', g=groups[key];
     return d(g?glyph(...xy,h,g.i):point(...xy,h),key,xy,name,[['Position',value],...(g?[['Group',g.name]]:[]),...info(pointNotes ? points[key].note??points[key].description : '')],{hue:h,series:g?.i});
-  }).join('')+named.body+short.body,keys:entries.filter(e=>keyValues || (values ? misses.has(e.key) : short.missed.some(m=>m.key===e.key))).map(e=>({...e,value:e.value,icon:groups[e.key] ? `<svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true">${glyph(0,0,hues[e.key],groups[e.key].i)}</svg>` : ''}))};
+  }).join('')+named.body+short.body,boxes:[...named.boxes,...short.boxes],keys:entries.filter(e=>keyValues || (values ? misses.has(e.key) : short.missed.some(m=>m.key===e.key))).map(e=>({...e,value:e.value,icon:groups[e.key] ? `<svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true">${glyph(0,0,hues[e.key],groups[e.key].i)}</svg>` : ''}))};
 }
 
 export function partsStyles(id) {

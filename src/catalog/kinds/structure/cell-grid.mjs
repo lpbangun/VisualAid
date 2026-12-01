@@ -49,8 +49,10 @@ function cell(mode, active, x, y, size) {
   return `<rect class="st-cell${active ? ' st-on' : ''}" x="${x + 1}" y="${y + 1}" width="${size - 2}" height="${size - 2}" rx="2"/>
     ${active ? `<path class="st-slash" d="M ${x + .27 * size} ${y + .73 * size} L ${x + .73 * size} ${y + .27 * size}"/>` : ''}`;
 }
-export function render({ title, columns, columnLabels, mode, labels, rows }) {
-  const step = 24, top = 22, left = 25;
+import { relationPath, relationPart, selectedOperands } from '../../lib/relation-drawing.mjs';
+
+export function render({ title, columns, columnLabels, mode, labels, rows, relationMarks }) {
+  const step = 24, top = 22, left = relationMarks?.length ? 41 : 25;
   const width = left + columns * step + 4, height = top + rows.length * step + 4;
   const intervals = length => Array.from({ length }, (_, i) => i + 1).filter(i => length <= 12 || i % Math.ceil(length/12) === 1);
   const tick = (x, y, value) => `<text class="st-coordinate" data-va-axis-label x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${value}</text>`;
@@ -60,12 +62,17 @@ export function render({ title, columns, columnLabels, mode, labels, rows }) {
     return part(cell(mode, b === '1', x, y, step), `cell-${i}-${j}`, name,
       [['State', labels[Number(b)]]], { x:x+step/2, y:y+step/2, hit:[x,y,x+step,y+step], order:i*columns+j, series:i, cell:[j,i], readoutOnly:true });
   }).join('')).join('');
+  const brackets=(relationMarks??[]).map(r=>{
+    const ys=selectedOperands(r).map(p=>top+(p.row-.5)*step);
+    const a=Math.min(...ys),b=Math.max(...ys), x=left-3;
+    return relationPath(r,a===b?[[x-7,a],[x,a]]:[[x,a],[x-7,a],[x-7,b],[x,b]]);
+  }).join('');
   const drawing = svg(width, height, `<rect class="st-bed" x="${left - 2}" y="${top - 2}" width="${columns * step + 4}" height="${rows.length * step + 4}" rx="4"/>
-    ${intervals(columns).map(n => tick(left + (n - .5) * step, 11, n)).join('')}${intervals(rows.length).map(n => tick(11, top + (n - .5) * step, n)).join('')}${field}`).replace('<svg ', `<svg ${svgPlot} data-va-proximity `);
+    ${intervals(columns).map(n => tick(left + (n - .5) * step, 11, n)).join('')}${intervals(rows.length).map(n => tick(11, top + (n - .5) * step, n)).join('')}${field}${brackets}`).replace('<svg ', `<svg ${svgPlot} data-va-proximity `);
   const key = labels.map((label, i) => `<li>${svg(18, 18, cell(mode, i === 1, 0, 0, 18))}${text(label)}</li>`).join('');
   const axisKey = (labels, name) => labels?.some((label,i) => label != null && label !== String(i+1)) ? `<p data-va-axis-label><strong>${name}:</strong> ${labels.map((label,i) => `${i+1} ${text(label ?? i+1)}`).join(' · ')}</p>` : '';
   return diagram(`<div class="st-grid-key"><ul aria-label="Cell states" data-va-axis-label>${key}</ul>${axisKey(rows.map(r=>r.label),'Rows')}${axisKey(columnLabels,'Columns')}</div>
-    <div class="st-grid-drawing" style="max-inline-size:${Math.max(256, Math.min(width * 1.85,560))}px">${drawing}</div>`, title, 'st-grid-layout');
+    <div class="st-grid-drawing" style="max-inline-size:${Math.max(256, Math.min(width * 1.85,560))}px">${drawing}</div>${(relationMarks??[]).map(r=>relationPart(r, r.type==='group'?`${r.a.name}–${r.b.name}: ${r.short}`:undefined)).join(' ')}`, title, 'st-grid-layout');
 }
 export const fallback = ({ matrix, dataset }) => matrix ? { matrix } : { datasets: [dataset] };
 export const styles = stylesFor(id) + common(id) + scoped(id, `

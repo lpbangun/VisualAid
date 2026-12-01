@@ -79,7 +79,9 @@ function shape(p) {
   if (p.shape === 'diamond') return path(`M ${p.x} ${y} L ${x} ${p.y} L ${p.x + p.width} ${y} L ${x} ${p.y + p.height} Z`, 'p-part');
   return `<ellipse class="p-part" cx="${x}" cy="${y}" rx="${p.width / 2}" ry="${p.height / 2}"/>`;
 }
-export function render({ parts, relations, stages, lock }) {
+import { operandEdge, relationNotes, relationOperand, relationPart } from '../../lib/relation-drawing.mjs';
+
+export function render({ parts, relations, stages, lock, relationMarks }) {
   const get = new Map(parts.map(p => [p.id, p]));
   const tips = [];
   const connectors = relations.filter(r => ['flow','linked'].includes(r.kind)).map((r,i) => {
@@ -111,7 +113,11 @@ export function render({ parts, relations, stages, lock }) {
   const frames=lock?stages.map((_,i)=>`<div data-canal-stage="${i}"${i?' hidden':''}>${canalLock(lock,parts,i)}</div>`).join(''):renderScene;
   const keys=lock||!keyed.length?'':`<ul class="diagram-key" aria-label="Scene parts">${keyed.map(p=>`<li class="diagram-key-row" ${link(p.id)}><strong>${parts.indexOf(p)+1}</strong> ${bdi(p.label)}</li>`).join('')}</ul>`;
   return controls+diagram(frames+`<div data-va-tip-lane></div>`+keys+`<ol class="p-scene-static" data-scene-static>${stages.map(s=>`<li><strong>${bdi(s.label)}</strong> — ${bdi(s.description)}</li>`).join('')}</ol>
-    <div class="p-scene-note" data-scene-note data-va-axis-label aria-live="polite" hidden><strong></strong><p></p></div>`, 'Inspect the scene parts', 'p-scene-diagram');
+    ${relationMarks?.length?`<ol class="va-rel-stage-strip" aria-label="Stage transitions">${stages.map((s,i)=>{
+      const marks=relationOperand(relationMarks,i);
+      const exits=marks.filter(r=>r.type==='cause'&&r.a.row===i+1);
+      return `<li${i?'':' aria-current="step"'}><span${operandEdge(marks)}>${bdi(s.label)}</span>${exits.map(r=>`<span class="va-rel-transition">${relationPart(r)}</span>`).join('')}</li>`;
+    }).join('')}</ol>${relationNotes(relationMarks.filter(r=>r.type!=='cause'))}`:''}<div class="p-scene-note" data-scene-note data-va-axis-label aria-live="polite" hidden><strong></strong><p></p></div>`, 'Inspect the scene parts', 'p-scene-diagram');
 }
 export function mount(root, spec, runtime) {
   const control = root.querySelector('[data-scene-control]');
@@ -131,6 +137,7 @@ export function mount(root, spec, runtime) {
     frames.forEach((frame,i)=>{frame.hidden=i!==selected();});
     previous.disabled = i === 0;
     next.disabled = i === spec.stages.length - 1;
+    root.querySelectorAll('.va-rel-stage-strip li').forEach((el,j)=>j===i?el.setAttribute('aria-current','step'):el.removeAttribute('aria-current'));
     label.textContent = stage.label;
     description.textContent = stage.description;
   }

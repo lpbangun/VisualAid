@@ -19,7 +19,7 @@ function operands(kind, fields, spec, ctx) {
     return [lineOf((spec.steps ?? spec.stages ?? spec.row).map((r,i)=>({ id:r.id, name:r.label, x:i+1,
       ...(Number.isFinite(numberLiteral(r.value ?? r.label)) && {value:numberLiteral(r.value ?? r.label)}) })), '1', 'Items', '1')];
   }
-  if (kind === 'cell-grid') return [lineOf(spec.rows.map((r,i)=>({ name:r.label ?? `Row ${i+1}`, x:i+1,
+  if (kind === 'cell-grid') return [lineOf(spec.rows.map((r,i)=>({ name:!r.label || r.label===String(i+1) ? `Row ${i+1}` : r.label, x:i+1,
     value:[...r.bits].filter(b=>b==='1').length })), 'count', spec.labels[1], '1')];
   if (kind === 'value-table' && fields.matrix) {
     const d=ctx.matrix(fields.matrix,'/fields/matrix');
@@ -33,7 +33,7 @@ function operands(kind, fields, spec, ctx) {
   const ids = fields.datasets ?? [fields.dataset];
   const series = ids.map((id,i)=>{
     const d = ctx.dataset(id,fields.datasets ? `/fields/datasets/${i}` : '/fields/dataset');
-    return lineOf(d.rows.map(r=>({name:r.object?.label ?? amount(r.x,d.x.unit),value:r.y,...(d.kind==='numeric' && {x:r.x})})),d.y.unit,d.title,d.x.unit ?? '1');
+    return {...lineOf(d.rows.map(r=>({name:r.object?.label ?? `${d.x.label} ${amount(r.x,d.x.unit)}`,value:r.y,...(d.kind==='numeric' && {x:r.x})})),d.y.unit,d.title,d.x.unit ?? '1'),measure:d.y.label};
   });
   if (kind !== 'function-plot') return series;
   return spec.plots.map(({label,text})=>{
@@ -77,7 +77,7 @@ export function bindKind(kind, module, fields, ctx) {
     check(src,'series','No such displayed series.'); check(dest,'otherSeries','No such displayed series.');
     const row=(s,k)=>{
       const point=s.list[r[k]-1]; check(point,k,'No such source row in this series.');
-      return {...point, row:r[k], ...(data.length>1 && {seriesName:s.title})};
+      return {...point, row:r[k], series:data.indexOf(s), ...(data.length>1 && {seriesName:s.title})};
     };
     const a=r.from ? row(src,'from') : null, b=r.to ? row(dest,'to') : null;
     const label=r.label ? ctx.claim(r.label,`${at}/label`) : '';
@@ -88,7 +88,7 @@ export function bindKind(kind, module, fields, ctx) {
     const verify=(expected,display=plain(expected))=>check(close(r.value,expected),'value',`Expected ${display} from the bound evidence; received ${plain(r.value)}.`);
     const range=()=>{
       check(r.to>=r.from,'to','The end must be at or after the start of the range.');
-      return src.list.slice(r.from-1,r.to).map((p,j)=>({...p,row:r.from+j}));
+      return src.list.slice(r.from-1,r.to).map((p,j)=>({...p,row:r.from+j,series}));
     };
     const endpoints=()=>{
       check(series!==otherSeries || r.from!==r.to,'to','Choose distinct operands.');
@@ -100,7 +100,7 @@ export function bindKind(kind, module, fields, ctx) {
       case 'difference': {
         endpoints(); sameUnits(); const delta=b.value-a.value;
         verify(delta); short=plus(delta,deltaUnit);
-        text=`${describe(a)}: ${f(a.value)} → ${describe(b)}: ${f(b.value)}. Change: ${short}.`; break;
+        text=`${src.measure ? `${src.measure}: ` : ''}${describe(a)}: ${f(a.value)} → ${describe(b)}: ${f(b.value)}. Change: ${short}.`; break;
       }
       case 'comparison': {
         endpoints(); sameUnits(); const [test,symbol]=compare[r.operator];
@@ -128,7 +128,7 @@ export function bindKind(kind, module, fields, ctx) {
         const slope=rise/run, compact=Number(slope.toPrecision(5));
         const rounded=Math.abs(compact-slope)>1e-9;
         verify(slope); short=`Slope ${rounded?'≈ ':''}${plain(compact)}`;
-        text=`Secant from (${plain(a.x)}, ${plain(a.value)}) to (${plain(b.x)}, ${plain(b.value)}): rise ${f(rise,deltaUnit)} ÷ run ${f(run,src.xUnit)} ${rounded?'≈':'='} ${plain(compact)}.`;
+        text=`From (${plain(a.x)}, ${plain(a.value)}) to (${plain(b.x)}, ${plain(b.value)}): rise ${f(rise,deltaUnit)} ÷ run ${f(run,src.xUnit)} ${rounded?'≈':'='} ${plain(compact)}.`;
         extra={rise,run,xUnit:src.xUnit}; break;
       }
       case 'landmark': {
@@ -158,7 +158,7 @@ export function bindKind(kind, module, fields, ctx) {
             'operator',`Row ${j+1} (${p.name}) contradicts the claimed excluded range at ${opTitle[r.operator]} ${f(checked)}.`));
           short=`Ruled out: ${opTitle[r.operator]} ${f(checked)}`;
           text=`${short}. Excluded: ${points.map(p=>`${p.name} (${f(p.value)})`).join(', ')}. Kept: ${src.list.filter((_,j)=>j<r.from-1||j>=r.to).map(p=>`${p.name} (${f(p.value)})`).join(', ') || 'none'}.`;
-          extra={points:src.list.map((p,j)=>({...p,excluded:j>=r.from-1&&j<r.to})),threshold:checked};
+          extra={points:src.list.map((p,j)=>({...p,row:j+1,series,excluded:j>=r.from-1&&j<r.to})),threshold:checked};
         } break;
       }
       case 'group': {
@@ -166,7 +166,8 @@ export function bindKind(kind, module, fields, ctx) {
         const total=points.reduce((acc,p)=>acc+p.value,0); verify(total);
         if (r.size!==undefined) check(total>0 && total/r.size<=64 && points.every(p=>Number.isInteger(p.value/r.size)),
           'size','Equal units must divide every part exactly; use at most 64 visible units.');
-        short=r.size===undefined ? `Total ${f(total)}` : `${plain(total/r.size)} × ${f(r.size)} = ${f(total)}`;
+        short=kind==='cell-grid' ? `${points.map(p=>plain(p.value)).join(' + ')} = ${plain(total)} ${result.spec.mode==='dot'?'lit dots':'active cells'}` :
+          r.size===undefined ? `${points.map(p=>plain(p.value)).join(' + ')} = ${f(total)}` : `${plain(total/r.size)} × ${f(r.size)} = ${f(total)}`;
         text=`${points.map(p=>`${p.name} (${f(p.value)})`).join(' + ')} = ${f(total)}.${r.size===undefined?'':` ${short}.`}`;
         extra={points,total,...(r.size!==undefined && {size:r.size})}; break;
       }

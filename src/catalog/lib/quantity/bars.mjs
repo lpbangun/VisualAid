@@ -1,7 +1,7 @@
 import { axisName, formatValue, seriesHues } from '../../drawing.mjs';
 import { hueById } from '../../tokens.mjs';
 import { round } from './data.mjs';
-import { relationRails } from '../relation-drawing.mjs';
+import { horizontalRelations, relationPath, selectedOperands } from '../relation-drawing.mjs';
 import { axisTitle, chartStyles, e, horizontalAxis, hueGroup, line, record, reading, rect, responsive, svg, text, textBox, titleLines, verticalAxis, widthOf } from './chart.mjs';
 export { bars } from './legacy-bars.mjs';
 import { barStyles as probeStyles } from './legacy-bars.mjs';
@@ -53,7 +53,11 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
     const baseTop = group ? 12 : (threshold ? 61 : 38)+titleOffset;
     const axisOpts = {zero:true,divisions:narrow ? 4 : 5};
     const extent = horizontalAxis(values,left,right,0,0,axisOpts).scale;
-    const rel=stack ? {body:'',offset:0,guides:[]} : relationRails(relationMarks,{scale:extent,left,right,top:group?0:23+titleOffset});
+    const rel=horizontalRelations(relationMarks,{width:w,top:group?3:32+titleOffset,reference:extent,attached:true,anchor:p=>{
+      const values=rows[p.row-1].values, j=p.series;
+      const end=stack? values.slice(0,j).reduce((sum,v)=>sum+v,0)+p.value/2 : p.value;
+      return [extent(end)];
+    }});
     const top=baseTop+rel.offset;
     const narrowSegments = rows.map(row => {
       let acc=0;
@@ -77,7 +81,7 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
       }
       return lines*16+8;
     });
-    const rowSize = rows.map((_,i) => Math.max(group ? series.length * 24 + 9 : ledger(i) ? 57 : 39, labelSizes[i] + (ledger(i) ? 27 : 0)));
+    const rowSize = rows.map((_,i) => Math.max(group ? series.length * 24 + 9 : ledger(i) ? 57 : 39, labelSizes[i] + (ledger(i) ? 27 : 0))+(stack&&relationMarks?.length?10:0));
     let bottom = top;
     const starts = rowSize.map((step,i) => { if (bands?.some(b=>b.start===i)) bottom += 29; const result=bottom; bottom+=step; return result; });
     const a = horizontalAxis(values,left,right,top,bottom,axisOpts);
@@ -87,7 +91,9 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
     const limit = threshold ? line(limitX,top-12,limitX,bottom,'q-limit','data-va-inspect-obstacle=""') +
       text(limitX,top-18,limitText,limitAnchor,'q-strong','data-va-axis-label=""') : '';
     const headings = (bands ?? []).map((b,i) => hueGroup(bandHues[i],text(left+7,starts[b.start]-8,b.label,'start','q-strong q-ink','data-va-axis-label=""'))).join('');
+    const anchors=[];
     const marks = rows.map((row,i)=> {
+      anchors[i]=[];
       const labelHeight = rowSize[i] - (ledger(i) ? 27 : 0);
       const cy = starts[i]+labelHeight/2;
       const external = narrowSegments[i].filter(p=>!p.inside);
@@ -117,6 +123,7 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
           label = inside ? text(cx,yy+5,exact,'middle',`q-value${['blue','violet','magenta','red'].includes(h.id)?' q-value-paper':''}`) :
             line(cx,yy+12,labelX,yy+22,'q-segment-leader','data-va-inspect-obstacle=""')+text(labelX,yy+37,exact,'middle','q-value');
         }
+        anchors[i][j]=[stack?(p+q)/2:q,yy-height/2];
         return hueGroup(h,data+label);
       }).join('');
       return textBox(0,starts[i],labelWidth,labelHeight,row.label,'end')+parts+(stack ? text(a.scale(totals[i])+7,cy+5,formatValue(totals[i]),'start','q-value'):'');
@@ -126,6 +133,17 @@ export function comparison({ x, y, series, rows, cutoff, cutoffUnit = y.unit, ba
     const guides=rel.guides.map(({a,b,band})=>(band?rect(Math.min(a,b),top,Math.abs(b-a),bottom-top,'va-rel-fill'):'')+
       line(a,top,a,bottom,'va-rel-stroke va-rel-guide','data-va-inspect-obstacle=""')+
       (band?line(b,top,b,bottom,'va-rel-stroke va-rel-guide','data-va-inspect-obstacle=""'):'' )).join('');
-    return key + svg(w,bottom+32,measure,(group?'':axisTitle(0,16,y,'start',w-5))+guides+a.markup+headings+limit+marks+rel.body,{axis:stack?'xy':'y'});
+    const connectors=(relationMarks??[]).filter(r=>r.type!=='reference').map((r,i)=>{
+      const points=selectedOperands(r).map(p=>anchors[p.row-1]?.[p.series??r.series]).filter(Boolean);
+      if (!points.length) return '';
+      const rail=w-3-i*4;
+      if(points.length===1) {const [[x,y]]=points;return relationPath(r,[[x,y],[x,y-5],[x+6,y-5]]);}
+      // Lead out above each segment or value label, then join in the right
+      // gutter. Keeping the stem outside the plot avoids unrelated bars.
+      const [[x,y],[u,v]]=[points[0],points.at(-1)];
+      const sameRow=Math.abs(y-v)<.1;
+      return relationPath(r,sameRow?[[x,y],[x,y-6],[u,y-6],[u,v]]:[[x,y],[x,y-5],[rail,y-5],[rail,v-5],[u,v-5],[u,v]]);
+    }).join('');
+    return key + svg(w,bottom+32,measure,(group?'':axisTitle(0,16,y,'start',w-5))+guides+a.markup+headings+limit+marks+connectors+rel.body,{axis:stack?'xy':'y'});
   });
 }

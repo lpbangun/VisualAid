@@ -17,7 +17,7 @@ test('an off-screen hotspot reading stays visible on the phone without obscuring
       window.scrollBy(0,el.getBoundingClientRect().top-(innerHeight-106));
     });
     const reserve=frame.locator('.va-inspect-readout');
-    assert.ok(await reserve.evaluate(el=>getComputedStyle(el).position==='sticky' && Math.abs(el.getBoundingClientRect().bottom-innerHeight)<1));
+    assert.ok(await reserve.evaluate(el=>getComputedStyle(el).position==='relative' && el.getBoundingClientRect().top>innerHeight && !el.firstElementChild.hasAttribute('data-va-edge')));
     const height = await frame.evaluate(el=>el.getBoundingClientRect().height);
     const before=await pin.boundingBox();
     await page.touchscreen.tap(before.x+before.width/2,before.y+before.height/2);
@@ -26,11 +26,11 @@ test('an off-screen hotspot reading stays visible on the phone without obscuring
       const mark=frame.querySelector('[data-va-focused]').getBoundingClientRect();
       const status=frame.querySelector('.va-inspect-status');
       const r=status.closest('.va-inspect-panel').getBoundingClientRect();
-      return {height:frame.getBoundingClientRect().height, reading:status.textContent,
+      return {height:frame.getBoundingClientRect().height, reading:status.textContent, overlay:status.parentElement.hasAttribute('data-va-edge'),
         visible:r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth,
         apart:r.right<=mark.left||mark.right<=r.left||r.bottom<=mark.top||mark.bottom<=r.top,
         wrapped:status.scrollWidth<=status.clientWidth && status.scrollHeight<=status.clientHeight};
     });
-    assert.ok(result.height===height && result.reading && result.visible && result.apart && result.wrapped,JSON.stringify(result));
+    assert.ok(result.height===height && result.reading && result.overlay && result.visible && result.apart && result.wrapped,JSON.stringify(result));
   } finally { await browser.close(); }
 });

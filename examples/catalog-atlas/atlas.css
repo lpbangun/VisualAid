@@ -10,6 +10,7 @@ h3 { margin-block: .2em 1.15rem; font-size: 1.5rem; }
 .eyebrow { margin-block: 0 .3rem; color: var(--va-muted); text-transform: uppercase; letter-spacing: .08em; font: 600 .75rem/1.5 var(--va-mono); }
 .family > header .eyebrow { color: var(--va-hue-ink); }
 .family-nav { position: sticky; inset-block-start: 0; z-index: 10; background: var(--va-paper-2); border-block-end: 1px solid var(--va-rule); }
+#atlas { --va-inspect-viewport-top: 54px; }
 .family-nav ul, .palette ul { list-style: none; padding: 0; display: flex; gap: .5rem; }
 .family-nav ul { margin: 0; padding: .5rem; overflow-x: auto; scrollbar-color: var(--va-rule) var(--va-paper-2); }
 .family-nav a { display: flex; gap: .3rem; align-items: center; min-block-size: 36px; padding-inline: .55rem; white-space: nowrap; border: 1px solid var(--va-hue-mark); border-radius: .3rem; color: var(--va-hue-ink); background: var(--va-hue-tint); font-size: .86rem; text-decoration: none; }

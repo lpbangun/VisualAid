@@ -59,8 +59,8 @@ export async function checkFamily(family) {
             for (const row of f.querySelectorAll('.va-inspect-readout')) {
               if (!visible(row)) continue;
               const b=rect(row), host=row.closest('[data-va-inspection]'), visual=row.closest('.va-probe-inner, .va-visual') ?? host;
-              if (Math.abs(b.height - (width===390 ? 71 : 53))>.2) issues.push(`${specimen}: incorrect readout reserve`);
-              if (getComputedStyle(row).position !== 'sticky') issues.push(`${specimen}: readout is not sticky`);
+              if (Math.abs(b.height - 35)>.2) issues.push(`${specimen}: incorrect readout reserve`);
+              if (getComputedStyle(row).position !== 'relative' || row.firstElementChild.hasAttribute('data-va-edge')) issues.push(`${specimen}: idle readout is not in flow`);
               if (Math.abs(rect(visual).left + visual.clientLeft-b.left)>1 || Math.abs(visual.clientWidth-b.width)>1) issues.push(`${specimen}: inconsistent readout width`);
               if (rect(host).height < b.height) issues.push(`${specimen}: readout outside host flow`);
             }
@@ -122,7 +122,10 @@ export async function checkFamily(family) {
                 const matrix=ring.getScreenCTM();
                 const scale=style.vectorEffect==='non-scaling-stroke'?1:Math.hypot(matrix.a,matrix.b);
                 const ink=edge ? (parseFloat(style.strokeWidth)-parseFloat(getComputedStyle(ring.nextElementSibling).strokeWidth))*scale/2 : parseFloat(style.strokeWidth);
-                if (Math.abs(ink-(edge?1.25:2))>.08 || style.stroke!=='rgb(29, 78, 216)') issues.push(`${specimen}: inconsistent SVG ring`);
+                const soft = ring.hasAttribute('data-va-soft-ring');
+                const region = ring.dataset.vaRegionHighlight;
+                if (soft ? style.strokeDasharray!=='none' || Number(style.opacity)>=.5 || ink<2 :
+                  Math.abs(ink-(edge?1.25:region?3.5:2))>.08 || style.stroke!==(region==='set' ? 'rgb(43, 48, 58)' : 'rgb(29, 78, 216)')) issues.push(`${specimen}: inconsistent SVG ring`);
               }
               if (status.scrollWidth > status.clientWidth+1 || status.scrollHeight > status.clientHeight+1) issues.push(`${specimen}: ${name}: truncated reading`);
               if (JSON.stringify(rect(f)) !== original) issues.push(`${specimen}: inspection changed figure bounds`);

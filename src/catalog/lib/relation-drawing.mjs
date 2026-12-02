@@ -88,7 +88,7 @@ export const relationLeader = (a,b,...rest) => `<path class="va-rel-stroke" data
 export function railChip(r, label, x, y, width, anchor, wrapWidth=width-4) {
   const box=relationChip(r,label,x,y,width-4,'',wrapWidth);
   const target=[Math.max(box.left,Math.min(box.left+box.width,anchor[0])),Math.max(y,Math.min(y+box.height,anchor[1]))];
-  return relationChip(r,label,x,y,width-4,relationLeader(anchor,target),wrapWidth);
+  return relationChip(r,label,x,y,width-4,relationLeader(anchor.slice(0,2),target),wrapWidth);
 }
 
 export function horizontalRelations(marks, { width, top, anchor, reference, attached=false, labelAnchor }) {

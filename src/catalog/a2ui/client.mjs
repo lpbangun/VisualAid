@@ -126,8 +126,42 @@ function tabKeys(event) {
   tab.click();
 }
 
-const sha256 = async text => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))),
-  b => b.toString(16).padStart(2, '0')).join('');
+// Web Crypto is missing on plain-http pages (not a secure context), so fall back to a local SHA-256.
+const SHA_K = (() => {
+  const k = [], isPrime = n => { for (let d = 2; d * d <= n; d += 1) if (n % d === 0) return false; return true; };
+  for (let n = 2; k.length < 64; n += 1) if (isPrime(n)) k.push(Math.floor((Math.cbrt(n) % 1) * 2 ** 32) >>> 0);
+  return k;
+})();
+const sha256Local = bytes => {
+  const h = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  const length = bytes.length, padded = new Uint8Array((((length + 8) >> 6) + 1) << 6);
+  padded.set(bytes); padded[length] = 0x80;
+  const view = new DataView(padded.buffer);
+  view.setUint32(padded.length - 8, Math.floor(length / 2 ** 29)); view.setUint32(padded.length - 4, (length << 3) >>> 0);
+  const w = new Uint32Array(64), rotr = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let offset = 0; offset < padded.length; offset += 64) {
+    for (let t = 0; t < 16; t += 1) w[t] = view.getUint32(offset + t * 4);
+    for (let t = 16; t < 64; t += 1) {
+      const s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+      const s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+    }
+    let [a, b, c, d, e, f, g, hh] = h;
+    for (let t = 0; t < 64; t += 1) {
+      const t1 = (hh + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + ((e & f) ^ (~e & g)) + SHA_K[t] + w[t]) | 0;
+      const t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      hh = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    [a, b, c, d, e, f, g, hh].forEach((value, index) => { h[index] = (h[index] + value) | 0; });
+  }
+  return h.map(value => (value >>> 0).toString(16).padStart(8, '0')).join('');
+};
+const sha256 = async text => {
+  const bytes = new TextEncoder().encode(text);
+  if (!globalThis.crypto?.subtle) return sha256Local(bytes);
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), byte => byte.toString(16).padStart(2, '0')).join('');
+};
+export const __sha256Local = sha256Local;
 
 // Inputs to this factory are build-generated registry entries and trusted code.
 export function createClient({ catalogs, families, renderers, advertisedCatalogs = catalogs.map(c => c.id) }) {

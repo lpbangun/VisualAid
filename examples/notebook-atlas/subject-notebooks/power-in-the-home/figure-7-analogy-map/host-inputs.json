@@ -1,0 +1,38 @@
+{
+  "evidence": {
+    "textTables": [
+      {
+        "id": "exact-rows",
+        "claim": "table-title",
+        "headers": [
+          "table-header-0",
+          "table-header-1",
+          "table-header-2"
+        ],
+        "rows": [
+          [
+            "table-row-0-0",
+            "table-row-0-1",
+            "match-0"
+          ],
+          [
+            "table-row-1-0",
+            "table-row-1-1",
+            "match-1"
+          ],
+          [
+            "table-row-2-0",
+            "table-row-2-1",
+            "match-2"
+          ],
+          [
+            "table-row-3-0",
+            "table-row-3-1",
+            "match-3"
+          ]
+        ]
+      }
+    ]
+  },
+  "media": []
+}

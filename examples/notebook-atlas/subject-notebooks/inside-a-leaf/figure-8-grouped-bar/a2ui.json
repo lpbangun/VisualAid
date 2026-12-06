@@ -1,0 +1,107 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "inside-a-leaf-8",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "inside-a-leaf-8",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaGroupedBar",
+            "revision": "5da67459ba1596eb229668dd70a027cc2f618b1200b2a37f4a9b913076779076",
+            "spec": {
+              "caption": "Two pigments absorb different wavelengths",
+              "data": {
+                "x": {
+                  "label": "Wavelength"
+                },
+                "y": {
+                  "label": "Relative absorption",
+                  "unit": "1"
+                },
+                "series": [
+                  "Chlorophyll a",
+                  "Chlorophyll b"
+                ],
+                "rows": [
+                  {
+                    "label": "435 nm",
+                    "entity": "row-0",
+                    "values": [
+                      1,
+                      0.4
+                    ]
+                  },
+                  {
+                    "label": "460 nm",
+                    "entity": "row-1",
+                    "values": [
+                      0.25,
+                      1
+                    ]
+                  },
+                  {
+                    "label": "660 nm",
+                    "entity": "row-2",
+                    "values": [
+                      0.85,
+                      0.28
+                    ]
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Relative absorption"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Wavelength",
+                  "Chlorophyll a",
+                  "Chlorophyll b"
+                ],
+                "rows": [
+                  [
+                    "435 nm",
+                    "1",
+                    "0.4"
+                  ],
+                  [
+                    "460 nm",
+                    "0.25",
+                    "1"
+                  ],
+                  [
+                    "660 nm",
+                    "0.85",
+                    "0.28"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "inside-a-leaf-8"
+    }
+  }
+}

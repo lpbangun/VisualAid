@@ -1,0 +1,12 @@
+.subject-book { max-width: 62rem; }
+.subject-book > .note { padding-block: 1.75rem; }
+.subject-book .lead, .note > p, .notebook-index p { max-width: 68ch; }
+.subject-book .note > h2 { margin-block: .3rem .65rem; }
+.subject-book .asset-files { margin-block-start: .5rem; }
+.subject-book .asset-files ul { display: flex; flex-wrap: wrap; gap: .4rem 1rem; list-style: none; padding: 0; }
+.subject-book a { color: var(--va-blue-ink); text-underline-offset: .18em; }
+.subject-book summary { cursor: pointer; }
+.reading-fallback { overflow-x: auto; }
+.notebook-index { list-style: none; padding: 0; }
+.notebook-index li { padding-block: 1rem; border-block-start: 1px solid var(--va-rule); }
+.notebook-index p { margin-block-end: 0; }

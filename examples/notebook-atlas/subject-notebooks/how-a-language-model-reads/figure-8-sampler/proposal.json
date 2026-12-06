@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "task": "sampler-advanced",
+  "kind": "sampler",
+  "caption": "caption",
+  "fields": {
+    "dataset": "next",
+    "seed": 42,
+    "cutoff": 10,
+    "cutoffSource": {
+      "dataset": "reference",
+      "row": 0
+    }
+  }
+}

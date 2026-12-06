@@ -1,0 +1,165 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "inside-a-leaf-6",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "inside-a-leaf-6",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaExchange",
+            "revision": "8e7ad447c04c82b825f29dad895547b5896cb1cf5e820a422721efb55a46a2bf",
+            "spec": {
+              "caption": "Two gases through the same pore",
+              "data": {
+                "people": [
+                  {
+                    "id": "outside",
+                    "label": "Outside air",
+                    "description": "The atmosphere provides carbon dioxide and can receive oxygen released in light."
+                  },
+                  {
+                    "id": "airspace",
+                    "label": "Leaf air space",
+                    "description": "Connected gaps link an open pore and the moist cell walls."
+                  },
+                  {
+                    "id": "cells",
+                    "label": "Mesophyll",
+                    "description": "Photosynthesizing tissue can have net carbon dioxide uptake and oxygen release."
+                  }
+                ],
+                "exchanges": [
+                  {
+                    "id": "in-pore",
+                    "kind": "flow",
+                    "from": "outside",
+                    "to": "airspace",
+                    "claim": "in-pore-text",
+                    "text": "Carbon dioxide diffuses from outside air through an open pore.",
+                    "fromEntity": {
+                      "id": "outside",
+                      "label": "Outside air",
+                      "description": "The atmosphere provides carbon dioxide and can receive oxygen released in light."
+                    },
+                    "toEntity": {
+                      "id": "airspace",
+                      "label": "Leaf air space",
+                      "description": "Connected gaps link an open pore and the moist cell walls."
+                    },
+                    "message": "CO₂ enters"
+                  },
+                  {
+                    "id": "in-wall",
+                    "kind": "flow",
+                    "from": "airspace",
+                    "to": "cells",
+                    "claim": "in-wall-text",
+                    "text": "Carbon dioxide crosses the moist cell walls and reaches photosynthetic cells.",
+                    "fromEntity": {
+                      "id": "airspace",
+                      "label": "Leaf air space",
+                      "description": "Connected gaps link an open pore and the moist cell walls."
+                    },
+                    "toEntity": {
+                      "id": "cells",
+                      "label": "Mesophyll",
+                      "description": "Photosynthesizing tissue can have net carbon dioxide uptake and oxygen release."
+                    },
+                    "message": "CO₂ inward"
+                  },
+                  {
+                    "id": "out-wall",
+                    "kind": "flow",
+                    "from": "cells",
+                    "to": "airspace",
+                    "claim": "out-wall-text",
+                    "text": "Oxygen from photosynthesis diffuses into the air space.",
+                    "fromEntity": {
+                      "id": "cells",
+                      "label": "Mesophyll",
+                      "description": "Photosynthesizing tissue can have net carbon dioxide uptake and oxygen release."
+                    },
+                    "toEntity": {
+                      "id": "airspace",
+                      "label": "Leaf air space",
+                      "description": "Connected gaps link an open pore and the moist cell walls."
+                    },
+                    "message": "O₂ outward"
+                  },
+                  {
+                    "id": "out-pore",
+                    "kind": "flow",
+                    "from": "airspace",
+                    "to": "outside",
+                    "claim": "out-pore-text",
+                    "text": "Oxygen can diffuse through the open pore to the atmosphere.",
+                    "fromEntity": {
+                      "id": "airspace",
+                      "label": "Leaf air space",
+                      "description": "Connected gaps link an open pore and the moist cell walls."
+                    },
+                    "toEntity": {
+                      "id": "outside",
+                      "label": "Outside air",
+                      "description": "The atmosphere provides carbon dioxide and can receive oxygen released in light."
+                    },
+                    "message": "O₂ leaves"
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "list",
+                "items": [
+                  "Outside air — The atmosphere provides carbon dioxide and can receive oxygen released in light.",
+                  "Leaf air space — Connected gaps link an open pore and the moist cell walls.",
+                  "Mesophyll — Photosynthesizing tissue can have net carbon dioxide uptake and oxygen release."
+                ],
+                "ordered": false
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Outside air → Leaf air space: Carbon dioxide diffuses from outside air through an open pore.",
+                  "Leaf air space → Mesophyll: Carbon dioxide crosses the moist cell walls and reaches photosynthetic cells.",
+                  "Mesophyll → Leaf air space: Oxygen from photosynthesis diffuses into the air space.",
+                  "Leaf air space → Outside air: Oxygen can diffuse through the open pore to the atmosphere."
+                ],
+                "ordered": true
+              },
+              {
+                "type": "list",
+                "items": [
+                  "CO₂ enters — Carbon dioxide diffuses from outside air through an open pore. For carbon dioxide, the pore is followed by the cell wall.",
+                  "CO₂ inward — Carbon dioxide crosses the moist cell walls and reaches photosynthetic cells. The oxygen path starts in the mesophyll.",
+                  "O₂ outward — Oxygen from photosynthesis diffuses into the air space. For oxygen, the air space leads to the open pore.",
+                  "O₂ leaves — Oxygen can diffuse through the open pore to the atmosphere."
+                ],
+                "ordered": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "inside-a-leaf-6"
+    }
+  }
+}

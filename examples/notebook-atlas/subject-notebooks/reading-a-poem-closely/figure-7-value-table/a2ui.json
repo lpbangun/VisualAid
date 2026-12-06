@@ -1,0 +1,102 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "reading-a-poem-closely-7",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "reading-a-poem-closely-7",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaValueTable",
+            "revision": "e61bf94a50506fd69caf550709b3a7b3aa3f8e84e5417f74af7e091042895378",
+            "spec": {
+              "caption": "Two readings of the same gesture",
+              "data": {
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "text": "Possible readings of “Ring of Light”"
+                  },
+                  {
+                    "type": "table",
+                    "headers": [
+                      "Reading",
+                      "Textual evidence",
+                      "What it supports"
+                    ],
+                    "rows": [
+                      [
+                        "Parting",
+                        "“I leave your key”",
+                        "Leaving the key can suggest relinquishing access to a shared place."
+                      ],
+                      [
+                        "Keeping a connection",
+                        "“your thumb once wore”",
+                        "The final image still defines the ring by the person once associated with it."
+                      ],
+                      [
+                        "Open question",
+                        "“I climb until”",
+                        "The ascent can make either an act of distance or a return to memory possible."
+                      ]
+                    ]
+                  }
+                ],
+                "text": true
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Possible readings of “Ring of Light”"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Reading",
+                  "Textual evidence",
+                  "What it supports"
+                ],
+                "rows": [
+                  [
+                    "Parting",
+                    "“I leave your key”",
+                    "Leaving the key can suggest relinquishing access to a shared place."
+                  ],
+                  [
+                    "Keeping a connection",
+                    "“your thumb once wore”",
+                    "The final image still defines the ring by the person once associated with it."
+                  ],
+                  [
+                    "Open question",
+                    "“I climb until”",
+                    "The ascent can make either an act of distance or a return to memory possible."
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "reading-a-poem-closely-7"
+    }
+  }
+}

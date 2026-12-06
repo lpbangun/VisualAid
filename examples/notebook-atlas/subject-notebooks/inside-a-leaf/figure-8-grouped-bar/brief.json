@@ -1,0 +1,188 @@
+{
+  "version": 2,
+  "id": "grouped-bar-advanced",
+  "title": "Two pigments absorb different wavelengths",
+  "objective": "Compare the normalized absorption of isolated chlorophyll a and b at three illustrative wavelengths.",
+  "task": {
+    "id": "grouped-bar-advanced",
+    "need": "compare",
+    "prompt": "Compare the normalized absorption of isolated chlorophyll a and b at three illustrative wavelengths.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "chl-a"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "grouped-bar-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Two pigments absorb different wavelengths",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-0",
+      "text": "435 nm",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-0",
+      "text": "435 nm is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-1",
+      "text": "460 nm",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-1",
+      "text": "460 nm is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-2",
+      "text": "660 nm",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-2",
+      "text": "660 nm is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "chl-a",
+      "text": "Chlorophyll a",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "chl-b",
+      "text": "Chlorophyll b",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "row-0",
+      "label": "label-0",
+      "description": "note-0"
+    },
+    {
+      "id": "row-1",
+      "label": "label-1",
+      "description": "note-1"
+    },
+    {
+      "id": "row-2",
+      "label": "label-2",
+      "description": "note-2"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "chl-a",
+      "claim": "chl-a",
+      "kind": "category",
+      "x": {
+        "label": "Wavelength"
+      },
+      "y": {
+        "label": "Relative absorption",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 1
+        },
+        {
+          "entity": "row-1",
+          "y": 0.25
+        },
+        {
+          "entity": "row-2",
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "chl-b",
+      "claim": "chl-b",
+      "kind": "category",
+      "x": {
+        "label": "Wavelength"
+      },
+      "y": {
+        "label": "Relative absorption",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 0.4
+        },
+        {
+          "entity": "row-1",
+          "y": 1
+        },
+        {
+          "entity": "row-2",
+          "y": 0.28
+        }
+      ]
+    }
+  ]
+}

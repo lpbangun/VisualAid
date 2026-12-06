@@ -1,0 +1,134 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "a-city-through-a-century-6",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "a-city-through-a-century-6",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaSlope",
+            "revision": "714b7a191c1f6f4c6e4761297c31e9b54ddd5fb00a9eeb86a233cfcb39617b80",
+            "spec": {
+              "caption": "A citywide gain can hide a neighborhood loss",
+              "data": {
+                "x": {
+                  "label": "District"
+                },
+                "y": {
+                  "label": "Workplace count",
+                  "unit": "jobs"
+                },
+                "series": [
+                  "1966",
+                  "2006"
+                ],
+                "rows": [
+                  {
+                    "label": "Old quay",
+                    "entity": "row-0",
+                    "values": [
+                      1250,
+                      510
+                    ],
+                    "change": -740
+                  },
+                  {
+                    "label": "East freight yard",
+                    "entity": "row-1",
+                    "values": [
+                      500,
+                      1720
+                    ],
+                    "change": 1220
+                  },
+                  {
+                    "label": "Town center",
+                    "entity": "row-2",
+                    "values": [
+                      700,
+                      810
+                    ],
+                    "change": 110
+                  },
+                  {
+                    "label": "North bank",
+                    "entity": "row-3",
+                    "values": [
+                      260,
+                      260
+                    ],
+                    "change": 0
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Workplace count (jobs)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "District",
+                  "1966",
+                  "2006",
+                  "Change",
+                  "Direction"
+                ],
+                "rows": [
+                  [
+                    "Old quay",
+                    "1250 jobs",
+                    "510 jobs",
+                    "-740 jobs",
+                    "Fell"
+                  ],
+                  [
+                    "East freight yard",
+                    "500 jobs",
+                    "1720 jobs",
+                    "+1220 jobs",
+                    "Rose"
+                  ],
+                  [
+                    "Town center",
+                    "700 jobs",
+                    "810 jobs",
+                    "+110 jobs",
+                    "Rose"
+                  ],
+                  [
+                    "North bank",
+                    "260 jobs",
+                    "260 jobs",
+                    "0 jobs",
+                    "No change"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "a-city-through-a-century-6"
+    }
+  }
+}

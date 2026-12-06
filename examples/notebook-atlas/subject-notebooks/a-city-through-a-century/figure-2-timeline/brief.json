@@ -1,0 +1,245 @@
+{
+  "version": 2,
+  "id": "timeline-introductory",
+  "title": "A century on Port Alder’s waterfront",
+  "objective": "Use a time axis to compare the intervals between four events in the fictional city of Port Alder.",
+  "task": {
+    "id": "timeline-introductory",
+    "need": "trend",
+    "prompt": "Use a time axis to compare the intervals between four events in the fictional city of Port Alder.",
+    "keep": {
+      "entities": [
+        "harbor",
+        "tram",
+        "rail",
+        "walk"
+      ],
+      "relationships": [
+        "next-1",
+        "next-2",
+        "next-3"
+      ],
+      "claims": [
+        "records"
+      ]
+    },
+    "dataset": "events"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "timeline-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "A century on Port Alder’s waterfront",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "records",
+      "text": "Four milestones selected from Port Alder’s fictional city records",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "harbor-label",
+      "text": "Wharf opens",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "harbor-description",
+      "text": "Timber cargo starts moving through a public wharf.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tram-label",
+      "text": "Tram reaches the wharf",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tram-description",
+      "text": "The tram connects the center and the harbor.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "rail-label",
+      "text": "Freight moves east",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "rail-description",
+      "text": "A new freight yard outside the center handles most cargo.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "walk-label",
+      "text": "Waterfront walk opens",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "walk-description",
+      "text": "A former cargo quay opens as a public walkway.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "next-1-text",
+      "text": "The tram arrives twenty years after the wharf opens.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "next-2-text",
+      "text": "The freight yard follows forty years later.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "next-3-text",
+      "text": "Another forty years pass before the walkway opens.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "harbor",
+      "label": "harbor-label",
+      "description": "harbor-description"
+    },
+    {
+      "id": "tram",
+      "label": "tram-label",
+      "description": "tram-description"
+    },
+    {
+      "id": "rail",
+      "label": "rail-label",
+      "description": "rail-description"
+    },
+    {
+      "id": "walk",
+      "label": "walk-label",
+      "description": "walk-description"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "next-1",
+      "kind": "flow",
+      "from": "harbor",
+      "to": "tram",
+      "claim": "next-1-text"
+    },
+    {
+      "id": "next-2",
+      "kind": "flow",
+      "from": "tram",
+      "to": "rail",
+      "claim": "next-2-text"
+    },
+    {
+      "id": "next-3",
+      "kind": "flow",
+      "from": "rail",
+      "to": "walk",
+      "claim": "next-3-text"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "events",
+      "kind": "numeric",
+      "claim": "records",
+      "x": {
+        "label": "Year",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Event order",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "entity": "harbor",
+          "x": 1906,
+          "y": 1
+        },
+        {
+          "entity": "tram",
+          "x": 1926,
+          "y": 2
+        },
+        {
+          "entity": "rail",
+          "x": 1966,
+          "y": 3
+        },
+        {
+          "entity": "walk",
+          "x": 2006,
+          "y": 4
+        }
+      ]
+    }
+  ]
+}

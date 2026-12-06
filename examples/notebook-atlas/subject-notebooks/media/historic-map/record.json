@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "request": {
+    "slug": "historic-map",
+    "lane": "sourced",
+    "query": "File:Turgot map of Paris, general map - Norman B. Leventhal Map Center.jpg",
+    "subject": {
+      "description": "A genuine historical scan of the general map from the Turgot plan of Paris; period map lettering is expected.",
+      "parts": []
+    },
+    "mark": "callout"
+  },
+  "status": "show",
+  "provider": {
+    "raster": "Wikimedia Commons",
+    "judge": "Codex vision"
+  },
+  "runRequests": [
+    {
+      "query": "File:Turgot map of Paris, general map - Norman B. Leventhal Map Center.jpg"
+    }
+  ],
+  "verdicts": [
+    {
+      "lane": "sourced",
+      "sha256": "b4ba5c63a38b8946f71f42f111905d2301599283b364ae00b1705c83890149e9",
+      "format": "jpeg",
+      "pass": true,
+      "checks": {
+        "response": {
+          "status": "pass",
+          "reason": "Adapter returned the expected data fields."
+        },
+        "hash": {
+          "status": "pass",
+          "reason": "SHA-256 recorded for the exact image bytes."
+        },
+        "decode": {
+          "status": "pass",
+          "reason": "Decoded a complete JPEG raster."
+        },
+        "size": {
+          "status": "pass",
+          "reason": "The exact expected pixel dimensions and aspect ratio match."
+        },
+        "nonUniform": {
+          "status": "pass",
+          "reason": "Decoded pixels exceed the minimum visible variation."
+        },
+        "rights": {
+          "status": "pass",
+          "reason": "Licence and attribution meet the source admission rules."
+        },
+        "judge": {
+          "status": "pass",
+          "reason": "The judge returned a valid verdict."
+        },
+        "noText": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "subject": {
+          "status": "pass",
+          "reason": "The image shows an authentic historical scan of the Turgot plan’s general map of Paris, with its sheet grid, Seine, street network, and period lettering."
+        },
+        "style": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        },
+        "suitable": {
+          "status": "pass",
+          "reason": "The scan clearly presents the historical map and its layout, with sufficient detail for learners to examine its geography and sheet divisions."
+        },
+        "locations": {
+          "status": "not-applicable",
+          "reason": "Not applicable to this image."
+        }
+      },
+      "width": 1920,
+      "height": 1463
+    }
+  ],
+  "errors": [],
+  "file": "image.jpg",
+  "id": "historic-map",
+  "mime": "image/jpeg",
+  "width": 1920,
+  "height": 1463,
+  "sha256": "b4ba5c63a38b8946f71f42f111905d2301599283b364ae00b1705c83890149e9",
+  "lane": "sourced",
+  "label": "Found for this passage",
+  "attribution": {
+    "title": "Turgot map of Paris, general map - Norman B. Leventhal Map Center.jpg",
+    "creator": "Louis Bretez / Claude Lucas",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Turgot_map_of_Paris,_general_map_-_Norman_B._Leventhal_Map_Center.jpg",
+    "bytesUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Turgot_map_of_Paris%2C_general_map_-_Norman_B._Leventhal_Map_Center.jpg/1920px-Turgot_map_of_Paris%2C_general_map_-_Norman_B._Leventhal_Map_Center.jpg",
+    "licence": "Public-Domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenceEvidence": "Wikimedia Commons file record reports Public domain.",
+    "checkedOn": "2026-11-29",
+    "licenceLabel": "Public domain"
+  },
+  "annotations": [],
+  "dropped": [],
+  "evaluation": {
+    "context": {
+      "mime": "image/jpeg",
+      "lane": "sourced",
+      "subject": {
+        "description": "A genuine historical scan of the general map from the Turgot plan of Paris; period map lettering is expected.",
+        "parts": []
+      },
+      "style": null,
+      "locate": []
+    },
+    "raw": "{\"subject\":{\"pass\":true,\"reason\":\"The image shows an authentic historical scan of the Turgot plan’s general map of Paris, with its sheet grid, Seine, street network, and period lettering.\"},\"suitable\":{\"pass\":true,\"reason\":\"The scan clearly presents the historical map and its layout, with sufficient detail for learners to examine its geography and sheet divisions.\"},\"parts\":[]}"
+  },
+  "overlays": []
+}

@@ -1,0 +1,219 @@
+{
+  "version": 2,
+  "id": "surface-3d-advanced",
+  "title": "A transition state is a saddle on the energy surface",
+  "objective": "University physical chemistry. In a local model of a transition state, contrast descending motion on the reaction coordinate with rising energy on the transverse mode. This is a qualitative potential-energy model, not molecular data.",
+  "task": {
+    "id": "surface-3d-advanced",
+    "need": "spatial",
+    "prompt": "University physical chemistry. In a local model of a transition state, contrast descending motion on the reaction coordinate with rising energy on the transverse mode. This is a qualitative potential-energy model, not molecular data.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": [
+        "formula",
+        "x-domain",
+        "y-domain",
+        "x-measure",
+        "y-measure",
+        "z-measure",
+        "transect-0",
+        "transect-1",
+        "transect-2"
+      ]
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "surface-3d-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "A transition state is a saddle on the energy surface",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "formula",
+      "text": "2*y^2 - x^2 + 0.15*x^4",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "x-domain",
+      "text": "[-3, 3]",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "y-domain",
+      "text": "[-2, 2]",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "x-measure",
+      "text": "Reaction coordinate",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "y-measure",
+      "text": "Transverse mode",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "z-measure",
+      "text": "Relative energy (a.u.)",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "transect-0",
+      "text": "-1",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "transect-1",
+      "text": "0",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "transect-2",
+      "text": "1",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "transect-0",
+      "claim": "transect-0",
+      "kind": "numeric",
+      "x": {
+        "label": "Reaction coordinate",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Relative energy (a.u.)",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "x": -1,
+          "y": 1.15
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 1.15
+        }
+      ]
+    },
+    {
+      "id": "transect-1",
+      "claim": "transect-1",
+      "kind": "numeric",
+      "x": {
+        "label": "Reaction coordinate",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Relative energy (a.u.)",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "x": -1,
+          "y": -0.85
+        },
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": -0.85
+        }
+      ]
+    },
+    {
+      "id": "transect-2",
+      "claim": "transect-2",
+      "kind": "numeric",
+      "x": {
+        "label": "Reaction coordinate",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Relative energy (a.u.)",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "x": -1,
+          "y": 1.15
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 1.15
+        }
+      ]
+    }
+  ]
+}

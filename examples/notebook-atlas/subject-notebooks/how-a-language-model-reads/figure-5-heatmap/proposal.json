@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "task": "heatmap-advanced",
+  "kind": "heatmap",
+  "caption": "caption",
+  "fields": {
+    "matrix": "attention",
+    "rowAxis": "series-axis",
+    "columnAxis": "key-axis"
+  }
+}

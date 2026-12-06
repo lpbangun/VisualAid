@@ -1,0 +1,351 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "power-in-the-home-6",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/media/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "power-in-the-home-6",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaAnnotatedIllustration",
+            "revision": "393decc0e35483b85ae9ba66885e4d676791ebc612ec469fd75b68778c77746e",
+            "spec": {
+              "caption": "A transformer as layers and windings",
+              "data": {
+                "media": {
+                  "id": "transformer-layers",
+                  "width": 1536,
+                  "height": 1024,
+                  "lane": "generated"
+                },
+                "description": "Two windings couple through a laminated magnetic core. The illustration is not a wiring guide.",
+                "parts": [
+                  {
+                    "id": "core",
+                    "label": "Laminated core",
+                    "description": "Layers of steel form the magnetic path."
+                  },
+                  {
+                    "id": "primary",
+                    "label": "Left winding",
+                    "description": "One set of wire turns wraps a core limb."
+                  },
+                  {
+                    "id": "secondary",
+                    "label": "Right winding",
+                    "description": "A second winding couples magnetically through the core."
+                  },
+                  {
+                    "id": "bobbin",
+                    "label": "Insulating bobbin",
+                    "description": "Supports the wire and separates it from the core."
+                  },
+                  {
+                    "id": "foot",
+                    "label": "Mounting foot",
+                    "description": "Supports the assembled unit."
+                  },
+                  {
+                    "id": "bolt",
+                    "label": "Fastener",
+                    "description": "Holds the assembly together."
+                  }
+                ],
+                "annotations": [
+                  {
+                    "type": "callout",
+                    "number": 1,
+                    "entity": {
+                      "id": "core",
+                      "label": "Laminated core",
+                      "description": "Layers of steel form the magnetic path."
+                    },
+                    "geometry": {
+                      "type": "polygon",
+                      "points": [
+                        [
+                          0.174,
+                          0.069
+                        ],
+                        [
+                          0.715,
+                          0.006
+                        ],
+                        [
+                          0.813,
+                          0.071
+                        ],
+                        [
+                          0.266,
+                          0.139
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "type": "callout",
+                    "number": 2,
+                    "entity": {
+                      "id": "primary",
+                      "label": "Left winding",
+                      "description": "One set of wire turns wraps a core limb."
+                    },
+                    "geometry": {
+                      "type": "polygon",
+                      "points": [
+                        [
+                          0.172,
+                          0.328
+                        ],
+                        [
+                          0.264,
+                          0.381
+                        ],
+                        [
+                          0.478,
+                          0.352
+                        ],
+                        [
+                          0.478,
+                          0.616
+                        ],
+                        [
+                          0.447,
+                          0.642
+                        ],
+                        [
+                          0.267,
+                          0.663
+                        ],
+                        [
+                          0.172,
+                          0.614
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "type": "callout",
+                    "number": 3,
+                    "entity": {
+                      "id": "secondary",
+                      "label": "Right winding",
+                      "description": "A second winding couples magnetically through the core."
+                    },
+                    "geometry": {
+                      "type": "polygon",
+                      "points": [
+                        [
+                          0.551,
+                          0.273
+                        ],
+                        [
+                          0.642,
+                          0.317
+                        ],
+                        [
+                          0.822,
+                          0.291
+                        ],
+                        [
+                          0.822,
+                          0.561
+                        ],
+                        [
+                          0.795,
+                          0.582
+                        ],
+                        [
+                          0.643,
+                          0.6
+                        ],
+                        [
+                          0.552,
+                          0.555
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "type": "callout",
+                    "number": 4,
+                    "entity": {
+                      "id": "bobbin",
+                      "label": "Insulating bobbin",
+                      "description": "Supports the wire and separates it from the core."
+                    },
+                    "geometry": {
+                      "type": "polygon",
+                      "points": [
+                        [
+                          0.146,
+                          0.568
+                        ],
+                        [
+                          0.171,
+                          0.565
+                        ],
+                        [
+                          0.171,
+                          0.614
+                        ],
+                        [
+                          0.267,
+                          0.663
+                        ],
+                        [
+                          0.447,
+                          0.642
+                        ],
+                        [
+                          0.479,
+                          0.615
+                        ],
+                        [
+                          0.48,
+                          0.591
+                        ],
+                        [
+                          0.509,
+                          0.616
+                        ],
+                        [
+                          0.509,
+                          0.65
+                        ],
+                        [
+                          0.268,
+                          0.695
+                        ],
+                        [
+                          0.148,
+                          0.605
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "type": "callout",
+                    "number": 5,
+                    "entity": {
+                      "id": "foot",
+                      "label": "Mounting foot",
+                      "description": "Supports the assembled unit."
+                    },
+                    "geometry": {
+                      "type": "polygon",
+                      "points": [
+                        [
+                          0.063,
+                          0.849
+                        ],
+                        [
+                          0.153,
+                          0.825
+                        ],
+                        [
+                          0.246,
+                          0.881
+                        ],
+                        [
+                          0.263,
+                          0.933
+                        ],
+                        [
+                          0.247,
+                          0.964
+                        ],
+                        [
+                          0.139,
+                          0.982
+                        ],
+                        [
+                          0.111,
+                          0.973
+                        ],
+                        [
+                          0.061,
+                          0.882
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "type": "callout",
+                    "number": 6,
+                    "entity": {
+                      "id": "bolt",
+                      "label": "Fastener",
+                      "description": "Holds the assembly together."
+                    },
+                    "geometry": {
+                      "type": "box",
+                      "x": 0.282,
+                      "y": 0.148,
+                      "width": 0.068,
+                      "height": 0.101
+                    }
+                  }
+                ],
+                "links": []
+              },
+              "assets": [
+                "transformer-layers"
+              ],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Two windings couple through a laminated magnetic core. The illustration is not a wiring guide."
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Laminated core — Layers of steel form the magnetic path.",
+                  "Left winding — One set of wire turns wraps a core limb.",
+                  "Right winding — A second winding couples magnetically through the core.",
+                  "Insulating bobbin — Supports the wire and separates it from the core.",
+                  "Mounting foot — Supports the assembled unit.",
+                  "Fastener — Holds the assembly together."
+                ],
+                "ordered": false
+              },
+              {
+                "type": "paragraph",
+                "text": "Generated illustration · not evidence."
+              },
+              {
+                "type": "list",
+                "items": [
+                  "1. Laminated core (callout) — Layers of steel form the magnetic path. Region with vertices at 17% from the left and 7% from the top; 72% from the left and 1% from the top; 81% from the left and 7% from the top; 27% from the left and 14% from the top.",
+                  "2. Left winding (callout) — One set of wire turns wraps a core limb. Region with vertices at 17% from the left and 33% from the top; 26% from the left and 38% from the top; 48% from the left and 35% from the top; 48% from the left and 62% from the top; 45% from the left and 64% from the top; 27% from the left and 66% from the top; 17% from the left and 61% from the top.",
+                  "3. Right winding (callout) — A second winding couples magnetically through the core. Region with vertices at 55% from the left and 27% from the top; 64% from the left and 32% from the top; 82% from the left and 29% from the top; 82% from the left and 56% from the top; 80% from the left and 58% from the top; 64% from the left and 60% from the top; 55% from the left and 56% from the top.",
+                  "4. Insulating bobbin (callout) — Supports the wire and separates it from the core. Region with vertices at 15% from the left and 57% from the top; 17% from the left and 56% from the top; 17% from the left and 61% from the top; 27% from the left and 66% from the top; 45% from the left and 64% from the top; 48% from the left and 62% from the top; 48% from the left and 59% from the top; 51% from the left and 62% from the top; 51% from the left and 65% from the top; 27% from the left and 70% from the top; 15% from the left and 61% from the top.",
+                  "5. Mounting foot (callout) — Supports the assembled unit. Region with vertices at 6% from the left and 85% from the top; 15% from the left and 83% from the top; 25% from the left and 88% from the top; 26% from the left and 93% from the top; 25% from the left and 96% from the top; 14% from the left and 98% from the top; 11% from the left and 97% from the top; 6% from the left and 88% from the top.",
+                  "6. Fastener (callout) — Holds the assembly together. Box from 28% from the left and 15% from the top to 35% from the left and 25% from the top."
+                ],
+                "ordered": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "power-in-the-home-6"
+    }
+  }
+}

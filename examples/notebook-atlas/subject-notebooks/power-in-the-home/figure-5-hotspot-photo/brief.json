@@ -1,0 +1,228 @@
+{
+  "version": 2,
+  "id": "hotspot-photo-advanced",
+  "title": "Reading an electromechanical meter",
+  "objective": "Locate the features described in the passage.",
+  "task": {
+    "id": "hotspot-photo-advanced",
+    "need": "photo",
+    "prompt": "Locate the features described in the passage.",
+    "keep": {
+      "entities": [
+        "register",
+        "disc",
+        "plate",
+        "unit",
+        "arrow",
+        "brand",
+        "glass"
+      ],
+      "relationships": [],
+      "claims": [
+        "description"
+      ]
+    },
+    "asset": "meter-anatomy"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "Drehstromzähler Siemens.JPG",
+      "locator": "https://commons.wikimedia.org/wiki/File:Drehstromz%C3%A4hler_Siemens.JPG",
+      "revision": "49c60beb9790694bfeaa92ac30ca437c66dd0cf34caf9b83165a4aefa1ee7f71"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Reading an electromechanical meter",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "description",
+      "text": "The register records accumulated energy. The disc turns as electricity is used. All these details can be seen through the cover.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "register-label",
+      "text": "Register window",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "register-note",
+      "text": "The number wheels show accumulated energy.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "disc-label",
+      "text": "Disc edge",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "disc-note",
+      "text": "The thin toothed edge belongs to the rotating disc.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "plate-label",
+      "text": "Rating plate",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "plate-note",
+      "text": "The plate carries the electrical ratings.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "unit-label",
+      "text": "kWh symbol",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "unit-note",
+      "text": "The register measures energy in kilowatt-hours.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "arrow-label",
+      "text": "Rotation arrow",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "arrow-note",
+      "text": "The arrow shows the intended direction of disc movement.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "brand-label",
+      "text": "Maker mark",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "brand-note",
+      "text": "The printed name identifies the maker.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "glass-label",
+      "text": "Window edge",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "glass-note",
+      "text": "The clear cover lets readers see the mechanism.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "register",
+      "label": "register-label",
+      "description": "register-note"
+    },
+    {
+      "id": "disc",
+      "label": "disc-label",
+      "description": "disc-note"
+    },
+    {
+      "id": "plate",
+      "label": "plate-label",
+      "description": "plate-note"
+    },
+    {
+      "id": "unit",
+      "label": "unit-label",
+      "description": "unit-note"
+    },
+    {
+      "id": "arrow",
+      "label": "arrow-label",
+      "description": "arrow-note"
+    },
+    {
+      "id": "brand",
+      "label": "brand-label",
+      "description": "brand-note"
+    },
+    {
+      "id": "glass",
+      "label": "glass-label",
+      "description": "glass-note"
+    }
+  ],
+  "relationships": [],
+  "datasets": []
+}

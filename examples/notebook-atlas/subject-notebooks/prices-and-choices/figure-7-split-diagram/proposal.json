@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "task": "split-diagram-advanced",
+  "kind": "split-diagram",
+  "caption": "caption",
+  "fields": {
+    "dataset": "wedge"
+  }
+}

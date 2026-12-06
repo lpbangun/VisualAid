@@ -1,0 +1,146 @@
+{
+  "version": 2,
+  "id": "coordinate-plane-introductory",
+  "title": "Measuring the slope of a ramp",
+  "objective": "Show a rise of 3 m for a horizontal run of 6 m and mark the slope triangle.",
+  "task": {
+    "id": "coordinate-plane-introductory",
+    "need": "other",
+    "prompt": "Show a rise of 3 m for a horizontal run of 6 m and mark the slope triangle.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "coordinate-plane-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Measuring the slope of a ramp",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ramp",
+      "text": "Ramp",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ratio",
+      "text": "Rise over run",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-1-name",
+      "text": "Foot",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-1-note",
+      "text": "The ramp starts at ground height.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-2-name",
+      "text": "Top",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-2-note",
+      "text": "The top is 3 m above the base.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "profile",
+      "text": "Ramp profile",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "point-1",
+      "label": "point-1-name",
+      "description": "point-1-note"
+    },
+    {
+      "id": "point-2",
+      "label": "point-2-name",
+      "description": "point-2-note"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "profile",
+      "claim": "profile",
+      "kind": "numeric",
+      "x": {
+        "label": "Horizontal distance",
+        "unit": "m"
+      },
+      "y": {
+        "label": "Height",
+        "unit": "m"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 0,
+          "entity": "point-1"
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "entity": "point-2"
+        }
+      ]
+    }
+  ]
+}

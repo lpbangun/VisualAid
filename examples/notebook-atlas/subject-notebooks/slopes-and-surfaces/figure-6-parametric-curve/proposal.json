@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "task": "parametric-curve-advanced",
+  "kind": "parametric-curve",
+  "caption": "caption",
+  "fields": {
+    "datasets": [
+      "x",
+      "y"
+    ],
+    "xFormula": "u",
+    "yFormula": "v",
+    "domain": [
+      0,
+      6.283185307179586
+    ]
+  }
+}

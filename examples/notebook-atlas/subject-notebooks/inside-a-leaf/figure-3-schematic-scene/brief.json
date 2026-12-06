@@ -1,0 +1,156 @@
+{
+  "version": 2,
+  "id": "schematic-scene-introductory",
+  "title": "Two transport paths through a leaf vein",
+  "objective": "Show the different directions of water delivery and sugar export in a mature source leaf.",
+  "task": {
+    "id": "schematic-scene-introductory",
+    "need": "spatial",
+    "prompt": "Show the different directions of water delivery and sugar export in a mature source leaf.",
+    "keep": {
+      "entities": [
+        "xylem",
+        "cells",
+        "phloem"
+      ],
+      "relationships": [
+        "water",
+        "sugar"
+      ],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "schematic-scene-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Two transport paths through a leaf vein",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "xylem-label",
+      "text": "Xylem",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "xylem-description",
+      "text": "Water and dissolved minerals arrive at the leaf in the xylem.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cells-label",
+      "text": "Leaf cells",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cells-description",
+      "text": "Leaf cells receive water and make sugars during photosynthesis.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phloem-label",
+      "text": "Phloem",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "phloem-description",
+      "text": "Sucrose enters the phloem and can travel to growing or storage tissues.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "water",
+      "text": "Water travels from xylem to leaf tissue.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "sugar",
+      "text": "Sucrose travels from leaf tissue to phloem.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "xylem",
+      "label": "xylem-label",
+      "description": "xylem-description"
+    },
+    {
+      "id": "cells",
+      "label": "cells-label",
+      "description": "cells-description"
+    },
+    {
+      "id": "phloem",
+      "label": "phloem-label",
+      "description": "phloem-description"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "water",
+      "kind": "flow",
+      "from": "xylem",
+      "to": "cells",
+      "claim": "water"
+    },
+    {
+      "id": "sugar",
+      "kind": "flow",
+      "from": "cells",
+      "to": "phloem",
+      "claim": "sugar"
+    }
+  ],
+  "datasets": []
+}

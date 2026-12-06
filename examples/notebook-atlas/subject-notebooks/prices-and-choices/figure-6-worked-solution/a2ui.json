@@ -1,0 +1,109 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "prices-and-choices-6",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "prices-and-choices-6",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaWorkedSolution",
+            "revision": "d023e76a9d11e5deaacff15c8f41199f24d6bb16d5b90bec9add685564e94ce7",
+            "spec": {
+              "caption": "Midpoint elasticity from two observations",
+              "data": {
+                "rows": [
+                  {
+                    "label": "(P₁, Q₁) = (8, 120)",
+                    "description": "The initial price is $8 and demand is 120 units.",
+                    "reason": null,
+                    "equality": [
+                      "(P₁, Q₁)",
+                      "(8, 120)"
+                    ]
+                  },
+                  {
+                    "label": "(P₂, Q₂) = (12, 80)",
+                    "description": "The new price is $12 and demand is 80 units.",
+                    "reason": "Compare the two observations.",
+                    "equality": [
+                      "(P₂, Q₂)",
+                      "(12, 80)"
+                    ]
+                  },
+                  {
+                    "label": "ΔP/P̄ = 4/10 = 0.4",
+                    "description": "Price rises by 40% of its midpoint value.",
+                    "reason": "Divide the $4 increase by the $10 midpoint price.",
+                    "equality": [
+                      "ΔP/P̄",
+                      "4/10 = 0.4"
+                    ]
+                  },
+                  {
+                    "label": "ΔQ/Q̄ = −40/100 = −0.4",
+                    "description": "Quantity falls by 40% of its midpoint value.",
+                    "reason": "Now divide the 40-unit drop by the 100-unit midpoint quantity.",
+                    "equality": [
+                      "ΔQ/Q̄",
+                      "−40/100 = −0.4"
+                    ]
+                  },
+                  {
+                    "label": "E = −0.4 ÷ 0.4",
+                    "description": "Use the signed quantity change over the price change.",
+                    "reason": "The two changes now have comparable denominators.",
+                    "equality": [
+                      "E",
+                      "−0.4 ÷ 0.4"
+                    ]
+                  },
+                  {
+                    "label": "E = −1",
+                    "description": "The magnitude is 1: demand is unit elastic over this interval.",
+                    "reason": "Evaluate the ratio without dropping the sign.",
+                    "equality": [
+                      "E",
+                      "−1"
+                    ]
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "list",
+                "items": [
+                  "(P₁, Q₁) = (8, 120) — The initial price is $8 and demand is 120 units.",
+                  "(P₂, Q₂) = (12, 80) — Compare the two observations. The new price is $12 and demand is 80 units.",
+                  "ΔP/P̄ = 4/10 = 0.4 — Divide the $4 increase by the $10 midpoint price. Price rises by 40% of its midpoint value.",
+                  "ΔQ/Q̄ = −40/100 = −0.4 — Now divide the 40-unit drop by the 100-unit midpoint quantity. Quantity falls by 40% of its midpoint value.",
+                  "E = −0.4 ÷ 0.4 — The two changes now have comparable denominators. Use the signed quantity change over the price change.",
+                  "E = −1 — Evaluate the ratio without dropping the sign. The magnitude is 1: demand is unit elastic over this interval."
+                ],
+                "ordered": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "prices-and-choices-6"
+    }
+  }
+}

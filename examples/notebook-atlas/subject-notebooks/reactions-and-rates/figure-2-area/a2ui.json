@@ -1,0 +1,135 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "reactions-and-rates-2",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "reactions-and-rates-2",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaArea",
+            "revision": "4d597ad4bff23eabe5ad7dc3f4a89b5c9c86923b61b429cf87bd27c3c6bee10f",
+            "spec": {
+              "caption": "Gas collects, then the reaction slows",
+              "data": {
+                "series": [
+                  {
+                    "title": "Illustrative gas collection",
+                    "x": {
+                      "label": "Elapsed time",
+                      "unit": "s"
+                    },
+                    "y": {
+                      "label": "Collected gas volume",
+                      "unit": "mL"
+                    },
+                    "rows": [
+                      {
+                        "label": "0 s",
+                        "x": 0,
+                        "value": 0
+                      },
+                      {
+                        "label": "10 s",
+                        "x": 10,
+                        "value": 23
+                      },
+                      {
+                        "label": "20 s",
+                        "x": 20,
+                        "value": 42
+                      },
+                      {
+                        "label": "30 s",
+                        "x": 30,
+                        "value": 53
+                      },
+                      {
+                        "label": "40 s",
+                        "x": 40,
+                        "value": 57
+                      },
+                      {
+                        "label": "50 s",
+                        "x": 50,
+                        "value": 58
+                      }
+                    ]
+                  }
+                ],
+                "x": {
+                  "label": "Elapsed time",
+                  "unit": "s"
+                },
+                "y": {
+                  "label": "Collected gas volume",
+                  "unit": "mL"
+                }
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Shading shows height from zero. Straight edges guide the eye between recorded amounts."
+              },
+              {
+                "type": "paragraph",
+                "text": "Illustrative gas collection · Collected gas volume (mL)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Elapsed time (s)",
+                  "Collected gas volume (mL)"
+                ],
+                "rows": [
+                  [
+                    "0 s",
+                    "0 mL"
+                  ],
+                  [
+                    "10 s",
+                    "23 mL"
+                  ],
+                  [
+                    "20 s",
+                    "42 mL"
+                  ],
+                  [
+                    "30 s",
+                    "53 mL"
+                  ],
+                  [
+                    "40 s",
+                    "57 mL"
+                  ],
+                  [
+                    "50 s",
+                    "58 mL"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "reactions-and-rates-2"
+    }
+  }
+}

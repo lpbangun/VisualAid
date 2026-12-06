@@ -1,0 +1,126 @@
+{
+  "version": 2,
+  "id": "split-diagram-advanced",
+  "title": "A $3 tax wedge splits unevenly",
+  "objective": "Show the two parts of a $3 per-unit tax in a model where the original price is $10, buyers pay $12 after tax and sellers receive $9.",
+  "task": {
+    "id": "split-diagram-advanced",
+    "need": "compare",
+    "prompt": "Show the two parts of a $3 per-unit tax in a model where the original price is $10, buyers pay $12 after tax and sellers receive $9.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "wedge"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "split-diagram-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "A $3 tax wedge splits unevenly",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-0",
+      "text": "Buyer price rise",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-0",
+      "text": "Buyer price rise is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-1",
+      "text": "Seller net price fall",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-1",
+      "text": "Seller net price fall is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "wedge",
+      "text": "Incidence relative to the $10 pre-tax price",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "row-0",
+      "label": "label-0",
+      "description": "note-0"
+    },
+    {
+      "id": "row-1",
+      "label": "label-1",
+      "description": "note-1"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "wedge",
+      "claim": "wedge",
+      "kind": "category",
+      "x": {
+        "label": "Part of the wedge"
+      },
+      "y": {
+        "label": "Burden per unit",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 2
+        },
+        {
+          "entity": "row-1",
+          "y": 1
+        }
+      ]
+    }
+  ]
+}

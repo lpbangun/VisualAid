@@ -1,0 +1,334 @@
+{
+  "version": 2,
+  "id": "system-3d-introductory",
+  "title": "What stays live when a branch breaker trips?",
+  "objective": "Secondary-school physics. Use a simplified distribution board to compare normal operation, one branch tripped, and main switch off. Trace the state of each supply path. Show logical connections, not wiring instructions.",
+  "task": {
+    "id": "system-3d-introductory",
+    "need": "process",
+    "prompt": "Secondary-school physics. Use a simplified distribution board to compare normal operation, one branch tripped, and main switch off. Trace the state of each supply path. Show logical connections, not wiring instructions.",
+    "keep": {
+      "entities": [
+        "board",
+        "feed",
+        "main",
+        "light",
+        "socket",
+        "stage-0",
+        "stage-1",
+        "stage-2"
+      ],
+      "relationships": [
+        "incoming",
+        "lights",
+        "sockets",
+        "advance-0",
+        "advance-1"
+      ],
+      "claims": [
+        "state-0-label",
+        "state-0-note",
+        "state-1-label",
+        "state-1-note",
+        "state-2-label",
+        "state-2-note"
+      ]
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "system-3d-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "What stays live when a branch breaker trips?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "board-label",
+      "text": "Backplate",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "board-note",
+      "text": "A backplate supports the devices in the simplified board.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "feed-label",
+      "text": "Incoming supply",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "feed-note",
+      "text": "The incoming supply can still be live even when the main switch is off.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "main-label",
+      "text": "Main switch",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "main-note",
+      "text": "The main switch interrupts the supply to both branch breakers.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "light-label",
+      "text": "Lighting breaker",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "light-note",
+      "text": "The lighting breaker can trip without interrupting the socket branch.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "socket-label",
+      "text": "Socket breaker",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "socket-note",
+      "text": "The socket branch has a separate breaker.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "incoming",
+      "text": "The incoming supply reaches the input side of the main switch.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "lights",
+      "text": "The main switch supplies the lighting circuit when the lighting breaker is closed.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "sockets",
+      "text": "The main switch supplies the socket circuit when the socket breaker is closed.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "state-0-label",
+      "text": "Both on",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "state-0-note",
+      "text": "Both branches are energized. The bands trace supply paths, not electron drift.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "state-1-label",
+      "text": "Lighting tripped",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "state-1-note",
+      "text": "The lighting path opens; sockets still have a live path.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "state-2-label",
+      "text": "Main off",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "state-2-note",
+      "text": "Neither branch has a live path; the incoming side can still be live.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "advance-0",
+      "text": "Lighting tripped follows Both on.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "advance-1",
+      "text": "Main off follows Lighting tripped.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "board",
+      "label": "board-label",
+      "description": "board-note"
+    },
+    {
+      "id": "feed",
+      "label": "feed-label",
+      "description": "feed-note"
+    },
+    {
+      "id": "main",
+      "label": "main-label",
+      "description": "main-note"
+    },
+    {
+      "id": "light",
+      "label": "light-label",
+      "description": "light-note"
+    },
+    {
+      "id": "socket",
+      "label": "socket-label",
+      "description": "socket-note"
+    },
+    {
+      "id": "stage-0",
+      "label": "state-0-label",
+      "description": "state-0-note"
+    },
+    {
+      "id": "stage-1",
+      "label": "state-1-label",
+      "description": "state-1-note"
+    },
+    {
+      "id": "stage-2",
+      "label": "state-2-label",
+      "description": "state-2-note"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "incoming",
+      "kind": "flow",
+      "from": "feed",
+      "to": "main",
+      "claim": "incoming"
+    },
+    {
+      "id": "lights",
+      "kind": "flow",
+      "from": "main",
+      "to": "light",
+      "claim": "lights"
+    },
+    {
+      "id": "sockets",
+      "kind": "flow",
+      "from": "main",
+      "to": "socket",
+      "claim": "sockets"
+    },
+    {
+      "id": "advance-0",
+      "kind": "flow",
+      "from": "stage-0",
+      "to": "stage-1",
+      "claim": "advance-0"
+    },
+    {
+      "id": "advance-1",
+      "kind": "flow",
+      "from": "stage-1",
+      "to": "stage-2",
+      "claim": "advance-1"
+    }
+  ],
+  "datasets": []
+}

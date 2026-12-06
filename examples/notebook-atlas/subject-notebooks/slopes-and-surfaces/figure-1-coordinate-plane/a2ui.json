@@ -1,0 +1,149 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "slopes-and-surfaces-1",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "slopes-and-surfaces-1",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaCoordinatePlane",
+            "revision": "1f3e0bb708c99eb66870c00b9c6e507e2e160ea60285310c2b6ab9017d1ae4e3",
+            "spec": {
+              "caption": "Measuring the slope of a ramp",
+              "data": {
+                "x": {
+                  "label": "Horizontal distance",
+                  "unit": "m"
+                },
+                "y": {
+                  "label": "Height",
+                  "unit": "m"
+                },
+                "titles": [
+                  "Ramp profile"
+                ],
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0,
+                    "entity": "point-1",
+                    "label": "Foot",
+                    "note": "The ramp starts at ground height."
+                  },
+                  {
+                    "x": 6,
+                    "y": 3,
+                    "entity": "point-2",
+                    "label": "Top",
+                    "note": "The top is 3 m above the base."
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": 0,
+                    "to": 1,
+                    "note": "Ramp"
+                  }
+                ],
+                "faces": [],
+                "relationMarks": [
+                  {
+                    "key": "relation-0",
+                    "type": "slope",
+                    "short": "Slope 0.5",
+                    "label": "Rise over run",
+                    "text": "Rise over run · From (0, 0) to (6, 3): rise 3 m ÷ run 6 m = 0.5.",
+                    "a": {
+                      "name": "Foot",
+                      "x": 0,
+                      "value": 0,
+                      "row": 1,
+                      "series": 0
+                    },
+                    "b": {
+                      "name": "Top",
+                      "x": 6,
+                      "value": 3,
+                      "row": 2,
+                      "series": 0
+                    },
+                    "series": 0,
+                    "otherSeries": 0,
+                    "unit": "m",
+                    "rise": 3,
+                    "run": 6,
+                    "xUnit": "m"
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Ramp profile"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Point",
+                  "Horizontal distance (m)",
+                  "Height (m)",
+                  "Description"
+                ],
+                "rows": [
+                  [
+                    "Foot",
+                    "0 m",
+                    "0 m",
+                    "The ramp starts at ground height."
+                  ],
+                  [
+                    "Top",
+                    "6 m",
+                    "3 m",
+                    "The top is 3 m above the base."
+                  ]
+                ]
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Segment",
+                  "Note"
+                ],
+                "rows": [
+                  [
+                    "Foot — Top",
+                    "Ramp"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "Rise over run · From (0, 0) to (6, 3): rise 3 m ÷ run 6 m = 0.5."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "slopes-and-surfaces-1"
+    }
+  }
+}

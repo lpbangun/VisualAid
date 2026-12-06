@@ -1,0 +1,131 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "prices-and-choices-4",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "prices-and-choices-4",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaRelationList",
+            "revision": "4acfafd9d7d66d5138c0a0f0001746da234557c60d39e1fba6f16a0229aa39d1",
+            "spec": {
+              "caption": "Choosing one trip means giving up another",
+              "data": {
+                "nodes": [
+                  {
+                    "id": "sam",
+                    "label": "Sam",
+                    "description": "Sam values time most and chooses the train. The bus is the next-best option."
+                  },
+                  {
+                    "id": "train",
+                    "label": "Train",
+                    "description": "Costs $8 and takes 25 minutes."
+                  },
+                  {
+                    "id": "bus",
+                    "label": "Bus",
+                    "description": "Costs $4 and takes 40 minutes."
+                  },
+                  {
+                    "id": "lee",
+                    "label": "Lee",
+                    "description": "Lee values saving money most and chooses the bus. The train is the next-best option."
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "sam",
+                    "to": "train",
+                    "kind": "flow",
+                    "text": "Sam pays $4 more to save 15 minutes."
+                  },
+                  {
+                    "from": "sam",
+                    "to": "bus",
+                    "kind": "linked",
+                    "text": "Sam forgoes the $4 saving from taking the bus."
+                  },
+                  {
+                    "from": "lee",
+                    "to": "bus",
+                    "kind": "flow",
+                    "text": "Lee saves $4 and spends 15 minutes longer traveling."
+                  },
+                  {
+                    "from": "lee",
+                    "to": "train",
+                    "kind": "linked",
+                    "text": "Lee forgoes the 15-minute saving from taking the train."
+                  }
+                ],
+                "alt": [
+                  {
+                    "type": "list",
+                    "items": [
+                      "Sam: Sam values time most and chooses the train. The bus is the next-best option.",
+                      "Train: Costs $8 and takes 25 minutes.",
+                      "Bus: Costs $4 and takes 40 minutes.",
+                      "Lee: Lee values saving money most and chooses the bus. The train is the next-best option."
+                    ],
+                    "ordered": false
+                  },
+                  {
+                    "type": "list",
+                    "items": [
+                      "Sam → Train (Flow): Sam pays $4 more to save 15 minutes.",
+                      "Sam · Bus (Link): Sam forgoes the $4 saving from taking the bus.",
+                      "Lee → Bus (Flow): Lee saves $4 and spends 15 minutes longer traveling.",
+                      "Lee · Train (Link): Lee forgoes the 15-minute saving from taking the train."
+                    ],
+                    "ordered": false
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "list",
+                "items": [
+                  "Sam: Sam values time most and chooses the train. The bus is the next-best option.",
+                  "Train: Costs $8 and takes 25 minutes.",
+                  "Bus: Costs $4 and takes 40 minutes.",
+                  "Lee: Lee values saving money most and chooses the bus. The train is the next-best option."
+                ],
+                "ordered": false
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Sam → Train (Flow): Sam pays $4 more to save 15 minutes.",
+                  "Sam · Bus (Link): Sam forgoes the $4 saving from taking the bus.",
+                  "Lee → Bus (Flow): Lee saves $4 and spends 15 minutes longer traveling.",
+                  "Lee · Train (Link): Lee forgoes the 15-minute saving from taking the train."
+                ],
+                "ordered": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "prices-and-choices-4"
+    }
+  }
+}

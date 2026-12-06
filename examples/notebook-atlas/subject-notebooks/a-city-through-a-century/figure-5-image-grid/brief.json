@@ -1,0 +1,173 @@
+{
+  "version": 2,
+  "id": "image-grid-advanced",
+  "title": "Sampling details from a historic map",
+  "objective": "Describe what the numbered image patches contain.",
+  "task": {
+    "id": "image-grid-advanced",
+    "need": "other",
+    "prompt": "Describe what the numbered image patches contain.",
+    "keep": {
+      "entities": [
+        "patch-0",
+        "patch-1"
+      ],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "Turgot map of Paris, general map - Norman B. Leventhal Map Center.jpg",
+      "locator": "https://commons.wikimedia.org/wiki/File:Turgot_map_of_Paris,_general_map_-_Norman_B._Leventhal_Map_Center.jpg",
+      "revision": "b4ba5c63a38b8946f71f42f111905d2301599283b364ae00b1705c83890149e9"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Sampling details from a historic map",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "description",
+      "text": "Divide the map into sixteen equal tiles. The mapped city is not evenly distributed across the image.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "patch-0-label",
+      "text": "City blocks",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "patch-0-note",
+      "text": "Built blocks form small shapes separated by streets near the center.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "patch-1-label",
+      "text": "City blocks and routes",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "patch-1-note",
+      "text": "The built fabric continues across the grid boundary.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "row-masks",
+      "text": "Numbered patches",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "column-count",
+      "text": "4",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "plain",
+      "text": "Unnumbered patch",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "named",
+      "text": "Numbered patch",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "patch-0",
+      "label": "patch-0-label",
+      "description": "patch-0-note"
+    },
+    {
+      "id": "patch-1",
+      "label": "patch-1-label",
+      "description": "patch-1-note"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "row-masks",
+      "claim": "row-masks",
+      "kind": "numeric",
+      "x": {
+        "label": "Row",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Row mask",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 6
+        },
+        {
+          "x": 3,
+          "y": 0
+        },
+        {
+          "x": 4,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

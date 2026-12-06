@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "task": "function-plot-advanced",
+  "kind": "function-plot",
+  "caption": "caption",
+  "fields": {
+    "dataset": "demand",
+    "curves": [
+      {
+        "name": "demand",
+        "formula": "demand-formula"
+      },
+      {
+        "name": "supply",
+        "formula": "supply-formula"
+      }
+    ],
+    "domain": [
+      0,
+      20
+    ],
+    "yDomain": [
+      0,
+      14
+    ]
+  }
+}

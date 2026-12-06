@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "task": "equation-breakdown-introductory",
+  "kind": "equation-breakdown",
+  "caption": "caption",
+  "fields": {
+    "formula": "formula",
+    "annotations": [
+      "term-0",
+      "term-1",
+      "term-2",
+      "term-3"
+    ],
+    "textTable": "exact-rows"
+  }
+}

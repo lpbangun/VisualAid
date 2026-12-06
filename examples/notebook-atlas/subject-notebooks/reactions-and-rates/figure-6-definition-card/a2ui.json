@@ -1,0 +1,104 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "reactions-and-rates-6",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "reactions-and-rates-6",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaDefinitionCard",
+            "revision": "df0cc2c9a3e74fa5144eb66ca0507f01e2fa93abd2ef0549d3d30e1159077aa3",
+            "spec": {
+              "caption": "Reading redox by oxidation state",
+              "data": {
+                "definition": {
+                  "id": "term",
+                  "label": "Redox reaction",
+                  "description": "A reaction in which at least one atom’s oxidation state increases and at least one atom’s oxidation state decreases."
+                },
+                "fits": [
+                  {
+                    "id": "example-0",
+                    "label": "Zn + Cu²⁺ → Zn²⁺ + Cu",
+                    "description": "Zinc goes from 0 to +2; copper goes from +2 to 0."
+                  },
+                  {
+                    "id": "example-1",
+                    "label": "2 H₂O₂ → 2 H₂O + O₂",
+                    "description": "Oxygen starts at −1. Some decreases to −2 in water and some increases to 0 in oxygen gas."
+                  }
+                ],
+                "misses": [
+                  {
+                    "id": "non-example-0",
+                    "label": "H⁺ + OH⁻ → H₂O",
+                    "description": "Hydrogen stays at +1 and oxygen stays at −2. This is neutralization without redox."
+                  },
+                  {
+                    "id": "non-example-1",
+                    "label": "Ag⁺ + Cl⁻ → AgCl",
+                    "description": "Silver stays at +1 and chlorine stays at −1. The solid forms without an oxidation-state change."
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Redox reaction — A reaction in which at least one atom’s oxidation state increases and at least one atom’s oxidation state decreases."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Case",
+                  "Classification",
+                  "Reason"
+                ],
+                "rows": [
+                  [
+                    "Zn + Cu²⁺ → Zn²⁺ + Cu",
+                    "Example",
+                    "Zinc goes from 0 to +2; copper goes from +2 to 0."
+                  ],
+                  [
+                    "2 H₂O₂ → 2 H₂O + O₂",
+                    "Example",
+                    "Oxygen starts at −1. Some decreases to −2 in water and some increases to 0 in oxygen gas."
+                  ],
+                  [
+                    "H⁺ + OH⁻ → H₂O",
+                    "Non-example",
+                    "Hydrogen stays at +1 and oxygen stays at −2. This is neutralization without redox."
+                  ],
+                  [
+                    "Ag⁺ + Cl⁻ → AgCl",
+                    "Non-example",
+                    "Silver stays at +1 and chlorine stays at −1. The solid forms without an oxidation-state change."
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "reactions-and-rates-6"
+    }
+  }
+}

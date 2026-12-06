@@ -1,0 +1,132 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "power-in-the-home-7",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "power-in-the-home-7",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaAnalogyMap",
+            "revision": "fb9dedccad0cf86e7f1524bdb50025f6f6ae2a7140745a77f4f2180d782bb0f2",
+            "spec": {
+              "caption": "Model a circuit with flowing water",
+              "data": {
+                "left": "Hydraulic loop",
+                "right": "Series circuit",
+                "pairs": [
+                  {
+                    "from": {
+                      "id": "familiar-0",
+                      "label": "Pump",
+                      "description": "The pump maintains a pressure rise."
+                    },
+                    "to": {
+                      "id": "target-0",
+                      "label": "Ideal battery",
+                      "description": "The battery maintains a potential difference."
+                    },
+                    "explanation": "Both supply energy and sustain a difference that drives flow."
+                  },
+                  {
+                    "from": {
+                      "id": "familiar-1",
+                      "label": "Pressure difference",
+                      "description": "Compare pressure at two points."
+                    },
+                    "to": {
+                      "id": "target-1",
+                      "label": "Voltage",
+                      "description": "Compare electric potential at two points."
+                    },
+                    "explanation": "The driving difference is measured between two points in either model."
+                  },
+                  {
+                    "from": {
+                      "id": "familiar-2",
+                      "label": "Flow rate",
+                      "description": "Volume passing a point per second."
+                    },
+                    "to": {
+                      "id": "target-2",
+                      "label": "Current",
+                      "description": "Charge passing a point per second."
+                    },
+                    "explanation": "Each is an amount passing per unit time."
+                  },
+                  {
+                    "from": {
+                      "id": "familiar-3",
+                      "label": "Narrow pipe",
+                      "description": "The constriction impedes water flow."
+                    },
+                    "to": {
+                      "id": "target-3",
+                      "label": "Resistor",
+                      "description": "The resistor impedes electric current."
+                    },
+                    "explanation": "For the same driving difference, more resistance gives less flow."
+                  }
+                ],
+                "limit": "Water transport and electromagnetic energy transfer are different mechanisms; do not use the analogy to infer signal speed."
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "table",
+                "headers": [
+                  "Hydraulic loop",
+                  "Series circuit",
+                  "How they match"
+                ],
+                "rows": [
+                  [
+                    "Pump — The pump maintains a pressure rise.",
+                    "Ideal battery — The battery maintains a potential difference.",
+                    "Both supply energy and sustain a difference that drives flow."
+                  ],
+                  [
+                    "Pressure difference — Compare pressure at two points.",
+                    "Voltage — Compare electric potential at two points.",
+                    "The driving difference is measured between two points in either model."
+                  ],
+                  [
+                    "Flow rate — Volume passing a point per second.",
+                    "Current — Charge passing a point per second.",
+                    "Each is an amount passing per unit time."
+                  ],
+                  [
+                    "Narrow pipe — The constriction impedes water flow.",
+                    "Resistor — The resistor impedes electric current.",
+                    "For the same driving difference, more resistance gives less flow."
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "Where the analogy stops: Water transport and electromagnetic energy transfer are different mechanisms; do not use the analogy to infer signal speed."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "power-in-the-home-7"
+    }
+  }
+}

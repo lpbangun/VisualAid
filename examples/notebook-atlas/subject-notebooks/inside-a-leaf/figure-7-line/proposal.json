@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "task": "line-advanced",
+  "kind": "line",
+  "caption": "caption",
+  "fields": {
+    "dataset": "leaf",
+    "relations": [
+      {
+        "type": "reference",
+        "claim": "zero",
+        "value": 0,
+        "label": "balance"
+      }
+    ]
+  }
+}

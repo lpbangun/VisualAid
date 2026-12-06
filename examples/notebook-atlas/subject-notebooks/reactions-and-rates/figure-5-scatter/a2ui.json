@@ -1,0 +1,122 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "reactions-and-rates-5",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "reactions-and-rates-5",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaScatter",
+            "revision": "3cda51b9c4b5e5779b4804dcb766aa0652e66c1e97db3846899a9da6c3fdda40",
+            "spec": {
+              "caption": "Doubling a concentration quadruples the initial rate",
+              "data": {
+                "series": [
+                  {
+                    "title": "Model rates",
+                    "x": {
+                      "label": "Initial concentration of A",
+                      "unit": "mol/L"
+                    },
+                    "y": {
+                      "label": "Initial reaction rate",
+                      "unit": "mmol/L/s"
+                    },
+                    "rows": [
+                      {
+                        "label": "0.05 mol/L",
+                        "x": 0.05,
+                        "value": 0.5
+                      },
+                      {
+                        "label": "0.1 mol/L",
+                        "x": 0.1,
+                        "value": 2
+                      },
+                      {
+                        "label": "0.15 mol/L",
+                        "x": 0.15,
+                        "value": 4.5
+                      },
+                      {
+                        "label": "0.2 mol/L",
+                        "x": 0.2,
+                        "value": 8
+                      },
+                      {
+                        "label": "0.25 mol/L",
+                        "x": 0.25,
+                        "value": 12.5
+                      }
+                    ]
+                  }
+                ],
+                "x": {
+                  "label": "Initial concentration of A",
+                  "unit": "mol/L"
+                },
+                "y": {
+                  "label": "Initial reaction rate",
+                  "unit": "mmol/L/s"
+                }
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Model rates · Initial reaction rate (mmol/L/s)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Initial concentration of A (mol/L)",
+                  "Initial reaction rate (mmol/L/s)"
+                ],
+                "rows": [
+                  [
+                    "0.05 mol/L",
+                    "0.5 mmol/L/s"
+                  ],
+                  [
+                    "0.1 mol/L",
+                    "2 mmol/L/s"
+                  ],
+                  [
+                    "0.15 mol/L",
+                    "4.5 mmol/L/s"
+                  ],
+                  [
+                    "0.2 mol/L",
+                    "8 mmol/L/s"
+                  ],
+                  [
+                    "0.25 mol/L",
+                    "12.5 mmol/L/s"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "reactions-and-rates-5"
+    }
+  }
+}

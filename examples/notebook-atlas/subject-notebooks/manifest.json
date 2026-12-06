@@ -1,0 +1,1477 @@
+{
+  "generator": "visualaid-subject-notebooks",
+  "files": {
+    "reader.js": "9176b18056ab15152ffc0a2e37a0e289414424dfd1995d86212416d6fc6185d1",
+    "notebook.css": "2b85b6d406eed12bef811d7458b3df9f3d04df00418f8feb2eef73d81d2e3318",
+    "notices.txt": "3ab1345c4804b3f279922d6fdd27759404914b0d5a442e3dc46f33149d161dee",
+    "how-a-language-model-reads/figure-1-token-strip/prompt.md": "106620be15b0799f0a4d13593d4236b38d1ce8954714c2630f53183e85f7d1ad",
+    "how-a-language-model-reads/figure-1-token-strip/brief.json": "ec07615a482cffa420bd84b5aa00bbcca4b95362a190dc1d059f81f8cd61b3d5",
+    "how-a-language-model-reads/figure-1-token-strip/proposal.json": "3a0f760a3f668c0dd3864e1818725a951186f95d1ab8c6c4ffd11a5f19a12f84",
+    "how-a-language-model-reads/figure-1-token-strip/a2ui.json": "f9f6fb6a93d9b4f22dcfe931b02b39aa78c615179f674922dea2286a22b9ae95",
+    "how-a-language-model-reads/figure-1-token-strip/alt.md": "2a749313f9dc887642d12ee4067563c1b50ae44f67eb7ea8b54c8648884ddfc3",
+    "how-a-language-model-reads/figure-2-embedding-plot/prompt.md": "8684c18c68910987c620d33e4f624bc9371a0b836c01613a4fa38929b6e46a41",
+    "how-a-language-model-reads/figure-2-embedding-plot/brief.json": "112f882bc1a1de340f4bd97919cd624b2aaee8591f6fa38321f2663db6c083e6",
+    "how-a-language-model-reads/figure-2-embedding-plot/proposal.json": "7b156967226a6e6fd42b5e6ff9af4f8eb0a2e74e99a270c0c1ceaca9759bb4a5",
+    "how-a-language-model-reads/figure-2-embedding-plot/a2ui.json": "8c2bbd8a63576e39468c6639314460259b73488632aec7011b5c593028822585",
+    "how-a-language-model-reads/figure-2-embedding-plot/alt.md": "2aa89fa9da73f64d37d85bf210d77ca0d2e6fdf6fe8be199b3d23f1d3be1439d",
+    "how-a-language-model-reads/figure-3-flow/prompt.md": "498c0e3b0ec5e0303243c86225b52b4d79526f05af7772029fb8c7bb1880313c",
+    "how-a-language-model-reads/figure-3-flow/brief.json": "a2dd94f3226197f960275243dc307e64eb229f82632fbf3e1e8df25ecb866cf7",
+    "how-a-language-model-reads/figure-3-flow/proposal.json": "faf690e546ecbd4570995be2c8cf7aca708af79142de5a41c0bb9e54db076967",
+    "how-a-language-model-reads/figure-3-flow/a2ui.json": "7c626cac8954339dd6c5f0986607f7f5ef2ccf1ee34f5926a29dc53379afaa2e",
+    "how-a-language-model-reads/figure-3-flow/alt.md": "68a5f2ffd7ddd2382ef8c9a7d2a70561168e63cea2fbe5077291279ad59ba4b8",
+    "how-a-language-model-reads/figure-4-bar/prompt.md": "00e2d3892c6aebf85524afd3ce960357dc0c0cf588883a4bcf2395447ac3aca0",
+    "how-a-language-model-reads/figure-4-bar/brief.json": "6cca7bf0dbb489bff40e5915c9c8bdd3d6c26c937db79ede2db5c28f4f18f32e",
+    "how-a-language-model-reads/figure-4-bar/proposal.json": "3a80157d527fea740d3e3de90cbc78d98fe46651da96d831ab318a388749d292",
+    "how-a-language-model-reads/figure-4-bar/a2ui.json": "c67b524203de4a1a0a559b8e122c1d94c241715f32c99650c2afaa53d4f09e23",
+    "how-a-language-model-reads/figure-4-bar/alt.md": "c42e864b4a4e34750df86f28d4488c326a1a654bf30014aa8e8739bb39d0a084",
+    "how-a-language-model-reads/figure-5-heatmap/prompt.md": "f25bcf0d08c6cbb0752c8f9730c0f6a92d83198b0d8fbc42bd7f9bb94186f7a2",
+    "how-a-language-model-reads/figure-5-heatmap/brief.json": "d8b3cd256b1c89777ac86049119fd10d4f6d67d4ab662a16e90838fb817aae14",
+    "how-a-language-model-reads/figure-5-heatmap/proposal.json": "636667142d2d9f449ddd8d4a2e2c143b9c857ce3c8390a84c46aec19d1786cd7",
+    "how-a-language-model-reads/figure-5-heatmap/a2ui.json": "703cec82e1f1fff18db5b45a92ddbe5a3673b88b27ac6323e7b5368e0dcf105e",
+    "how-a-language-model-reads/figure-5-heatmap/alt.md": "c3259d1af22ed3f8f3ee63f2c44894c8412bce937ef67c32583a0b2de1a2b996",
+    "how-a-language-model-reads/figure-5-heatmap/host-inputs.json": "8b568c027e1cb45ad051ef832e5a2c953efc5b950922437039a4ff4bce7f9855",
+    "how-a-language-model-reads/figure-6-block-diagram/prompt.md": "5cab23743ee00ce7c830b981066b0271bf60144ddc086bd24ffcf6e0ddee5fb1",
+    "how-a-language-model-reads/figure-6-block-diagram/brief.json": "cee52bfe05481656140fc2f296902c71c2c167cd18e0e6548b3f27bb17ed7c68",
+    "how-a-language-model-reads/figure-6-block-diagram/proposal.json": "03e4cb536ba958b6ddb2b3beae7a4cfda7979e9a164d06cb1c714ca72fc4da98",
+    "how-a-language-model-reads/figure-6-block-diagram/a2ui.json": "4694eb8743adc6c565a06bc1b3b2080771d98fdf9a7c9fbc2b2add6f3ae0f1a9",
+    "how-a-language-model-reads/figure-6-block-diagram/alt.md": "56e23bac1709e7ac889bb9775ca9ea5e3876490e9e6929bb1cb432f1999b8519",
+    "how-a-language-model-reads/figure-7-routing/prompt.md": "22fa9471a67ea30a70bd2d7a2122283468fd9fa51579c3bb60be4dd2545bb212",
+    "how-a-language-model-reads/figure-7-routing/brief.json": "e8b5c65fa8712a056dd0006779b8262a084a83fad13251b2011806008d30ffd3",
+    "how-a-language-model-reads/figure-7-routing/proposal.json": "a46a0f7c5fc07521d4f8af15cb47de3f45b3cb225a59a1b85db7d6ce60932198",
+    "how-a-language-model-reads/figure-7-routing/a2ui.json": "d9b2e5089680f8cc26f70405d821fd26768560ada911ee12b8bc0a332d207a71",
+    "how-a-language-model-reads/figure-7-routing/alt.md": "95fab216cb5cfa35b0d17084427e1f042043bfd590b07db6481f709e5c9b94b8",
+    "how-a-language-model-reads/figure-8-sampler/prompt.md": "737c62e9c41dc557bad48cdb1ebc0a84eb51a06849bb11d7b5fe225d257d0e45",
+    "how-a-language-model-reads/figure-8-sampler/brief.json": "5ae9772033c712cfc4b042dc8761d9fed8c2c9ecd98152f277b610f79318d355",
+    "how-a-language-model-reads/figure-8-sampler/proposal.json": "497d44c6573e3c3d8caec89fa373417985c14d2b80afa766673bfdcd361872e5",
+    "how-a-language-model-reads/figure-8-sampler/a2ui.json": "09983c3f79b7e0ac0a54e99366dea76e83d4bd343b462d8932b1f4d2acfa5a8e",
+    "how-a-language-model-reads/figure-8-sampler/alt.md": "179e8ddf3830625b4ef92cbc0f7a28fda9ecdb4bd438c9f83bdb12f868c0e3ae",
+    "how-a-language-model-reads/index.html": "191b5592be00926a5111278e7fe02ce08865df591cc96fcd665b3de8ec90857c",
+    "a-city-through-a-century/figure-1-source-photo/prompt.md": "53964414495947e42531895bd4c312372ce8a55c994706cc38cb6e6aedcec99c",
+    "a-city-through-a-century/figure-1-source-photo/brief.json": "285299894cf7f32e7646267a4422b6ddab440a2e699e28ad3b99c5fef976755e",
+    "a-city-through-a-century/figure-1-source-photo/proposal.json": "07d84c1ab5a949093a8b7c2a372bfe089bbee076f89098ce4d73a1766493a595",
+    "a-city-through-a-century/figure-1-source-photo/a2ui.json": "9338dacf761b591ff72eaddb20d9645c647df908eef0831a9c7fd1dbd7fa44a8",
+    "a-city-through-a-century/figure-1-source-photo/alt.md": "d9b522104519d75abbf685d940ce64f4ff97e295c7602f5a31ac04dea04d0ea2",
+    "media/san-francisco-1906/image.jpg": "e6b2c691f55284790c1c57a1cdb6264e364c4e578dc1ef4f30f6836ea2a58864",
+    "media/san-francisco-1906/record.json": "57d006aaf8660b3d61b58d42fa2b947b637127fa4ace9075ec5c0b7859788e9c",
+    "a-city-through-a-century/figure-1-source-photo/host-inputs.json": "3acb537b62c8d91179cb889d2a8b0dde4d90f8d8759184712f9b46c94377717f",
+    "a-city-through-a-century/figure-2-timeline/prompt.md": "eed0c9957a0c654fdeabfd7e7048582c08ab32bf4c042d3375f957bc4a15a86f",
+    "a-city-through-a-century/figure-2-timeline/brief.json": "9bdded915570ca7c23a29ed2b964cb07c2a53585f9308174cc5293488406117e",
+    "a-city-through-a-century/figure-2-timeline/proposal.json": "2277f2b6f3057108961491dc5d0dee2ca6f890630218c43451113bc0f106cc59",
+    "a-city-through-a-century/figure-2-timeline/a2ui.json": "d61c3248af6f352b6d4090ca784f068b812e9c0e41ac85c3ed27b4c82b5298e0",
+    "a-city-through-a-century/figure-2-timeline/alt.md": "dfe081249bf2e367d62e3d5ed669531c39320bf774c10e01184dde5696db39b3",
+    "a-city-through-a-century/figure-3-line/prompt.md": "8c8ba48805c90be2e8cff0936326d3e4372902f34edc2cb6802b26da1b51692a",
+    "a-city-through-a-century/figure-3-line/brief.json": "3162fb425f2c3a046536ddbaf6d37aaa46b75d5c4c8ac7edb594f2ade0c62532",
+    "a-city-through-a-century/figure-3-line/proposal.json": "f90c73fc8d122714180c6df4f47cb3c1c0a2e33c8ad2ae8679d3f6ef7d4958d5",
+    "a-city-through-a-century/figure-3-line/a2ui.json": "7c40e4a829bc1f5c93b63cf4224965ea568491a7ce25bf681119e05cb428cab7",
+    "a-city-through-a-century/figure-3-line/alt.md": "54af7752868474d501b5050ec520162da6b7f1e8e9bd4a1f48f4872511bc8029",
+    "a-city-through-a-century/figure-4-stacked-bar/prompt.md": "94d51737adc11737b83e510ac1571b988d8e07507af37a20c839eaace219ee4d",
+    "a-city-through-a-century/figure-4-stacked-bar/brief.json": "5fa850b5c040d8bbadaddb4228a097c68b02aea1f3b98134c25eab7e9ec7104a",
+    "a-city-through-a-century/figure-4-stacked-bar/proposal.json": "b853653741ca4b51ea97cffe5abbeb5c65084532894f2969e30dd68555ec5843",
+    "a-city-through-a-century/figure-4-stacked-bar/a2ui.json": "92c51454dbd2c813c48d8943c885de57e2813cdbcd1e159dd2a586b67671f8dd",
+    "a-city-through-a-century/figure-4-stacked-bar/alt.md": "a0535370e449822b6fd30463a0ea6972142e0e5ddebf38ed2dddcb69b85f7b7d",
+    "a-city-through-a-century/figure-5-image-grid/prompt.md": "438d6d30bd45c1024920340d2daaf1ace8d1b8f5ba1991feab1941b7a4ed00a5",
+    "a-city-through-a-century/figure-5-image-grid/brief.json": "68473f690f5acdf09d0b364118114c1979bd510ef4ec9a56265f6aeca3fdc54f",
+    "a-city-through-a-century/figure-5-image-grid/proposal.json": "12d02e3a3c14aa21a7f398645079be45648cf5d5f30ccae5e524d48a2b332660",
+    "a-city-through-a-century/figure-5-image-grid/a2ui.json": "585878d6bb2f0027d05a8c7c18fbf74354827ef73f38bee14bd9c4bd505ad864",
+    "a-city-through-a-century/figure-5-image-grid/alt.md": "252efbe68c447f2850a4e6dacef8a273c472bf9f148799e4696195a2576b42b7",
+    "media/historic-map/image.jpg": "b4ba5c63a38b8946f71f42f111905d2301599283b364ae00b1705c83890149e9",
+    "media/historic-map/record.json": "434ce6bc49b40615dffbdeb6a800c77383c6da9ee5d10ab1bcb3788a023f738f",
+    "a-city-through-a-century/figure-5-image-grid/host-inputs.json": "38803e128c5b2745d67a205028cd7c221e54de7da24f199ea536cb19821e9791",
+    "a-city-through-a-century/figure-6-slope/prompt.md": "b8b9c264b26200e50c624f250c8331a00f2b3a20ac8c3d94ce62487591d1c4cb",
+    "a-city-through-a-century/figure-6-slope/brief.json": "7ec4032836921dd384568a7ee0b90f0297fc4836f121500f8a0cab223731ff62",
+    "a-city-through-a-century/figure-6-slope/proposal.json": "164a0239d99b1cada96b8e49789043a730f84e19174320ff9abb3cb880b569eb",
+    "a-city-through-a-century/figure-6-slope/a2ui.json": "29a6e2bc90d25ebdb4a65b2ec3d1ef6bd3b9f86d59aeeea5848feb4f612ea325",
+    "a-city-through-a-century/figure-6-slope/alt.md": "0b8bf74153cd5904381780b34f38736bd533d17052f4acf2483a2070b8653dad",
+    "a-city-through-a-century/figure-7-grouped-bar/prompt.md": "33e0fa516a8e85b24ffb1d51f0c9ed4921d1ca5e4f80674860e8af3e9cdf260a",
+    "a-city-through-a-century/figure-7-grouped-bar/brief.json": "1657303dbe22d7306520d45d36d776852ffb505d90ec839d80bbde02733f35cf",
+    "a-city-through-a-century/figure-7-grouped-bar/proposal.json": "0a4a2324ffb84a7808dd5fa65e0bc3236ba44a6f734683d9f005adaa5f2683ae",
+    "a-city-through-a-century/figure-7-grouped-bar/a2ui.json": "416652832047d5da706b14ef2c4e863938c3d2b6338ca668643d364b72cd1454",
+    "a-city-through-a-century/figure-7-grouped-bar/alt.md": "9de9bb0edc385a6aff88d48bef8f9f845435835380ba4f296634d013f93ce373",
+    "a-city-through-a-century/figure-8-relation-list/prompt.md": "fb61a7cba6c8be908447735ed1fe5ab2587e1fbd4add61b7c4cdb35fc8d9b927",
+    "a-city-through-a-century/figure-8-relation-list/brief.json": "3f300563aec68478a4adbbdb3945652f9343f18b636e3c7225e00a9a2f22dd96",
+    "a-city-through-a-century/figure-8-relation-list/proposal.json": "c9910acee9cf3941e81fac363547853728babe73ce4b2cc2ba1d63cae9193390",
+    "a-city-through-a-century/figure-8-relation-list/a2ui.json": "9ad9d94105c1b23817302ef138482f13a3781405252348396ec52922d84db12f",
+    "a-city-through-a-century/figure-8-relation-list/alt.md": "7d126b8b918570e544c357bef51b41bbb1f3e6768ed82609c16524e6015e07da",
+    "a-city-through-a-century/index.html": "c81443a9fceca3e005dfcdf64e14aa43bae13d7f89abb1a5e9cd3f8aa5a09430",
+    "reading-a-poem-closely/figure-1-annotated-text/prompt.md": "f55b3f8facf1b8aadb0da99853b367d9e3b3f4e7e7455ad245f9e14cd0712d54",
+    "reading-a-poem-closely/figure-1-annotated-text/brief.json": "fbab708e702ac81bc7a69b763275e9ef0c7c878882a3c855f97f0d2267386575",
+    "reading-a-poem-closely/figure-1-annotated-text/proposal.json": "20b2668d47b7fd2b353983404ff9fe2ff9255b7e6f53799edaa2e2447870e943",
+    "reading-a-poem-closely/figure-1-annotated-text/a2ui.json": "6d9accce2e5ca4470d38749f3f57a7306292cd96c827365d26dcce652deb7920",
+    "reading-a-poem-closely/figure-1-annotated-text/alt.md": "85c1d274e15d6916b77bc5ae055a3e874e219a95a877de4b8a708a498f292fed",
+    "reading-a-poem-closely/figure-2-definition-card/prompt.md": "b2397864ddf565bacc081f6203db3252afc0f6cc65f11bb415eca9ab2f677c01",
+    "reading-a-poem-closely/figure-2-definition-card/brief.json": "62c546c0ed896e9fa739443908ee8136dd155554411ba15f5466daee5df8c87e",
+    "reading-a-poem-closely/figure-2-definition-card/proposal.json": "7f58062c822c4c7269b3b795cbcec61918fe9ceb89d5199701ce834dc3affdbd",
+    "reading-a-poem-closely/figure-2-definition-card/a2ui.json": "3f15531086d26ee4bed8787aad46483bf180965814a6a735bfb495f00230db22",
+    "reading-a-poem-closely/figure-2-definition-card/alt.md": "9cb96a3fe1fea3b82d5c0a3ec7afc034eebd9d129db122cfdfff6ba64c3f0c2b",
+    "reading-a-poem-closely/figure-3-tree/prompt.md": "026865577804899bda02012228bc50c953622b7fbc297ac60b12925811727c1b",
+    "reading-a-poem-closely/figure-3-tree/brief.json": "c9a86660ed6c42cb35441cf5cbb0840a639e74bfd1ba4cd39ffb682a24ec7e59",
+    "reading-a-poem-closely/figure-3-tree/proposal.json": "638c9fa3b8406c05ad9903d3300d0cf7439c79cad1e931bcab0626b29a2f8224",
+    "reading-a-poem-closely/figure-3-tree/a2ui.json": "1c62b44d5222a4a29aa84d0d14668be3d4dc8b556998cb4feec9bce3affba9cf",
+    "reading-a-poem-closely/figure-3-tree/alt.md": "d641026d7146dd6d281ff595ccc9d2a130f0e924b05baf43c8e3d3723c25f31e",
+    "reading-a-poem-closely/figure-4-ordered-list/prompt.md": "4f1afce72419f1a50bcc5335d7d33cc97540bc3e87b6ae5efac8499b34526fa1",
+    "reading-a-poem-closely/figure-4-ordered-list/brief.json": "fbc6d702fd66922de0db8af80169eaa27832186c7090f74cd309f14990f5da53",
+    "reading-a-poem-closely/figure-4-ordered-list/proposal.json": "2279d6a9158d53e5fe742e5140058513e5caeb8bf18584044d756490d9e3c73d",
+    "reading-a-poem-closely/figure-4-ordered-list/a2ui.json": "dc42325f942ec2c60a9ab0f1c596862eb7d20155e96850e140310aa6f5cce5de",
+    "reading-a-poem-closely/figure-4-ordered-list/alt.md": "8451eb46cf159f652e39981c4d178fdfaf16e9243a4a290a9b8ce45f10950ca9",
+    "reading-a-poem-closely/figure-5-analogy-map/prompt.md": "1e3fa21fb195d04e0740887a8e93e13a7813f11474f850bf25c731b547eaa484",
+    "reading-a-poem-closely/figure-5-analogy-map/brief.json": "16d612c7f84700ccae7749d06744345c62e8fa42d4a6485fe4c62d3d6a2a61d7",
+    "reading-a-poem-closely/figure-5-analogy-map/proposal.json": "a7491bc46e599bc5c9fe6c384171957b2c867683c8ae6223c1defc6fd29640bb",
+    "reading-a-poem-closely/figure-5-analogy-map/a2ui.json": "6f9fae8d3d7453aab32063d3ef30a09bbe88ddbc07e7e7abfd43decc8ab1e41d",
+    "reading-a-poem-closely/figure-5-analogy-map/alt.md": "36760b00950507f4499b369053766a13d6b784c455f32bf3359f4016845e3465",
+    "reading-a-poem-closely/figure-5-analogy-map/host-inputs.json": "10fdbb23151e5c3c59170c1a15cf54e61d29b0dfd47871c89ad36b6adc4add1b",
+    "reading-a-poem-closely/figure-6-concept-graph/prompt.md": "264fde3622d6442cc96d2ecc8195109f9a9cf75532aad2b3300180548bda24da",
+    "reading-a-poem-closely/figure-6-concept-graph/brief.json": "6103cbfc817700395d3c778564ded9aeaf7b18f35b100a0d831cd753b8947169",
+    "reading-a-poem-closely/figure-6-concept-graph/proposal.json": "6aaa3d81871855b21e035af998d7ffa69628d347aeb06c1a2966d939a725f848",
+    "reading-a-poem-closely/figure-6-concept-graph/a2ui.json": "160ee03f86e5f51e665f1251b6e177c62d1ed037b59d3630b11cc52f3c3d8e34",
+    "reading-a-poem-closely/figure-6-concept-graph/alt.md": "6fd2dd21351984d901792d52ef9c68c8ba5d8916863f60c6dce806028cf78986",
+    "reading-a-poem-closely/figure-7-value-table/prompt.md": "3a1062377968556c4df546528764cd63428976b9654e028843bc4f946c01f3c4",
+    "reading-a-poem-closely/figure-7-value-table/brief.json": "04606b230a9561452ff0d698cbc5250f7e66a52f871d251669f9e99e5d360575",
+    "reading-a-poem-closely/figure-7-value-table/proposal.json": "330bcd4702b994d5a5e22d05aaf72b6d631f374cee142f605f00cb4327e8b78b",
+    "reading-a-poem-closely/figure-7-value-table/a2ui.json": "56bbce6ad84091925ab97df088b61f50ff11494faec415a4e50aee0247436775",
+    "reading-a-poem-closely/figure-7-value-table/alt.md": "e2daac215b887e2ab25b58d53e9f2d30e073de546b2ceefdd4b1475b5f5d2ac9",
+    "reading-a-poem-closely/figure-7-value-table/host-inputs.json": "0c7c7292a71320856564aa433d1c1176a105ed6a2ea47949e8997641c51fde46",
+    "reading-a-poem-closely/figure-8-worked-solution/prompt.md": "42a44ed00705b965e9f03eaa0817ef639ae8e88891115e39aa93ed48eec68087",
+    "reading-a-poem-closely/figure-8-worked-solution/brief.json": "b98bb03bfe774224f89d2e6676963e760b88da62d193d2f48f328278932ead87",
+    "reading-a-poem-closely/figure-8-worked-solution/proposal.json": "37fd575d373672fece57c3588ddba93aabbaa463b56a2da54af541fca6cbb54d",
+    "reading-a-poem-closely/figure-8-worked-solution/a2ui.json": "379dbd3f2803754313dc636b8ffc7642d444e3b80bbbb59529fd00b2f9b097bb",
+    "reading-a-poem-closely/figure-8-worked-solution/alt.md": "bbf0c51e989a24a998f98d4159a3a4e30cd5d70358a03eb0a91516f80d4d868e",
+    "reading-a-poem-closely/index.html": "1648e14d3932226b3026216d172c222480e6ec425630630a7f89eb98fefaa7f3",
+    "prices-and-choices/figure-1-part-whole/prompt.md": "05c95f671995de27eb2c6e9af176a3c7b92fde4ae091170a21efd30dcf02492e",
+    "prices-and-choices/figure-1-part-whole/brief.json": "cb29ec28933719690b34cb2210a617138a4567a10ef201948a03cec1f82eafea",
+    "prices-and-choices/figure-1-part-whole/proposal.json": "5036bb663d58b1f88b63b0a89974d23db9f67e85e33ed9db1c7cb7b21e4947a9",
+    "prices-and-choices/figure-1-part-whole/a2ui.json": "0c443928c4ff5ac0437551011103c4f18bc62b865c7f1954242b8587f2043858",
+    "prices-and-choices/figure-1-part-whole/alt.md": "81ddd4eb2641985a957ccd30b22b955a87f3a872bbf8f5acd3fd7c37b190ce52",
+    "prices-and-choices/figure-2-comparison-matrix/prompt.md": "56a3a71e2cf0871d9281c297c98ce2f02174060fd95624a15662e24108ad0729",
+    "prices-and-choices/figure-2-comparison-matrix/brief.json": "f50f8ea073eab034a31a453b90673f42201c88b5a9bd5825b11cf6fb9f5f63e1",
+    "prices-and-choices/figure-2-comparison-matrix/proposal.json": "df52a52753463d5a67aaadc6cd4ee6949b92dad307398bcf5d146038c1c5c86c",
+    "prices-and-choices/figure-2-comparison-matrix/a2ui.json": "3398e51f87bcd3b3a9d7f6c041303742ad02edc1c899473f3c49c395b103a8f3",
+    "prices-and-choices/figure-2-comparison-matrix/alt.md": "df44105549868cb7ff8803211cdbef3a7bac8f8641918f17ff5e09ff92274044",
+    "prices-and-choices/figure-3-dot-strip/prompt.md": "576d99015ff41893215efdece8446604b8189ca394fdc5c2d62ce3ebba7d93c1",
+    "prices-and-choices/figure-3-dot-strip/brief.json": "43003c183fcf4d0157b1a95db04f4d8e890add19bf7f027baae8234b89130cb0",
+    "prices-and-choices/figure-3-dot-strip/proposal.json": "b9d1bccbfccc05f551dea584090a4c0b25eb7505dc3af8fefec8398b421ce3de",
+    "prices-and-choices/figure-3-dot-strip/a2ui.json": "b802c46e0d376efcc76c1d37a9266b9e0ace586308f1651bb6b12790ff8fb97c",
+    "prices-and-choices/figure-3-dot-strip/alt.md": "419457751662c7a28e81e799ac73d1326938f0321e50ac0c48d6434d009097dc",
+    "prices-and-choices/figure-4-relation-list/prompt.md": "fd7f421cf0aacc0b0c525539155b439a9b36ba72bd218f31cdc09d57c95267f5",
+    "prices-and-choices/figure-4-relation-list/brief.json": "0a9885ec015fead02a00c387c1123090788b4f8014b586ccb9e4f2de1f9074bc",
+    "prices-and-choices/figure-4-relation-list/proposal.json": "9fbadc63b64711fa86965c35a3f0c1a82e996e4704929b41a9f245b892d7e490",
+    "prices-and-choices/figure-4-relation-list/a2ui.json": "e27dbf31c7fc6f479a0fbb094d1ba9fd6797d287d76dc72a2e03ec60f739ee63",
+    "prices-and-choices/figure-4-relation-list/alt.md": "0575df9a512cc272c3bca06b1da231182e1488ec096d3799266b0bd4f9eccd32",
+    "prices-and-choices/figure-5-function-plot/prompt.md": "321b4d1b8f62b30bfb2a95d805d07e0cff0501f42b69506699c5f65be20a22f5",
+    "prices-and-choices/figure-5-function-plot/brief.json": "16a1f75ad1047c42224dd627c7a9eb1c341f6ef60d2de6e0c9af8ca7cb47a8e1",
+    "prices-and-choices/figure-5-function-plot/proposal.json": "aabc1787cfe70a52dd900b45a6a6ba63ee26b7eeb2c89c42830eb36ded4b9281",
+    "prices-and-choices/figure-5-function-plot/a2ui.json": "48b2f9e61bb3919448da2be99dc846e2cfe5b49df7fc7c1f809eb937bdcd582c",
+    "prices-and-choices/figure-5-function-plot/alt.md": "8476c57d61565727ce3f1030c2d9f7732014f920c0caea79b98f48af67b7fd61",
+    "prices-and-choices/figure-6-worked-solution/prompt.md": "1a5067dd4758ed7b97816c1d36ec8d458ca0c30a93c804dd86ef3fe668b94b63",
+    "prices-and-choices/figure-6-worked-solution/brief.json": "19898af68455cf3b3dd3a01785f4a16b2d8f65b7ad95797ce0b8684ba61f5cf8",
+    "prices-and-choices/figure-6-worked-solution/proposal.json": "0d6ab6f993263cbe68ac137fbe5bcd8a7ebca0e8d4a6f6920e110f8c2e4665ff",
+    "prices-and-choices/figure-6-worked-solution/a2ui.json": "1548b0ea74b4b5330983de41215d83f3b5d16fcc489b8f33c28ee90eed91f2ae",
+    "prices-and-choices/figure-6-worked-solution/alt.md": "b51ef5c43fc4c07726bf1443f8ea665840e9d2b6f52abc7027fed99a9a7b3036",
+    "prices-and-choices/figure-7-split-diagram/prompt.md": "136108b09a4f79de8c964aa12308e16c3a05cbfaeb06995cde89d0ad5d05e813",
+    "prices-and-choices/figure-7-split-diagram/brief.json": "252dc22177db5ca8c1f1176b9f3eca5ed8338b5dea5a9c9fcc94f3249da0ff77",
+    "prices-and-choices/figure-7-split-diagram/proposal.json": "9b5360725ba08c9635857d02278db24e0e9ce48a0bf51e187943981f16db3981",
+    "prices-and-choices/figure-7-split-diagram/a2ui.json": "f1f92ca085bdfee9f08ddab583b2305c94740e3badb6341720052e724a044b88",
+    "prices-and-choices/figure-7-split-diagram/alt.md": "e972255dd55976cfb9b787e31ec4cc9f89667a343e4af1d93e4d56625c5d1de4",
+    "prices-and-choices/figure-8-parameter-probe/prompt.md": "7b435959790468b77355342ea94099f44590171669700d168278e4eb09b49236",
+    "prices-and-choices/figure-8-parameter-probe/brief.json": "283674a92b91fd8db341c320e73ac4b39939cf7282b1b9850c682cf6456a87fb",
+    "prices-and-choices/figure-8-parameter-probe/proposal.json": "fe4bf9c7ba2a0396accfab3a736e84837105747cfc5a1844fa24371cc7de7b35",
+    "prices-and-choices/figure-8-parameter-probe/a2ui.json": "c9a89d197621b0ecffd411d3d47d2de85c2784a6e0a8e185ed0348186a3304be",
+    "prices-and-choices/figure-8-parameter-probe/alt.md": "c8cbbd8033cc6961731e2f7d1ab21fa6e4e63d0684915b04bcc76b0e96b931d0",
+    "prices-and-choices/index.html": "7378028b5600b2032c3b1032dd199b5f454e2846c3e8d6f26024a1a47f1cdae2",
+    "power-in-the-home/figure-1-network-schematic/prompt.md": "01b3e8a224ca2ab8aefb6fa85b386fa52180524f16e40f8cd0e2a80f91dd1211",
+    "power-in-the-home/figure-1-network-schematic/brief.json": "d0a1722cb263d986b1b7268ec6cc2abfadf17b4950dda9a0210e4e628e00d02f",
+    "power-in-the-home/figure-1-network-schematic/proposal.json": "6cf0719ca4009207575308429d0f844393068d6a5883a0e8519e95df9cda32ff",
+    "power-in-the-home/figure-1-network-schematic/a2ui.json": "131798679fbacdc888c3ef34a246747e47936d31088e671ca35fd3f4602b7ac2",
+    "power-in-the-home/figure-1-network-schematic/alt.md": "ff147021993358c6754b5ee4e3ee8428b9ac5ce175c8571453224890e2469b26",
+    "power-in-the-home/figure-2-flow/prompt.md": "50b0884ca9c1002c81b5f50b4d26f9f45035b8b79dc689e4ca124aa77bfe9924",
+    "power-in-the-home/figure-2-flow/brief.json": "01d04c00e75bce3df65a286d8033c286b2d9f1a83a31ba3dae9da23044ff218f",
+    "power-in-the-home/figure-2-flow/proposal.json": "d6538ecf50c4e9d5578ee2b226c4b36f6fad9b5d16c3773939f112785288ba7c",
+    "power-in-the-home/figure-2-flow/a2ui.json": "9a11c53003f42f0c621b9498763eb0a1a5eacfb24d59e0a500e220fb61551416",
+    "power-in-the-home/figure-2-flow/alt.md": "887407a6cd5225ce47ae3fa369bb6cb4283bf73b7b5d7f82acf3c3e7b4a06f31",
+    "power-in-the-home/figure-3-bar/prompt.md": "e97e57fa84a262fe8a03058baae33531feacfb765057524c97e962fb29e56fbd",
+    "power-in-the-home/figure-3-bar/brief.json": "61b21579429e1d2a7dc91ed7bf1f7dbad3f1e88cbf5be82bfa76b091e8b751cd",
+    "power-in-the-home/figure-3-bar/proposal.json": "bccf9239deffcfc3befdb870b29034914b1a228d2efcefc2e084f58fc3a3b091",
+    "power-in-the-home/figure-3-bar/a2ui.json": "698b1922fdd4f71b3c0a8ce613fdf0e9105ac71ba1cef05d8ff15ecff064858d",
+    "power-in-the-home/figure-3-bar/alt.md": "111c7aaaa381837c1d683beb05d396ebca227456943e52ce77dcb2b18a7dd729",
+    "power-in-the-home/figure-4-system-3d/prompt.md": "7361a7a76f51e3f1061f49f1da6ae0c8a74e954ee2aa0c0df786e238daa1c23d",
+    "power-in-the-home/figure-4-system-3d/brief.json": "370f139d969b31fcc26a5356ffbce8c8b464171b56742c5aed96b476e7022266",
+    "power-in-the-home/figure-4-system-3d/proposal.json": "56f280ed2ee0df48804b8a34cd1c95264d101fd07f0d69bdc4ccd56303aed549",
+    "power-in-the-home/figure-4-system-3d/a2ui.json": "ba7aa27e9b99169ce83d953a8b745239980a43b70a7f7b3580951e87f036c749",
+    "power-in-the-home/figure-4-system-3d/alt.md": "fc8773ff974133bf7719c85a4ccb82151e3caba0131d776b9d6a1ccdc92bfcec",
+    "power-in-the-home/figure-5-hotspot-photo/prompt.md": "aac0b648ef8a2cf888583b03e97a5ac9b611c43f7281ef6936c8326308d85d37",
+    "power-in-the-home/figure-5-hotspot-photo/brief.json": "c8b4238852024df12f0571e59d2aa5988d00d86b354e0a5bc0d3e81d28d07c61",
+    "power-in-the-home/figure-5-hotspot-photo/proposal.json": "9cdc305e7d7ffeca68d0de0eac49e857f534034c1c8ecd9012cbbfbbd417ef0a",
+    "power-in-the-home/figure-5-hotspot-photo/a2ui.json": "a87efc1b2c5236bd7e26194c31557500db47f264a73b0422f62828f27cd1f520",
+    "power-in-the-home/figure-5-hotspot-photo/alt.md": "beacc46851c2d8840eeca15335b70956dd3f8a525be982b08e7b83842c1cd39a",
+    "media/meter-anatomy/image.jpg": "49c60beb9790694bfeaa92ac30ca437c66dd0cf34caf9b83165a4aefa1ee7f71",
+    "media/meter-anatomy/record.json": "985520a28625361eba71abb8d978a5398ff7e5c939da94871fc5759f157e73b6",
+    "power-in-the-home/figure-5-hotspot-photo/host-inputs.json": "845c256eaae23b4e098a92252d259a80e1f1cf074a2e186b8780f591c152525c",
+    "power-in-the-home/figure-6-annotated-illustration/prompt.md": "88eab054b3386cf87b669f7e5c50aeae7b6c2e1db563111fcae655ce4e1307af",
+    "power-in-the-home/figure-6-annotated-illustration/brief.json": "048cc389392bb636a652232cdb4af0055d8546ecb50815bd5b895af752c982f2",
+    "power-in-the-home/figure-6-annotated-illustration/proposal.json": "93a0fcc1f14251a1384a0e7c5772dcea24eea951b914c0b307b4eac8c521b324",
+    "power-in-the-home/figure-6-annotated-illustration/a2ui.json": "49132ad54023a3783036662fab58d4fd905f7c4dcc8d76a9b5576f90656c3a60",
+    "power-in-the-home/figure-6-annotated-illustration/alt.md": "986c3fae14535f860faea30e45ab3a9291c2e34033ba4c6b0762aa35dc847eb4",
+    "media/transformer-layers/image.png": "8014260e5ab1c44d0c4a875d11175d4c3f59f204c93836cd5175c6f44ce89f61",
+    "media/transformer-layers/record.json": "c303015a55623006b297964813baee2f2ff7f22286513da6db0b45e5ef3cfdfc",
+    "power-in-the-home/figure-6-annotated-illustration/host-inputs.json": "2b10f0566781a87588b2def80aad21ae983a153ad0b83d3e22679cb79a8a0f65",
+    "power-in-the-home/figure-7-analogy-map/prompt.md": "a2d2266c00a57e85b591f5d5f6169baf0e869f3d95e61bee7ca5470212319004",
+    "power-in-the-home/figure-7-analogy-map/brief.json": "b5e87bbb9cf262b444289ced676d4d3aa9466f4e74a7867f217a6692bd2046f6",
+    "power-in-the-home/figure-7-analogy-map/proposal.json": "ad438a9a3f762fbeaa98f96a9c72edf40c67eae76370db2861890cd2377fd58f",
+    "power-in-the-home/figure-7-analogy-map/a2ui.json": "b1c9be547ac5bb89df1867745706b851fd345b20be9ad435b8a7b331283e17e9",
+    "power-in-the-home/figure-7-analogy-map/alt.md": "9a7231e803755f14fc101399804033309657943d89ca679d1ff5abecad96ae39",
+    "power-in-the-home/figure-7-analogy-map/host-inputs.json": "91b00c1d8acd5f2d92533b61f9e2de05d2142923bf0172f2e135e2bf272e18aa",
+    "power-in-the-home/figure-8-parameter-probe/prompt.md": "fde8e70612b6d464c7d573f58bcc47dd8ee31aa1dbf493b066c3bd10bc9df51a",
+    "power-in-the-home/figure-8-parameter-probe/brief.json": "a05b127716f2a4c5bee7c8076ee361ef2524cb20ca004da9d11a1bdf85592db8",
+    "power-in-the-home/figure-8-parameter-probe/proposal.json": "b93fafa77b3c47ab633357cdb5eb5e98b4879741436898d95bfa3146ea264548",
+    "power-in-the-home/figure-8-parameter-probe/a2ui.json": "9e945237a9737e3b9b8d49fdbe713279b593739a40dd1dd431c51174445a74db",
+    "power-in-the-home/figure-8-parameter-probe/alt.md": "0f64ae6704eade507911f3090ffea8ed78fbc9c904e00fc886a8a93da4c9ef0c",
+    "power-in-the-home/index.html": "f165cf823140e25e3cd6ce20dc6ff3ba99760b61875daedbe67bc3ef3a145214",
+    "inside-a-leaf/figure-1-image-pair/prompt.md": "874598bfd9bfbad3996044d5c215678856d384689af0e26b940d38c51a2333c8",
+    "inside-a-leaf/figure-1-image-pair/brief.json": "fcbac8bd40559df935cb28e1951443801ba17053bb9c412a1bb56d60a2a326a0",
+    "inside-a-leaf/figure-1-image-pair/proposal.json": "8ec7afced7515085e6a3b2e4a403b7e9e44f9b328324475edc53a8a8f088711a",
+    "inside-a-leaf/figure-1-image-pair/a2ui.json": "db7fcd17d897456c6e5b7595472f596fa1e6cff3fbd0fe39d141d7f38aab613c",
+    "inside-a-leaf/figure-1-image-pair/alt.md": "fa069547a4797de191fb485ffcd061db0131f9e87f8bf9e936d971527e9c5956",
+    "media/leaf-surface/image.jpg": "2d8908510e6a27bd82de922eb44601c727782cea87958945499f782cb6e41365",
+    "media/leaf-surface/record.json": "c2759757b59679d4864b9df1c698cadcdf2abcc59e8354d1cf1316c5709d16cc",
+    "media/leaf-stomata/image.jpg": "a7533c948fa79e3e347181bdc5aedc856583488e52adb3ad9099c70b5fb3fbde",
+    "media/leaf-stomata/record.json": "a22c397b6f9558020218f91a2d35226b7409403db92cbbc4d659a1e597dba2b8",
+    "inside-a-leaf/figure-1-image-pair/host-inputs.json": "a19467cb2461341cbe208867689125eefc6e9cc85b9fc80c89832be87ba242c5",
+    "inside-a-leaf/figure-2-annotated-illustration/prompt.md": "c47e4c1729b3f975c820b31501402db402841dd88bc3d76de1e54260ee2b709d",
+    "inside-a-leaf/figure-2-annotated-illustration/brief.json": "e3fb87350bfcd0334f41a33c9695ff1dce2f0f2da4b225a451e8374ab7509ed0",
+    "inside-a-leaf/figure-2-annotated-illustration/proposal.json": "90dd989e9545893bf7cef71d108dd90ee3729dd44dcb6539ef29d0bdd966ee5b",
+    "inside-a-leaf/figure-2-annotated-illustration/a2ui.json": "c393e4519f025f0ab0041808e2d2cdf63fa2077c74afc75116eb6b5c73a82fd8",
+    "inside-a-leaf/figure-2-annotated-illustration/alt.md": "3d90f3695b948c3b45afd62aea3fd27b66728f8811ac74da5ead61c0e4fb3d0b",
+    "media/leaf-section/image.png": "721d00f28abeb9ef48aafc539fce91339a2593dddd25efe3e71ce8234f6ce5bd",
+    "media/leaf-section/record.json": "b33197616ea8e1060dae011debc3ae92c9fba7937d2c685b4de2dc73d1ea1dc7",
+    "inside-a-leaf/figure-2-annotated-illustration/host-inputs.json": "440f5ba90768d1707d36b07b5f6affece7edc167d102611a687d5f76f81f7485",
+    "inside-a-leaf/figure-3-schematic-scene/prompt.md": "27a86722ab145a23fef2283eff500af35cc66c874cf454ac8a6e23d2a864ad4e",
+    "inside-a-leaf/figure-3-schematic-scene/brief.json": "5099d7d38d05d915f2455ab6a7c169c2423e840f8cc4a777b435ee0ec5671671",
+    "inside-a-leaf/figure-3-schematic-scene/proposal.json": "984bc4f41f3f7ae66494fc40434b26712f79e885fd044e33c303c499d2dd109f",
+    "inside-a-leaf/figure-3-schematic-scene/a2ui.json": "cd7df31b457eb19e338bc36550aacadc01d4084e7bcb60e68ef995fd9a894f1f",
+    "inside-a-leaf/figure-3-schematic-scene/alt.md": "40f60cac9c1f637912d204140ac23c62424cbb089feae04f99e6a71250252c2f",
+    "inside-a-leaf/figure-4-ordered-list/prompt.md": "5537e21ec25d2770015f25df41c52751ecf3b8c2d4e8f7ccc0004e14c082dbd0",
+    "inside-a-leaf/figure-4-ordered-list/brief.json": "0457c7bda4ba3ea13bca65dd119e44d2bc3914e3d5161068bfc56bba0b55d1c4",
+    "inside-a-leaf/figure-4-ordered-list/proposal.json": "2279d6a9158d53e5fe742e5140058513e5caeb8bf18584044d756490d9e3c73d",
+    "inside-a-leaf/figure-4-ordered-list/a2ui.json": "2ba5a7d1825bc89567744cef2db2cdfabcbf94d5b8fd099903992c28ab0937a1",
+    "inside-a-leaf/figure-4-ordered-list/alt.md": "7e4d3f0c15c6b98f58ae94486f87c3e3c974bee7d8b34cc867f460557b2b5c9a",
+    "inside-a-leaf/figure-5-model-3d/prompt.md": "53297568c7567996af57ce90e97165a4cd2fca04dfdadf677b3ddd92f578462b",
+    "inside-a-leaf/figure-5-model-3d/brief.json": "ba627069582434ef15330d1589e0865869808659ce96c9d4b4f69219f360b6fa",
+    "inside-a-leaf/figure-5-model-3d/proposal.json": "ec47ea7ce1337d6c1cad894e293c521bb3c549ed455ffec74bd2c59064a9bec2",
+    "inside-a-leaf/figure-5-model-3d/a2ui.json": "126ad5a3943a5dcacc52f9ee4eab90df91d92112d05cd96e65c11b75dccb1607",
+    "inside-a-leaf/figure-5-model-3d/alt.md": "95dc8dc92e64396a73cc433b7bea4c02dc7cb78bee3472ed8d0b979d471531a8",
+    "inside-a-leaf/figure-6-exchange/prompt.md": "ba05dd4e08318cd810c82d2e2516a3ac973a202505b451bbf0b3a572bbc1de76",
+    "inside-a-leaf/figure-6-exchange/brief.json": "5108d667ed277433af041cf2003c54fe5b6b972440e69f04ad7a144275e16be8",
+    "inside-a-leaf/figure-6-exchange/proposal.json": "d37ef739a13daf448d98112b3c8b90416ebd1229e34cf6b28195427b367df962",
+    "inside-a-leaf/figure-6-exchange/a2ui.json": "fbd9c0756b5f6f2957b01078e98eda19a2059cc4e0517248971b57c1549ed8cd",
+    "inside-a-leaf/figure-6-exchange/alt.md": "3ed4a0f3ed7ac0e8f1ff0171bda4abb20540ca8573d5c90fc4ab949bb673e4e9",
+    "inside-a-leaf/figure-7-line/prompt.md": "cef304e670bd4e473d193301332fd9570f3738276b335ab624096780bee6d636",
+    "inside-a-leaf/figure-7-line/brief.json": "ad4e0fc4adf92a1c5f4e2e6e5df3ba3d2be6f777c3492f9b273faaee5202b843",
+    "inside-a-leaf/figure-7-line/proposal.json": "7af4e9206ae10bb2ac850cfce71a602fc6d9fe6d2e56fcb48a609bf7523e40f7",
+    "inside-a-leaf/figure-7-line/a2ui.json": "f522502520296066983e366404a14b0e666269c7ff3b7766b7dda71879c58cb7",
+    "inside-a-leaf/figure-7-line/alt.md": "eb87c77a658330a4e3177c052809d3f25b757d11e4d3c031797a59f58310e32c",
+    "inside-a-leaf/figure-8-grouped-bar/prompt.md": "cd855c3a7ee3c7fed516e88f3469d65a44bf58af7c4fde20907f0e325cdf22fa",
+    "inside-a-leaf/figure-8-grouped-bar/brief.json": "5afd6e84e42b358b5320ccc0171e9ca30ab55ffe9ad3862abda5e1b45bb75b51",
+    "inside-a-leaf/figure-8-grouped-bar/proposal.json": "103a052b8c6fb8e5cb9d61865ec549d5c7648d70974b19883114ab9ca36ea878",
+    "inside-a-leaf/figure-8-grouped-bar/a2ui.json": "a5623228b265ecf483c769c94842be130a01cfe0e15b9ff347eeeeead1ae9110",
+    "inside-a-leaf/figure-8-grouped-bar/alt.md": "d3ee0878b831ca8e19e91de07c6403af1f595d45ac971d430f884e345fd54b09",
+    "inside-a-leaf/index.html": "ad5c54c5e7e1af5f05886e876a0de001a23fbaa44257addc021d0e6974bbdfe5",
+    "slopes-and-surfaces/figure-1-coordinate-plane/prompt.md": "3b8e9d156cb6cfc80b1165377691b2d801ba83ed126973c180bd9a8c9c1fd2a2",
+    "slopes-and-surfaces/figure-1-coordinate-plane/brief.json": "4909e9412bbbcacbf153b658a11aaa7da46df56ad331e08d52973336c8f77d1f",
+    "slopes-and-surfaces/figure-1-coordinate-plane/proposal.json": "e2b213302b2b83fb057cd3ae3db7be15c0b355e462976ff3c6f86c75fa0c869c",
+    "slopes-and-surfaces/figure-1-coordinate-plane/a2ui.json": "5b870570fd69421cff8e99a2382f385a2d3ce17c58a40b6e421763ab64315d30",
+    "slopes-and-surfaces/figure-1-coordinate-plane/alt.md": "626f5699b9af0a7d2cb496ee6ac97e7ebdbc9035972f43a75c16b439da8e91c7",
+    "slopes-and-surfaces/figure-2-equation-breakdown/prompt.md": "e13a6a64fbd648ccd58c636324b5151a23ee81582efbc14a8e82cf3024586f34",
+    "slopes-and-surfaces/figure-2-equation-breakdown/brief.json": "f3c0eedfdf1e147d50ed970f07fb901433d3cfad38efcb8e14e3fd04c24c53af",
+    "slopes-and-surfaces/figure-2-equation-breakdown/proposal.json": "d8980d937860a2216fbf115f5db03b8884448b20a48f88e67ad95492167c41c5",
+    "slopes-and-surfaces/figure-2-equation-breakdown/a2ui.json": "91f9044b76fcb3dade5c5c70b7dfbadb60a8588b49c42f04015b4ec2526641ed",
+    "slopes-and-surfaces/figure-2-equation-breakdown/alt.md": "a67d0e68cbf387b7d0c8b1b638a952579f13d6ad72cdd9f0cde55640b768cd4f",
+    "slopes-and-surfaces/figure-2-equation-breakdown/host-inputs.json": "526215239be35d538abcbfe53a864aa9a5a7cb1a6998008930a31039cee9f0d2",
+    "slopes-and-surfaces/figure-3-contour/prompt.md": "c849cc6be097a3da176fbac4cb70991bad7df29fa0ea873a7dadccc202944e2e",
+    "slopes-and-surfaces/figure-3-contour/brief.json": "058fb7dbbe5b27d46187ddbace1b65cc84085bdaa259ffd258f38a59cf3823f3",
+    "slopes-and-surfaces/figure-3-contour/proposal.json": "aedff7abc911e450248e0000ea311e61b8d8bfdcf9ab31b045d2094d8c87c965",
+    "slopes-and-surfaces/figure-3-contour/a2ui.json": "8931557c466b68dbce835e33b9ed623daee78df2a206f04a0898f7ce9c0e4794",
+    "slopes-and-surfaces/figure-3-contour/alt.md": "070bb125beff5af40202ac442ec8375af0d61b9bc25dc99c124a654c041ba196",
+    "slopes-and-surfaces/figure-4-surface-3d/prompt.md": "c10aa4fb647e59631da63a17eb2bdf1cbe207aeec8cdcd7a2792ea83c75b1d20",
+    "slopes-and-surfaces/figure-4-surface-3d/brief.json": "b25ad6eaa825eaa8d60cdd3a3c6322d7056a7ba531c1fe364fe5c146d12659bb",
+    "slopes-and-surfaces/figure-4-surface-3d/proposal.json": "4765debfda3c7bcf84cbec838c87ae6ae72eafc926060cd454e52c1779b0fc7a",
+    "slopes-and-surfaces/figure-4-surface-3d/a2ui.json": "70a7873461b384f0a81e7482b1606557c51f99250ce97d68d0394bf25672ce74",
+    "slopes-and-surfaces/figure-4-surface-3d/alt.md": "231b831f27c9de939025ea3e1a7ed87ea1ee171f8b98597aad9e056862644faa",
+    "slopes-and-surfaces/figure-5-function-plot/prompt.md": "3f1d16e0cc31f4b6581b8bf19b92fecf0865e5f11c129c32d3588f96374a42fb",
+    "slopes-and-surfaces/figure-5-function-plot/brief.json": "7958423da32cff906a5b71ddebc94431d6a5d2bd87c997a235a944f71f51b2e2",
+    "slopes-and-surfaces/figure-5-function-plot/proposal.json": "bc680ced1bd41dbe9bdd0c2cb936f434d6fb606e6f32a02ad71d87e389e4929a",
+    "slopes-and-surfaces/figure-5-function-plot/a2ui.json": "c8f5964f61dba1d9cb80e6dd286e76df377d8b739471ade631de3e73a2ffeaa6",
+    "slopes-and-surfaces/figure-5-function-plot/alt.md": "5a1c34578368e1102bea87be1f216c38162943d0d6369deaa954ad6b5f0d5706",
+    "slopes-and-surfaces/figure-6-parametric-curve/prompt.md": "bfeada8eb9202ddab7f9e2b04188c5f21ff0607035243c75707df077824a1eca",
+    "slopes-and-surfaces/figure-6-parametric-curve/brief.json": "cca19a9e7561a73256c5f585b3392717b77e873561bb051ab5e7627abaaca4af",
+    "slopes-and-surfaces/figure-6-parametric-curve/proposal.json": "365f9c425e73da5d5fb1b9ec406ebfbd9c30c4d3ba83adda238a15d5379285fd",
+    "slopes-and-surfaces/figure-6-parametric-curve/a2ui.json": "0a48d01a07756ccc02409cd98cad1260490aed708564c6fc650e1d77296ef219",
+    "slopes-and-surfaces/figure-6-parametric-curve/alt.md": "95a095df3866656380d32fa19b09ca1c8303febea925fd92f32aeefd5a488df7",
+    "slopes-and-surfaces/figure-7-vector-field/prompt.md": "1d73759fd48c687825a8d9a007006805d6d618cbfd7fe737fd17152e50d6aadb",
+    "slopes-and-surfaces/figure-7-vector-field/brief.json": "32b6d8f040c4248f64349205ade3165046fc650437b63d917b9e9805cce46143",
+    "slopes-and-surfaces/figure-7-vector-field/proposal.json": "7eed69f2d8e27e06bddfa7c05c6ba2734004b27549a70038da7aef818be3ef02",
+    "slopes-and-surfaces/figure-7-vector-field/a2ui.json": "e6aec35abbff6bfdf4bc1e4f4951c5330a4260603c23b6c14abce160a59a8021",
+    "slopes-and-surfaces/figure-7-vector-field/alt.md": "f1d2532238e918ce984bb8b7c695d406aaa663400308b0872081b8ab3113d19a",
+    "slopes-and-surfaces/figure-8-parameter-probe/prompt.md": "cac8b35538494ab961bd4e203914b47bb29b90b6a8d0a004417e5f26a75f4288",
+    "slopes-and-surfaces/figure-8-parameter-probe/brief.json": "9e1a6673b20df9b0a2162b20c18f2226bbaa749833cf7cf79992a0d8523217d7",
+    "slopes-and-surfaces/figure-8-parameter-probe/proposal.json": "2bc0058875302a96d808ec101617039774305dfa546a94d95bc9a266be1baeb2",
+    "slopes-and-surfaces/figure-8-parameter-probe/a2ui.json": "b862ad5f99d9fe048b58b0a1b180f6f42af3ebc6aaeca27a2d78b6997860678a",
+    "slopes-and-surfaces/figure-8-parameter-probe/alt.md": "94c3568c9fe74a9b795d0306cad9f9d29a5dbd4bf6dcc7321bff102882036de2",
+    "slopes-and-surfaces/index.html": "4d6a2421acaa58027fb9d13e00398e96cd7314ba0d5382d286302ee1f104ac6b",
+    "reactions-and-rates/figure-1-staged-scene/prompt.md": "d514260de00517421c75f71ace46c5087fabb2ddda295c1c730dff30ab5855ca",
+    "reactions-and-rates/figure-1-staged-scene/brief.json": "02a68a68a27b9c1602e4a3723bc0e32d70c3b8ddc4c18a59bfc2a42163106bb2",
+    "reactions-and-rates/figure-1-staged-scene/proposal.json": "3fe2b4b72172e022f55d98d1715a3015efab33dbcfb16c0dfb143e24393544d4",
+    "reactions-and-rates/figure-1-staged-scene/a2ui.json": "24280ea78839bf5987a0cf20eacf0a06bd8c94df5415637b26fba5a0e050ec29",
+    "reactions-and-rates/figure-1-staged-scene/alt.md": "62ef48c26433becc918d7f0c033b508e68a1c9cf60e2d2b781279c854e7fa0bf",
+    "reactions-and-rates/figure-2-area/prompt.md": "80533ff2af402ec9355cc76e2e23a69a1f0079721da4cff215609e97ffd8773e",
+    "reactions-and-rates/figure-2-area/brief.json": "15dfe17cb5538917be1f231109a46109641601e9a457242f4e7ef8155794a30d",
+    "reactions-and-rates/figure-2-area/proposal.json": "def7b0d96479dca2c91314337646a04652d18e2186828a2fee3a689d355fb044",
+    "reactions-and-rates/figure-2-area/a2ui.json": "77c8ebb5fd78b0f76ae4db11acb04420b3eddd9ce7c2ecca762dc0c1e0910761",
+    "reactions-and-rates/figure-2-area/alt.md": "441e0f35dda8ffac9ffb02be1590c8e870cad39e33f710e8ce6b0f7f6e70c21d",
+    "reactions-and-rates/figure-3-sequence-strip/prompt.md": "e1252d0da328402aaf4fe34bef5fff6dacf3f1a8dbfa9bb3f270966f8b890987",
+    "reactions-and-rates/figure-3-sequence-strip/brief.json": "ac93ff270104521fad03b766a14756e1d74bf5d6a6017585431c2544d5c996d1",
+    "reactions-and-rates/figure-3-sequence-strip/proposal.json": "c92fb657ca678813a15771bb4ab900cadb16935016cd443700c8be6a3fa6ec2f",
+    "reactions-and-rates/figure-3-sequence-strip/a2ui.json": "dc624278f875e35bfec931d8ecbcc10d998069d24f866fcd72f4458e8378eecb",
+    "reactions-and-rates/figure-3-sequence-strip/alt.md": "7781cad029ecb3ced9b70ee0f3cd4270488f10788f590a8cc1b2d400ae46ddbd",
+    "reactions-and-rates/figure-4-predict-reveal/prompt.md": "af113c0c3dc6cba9c3baa3cffcab48c0a83797551b72d7acf45e994b016bf474",
+    "reactions-and-rates/figure-4-predict-reveal/brief.json": "6e7261befd020c7e588a7caec12780b3907927b8135078ed8567f8b8cc3cc2c6",
+    "reactions-and-rates/figure-4-predict-reveal/proposal.json": "a1ffe88164621756191d13255992ce0eb4276f7f0c98f09377417fab1ae6d8aa",
+    "reactions-and-rates/figure-4-predict-reveal/a2ui.json": "d125b85dfa3e51cb0cdafe745fb3b2619362412636e71fc535dcc7bee068dcf8",
+    "reactions-and-rates/figure-4-predict-reveal/alt.md": "10a61fcc1c4b47227df8d3ee2adcc31a909d2d376559c37e2643cde1e97fddfd",
+    "reactions-and-rates/figure-5-scatter/prompt.md": "8256eabf8f8c0bba84cd362db66763aa80a507e7c3d6a8abcaf54daea7e3a305",
+    "reactions-and-rates/figure-5-scatter/brief.json": "4a94a7be01bb65f73c3c5a385d87a7f2943079a49ead9df2a28b9029ba83333d",
+    "reactions-and-rates/figure-5-scatter/proposal.json": "2e0b464f5b9dfa229016cd9211aa175acf7c951dc1eed21f21f0946c4b80f1e8",
+    "reactions-and-rates/figure-5-scatter/a2ui.json": "b119644e8484fe6a03221890dbcf85bbf8dedf0c25cfd8db0b0c258f6e2ee585",
+    "reactions-and-rates/figure-5-scatter/alt.md": "217ccfe88f09c7fa038ffa66d84533b8720ef1c3c1a2c46f483cb360715d3888",
+    "reactions-and-rates/figure-6-definition-card/prompt.md": "dc4ef8c07b613332bed5e815702bd55aa1319e6eeb3997463c343c3d60bb879f",
+    "reactions-and-rates/figure-6-definition-card/brief.json": "3dd4ba9f92107980ad665dbd98e1c9c446ba076b5dbed4e7a122ff697d925ce1",
+    "reactions-and-rates/figure-6-definition-card/proposal.json": "585a1c5bb8c2208b9e705769d0fa3be259a5c9722270fe7fc4bcc3a5d9583e6c",
+    "reactions-and-rates/figure-6-definition-card/a2ui.json": "c73b757553fd7ff30aa3c35c05339f950f89caa9443343595f25b174c1764bc9",
+    "reactions-and-rates/figure-6-definition-card/alt.md": "f2ea7919840f164f02fd5c24eb574d1835318da479660b09cfec4db789ce161f",
+    "reactions-and-rates/figure-7-multi-line/prompt.md": "9b286d5b888970e7537202eed3d54af7f6a249611d03878b8d9ad58fe3e1626e",
+    "reactions-and-rates/figure-7-multi-line/brief.json": "0abee1cc6d8f5ffa113619d8c5dbb60ab4fa1cc7ffc77c9c4b30fc39f84cfa1b",
+    "reactions-and-rates/figure-7-multi-line/proposal.json": "cf0c4357deebc1eaebb1e3e7ddaa6fb50716c618dc475cbfa94603ab3b10db9b",
+    "reactions-and-rates/figure-7-multi-line/a2ui.json": "de35876250f9317b9defdbfdf1b769c7e42b2957d5b7f91e6e935357765dd166",
+    "reactions-and-rates/figure-7-multi-line/alt.md": "57df9bbee245c4605e26e81d4672862a9649d38140d0b629884ca847dd554056",
+    "reactions-and-rates/figure-8-surface-3d/prompt.md": "8e5173ae02cd5e23eee4f5cd58a12e83a2a7e0ae7b8cd0a290571a822d2afcee",
+    "reactions-and-rates/figure-8-surface-3d/brief.json": "a0e87ae50ca0da959a703a56d11eb887c53a08fe027991824a7e632d51281e08",
+    "reactions-and-rates/figure-8-surface-3d/proposal.json": "311e5240dd2d9616605782506bdeb8cdbd293a1e177e33d728e24ef6d544c389",
+    "reactions-and-rates/figure-8-surface-3d/a2ui.json": "fd1be5e7095b0b125256d5c735a4d788a3bdd167a572abb433915502510424cd",
+    "reactions-and-rates/figure-8-surface-3d/alt.md": "cc25c6219acf8f4f31d9674b963023119999e56639f3c31515376f7605d3db21",
+    "reactions-and-rates/index.html": "2015d572f2f5cbdcbd81c4e0a52e7bacc6c933ecdd9eed0dbbd1e718ac473b2f",
+    "index.html": "73b1b6253148435b9bfefb6a2a12b70bd8001be3ec07137eb0c3aaaada660036"
+  },
+  "lockSha256": "0ea8b9408ea1f65cb6e68c1e4d73b74da797f6194ea0423750de643d6da94512",
+  "esbuildVersion": "0.28.1",
+  "dependencies": {
+    "@a2ui/lit": {
+      "version": "0.16.0",
+      "integrity": "sha512-TUGWxtyp+NYOnzhABPFrXgiZ4ufaVPcfmdFWgipFjY/5/70VdwWfyBGGy1SEfpo0nbNGguaNCpNBcZ1VZxrwqg=="
+    },
+    "@a2ui/web_core": {
+      "version": "0.16.0",
+      "integrity": "sha512-aCIrUSZxq8yOrIgaxJHqQsZiaFcKqgyAxv/7kRRVtyWs6vpWFYEG0ZqWKxFjtcmew5BPYX98cvvKkucoweo2AA=="
+    },
+    "@lit/context": {
+      "version": "1.1.6",
+      "integrity": "sha512-M26qDE6UkQbZA2mQ3RjJ3Gzd8TxP+/0obMgE5HfkfLhEEyYE3Bui4A5XHiGPjy0MUGAyxB3QgVuw2ciS0kHn6A=="
+    },
+    "@lit/reactive-element": {
+      "version": "2.1.2",
+      "integrity": "sha512-pbCDiVMnne1lYUIaYNN5wrwQXDtHaYtg7YEFPeW+hws6U47WeFvISGUWekPGKWOP1ygrs0ef0o1VJMk1exos5A=="
+    },
+    "@preact/signals-core": {
+      "version": "1.14.5",
+      "integrity": "sha512-vcRv7Ityz5JVmeiVqIluLFzT/PDS/AlhHUpw3/aUWqcVUs6bDGIPXE/6RSC4evBNWYvnniozg5Syfj33al3gkg=="
+    },
+    "lit-element": {
+      "version": "4.2.2",
+      "integrity": "sha512-aFKhNToWxoyhkNDmWZwEva2SlQia+jfG0fjIWV//YeTaWrVnOxD89dPKfigCUspXFmjzOEUQpOkejH5Ly6sG0w=="
+    },
+    "lit-html": {
+      "version": "3.3.3",
+      "integrity": "sha512-el8M6jK2o3RXBnrSHX3ZKrsN8zEV63pSExTO1wYJz7QndGYZ8353e2a5PPX+qHe2aGayfnchQmkAojaWAREOIA=="
+    },
+    "lit": {
+      "version": "3.3.3",
+      "integrity": "sha512-fycuvZg/hkpozL00lm1pEJH5nN/lr9ZXd6mJI2HSN4+Bzc+LDNdEApJ6HFbPkdFNHLvOplIIuJvxkS4XUxqirw=="
+    },
+    "signal-polyfill": {
+      "version": "0.2.3",
+      "integrity": "sha512-9lnybFqkhtuH5xJ0IoRMs+k0HhiNEHAqcedRL2gKGI9bLyPWqlhrNSXTi8PRTwx5XiMktQh954gR5q3dBimwXA=="
+    },
+    "signal-utils": {
+      "version": "0.21.1",
+      "integrity": "sha512-i9cdLSvVH4j8ql8mz2lyrA93xL499P8wEbIev3ldSriXeUwqh+wM4Q5VPhIZ19gPtIS4BOopJuKB8l1+wH9LCg=="
+    },
+    "validate-color": {
+      "version": "2.2.4",
+      "integrity": "sha512-Znolz+b6CwW6eBXYld7MFM3O7funcdyRfjKC/X9hqYV/0VcC5LB/L45mff7m3dIn9wdGdNOAQ/fybNuD5P/HDw=="
+    },
+    "zod-to-json-schema": {
+      "version": "3.25.2",
+      "integrity": "sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA=="
+    },
+    "zod": {
+      "version": "3.25.76",
+      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ=="
+    }
+  },
+  "bundleSha256": "9176b18056ab15152ffc0a2e37a0e289414424dfd1995d86212416d6fc6185d1",
+  "catalog": "https://github.com/lpbangun/VisualAid/catalogs/core/v1",
+  "kindsUsed": [
+    "analogy-map",
+    "annotated-illustration",
+    "annotated-text",
+    "area",
+    "bar",
+    "block-diagram",
+    "comparison-matrix",
+    "concept-graph",
+    "contour",
+    "coordinate-plane",
+    "definition-card",
+    "dot-strip",
+    "embedding-plot",
+    "equation-breakdown",
+    "exchange",
+    "flow",
+    "function-plot",
+    "grouped-bar",
+    "heatmap",
+    "hotspot-photo",
+    "image-grid",
+    "image-pair",
+    "line",
+    "model-3d",
+    "multi-line",
+    "network-schematic",
+    "ordered-list",
+    "parameter-probe",
+    "parametric-curve",
+    "part-whole",
+    "predict-reveal",
+    "relation-list",
+    "routing",
+    "sampler",
+    "scatter",
+    "schematic-scene",
+    "sequence-strip",
+    "slope",
+    "source-photo",
+    "split-diagram",
+    "stacked-bar",
+    "staged-scene",
+    "surface-3d",
+    "system-3d",
+    "timeline",
+    "token-strip",
+    "tree",
+    "value-table",
+    "vector-field",
+    "worked-solution"
+  ],
+  "missingKinds": [
+    "histogram",
+    "box",
+    "threshold-bars",
+    "banded-bars",
+    "stat",
+    "pipeline",
+    "cycle",
+    "state-machine",
+    "layer-stack",
+    "set-diagram",
+    "cell-grid",
+    "lookup",
+    "side-by-side",
+    "sourced-photo",
+    "annotated-photo",
+    "generated-illustration",
+    "before-after",
+    "image-sequence",
+    "code-trace",
+    "cross-section",
+    "exploded-view",
+    "plan-map",
+    "number-line",
+    "geometry-figure",
+    "vector-diagram",
+    "scatter-3d",
+    "view-toggle",
+    "playback",
+    "live-input",
+    "small-multiples"
+  ],
+  "notebooks": [
+    {
+      "slug": "how-a-language-model-reads",
+      "title": "How a language model reads",
+      "intro": "Follow a prompt from written characters to a distribution over the next token. The token splits, coordinates, attention weights and probabilities are teaching examples.",
+      "sha256": "191b5592be00926a5111278e7fe02ce08865df591cc96fcd665b3de8ec90857c",
+      "figures": [
+        {
+          "id": "figure-1-token-strip",
+          "kind": "token-strip",
+          "level": "introductory",
+          "title": "A sentence becomes five tokens",
+          "seal": "0f50d85ea8c748a901a7cee9ca066a60efaf0b35c5a4047beffd568ef0d6e30c",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-2-embedding-plot",
+          "kind": "embedding-plot",
+          "level": "introductory",
+          "title": "Word pairs move in a similar direction",
+          "seal": "3e7008e567151951f5b06484ecc1e708d3e85577f48e72d548040ef840fa04fe",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-3-flow",
+          "kind": "flow",
+          "level": "introductory",
+          "title": "From the prompt to one more token",
+          "seal": "e50daedbb90742658ec68521a2679d35d06adfcfa7d08ca45d0f44cd3dbd1387",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-4-bar",
+          "kind": "bar",
+          "level": "introductory",
+          "title": "The prefix can favor different continuations",
+          "seal": "d7f80f1f155c37f324e9a8c43e93e888200a268c708b658b3f85b3b26a155b02",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-5-heatmap",
+          "kind": "heatmap",
+          "level": "advanced",
+          "title": "Which earlier words receive attention?",
+          "seal": "14053a7ac20f44e3c8432a31c1907556be04b630d5643029664039621ac54a91",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md",
+            "host-inputs.json"
+          ]
+        },
+        {
+          "id": "figure-6-block-diagram",
+          "kind": "block-diagram",
+          "level": "advanced",
+          "title": "One attention head: from tokens to weighted values",
+          "seal": "efa889a75aa028e34fe552b7b6d60fdb713addaabd79b4927d4f055cc7524844",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-7-routing",
+          "kind": "routing",
+          "level": "advanced",
+          "title": "Two experts receive a single token",
+          "seal": "ebf0710c74004864a28c9827380f961e48c09d8cff763718bbdb3066ef31657f",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-8-sampler",
+          "kind": "sampler",
+          "level": "advanced",
+          "title": "Sample one token from a fixed distribution",
+          "seal": "7fe7e5f6a5b14d3dcbc6094ef87c891a0d19309023be463fd5a72ec95ebc9840",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "a-city-through-a-century",
+      "title": "A city through a century",
+      "intro": "Start with a 1906 San Francisco photograph, then trace one hundred years in the fictional port city of Port Alder. An archival map of Paris adds another way to ask what a city record can show.",
+      "sha256": "c81443a9fceca3e005dfcdf64e14aa43bae13d7f89abb1a5e9cd3f8aa5a09430",
+      "figures": [
+        {
+          "id": "figure-1-source-photo",
+          "kind": "source-photo",
+          "level": "introductory",
+          "title": "San Francisco after the 1906 earthquake",
+          "seal": "6023906490856b4261053e6a2eda0085ef717e8fa113d458e9f6cc450bd037bf",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md",
+            "host-inputs.json"
+          ]
+        },
+        {
+          "id": "figure-2-timeline",
+          "kind": "timeline",
+          "level": "introductory",
+          "title": "A century on Port Alder’s waterfront",
+          "seal": "e99934d0a767a377b5bfab9b43199ede4963877e38ee9ac83ecbfd436aae29d1",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-3-line",
+          "kind": "line",
+          "level": "introductory",
+          "title": "Port Alder grows and then levels off",
+          "seal": "dea8ab20c860e2077dc024ca95995d83ff79da1768463bf0618fa85f221653bc",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-4-stacked-bar",
+          "kind": "stacked-bar",
+          "level": "introductory",
+          "title": "What took up the same waterfront strip?",
+          "seal": "5d561adbc2592b12753a98257caa43c4649bc9e15464490486871479bec4807a",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-5-image-grid",
+          "kind": "image-grid",
+          "level": "advanced",
+          "title": "Sampling details from a historic map",
+          "seal": "affcdc28065cf8eac249c176d903d75d604e3204c55277fa7525a1453b6a8265",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md",
+            "host-inputs.json"
+          ]
+        },
+        {
+          "id": "figure-6-slope",
+          "kind": "slope",
+          "level": "advanced",
+          "title": "A citywide gain can hide a neighborhood loss",
+          "seal": "7ff3a8f6e32609b8ce7faed2f8095f8e0c1847aac7c34908b5c2b3c4253438aa",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-7-grouped-bar",
+          "kind": "grouped-bar",
+          "level": "advanced",
+          "title": "The waterfront became easier to reach from some districts",
+          "seal": "443979d3f3826362b3e3c2b1fec052f79de22612ecf9cae2fb300fbb06d9b11b",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-8-relation-list",
+          "kind": "relation-list",
+          "level": "advanced",
+          "title": "Three city records answer different questions",
+          "seal": "5db7bd5c9856b303663cae6df1b52bcd9eb84607bb5246120a7a6065fde2ac67",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "reading-a-poem-closely",
+      "title": "Reading a poem closely",
+      "intro": "Read the original poem “Ring of Light” through concrete details, line endings and repeated images. The notebook follows what the speaker says and what a reader can infer.",
+      "sha256": "1648e14d3932226b3026216d172c222480e6ec425630630a7f89eb98fefaa7f3",
+      "figures": [
+        {
+          "id": "figure-1-annotated-text",
+          "kind": "annotated-text",
+          "level": "introductory",
+          "title": "Enter the scene through three phrases",
+          "seal": "520b8f71fb7aa91e925e39c5ad2b788abc425ebd72825848eb901a68c857bfb0",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-2-definition-card",
+          "kind": "definition-card",
+          "level": "introductory",
+          "title": "When the ferry becomes birdlike",
+          "seal": "5526171f548d4724d35e67e1434b78d9cf9245f6075aa6ec9d372f92371c69cc",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-3-tree",
+          "kind": "tree",
+          "level": "introductory",
+          "title": "Two stanzas, two times of day",
+          "seal": "7e22e972c67bf744d2481cbd1035d5fbb9f54362d1c5200fc655f49468547521",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-4-ordered-list",
+          "kind": "ordered-list",
+          "level": "introductory",
+          "title": "Follow what the speaker actually does",
+          "seal": "3013fd46413bea29431ad3b6c3f29c1d7932ab92d45c4a92fe63146c47427198",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-5-analogy-map",
+          "kind": "analogy-map",
+          "level": "advanced",
+          "title": "What a small frame can hold",
+          "seal": "0d6c3dd48a49d9f4e34a984fe8300c1c8e420f8d606d97d04aa540710146afc9",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md",
+            "host-inputs.json"
+          ]
+        },
+        {
+          "id": "figure-6-concept-graph",
+          "kind": "concept-graph",
+          "level": "advanced",
+          "title": "The poem’s objects recur with altered meanings",
+          "seal": "412d2fc5a21de01838b275694cc767fdd0105d10061637dc83e398765e250104",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-7-value-table",
+          "kind": "value-table",
+          "level": "advanced",
+          "title": "Two readings of the same gesture",
+          "seal": "8373091bedbc36a9c464f329f930ccb79864037887b82238cdfe01f11880fe17",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md",
+            "host-inputs.json"
+          ]
+        },
+        {
+          "id": "figure-8-worked-solution",
+          "kind": "worked-solution",
+          "level": "advanced",
+          "title": "Make a claim about the last line break",
+          "seal": "3a9926d0e8fb9b1b808558ff64445b6b679f9c5aefc09014154789ff4c906bb3",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "prices-and-choices",
+      "title": "Prices and choices",
+      "intro": "Start with prices a shopper can compare, then use simple market models to study equilibrium, elasticity and who bears a tax. All prices and quantities are illustrative.",
+      "sha256": "7378028b5600b2032c3b1032dd199b5f454e2846c3e8d6f26024a1a47f1cdae2",
+      "figures": [
+        {
+          "id": "figure-1-part-whole",
+          "kind": "part-whole",
+          "level": "introductory",
+          "title": "How one shopping budget is spent",
+          "seal": "2b4c065a2c5a1518473645c27c35c0f84b8593e0981ca2be5e273bcc67496ab6",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-2-comparison-matrix",
+          "kind": "comparison-matrix",
+          "level": "introductory",
+          "title": "Compare prices for the same amount",
+          "seal": "d97b99664af1c5acb2d1061f3e2ca842e1782286e1fcddee39d66dcfa7393c08",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-3-dot-strip",
+          "kind": "dot-strip",
+          "level": "introductory",
+          "title": "Six shoppers can value the same item differently",
+          "seal": "574ae853fcd90a5a469f7ae07665b2f8949e4ce9e8285d8d4343477a85171778",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-4-relation-list",
+          "kind": "relation-list",
+          "level": "introductory",
+          "title": "Choosing one trip means giving up another",
+          "seal": "19bf4f1c25f58b7de6d95b3cfdf3d98f97edc955cc49b1dca91fef86825a0b31",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-5-function-plot",
+          "kind": "function-plot",
+          "level": "advanced",
+          "title": "Where offers and willingness to pay meet",
+          "seal": "fd9f5d5fff5b2ee900b1d0c792a2b21af035683a8c8c5fceee079f8480220660",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-6-worked-solution",
+          "kind": "worked-solution",
+          "level": "advanced",
+          "title": "Midpoint elasticity from two observations",
+          "seal": "6e0c4fc0489efeb240cf9534af037c22279d33896857fa32579b0440afd3c2bc",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-7-split-diagram",
+          "kind": "split-diagram",
+          "level": "advanced",
+          "title": "A $3 tax wedge splits unevenly",
+          "seal": "a1f2b6cb5c11c9db83d582c871e15c74aaefc624fd840af07607fc50eed82b68",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-8-parameter-probe",
+          "kind": "parameter-probe",
+          "level": "advanced",
+          "title": "Three fee policies across account tiers",
+          "seal": "fa1068f6c803cd2b12454b6ee2472b3dafbaa0a3fbfbd565647e078b752add5a",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "power-in-the-home",
+      "title": "Power in the home",
+      "intro": "Follow energy from a circuit to an appliance and then to the meter. Compare what a switch, a breaker, a transformer and a change in voltage each do.",
+      "sha256": "f165cf823140e25e3cd6ce20dc6ff3ba99760b61875daedbe67bc3ef3a145214",
+      "figures": [
+        {
+          "id": "figure-1-network-schematic",
+          "kind": "network-schematic",
+          "level": "introductory",
+          "title": "The open switch breaks the lamp circuit",
+          "seal": "5b7b66072009e091c24a29ffe5dbc6a2318eeb065caa8c4de6a046caa3ce3d97",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-2-flow",
+          "kind": "flow",
+          "level": "introductory",
+          "title": "From the socket to the water",
+          "seal": "37a676aeb8fe2f34a4b4d82fe50b69f19d3f4919e71c1bd21ea8570f66dfae76",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-3-bar",
+          "kind": "bar",
+          "level": "introductory",
+          "title": "Three appliances for one hour",
+          "seal": "d33d310babc88c0a4bc8a4aef13a579c10d60440c97be52b608f19f6a52637b0",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-4-system-3d",
+          "kind": "system-3d",
+          "level": "introductory",
+          "title": "What stays live when a branch breaker trips?",
+          "seal": "444587d22c8302f6ac4969699c9637b9db0a763c0f8a601ff43d83c4be93159d",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-5-hotspot-photo",
+          "kind": "hotspot-photo",
+          "level": "advanced",
+          "title": "Reading an electromechanical meter",
+          "seal": "9f82a27f79d09d60a2b60dd39d07d955470f3a9cd577ca6e7a082fa78dd5f85b",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md",
+            "host-inputs.json"
+          ]
+        },
+        {
+          "id": "figure-6-annotated-illustration",
+          "kind": "annotated-illustration",
+          "level": "advanced",
+          "title": "A transformer as layers and windings",
+          "seal": "4bd43cbd8be38c5066e925c938c650b42399330af23e5585e917d0dddc1e8c7e",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md",
+            "host-inputs.json"
+          ]
+        },
+        {
+          "id": "figure-7-analogy-map",
+          "kind": "analogy-map",
+          "level": "advanced",
+          "title": "Model a circuit with flowing water",
+          "seal": "1b50a99ac289f2e7fb41bf2d8930f4a04c1bb47f5e3c65dc68eb1a43b452be63",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md",
+            "host-inputs.json"
+          ]
+        },
+        {
+          "id": "figure-8-parameter-probe",
+          "kind": "parameter-probe",
+          "level": "advanced",
+          "title": "How voltage changes heating power",
+          "seal": "7dddad34a08eb281aa7c219dc2145733c393b10c95df6b318a3111c2483bfd3a",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "inside-a-leaf",
+      "title": "Inside a leaf",
+      "intro": "Look at the surface, the tissues underneath and the paths that connect them. Then compare responses to different light levels and wavelengths.",
+      "sha256": "ad5c54c5e7e1af5f05886e876a0de001a23fbaa44257addc021d0e6974bbdfe5",
+      "figures": [
+        {
+          "id": "figure-1-image-pair",
+          "kind": "image-pair",
+          "level": "introductory",
+          "title": "Two ways to look at a leaf",
+          "seal": "38a31766c51755c31492a96ceddbd56a37f5553e710b0797ed04b06ed57580f2",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md",
+            "host-inputs.json"
+          ]
+        },
+        {
+          "id": "figure-2-annotated-illustration",
+          "kind": "annotated-illustration",
+          "level": "introductory",
+          "title": "Where a leaf exchanges gases",
+          "seal": "23af570959c94cf852be883a95184ca32a51fd1005d93c3054e62b525e9e6b22",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md",
+            "host-inputs.json"
+          ]
+        },
+        {
+          "id": "figure-3-schematic-scene",
+          "kind": "schematic-scene",
+          "level": "introductory",
+          "title": "Two transport paths through a leaf vein",
+          "seal": "1a56ed18232f6c3646eba4f493a93040b656735d459661db8a2d83a4b4f369bc",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-4-ordered-list",
+          "kind": "ordered-list",
+          "level": "introductory",
+          "title": "When water leaves a leaf",
+          "seal": "97f8cdf7b3a3fb68aedf5b4aab0588505f687615aebeeef50c679be75b7ba559",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-5-model-3d",
+          "kind": "model-3d",
+          "level": "advanced",
+          "title": "Inside a leaf: from the waxy cuticle to the lower surface",
+          "seal": "53ff3f6bbef23029ca77d05c17a19ec23706c751ee9ef05fce41944bc6bd5794",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-6-exchange",
+          "kind": "exchange",
+          "level": "advanced",
+          "title": "Two gases through the same pore",
+          "seal": "9afae86f6d35ef342bde8b2dcbb6e81e1140944420143c7b07793cfb2612a124",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-7-line",
+          "kind": "line",
+          "level": "advanced",
+          "title": "When a leaf gains carbon",
+          "seal": "b3c417a389f19ec0920825d0bf6bd5f88718a749f8fad6827eec9c5968f78d8b",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-8-grouped-bar",
+          "kind": "grouped-bar",
+          "level": "advanced",
+          "title": "Two pigments absorb different wavelengths",
+          "seal": "1e3615dc3acef6c8d7e904e5d3ff604021055ba546228e1721c0865be26b2e83",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "slopes-and-surfaces",
+      "title": "Slopes and surfaces",
+      "intro": "Begin with slopes you can measure. Then look at slopes that change with position and surfaces whose steepest direction changes as you move.",
+      "sha256": "4d6a2421acaa58027fb9d13e00398e96cd7314ba0d5382d286302ee1f104ac6b",
+      "figures": [
+        {
+          "id": "figure-1-coordinate-plane",
+          "kind": "coordinate-plane",
+          "level": "introductory",
+          "title": "Measuring the slope of a ramp",
+          "seal": "5472a08a4b0e22d2812aea6fba16f03379e440cd8fc53bd60dbbb6311b74bd75",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-2-equation-breakdown",
+          "kind": "equation-breakdown",
+          "level": "introductory",
+          "title": "Steepness and reference height",
+          "seal": "d4059d4dd7cc1731781eb13dc6ce3eacf696238f0ac1ee5b457786e0afbd50b0",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md",
+            "host-inputs.json"
+          ]
+        },
+        {
+          "id": "figure-3-contour",
+          "kind": "contour",
+          "level": "introductory",
+          "title": "Walk around a small circular hill",
+          "seal": "4964b83d41466928c964d613b69648ed9024a78f829262ce0f52b5382adc5f51",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-4-surface-3d",
+          "kind": "surface-3d",
+          "level": "introductory",
+          "title": "The bowl rises in every direction away from its centre",
+          "seal": "d231b5abb10be742f2d4433260e5d93c7fb204ab06841768d70fbb2062c0ae22",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-5-function-plot",
+          "kind": "function-plot",
+          "level": "advanced",
+          "title": "A secant approaches the tangent",
+          "seal": "8ec20d4377a0531477d7e731d10e7e04803ff22355932d9c795ec6b6777c8c3b",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-6-parametric-curve",
+          "kind": "parametric-curve",
+          "level": "advanced",
+          "title": "Two oscillators write a figure eight",
+          "seal": "ca5cb98a3d29452297f8dd963b07fdd56fcbed569647779db673679fcd019a22",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-7-vector-field",
+          "kind": "vector-field",
+          "level": "advanced",
+          "title": "Stable and unstable directions near a saddle",
+          "seal": "8f840c86b75cea6fbfbcedc28202b604f2d0740cc4c546f15ff1bbcb7691f4bc",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-8-parameter-probe",
+          "kind": "parameter-probe",
+          "level": "advanced",
+          "title": "The same surface slopes differently by direction",
+          "seal": "22eaf1f67680dd9463f24685a80ee74fbe0f16c1c90e3cdf1e79cc1803223420",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "reactions-and-rates",
+      "title": "Reactions and rates",
+      "intro": "Track what stays the same when substances react, then look at what makes a reaction speed up or slow down. Read changes in amount, slopes and energy barriers as separate clues.",
+      "sha256": "2015d572f2f5cbdcbd81c4e0a52e7bacc6c933ecdd9eed0dbbd1e718ac473b2f",
+      "figures": [
+        {
+          "id": "figure-1-staged-scene",
+          "kind": "staged-scene",
+          "level": "introductory",
+          "title": "Atoms before and after water forms",
+          "seal": "0aebaf21d0f4c1cbedffea7aeed5ef1ff7576b6cf02bcf3990fd70fd6cf73a07",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-2-area",
+          "kind": "area",
+          "level": "introductory",
+          "title": "Gas collects, then the reaction slows",
+          "seal": "00c3980e1639f219f7cff98be2ad5cecd07e968fb8c4af8dadd51673753f2896",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-3-sequence-strip",
+          "kind": "sequence-strip",
+          "level": "introductory",
+          "title": "Rates between two measurements",
+          "seal": "7b79d7905e69a749d7b5722c2e6134f9d0ee47cb281ba1ab1b094bf2af8d86f4",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-4-predict-reveal",
+          "kind": "predict-reveal",
+          "level": "introductory",
+          "title": "Heating changes how quickly product appears",
+          "seal": "085ecd6fe7dba3a65d5a77b72de2de460995dbee289d7dea6b03870e030de56b",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-5-scatter",
+          "kind": "scatter",
+          "level": "advanced",
+          "title": "Doubling a concentration quadruples the initial rate",
+          "seal": "4d960502bea4861dfeb8e8d6280d2529735414a05e68cf64e62ff739f4b82361",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-6-definition-card",
+          "kind": "definition-card",
+          "level": "advanced",
+          "title": "Reading redox by oxidation state",
+          "seal": "a4da58fe019ce0fb05481c8ed59dbda8f88b4090f0fd182ffa73473df8bc8fcc",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-7-multi-line",
+          "kind": "multi-line",
+          "level": "advanced",
+          "title": "A catalyst changes the energy barrier",
+          "seal": "1a9603b96dcd55a918a8d9d0f5cf04a2b80f29724c87d97c2c0e4ee377259353",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        },
+        {
+          "id": "figure-8-surface-3d",
+          "kind": "surface-3d",
+          "level": "advanced",
+          "title": "A transition state is a saddle on the energy surface",
+          "seal": "c4f27f78386473802baa12fcca5e4af5393e28fe3b604fd3dfba334c32b4fbad",
+          "files": [
+            "prompt.md",
+            "brief.json",
+            "proposal.json",
+            "a2ui.json",
+            "alt.md"
+          ]
+        }
+      ]
+    }
+  ]
+}

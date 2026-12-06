@@ -1,0 +1,137 @@
+{
+  "version": 2,
+  "id": "contour-introductory",
+  "title": "Walk around a small circular hill",
+  "objective": "For an introductory map-reading class, draw lines of equal elevation for this simple hill and show where the terrain rises fastest.",
+  "task": {
+    "id": "contour-introductory",
+    "need": "other",
+    "prompt": "For an introductory map-reading class, draw lines of equal elevation for this simple hill and show where the terrain rises fastest.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "contour-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Walk around a small circular hill",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f",
+      "text": "12-x^2-y^2",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "y",
+      "text": "North",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "south",
+      "text": "0",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "north",
+      "text": "2",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "south",
+      "claim": "south",
+      "kind": "numeric",
+      "x": {
+        "label": "East",
+        "unit": "m"
+      },
+      "y": {
+        "label": "Elevation",
+        "unit": "m"
+      },
+      "rows": [
+        {
+          "x": -2,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 12
+        },
+        {
+          "x": 2,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "north",
+      "claim": "north",
+      "kind": "numeric",
+      "x": {
+        "label": "East",
+        "unit": "m"
+      },
+      "y": {
+        "label": "Elevation",
+        "unit": "m"
+      },
+      "rows": [
+        {
+          "x": -2,
+          "y": 4
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 2,
+          "y": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "reading-a-poem-closely-4",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "reading-a-poem-closely-4",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaOrderedList",
+            "revision": "5f5e909cbd598d37eebd1c96094180af2e5aa8413b5294788d7b72db70b29994",
+            "spec": {
+              "caption": "Follow what the speaker actually does",
+              "data": {
+                "steps": [
+                  {
+                    "id": "part-0",
+                    "label": "“I leave your key”",
+                    "description": "The key stays beneath the bell at the pier."
+                  },
+                  {
+                    "id": "part-1",
+                    "label": "“and take the stairs”",
+                    "description": "The speaker moves onto the stairs facing the tide."
+                  },
+                  {
+                    "id": "part-2",
+                    "label": "“I climb until”",
+                    "description": "At dawn the speaker climbs until the harbor appears to fit inside the ring."
+                  }
+                ],
+                "edges": [
+                  "The speaker moves away from the spot where the key was left.",
+                  "The movement on the stairs recurs in the dawn stanza."
+                ],
+                "alt": [
+                  {
+                    "type": "list",
+                    "items": [
+                      "“I leave your key” — The key stays beneath the bell at the pier. The speaker moves away from the spot where the key was left.",
+                      "“and take the stairs” — The speaker moves onto the stairs facing the tide. The movement on the stairs recurs in the dawn stanza.",
+                      "“I climb until” — At dawn the speaker climbs until the harbor appears to fit inside the ring."
+                    ],
+                    "ordered": true
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "list",
+                "items": [
+                  "“I leave your key” — The key stays beneath the bell at the pier. The speaker moves away from the spot where the key was left.",
+                  "“and take the stairs” — The speaker moves onto the stairs facing the tide. The movement on the stairs recurs in the dawn stanza.",
+                  "“I climb until” — At dawn the speaker climbs until the harbor appears to fit inside the ring."
+                ],
+                "ordered": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "reading-a-poem-closely-4"
+    }
+  }
+}

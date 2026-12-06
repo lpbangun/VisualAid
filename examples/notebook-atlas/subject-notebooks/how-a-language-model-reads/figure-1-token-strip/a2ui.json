@@ -1,0 +1,142 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "how-a-language-model-reads-1",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "how-a-language-model-reads-1",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaTokenStrip",
+            "revision": "36d046363124857012c5c159f41f5da1547f92478fbfedb9141d72114c57d43f",
+            "spec": {
+              "caption": "A sentence becomes five tokens",
+              "data": {
+                "pieces": [
+                  {
+                    "start": 0,
+                    "end": 2,
+                    "display": "Re",
+                    "type": 0
+                  },
+                  {
+                    "start": 2,
+                    "end": 7,
+                    "display": "check",
+                    "type": 0
+                  },
+                  {
+                    "start": 7,
+                    "end": 11,
+                    "display": "␠the",
+                    "type": 0
+                  },
+                  {
+                    "start": 11,
+                    "end": 16,
+                    "display": "␠list",
+                    "type": 0
+                  },
+                  {
+                    "start": 16,
+                    "end": 17,
+                    "display": ".",
+                    "type": 1
+                  }
+                ],
+                "types": [
+                  {
+                    "id": "word-piece",
+                    "label": "Word piece",
+                    "description": "A token can cover part of a word or include a leading space."
+                  },
+                  {
+                    "id": "punctuation",
+                    "label": "Punctuation",
+                    "description": "This tokenizer gives the period its own token."
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Recheck the list."
+              },
+              {
+                "type": "paragraph",
+                "text": "␠ = space; \\u{…} = Unicode code point. Positions count code points from 0; end positions are exclusive."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Piece",
+                  "Text",
+                  "Type",
+                  "Positions"
+                ],
+                "rows": [
+                  [
+                    "1",
+                    "Re",
+                    "Word piece",
+                    "0–2"
+                  ],
+                  [
+                    "2",
+                    "check",
+                    "Word piece",
+                    "2–7"
+                  ],
+                  [
+                    "3",
+                    "␠the",
+                    "Word piece",
+                    "7–11"
+                  ],
+                  [
+                    "4",
+                    "␠list",
+                    "Word piece",
+                    "11–16"
+                  ],
+                  [
+                    "5",
+                    ".",
+                    "Punctuation",
+                    "16–17"
+                  ]
+                ]
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Word piece — A token can cover part of a word or include a leading space.",
+                  "Punctuation — This tokenizer gives the period its own token."
+                ],
+                "ordered": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "how-a-language-model-reads-1"
+    }
+  }
+}

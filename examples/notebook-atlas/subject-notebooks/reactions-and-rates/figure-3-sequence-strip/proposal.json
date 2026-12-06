@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "task": "sequence-strip-introductory",
+  "kind": "sequence-strip",
+  "caption": "caption",
+  "fields": {
+    "items": [
+      "zero",
+      "ten",
+      "twenty",
+      "thirty",
+      "forty"
+    ],
+    "order": {
+      "sequence": [
+        "early",
+        "next",
+        "later",
+        "last"
+      ],
+      "links": [
+        "next-1",
+        "next-2",
+        "next-3"
+      ]
+    },
+    "width": 2,
+    "starts": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "values": [
+      "v-zero",
+      "v-ten",
+      "v-twenty",
+      "v-thirty",
+      "v-forty"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "task": "area-introductory",
+  "kind": "area",
+  "caption": "caption",
+  "fields": {
+    "dataset": "gas"
+  }
+}

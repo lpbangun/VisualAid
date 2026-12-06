@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "task": "worked-solution-advanced",
+  "kind": "worked-solution",
+  "caption": "caption",
+  "fields": {
+    "sequence": [
+      "part-0",
+      "part-1",
+      "part-2"
+    ],
+    "links": [
+      "edge-0",
+      "edge-1"
+    ]
+  }
+}

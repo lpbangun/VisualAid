@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "task": "parameter-probe-advanced",
+  "kind": "parameter-probe",
+  "caption": "caption",
+  "fields": {
+    "view": {
+      "kind": "bar",
+      "fieldsJson": "{\"dataset\":\"at-60\"}"
+    },
+    "datasets": [
+      "at-60",
+      "at-90",
+      "at-120"
+    ],
+    "parameters": [
+      {
+        "label": "voltage",
+        "unit": "volts",
+        "pointer": "/dataset",
+        "min": 60,
+        "max": 120,
+        "step": 30,
+        "initial": 60,
+        "choices": [
+          "at-60",
+          "at-90",
+          "at-120"
+        ]
+      }
+    ]
+  }
+}

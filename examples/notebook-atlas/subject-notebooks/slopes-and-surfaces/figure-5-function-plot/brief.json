@@ -1,0 +1,145 @@
+{
+  "version": 2,
+  "id": "function-plot-advanced",
+  "title": "A secant approaches the tangent",
+  "objective": "Compare two nearby secants on the same quadratic at x = 1 and check their relation to the derivative.",
+  "task": {
+    "id": "function-plot-advanced",
+    "need": "other",
+    "prompt": "Compare two nearby secants on the same quadratic at x = 1 and check their relation to the derivative.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "function-plot-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "A secant approaches the tangent",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f",
+      "text": "x^2",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "name",
+      "text": "Quadratic",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tangent",
+      "text": "2*x - 1",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tangent-name",
+      "text": "Tangent at x = 1",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "wide",
+      "text": "Step of 1",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "narrow",
+      "text": "Step of 0.5",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "profile",
+      "text": "Quadratic checkpoints",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "profile",
+      "claim": "profile",
+      "kind": "numeric",
+      "x": {
+        "label": "Input x",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Height",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 1.5,
+          "y": 2.25
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 3,
+          "y": 9
+        }
+      ]
+    }
+  ]
+}

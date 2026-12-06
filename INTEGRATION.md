@@ -1,4 +1,18 @@
-# Read-only integration map: Absolute Learning
+# Absolute Learning integration
+
+## Current local JIT tutor
+
+The first local-app integration embeds the token strip from *How a language model reads* in an eligible source-checked teaching turn. The host selects a worked example for text tokenization in a language-model lesson. Its deterministic split of “Recheck the list.” is labelled as a toy convention. The same public projection supplies the streamed turn and the reopened notebook. Opening the figure has no effect on grading or mastery.
+
+The integration lives in Absolute Learning’s `integrate/visualaid-local-jit` worktree based on `goal/jit-tutor`. The local app serves the compiled figure from its own static directory. The host grants one renderer and bundles its approved wire seal. The iframe supports keyboard inspection, and the surrounding passage includes the complete five-piece reading.
+
+To regenerate the bundled page from this VisualAid checkout, pass the path to the target local app. The exporter checks the bound brief and proposal against the saved [subject notebook packet](examples/notebook-atlas/subject-notebooks/how-a-language-model-reads/figure-1-token-strip/a2ui.json). It uses the [offline A2UI build dependencies](examples/catalog-a2ui/README.md).
+
+```sh
+node examples/notebook-atlas/build-jit-example.mjs "$al_worktree/apps/local/public/visualaid/toy-tokenization"
+```
+
+## Earlier hosted Reader prototype
 
 **Status:** a separate runnable host, not app integration. No Absolute Learning bytes changed or real learner data used. The host consumes synthetic slices in inspected AL field shapes; it is not a full valid `ReleaseBundle`, an AL Reader clone, or a checkpoint/scoring harness.
 

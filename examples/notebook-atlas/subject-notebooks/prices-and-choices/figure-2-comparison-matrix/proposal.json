@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "task": "comparison-matrix-introductory",
+  "kind": "comparison-matrix",
+  "caption": "caption",
+  "fields": {
+    "datasets": [
+      "market",
+      "shop"
+    ]
+  }
+}

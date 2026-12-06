@@ -1,0 +1,317 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "power-in-the-home-1",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "power-in-the-home-1",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaNetworkSchematic",
+            "revision": "d0f3c55d81f36cba47eed4f8f916439f5a1d80bf960b3589144a3647355ea7da",
+            "spec": {
+              "caption": "The open switch breaks the lamp circuit",
+              "data": {
+                "parts": [
+                  {
+                    "entity": "cell",
+                    "symbol": "cell",
+                    "at": {
+                      "x": 7,
+                      "y": 7
+                    },
+                    "badge": {
+                      "x": 7,
+                      "y": 9
+                    },
+                    "id": "cell",
+                    "label": "Cell",
+                    "description": "The long plate marks the positive terminal.",
+                    "facing": "right",
+                    "state": null,
+                    "ports": {
+                      "a": {
+                        "x": 6,
+                        "y": 7
+                      },
+                      "b": {
+                        "x": 8,
+                        "y": 7
+                      }
+                    },
+                    "keyAt": {
+                      "x": 7,
+                      "y": 9
+                    }
+                  },
+                  {
+                    "entity": "switch",
+                    "symbol": "switch",
+                    "at": {
+                      "x": 7,
+                      "y": 2
+                    },
+                    "badge": {
+                      "x": 7,
+                      "y": 0
+                    },
+                    "state": "open",
+                    "id": "switch",
+                    "label": "Switch",
+                    "description": "The lever does not touch the second contact.",
+                    "facing": "right",
+                    "ports": {
+                      "a": {
+                        "x": 6,
+                        "y": 2
+                      },
+                      "b": {
+                        "x": 8,
+                        "y": 2
+                      }
+                    },
+                    "keyAt": {
+                      "x": 7,
+                      "y": 0
+                    }
+                  },
+                  {
+                    "entity": "lamp",
+                    "symbol": "lamp",
+                    "at": {
+                      "x": 12,
+                      "y": 4
+                    },
+                    "badge": {
+                      "x": 14,
+                      "y": 4
+                    },
+                    "facing": "down",
+                    "id": "lamp",
+                    "label": "Lamp",
+                    "description": "The lamp stays off because the switch breaks the loop.",
+                    "state": null,
+                    "ports": {
+                      "a": {
+                        "x": 12,
+                        "y": 3
+                      },
+                      "b": {
+                        "x": 12,
+                        "y": 5
+                      }
+                    },
+                    "keyAt": {
+                      "x": 14,
+                      "y": 4
+                    }
+                  }
+                ],
+                "segments": [
+                  {
+                    "i": 0,
+                    "j": 1,
+                    "a": {
+                      "x": 6,
+                      "y": 7
+                    },
+                    "b": {
+                      "x": 2,
+                      "y": 7
+                    },
+                    "horizontal": true,
+                    "gaps": []
+                  },
+                  {
+                    "i": 0,
+                    "j": 2,
+                    "a": {
+                      "x": 2,
+                      "y": 7
+                    },
+                    "b": {
+                      "x": 2,
+                      "y": 2
+                    },
+                    "horizontal": false,
+                    "gaps": []
+                  },
+                  {
+                    "i": 0,
+                    "j": 3,
+                    "a": {
+                      "x": 2,
+                      "y": 2
+                    },
+                    "b": {
+                      "x": 6,
+                      "y": 2
+                    },
+                    "horizontal": true,
+                    "gaps": []
+                  },
+                  {
+                    "i": 1,
+                    "j": 1,
+                    "a": {
+                      "x": 8,
+                      "y": 2
+                    },
+                    "b": {
+                      "x": 12,
+                      "y": 2
+                    },
+                    "horizontal": true,
+                    "gaps": []
+                  },
+                  {
+                    "i": 1,
+                    "j": 2,
+                    "a": {
+                      "x": 12,
+                      "y": 2
+                    },
+                    "b": {
+                      "x": 12,
+                      "y": 3
+                    },
+                    "horizontal": false,
+                    "gaps": []
+                  },
+                  {
+                    "i": 2,
+                    "j": 1,
+                    "a": {
+                      "x": 12,
+                      "y": 5
+                    },
+                    "b": {
+                      "x": 12,
+                      "y": 7
+                    },
+                    "horizontal": false,
+                    "gaps": []
+                  },
+                  {
+                    "i": 2,
+                    "j": 2,
+                    "a": {
+                      "x": 12,
+                      "y": 7
+                    },
+                    "b": {
+                      "x": 8,
+                      "y": 7
+                    },
+                    "horizontal": true,
+                    "gaps": []
+                  }
+                ],
+                "routes": [
+                  {
+                    "points": [
+                      {
+                        "x": 6,
+                        "y": 7
+                      },
+                      {
+                        "x": 2,
+                        "y": 7
+                      },
+                      {
+                        "x": 2,
+                        "y": 2
+                      },
+                      {
+                        "x": 6,
+                        "y": 2
+                      }
+                    ],
+                    "text": "Cell (positive terminal (left)) — Switch (left terminal): The positive terminal is wired to the left switch contact."
+                  },
+                  {
+                    "points": [
+                      {
+                        "x": 8,
+                        "y": 2
+                      },
+                      {
+                        "x": 12,
+                        "y": 2
+                      },
+                      {
+                        "x": 12,
+                        "y": 3
+                      }
+                    ],
+                    "text": "Switch (right terminal) — Lamp (up terminal): The right switch contact is wired to the top lamp terminal."
+                  },
+                  {
+                    "points": [
+                      {
+                        "x": 12,
+                        "y": 5
+                      },
+                      {
+                        "x": 12,
+                        "y": 7
+                      },
+                      {
+                        "x": 8,
+                        "y": 7
+                      }
+                    ],
+                    "text": "Lamp (down terminal) — Cell (negative terminal (right)): The bottom lamp terminal returns to the negative side of the cell."
+                  }
+                ],
+                "crossing": null,
+                "notes": []
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "list",
+                "items": [
+                  "Cell (Cell): The long plate marks the positive terminal.",
+                  "Switch (Switch · open): The lever does not touch the second contact.",
+                  "Lamp (Lamp): The lamp stays off because the switch breaks the loop."
+                ],
+                "ordered": true
+              },
+              {
+                "type": "paragraph",
+                "text": "Wired connections:"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Cell (positive terminal (left)) — Switch (left terminal): The positive terminal is wired to the left switch contact.",
+                  "Switch (right terminal) — Lamp (up terminal): The right switch contact is wired to the top lamp terminal.",
+                  "Lamp (down terminal) — Cell (negative terminal (right)): The bottom lamp terminal returns to the negative side of the cell."
+                ],
+                "ordered": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "power-in-the-home-1"
+    }
+  }
+}

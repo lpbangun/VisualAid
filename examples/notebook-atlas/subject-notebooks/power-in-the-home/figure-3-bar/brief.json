@@ -1,0 +1,153 @@
+{
+  "version": 2,
+  "id": "bar-introductory",
+  "title": "Three appliances for one hour",
+  "objective": "Compare illustrative appliance energy use for the same one-hour running time.",
+  "task": {
+    "id": "bar-introductory",
+    "need": "compare",
+    "prompt": "Compare illustrative appliance energy use for the same one-hour running time.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "energy"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "bar-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Three appliances for one hour",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-0",
+      "text": "LED lamp",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-0",
+      "text": "LED lamp is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-1",
+      "text": "Laptop",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-1",
+      "text": "Laptop is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-2",
+      "text": "Space heater",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-2",
+      "text": "Space heater is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "energy",
+      "text": "Energy in one hour",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "row-0",
+      "label": "label-0",
+      "description": "note-0"
+    },
+    {
+      "id": "row-1",
+      "label": "label-1",
+      "description": "note-1"
+    },
+    {
+      "id": "row-2",
+      "label": "label-2",
+      "description": "note-2"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "energy",
+      "claim": "energy",
+      "kind": "category",
+      "x": {
+        "label": "Example appliance"
+      },
+      "y": {
+        "label": "Energy in one hour",
+        "unit": "kWh"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 0.01
+        },
+        {
+          "entity": "row-1",
+          "y": 0.06
+        },
+        {
+          "entity": "row-2",
+          "y": 1.5
+        }
+      ]
+    }
+  ]
+}

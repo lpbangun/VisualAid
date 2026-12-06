@@ -1,0 +1,126 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "how-a-language-model-reads-8",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "how-a-language-model-reads-8",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaSampler",
+            "revision": "20d701d2b8e5272616b1965a422c528a7a6c4bf14484e2aaf58aa5caea810761",
+            "spec": {
+              "caption": "Sample one token from a fixed distribution",
+              "data": {
+                "title": "After “She opened the”",
+                "rows": [
+                  {
+                    "label": "gate",
+                    "value": 45,
+                    "until": 0.45
+                  },
+                  {
+                    "label": "door",
+                    "value": 34,
+                    "until": 0.79
+                  },
+                  {
+                    "label": "box",
+                    "value": 16,
+                    "until": 0.95
+                  },
+                  {
+                    "label": "window",
+                    "value": 5,
+                    "until": 1
+                  }
+                ],
+                "cutoff": 10,
+                "cutoffBacked": true,
+                "seed": 42,
+                "example": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "assets": []
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "After “She opened the”. Reference cutoff: 10%. Draws are with replacement; the cutoff does not change the distribution."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Candidate continuation",
+                  "Next-token probability (%)",
+                  "Relative to cutoff"
+                ],
+                "rows": [
+                  [
+                    "gate",
+                    "45%",
+                    "Above"
+                  ],
+                  [
+                    "door",
+                    "34%",
+                    "Above"
+                  ],
+                  [
+                    "box",
+                    "16%",
+                    "Above"
+                  ],
+                  [
+                    "window",
+                    "5%",
+                    "Below"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "First 8 draws with seed 42:"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "gate",
+                  "gate",
+                  "door",
+                  "gate",
+                  "gate",
+                  "gate",
+                  "gate",
+                  "gate"
+                ],
+                "ordered": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "how-a-language-model-reads-8"
+    }
+  }
+}

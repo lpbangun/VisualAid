@@ -1,0 +1,246 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "reactions-and-rates-4",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "reactions-and-rates-4",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaPredictReveal",
+            "revision": "fb750cafa63e2c99ead57db4df504c1f77c861a92b97416425e5a31acaa4109c",
+            "spec": {
+              "caption": "Heating changes how quickly product appears",
+              "data": {
+                "prompt": "Which reaction reaches 50 mL first?",
+                "options": [
+                  "Warm reaction",
+                  "Cool reaction",
+                  "Both at the same time"
+                ],
+                "answer": "The warm reaction reaches 50 mL first. Both end at 60 mL. A faster reaction can reach the same final yield in less time.",
+                "answerChoice": 0,
+                "view": {
+                  "kind": "multi-line",
+                  "spec": {
+                    "series": [
+                      {
+                        "title": "Warm reaction",
+                        "x": {
+                          "label": "Elapsed time",
+                          "unit": "s"
+                        },
+                        "y": {
+                          "label": "Gas at a common measurement temperature",
+                          "unit": "mL"
+                        },
+                        "rows": [
+                          {
+                            "label": "0 s",
+                            "x": 0,
+                            "value": 0
+                          },
+                          {
+                            "label": "10 s",
+                            "x": 10,
+                            "value": 30
+                          },
+                          {
+                            "label": "20 s",
+                            "x": 20,
+                            "value": 45
+                          },
+                          {
+                            "label": "40 s",
+                            "x": 40,
+                            "value": 57
+                          },
+                          {
+                            "label": "60 s",
+                            "x": 60,
+                            "value": 60
+                          },
+                          {
+                            "label": "100 s",
+                            "x": 100,
+                            "value": 60
+                          }
+                        ]
+                      },
+                      {
+                        "title": "Cool reaction",
+                        "x": {
+                          "label": "Elapsed time",
+                          "unit": "s"
+                        },
+                        "y": {
+                          "label": "Gas at a common measurement temperature",
+                          "unit": "mL"
+                        },
+                        "rows": [
+                          {
+                            "label": "0 s",
+                            "x": 0,
+                            "value": 0
+                          },
+                          {
+                            "label": "10 s",
+                            "x": 10,
+                            "value": 11
+                          },
+                          {
+                            "label": "20 s",
+                            "x": 20,
+                            "value": 23
+                          },
+                          {
+                            "label": "40 s",
+                            "x": 40,
+                            "value": 41
+                          },
+                          {
+                            "label": "60 s",
+                            "x": 60,
+                            "value": 53
+                          },
+                          {
+                            "label": "100 s",
+                            "x": 100,
+                            "value": 60
+                          }
+                        ]
+                      }
+                    ],
+                    "x": {
+                      "label": "Elapsed time",
+                      "unit": "s"
+                    },
+                    "y": {
+                      "label": "Gas at a common measurement temperature",
+                      "unit": "mL"
+                    }
+                  }
+                }
+              },
+              "assets": []
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Which reaction reaches 50 mL first?"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Warm reaction",
+                  "Cool reaction",
+                  "Both at the same time"
+                ],
+                "ordered": false
+              },
+              {
+                "type": "paragraph",
+                "text": "Observed choice: Warm reaction."
+              },
+              {
+                "type": "paragraph",
+                "text": "The warm reaction reaches 50 mL first. Both end at 60 mL. A faster reaction can reach the same final yield in less time."
+              },
+              {
+                "type": "paragraph",
+                "text": "Straight segments guide the eye between measured points; they are not additional readings."
+              },
+              {
+                "type": "paragraph",
+                "text": "Warm reaction · Gas at a common measurement temperature (mL)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Elapsed time (s)",
+                  "Gas at a common measurement temperature (mL)"
+                ],
+                "rows": [
+                  [
+                    "0 s",
+                    "0 mL"
+                  ],
+                  [
+                    "10 s",
+                    "30 mL"
+                  ],
+                  [
+                    "20 s",
+                    "45 mL"
+                  ],
+                  [
+                    "40 s",
+                    "57 mL"
+                  ],
+                  [
+                    "60 s",
+                    "60 mL"
+                  ],
+                  [
+                    "100 s",
+                    "60 mL"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "Cool reaction · Gas at a common measurement temperature (mL)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Elapsed time (s)",
+                  "Gas at a common measurement temperature (mL)"
+                ],
+                "rows": [
+                  [
+                    "0 s",
+                    "0 mL"
+                  ],
+                  [
+                    "10 s",
+                    "11 mL"
+                  ],
+                  [
+                    "20 s",
+                    "23 mL"
+                  ],
+                  [
+                    "40 s",
+                    "41 mL"
+                  ],
+                  [
+                    "60 s",
+                    "53 mL"
+                  ],
+                  [
+                    "100 s",
+                    "60 mL"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "reactions-and-rates-4"
+    }
+  }
+}

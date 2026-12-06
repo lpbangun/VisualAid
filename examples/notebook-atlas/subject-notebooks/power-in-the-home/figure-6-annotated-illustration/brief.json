@@ -1,0 +1,204 @@
+{
+  "version": 2,
+  "id": "annotated-illustration-advanced",
+  "title": "A transformer as layers and windings",
+  "objective": "Locate the features described in the passage.",
+  "task": {
+    "id": "annotated-illustration-advanced",
+    "need": "illustrate",
+    "prompt": "Locate the features described in the passage.",
+    "keep": {
+      "entities": [
+        "core",
+        "primary",
+        "secondary",
+        "bobbin",
+        "foot",
+        "bolt"
+      ],
+      "relationships": [],
+      "claims": [
+        "description"
+      ]
+    },
+    "asset": "transformer-layers"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "annotated-illustration-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "A transformer as layers and windings",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "description",
+      "text": "Two windings couple through a laminated magnetic core. The illustration is not a wiring guide.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "core-label",
+      "text": "Laminated core",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "core-note",
+      "text": "Layers of steel form the magnetic path.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "primary-label",
+      "text": "Left winding",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "primary-note",
+      "text": "One set of wire turns wraps a core limb.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "secondary-label",
+      "text": "Right winding",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "secondary-note",
+      "text": "A second winding couples magnetically through the core.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bobbin-label",
+      "text": "Insulating bobbin",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bobbin-note",
+      "text": "Supports the wire and separates it from the core.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "foot-label",
+      "text": "Mounting foot",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "foot-note",
+      "text": "Supports the assembled unit.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bolt-label",
+      "text": "Fastener",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bolt-note",
+      "text": "Holds the assembly together.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "core",
+      "label": "core-label",
+      "description": "core-note"
+    },
+    {
+      "id": "primary",
+      "label": "primary-label",
+      "description": "primary-note"
+    },
+    {
+      "id": "secondary",
+      "label": "secondary-label",
+      "description": "secondary-note"
+    },
+    {
+      "id": "bobbin",
+      "label": "bobbin-label",
+      "description": "bobbin-note"
+    },
+    {
+      "id": "foot",
+      "label": "foot-label",
+      "description": "foot-note"
+    },
+    {
+      "id": "bolt",
+      "label": "bolt-label",
+      "description": "bolt-note"
+    }
+  ],
+  "relationships": [],
+  "datasets": []
+}

@@ -1,0 +1,1306 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "prices-and-choices-8",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "prices-and-choices-8",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaParameterProbe",
+            "revision": "131a8f26779e8bb02c355068abc6df3c86583ab5585be7d742d7a89bc408732c",
+            "spec": {
+              "caption": "Three fee policies across account tiers",
+              "data": {
+                "initial": 0,
+                "panels": [
+                  {
+                    "label": "North schedule: 0 · Central schedule: 0 · South schedule: 0",
+                    "values": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "kind": "grouped-bar",
+                    "spec": {
+                      "x": {
+                        "label": "Account tier"
+                      },
+                      "y": {
+                        "label": "Monthly fee",
+                        "unit": "$"
+                      },
+                      "series": [
+                        "North / Base",
+                        "Central / Base",
+                        "South / Base"
+                      ],
+                      "rows": [
+                        {
+                          "label": "Basic",
+                          "entity": "row-0",
+                          "values": [
+                            0,
+                            5,
+                            5
+                          ]
+                        },
+                        {
+                          "label": "Plus",
+                          "entity": "row-1",
+                          "values": [
+                            10,
+                            10,
+                            12
+                          ]
+                        },
+                        {
+                          "label": "Pro",
+                          "entity": "row-2",
+                          "values": [
+                            25,
+                            25,
+                            25
+                          ]
+                        },
+                        {
+                          "label": "Studio",
+                          "entity": "row-3",
+                          "values": [
+                            33,
+                            36,
+                            34
+                          ]
+                        },
+                        {
+                          "label": "Team",
+                          "entity": "row-4",
+                          "values": [
+                            48,
+                            54,
+                            50
+                          ]
+                        },
+                        {
+                          "label": "Enterprise",
+                          "entity": "row-5",
+                          "values": [
+                            85,
+                            82,
+                            88
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "label": "North schedule: 0 · Central schedule: 0 · South schedule: 1",
+                    "values": [
+                      0,
+                      0,
+                      1
+                    ],
+                    "kind": "grouped-bar",
+                    "spec": {
+                      "x": {
+                        "label": "Account tier"
+                      },
+                      "y": {
+                        "label": "Monthly fee",
+                        "unit": "$"
+                      },
+                      "series": [
+                        "North / Base",
+                        "Central / Base",
+                        "South / Revised"
+                      ],
+                      "rows": [
+                        {
+                          "label": "Basic",
+                          "entity": "row-0",
+                          "values": [
+                            0,
+                            5,
+                            3
+                          ]
+                        },
+                        {
+                          "label": "Plus",
+                          "entity": "row-1",
+                          "values": [
+                            10,
+                            10,
+                            8
+                          ]
+                        },
+                        {
+                          "label": "Pro",
+                          "entity": "row-2",
+                          "values": [
+                            25,
+                            25,
+                            25
+                          ]
+                        },
+                        {
+                          "label": "Studio",
+                          "entity": "row-3",
+                          "values": [
+                            33,
+                            36,
+                            39
+                          ]
+                        },
+                        {
+                          "label": "Team",
+                          "entity": "row-4",
+                          "values": [
+                            48,
+                            54,
+                            54
+                          ]
+                        },
+                        {
+                          "label": "Enterprise",
+                          "entity": "row-5",
+                          "values": [
+                            85,
+                            82,
+                            89
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "label": "North schedule: 0 · Central schedule: 1 · South schedule: 0",
+                    "values": [
+                      0,
+                      1,
+                      0
+                    ],
+                    "kind": "grouped-bar",
+                    "spec": {
+                      "x": {
+                        "label": "Account tier"
+                      },
+                      "y": {
+                        "label": "Monthly fee",
+                        "unit": "$"
+                      },
+                      "series": [
+                        "North / Base",
+                        "Central / Revised",
+                        "South / Base"
+                      ],
+                      "rows": [
+                        {
+                          "label": "Basic",
+                          "entity": "row-0",
+                          "values": [
+                            0,
+                            10,
+                            5
+                          ]
+                        },
+                        {
+                          "label": "Plus",
+                          "entity": "row-1",
+                          "values": [
+                            10,
+                            15,
+                            12
+                          ]
+                        },
+                        {
+                          "label": "Pro",
+                          "entity": "row-2",
+                          "values": [
+                            25,
+                            25,
+                            25
+                          ]
+                        },
+                        {
+                          "label": "Studio",
+                          "entity": "row-3",
+                          "values": [
+                            33,
+                            39,
+                            34
+                          ]
+                        },
+                        {
+                          "label": "Team",
+                          "entity": "row-4",
+                          "values": [
+                            48,
+                            50,
+                            50
+                          ]
+                        },
+                        {
+                          "label": "Enterprise",
+                          "entity": "row-5",
+                          "values": [
+                            85,
+                            76,
+                            88
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "label": "North schedule: 0 · Central schedule: 1 · South schedule: 1",
+                    "values": [
+                      0,
+                      1,
+                      1
+                    ],
+                    "kind": "grouped-bar",
+                    "spec": {
+                      "x": {
+                        "label": "Account tier"
+                      },
+                      "y": {
+                        "label": "Monthly fee",
+                        "unit": "$"
+                      },
+                      "series": [
+                        "North / Base",
+                        "Central / Revised",
+                        "South / Revised"
+                      ],
+                      "rows": [
+                        {
+                          "label": "Basic",
+                          "entity": "row-0",
+                          "values": [
+                            0,
+                            10,
+                            3
+                          ]
+                        },
+                        {
+                          "label": "Plus",
+                          "entity": "row-1",
+                          "values": [
+                            10,
+                            15,
+                            8
+                          ]
+                        },
+                        {
+                          "label": "Pro",
+                          "entity": "row-2",
+                          "values": [
+                            25,
+                            25,
+                            25
+                          ]
+                        },
+                        {
+                          "label": "Studio",
+                          "entity": "row-3",
+                          "values": [
+                            33,
+                            39,
+                            39
+                          ]
+                        },
+                        {
+                          "label": "Team",
+                          "entity": "row-4",
+                          "values": [
+                            48,
+                            50,
+                            54
+                          ]
+                        },
+                        {
+                          "label": "Enterprise",
+                          "entity": "row-5",
+                          "values": [
+                            85,
+                            76,
+                            89
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "label": "North schedule: 1 · Central schedule: 0 · South schedule: 0",
+                    "values": [
+                      1,
+                      0,
+                      0
+                    ],
+                    "kind": "grouped-bar",
+                    "spec": {
+                      "x": {
+                        "label": "Account tier"
+                      },
+                      "y": {
+                        "label": "Monthly fee",
+                        "unit": "$"
+                      },
+                      "series": [
+                        "North / Revised",
+                        "Central / Base",
+                        "South / Base"
+                      ],
+                      "rows": [
+                        {
+                          "label": "Basic",
+                          "entity": "row-0",
+                          "values": [
+                            5,
+                            5,
+                            5
+                          ]
+                        },
+                        {
+                          "label": "Plus",
+                          "entity": "row-1",
+                          "values": [
+                            15,
+                            10,
+                            12
+                          ]
+                        },
+                        {
+                          "label": "Pro",
+                          "entity": "row-2",
+                          "values": [
+                            25,
+                            25,
+                            25
+                          ]
+                        },
+                        {
+                          "label": "Studio",
+                          "entity": "row-3",
+                          "values": [
+                            38,
+                            36,
+                            34
+                          ]
+                        },
+                        {
+                          "label": "Team",
+                          "entity": "row-4",
+                          "values": [
+                            52,
+                            54,
+                            50
+                          ]
+                        },
+                        {
+                          "label": "Enterprise",
+                          "entity": "row-5",
+                          "values": [
+                            83,
+                            82,
+                            88
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "label": "North schedule: 1 · Central schedule: 0 · South schedule: 1",
+                    "values": [
+                      1,
+                      0,
+                      1
+                    ],
+                    "kind": "grouped-bar",
+                    "spec": {
+                      "x": {
+                        "label": "Account tier"
+                      },
+                      "y": {
+                        "label": "Monthly fee",
+                        "unit": "$"
+                      },
+                      "series": [
+                        "North / Revised",
+                        "Central / Base",
+                        "South / Revised"
+                      ],
+                      "rows": [
+                        {
+                          "label": "Basic",
+                          "entity": "row-0",
+                          "values": [
+                            5,
+                            5,
+                            3
+                          ]
+                        },
+                        {
+                          "label": "Plus",
+                          "entity": "row-1",
+                          "values": [
+                            15,
+                            10,
+                            8
+                          ]
+                        },
+                        {
+                          "label": "Pro",
+                          "entity": "row-2",
+                          "values": [
+                            25,
+                            25,
+                            25
+                          ]
+                        },
+                        {
+                          "label": "Studio",
+                          "entity": "row-3",
+                          "values": [
+                            38,
+                            36,
+                            39
+                          ]
+                        },
+                        {
+                          "label": "Team",
+                          "entity": "row-4",
+                          "values": [
+                            52,
+                            54,
+                            54
+                          ]
+                        },
+                        {
+                          "label": "Enterprise",
+                          "entity": "row-5",
+                          "values": [
+                            83,
+                            82,
+                            89
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "label": "North schedule: 1 · Central schedule: 1 · South schedule: 0",
+                    "values": [
+                      1,
+                      1,
+                      0
+                    ],
+                    "kind": "grouped-bar",
+                    "spec": {
+                      "x": {
+                        "label": "Account tier"
+                      },
+                      "y": {
+                        "label": "Monthly fee",
+                        "unit": "$"
+                      },
+                      "series": [
+                        "North / Revised",
+                        "Central / Revised",
+                        "South / Base"
+                      ],
+                      "rows": [
+                        {
+                          "label": "Basic",
+                          "entity": "row-0",
+                          "values": [
+                            5,
+                            10,
+                            5
+                          ]
+                        },
+                        {
+                          "label": "Plus",
+                          "entity": "row-1",
+                          "values": [
+                            15,
+                            15,
+                            12
+                          ]
+                        },
+                        {
+                          "label": "Pro",
+                          "entity": "row-2",
+                          "values": [
+                            25,
+                            25,
+                            25
+                          ]
+                        },
+                        {
+                          "label": "Studio",
+                          "entity": "row-3",
+                          "values": [
+                            38,
+                            39,
+                            34
+                          ]
+                        },
+                        {
+                          "label": "Team",
+                          "entity": "row-4",
+                          "values": [
+                            52,
+                            50,
+                            50
+                          ]
+                        },
+                        {
+                          "label": "Enterprise",
+                          "entity": "row-5",
+                          "values": [
+                            83,
+                            76,
+                            88
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "label": "North schedule: 1 · Central schedule: 1 · South schedule: 1",
+                    "values": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "kind": "grouped-bar",
+                    "spec": {
+                      "x": {
+                        "label": "Account tier"
+                      },
+                      "y": {
+                        "label": "Monthly fee",
+                        "unit": "$"
+                      },
+                      "series": [
+                        "North / Revised",
+                        "Central / Revised",
+                        "South / Revised"
+                      ],
+                      "rows": [
+                        {
+                          "label": "Basic",
+                          "entity": "row-0",
+                          "values": [
+                            5,
+                            10,
+                            3
+                          ]
+                        },
+                        {
+                          "label": "Plus",
+                          "entity": "row-1",
+                          "values": [
+                            15,
+                            15,
+                            8
+                          ]
+                        },
+                        {
+                          "label": "Pro",
+                          "entity": "row-2",
+                          "values": [
+                            25,
+                            25,
+                            25
+                          ]
+                        },
+                        {
+                          "label": "Studio",
+                          "entity": "row-3",
+                          "values": [
+                            38,
+                            39,
+                            39
+                          ]
+                        },
+                        {
+                          "label": "Team",
+                          "entity": "row-4",
+                          "values": [
+                            52,
+                            50,
+                            54
+                          ]
+                        },
+                        {
+                          "label": "Enterprise",
+                          "entity": "row-5",
+                          "values": [
+                            83,
+                            76,
+                            89
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "domainValues": [
+                  0,
+                  5,
+                  5,
+                  10,
+                  10,
+                  12,
+                  25,
+                  25,
+                  25,
+                  33,
+                  36,
+                  34,
+                  48,
+                  54,
+                  50,
+                  85,
+                  82,
+                  88,
+                  0,
+                  5,
+                  3,
+                  10,
+                  10,
+                  8,
+                  25,
+                  25,
+                  25,
+                  33,
+                  36,
+                  39,
+                  48,
+                  54,
+                  54,
+                  85,
+                  82,
+                  89,
+                  0,
+                  10,
+                  5,
+                  10,
+                  15,
+                  12,
+                  25,
+                  25,
+                  25,
+                  33,
+                  39,
+                  34,
+                  48,
+                  50,
+                  50,
+                  85,
+                  76,
+                  88,
+                  0,
+                  10,
+                  3,
+                  10,
+                  15,
+                  8,
+                  25,
+                  25,
+                  25,
+                  33,
+                  39,
+                  39,
+                  48,
+                  50,
+                  54,
+                  85,
+                  76,
+                  89,
+                  5,
+                  5,
+                  5,
+                  15,
+                  10,
+                  12,
+                  25,
+                  25,
+                  25,
+                  38,
+                  36,
+                  34,
+                  52,
+                  54,
+                  50,
+                  83,
+                  82,
+                  88,
+                  5,
+                  5,
+                  3,
+                  15,
+                  10,
+                  8,
+                  25,
+                  25,
+                  25,
+                  38,
+                  36,
+                  39,
+                  52,
+                  54,
+                  54,
+                  83,
+                  82,
+                  89,
+                  5,
+                  10,
+                  5,
+                  15,
+                  15,
+                  12,
+                  25,
+                  25,
+                  25,
+                  38,
+                  39,
+                  34,
+                  52,
+                  50,
+                  50,
+                  83,
+                  76,
+                  88,
+                  5,
+                  10,
+                  3,
+                  15,
+                  15,
+                  8,
+                  25,
+                  25,
+                  25,
+                  38,
+                  39,
+                  39,
+                  52,
+                  50,
+                  54,
+                  83,
+                  76,
+                  89
+                ],
+                "knobs": [
+                  {
+                    "label": "North schedule",
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "initial": 0,
+                    "ticks": [
+                      0,
+                      1
+                    ],
+                    "display": [
+                      "Base",
+                      "Revised"
+                    ]
+                  },
+                  {
+                    "label": "Central schedule",
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "initial": 0,
+                    "ticks": [
+                      0,
+                      1
+                    ],
+                    "display": [
+                      "Base",
+                      "Revised"
+                    ]
+                  },
+                  {
+                    "label": "South schedule",
+                    "min": 0,
+                    "max": 1,
+                    "step": 1,
+                    "initial": 0,
+                    "ticks": [
+                      0,
+                      1
+                    ],
+                    "display": [
+                      "Base",
+                      "Revised"
+                    ]
+                  }
+                ]
+              },
+              "assets": []
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "North schedule: 0 · Central schedule: 0 · South schedule: 0"
+              },
+              {
+                "type": "paragraph",
+                "text": "Monthly fee ($)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Account tier",
+                  "North / Base",
+                  "Central / Base",
+                  "South / Base"
+                ],
+                "rows": [
+                  [
+                    "Basic",
+                    "0 $",
+                    "5 $",
+                    "5 $"
+                  ],
+                  [
+                    "Plus",
+                    "10 $",
+                    "10 $",
+                    "12 $"
+                  ],
+                  [
+                    "Pro",
+                    "25 $",
+                    "25 $",
+                    "25 $"
+                  ],
+                  [
+                    "Studio",
+                    "33 $",
+                    "36 $",
+                    "34 $"
+                  ],
+                  [
+                    "Team",
+                    "48 $",
+                    "54 $",
+                    "50 $"
+                  ],
+                  [
+                    "Enterprise",
+                    "85 $",
+                    "82 $",
+                    "88 $"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "North schedule: 0 · Central schedule: 0 · South schedule: 1"
+              },
+              {
+                "type": "paragraph",
+                "text": "Monthly fee ($)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Account tier",
+                  "North / Base",
+                  "Central / Base",
+                  "South / Revised"
+                ],
+                "rows": [
+                  [
+                    "Basic",
+                    "0 $",
+                    "5 $",
+                    "3 $"
+                  ],
+                  [
+                    "Plus",
+                    "10 $",
+                    "10 $",
+                    "8 $"
+                  ],
+                  [
+                    "Pro",
+                    "25 $",
+                    "25 $",
+                    "25 $"
+                  ],
+                  [
+                    "Studio",
+                    "33 $",
+                    "36 $",
+                    "39 $"
+                  ],
+                  [
+                    "Team",
+                    "48 $",
+                    "54 $",
+                    "54 $"
+                  ],
+                  [
+                    "Enterprise",
+                    "85 $",
+                    "82 $",
+                    "89 $"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "North schedule: 0 · Central schedule: 1 · South schedule: 0"
+              },
+              {
+                "type": "paragraph",
+                "text": "Monthly fee ($)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Account tier",
+                  "North / Base",
+                  "Central / Revised",
+                  "South / Base"
+                ],
+                "rows": [
+                  [
+                    "Basic",
+                    "0 $",
+                    "10 $",
+                    "5 $"
+                  ],
+                  [
+                    "Plus",
+                    "10 $",
+                    "15 $",
+                    "12 $"
+                  ],
+                  [
+                    "Pro",
+                    "25 $",
+                    "25 $",
+                    "25 $"
+                  ],
+                  [
+                    "Studio",
+                    "33 $",
+                    "39 $",
+                    "34 $"
+                  ],
+                  [
+                    "Team",
+                    "48 $",
+                    "50 $",
+                    "50 $"
+                  ],
+                  [
+                    "Enterprise",
+                    "85 $",
+                    "76 $",
+                    "88 $"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "North schedule: 0 · Central schedule: 1 · South schedule: 1"
+              },
+              {
+                "type": "paragraph",
+                "text": "Monthly fee ($)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Account tier",
+                  "North / Base",
+                  "Central / Revised",
+                  "South / Revised"
+                ],
+                "rows": [
+                  [
+                    "Basic",
+                    "0 $",
+                    "10 $",
+                    "3 $"
+                  ],
+                  [
+                    "Plus",
+                    "10 $",
+                    "15 $",
+                    "8 $"
+                  ],
+                  [
+                    "Pro",
+                    "25 $",
+                    "25 $",
+                    "25 $"
+                  ],
+                  [
+                    "Studio",
+                    "33 $",
+                    "39 $",
+                    "39 $"
+                  ],
+                  [
+                    "Team",
+                    "48 $",
+                    "50 $",
+                    "54 $"
+                  ],
+                  [
+                    "Enterprise",
+                    "85 $",
+                    "76 $",
+                    "89 $"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "North schedule: 1 · Central schedule: 0 · South schedule: 0"
+              },
+              {
+                "type": "paragraph",
+                "text": "Monthly fee ($)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Account tier",
+                  "North / Revised",
+                  "Central / Base",
+                  "South / Base"
+                ],
+                "rows": [
+                  [
+                    "Basic",
+                    "5 $",
+                    "5 $",
+                    "5 $"
+                  ],
+                  [
+                    "Plus",
+                    "15 $",
+                    "10 $",
+                    "12 $"
+                  ],
+                  [
+                    "Pro",
+                    "25 $",
+                    "25 $",
+                    "25 $"
+                  ],
+                  [
+                    "Studio",
+                    "38 $",
+                    "36 $",
+                    "34 $"
+                  ],
+                  [
+                    "Team",
+                    "52 $",
+                    "54 $",
+                    "50 $"
+                  ],
+                  [
+                    "Enterprise",
+                    "83 $",
+                    "82 $",
+                    "88 $"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "North schedule: 1 · Central schedule: 0 · South schedule: 1"
+              },
+              {
+                "type": "paragraph",
+                "text": "Monthly fee ($)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Account tier",
+                  "North / Revised",
+                  "Central / Base",
+                  "South / Revised"
+                ],
+                "rows": [
+                  [
+                    "Basic",
+                    "5 $",
+                    "5 $",
+                    "3 $"
+                  ],
+                  [
+                    "Plus",
+                    "15 $",
+                    "10 $",
+                    "8 $"
+                  ],
+                  [
+                    "Pro",
+                    "25 $",
+                    "25 $",
+                    "25 $"
+                  ],
+                  [
+                    "Studio",
+                    "38 $",
+                    "36 $",
+                    "39 $"
+                  ],
+                  [
+                    "Team",
+                    "52 $",
+                    "54 $",
+                    "54 $"
+                  ],
+                  [
+                    "Enterprise",
+                    "83 $",
+                    "82 $",
+                    "89 $"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "North schedule: 1 · Central schedule: 1 · South schedule: 0"
+              },
+              {
+                "type": "paragraph",
+                "text": "Monthly fee ($)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Account tier",
+                  "North / Revised",
+                  "Central / Revised",
+                  "South / Base"
+                ],
+                "rows": [
+                  [
+                    "Basic",
+                    "5 $",
+                    "10 $",
+                    "5 $"
+                  ],
+                  [
+                    "Plus",
+                    "15 $",
+                    "15 $",
+                    "12 $"
+                  ],
+                  [
+                    "Pro",
+                    "25 $",
+                    "25 $",
+                    "25 $"
+                  ],
+                  [
+                    "Studio",
+                    "38 $",
+                    "39 $",
+                    "34 $"
+                  ],
+                  [
+                    "Team",
+                    "52 $",
+                    "50 $",
+                    "50 $"
+                  ],
+                  [
+                    "Enterprise",
+                    "83 $",
+                    "76 $",
+                    "88 $"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "North schedule: 1 · Central schedule: 1 · South schedule: 1"
+              },
+              {
+                "type": "paragraph",
+                "text": "Monthly fee ($)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Account tier",
+                  "North / Revised",
+                  "Central / Revised",
+                  "South / Revised"
+                ],
+                "rows": [
+                  [
+                    "Basic",
+                    "5 $",
+                    "10 $",
+                    "3 $"
+                  ],
+                  [
+                    "Plus",
+                    "15 $",
+                    "15 $",
+                    "8 $"
+                  ],
+                  [
+                    "Pro",
+                    "25 $",
+                    "25 $",
+                    "25 $"
+                  ],
+                  [
+                    "Studio",
+                    "38 $",
+                    "39 $",
+                    "39 $"
+                  ],
+                  [
+                    "Team",
+                    "52 $",
+                    "50 $",
+                    "54 $"
+                  ],
+                  [
+                    "Enterprise",
+                    "83 $",
+                    "76 $",
+                    "89 $"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "prices-and-choices-8"
+    }
+  }
+}

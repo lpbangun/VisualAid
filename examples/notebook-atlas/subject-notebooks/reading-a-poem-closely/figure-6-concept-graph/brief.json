@@ -1,0 +1,262 @@
+{
+  "version": 2,
+  "id": "concept-graph-advanced",
+  "title": "The poem’s objects recur with altered meanings",
+  "objective": "Trace the recurring key and bell across the stanza break, and connect the opening ring of light to the closing ring.",
+  "task": {
+    "id": "concept-graph-advanced",
+    "need": "other",
+    "prompt": "Trace the recurring key and bell across the stanza break, and connect the opening ring of light to the closing ring.",
+    "keep": {
+      "entities": [
+        "dry",
+        "key-left",
+        "bell-dusk",
+        "bell-dawn",
+        "cold-key",
+        "thumb-ring"
+      ],
+      "relationships": [
+        "connection-1",
+        "connection-2",
+        "connection-3",
+        "connection-4"
+      ],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "concept-graph-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "The poem’s objects recur with altered meanings",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "dry-name",
+      "text": "Dry ring of light",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "dry-note",
+      "text": "The ring is first a patch on the pier.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "key-left-name",
+      "text": "Key set down",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "key-left-note",
+      "text": "The speaker leaves the addressee’s key beneath the bell.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bell-dusk-name",
+      "text": "Bell as shelter",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bell-dusk-note",
+      "text": "The first stanza places the key beneath the bell.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bell-dawn-name",
+      "text": "Bell full of rain",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bell-dawn-note",
+      "text": "The bell holds water at dawn.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cold-key-name",
+      "text": "Cold key",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cold-key-note",
+      "text": "The key is still part of the scene at dawn and its temperature is stated.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "thumb-ring-name",
+      "text": "Ring once worn",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "thumb-ring-note",
+      "text": "At the end the ring is connected with a particular person.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-1",
+      "text": "The repeated shape ties a public place to an intimate object.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-2",
+      "text": "In stanza two the object carries a sensory detail as well as a connection to “you”.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-3",
+      "text": "The bell shifts from a location for the key to a vessel for rain.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-4",
+      "text": "The key is placed beneath the bell.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "dry",
+      "label": "dry-name",
+      "description": "dry-note"
+    },
+    {
+      "id": "key-left",
+      "label": "key-left-name",
+      "description": "key-left-note"
+    },
+    {
+      "id": "bell-dusk",
+      "label": "bell-dusk-name",
+      "description": "bell-dusk-note"
+    },
+    {
+      "id": "bell-dawn",
+      "label": "bell-dawn-name",
+      "description": "bell-dawn-note"
+    },
+    {
+      "id": "cold-key",
+      "label": "cold-key-name",
+      "description": "cold-key-note"
+    },
+    {
+      "id": "thumb-ring",
+      "label": "thumb-ring-name",
+      "description": "thumb-ring-note"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "connection-1",
+      "from": "dry",
+      "to": "thumb-ring",
+      "kind": "linked",
+      "claim": "connection-1"
+    },
+    {
+      "id": "connection-2",
+      "from": "key-left",
+      "to": "cold-key",
+      "kind": "flow",
+      "claim": "connection-2"
+    },
+    {
+      "id": "connection-3",
+      "from": "bell-dusk",
+      "to": "bell-dawn",
+      "kind": "flow",
+      "claim": "connection-3"
+    },
+    {
+      "id": "connection-4",
+      "from": "bell-dusk",
+      "to": "key-left",
+      "kind": "linked",
+      "claim": "connection-4"
+    }
+  ],
+  "datasets": []
+}

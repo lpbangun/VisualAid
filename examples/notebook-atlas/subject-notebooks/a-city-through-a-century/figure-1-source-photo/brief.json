@@ -1,0 +1,58 @@
+{
+  "version": 2,
+  "id": "source-photo-introductory",
+  "title": "San Francisco after the 1906 earthquake",
+  "objective": "Read the near and far parts of this 1906 San Francisco panorama. Find where the damaged city blocks give way to the harbor and bay.",
+  "task": {
+    "id": "source-photo-introductory",
+    "need": "photo",
+    "prompt": "Read the near and far parts of this 1906 San Francisco panorama. Find where the damaged city blocks give way to the harbor and bay.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": [
+        "description"
+      ]
+    },
+    "asset": "san-francisco-1906"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "San Francisco in ruin edit2.jpg",
+      "locator": "https://commons.wikimedia.org/wiki/File:San_Francisco_in_ruin_edit2.jpg",
+      "revision": "e6b2c691f55284790c1c57a1cdb6264e364c4e578dc1ef4f30f6836ea2a58864"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "San Francisco after the 1906 earthquake",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "description",
+      "text": "In this aerial panorama, burnt blocks in the foreground give way to the waterfront and bay.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": []
+}

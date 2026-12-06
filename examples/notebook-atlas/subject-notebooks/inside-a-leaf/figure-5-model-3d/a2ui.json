@@ -1,0 +1,210 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "inside-a-leaf-5",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/spatial/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "inside-a-leaf-5",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaModel3d",
+            "revision": "cfb0b1c4552677fa9912aae3e913fc1b538cefb1cfeb7d23989a3d44919360de",
+            "spec": {
+              "caption": "Inside a leaf: from the waxy cuticle to the lower surface",
+              "data": {
+                "solids": [
+                  {
+                    "entity": "cuticle",
+                    "shape": "bevelled-block",
+                    "at": [
+                      0,
+                      0,
+                      1.83
+                    ],
+                    "size": [
+                      4.8,
+                      2.6,
+                      0.09
+                    ],
+                    "material": "amber",
+                    "id": "cuticle",
+                    "label": "Waxy cuticle",
+                    "description": "The waxy outer layer slows water loss from the upper surface."
+                  },
+                  {
+                    "entity": "upper",
+                    "shape": "leaf-tissue",
+                    "at": [
+                      0,
+                      0,
+                      1.64
+                    ],
+                    "size": [
+                      4.75,
+                      2.56,
+                      0.28
+                    ],
+                    "material": "teal",
+                    "id": "upper",
+                    "label": "Upper epidermis",
+                    "description": "Closely packed epidermal cells protect the interior and let light in."
+                  },
+                  {
+                    "entity": "palisade",
+                    "shape": "palisade",
+                    "at": [
+                      0,
+                      0,
+                      1.15
+                    ],
+                    "size": [
+                      4.75,
+                      2.54,
+                      0.67
+                    ],
+                    "material": "green",
+                    "id": "palisade",
+                    "label": "Palisade mesophyll",
+                    "description": "Long, tightly packed cells absorb much of the light reaching the interior."
+                  },
+                  {
+                    "entity": "spongy",
+                    "shape": "leaf-tissue",
+                    "at": [
+                      0,
+                      0,
+                      0.55
+                    ],
+                    "size": [
+                      4.75,
+                      2.55,
+                      0.53
+                    ],
+                    "material": "violet",
+                    "id": "spongy",
+                    "label": "Spongy mesophyll",
+                    "description": "Loosely packed cells leave air spaces for gases to move through."
+                  },
+                  {
+                    "entity": "lower",
+                    "shape": "leaf-tissue",
+                    "at": [
+                      0,
+                      0,
+                      0.13
+                    ],
+                    "size": [
+                      4.77,
+                      2.58,
+                      0.24
+                    ],
+                    "material": "magenta",
+                    "id": "lower",
+                    "label": "Lower epidermis",
+                    "description": "The lower epidermis encloses the underside of the leaf."
+                  }
+                ],
+                "links": [
+                  {
+                    "from": 0,
+                    "to": 1,
+                    "kind": "above",
+                    "text": "The cuticle covers the upper epidermis.",
+                    "route": null
+                  },
+                  {
+                    "from": 1,
+                    "to": 2,
+                    "kind": "above",
+                    "text": "The upper epidermis overlies the palisade mesophyll.",
+                    "route": null
+                  },
+                  {
+                    "from": 2,
+                    "to": 3,
+                    "kind": "above",
+                    "text": "The palisade layer is above the spongy cells.",
+                    "route": null
+                  },
+                  {
+                    "from": 3,
+                    "to": 4,
+                    "kind": "above",
+                    "text": "The spongy layer meets the lower epidermis.",
+                    "route": null
+                  }
+                ],
+                "states": []
+              },
+              "assets": []
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Schematic three-dimensional arrangement. Geometry is in diagram units, with the third coordinate vertical."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Part",
+                  "Arrangement and role",
+                  "Geometry"
+                ],
+                "rows": [
+                  [
+                    "Waxy cuticle",
+                    "The waxy outer layer slows water loss from the upper surface.",
+                    "bevelled-block; centre (0, 0, 1.83); size 4.8 × 2.6 × 0.09"
+                  ],
+                  [
+                    "Upper epidermis",
+                    "Closely packed epidermal cells protect the interior and let light in.",
+                    "leaf-tissue; centre (0, 0, 1.64); size 4.75 × 2.56 × 0.28"
+                  ],
+                  [
+                    "Palisade mesophyll",
+                    "Long, tightly packed cells absorb much of the light reaching the interior.",
+                    "palisade; centre (0, 0, 1.15); size 4.75 × 2.54 × 0.67"
+                  ],
+                  [
+                    "Spongy mesophyll",
+                    "Loosely packed cells leave air spaces for gases to move through.",
+                    "leaf-tissue; centre (0, 0, 0.55); size 4.75 × 2.55 × 0.53"
+                  ],
+                  [
+                    "Lower epidermis",
+                    "The lower epidermis encloses the underside of the leaf.",
+                    "leaf-tissue; centre (0, 0, 0.13); size 4.77 × 2.58 × 0.24"
+                  ]
+                ]
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Waxy cuticle — Upper epidermis: The cuticle covers the upper epidermis.",
+                  "Upper epidermis — Palisade mesophyll: The upper epidermis overlies the palisade mesophyll.",
+                  "Palisade mesophyll — Spongy mesophyll: The palisade layer is above the spongy cells.",
+                  "Spongy mesophyll — Lower epidermis: The spongy layer meets the lower epidermis."
+                ],
+                "ordered": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "inside-a-leaf-5"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "media": [
+    {
+      "id": "leaf-surface",
+      "file": "../../media/leaf-surface/image.jpg",
+      "record": "../../media/leaf-surface/record.json"
+    },
+    {
+      "id": "leaf-stomata",
+      "file": "../../media/leaf-stomata/image.jpg",
+      "record": "../../media/leaf-stomata/record.json"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "task": "schematic-scene-introductory",
+  "kind": "schematic-scene",
+  "caption": "caption",
+  "fields": {
+    "parts": [
+      {
+        "entity": "xylem",
+        "box": {
+          "x": 1,
+          "y": 2,
+          "width": 7,
+          "height": 3
+        },
+        "labelAt": {
+          "x": 4,
+          "y": 0
+        }
+      },
+      {
+        "entity": "cells",
+        "shape": "ellipse",
+        "box": {
+          "x": 14,
+          "y": 8,
+          "width": 9,
+          "height": 6
+        },
+        "labelAt": {
+          "x": 18,
+          "y": 6
+        }
+      },
+      {
+        "entity": "phloem",
+        "box": {
+          "x": 1,
+          "y": 17,
+          "width": 7,
+          "height": 3
+        },
+        "labelAt": {
+          "x": 4,
+          "y": 23
+        }
+      }
+    ],
+    "relations": [
+      "water",
+      "sugar"
+    ]
+  }
+}

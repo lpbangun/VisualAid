@@ -1,0 +1,94 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "reading-a-poem-closely-2",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "reading-a-poem-closely-2",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaDefinitionCard",
+            "revision": "3ddff007f612f87e48c609c84ecfd0dada2ec4526622548817c338482719710b",
+            "spec": {
+              "caption": "When the ferry becomes birdlike",
+              "data": {
+                "definition": {
+                  "id": "term",
+                  "label": "Metaphor",
+                  "description": "Describing something in terms of something else transfers a quality or image."
+                },
+                "fits": [
+                  {
+                    "id": "case",
+                    "label": "The ferry folds its wing",
+                    "description": "The poem gives a boat part of a bird’s form and suggests the movement of folding."
+                  }
+                ],
+                "misses": [
+                  {
+                    "id": "literal",
+                    "label": "The ferry raises its ramp",
+                    "description": "This invented alternative describes what the ferry might physically do in ordinary terms."
+                  },
+                  {
+                    "id": "simile",
+                    "label": "The ferry closes like a bird folding a wing",
+                    "description": "This invented alternative makes the comparison explicit with “like”."
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Metaphor — Describing something in terms of something else transfers a quality or image."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Case",
+                  "Classification",
+                  "Reason"
+                ],
+                "rows": [
+                  [
+                    "The ferry folds its wing",
+                    "Example",
+                    "The poem gives a boat part of a bird’s form and suggests the movement of folding."
+                  ],
+                  [
+                    "The ferry raises its ramp",
+                    "Non-example",
+                    "This invented alternative describes what the ferry might physically do in ordinary terms."
+                  ],
+                  [
+                    "The ferry closes like a bird folding a wing",
+                    "Non-example",
+                    "This invented alternative makes the comparison explicit with “like”."
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "reading-a-poem-closely-2"
+    }
+  }
+}

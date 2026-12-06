@@ -1,0 +1,179 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "reactions-and-rates-1",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "reactions-and-rates-1",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaStagedScene",
+            "revision": "8b3fb282d5e9c240816ffd27a3fb546bd2ed3902258720b752d1e04fb8f8d361",
+            "spec": {
+              "caption": "Atoms before and after water forms",
+              "data": {
+                "parts": [
+                  {
+                    "id": "first",
+                    "label": "2 H₂ molecules",
+                    "description": "There are two H₂ molecules, with four H atoms in total.",
+                    "shape": "rect",
+                    "x": 20,
+                    "y": 26,
+                    "width": 124,
+                    "height": 55
+                  },
+                  {
+                    "id": "second",
+                    "label": "1 O₂ molecule",
+                    "description": "There is one O₂ molecule, with two O atoms.",
+                    "shape": "rect",
+                    "x": 20,
+                    "y": 152,
+                    "width": 124,
+                    "height": 55
+                  },
+                  {
+                    "id": "product",
+                    "label": "2 H₂O molecules",
+                    "description": "There are two H₂O molecules, with four H and two O atoms in total.",
+                    "shape": "rect",
+                    "x": 292,
+                    "y": 86,
+                    "width": 153,
+                    "height": 59,
+                    "firstStage": 2
+                  }
+                ],
+                "relations": [
+                  {
+                    "id": "hydrogen-path",
+                    "kind": "flow",
+                    "from": "first",
+                    "to": "product",
+                    "claim": "hydrogen-path-text",
+                    "text": "The four hydrogen atoms end up in water.",
+                    "fromEntity": {
+                      "id": "first",
+                      "label": "2 H₂ molecules",
+                      "description": "There are two H₂ molecules, with four H atoms in total."
+                    },
+                    "toEntity": {
+                      "id": "product",
+                      "label": "2 H₂O molecules",
+                      "description": "There are two H₂O molecules, with four H and two O atoms in total."
+                    }
+                  },
+                  {
+                    "id": "oxygen-path",
+                    "kind": "flow",
+                    "from": "second",
+                    "to": "product",
+                    "claim": "oxygen-path-text",
+                    "text": "The two oxygen atoms end up in water.",
+                    "fromEntity": {
+                      "id": "second",
+                      "label": "1 O₂ molecule",
+                      "description": "There is one O₂ molecule, with two O atoms."
+                    },
+                    "toEntity": {
+                      "id": "product",
+                      "label": "2 H₂O molecules",
+                      "description": "There are two H₂O molecules, with four H and two O atoms in total."
+                    }
+                  }
+                ],
+                "stages": [
+                  {
+                    "id": "count",
+                    "label": "Count the reactants",
+                    "description": "Together the reactants have four H atoms and two O atoms.",
+                    "focus": [
+                      "first",
+                      "second"
+                    ],
+                    "focusLabels": [
+                      "2 H₂ molecules",
+                      "1 O₂ molecule"
+                    ]
+                  },
+                  {
+                    "id": "rearrange",
+                    "label": "Follow the rearrangement",
+                    "description": "The bonds change, and the atoms are found in new combinations.",
+                    "focus": [
+                      "first",
+                      "second",
+                      "product"
+                    ],
+                    "focusLabels": [
+                      "2 H₂ molecules",
+                      "1 O₂ molecule",
+                      "2 H₂O molecules"
+                    ],
+                    "arrivals": [
+                      "2 H₂O molecules"
+                    ]
+                  },
+                  {
+                    "id": "verify",
+                    "label": "Count the products",
+                    "description": "The two water molecules still contain four H and two O atoms.",
+                    "focus": [
+                      "product"
+                    ],
+                    "focusLabels": [
+                      "2 H₂O molecules"
+                    ]
+                  }
+                ]
+              },
+              "assets": []
+            },
+            "alt": [
+              {
+                "type": "list",
+                "items": [
+                  "2 H₂ molecules — There are two H₂ molecules, with four H atoms in total.",
+                  "1 O₂ molecule — There is one O₂ molecule, with two O atoms.",
+                  "2 H₂O molecules — There are two H₂O molecules, with four H and two O atoms in total."
+                ],
+                "ordered": false
+              },
+              {
+                "type": "list",
+                "items": [
+                  "2 H₂ molecules → 2 H₂O molecules: The four hydrogen atoms end up in water.",
+                  "1 O₂ molecule → 2 H₂O molecules: The two oxygen atoms end up in water."
+                ],
+                "ordered": false
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Count the reactants — Together the reactants have four H atoms and two O atoms. Focus: 2 H₂ molecules, 1 O₂ molecule. Follow the same atoms into the products.",
+                  "Follow the rearrangement — The bonds change, and the atoms are found in new combinations. Focus: 2 H₂ molecules, 1 O₂ molecule, 2 H₂O molecules. Now visible: 2 H₂O molecules. Compare the atom totals on both sides.",
+                  "Count the products — The two water molecules still contain four H and two O atoms. Focus: 2 H₂O molecules."
+                ],
+                "ordered": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "reactions-and-rates-1"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "task": "slope-advanced",
+  "kind": "slope",
+  "caption": "caption",
+  "fields": {
+    "datasets": [
+      "earlier",
+      "later"
+    ]
+  }
+}

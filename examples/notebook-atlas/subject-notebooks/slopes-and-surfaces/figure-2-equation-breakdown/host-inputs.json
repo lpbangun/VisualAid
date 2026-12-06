@@ -1,0 +1,33 @@
+{
+  "evidence": {
+    "textTables": [
+      {
+        "id": "exact-rows",
+        "claim": "table-title",
+        "headers": [
+          "table-header-0",
+          "table-header-1"
+        ],
+        "rows": [
+          [
+            "term-0-label",
+            "term-0-meaning"
+          ],
+          [
+            "term-1-label",
+            "term-1-meaning"
+          ],
+          [
+            "term-2-label",
+            "term-2-meaning"
+          ],
+          [
+            "term-3-label",
+            "term-3-meaning"
+          ]
+        ]
+      }
+    ]
+  },
+  "media": []
+}

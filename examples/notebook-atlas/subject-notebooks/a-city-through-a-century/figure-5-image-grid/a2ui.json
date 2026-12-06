@@ -1,0 +1,101 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "a-city-through-a-century-5",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/media/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "a-city-through-a-century-5",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaImageGrid",
+            "revision": "da6c1127aa7617862c8090ecee2964fc426bc4889c4a2c871487b7fda0377414",
+            "spec": {
+              "caption": "Sampling details from a historic map",
+              "data": {
+                "media": {
+                  "id": "historic-map",
+                  "width": 1920,
+                  "height": 1463,
+                  "lane": "source",
+                  "credit": {
+                    "creator": "Louis Bretez / Claude Lucas",
+                    "licence": "Public domain",
+                    "source": "https://commons.wikimedia.org/wiki/File:Turgot_map_of_Paris,_general_map_-_Norman_B._Leventhal_Map_Center.jpg",
+                    "title": "Turgot map of Paris, general map - Norman B. Leventhal Map Center.jpg",
+                    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+                  }
+                },
+                "description": "Divide the map into sixteen equal tiles. The mapped city is not evenly distributed across the image.",
+                "rows": 4,
+                "columns": 4,
+                "key": [
+                  {
+                    "row": 2,
+                    "column": 2,
+                    "index": 6,
+                    "entity": {
+                      "id": "patch-0",
+                      "label": "City blocks",
+                      "description": "Built blocks form small shapes separated by streets near the center."
+                    }
+                  },
+                  {
+                    "row": 2,
+                    "column": 3,
+                    "index": 7,
+                    "entity": {
+                      "id": "patch-1",
+                      "label": "City blocks and routes",
+                      "description": "The built fabric continues across the grid boundary."
+                    }
+                  }
+                ]
+              },
+              "assets": [
+                "historic-map"
+              ],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Divide the map into sixteen equal tiles. The mapped city is not evenly distributed across the image."
+              },
+              {
+                "type": "paragraph",
+                "text": "4 rows × 4 columns = 16 equal tiles. Read rows top to bottom, columns left to right."
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Tile 6, row 2, column 2: City blocks — Built blocks form small shapes separated by streets near the center.",
+                  "Tile 7, row 2, column 3: City blocks and routes — The built fabric continues across the grid boundary."
+                ],
+                "ordered": false
+              },
+              {
+                "type": "paragraph",
+                "text": "Source photo. Turgot map of Paris, general map - Norman B. Leventhal Map Center.jpg. Creator: Louis Bretez / Claude Lucas. Licence: Public domain (https://creativecommons.org/publicdomain/mark/1.0/). Source: https://commons.wikimedia.org/wiki/File:Turgot_map_of_Paris,_general_map_-_Norman_B._Leventhal_Map_Center.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "a-city-through-a-century-5"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "version": 2,
+  "id": "image-pair-introductory",
+  "title": "Two ways to look at a leaf",
+  "objective": "Compare the two images to find what changed or differs.",
+  "task": {
+    "id": "image-pair-introductory",
+    "need": "other",
+    "prompt": "Compare the two images to find what changed or differs.",
+    "keep": {
+      "entities": [
+        "frame-0",
+        "frame-1"
+      ],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "Leaf epidermis.jpg",
+      "locator": "https://commons.wikimedia.org/wiki/File:Leaf_epidermis.jpg",
+      "revision": "2d8908510e6a27bd82de922eb44601c727782cea87958945499f782cb6e41365"
+    },
+    {
+      "id": "source-1",
+      "status": "checked",
+      "label": "Stomata 12 Septmeber 2018.jpg",
+      "locator": "https://commons.wikimedia.org/wiki/File:Stomata_12_Septmeber_2018.jpg",
+      "revision": "a7533c948fa79e3e347181bdc5aedc856583488e52adb3ad9099c70b5fb3fbde"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Two ways to look at a leaf",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "frame-0-label",
+      "text": "Surface texture",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "frame-0-note",
+      "text": "This electron micrograph shows relief on the epidermal surface.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "frame-1-label",
+      "text": "Stomatal openings",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "frame-1-note",
+      "text": "This light micrograph shows flattened surface cells and stomatal openings.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "comparison",
+      "text": "Compare what these two imaging methods make visible. They show different samples, not the same leaf at different scales.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "frame-0",
+      "label": "frame-0-label",
+      "description": "frame-0-note"
+    },
+    {
+      "id": "frame-1",
+      "label": "frame-1-label",
+      "description": "frame-1-note"
+    }
+  ],
+  "relationships": [],
+  "datasets": []
+}

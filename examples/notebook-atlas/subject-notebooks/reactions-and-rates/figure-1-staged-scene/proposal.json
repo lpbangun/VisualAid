@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "task": "staged-scene-introductory",
+  "kind": "staged-scene",
+  "caption": "caption",
+  "fields": {
+    "parts": [
+      {
+        "entity": "first",
+        "shape": "rect",
+        "x": 20,
+        "y": 26,
+        "width": 124,
+        "height": 55
+      },
+      {
+        "entity": "second",
+        "shape": "rect",
+        "x": 20,
+        "y": 152,
+        "width": 124,
+        "height": 55
+      },
+      {
+        "entity": "product",
+        "shape": "rect",
+        "x": 292,
+        "y": 86,
+        "width": 153,
+        "height": 59,
+        "firstStage": 2
+      }
+    ],
+    "relations": [
+      "hydrogen-path",
+      "oxygen-path"
+    ],
+    "order": {
+      "sequence": [
+        "count",
+        "rearrange",
+        "verify"
+      ],
+      "links": [
+        "next-1",
+        "next-2"
+      ]
+    },
+    "focus": [
+      [
+        "first",
+        "second"
+      ],
+      [
+        "first",
+        "second",
+        "product"
+      ],
+      [
+        "product"
+      ]
+    ]
+  }
+}

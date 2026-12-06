@@ -1,0 +1,536 @@
+{
+  "version": 2,
+  "id": "analogy-map-advanced",
+  "title": "Model a circuit with flowing water",
+  "objective": "Physics: map a hydraulic loop onto an ideal series circuit, keeping voltage (a difference) distinct from current (a rate). Include where the analogy fails.",
+  "task": {
+    "id": "analogy-map-advanced",
+    "need": "other",
+    "prompt": "Physics: map a hydraulic loop onto an ideal series circuit, keeping voltage (a difference) distinct from current (a rate). Include where the analogy fails.",
+    "keep": {
+      "entities": [],
+      "relationships": [
+        "match-0",
+        "match-1",
+        "match-2",
+        "match-3"
+      ],
+      "claims": [
+        "familiar",
+        "target",
+        "boundary"
+      ]
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "analogy-map-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Model a circuit with flowing water",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "familiar",
+      "text": "Hydraulic loop",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "target",
+      "text": "Series circuit",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "boundary",
+      "text": "Water transport and electromagnetic energy transfer are different mechanisms; do not use the analogy to infer signal speed.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "familiar-0",
+      "text": "Pump",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "familiar-0-note",
+      "text": "The pump maintains a pressure rise.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "target-0",
+      "text": "Ideal battery",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "target-0-note",
+      "text": "The battery maintains a potential difference.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "match-0",
+      "text": "Both supply energy and sustain a difference that drives flow.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "familiar-1",
+      "text": "Pressure difference",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "familiar-1-note",
+      "text": "Compare pressure at two points.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "target-1",
+      "text": "Voltage",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "target-1-note",
+      "text": "Compare electric potential at two points.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "match-1",
+      "text": "The driving difference is measured between two points in either model.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "familiar-2",
+      "text": "Flow rate",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "familiar-2-note",
+      "text": "Volume passing a point per second.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "target-2",
+      "text": "Current",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "target-2-note",
+      "text": "Charge passing a point per second.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "match-2",
+      "text": "Each is an amount passing per unit time.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "familiar-3",
+      "text": "Narrow pipe",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "familiar-3-note",
+      "text": "The constriction impedes water flow.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "target-3",
+      "text": "Resistor",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "target-3-note",
+      "text": "The resistor impedes electric current.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "match-3",
+      "text": "For the same driving difference, more resistance gives less flow.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "lookup-index",
+      "text": "Correspondence lookup",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "index-row-0",
+      "text": "Pump ↔ Ideal battery",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "index-row-1",
+      "text": "Pressure difference ↔ Voltage",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "index-row-2",
+      "text": "Flow rate ↔ Current",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "index-row-3",
+      "text": "Narrow pipe ↔ Resistor",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-title",
+      "text": "Correspondences",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-header-0",
+      "text": "Hydraulic loop",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-header-1",
+      "text": "Series circuit",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-header-2",
+      "text": "How they match",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-0-0",
+      "text": "Pump — The pump maintains a pressure rise.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-0-1",
+      "text": "Ideal battery — The battery maintains a potential difference.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-1-0",
+      "text": "Pressure difference — Compare pressure at two points.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-1-1",
+      "text": "Voltage — Compare electric potential at two points.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-2-0",
+      "text": "Flow rate — Volume passing a point per second.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-2-1",
+      "text": "Current — Charge passing a point per second.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-3-0",
+      "text": "Narrow pipe — The constriction impedes water flow.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-3-1",
+      "text": "Resistor — The resistor impedes electric current.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "familiar-0",
+      "label": "familiar-0",
+      "description": "familiar-0-note"
+    },
+    {
+      "id": "target-0",
+      "label": "target-0",
+      "description": "target-0-note"
+    },
+    {
+      "id": "familiar-1",
+      "label": "familiar-1",
+      "description": "familiar-1-note"
+    },
+    {
+      "id": "target-1",
+      "label": "target-1",
+      "description": "target-1-note"
+    },
+    {
+      "id": "familiar-2",
+      "label": "familiar-2",
+      "description": "familiar-2-note"
+    },
+    {
+      "id": "target-2",
+      "label": "target-2",
+      "description": "target-2-note"
+    },
+    {
+      "id": "familiar-3",
+      "label": "familiar-3",
+      "description": "familiar-3-note"
+    },
+    {
+      "id": "target-3",
+      "label": "target-3",
+      "description": "target-3-note"
+    },
+    {
+      "id": "index-row-0",
+      "label": "index-row-0",
+      "description": "index-row-0"
+    },
+    {
+      "id": "index-row-1",
+      "label": "index-row-1",
+      "description": "index-row-1"
+    },
+    {
+      "id": "index-row-2",
+      "label": "index-row-2",
+      "description": "index-row-2"
+    },
+    {
+      "id": "index-row-3",
+      "label": "index-row-3",
+      "description": "index-row-3"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "match-0",
+      "from": "familiar-0",
+      "to": "target-0",
+      "kind": "linked",
+      "claim": "match-0"
+    },
+    {
+      "id": "match-1",
+      "from": "familiar-1",
+      "to": "target-1",
+      "kind": "linked",
+      "claim": "match-1"
+    },
+    {
+      "id": "match-2",
+      "from": "familiar-2",
+      "to": "target-2",
+      "kind": "linked",
+      "claim": "match-2"
+    },
+    {
+      "id": "match-3",
+      "from": "familiar-3",
+      "to": "target-3",
+      "kind": "linked",
+      "claim": "match-3"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "lookup-index",
+      "claim": "lookup-index",
+      "kind": "category",
+      "x": {
+        "label": "Familiar ↔ new"
+      },
+      "y": {
+        "label": "Pair",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "entity": "index-row-0",
+          "y": 1
+        },
+        {
+          "entity": "index-row-1",
+          "y": 2
+        },
+        {
+          "entity": "index-row-2",
+          "y": 3
+        },
+        {
+          "entity": "index-row-3",
+          "y": 4
+        }
+      ]
+    }
+  ]
+}

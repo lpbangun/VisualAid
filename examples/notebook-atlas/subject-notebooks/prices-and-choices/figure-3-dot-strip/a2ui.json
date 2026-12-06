@@ -1,0 +1,120 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "prices-and-choices-3",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "prices-and-choices-3",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaDotStrip",
+            "revision": "855fa5937c30b574241ba4b36cc10779cd70d8e9866e814021ac06a379124233",
+            "spec": {
+              "caption": "Six shoppers can value the same item differently",
+              "data": {
+                "series": [
+                  {
+                    "title": "Willingness to pay for one used book",
+                    "x": {
+                      "label": "Shopper"
+                    },
+                    "y": {
+                      "label": "Maximum price",
+                      "unit": "$"
+                    },
+                    "rows": [
+                      {
+                        "label": "Amal",
+                        "value": 3
+                      },
+                      {
+                        "label": "Bea",
+                        "value": 5
+                      },
+                      {
+                        "label": "Cato",
+                        "value": 5
+                      },
+                      {
+                        "label": "Dani",
+                        "value": 7
+                      },
+                      {
+                        "label": "Emi",
+                        "value": 7
+                      },
+                      {
+                        "label": "Fara",
+                        "value": 9
+                      }
+                    ]
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "One dot per observation at its exact horizontal position; stacked dots separate nearby readings. The short tick below each row marks the median."
+              },
+              {
+                "type": "paragraph",
+                "text": "Willingness to pay for one used book · Maximum price ($)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Shopper",
+                  "Maximum price ($)"
+                ],
+                "rows": [
+                  [
+                    "Amal",
+                    "3 $"
+                  ],
+                  [
+                    "Bea",
+                    "5 $"
+                  ],
+                  [
+                    "Cato",
+                    "5 $"
+                  ],
+                  [
+                    "Dani",
+                    "7 $"
+                  ],
+                  [
+                    "Emi",
+                    "7 $"
+                  ],
+                  [
+                    "Fara",
+                    "9 $"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "prices-and-choices-3"
+    }
+  }
+}

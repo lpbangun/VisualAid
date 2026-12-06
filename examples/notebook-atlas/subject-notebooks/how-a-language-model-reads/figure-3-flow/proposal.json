@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "task": "flow-introductory",
+  "kind": "flow",
+  "caption": "caption",
+  "fields": {
+    "sequence": [
+      "part-0",
+      "part-1",
+      "part-2",
+      "part-3"
+    ],
+    "links": [
+      "edge-0",
+      "edge-1",
+      "edge-2"
+    ]
+  }
+}

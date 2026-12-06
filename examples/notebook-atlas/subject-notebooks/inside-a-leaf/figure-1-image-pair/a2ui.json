@@ -1,0 +1,103 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "inside-a-leaf-1",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/media/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "inside-a-leaf-1",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaImagePair",
+            "revision": "960e64ea79f9761f9fe347d7b56346dff5c4be1ec37bb021f3f68b8f280cada8",
+            "spec": {
+              "caption": "Two ways to look at a leaf",
+              "data": {
+                "frames": [
+                  {
+                    "id": "frame-0",
+                    "label": "Surface texture",
+                    "description": "This electron micrograph shows relief on the epidermal surface.",
+                    "media": {
+                      "id": "leaf-surface",
+                      "width": 1920,
+                      "height": 1943,
+                      "lane": "source",
+                      "credit": {
+                        "creator": "Louisa Howard (Dartmouth electron microscope facility)",
+                        "licence": "Public domain",
+                        "source": "https://commons.wikimedia.org/wiki/File:Leaf_epidermis.jpg",
+                        "title": "Leaf epidermis.jpg",
+                        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+                      }
+                    }
+                  },
+                  {
+                    "id": "frame-1",
+                    "label": "Stomatal openings",
+                    "description": "This light micrograph shows flattened surface cells and stomatal openings.",
+                    "media": {
+                      "id": "leaf-stomata",
+                      "width": 1536,
+                      "height": 2048,
+                      "lane": "source",
+                      "credit": {
+                        "creator": "Willmage uploader",
+                        "licence": "CC BY-SA 4.0",
+                        "source": "https://commons.wikimedia.org/wiki/File:Stomata_12_Septmeber_2018.jpg",
+                        "title": "Stomata 12 Septmeber 2018.jpg",
+                        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+                      }
+                    }
+                  }
+                ],
+                "comparison": "Compare what these two imaging methods make visible. They show different samples, not the same leaf at different scales."
+              },
+              "assets": [
+                "leaf-surface",
+                "leaf-stomata"
+              ],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Compare what these two imaging methods make visible. They show different samples, not the same leaf at different scales."
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Surface texture — This electron micrograph shows relief on the epidermal surface.",
+                  "Stomatal openings — This light micrograph shows flattened surface cells and stomatal openings."
+                ],
+                "ordered": true
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Surface texture: Source photo. Leaf epidermis.jpg. Creator: Louisa Howard (Dartmouth electron microscope facility). Licence: Public domain (https://creativecommons.org/publicdomain/mark/1.0/). Source: https://commons.wikimedia.org/wiki/File:Leaf_epidermis.jpg",
+                  "Stomatal openings: Source photo. Stomata 12 Septmeber 2018.jpg. Creator: Willmage uploader. Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Source: https://commons.wikimedia.org/wiki/File:Stomata_12_Septmeber_2018.jpg"
+                ],
+                "ordered": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "inside-a-leaf-1"
+    }
+  }
+}

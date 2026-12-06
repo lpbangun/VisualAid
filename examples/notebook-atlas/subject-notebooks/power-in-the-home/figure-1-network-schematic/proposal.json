@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "task": "network-schematic-introductory",
+  "kind": "network-schematic",
+  "caption": "caption",
+  "fields": {
+    "parts": [
+      {
+        "entity": "cell",
+        "symbol": "cell",
+        "at": {
+          "x": 7,
+          "y": 7
+        },
+        "badge": {
+          "x": 7,
+          "y": 9
+        }
+      },
+      {
+        "entity": "switch",
+        "symbol": "switch",
+        "at": {
+          "x": 7,
+          "y": 2
+        },
+        "badge": {
+          "x": 7,
+          "y": 0
+        },
+        "state": "switch-state"
+      },
+      {
+        "entity": "lamp",
+        "symbol": "lamp",
+        "at": {
+          "x": 12,
+          "y": 4
+        },
+        "badge": {
+          "x": 14,
+          "y": 4
+        },
+        "facing": "down"
+      }
+    ],
+    "wires": [
+      {
+        "relation": "wire-0",
+        "fromPort": "a",
+        "toPort": "a",
+        "via": [
+          {
+            "x": 2,
+            "y": 7
+          },
+          {
+            "x": 2,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "relation": "wire-1",
+        "fromPort": "b",
+        "toPort": "a",
+        "via": [
+          {
+            "x": 12,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "relation": "wire-2",
+        "fromPort": "b",
+        "toPort": "b",
+        "via": [
+          {
+            "x": 12,
+            "y": 7
+          }
+        ]
+      }
+    ]
+  }
+}

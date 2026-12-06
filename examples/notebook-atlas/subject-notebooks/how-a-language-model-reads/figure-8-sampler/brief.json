@@ -1,0 +1,212 @@
+{
+  "version": 2,
+  "id": "sampler-advanced",
+  "title": "Sample one token from a fixed distribution",
+  "objective": "Run repeated independent draws from this fixed toy distribution and compare the short-run tally with the probabilities.",
+  "task": {
+    "id": "sampler-advanced",
+    "need": "compare",
+    "prompt": "Run repeated independent draws from this fixed toy distribution and compare the short-run tally with the probabilities.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "next"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "sampler-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Sample one token from a fixed distribution",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-0",
+      "text": "gate",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-0",
+      "text": "gate is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-1",
+      "text": "door",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-1",
+      "text": "door is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-2",
+      "text": "box",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-2",
+      "text": "box is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-3",
+      "text": "window",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-3",
+      "text": "window is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "next",
+      "text": "After “She opened the”",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "reference",
+      "text": "Reference probability for discussion",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "row-0",
+      "label": "label-0",
+      "description": "note-0"
+    },
+    {
+      "id": "row-1",
+      "label": "label-1",
+      "description": "note-1"
+    },
+    {
+      "id": "row-2",
+      "label": "label-2",
+      "description": "note-2"
+    },
+    {
+      "id": "row-3",
+      "label": "label-3",
+      "description": "note-3"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "next",
+      "claim": "next",
+      "kind": "category",
+      "x": {
+        "label": "Candidate continuation"
+      },
+      "y": {
+        "label": "Next-token probability",
+        "unit": "%"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 45
+        },
+        {
+          "entity": "row-1",
+          "y": 34
+        },
+        {
+          "entity": "row-2",
+          "y": 16
+        },
+        {
+          "entity": "row-3",
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "claim": "reference",
+      "kind": "numeric",
+      "x": {
+        "label": "Reference",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Next-token probability",
+        "unit": "%"
+      },
+      "rows": [
+        {
+          "x": 1,
+          "y": 10
+        },
+        {
+          "x": 2,
+          "y": 50
+        }
+      ]
+    }
+  ]
+}

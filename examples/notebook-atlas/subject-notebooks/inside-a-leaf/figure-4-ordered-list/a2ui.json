@@ -1,0 +1,82 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "inside-a-leaf-4",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "inside-a-leaf-4",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaOrderedList",
+            "revision": "3619f79c04ba5058c5991d8bf0887a7180282333ae8d1df55960811653ecfdd1",
+            "spec": {
+              "caption": "When water leaves a leaf",
+              "data": {
+                "steps": [
+                  {
+                    "id": "part-0",
+                    "label": "Water in a vein",
+                    "description": "Liquid water arrives through the xylem."
+                  },
+                  {
+                    "id": "part-1",
+                    "label": "Wet cell walls",
+                    "description": "Water moves to moist mesophyll cell walls and evaporates into internal air spaces."
+                  },
+                  {
+                    "id": "part-2",
+                    "label": "Air outside the leaf",
+                    "description": "Water vapour diffuses out through open stomata when the outside air is drier."
+                  }
+                ],
+                "edges": [
+                  "Liquid water moves out of the vein into surrounding tissue.",
+                  "Water vapour moves from the air spaces toward the outside."
+                ],
+                "alt": [
+                  {
+                    "type": "list",
+                    "items": [
+                      "Water in a vein — Liquid water arrives through the xylem. Liquid water moves out of the vein into surrounding tissue.",
+                      "Wet cell walls — Water moves to moist mesophyll cell walls and evaporates into internal air spaces. Water vapour moves from the air spaces toward the outside.",
+                      "Air outside the leaf — Water vapour diffuses out through open stomata when the outside air is drier."
+                    ],
+                    "ordered": true
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "list",
+                "items": [
+                  "Water in a vein — Liquid water arrives through the xylem. Liquid water moves out of the vein into surrounding tissue.",
+                  "Wet cell walls — Water moves to moist mesophyll cell walls and evaporates into internal air spaces. Water vapour moves from the air spaces toward the outside.",
+                  "Air outside the leaf — Water vapour diffuses out through open stomata when the outside air is drier."
+                ],
+                "ordered": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "inside-a-leaf-4"
+    }
+  }
+}

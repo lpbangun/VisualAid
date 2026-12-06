@@ -1,0 +1,82 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "power-in-the-home-2",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "power-in-the-home-2",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaFlow",
+            "revision": "3273730a8280035b590ba4e2c4a056ad695a84e1cb3e3eb0b1e0575c399170b7",
+            "spec": {
+              "caption": "From the socket to the water",
+              "data": {
+                "steps": [
+                  {
+                    "id": "part-0",
+                    "label": "Electrical supply",
+                    "description": "The supply transfers energy to the heating element while current flows."
+                  },
+                  {
+                    "id": "part-1",
+                    "label": "Heating element",
+                    "description": "Electrical energy is converted to thermal energy in the resistive element."
+                  },
+                  {
+                    "id": "part-2",
+                    "label": "Water",
+                    "description": "Heat transferred from the element raises the temperature of the water. Some energy also warms the kettle and room."
+                  }
+                ],
+                "edges": [
+                  "Energy reaches the element through the electrical circuit.",
+                  "A temperature difference drives heat from the element into the water."
+                ],
+                "alt": [
+                  {
+                    "type": "list",
+                    "items": [
+                      "Electrical supply — The supply transfers energy to the heating element while current flows. Energy reaches the element through the electrical circuit.",
+                      "Heating element — Electrical energy is converted to thermal energy in the resistive element. A temperature difference drives heat from the element into the water.",
+                      "Water — Heat transferred from the element raises the temperature of the water. Some energy also warms the kettle and room."
+                    ],
+                    "ordered": true
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "list",
+                "items": [
+                  "Electrical supply — The supply transfers energy to the heating element while current flows. Energy reaches the element through the electrical circuit.",
+                  "Heating element — Electrical energy is converted to thermal energy in the resistive element. A temperature difference drives heat from the element into the water.",
+                  "Water — Heat transferred from the element raises the temperature of the water. Some energy also warms the kettle and room."
+                ],
+                "ordered": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "power-in-the-home-2"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "how-a-language-model-reads-4",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "how-a-language-model-reads-4",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaBar",
+            "revision": "8ac3d7552f01bf1fb0aa3fdf5c8c94dd108d8e9e495e97ff7f4801ff3ce20f97",
+            "spec": {
+              "caption": "The prefix can favor different continuations",
+              "data": {
+                "x": {
+                  "label": "Next token"
+                },
+                "y": {
+                  "label": "Probability",
+                  "unit": "%"
+                },
+                "series": [
+                  "Toy prediction after “The blue”"
+                ],
+                "rows": [
+                  {
+                    "label": "sky",
+                    "entity": "row-0",
+                    "values": [
+                      44
+                    ]
+                  },
+                  {
+                    "label": "sea",
+                    "entity": "row-1",
+                    "values": [
+                      32
+                    ]
+                  },
+                  {
+                    "label": "bird",
+                    "entity": "row-2",
+                    "values": [
+                      15
+                    ]
+                  },
+                  {
+                    "label": "door",
+                    "entity": "row-3",
+                    "values": [
+                      9
+                    ]
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Probability (%)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Next token",
+                  "Toy prediction after “The blue”"
+                ],
+                "rows": [
+                  [
+                    "sky",
+                    "44%"
+                  ],
+                  [
+                    "sea",
+                    "32%"
+                  ],
+                  [
+                    "bird",
+                    "15%"
+                  ],
+                  [
+                    "door",
+                    "9%"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "how-a-language-model-reads-4"
+    }
+  }
+}

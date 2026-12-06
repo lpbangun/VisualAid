@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "id": "line-introductory",
+  "title": "Port Alder grows and then levels off",
+  "objective": "Read population snapshots from the fictional city register and find the largest increase between equal twenty-year intervals.",
+  "task": {
+    "id": "line-introductory",
+    "need": "trend",
+    "prompt": "Read population snapshots from the fictional city register and find the largest increase between equal twenty-year intervals.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "register"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "line-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Port Alder grows and then levels off",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "register",
+      "text": "Fictional Port Alder population",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "register",
+      "claim": "register",
+      "kind": "numeric",
+      "x": {
+        "label": "Census year",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Population",
+        "unit": "thousand people"
+      },
+      "rows": [
+        {
+          "x": 1906,
+          "y": 18
+        },
+        {
+          "x": 1926,
+          "y": 31
+        },
+        {
+          "x": 1946,
+          "y": 46
+        },
+        {
+          "x": 1966,
+          "y": 69
+        },
+        {
+          "x": 1986,
+          "y": 75
+        },
+        {
+          "x": 2006,
+          "y": 76
+        }
+      ]
+    }
+  ]
+}

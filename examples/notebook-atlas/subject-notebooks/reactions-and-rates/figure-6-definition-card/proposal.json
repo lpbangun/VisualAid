@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "task": "definition-card-advanced",
+  "kind": "definition-card",
+  "caption": "caption",
+  "fields": {
+    "term": "term",
+    "examples": [
+      "example-0",
+      "example-1"
+    ],
+    "nonExamples": [
+      "non-example-0",
+      "non-example-1"
+    ]
+  }
+}

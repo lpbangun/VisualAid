@@ -1,0 +1,163 @@
+{
+  "version": 2,
+  "id": "value-table-advanced",
+  "title": "Two readings of the same gesture",
+  "objective": "Set out the grounds for a parting reading and for a continuing connection, with each anchored to the poem.",
+  "task": {
+    "id": "value-table-advanced",
+    "need": "other",
+    "prompt": "Set out the grounds for a parting reading and for a continuing connection, with each anchored to the poem.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "value-table-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Two readings of the same gesture",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-title",
+      "text": "Possible readings of “Ring of Light”",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-header-0",
+      "text": "Reading",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-header-1",
+      "text": "Textual evidence",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-header-2",
+      "text": "What it supports",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-0-0",
+      "text": "Parting",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-0-1",
+      "text": "“I leave your key”",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-0-2",
+      "text": "Leaving the key can suggest relinquishing access to a shared place.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-1-0",
+      "text": "Keeping a connection",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-1-1",
+      "text": "“your thumb once wore”",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-1-2",
+      "text": "The final image still defines the ring by the person once associated with it.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-2-0",
+      "text": "Open question",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-2-1",
+      "text": "“I climb until”",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-2-2",
+      "text": "The ascent can make either an act of distance or a return to memory possible.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": []
+}

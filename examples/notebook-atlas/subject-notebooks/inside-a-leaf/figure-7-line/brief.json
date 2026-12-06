@@ -1,0 +1,114 @@
+{
+  "version": 2,
+  "id": "line-advanced",
+  "title": "When a leaf gains carbon",
+  "objective": "Locate where modeled net carbon uptake crosses zero and where more light adds little uptake.",
+  "task": {
+    "id": "line-advanced",
+    "need": "trend",
+    "prompt": "Locate where modeled net carbon uptake crosses zero and where more light adds little uptake.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "leaf"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "line-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "When a leaf gains carbon",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "leaf",
+      "text": "Illustrative light response",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "balance",
+      "text": "Net zero",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "zero",
+      "text": "0",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "leaf",
+      "claim": "leaf",
+      "kind": "numeric",
+      "x": {
+        "label": "Incident photon flux",
+        "unit": "µmol/m²/s"
+      },
+      "y": {
+        "label": "Net CO₂ uptake",
+        "unit": "µmol/m²/s"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": 50,
+          "y": 0
+        },
+        {
+          "x": 100,
+          "y": 2.1
+        },
+        {
+          "x": 200,
+          "y": 5.3
+        },
+        {
+          "x": 400,
+          "y": 8.1
+        },
+        {
+          "x": 800,
+          "y": 9
+        }
+      ]
+    }
+  ]
+}

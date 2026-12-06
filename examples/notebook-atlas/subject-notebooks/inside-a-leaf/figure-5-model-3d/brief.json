@@ -1,0 +1,238 @@
+{
+  "version": 2,
+  "id": "model-3d-advanced",
+  "title": "Inside a leaf: from the waxy cuticle to the lower surface",
+  "objective": "For a first-year plant anatomy notebook, distinguish the leaf tissue layers and show why air can move through the spongy mesophyll. Use schematic relative thicknesses and a visible cut face.",
+  "task": {
+    "id": "model-3d-advanced",
+    "need": "spatial",
+    "prompt": "For a first-year plant anatomy notebook, distinguish the leaf tissue layers and show why air can move through the spongy mesophyll. Use schematic relative thicknesses and a visible cut face.",
+    "keep": {
+      "entities": [
+        "cuticle",
+        "upper",
+        "palisade",
+        "spongy",
+        "lower"
+      ],
+      "relationships": [
+        "wax-skin",
+        "skin-palisade",
+        "palisade-air",
+        "air-lower"
+      ],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "model-3d-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Inside a leaf: from the waxy cuticle to the lower surface",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cuticle-label",
+      "text": "Waxy cuticle",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cuticle-note",
+      "text": "The waxy outer layer slows water loss from the upper surface.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "upper-label",
+      "text": "Upper epidermis",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "upper-note",
+      "text": "Closely packed epidermal cells protect the interior and let light in.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "palisade-label",
+      "text": "Palisade mesophyll",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "palisade-note",
+      "text": "Long, tightly packed cells absorb much of the light reaching the interior.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "spongy-label",
+      "text": "Spongy mesophyll",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "spongy-note",
+      "text": "Loosely packed cells leave air spaces for gases to move through.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "lower-label",
+      "text": "Lower epidermis",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "lower-note",
+      "text": "The lower epidermis encloses the underside of the leaf.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "wax-skin",
+      "text": "The cuticle covers the upper epidermis.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "skin-palisade",
+      "text": "The upper epidermis overlies the palisade mesophyll.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "palisade-air",
+      "text": "The palisade layer is above the spongy cells.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "air-lower",
+      "text": "The spongy layer meets the lower epidermis.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "cuticle",
+      "label": "cuticle-label",
+      "description": "cuticle-note"
+    },
+    {
+      "id": "upper",
+      "label": "upper-label",
+      "description": "upper-note"
+    },
+    {
+      "id": "palisade",
+      "label": "palisade-label",
+      "description": "palisade-note"
+    },
+    {
+      "id": "spongy",
+      "label": "spongy-label",
+      "description": "spongy-note"
+    },
+    {
+      "id": "lower",
+      "label": "lower-label",
+      "description": "lower-note"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "wax-skin",
+      "kind": "above",
+      "from": "cuticle",
+      "to": "upper",
+      "claim": "wax-skin"
+    },
+    {
+      "id": "skin-palisade",
+      "kind": "above",
+      "from": "upper",
+      "to": "palisade",
+      "claim": "skin-palisade"
+    },
+    {
+      "id": "palisade-air",
+      "kind": "above",
+      "from": "palisade",
+      "to": "spongy",
+      "claim": "palisade-air"
+    },
+    {
+      "id": "air-lower",
+      "kind": "above",
+      "from": "spongy",
+      "to": "lower",
+      "claim": "air-lower"
+    }
+  ],
+  "datasets": []
+}

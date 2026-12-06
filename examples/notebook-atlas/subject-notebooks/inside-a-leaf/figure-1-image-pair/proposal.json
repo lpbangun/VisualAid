@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "task": "image-pair-introductory",
+  "kind": "image-pair",
+  "caption": "caption",
+  "fields": {
+    "frames": [
+      {
+        "asset": "leaf-surface",
+        "entity": "frame-0"
+      },
+      {
+        "asset": "leaf-stomata",
+        "entity": "frame-1"
+      }
+    ],
+    "comparison": "comparison"
+  }
+}

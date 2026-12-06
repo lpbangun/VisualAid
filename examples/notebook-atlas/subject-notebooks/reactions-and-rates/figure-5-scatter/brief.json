@@ -1,0 +1,92 @@
+{
+  "version": 2,
+  "id": "scatter-advanced",
+  "title": "Doubling a concentration quadruples the initial rate",
+  "objective": "Identify the power-law dependence in idealized initial-rate data with all other concentrations held fixed.",
+  "task": {
+    "id": "scatter-advanced",
+    "need": "trend",
+    "prompt": "Identify the power-law dependence in idealized initial-rate data with all other concentrations held fixed.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "rate"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "scatter-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Doubling a concentration quadruples the initial rate",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "rate",
+      "text": "Model rates",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "rate",
+      "claim": "rate",
+      "kind": "numeric",
+      "x": {
+        "label": "Initial concentration of A",
+        "unit": "mol/L"
+      },
+      "y": {
+        "label": "Initial reaction rate",
+        "unit": "mmol/L/s"
+      },
+      "rows": [
+        {
+          "x": 0.05,
+          "y": 0.5
+        },
+        {
+          "x": 0.1,
+          "y": 2
+        },
+        {
+          "x": 0.15,
+          "y": 4.5
+        },
+        {
+          "x": 0.2,
+          "y": 8
+        },
+        {
+          "x": 0.25,
+          "y": 12.5
+        }
+      ]
+    }
+  ]
+}

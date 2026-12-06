@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "task": "token-strip-introductory",
+  "kind": "token-strip",
+  "caption": "caption",
+  "fields": {
+    "passage": "text",
+    "segments": [
+      {
+        "type": "word-piece",
+        "end": 2
+      },
+      {
+        "type": "word-piece",
+        "end": 7
+      },
+      {
+        "type": "word-piece",
+        "end": 11
+      },
+      {
+        "type": "word-piece",
+        "end": 16
+      },
+      {
+        "type": "punctuation",
+        "end": 17
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "version": 2,
+  "id": "token-strip-introductory",
+  "title": "A sentence becomes five tokens",
+  "objective": "Keep every character in the toy tokenization, and show where the first word splits.",
+  "task": {
+    "id": "token-strip-introductory",
+    "need": "other",
+    "prompt": "Keep every character in the toy tokenization, and show where the first word splits.",
+    "keep": {
+      "entities": [
+        "word-piece",
+        "punctuation"
+      ],
+      "relationships": [],
+      "claims": [
+        "text"
+      ]
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "token-strip-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "A sentence becomes five tokens",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "text",
+      "text": "Recheck the list.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "word-piece-label",
+      "text": "Word piece",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "word-piece-note",
+      "text": "A token can cover part of a word or include a leading space.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "punctuation-label",
+      "text": "Punctuation",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "punctuation-note",
+      "text": "This tokenizer gives the period its own token.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "word-piece",
+      "label": "word-piece-label",
+      "description": "word-piece-note"
+    },
+    {
+      "id": "punctuation",
+      "label": "punctuation-label",
+      "description": "punctuation-note"
+    }
+  ],
+  "relationships": [],
+  "datasets": []
+}

@@ -1,0 +1,101 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "prices-and-choices-1",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "prices-and-choices-1",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaPartWhole",
+            "revision": "034c42d37853681a4d3f44f9292b377eec13347653759651004dff5fbfc45f50",
+            "spec": {
+              "caption": "How one shopping budget is spent",
+              "data": {
+                "mode": "bar",
+                "name": "A $30 budget",
+                "total": 30,
+                "unit": "$",
+                "parts": [
+                  {
+                    "label": "Food",
+                    "value": 16,
+                    "share": 0.5333333333333333
+                  },
+                  {
+                    "label": "Bus fare",
+                    "value": 6,
+                    "share": 0.2
+                  },
+                  {
+                    "label": "School supplies",
+                    "value": 5,
+                    "share": 0.16666666666666666
+                  },
+                  {
+                    "label": "Money left",
+                    "value": 3,
+                    "share": 0.1
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "A $30 budget · Total: 30 $. Shares are rounded to two decimal places where needed."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Budget item",
+                  "Budget allocation",
+                  "Share"
+                ],
+                "rows": [
+                  [
+                    "Food",
+                    "16 $",
+                    "53.33%"
+                  ],
+                  [
+                    "Bus fare",
+                    "6 $",
+                    "20%"
+                  ],
+                  [
+                    "School supplies",
+                    "5 $",
+                    "16.67%"
+                  ],
+                  [
+                    "Money left",
+                    "3 $",
+                    "10%"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "prices-and-choices-1"
+    }
+  }
+}

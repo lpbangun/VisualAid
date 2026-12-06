@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "task": "contour-introductory",
+  "kind": "contour",
+  "caption": "caption",
+  "fields": {
+    "formula": "f",
+    "xDomain": [
+      -3,
+      3
+    ],
+    "yDomain": [
+      -3,
+      3
+    ],
+    "yAxis": "y",
+    "datasets": [
+      "south",
+      "north"
+    ],
+    "levels": [
+      4,
+      8,
+      11
+    ]
+  }
+}

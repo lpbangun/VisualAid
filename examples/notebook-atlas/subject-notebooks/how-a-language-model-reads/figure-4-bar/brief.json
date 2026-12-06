@@ -1,0 +1,180 @@
+{
+  "version": 2,
+  "id": "bar-introductory",
+  "title": "The prefix can favor different continuations",
+  "objective": "Compare the four probabilities for this one invented next-token prediction.",
+  "task": {
+    "id": "bar-introductory",
+    "need": "compare",
+    "prompt": "Compare the four probabilities for this one invented next-token prediction.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "next"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "bar-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "The prefix can favor different continuations",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-0",
+      "text": "sky",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-0",
+      "text": "sky is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-1",
+      "text": "sea",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-1",
+      "text": "sea is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-2",
+      "text": "bird",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-2",
+      "text": "bird is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-3",
+      "text": "door",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-3",
+      "text": "door is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "next",
+      "text": "Toy prediction after “The blue”",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "row-0",
+      "label": "label-0",
+      "description": "note-0"
+    },
+    {
+      "id": "row-1",
+      "label": "label-1",
+      "description": "note-1"
+    },
+    {
+      "id": "row-2",
+      "label": "label-2",
+      "description": "note-2"
+    },
+    {
+      "id": "row-3",
+      "label": "label-3",
+      "description": "note-3"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "next",
+      "claim": "next",
+      "kind": "category",
+      "x": {
+        "label": "Next token"
+      },
+      "y": {
+        "label": "Probability",
+        "unit": "%"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 44
+        },
+        {
+          "entity": "row-1",
+          "y": 32
+        },
+        {
+          "entity": "row-2",
+          "y": 15
+        },
+        {
+          "entity": "row-3",
+          "y": 9
+        }
+      ]
+    }
+  ]
+}

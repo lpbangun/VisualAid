@@ -1,0 +1,156 @@
+{
+  "version": 2,
+  "id": "worked-solution-advanced",
+  "title": "Make a claim about the last line break",
+  "objective": "Work from the grammar and the timing of the reveal to a claim a reader can check in the poem.",
+  "task": {
+    "id": "worked-solution-advanced",
+    "need": "process",
+    "prompt": "Work from the grammar and the timing of the reveal to a claim a reader can check in the poem.",
+    "keep": {
+      "entities": [
+        "part-0",
+        "part-1",
+        "part-2"
+      ],
+      "relationships": [
+        "edge-0",
+        "edge-1"
+      ],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "worked-solution-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Make a claim about the last line break",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-0",
+      "text": "Read to the break",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "description-0",
+      "text": "“I climb until the harbor fits” leaves the question of where it fits hanging.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-1",
+      "text": "Complete the sentence",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "description-1",
+      "text": "The next line answers with “inside the ring your thumb once wore.”",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-2",
+      "text": "Make the claim",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "description-2",
+      "text": "The break briefly delays the container, so the next line can recast a whole harbor at the scale of a personal object.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "edge-0",
+      "text": "End the first reading at the line boundary.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "edge-1",
+      "text": "Compare what the harbor image lets you picture before and after the ring appears.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "part-0",
+      "label": "label-0",
+      "description": "description-0"
+    },
+    {
+      "id": "part-1",
+      "label": "label-1",
+      "description": "description-1"
+    },
+    {
+      "id": "part-2",
+      "label": "label-2",
+      "description": "description-2"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "edge-0",
+      "kind": "flow",
+      "from": "part-0",
+      "to": "part-1",
+      "claim": "edge-0"
+    },
+    {
+      "id": "edge-1",
+      "kind": "flow",
+      "from": "part-1",
+      "to": "part-2",
+      "claim": "edge-1"
+    }
+  ],
+  "datasets": []
+}

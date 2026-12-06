@@ -1,0 +1,360 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "slopes-and-surfaces-8",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "slopes-and-surfaces-8",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaParameterProbe",
+            "revision": "6adbbfa3712a391bd00bd98976231792a2ade670f562d288c7b39370378092a4",
+            "spec": {
+              "caption": "The same surface slopes differently by direction",
+              "data": {
+                "initial": 0,
+                "panels": [
+                  {
+                    "label": "Direction of travel: 0",
+                    "values": [
+                      0
+                    ],
+                    "kind": "bar",
+                    "spec": {
+                      "x": {
+                        "label": "Model surface"
+                      },
+                      "y": {
+                        "label": "Directional slope",
+                        "unit": "m/m"
+                      },
+                      "series": [
+                        "East"
+                      ],
+                      "rows": [
+                        {
+                          "label": "Plane A",
+                          "entity": "row-0",
+                          "values": [
+                            3
+                          ]
+                        },
+                        {
+                          "label": "Plane B",
+                          "entity": "row-1",
+                          "values": [
+                            -4
+                          ]
+                        },
+                        {
+                          "label": "Plane C",
+                          "entity": "row-2",
+                          "values": [
+                            0
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "label": "Direction of travel: 1",
+                    "values": [
+                      1
+                    ],
+                    "kind": "bar",
+                    "spec": {
+                      "x": {
+                        "label": "Model surface"
+                      },
+                      "y": {
+                        "label": "Directional slope",
+                        "unit": "m/m"
+                      },
+                      "series": [
+                        "North"
+                      ],
+                      "rows": [
+                        {
+                          "label": "Plane A",
+                          "entity": "row-0",
+                          "values": [
+                            4
+                          ]
+                        },
+                        {
+                          "label": "Plane B",
+                          "entity": "row-1",
+                          "values": [
+                            3
+                          ]
+                        },
+                        {
+                          "label": "Plane C",
+                          "entity": "row-2",
+                          "values": [
+                            -5
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "label": "Direction of travel: 2",
+                    "values": [
+                      2
+                    ],
+                    "kind": "bar",
+                    "spec": {
+                      "x": {
+                        "label": "Model surface"
+                      },
+                      "y": {
+                        "label": "Directional slope",
+                        "unit": "m/m"
+                      },
+                      "series": [
+                        "West"
+                      ],
+                      "rows": [
+                        {
+                          "label": "Plane A",
+                          "entity": "row-0",
+                          "values": [
+                            -3
+                          ]
+                        },
+                        {
+                          "label": "Plane B",
+                          "entity": "row-1",
+                          "values": [
+                            4
+                          ]
+                        },
+                        {
+                          "label": "Plane C",
+                          "entity": "row-2",
+                          "values": [
+                            0
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "label": "Direction of travel: 3",
+                    "values": [
+                      3
+                    ],
+                    "kind": "bar",
+                    "spec": {
+                      "x": {
+                        "label": "Model surface"
+                      },
+                      "y": {
+                        "label": "Directional slope",
+                        "unit": "m/m"
+                      },
+                      "series": [
+                        "South"
+                      ],
+                      "rows": [
+                        {
+                          "label": "Plane A",
+                          "entity": "row-0",
+                          "values": [
+                            -4
+                          ]
+                        },
+                        {
+                          "label": "Plane B",
+                          "entity": "row-1",
+                          "values": [
+                            -3
+                          ]
+                        },
+                        {
+                          "label": "Plane C",
+                          "entity": "row-2",
+                          "values": [
+                            5
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "domainValues": [
+                  3,
+                  -4,
+                  0,
+                  4,
+                  3,
+                  -5,
+                  -3,
+                  4,
+                  0,
+                  -4,
+                  -3,
+                  5
+                ],
+                "knobs": [
+                  {
+                    "label": "Direction of travel",
+                    "min": 0,
+                    "max": 3,
+                    "step": 1,
+                    "initial": 0,
+                    "ticks": [
+                      0,
+                      1,
+                      2,
+                      3
+                    ],
+                    "display": [
+                      "East",
+                      "North",
+                      "West",
+                      "South"
+                    ]
+                  }
+                ]
+              },
+              "assets": []
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Direction of travel: 0"
+              },
+              {
+                "type": "paragraph",
+                "text": "Directional slope (m/m)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Model surface",
+                  "East"
+                ],
+                "rows": [
+                  [
+                    "Plane A",
+                    "3 m/m"
+                  ],
+                  [
+                    "Plane B",
+                    "-4 m/m"
+                  ],
+                  [
+                    "Plane C",
+                    "0 m/m"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "Direction of travel: 1"
+              },
+              {
+                "type": "paragraph",
+                "text": "Directional slope (m/m)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Model surface",
+                  "North"
+                ],
+                "rows": [
+                  [
+                    "Plane A",
+                    "4 m/m"
+                  ],
+                  [
+                    "Plane B",
+                    "3 m/m"
+                  ],
+                  [
+                    "Plane C",
+                    "-5 m/m"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "Direction of travel: 2"
+              },
+              {
+                "type": "paragraph",
+                "text": "Directional slope (m/m)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Model surface",
+                  "West"
+                ],
+                "rows": [
+                  [
+                    "Plane A",
+                    "-3 m/m"
+                  ],
+                  [
+                    "Plane B",
+                    "4 m/m"
+                  ],
+                  [
+                    "Plane C",
+                    "0 m/m"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "Direction of travel: 3"
+              },
+              {
+                "type": "paragraph",
+                "text": "Directional slope (m/m)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Model surface",
+                  "South"
+                ],
+                "rows": [
+                  [
+                    "Plane A",
+                    "-4 m/m"
+                  ],
+                  [
+                    "Plane B",
+                    "-3 m/m"
+                  ],
+                  [
+                    "Plane C",
+                    "5 m/m"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "slopes-and-surfaces-8"
+    }
+  }
+}

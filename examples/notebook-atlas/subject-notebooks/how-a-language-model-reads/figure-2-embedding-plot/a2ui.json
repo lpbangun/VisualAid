@@ -1,0 +1,192 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "how-a-language-model-reads-2",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "how-a-language-model-reads-2",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaEmbeddingPlot",
+            "revision": "d430c550edb2dcb3947749366418f5f339fce4daa417323d99a156275cd1f1f7",
+            "spec": {
+              "caption": "Word pairs move in a similar direction",
+              "data": {
+                "x": {
+                  "label": "Axis 1",
+                  "unit": "1"
+                },
+                "y": {
+                  "label": "Axis 2",
+                  "unit": "1"
+                },
+                "titles": [],
+                "points": [
+                  {
+                    "entity": "point-1",
+                    "label": "boy",
+                    "note": "Toy point for boy",
+                    "x": -3,
+                    "y": -1
+                  },
+                  {
+                    "entity": "point-2",
+                    "label": "girl",
+                    "note": "Toy point for girl",
+                    "x": -3,
+                    "y": 1
+                  },
+                  {
+                    "entity": "point-3",
+                    "label": "man",
+                    "note": "Toy point for man",
+                    "x": 2,
+                    "y": -1
+                  },
+                  {
+                    "entity": "point-4",
+                    "label": "woman",
+                    "note": "Toy point for woman",
+                    "x": 2,
+                    "y": 1
+                  }
+                ],
+                "groups": [
+                  {
+                    "label": "Children",
+                    "note": "The two child words",
+                    "indexes": [
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "label": "Adults",
+                    "note": "The two adult words",
+                    "indexes": [
+                      2,
+                      3
+                    ]
+                  }
+                ],
+                "compare": {
+                  "note": "The two ordered pairs have the same projected offset in this toy embedding.",
+                  "pairs": [
+                    {
+                      "from": 0,
+                      "to": 1,
+                      "note": ""
+                    },
+                    {
+                      "from": 2,
+                      "to": 3,
+                      "note": ""
+                    }
+                  ]
+                }
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "table",
+                "headers": [
+                  "Point",
+                  "Axis 1",
+                  "Axis 2",
+                  "Description"
+                ],
+                "rows": [
+                  [
+                    "boy",
+                    "-3",
+                    "-1",
+                    "Toy point for boy"
+                  ],
+                  [
+                    "girl",
+                    "-3",
+                    "1",
+                    "Toy point for girl"
+                  ],
+                  [
+                    "man",
+                    "2",
+                    "-1",
+                    "Toy point for man"
+                  ],
+                  [
+                    "woman",
+                    "2",
+                    "1",
+                    "Toy point for woman"
+                  ]
+                ]
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Cluster",
+                  "Members",
+                  "Description"
+                ],
+                "rows": [
+                  [
+                    "Children",
+                    "boy, girl",
+                    "The two child words"
+                  ],
+                  [
+                    "Adults",
+                    "man, woman",
+                    "The two adult words"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "The two ordered pairs have the same projected offset in this toy embedding."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Analogy direction",
+                  "Change",
+                  "Note"
+                ],
+                "rows": [
+                  [
+                    "boy → girl",
+                    "(0, 2)",
+                    "—"
+                  ],
+                  [
+                    "man → woman",
+                    "(0, 2)",
+                    "—"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "how-a-language-model-reads-2"
+    }
+  }
+}

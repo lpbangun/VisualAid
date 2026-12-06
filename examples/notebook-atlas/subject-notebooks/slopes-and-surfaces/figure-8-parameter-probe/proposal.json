@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "task": "parameter-probe-advanced",
+  "kind": "parameter-probe",
+  "caption": "caption",
+  "fields": {
+    "view": {
+      "kind": "bar",
+      "fieldsJson": "{\"dataset\":\"east\"}"
+    },
+    "datasets": [
+      "east",
+      "north",
+      "west",
+      "south"
+    ],
+    "parameters": [
+      {
+        "label": "direction",
+        "pointer": "/dataset",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "initial": 0,
+        "tickLabels": [
+          "east",
+          "north",
+          "west",
+          "south"
+        ],
+        "choices": [
+          "east",
+          "north",
+          "west",
+          "south"
+        ]
+      }
+    ]
+  }
+}

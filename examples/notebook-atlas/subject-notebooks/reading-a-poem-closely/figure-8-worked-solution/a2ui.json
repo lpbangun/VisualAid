@@ -1,0 +1,70 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "reading-a-poem-closely-8",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "reading-a-poem-closely-8",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaWorkedSolution",
+            "revision": "2082ceb8a28a12bf4f3d0f396214414334c1d9e1e579a6bbf4a7227aa202bc9f",
+            "spec": {
+              "caption": "Make a claim about the last line break",
+              "data": {
+                "rows": [
+                  {
+                    "label": "Read to the break",
+                    "description": "“I climb until the harbor fits” leaves the question of where it fits hanging.",
+                    "reason": null,
+                    "equality": null
+                  },
+                  {
+                    "label": "Complete the sentence",
+                    "description": "The next line answers with “inside the ring your thumb once wore.”",
+                    "reason": "End the first reading at the line boundary.",
+                    "equality": null
+                  },
+                  {
+                    "label": "Make the claim",
+                    "description": "The break briefly delays the container, so the next line can recast a whole harbor at the scale of a personal object.",
+                    "reason": "Compare what the harbor image lets you picture before and after the ring appears.",
+                    "equality": null
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "list",
+                "items": [
+                  "Read to the break — “I climb until the harbor fits” leaves the question of where it fits hanging.",
+                  "Complete the sentence — End the first reading at the line boundary. The next line answers with “inside the ring your thumb once wore.”",
+                  "Make the claim — Compare what the harbor image lets you picture before and after the ring appears. The break briefly delays the container, so the next line can recast a whole harbor at the scale of a personal object."
+                ],
+                "ordered": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "reading-a-poem-closely-8"
+    }
+  }
+}

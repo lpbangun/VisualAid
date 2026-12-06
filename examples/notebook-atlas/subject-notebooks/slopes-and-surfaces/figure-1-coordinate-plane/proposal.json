@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "task": "coordinate-plane-introductory",
+  "kind": "coordinate-plane",
+  "caption": "caption",
+  "fields": {
+    "dataset": "profile",
+    "segments": [
+      {
+        "from": "point-1",
+        "to": "point-2",
+        "claim": "ramp"
+      }
+    ],
+    "relations": [
+      {
+        "type": "slope",
+        "from": 1,
+        "to": 2,
+        "value": 0.5,
+        "label": "ratio"
+      }
+    ]
+  }
+}

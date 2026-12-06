@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "task": "embedding-plot-introductory",
+  "kind": "embedding-plot",
+  "caption": "caption",
+  "fields": {
+    "datasets": [
+      "x",
+      "y"
+    ],
+    "clusters": [
+      {
+        "group": "group-1",
+        "members": [
+          "point-1",
+          "point-2"
+        ]
+      },
+      {
+        "group": "group-2",
+        "members": [
+          "point-3",
+          "point-4"
+        ]
+      }
+    ],
+    "analogy": {
+      "claim": "analogy",
+      "pairs": [
+        {
+          "from": "point-1",
+          "to": "point-2"
+        },
+        {
+          "from": "point-3",
+          "to": "point-4"
+        }
+      ]
+    }
+  }
+}

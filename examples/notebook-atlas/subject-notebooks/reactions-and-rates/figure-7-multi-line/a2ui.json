@@ -1,0 +1,197 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "reactions-and-rates-7",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "reactions-and-rates-7",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaMultiLine",
+            "revision": "88f3a795ae23e8ffa8e10a337f3ca2b1c2342ab267eac98ba5b0275116c70632",
+            "spec": {
+              "caption": "A catalyst changes the energy barrier",
+              "data": {
+                "series": [
+                  {
+                    "title": "Uncatalyzed path",
+                    "x": {
+                      "label": "Reaction progress",
+                      "unit": "1"
+                    },
+                    "y": {
+                      "label": "Relative energy",
+                      "unit": "kJ/mol"
+                    },
+                    "rows": [
+                      {
+                        "label": "0",
+                        "x": 0,
+                        "value": 30
+                      },
+                      {
+                        "label": "0.25",
+                        "x": 0.25,
+                        "value": 59
+                      },
+                      {
+                        "label": "0.5",
+                        "x": 0.5,
+                        "value": 88
+                      },
+                      {
+                        "label": "0.75",
+                        "x": 0.75,
+                        "value": 47
+                      },
+                      {
+                        "label": "1",
+                        "x": 1,
+                        "value": 15
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Catalyzed path",
+                    "x": {
+                      "label": "Reaction progress",
+                      "unit": "1"
+                    },
+                    "y": {
+                      "label": "Relative energy",
+                      "unit": "kJ/mol"
+                    },
+                    "rows": [
+                      {
+                        "label": "0",
+                        "x": 0,
+                        "value": 30
+                      },
+                      {
+                        "label": "0.25",
+                        "x": 0.25,
+                        "value": 47
+                      },
+                      {
+                        "label": "0.5",
+                        "x": 0.5,
+                        "value": 55
+                      },
+                      {
+                        "label": "0.75",
+                        "x": 0.75,
+                        "value": 32
+                      },
+                      {
+                        "label": "1",
+                        "x": 1,
+                        "value": 15
+                      }
+                    ]
+                  }
+                ],
+                "x": {
+                  "label": "Reaction progress",
+                  "unit": "1"
+                },
+                "y": {
+                  "label": "Relative energy",
+                  "unit": "kJ/mol"
+                }
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Straight segments guide the eye between measured points; they are not additional readings."
+              },
+              {
+                "type": "paragraph",
+                "text": "Uncatalyzed path · Relative energy (kJ/mol)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Reaction progress",
+                  "Relative energy (kJ/mol)"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "30 kJ/mol"
+                  ],
+                  [
+                    "0.25",
+                    "59 kJ/mol"
+                  ],
+                  [
+                    "0.5",
+                    "88 kJ/mol"
+                  ],
+                  [
+                    "0.75",
+                    "47 kJ/mol"
+                  ],
+                  [
+                    "1",
+                    "15 kJ/mol"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "Catalyzed path · Relative energy (kJ/mol)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Reaction progress",
+                  "Relative energy (kJ/mol)"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "30 kJ/mol"
+                  ],
+                  [
+                    "0.25",
+                    "47 kJ/mol"
+                  ],
+                  [
+                    "0.5",
+                    "55 kJ/mol"
+                  ],
+                  [
+                    "0.75",
+                    "32 kJ/mol"
+                  ],
+                  [
+                    "1",
+                    "15 kJ/mol"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "reactions-and-rates-7"
+    }
+  }
+}

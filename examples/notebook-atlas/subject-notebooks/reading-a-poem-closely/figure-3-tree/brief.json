@@ -1,0 +1,238 @@
+{
+  "version": 2,
+  "id": "tree-introductory",
+  "title": "Two stanzas, two times of day",
+  "objective": "Show how each opening time belongs to its stanza and how the two stanzas form one poem.",
+  "task": {
+    "id": "tree-introductory",
+    "need": "other",
+    "prompt": "Show how each opening time belongs to its stanza and how the two stanzas form one poem.",
+    "keep": {
+      "entities": [
+        "poem",
+        "first",
+        "second",
+        "dusk",
+        "dawn"
+      ],
+      "relationships": [
+        "connection-1",
+        "connection-2",
+        "connection-3",
+        "connection-4"
+      ],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "tree-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Two stanzas, two times of day",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "poem-name",
+      "text": "Ring of Light",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "poem-note",
+      "text": "An original poem in two four-line stanzas.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "first-name",
+      "text": "Stanza 1",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "first-note",
+      "text": "A departure scene on a pier.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "second-name",
+      "text": "Stanza 2",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "second-note",
+      "text": "A second scene on the same waterfront, with a changed image of the harbor.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "dusk-name",
+      "text": "At dusk",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "dusk-note",
+      "text": "At dusk the ferry folds its wing.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "dawn-name",
+      "text": "At dawn",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "dawn-note",
+      "text": "At dawn the bell is full of rain.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-1",
+      "text": "The first stanza establishes the dusk scene.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-2",
+      "text": "The second stanza returns to the pier at dawn.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-3",
+      "text": "This phrase opens the first stanza.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-4",
+      "text": "This phrase opens the second stanza.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "poem",
+      "label": "poem-name",
+      "description": "poem-note"
+    },
+    {
+      "id": "first",
+      "label": "first-name",
+      "description": "first-note"
+    },
+    {
+      "id": "second",
+      "label": "second-name",
+      "description": "second-note"
+    },
+    {
+      "id": "dusk",
+      "label": "dusk-name",
+      "description": "dusk-note"
+    },
+    {
+      "id": "dawn",
+      "label": "dawn-name",
+      "description": "dawn-note"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "connection-1",
+      "from": "first",
+      "to": "poem",
+      "kind": "inside",
+      "claim": "connection-1"
+    },
+    {
+      "id": "connection-2",
+      "from": "second",
+      "to": "poem",
+      "kind": "inside",
+      "claim": "connection-2"
+    },
+    {
+      "id": "connection-3",
+      "from": "dusk",
+      "to": "first",
+      "kind": "inside",
+      "claim": "connection-3"
+    },
+    {
+      "id": "connection-4",
+      "from": "dawn",
+      "to": "second",
+      "kind": "inside",
+      "claim": "connection-4"
+    }
+  ],
+  "datasets": []
+}

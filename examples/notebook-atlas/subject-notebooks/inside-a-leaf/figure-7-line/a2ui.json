@@ -1,0 +1,186 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "inside-a-leaf-7",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "inside-a-leaf-7",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaLine",
+            "revision": "0e16bfdae6d9d13bd90baf1105a1010b9f3e47dee5f140c09c94b203c2cfce9e",
+            "spec": {
+              "caption": "When a leaf gains carbon",
+              "data": {
+                "series": [
+                  {
+                    "title": "Illustrative light response",
+                    "x": {
+                      "label": "Incident photon flux",
+                      "unit": "µmol/m²/s"
+                    },
+                    "y": {
+                      "label": "Net CO₂ uptake",
+                      "unit": "µmol/m²/s"
+                    },
+                    "rows": [
+                      {
+                        "label": "0 µmol/m²/s",
+                        "x": 0,
+                        "value": -2
+                      },
+                      {
+                        "label": "50 µmol/m²/s",
+                        "x": 50,
+                        "value": 0
+                      },
+                      {
+                        "label": "100 µmol/m²/s",
+                        "x": 100,
+                        "value": 2.1
+                      },
+                      {
+                        "label": "200 µmol/m²/s",
+                        "x": 200,
+                        "value": 5.3
+                      },
+                      {
+                        "label": "400 µmol/m²/s",
+                        "x": 400,
+                        "value": 8.1
+                      },
+                      {
+                        "label": "800 µmol/m²/s",
+                        "x": 800,
+                        "value": 9
+                      }
+                    ]
+                  }
+                ],
+                "x": {
+                  "label": "Incident photon flux",
+                  "unit": "µmol/m²/s"
+                },
+                "y": {
+                  "label": "Net CO₂ uptake",
+                  "unit": "µmol/m²/s"
+                },
+                "relationMarks": [
+                  {
+                    "key": "relation-0",
+                    "type": "reference",
+                    "short": "0 µmol/m²/s",
+                    "label": "Net zero",
+                    "text": "Net zero · Reference: 0 µmol/m²/s.",
+                    "a": null,
+                    "b": null,
+                    "series": 0,
+                    "otherSeries": 0,
+                    "unit": "µmol/m²/s",
+                    "threshold": 0,
+                    "points": [
+                      {
+                        "name": "Incident photon flux 0 µmol/m²/s",
+                        "value": -2,
+                        "x": 0
+                      },
+                      {
+                        "name": "Incident photon flux 50 µmol/m²/s",
+                        "value": 0,
+                        "x": 50
+                      },
+                      {
+                        "name": "Incident photon flux 100 µmol/m²/s",
+                        "value": 2.1,
+                        "x": 100
+                      },
+                      {
+                        "name": "Incident photon flux 200 µmol/m²/s",
+                        "value": 5.3,
+                        "x": 200
+                      },
+                      {
+                        "name": "Incident photon flux 400 µmol/m²/s",
+                        "value": 8.1,
+                        "x": 400
+                      },
+                      {
+                        "name": "Incident photon flux 800 µmol/m²/s",
+                        "value": 9,
+                        "x": 800
+                      }
+                    ]
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Straight segments guide the eye between measured points; they are not additional readings."
+              },
+              {
+                "type": "paragraph",
+                "text": "Illustrative light response · Net CO₂ uptake (µmol/m²/s)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Incident photon flux (µmol/m²/s)",
+                  "Net CO₂ uptake (µmol/m²/s)"
+                ],
+                "rows": [
+                  [
+                    "0 µmol/m²/s",
+                    "-2 µmol/m²/s"
+                  ],
+                  [
+                    "50 µmol/m²/s",
+                    "0 µmol/m²/s"
+                  ],
+                  [
+                    "100 µmol/m²/s",
+                    "2.1 µmol/m²/s"
+                  ],
+                  [
+                    "200 µmol/m²/s",
+                    "5.3 µmol/m²/s"
+                  ],
+                  [
+                    "400 µmol/m²/s",
+                    "8.1 µmol/m²/s"
+                  ],
+                  [
+                    "800 µmol/m²/s",
+                    "9 µmol/m²/s"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "Net zero · Reference: 0 µmol/m²/s."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "inside-a-leaf-7"
+    }
+  }
+}

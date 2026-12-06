@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "task": "hotspot-photo-advanced",
+  "kind": "hotspot-photo",
+  "caption": "caption",
+  "fields": {
+    "asset": "meter-anatomy",
+    "description": "description",
+    "basis": {
+      "sha256": "49c60beb9790694bfeaa92ac30ca437c66dd0cf34caf9b83165a4aefa1ee7f71",
+      "width": 1920,
+      "height": 2211
+    },
+    "annotations": [
+      {
+        "entity": "register",
+        "type": "hotspot",
+        "geometry": {
+          "box": [
+            0.389,
+            0.178,
+            0.26,
+            0.085
+          ]
+        }
+      },
+      {
+        "entity": "disc",
+        "type": "hotspot",
+        "geometry": {
+          "polygon": [
+            [
+              0.265,
+              0.436
+            ],
+            [
+              0.406,
+              0.442
+            ],
+            [
+              0.506,
+              0.44
+            ],
+            [
+              0.632,
+              0.431
+            ],
+            [
+              0.632,
+              0.441
+            ],
+            [
+              0.507,
+              0.449
+            ],
+            [
+              0.406,
+              0.452
+            ],
+            [
+              0.265,
+              0.445
+            ]
+          ]
+        }
+      },
+      {
+        "entity": "plate",
+        "type": "hotspot",
+        "geometry": {
+          "box": [
+            0.207,
+            0.474,
+            0.457,
+            0.145
+          ]
+        }
+      },
+      {
+        "entity": "unit",
+        "type": "hotspot",
+        "geometry": {
+          "box": [
+            0.611,
+            0.268,
+            0.112,
+            0.049
+          ]
+        }
+      },
+      {
+        "entity": "arrow",
+        "type": "hotspot",
+        "geometry": {
+          "polygon": [
+            [
+              0.667,
+              0.437
+            ],
+            [
+              0.72,
+              0.435
+            ],
+            [
+              0.712,
+              0.429
+            ],
+            [
+              0.716,
+              0.424
+            ],
+            [
+              0.745,
+              0.439
+            ],
+            [
+              0.718,
+              0.455
+            ],
+            [
+              0.713,
+              0.45
+            ],
+            [
+              0.725,
+              0.442
+            ],
+            [
+              0.667,
+              0.444
+            ]
+          ]
+        }
+      },
+      {
+        "entity": "brand",
+        "type": "hotspot",
+        "geometry": {
+          "box": [
+            0.126,
+            0.273,
+            0.176,
+            0.04
+          ]
+        }
+      },
+      {
+        "entity": "glass",
+        "type": "hotspot",
+        "geometry": {
+          "polygon": [
+            [
+              0.03,
+              0.142
+            ],
+            [
+              0.846,
+              0.123
+            ],
+            [
+              0.859,
+              0.135
+            ],
+            [
+              0.849,
+              0.787
+            ],
+            [
+              0.832,
+              0.804
+            ],
+            [
+              0.078,
+              0.813
+            ],
+            [
+              0.06,
+              0.799
+            ],
+            [
+              0.025,
+              0.159
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

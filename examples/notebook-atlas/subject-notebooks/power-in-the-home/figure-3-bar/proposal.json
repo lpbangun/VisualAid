@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "task": "bar-introductory",
+  "kind": "bar",
+  "caption": "caption",
+  "fields": {
+    "dataset": "energy"
+  }
+}

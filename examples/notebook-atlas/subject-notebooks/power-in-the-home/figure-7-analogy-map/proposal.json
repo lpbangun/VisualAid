@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "task": "analogy-map-advanced",
+  "kind": "analogy-map",
+  "caption": "caption",
+  "fields": {
+    "familiar": "familiar",
+    "target": "target",
+    "links": [
+      "match-0",
+      "match-1",
+      "match-2",
+      "match-3"
+    ],
+    "boundary": "boundary",
+    "indexDataset": "lookup-index",
+    "textTable": "exact-rows"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "version": 2,
+  "id": "definition-card-introductory",
+  "title": "When the ferry becomes birdlike",
+  "objective": "Distinguish the poem’s metaphor from a plain physical description and an explicit simile.",
+  "task": {
+    "id": "definition-card-introductory",
+    "need": "other",
+    "prompt": "Distinguish the poem’s metaphor from a plain physical description and an explicit simile.",
+    "keep": {
+      "entities": [
+        "term",
+        "case",
+        "literal",
+        "simile"
+      ],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "definition-card-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "When the ferry becomes birdlike",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "term-label",
+      "text": "Metaphor",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "term-note",
+      "text": "Describing something in terms of something else transfers a quality or image.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "case-label",
+      "text": "The ferry folds its wing",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "case-note",
+      "text": "The poem gives a boat part of a bird’s form and suggests the movement of folding.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "literal-label",
+      "text": "The ferry raises its ramp",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "literal-note",
+      "text": "This invented alternative describes what the ferry might physically do in ordinary terms.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "simile-label",
+      "text": "The ferry closes like a bird folding a wing",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "simile-note",
+      "text": "This invented alternative makes the comparison explicit with “like”.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "term",
+      "label": "term-label",
+      "description": "term-note"
+    },
+    {
+      "id": "case",
+      "label": "case-label",
+      "description": "case-note"
+    },
+    {
+      "id": "literal",
+      "label": "literal-label",
+      "description": "literal-note"
+    },
+    {
+      "id": "simile",
+      "label": "simile-label",
+      "description": "simile-note"
+    }
+  ],
+  "relationships": [],
+  "datasets": []
+}

@@ -1,0 +1,262 @@
+{
+  "version": 2,
+  "id": "staged-scene-introductory",
+  "title": "Atoms before and after water forms",
+  "objective": "Compare the reactant and product inventories for 2 H₂ + O₂ → 2 H₂O.",
+  "task": {
+    "id": "staged-scene-introductory",
+    "need": "process",
+    "prompt": "Compare the reactant and product inventories for 2 H₂ + O₂ → 2 H₂O.",
+    "keep": {
+      "entities": [
+        "first",
+        "second",
+        "product",
+        "count",
+        "rearrange",
+        "verify"
+      ],
+      "relationships": [
+        "hydrogen-path",
+        "oxygen-path",
+        "next-1",
+        "next-2"
+      ],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "staged-scene-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Atoms before and after water forms",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "first-label",
+      "text": "2 H₂ molecules",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "first-description",
+      "text": "There are two H₂ molecules, with four H atoms in total.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "second-label",
+      "text": "1 O₂ molecule",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "second-description",
+      "text": "There is one O₂ molecule, with two O atoms.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "product-label",
+      "text": "2 H₂O molecules",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "product-description",
+      "text": "There are two H₂O molecules, with four H and two O atoms in total.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "count-label",
+      "text": "Count the reactants",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "count-description",
+      "text": "Together the reactants have four H atoms and two O atoms.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "rearrange-label",
+      "text": "Follow the rearrangement",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "rearrange-description",
+      "text": "The bonds change, and the atoms are found in new combinations.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "verify-label",
+      "text": "Count the products",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "verify-description",
+      "text": "The two water molecules still contain four H and two O atoms.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "hydrogen-path-text",
+      "text": "The four hydrogen atoms end up in water.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "oxygen-path-text",
+      "text": "The two oxygen atoms end up in water.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "next-1-text",
+      "text": "Follow the same atoms into the products.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "next-2-text",
+      "text": "Compare the atom totals on both sides.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "first",
+      "label": "first-label",
+      "description": "first-description"
+    },
+    {
+      "id": "second",
+      "label": "second-label",
+      "description": "second-description"
+    },
+    {
+      "id": "product",
+      "label": "product-label",
+      "description": "product-description"
+    },
+    {
+      "id": "count",
+      "label": "count-label",
+      "description": "count-description"
+    },
+    {
+      "id": "rearrange",
+      "label": "rearrange-label",
+      "description": "rearrange-description"
+    },
+    {
+      "id": "verify",
+      "label": "verify-label",
+      "description": "verify-description"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "hydrogen-path",
+      "kind": "flow",
+      "from": "first",
+      "to": "product",
+      "claim": "hydrogen-path-text"
+    },
+    {
+      "id": "oxygen-path",
+      "kind": "flow",
+      "from": "second",
+      "to": "product",
+      "claim": "oxygen-path-text"
+    },
+    {
+      "id": "next-1",
+      "kind": "flow",
+      "from": "count",
+      "to": "rearrange",
+      "claim": "next-1-text"
+    },
+    {
+      "id": "next-2",
+      "kind": "flow",
+      "from": "rearrange",
+      "to": "verify",
+      "claim": "next-2-text"
+    }
+  ],
+  "datasets": []
+}

@@ -1,0 +1,5 @@
+Advanced learner. Trace the inward CO₂ path and outward O₂ path in a lit leaf with net photosynthesis.
+
+Source: Outside air: The atmosphere provides carbon dioxide and can receive oxygen released in light. Leaf air space: Connected gaps link an open pore and the moist cell walls. Mesophyll: Photosynthesizing tissue can have net carbon dioxide uptake and oxygen release. CO₂ enters: Carbon dioxide diffuses from outside air through an open pore. CO₂ inward: Carbon dioxide crosses the moist cell walls and reaches photosynthetic cells. O₂ outward: Oxygen from photosynthesis diffuses into the air space. O₂ leaves: Oxygen can diffuse through the open pore to the atmosphere. Carbon dioxide diffuses from outside air through an open pore. Carbon dioxide crosses the moist cell walls and reaches photosynthetic cells. Oxygen from photosynthesis diffuses into the air space. Oxygen can diffuse through the open pore to the atmosphere. For carbon dioxide, the pore is followed by the cell wall. The oxygen path starts in the mesophyll. For oxygen, the air space leads to the open pore.
+
+Propose kind “exchange” using only bindings from this brief.

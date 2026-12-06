@@ -1,0 +1,99 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "power-in-the-home-3",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "power-in-the-home-3",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaBar",
+            "revision": "e1b9f205b992d9f8147ea932dc0bbd1451c6967b2312cea70c5661b5b078797c",
+            "spec": {
+              "caption": "Three appliances for one hour",
+              "data": {
+                "x": {
+                  "label": "Example appliance"
+                },
+                "y": {
+                  "label": "Energy in one hour",
+                  "unit": "kWh"
+                },
+                "series": [
+                  "Energy in one hour"
+                ],
+                "rows": [
+                  {
+                    "label": "LED lamp",
+                    "entity": "row-0",
+                    "values": [
+                      0.01
+                    ]
+                  },
+                  {
+                    "label": "Laptop",
+                    "entity": "row-1",
+                    "values": [
+                      0.06
+                    ]
+                  },
+                  {
+                    "label": "Space heater",
+                    "entity": "row-2",
+                    "values": [
+                      1.5
+                    ]
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Energy in one hour (kWh)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Example appliance",
+                  "Energy in one hour"
+                ],
+                "rows": [
+                  [
+                    "LED lamp",
+                    "0.01 kWh"
+                  ],
+                  [
+                    "Laptop",
+                    "0.06 kWh"
+                  ],
+                  [
+                    "Space heater",
+                    "1.5 kWh"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "power-in-the-home-3"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "task": "vector-field-advanced",
+  "kind": "vector-field",
+  "caption": "caption",
+  "fields": {
+    "datasets": [
+      "u",
+      "v",
+      "x",
+      "y"
+    ],
+    "xDomain": [
+      -2,
+      2
+    ],
+    "yDomain": [
+      -2,
+      2
+    ],
+    "u": "u-formula",
+    "v": "v-formula",
+    "columns": 9,
+    "rows": 9,
+    "streamlines": true
+  }
+}

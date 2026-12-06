@@ -1,0 +1,219 @@
+{
+  "version": 2,
+  "id": "slope-advanced",
+  "title": "A citywide gain can hide a neighborhood loss",
+  "objective": "Compare each fictional Port Alder district’s change in jobs near the waterfront and identify the reversal in direction.",
+  "task": {
+    "id": "slope-advanced",
+    "need": "compare",
+    "prompt": "Compare each fictional Port Alder district’s change in jobs near the waterfront and identify the reversal in direction.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "earlier"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "slope-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "A citywide gain can hide a neighborhood loss",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-0",
+      "text": "Old quay",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-0",
+      "text": "Old quay is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-1",
+      "text": "East freight yard",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-1",
+      "text": "East freight yard is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-2",
+      "text": "Town center",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-2",
+      "text": "Town center is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-3",
+      "text": "North bank",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-3",
+      "text": "North bank is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "earlier",
+      "text": "1966",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "later",
+      "text": "2006",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "row-0",
+      "label": "label-0",
+      "description": "note-0"
+    },
+    {
+      "id": "row-1",
+      "label": "label-1",
+      "description": "note-1"
+    },
+    {
+      "id": "row-2",
+      "label": "label-2",
+      "description": "note-2"
+    },
+    {
+      "id": "row-3",
+      "label": "label-3",
+      "description": "note-3"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "earlier",
+      "claim": "earlier",
+      "kind": "category",
+      "x": {
+        "label": "District"
+      },
+      "y": {
+        "label": "Workplace count",
+        "unit": "jobs"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 1250
+        },
+        {
+          "entity": "row-1",
+          "y": 500
+        },
+        {
+          "entity": "row-2",
+          "y": 700
+        },
+        {
+          "entity": "row-3",
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "later",
+      "claim": "later",
+      "kind": "category",
+      "x": {
+        "label": "District"
+      },
+      "y": {
+        "label": "Workplace count",
+        "unit": "jobs"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 510
+        },
+        {
+          "entity": "row-1",
+          "y": 1720
+        },
+        {
+          "entity": "row-2",
+          "y": 810
+        },
+        {
+          "entity": "row-3",
+          "y": 260
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "task": "scatter-advanced",
+  "kind": "scatter",
+  "caption": "caption",
+  "fields": {
+    "datasets": [
+      "rate"
+    ]
+  }
+}

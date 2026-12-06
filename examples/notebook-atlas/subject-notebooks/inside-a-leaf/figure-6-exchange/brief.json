@@ -1,0 +1,337 @@
+{
+  "version": 2,
+  "id": "exchange-advanced",
+  "title": "Two gases through the same pore",
+  "objective": "Trace the inward CO₂ path and outward O₂ path in a lit leaf with net photosynthesis.",
+  "task": {
+    "id": "exchange-advanced",
+    "need": "process",
+    "prompt": "Trace the inward CO₂ path and outward O₂ path in a lit leaf with net photosynthesis.",
+    "keep": {
+      "entities": [
+        "outside",
+        "airspace",
+        "cells",
+        "step-in-pore",
+        "step-in-wall",
+        "step-out-wall",
+        "step-out-pore"
+      ],
+      "relationships": [
+        "in-pore",
+        "in-wall",
+        "out-wall",
+        "out-pore",
+        "next-1",
+        "next-2",
+        "next-3"
+      ],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "exchange-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Two gases through the same pore",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "outside-label",
+      "text": "Outside air",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "outside-description",
+      "text": "The atmosphere provides carbon dioxide and can receive oxygen released in light.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "airspace-label",
+      "text": "Leaf air space",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "airspace-description",
+      "text": "Connected gaps link an open pore and the moist cell walls.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cells-label",
+      "text": "Mesophyll",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cells-description",
+      "text": "Photosynthesizing tissue can have net carbon dioxide uptake and oxygen release.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "step-in-pore-label",
+      "text": "CO₂ enters",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "step-in-pore-description",
+      "text": "Carbon dioxide diffuses from outside air through an open pore.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "step-in-wall-label",
+      "text": "CO₂ inward",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "step-in-wall-description",
+      "text": "Carbon dioxide crosses the moist cell walls and reaches photosynthetic cells.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "step-out-wall-label",
+      "text": "O₂ outward",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "step-out-wall-description",
+      "text": "Oxygen from photosynthesis diffuses into the air space.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "step-out-pore-label",
+      "text": "O₂ leaves",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "step-out-pore-description",
+      "text": "Oxygen can diffuse through the open pore to the atmosphere.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "in-pore-text",
+      "text": "Carbon dioxide diffuses from outside air through an open pore.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "in-wall-text",
+      "text": "Carbon dioxide crosses the moist cell walls and reaches photosynthetic cells.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "out-wall-text",
+      "text": "Oxygen from photosynthesis diffuses into the air space.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "out-pore-text",
+      "text": "Oxygen can diffuse through the open pore to the atmosphere.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "next-1-text",
+      "text": "For carbon dioxide, the pore is followed by the cell wall.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "next-2-text",
+      "text": "The oxygen path starts in the mesophyll.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "next-3-text",
+      "text": "For oxygen, the air space leads to the open pore.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "outside",
+      "label": "outside-label",
+      "description": "outside-description"
+    },
+    {
+      "id": "airspace",
+      "label": "airspace-label",
+      "description": "airspace-description"
+    },
+    {
+      "id": "cells",
+      "label": "cells-label",
+      "description": "cells-description"
+    },
+    {
+      "id": "step-in-pore",
+      "label": "step-in-pore-label",
+      "description": "step-in-pore-description"
+    },
+    {
+      "id": "step-in-wall",
+      "label": "step-in-wall-label",
+      "description": "step-in-wall-description"
+    },
+    {
+      "id": "step-out-wall",
+      "label": "step-out-wall-label",
+      "description": "step-out-wall-description"
+    },
+    {
+      "id": "step-out-pore",
+      "label": "step-out-pore-label",
+      "description": "step-out-pore-description"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "in-pore",
+      "kind": "flow",
+      "from": "outside",
+      "to": "airspace",
+      "claim": "in-pore-text"
+    },
+    {
+      "id": "in-wall",
+      "kind": "flow",
+      "from": "airspace",
+      "to": "cells",
+      "claim": "in-wall-text"
+    },
+    {
+      "id": "out-wall",
+      "kind": "flow",
+      "from": "cells",
+      "to": "airspace",
+      "claim": "out-wall-text"
+    },
+    {
+      "id": "out-pore",
+      "kind": "flow",
+      "from": "airspace",
+      "to": "outside",
+      "claim": "out-pore-text"
+    },
+    {
+      "id": "next-1",
+      "kind": "flow",
+      "from": "step-in-pore",
+      "to": "step-in-wall",
+      "claim": "next-1-text"
+    },
+    {
+      "id": "next-2",
+      "kind": "flow",
+      "from": "step-in-wall",
+      "to": "step-out-wall",
+      "claim": "next-2-text"
+    },
+    {
+      "id": "next-3",
+      "kind": "flow",
+      "from": "step-out-wall",
+      "to": "step-out-pore",
+      "claim": "next-3-text"
+    }
+  ],
+  "datasets": []
+}

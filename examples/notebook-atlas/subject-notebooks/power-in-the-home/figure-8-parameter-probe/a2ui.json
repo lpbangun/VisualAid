@@ -1,0 +1,284 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "power-in-the-home-8",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "power-in-the-home-8",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaParameterProbe",
+            "revision": "2618885c82dab01b2b6e90cf04755cf0d1b981eff42781b5bbf73c3bea651d38",
+            "spec": {
+              "caption": "How voltage changes heating power",
+              "data": {
+                "initial": 0,
+                "panels": [
+                  {
+                    "label": "Applied voltage: 60",
+                    "values": [
+                      60
+                    ],
+                    "kind": "bar",
+                    "spec": {
+                      "x": {
+                        "label": "Element resistance"
+                      },
+                      "y": {
+                        "label": "Power",
+                        "unit": "W"
+                      },
+                      "series": [
+                        "At 60 V"
+                      ],
+                      "rows": [
+                        {
+                          "label": "30 Ω",
+                          "entity": "row-0",
+                          "values": [
+                            120
+                          ]
+                        },
+                        {
+                          "label": "60 Ω",
+                          "entity": "row-1",
+                          "values": [
+                            60
+                          ]
+                        },
+                        {
+                          "label": "120 Ω",
+                          "entity": "row-2",
+                          "values": [
+                            30
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "label": "Applied voltage: 90",
+                    "values": [
+                      90
+                    ],
+                    "kind": "bar",
+                    "spec": {
+                      "x": {
+                        "label": "Element resistance"
+                      },
+                      "y": {
+                        "label": "Power",
+                        "unit": "W"
+                      },
+                      "series": [
+                        "At 90 V"
+                      ],
+                      "rows": [
+                        {
+                          "label": "30 Ω",
+                          "entity": "row-0",
+                          "values": [
+                            270
+                          ]
+                        },
+                        {
+                          "label": "60 Ω",
+                          "entity": "row-1",
+                          "values": [
+                            135
+                          ]
+                        },
+                        {
+                          "label": "120 Ω",
+                          "entity": "row-2",
+                          "values": [
+                            67.5
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "label": "Applied voltage: 120",
+                    "values": [
+                      120
+                    ],
+                    "kind": "bar",
+                    "spec": {
+                      "x": {
+                        "label": "Element resistance"
+                      },
+                      "y": {
+                        "label": "Power",
+                        "unit": "W"
+                      },
+                      "series": [
+                        "At 120 V"
+                      ],
+                      "rows": [
+                        {
+                          "label": "30 Ω",
+                          "entity": "row-0",
+                          "values": [
+                            480
+                          ]
+                        },
+                        {
+                          "label": "60 Ω",
+                          "entity": "row-1",
+                          "values": [
+                            240
+                          ]
+                        },
+                        {
+                          "label": "120 Ω",
+                          "entity": "row-2",
+                          "values": [
+                            120
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "domainValues": [
+                  120,
+                  60,
+                  30,
+                  270,
+                  135,
+                  67.5,
+                  480,
+                  240,
+                  120
+                ],
+                "knobs": [
+                  {
+                    "label": "Applied voltage",
+                    "min": 60,
+                    "max": 120,
+                    "step": 30,
+                    "initial": 60,
+                    "ticks": [
+                      60,
+                      90,
+                      120
+                    ],
+                    "display": [
+                      "60 V",
+                      "90 V",
+                      "120 V"
+                    ]
+                  }
+                ]
+              },
+              "assets": []
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Applied voltage: 60"
+              },
+              {
+                "type": "paragraph",
+                "text": "Power (W)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Element resistance",
+                  "At 60 V"
+                ],
+                "rows": [
+                  [
+                    "30 Ω",
+                    "120 W"
+                  ],
+                  [
+                    "60 Ω",
+                    "60 W"
+                  ],
+                  [
+                    "120 Ω",
+                    "30 W"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "Applied voltage: 90"
+              },
+              {
+                "type": "paragraph",
+                "text": "Power (W)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Element resistance",
+                  "At 90 V"
+                ],
+                "rows": [
+                  [
+                    "30 Ω",
+                    "270 W"
+                  ],
+                  [
+                    "60 Ω",
+                    "135 W"
+                  ],
+                  [
+                    "120 Ω",
+                    "67.5 W"
+                  ]
+                ]
+              },
+              {
+                "type": "paragraph",
+                "text": "Applied voltage: 120"
+              },
+              {
+                "type": "paragraph",
+                "text": "Power (W)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Element resistance",
+                  "At 120 V"
+                ],
+                "rows": [
+                  [
+                    "30 Ω",
+                    "480 W"
+                  ],
+                  [
+                    "60 Ω",
+                    "240 W"
+                  ],
+                  [
+                    "120 Ω",
+                    "120 W"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "power-in-the-home-8"
+    }
+  }
+}

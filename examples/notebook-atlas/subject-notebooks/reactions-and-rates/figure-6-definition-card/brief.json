@@ -1,0 +1,168 @@
+{
+  "version": 2,
+  "id": "definition-card-advanced",
+  "title": "Reading redox by oxidation state",
+  "objective": "Chemistry: decide whether a reaction is redox by checking whether oxidation states change, rather than judging from the visible products.",
+  "task": {
+    "id": "definition-card-advanced",
+    "need": "other",
+    "prompt": "Chemistry: decide whether a reaction is redox by checking whether oxidation states change, rather than judging from the visible products.",
+    "keep": {
+      "entities": [
+        "term",
+        "example-0",
+        "example-1",
+        "non-example-0",
+        "non-example-1"
+      ],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "definition-card-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Reading redox by oxidation state",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "term",
+      "text": "Redox reaction",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "term-note",
+      "text": "A reaction in which at least one atom’s oxidation state increases and at least one atom’s oxidation state decreases.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "example-0",
+      "text": "Zn + Cu²⁺ → Zn²⁺ + Cu",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "example-0-note",
+      "text": "Zinc goes from 0 to +2; copper goes from +2 to 0.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "example-1",
+      "text": "2 H₂O₂ → 2 H₂O + O₂",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "example-1-note",
+      "text": "Oxygen starts at −1. Some decreases to −2 in water and some increases to 0 in oxygen gas.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "non-example-0",
+      "text": "H⁺ + OH⁻ → H₂O",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "non-example-0-note",
+      "text": "Hydrogen stays at +1 and oxygen stays at −2. This is neutralization without redox.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "non-example-1",
+      "text": "Ag⁺ + Cl⁻ → AgCl",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "non-example-1-note",
+      "text": "Silver stays at +1 and chlorine stays at −1. The solid forms without an oxidation-state change.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "term",
+      "label": "term",
+      "description": "term-note"
+    },
+    {
+      "id": "example-0",
+      "label": "example-0",
+      "description": "example-0-note"
+    },
+    {
+      "id": "example-1",
+      "label": "example-1",
+      "description": "example-1-note"
+    },
+    {
+      "id": "non-example-0",
+      "label": "non-example-0",
+      "description": "non-example-0-note"
+    },
+    {
+      "id": "non-example-1",
+      "label": "non-example-1",
+      "description": "non-example-1-note"
+    }
+  ],
+  "relationships": [],
+  "datasets": []
+}

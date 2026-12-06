@@ -1,0 +1,281 @@
+{
+  "version": 2,
+  "id": "analogy-map-advanced",
+  "title": "What a small frame can hold",
+  "objective": "Use the locket analogy to read the closing image, keeping the limit of the comparison visible.",
+  "task": {
+    "id": "analogy-map-advanced",
+    "need": "other",
+    "prompt": "Use the locket analogy to read the closing image, keeping the limit of the comparison visible.",
+    "keep": {
+      "entities": [
+        "locket",
+        "photograph",
+        "ring",
+        "harbor"
+      ],
+      "relationships": [
+        "frame",
+        "memory"
+      ],
+      "claims": [
+        "limit"
+      ]
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "analogy-map-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "What a small frame can hold",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ordinary",
+      "text": "A photograph in a locket",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "poem",
+      "text": "The closing image in “Ring of Light”",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "limit",
+      "text": "The poem gives the ring no photograph or hinge. The harbor fits through a change of perspective or imagination.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "locket-label",
+      "text": "Locket",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "locket-note",
+      "text": "A small object worn on the body.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "photograph-label",
+      "text": "Photograph",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "photograph-note",
+      "text": "The image can make an absent person or place present to memory.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ring-label",
+      "text": "Ring",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ring-note",
+      "text": "A small object once worn by the addressee.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "harbor-label",
+      "text": "Harbor in miniature",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "harbor-note",
+      "text": "The last two lines imagine the harbor small enough to fit inside the ring.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "frame",
+      "text": "Both can act as a small frame with a personal history.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "memory",
+      "text": "Each frame can hold an image larger in life than the frame itself.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-title",
+      "text": "Locket and ring correspondences",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-header-0",
+      "text": "A photograph in a locket",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-header-1",
+      "text": "The closing image in “Ring of Light”",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-header-2",
+      "text": "How they match",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-0-0",
+      "text": "Locket — A small object worn on the body.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-0-1",
+      "text": "Ring — A small object once worn by the addressee.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-1-0",
+      "text": "Photograph — The image can make an absent person or place present to memory.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-row-1-1",
+      "text": "Harbor in miniature — The last two lines imagine the harbor small enough to fit inside the ring.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "locket",
+      "label": "locket-label",
+      "description": "locket-note"
+    },
+    {
+      "id": "photograph",
+      "label": "photograph-label",
+      "description": "photograph-note"
+    },
+    {
+      "id": "ring",
+      "label": "ring-label",
+      "description": "ring-note"
+    },
+    {
+      "id": "harbor",
+      "label": "harbor-label",
+      "description": "harbor-note"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "frame",
+      "from": "locket",
+      "to": "ring",
+      "kind": "linked",
+      "claim": "frame"
+    },
+    {
+      "id": "memory",
+      "from": "photograph",
+      "to": "harbor",
+      "kind": "linked",
+      "claim": "memory"
+    }
+  ],
+  "datasets": []
+}

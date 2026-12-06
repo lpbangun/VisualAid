@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "task": "annotated-illustration-advanced",
+  "kind": "annotated-illustration",
+  "caption": "caption",
+  "fields": {
+    "asset": "transformer-layers",
+    "description": "description",
+    "parts": [
+      "core",
+      "primary",
+      "secondary",
+      "bobbin",
+      "foot",
+      "bolt"
+    ],
+    "links": [],
+    "annotations": [
+      {
+        "entity": "core",
+        "type": "callout"
+      },
+      {
+        "entity": "primary",
+        "type": "callout"
+      },
+      {
+        "entity": "secondary",
+        "type": "callout"
+      },
+      {
+        "entity": "bobbin",
+        "type": "callout"
+      },
+      {
+        "entity": "foot",
+        "type": "callout"
+      },
+      {
+        "entity": "bolt",
+        "type": "callout"
+      }
+    ]
+  }
+}

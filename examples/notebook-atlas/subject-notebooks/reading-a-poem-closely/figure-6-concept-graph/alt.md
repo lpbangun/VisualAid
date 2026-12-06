@@ -1,0 +1,11 @@
+- 1. Dry ring of light: The ring is first a patch on the pier.
+- 2. Ring once worn: At the end the ring is connected with a particular person.
+- 3. Key set down: The speaker leaves the addressee’s key beneath the bell.
+- 4. Cold key: The key is still part of the scene at dawn and its temperature is stated.
+- 5. Bell as shelter: The first stanza places the key beneath the bell.
+- 6. Bell full of rain: The bell holds water at dawn.
+
+- 1. Dry ring of light · 2. Ring once worn (Link): The repeated shape ties a public place to an intimate object.
+- 3. Key set down → 4. Cold key (Flow): In stanza two the object carries a sensory detail as well as a connection to “you”.
+- 5. Bell as shelter → 6. Bell full of rain (Flow): The bell shifts from a location for the key to a vessel for rain.
+- 5. Bell as shelter · 3. Key set down (Link): The key is placed beneath the bell.

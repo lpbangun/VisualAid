@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "task": "value-table-advanced",
+  "kind": "value-table",
+  "caption": "caption",
+  "fields": {
+    "textTable": "exact-rows"
+  }
+}

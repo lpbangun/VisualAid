@@ -1,0 +1,184 @@
+{
+  "version": 2,
+  "id": "network-schematic-introductory",
+  "title": "The open switch breaks the lamp circuit",
+  "objective": "For an introductory physics notebook, draw the cell, lamp and switch as circuit symbols. Make the interrupted path visible.",
+  "task": {
+    "id": "network-schematic-introductory",
+    "need": "spatial",
+    "prompt": "For an introductory physics notebook, draw the cell, lamp and switch as circuit symbols. Make the interrupted path visible.",
+    "keep": {
+      "entities": [
+        "cell",
+        "switch",
+        "lamp"
+      ],
+      "relationships": [
+        "wire-0",
+        "wire-1",
+        "wire-2"
+      ],
+      "claims": [
+        "switch-state"
+      ]
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "network-schematic-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "The open switch breaks the lamp circuit",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "switch-state",
+      "text": "Open",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cell-label",
+      "text": "Cell",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cell-description",
+      "text": "The long plate marks the positive terminal.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "switch-label",
+      "text": "Switch",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "switch-description",
+      "text": "The lever does not touch the second contact.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "lamp-label",
+      "text": "Lamp",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "lamp-description",
+      "text": "The lamp stays off because the switch breaks the loop.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "wire-0",
+      "text": "The positive terminal is wired to the left switch contact.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "wire-1",
+      "text": "The right switch contact is wired to the top lamp terminal.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "wire-2",
+      "text": "The bottom lamp terminal returns to the negative side of the cell.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "cell",
+      "label": "cell-label",
+      "description": "cell-description"
+    },
+    {
+      "id": "switch",
+      "label": "switch-label",
+      "description": "switch-description"
+    },
+    {
+      "id": "lamp",
+      "label": "lamp-label",
+      "description": "lamp-description"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "wire-0",
+      "kind": "linked",
+      "from": "cell",
+      "to": "switch",
+      "claim": "wire-0"
+    },
+    {
+      "id": "wire-1",
+      "kind": "linked",
+      "from": "switch",
+      "to": "lamp",
+      "claim": "wire-1"
+    },
+    {
+      "id": "wire-2",
+      "kind": "linked",
+      "from": "lamp",
+      "to": "cell",
+      "claim": "wire-2"
+    }
+  ],
+  "datasets": []
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "task": "relation-list-introductory",
+  "kind": "relation-list",
+  "caption": "caption",
+  "fields": {
+    "relationships": [
+      "connection-1",
+      "connection-2",
+      "connection-3",
+      "connection-4"
+    ]
+  }
+}

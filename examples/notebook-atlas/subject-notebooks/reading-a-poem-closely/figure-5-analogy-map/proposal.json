@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "task": "analogy-map-advanced",
+  "kind": "analogy-map",
+  "caption": "caption",
+  "fields": {
+    "familiar": "ordinary",
+    "target": "poem",
+    "links": [
+      "frame",
+      "memory"
+    ],
+    "boundary": "limit",
+    "textTable": "exact-rows"
+  }
+}

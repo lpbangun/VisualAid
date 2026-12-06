@@ -1,0 +1,118 @@
+{
+  "version": 2,
+  "id": "function-plot-advanced",
+  "title": "Where offers and willingness to pay meet",
+  "objective": "Locate equilibrium in the two-line model and use the curves to compare willingness to pay and the minimum supply price at lower quantities.",
+  "task": {
+    "id": "function-plot-advanced",
+    "need": "other",
+    "prompt": "Locate equilibrium in the two-line model and use the curves to compare willingness to pay and the minimum supply price at lower quantities.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "function-plot-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Where offers and willingness to pay meet",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "demand-formula",
+      "text": "12 - 0.5*x",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "supply-formula",
+      "text": "2 + 0.5*x",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "supply",
+      "text": "Inverse supply",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "demand",
+      "text": "Inverse demand",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "demand",
+      "claim": "demand",
+      "kind": "numeric",
+      "x": {
+        "label": "Quantity",
+        "unit": "crates"
+      },
+      "y": {
+        "label": "Price per crate",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 12
+        },
+        {
+          "x": 5,
+          "y": 9.5
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 15,
+          "y": 4.5
+        },
+        {
+          "x": 20,
+          "y": 2
+        }
+      ]
+    }
+  ]
+}

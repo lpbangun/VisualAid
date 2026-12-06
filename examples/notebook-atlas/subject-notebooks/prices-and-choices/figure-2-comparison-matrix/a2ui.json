@@ -1,0 +1,104 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "prices-and-choices-2",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "prices-and-choices-2",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaComparisonMatrix",
+            "revision": "680ad86d0f1e3a19d0902f3f686c527311894f4655ccacf25248875c76c74cbe",
+            "spec": {
+              "caption": "Compare prices for the same amount",
+              "data": {
+                "x": {
+                  "label": "Item"
+                },
+                "y": {
+                  "label": "Unit price",
+                  "unit": "$/kg"
+                },
+                "series": [
+                  "Market stall",
+                  "Corner shop"
+                ],
+                "rows": [
+                  {
+                    "label": "Rice",
+                    "values": [
+                      2.4,
+                      2.15
+                    ]
+                  },
+                  {
+                    "label": "Lentils",
+                    "values": [
+                      3.8,
+                      4.2
+                    ]
+                  },
+                  {
+                    "label": "Oats",
+                    "values": [
+                      2.1,
+                      2.25
+                    ]
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Unit price ($/kg)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Item",
+                  "Market stall",
+                  "Corner shop"
+                ],
+                "rows": [
+                  [
+                    "Rice",
+                    "2.4 $/kg",
+                    "2.15 $/kg"
+                  ],
+                  [
+                    "Lentils",
+                    "3.8 $/kg",
+                    "4.2 $/kg"
+                  ],
+                  [
+                    "Oats",
+                    "2.1 $/kg",
+                    "2.25 $/kg"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "prices-and-choices-2"
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "slopes-and-surfaces-2",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "slopes-and-surfaces-2",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaEquationBreakdown",
+            "revision": "3a3229b402c84eaf878ad0f4b5cb50d7f5e9d59ec2952857a0de20811c16bd20",
+            "spec": {
+              "caption": "Steepness and reference height",
+              "data": {
+                "source": "y = m*x + b",
+                "nodes": [
+                  {
+                    "type": "literal",
+                    "text": "y"
+                  },
+                  {
+                    "type": "term",
+                    "index": 0,
+                    "body": 0
+                  },
+                  {
+                    "type": "literal",
+                    "text": "m"
+                  },
+                  {
+                    "type": "term",
+                    "index": 1,
+                    "body": 2
+                  },
+                  {
+                    "type": "literal",
+                    "text": "x"
+                  },
+                  {
+                    "type": "term",
+                    "index": 2,
+                    "body": 4
+                  },
+                  {
+                    "type": "product",
+                    "left": 3,
+                    "right": 5,
+                    "op": "·"
+                  },
+                  {
+                    "type": "literal",
+                    "text": "b"
+                  },
+                  {
+                    "type": "term",
+                    "index": 3,
+                    "body": 7
+                  },
+                  {
+                    "type": "sum",
+                    "first": 6,
+                    "rest": [
+                      {
+                        "op": "+",
+                        "body": 8
+                      }
+                    ]
+                  }
+                ],
+                "sides": [
+                  1,
+                  9
+                ],
+                "terms": [
+                  {
+                    "id": "term-0",
+                    "label": "y",
+                    "description": "The height at a chosen horizontal position."
+                  },
+                  {
+                    "id": "term-1",
+                    "label": "m",
+                    "description": "The change in height for each unit of horizontal distance. Negative m means the line descends to the right."
+                  },
+                  {
+                    "id": "term-2",
+                    "label": "x",
+                    "description": "The signed horizontal distance from the reference position."
+                  },
+                  {
+                    "id": "term-3",
+                    "label": "b",
+                    "description": "The height at the reference position x = 0."
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "y = m*x + b"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Term",
+                  "Meaning"
+                ],
+                "rows": [
+                  [
+                    "y",
+                    "The height at a chosen horizontal position."
+                  ],
+                  [
+                    "m",
+                    "The change in height for each unit of horizontal distance. Negative m means the line descends to the right."
+                  ],
+                  [
+                    "x",
+                    "The signed horizontal distance from the reference position."
+                  ],
+                  [
+                    "b",
+                    "The height at the reference position x = 0."
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "slopes-and-surfaces-2"
+    }
+  }
+}

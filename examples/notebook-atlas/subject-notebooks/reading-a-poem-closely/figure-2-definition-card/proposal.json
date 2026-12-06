@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "task": "definition-card-introductory",
+  "kind": "definition-card",
+  "caption": "caption",
+  "fields": {
+    "term": "term",
+    "examples": [
+      "case"
+    ],
+    "nonExamples": [
+      "literal",
+      "simile"
+    ]
+  }
+}

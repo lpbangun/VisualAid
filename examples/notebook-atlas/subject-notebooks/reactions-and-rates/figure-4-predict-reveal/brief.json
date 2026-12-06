@@ -1,0 +1,171 @@
+{
+  "version": 2,
+  "id": "predict-reveal-introductory",
+  "title": "Heating changes how quickly product appears",
+  "objective": "Compare how quickly equal amounts of reactants reach the same final gas volume in an idealized closed collection system.",
+  "task": {
+    "id": "predict-reveal-introductory",
+    "need": "trend",
+    "prompt": "Compare how quickly equal amounts of reactants reach the same final gas volume in an idealized closed collection system.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "warm"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "predict-reveal-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Heating changes how quickly product appears",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "warm",
+      "text": "Warm reaction",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cool",
+      "text": "Cool reaction",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "race",
+      "text": "Which reaction reaches 50 mL first?",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "tie",
+      "text": "Both at the same time",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "outcome",
+      "text": "The warm reaction reaches 50 mL first. Both end at 60 mL. A faster reaction can reach the same final yield in less time.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "warm",
+      "claim": "warm",
+      "kind": "numeric",
+      "x": {
+        "label": "Elapsed time",
+        "unit": "s"
+      },
+      "y": {
+        "label": "Gas at a common measurement temperature",
+        "unit": "mL"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 30
+        },
+        {
+          "x": 20,
+          "y": 45
+        },
+        {
+          "x": 40,
+          "y": 57
+        },
+        {
+          "x": 60,
+          "y": 60
+        },
+        {
+          "x": 100,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "cool",
+      "claim": "cool",
+      "kind": "numeric",
+      "x": {
+        "label": "Elapsed time",
+        "unit": "s"
+      },
+      "y": {
+        "label": "Gas at a common measurement temperature",
+        "unit": "mL"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 11
+        },
+        {
+          "x": 20,
+          "y": 23
+        },
+        {
+          "x": 40,
+          "y": 41
+        },
+        {
+          "x": 60,
+          "y": 53
+        },
+        {
+          "x": 100,
+          "y": 60
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "task": "exchange-advanced",
+  "kind": "exchange",
+  "caption": "caption",
+  "fields": {
+    "actors": [
+      "outside",
+      "airspace",
+      "cells"
+    ],
+    "messages": [
+      "in-pore",
+      "in-wall",
+      "out-wall",
+      "out-pore"
+    ],
+    "order": {
+      "sequence": [
+        "step-in-pore",
+        "step-in-wall",
+        "step-out-wall",
+        "step-out-pore"
+      ],
+      "links": [
+        "next-1",
+        "next-2",
+        "next-3"
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "task": "grouped-bar-advanced",
+  "kind": "grouped-bar",
+  "caption": "caption",
+  "fields": {
+    "datasets": [
+      "chl-a",
+      "chl-b"
+    ]
+  }
+}

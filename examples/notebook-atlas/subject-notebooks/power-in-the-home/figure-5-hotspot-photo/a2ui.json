@@ -1,0 +1,296 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "power-in-the-home-5",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/media/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "power-in-the-home-5",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaHotspotPhoto",
+            "revision": "b14361ed01367929c0c076a607a8fb393ecc17602766c82b802f62d9edbd8b76",
+            "spec": {
+              "caption": "Reading an electromechanical meter",
+              "data": {
+                "media": {
+                  "id": "meter-anatomy",
+                  "width": 1920,
+                  "height": 2211,
+                  "lane": "source",
+                  "credit": {
+                    "creator": "Bicycle Tourer",
+                    "licence": "CC BY-SA 4.0",
+                    "source": "https://commons.wikimedia.org/wiki/File:Drehstromz%C3%A4hler_Siemens.JPG",
+                    "title": "Drehstromzähler Siemens.JPG",
+                    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+                  }
+                },
+                "description": "The register records accumulated energy. The disc turns as electricity is used. All these details can be seen through the cover.",
+                "annotations": [
+                  {
+                    "type": "hotspot",
+                    "entity": {
+                      "id": "register",
+                      "label": "Register window",
+                      "description": "The number wheels show accumulated energy."
+                    },
+                    "number": 1,
+                    "geometry": {
+                      "type": "box",
+                      "x": 0.389,
+                      "y": 0.178,
+                      "width": 0.26,
+                      "height": 0.085
+                    }
+                  },
+                  {
+                    "type": "hotspot",
+                    "entity": {
+                      "id": "disc",
+                      "label": "Disc edge",
+                      "description": "The thin toothed edge belongs to the rotating disc."
+                    },
+                    "number": 2,
+                    "geometry": {
+                      "type": "polygon",
+                      "points": [
+                        [
+                          0.265,
+                          0.436
+                        ],
+                        [
+                          0.406,
+                          0.442
+                        ],
+                        [
+                          0.506,
+                          0.44
+                        ],
+                        [
+                          0.632,
+                          0.431
+                        ],
+                        [
+                          0.632,
+                          0.441
+                        ],
+                        [
+                          0.507,
+                          0.449
+                        ],
+                        [
+                          0.406,
+                          0.452
+                        ],
+                        [
+                          0.265,
+                          0.445
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "type": "hotspot",
+                    "entity": {
+                      "id": "plate",
+                      "label": "Rating plate",
+                      "description": "The plate carries the electrical ratings."
+                    },
+                    "number": 3,
+                    "geometry": {
+                      "type": "box",
+                      "x": 0.207,
+                      "y": 0.474,
+                      "width": 0.457,
+                      "height": 0.145
+                    }
+                  },
+                  {
+                    "type": "hotspot",
+                    "entity": {
+                      "id": "unit",
+                      "label": "kWh symbol",
+                      "description": "The register measures energy in kilowatt-hours."
+                    },
+                    "number": 4,
+                    "geometry": {
+                      "type": "box",
+                      "x": 0.611,
+                      "y": 0.268,
+                      "width": 0.112,
+                      "height": 0.049
+                    }
+                  },
+                  {
+                    "type": "hotspot",
+                    "entity": {
+                      "id": "arrow",
+                      "label": "Rotation arrow",
+                      "description": "The arrow shows the intended direction of disc movement."
+                    },
+                    "number": 5,
+                    "geometry": {
+                      "type": "polygon",
+                      "points": [
+                        [
+                          0.667,
+                          0.437
+                        ],
+                        [
+                          0.72,
+                          0.435
+                        ],
+                        [
+                          0.712,
+                          0.429
+                        ],
+                        [
+                          0.716,
+                          0.424
+                        ],
+                        [
+                          0.745,
+                          0.439
+                        ],
+                        [
+                          0.718,
+                          0.455
+                        ],
+                        [
+                          0.713,
+                          0.45
+                        ],
+                        [
+                          0.725,
+                          0.442
+                        ],
+                        [
+                          0.667,
+                          0.444
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "type": "hotspot",
+                    "entity": {
+                      "id": "brand",
+                      "label": "Maker mark",
+                      "description": "The printed name identifies the maker."
+                    },
+                    "number": 6,
+                    "geometry": {
+                      "type": "box",
+                      "x": 0.126,
+                      "y": 0.273,
+                      "width": 0.176,
+                      "height": 0.04
+                    }
+                  },
+                  {
+                    "type": "hotspot",
+                    "entity": {
+                      "id": "glass",
+                      "label": "Window edge",
+                      "description": "The clear cover lets readers see the mechanism."
+                    },
+                    "number": 7,
+                    "geometry": {
+                      "type": "polygon",
+                      "points": [
+                        [
+                          0.03,
+                          0.142
+                        ],
+                        [
+                          0.846,
+                          0.123
+                        ],
+                        [
+                          0.859,
+                          0.135
+                        ],
+                        [
+                          0.849,
+                          0.787
+                        ],
+                        [
+                          0.832,
+                          0.804
+                        ],
+                        [
+                          0.078,
+                          0.813
+                        ],
+                        [
+                          0.06,
+                          0.799
+                        ],
+                        [
+                          0.025,
+                          0.159
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "assets": [
+                "meter-anatomy"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "The register records accumulated energy. The disc turns as electricity is used. All these details can be seen through the cover."
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Register window — The number wheels show accumulated energy.",
+                  "Disc edge — The thin toothed edge belongs to the rotating disc.",
+                  "Rating plate — The plate carries the electrical ratings.",
+                  "kWh symbol — The register measures energy in kilowatt-hours.",
+                  "Rotation arrow — The arrow shows the intended direction of disc movement.",
+                  "Maker mark — The printed name identifies the maker.",
+                  "Window edge — The clear cover lets readers see the mechanism."
+                ],
+                "ordered": false
+              },
+              {
+                "type": "paragraph",
+                "text": "Source photo. Drehstromzähler Siemens.JPG. Creator: Bicycle Tourer. Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Source: https://commons.wikimedia.org/wiki/File:Drehstromz%C3%A4hler_Siemens.JPG"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "1. Register window (hotspot) — The number wheels show accumulated energy. Box from 39% from the left and 18% from the top to 65% from the left and 26% from the top.",
+                  "2. Disc edge (hotspot) — The thin toothed edge belongs to the rotating disc. Region with vertices at 27% from the left and 44% from the top; 41% from the left and 44% from the top; 51% from the left and 44% from the top; 63% from the left and 43% from the top; 63% from the left and 44% from the top; 51% from the left and 45% from the top; 41% from the left and 45% from the top; 27% from the left and 45% from the top.",
+                  "3. Rating plate (hotspot) — The plate carries the electrical ratings. Box from 21% from the left and 47% from the top to 66% from the left and 62% from the top.",
+                  "4. kWh symbol (hotspot) — The register measures energy in kilowatt-hours. Box from 61% from the left and 27% from the top to 72% from the left and 32% from the top.",
+                  "5. Rotation arrow (hotspot) — The arrow shows the intended direction of disc movement. Region with vertices at 67% from the left and 44% from the top; 72% from the left and 44% from the top; 71% from the left and 43% from the top; 72% from the left and 42% from the top; 75% from the left and 44% from the top; 72% from the left and 46% from the top; 71% from the left and 45% from the top; 73% from the left and 44% from the top; 67% from the left and 44% from the top.",
+                  "6. Maker mark (hotspot) — The printed name identifies the maker. Box from 13% from the left and 27% from the top to 30% from the left and 31% from the top.",
+                  "7. Window edge (hotspot) — The clear cover lets readers see the mechanism. Region with vertices at 3% from the left and 14% from the top; 85% from the left and 12% from the top; 86% from the left and 14% from the top; 85% from the left and 79% from the top; 83% from the left and 80% from the top; 8% from the left and 81% from the top; 6% from the left and 80% from the top; 3% from the left and 16% from the top."
+                ],
+                "ordered": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "power-in-the-home-5"
+    }
+  }
+}

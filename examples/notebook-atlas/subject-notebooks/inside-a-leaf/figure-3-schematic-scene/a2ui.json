@@ -1,0 +1,149 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "inside-a-leaf-3",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "inside-a-leaf-3",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaSchematicScene",
+            "revision": "03ad10fe1346d5691582bd0859524d6e42f0d7e4d36a5145da315b39848bc64f",
+            "spec": {
+              "caption": "Two transport paths through a leaf vein",
+              "data": {
+                "parts": [
+                  {
+                    "entity": "xylem",
+                    "box": {
+                      "x": 1,
+                      "y": 2,
+                      "width": 7,
+                      "height": 3
+                    },
+                    "labelAt": {
+                      "x": 4,
+                      "y": 0
+                    },
+                    "id": "xylem",
+                    "label": "Xylem",
+                    "description": "Water and dissolved minerals arrive at the leaf in the xylem.",
+                    "shape": "rect"
+                  },
+                  {
+                    "entity": "cells",
+                    "shape": "ellipse",
+                    "box": {
+                      "x": 14,
+                      "y": 8,
+                      "width": 9,
+                      "height": 6
+                    },
+                    "labelAt": {
+                      "x": 18,
+                      "y": 6
+                    },
+                    "id": "cells",
+                    "label": "Leaf cells",
+                    "description": "Leaf cells receive water and make sugars during photosynthesis."
+                  },
+                  {
+                    "entity": "phloem",
+                    "box": {
+                      "x": 1,
+                      "y": 17,
+                      "width": 7,
+                      "height": 3
+                    },
+                    "labelAt": {
+                      "x": 4,
+                      "y": 23
+                    },
+                    "id": "phloem",
+                    "label": "Phloem",
+                    "description": "Sucrose enters the phloem and can travel to growing or storage tissues.",
+                    "shape": "rect"
+                  }
+                ],
+                "links": [
+                  {
+                    "id": "water",
+                    "kind": "flow",
+                    "from": "xylem",
+                    "to": "cells",
+                    "text": "Water travels from xylem to leaf tissue.",
+                    "fromEntity": {
+                      "id": "xylem",
+                      "label": "Xylem",
+                      "description": "Water and dissolved minerals arrive at the leaf in the xylem."
+                    },
+                    "toEntity": {
+                      "id": "cells",
+                      "label": "Leaf cells",
+                      "description": "Leaf cells receive water and make sugars during photosynthesis."
+                    }
+                  },
+                  {
+                    "id": "sugar",
+                    "kind": "flow",
+                    "from": "cells",
+                    "to": "phloem",
+                    "text": "Sucrose travels from leaf tissue to phloem.",
+                    "fromEntity": {
+                      "id": "cells",
+                      "label": "Leaf cells",
+                      "description": "Leaf cells receive water and make sugars during photosynthesis."
+                    },
+                    "toEntity": {
+                      "id": "phloem",
+                      "label": "Phloem",
+                      "description": "Sucrose enters the phloem and can travel to growing or storage tissues."
+                    }
+                  }
+                ],
+                "paths": [],
+                "notes": []
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "list",
+                "items": [
+                  "Xylem: Water and dissolved minerals arrive at the leaf in the xylem.",
+                  "Leaf cells: Leaf cells receive water and make sugars during photosynthesis.",
+                  "Phloem: Sucrose enters the phloem and can travel to growing or storage tissues."
+                ],
+                "ordered": true
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Xylem → Leaf cells: Water travels from xylem to leaf tissue.",
+                  "Leaf cells → Phloem: Sucrose travels from leaf tissue to phloem."
+                ],
+                "ordered": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "inside-a-leaf-3"
+    }
+  }
+}

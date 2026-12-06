@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "task": "multi-line-advanced",
+  "kind": "multi-line",
+  "caption": "caption",
+  "fields": {
+    "datasets": [
+      "uncatalyzed",
+      "catalyzed"
+    ]
+  }
+}

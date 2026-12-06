@@ -1,0 +1,354 @@
+{
+  "version": 2,
+  "id": "block-diagram-advanced",
+  "title": "One attention head: from tokens to weighted values",
+  "objective": "Use a worked shape example, not a specific model configuration: 16 tokens, embedding width 512 and one attention head of width 64. Trace where the token-by-token matrix is formed and where values enter.",
+  "task": {
+    "id": "block-diagram-advanced",
+    "need": "other",
+    "prompt": "Use a worked shape example, not a specific model configuration: 16 tokens, embedding width 512 and one attention head of width 64. Trace where the token-by-token matrix is formed and where values enter.",
+    "keep": {
+      "entities": [
+        "input",
+        "query",
+        "key",
+        "value",
+        "weights",
+        "bypass",
+        "output"
+      ],
+      "relationships": [
+        "connection-1",
+        "connection-2",
+        "connection-3",
+        "connection-4",
+        "connection-5",
+        "connection-6",
+        "connection-7",
+        "connection-8"
+      ],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "block-diagram-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "One attention head: from tokens to weighted values",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "input-name",
+      "text": "Input sequence",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "input-note",
+      "text": "16 tokens × 512 embedding features.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "query-name",
+      "text": "Query projection",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "query-note",
+      "text": "XWq. Each token produces one 64-feature query.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "key-name",
+      "text": "Key projection",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "key-note",
+      "text": "XWk. Each token produces one 64-feature key.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "value-name",
+      "text": "Value projection",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "value-note",
+      "text": "XWv. These vectors carry the content to be mixed.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "weights-name",
+      "text": "Attention weights",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "weights-note",
+      "text": "Compute QKᵀ / √64, mask future positions, then apply row-wise softmax.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bypass-name",
+      "text": "Values, unchanged",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bypass-note",
+      "text": "The value matrix does not go through softmax.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "output-name",
+      "text": "Weighted output",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "output-note",
+      "text": "Multiply weights by V. Each token gets a weighted sum of value vectors.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-1",
+      "text": "X · 16 × 512",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-2",
+      "text": "X · 16 × 512",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-3",
+      "text": "X · 16 × 512",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-4",
+      "text": "Q · 16 × 64",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-5",
+      "text": "K · 16 × 64",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-6",
+      "text": "V · 16 × 64",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-7",
+      "text": "Weights · 16 × 16",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-8",
+      "text": "V · 16 × 64",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "input",
+      "label": "input-name",
+      "description": "input-note"
+    },
+    {
+      "id": "query",
+      "label": "query-name",
+      "description": "query-note"
+    },
+    {
+      "id": "key",
+      "label": "key-name",
+      "description": "key-note"
+    },
+    {
+      "id": "value",
+      "label": "value-name",
+      "description": "value-note"
+    },
+    {
+      "id": "weights",
+      "label": "weights-name",
+      "description": "weights-note"
+    },
+    {
+      "id": "bypass",
+      "label": "bypass-name",
+      "description": "bypass-note"
+    },
+    {
+      "id": "output",
+      "label": "output-name",
+      "description": "output-note"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "connection-1",
+      "from": "input",
+      "to": "query",
+      "kind": "flow",
+      "claim": "connection-1"
+    },
+    {
+      "id": "connection-2",
+      "from": "input",
+      "to": "key",
+      "kind": "flow",
+      "claim": "connection-2"
+    },
+    {
+      "id": "connection-3",
+      "from": "input",
+      "to": "value",
+      "kind": "flow",
+      "claim": "connection-3"
+    },
+    {
+      "id": "connection-4",
+      "from": "query",
+      "to": "weights",
+      "kind": "flow",
+      "claim": "connection-4"
+    },
+    {
+      "id": "connection-5",
+      "from": "key",
+      "to": "weights",
+      "kind": "flow",
+      "claim": "connection-5"
+    },
+    {
+      "id": "connection-6",
+      "from": "value",
+      "to": "bypass",
+      "kind": "flow",
+      "claim": "connection-6"
+    },
+    {
+      "id": "connection-7",
+      "from": "weights",
+      "to": "output",
+      "kind": "flow",
+      "claim": "connection-7"
+    },
+    {
+      "id": "connection-8",
+      "from": "bypass",
+      "to": "output",
+      "kind": "flow",
+      "claim": "connection-8"
+    }
+  ],
+  "datasets": []
+}

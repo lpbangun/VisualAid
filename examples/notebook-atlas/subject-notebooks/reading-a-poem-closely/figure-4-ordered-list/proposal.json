@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "task": "ordered-list-introductory",
+  "kind": "ordered-list",
+  "caption": "caption",
+  "fields": {
+    "sequence": [
+      "part-0",
+      "part-1",
+      "part-2"
+    ],
+    "links": [
+      "edge-0",
+      "edge-1"
+    ]
+  }
+}

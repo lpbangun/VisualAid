@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "task": "predict-reveal-introductory",
+  "kind": "predict-reveal",
+  "caption": "caption",
+  "fields": {
+    "question": "race",
+    "choices": [
+      "warm",
+      "cool",
+      "tie"
+    ],
+    "answerChoice": "warm",
+    "explanation": "outcome",
+    "view": {
+      "kind": "multi-line",
+      "fieldsJson": "{\"datasets\":[\"warm\",\"cool\"]}"
+    }
+  }
+}

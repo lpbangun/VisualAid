@@ -1,0 +1,9 @@
+{
+  "media": [
+    {
+      "id": "meter-anatomy",
+      "file": "../../media/meter-anatomy/image.jpg",
+      "record": "../../media/meter-anatomy/record.json"
+    }
+  ]
+}

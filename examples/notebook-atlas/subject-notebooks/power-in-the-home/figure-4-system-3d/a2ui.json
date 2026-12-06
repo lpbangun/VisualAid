@@ -1,0 +1,336 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "power-in-the-home-4",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/spatial/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "power-in-the-home-4",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaSystem3d",
+            "revision": "8d178994a75b8cfedf40d12d563928135993556e6dcd11efe364c1fbcaf475ce",
+            "spec": {
+              "caption": "What stays live when a branch breaker trips?",
+              "data": {
+                "solids": [
+                  {
+                    "entity": "board",
+                    "shape": "board",
+                    "at": [
+                      0,
+                      0,
+                      0.04
+                    ],
+                    "size": [
+                      5.95,
+                      4.4,
+                      0.2
+                    ],
+                    "material": "neutral",
+                    "id": "board",
+                    "label": "Backplate",
+                    "description": "A backplate supports the devices in the simplified board."
+                  },
+                  {
+                    "entity": "feed",
+                    "shape": "terminal",
+                    "at": [
+                      -1.72,
+                      1.66,
+                      0.35
+                    ],
+                    "size": [
+                      0.68,
+                      0.6,
+                      0.47
+                    ],
+                    "material": "amber",
+                    "id": "feed",
+                    "label": "Incoming supply",
+                    "description": "The incoming supply can still be live even when the main switch is off."
+                  },
+                  {
+                    "entity": "main",
+                    "shape": "breaker",
+                    "at": [
+                      0,
+                      0.47,
+                      0.49
+                    ],
+                    "size": [
+                      1.21,
+                      1.22,
+                      0.7
+                    ],
+                    "material": "orange",
+                    "id": "main",
+                    "label": "Main switch",
+                    "description": "The main switch interrupts the supply to both branch breakers."
+                  },
+                  {
+                    "entity": "light",
+                    "shape": "breaker",
+                    "at": [
+                      -1.56,
+                      -1.29,
+                      0.47
+                    ],
+                    "size": [
+                      0.98,
+                      1.32,
+                      0.66
+                    ],
+                    "material": "teal",
+                    "id": "light",
+                    "label": "Lighting breaker",
+                    "description": "The lighting breaker can trip without interrupting the socket branch."
+                  },
+                  {
+                    "entity": "socket",
+                    "shape": "breaker",
+                    "at": [
+                      1.56,
+                      -1.29,
+                      0.47
+                    ],
+                    "size": [
+                      0.98,
+                      1.32,
+                      0.66
+                    ],
+                    "material": "violet",
+                    "id": "socket",
+                    "label": "Socket breaker",
+                    "description": "The socket branch has a separate breaker."
+                  }
+                ],
+                "links": [
+                  {
+                    "from": 1,
+                    "to": 2,
+                    "kind": "flow",
+                    "text": "The incoming supply reaches the input side of the main switch.",
+                    "route": [
+                      [
+                        -1.4207999999999998,
+                        1.66,
+                        0.35
+                      ],
+                      [
+                        0,
+                        1.66,
+                        0.35
+                      ],
+                      [
+                        0,
+                        1.0068,
+                        0.364
+                      ]
+                    ],
+                    "conduit": "wire",
+                    "radius": 0.071,
+                    "material": "amber"
+                  },
+                  {
+                    "from": 2,
+                    "to": 3,
+                    "kind": "flow",
+                    "text": "The main switch supplies the lighting circuit when the lighting breaker is closed.",
+                    "route": [
+                      [
+                        -0.2299,
+                        -0.11560000000000004,
+                        0.385
+                      ],
+                      [
+                        -0.23,
+                        -0.36,
+                        0.36
+                      ],
+                      [
+                        -1.56,
+                        -0.36,
+                        0.36
+                      ],
+                      [
+                        -1.56,
+                        -0.6828,
+                        0.36439999999999995
+                      ]
+                    ],
+                    "conduit": "wire",
+                    "radius": 0.071,
+                    "material": "teal"
+                  },
+                  {
+                    "from": 2,
+                    "to": 4,
+                    "kind": "flow",
+                    "text": "The main switch supplies the socket circuit when the socket breaker is closed.",
+                    "route": [
+                      [
+                        0.2299,
+                        -0.11560000000000004,
+                        0.385
+                      ],
+                      [
+                        0.23,
+                        -0.36,
+                        0.36
+                      ],
+                      [
+                        1.56,
+                        -0.36,
+                        0.36
+                      ],
+                      [
+                        1.56,
+                        -0.6828,
+                        0.36439999999999995
+                      ]
+                    ],
+                    "conduit": "wire",
+                    "radius": 0.071,
+                    "material": "violet"
+                  }
+                ],
+                "states": [
+                  {
+                    "label": "Both on",
+                    "note": "Both branches are energized. The bands trace supply paths, not electron drift.",
+                    "highlight": [
+                      1,
+                      2,
+                      3,
+                      4
+                    ],
+                    "live": [
+                      0,
+                      1,
+                      2
+                    ],
+                    "summary": "Active parts: Incoming supply; Main switch; Lighting breaker; Socket breaker. Live: Incoming supply → Main switch; Main switch → Lighting breaker; Main switch → Socket breaker. Inactive: None. Moves or carries flow: Main switch; Lighting breaker; Socket breaker."
+                  },
+                  {
+                    "label": "Lighting tripped",
+                    "note": "The lighting path opens; sockets still have a live path.",
+                    "highlight": [
+                      1,
+                      2,
+                      4
+                    ],
+                    "live": [
+                      0,
+                      2
+                    ],
+                    "summary": "Active parts: Incoming supply; Main switch; Socket breaker. Live: Incoming supply → Main switch; Main switch → Socket breaker. Inactive: Main switch → Lighting breaker. Moves or carries flow: Main switch; Socket breaker."
+                  },
+                  {
+                    "label": "Main off",
+                    "note": "Neither branch has a live path; the incoming side can still be live.",
+                    "highlight": [
+                      1
+                    ],
+                    "live": [
+                      0
+                    ],
+                    "summary": "Active parts: Incoming supply. Live: Incoming supply → Main switch. Inactive: Main switch → Lighting breaker; Main switch → Socket breaker."
+                  }
+                ]
+              },
+              "assets": []
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Schematic three-dimensional arrangement. Geometry is in diagram units, with the third coordinate vertical."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Part",
+                  "Arrangement and role",
+                  "Geometry"
+                ],
+                "rows": [
+                  [
+                    "Backplate",
+                    "A backplate supports the devices in the simplified board.",
+                    "board; centre (0, 0, 0.04); size 5.95 × 4.4 × 0.2"
+                  ],
+                  [
+                    "Incoming supply",
+                    "The incoming supply can still be live even when the main switch is off.",
+                    "terminal; centre (-1.72, 1.66, 0.35); size 0.68 × 0.6 × 0.47"
+                  ],
+                  [
+                    "Main switch",
+                    "The main switch interrupts the supply to both branch breakers.",
+                    "breaker; centre (0, 0.47, 0.49); size 1.21 × 1.22 × 0.7"
+                  ],
+                  [
+                    "Lighting breaker",
+                    "The lighting breaker can trip without interrupting the socket branch.",
+                    "breaker; centre (-1.56, -1.29, 0.47); size 0.98 × 1.32 × 0.66"
+                  ],
+                  [
+                    "Socket breaker",
+                    "The socket branch has a separate breaker.",
+                    "breaker; centre (1.56, -1.29, 0.47); size 0.98 × 1.32 × 0.66"
+                  ]
+                ]
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Incoming supply → Main switch: The incoming supply reaches the input side of the main switch. (wire)",
+                  "Main switch → Lighting breaker: The main switch supplies the lighting circuit when the lighting breaker is closed. (wire)",
+                  "Main switch → Socket breaker: The main switch supplies the socket circuit when the socket breaker is closed. (wire)"
+                ],
+                "ordered": false
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "State",
+                  "What changes",
+                  "Parts and connections"
+                ],
+                "rows": [
+                  [
+                    "Both on",
+                    "Both branches are energized. The bands trace supply paths, not electron drift.",
+                    "Active parts: Incoming supply; Main switch; Lighting breaker; Socket breaker. Live: Incoming supply → Main switch; Main switch → Lighting breaker; Main switch → Socket breaker. Inactive: None. Moves or carries flow: Main switch; Lighting breaker; Socket breaker."
+                  ],
+                  [
+                    "Lighting tripped",
+                    "The lighting path opens; sockets still have a live path.",
+                    "Active parts: Incoming supply; Main switch; Socket breaker. Live: Incoming supply → Main switch; Main switch → Socket breaker. Inactive: Main switch → Lighting breaker. Moves or carries flow: Main switch; Socket breaker."
+                  ],
+                  [
+                    "Main off",
+                    "Neither branch has a live path; the incoming side can still be live.",
+                    "Active parts: Incoming supply. Live: Incoming supply → Main switch. Inactive: Main switch → Lighting breaker; Main switch → Socket breaker."
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "power-in-the-home-4"
+    }
+  }
+}

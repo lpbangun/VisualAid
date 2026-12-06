@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "task": "surface-3d-advanced",
+  "kind": "surface-3d",
+  "caption": "caption",
+  "fields": {
+    "formula": "formula",
+    "xDomain": "x-domain",
+    "yDomain": "y-domain",
+    "xLabel": "x-measure",
+    "yLabel": "y-measure",
+    "zLabel": "z-measure",
+    "samples": 27,
+    "transects": [
+      "transect-0",
+      "transect-1",
+      "transect-2"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "task": "timeline-introductory",
+  "kind": "timeline",
+  "caption": "caption",
+  "fields": {
+    "dataset": "events",
+    "links": [
+      "next-1",
+      "next-2",
+      "next-3"
+    ]
+  }
+}

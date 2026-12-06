@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "task": "dot-strip-introductory",
+  "kind": "dot-strip",
+  "caption": "caption",
+  "fields": {
+    "datasets": [
+      "offers"
+    ]
+  }
+}

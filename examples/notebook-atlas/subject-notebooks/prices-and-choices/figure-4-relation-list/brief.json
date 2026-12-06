@@ -1,0 +1,214 @@
+{
+  "version": 2,
+  "id": "relation-list-introductory",
+  "title": "Choosing one trip means giving up another",
+  "objective": "Trace who chooses what and identify the next-best alternative for each traveler.",
+  "task": {
+    "id": "relation-list-introductory",
+    "need": "other",
+    "prompt": "Trace who chooses what and identify the next-best alternative for each traveler.",
+    "keep": {
+      "entities": [
+        "sam",
+        "lee",
+        "train",
+        "bus"
+      ],
+      "relationships": [
+        "connection-1",
+        "connection-2",
+        "connection-3",
+        "connection-4"
+      ],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "relation-list-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Choosing one trip means giving up another",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "sam-name",
+      "text": "Sam",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "sam-note",
+      "text": "Sam values time most and chooses the train. The bus is the next-best option.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "lee-name",
+      "text": "Lee",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "lee-note",
+      "text": "Lee values saving money most and chooses the bus. The train is the next-best option.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "train-name",
+      "text": "Train",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "train-note",
+      "text": "Costs $8 and takes 25 minutes.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bus-name",
+      "text": "Bus",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "bus-note",
+      "text": "Costs $4 and takes 40 minutes.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-1",
+      "text": "Sam pays $4 more to save 15 minutes.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-2",
+      "text": "Sam forgoes the $4 saving from taking the bus.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-3",
+      "text": "Lee saves $4 and spends 15 minutes longer traveling.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-4",
+      "text": "Lee forgoes the 15-minute saving from taking the train.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "sam",
+      "label": "sam-name",
+      "description": "sam-note"
+    },
+    {
+      "id": "lee",
+      "label": "lee-name",
+      "description": "lee-note"
+    },
+    {
+      "id": "train",
+      "label": "train-name",
+      "description": "train-note"
+    },
+    {
+      "id": "bus",
+      "label": "bus-name",
+      "description": "bus-note"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "connection-1",
+      "from": "sam",
+      "to": "train",
+      "kind": "flow",
+      "claim": "connection-1"
+    },
+    {
+      "id": "connection-2",
+      "from": "sam",
+      "to": "bus",
+      "kind": "linked",
+      "claim": "connection-2"
+    },
+    {
+      "id": "connection-3",
+      "from": "lee",
+      "to": "bus",
+      "kind": "flow",
+      "claim": "connection-3"
+    },
+    {
+      "id": "connection-4",
+      "from": "lee",
+      "to": "train",
+      "kind": "linked",
+      "claim": "connection-4"
+    }
+  ],
+  "datasets": []
+}

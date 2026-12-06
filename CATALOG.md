@@ -433,7 +433,17 @@ A place in a notebook where a visual can appear is a **slot**. The writer may au
 | `a2ui.json` | The host-authored A2UI messages |
 | `alt.md` | The text alternative |
 
-Planned notebooks, eight visuals each, at an introductory and an advanced level:
+Open the [eight subject notebooks](examples/notebook-atlas/subject-notebooks/index.html) from disk or serve the entire directory with a static HTTP server. Each notebook contains four introductory and four advanced figures. **Figure files** under each visual opens its prompt, host brief, proposal, wire messages and text alternative. Figures that need additional bound evidence or image records include `host-inputs.json`.
+
+The 64 figures use 50 of the 80 catalog kinds. The [build manifest](examples/notebook-atlas/subject-notebooks/manifest.json) lists which kinds still need a subject example. Build and verify from the repository root with the [existing offline A2UI dependencies](examples/catalog-a2ui/README.md).
+
+```sh
+node examples/notebook-atlas/build-subject-notebooks.mjs
+node examples/notebook-atlas/verify-subject-notebooks.mjs
+# Set PLAYWRIGHT_MODULE to an installed Playwright index.mjs for the browser check.
+node examples/notebook-atlas/verify-subject-notebooks.mjs --browser
+```
+
 
 | Notebook | Subject | Families it exercises |
 |---|---|---|

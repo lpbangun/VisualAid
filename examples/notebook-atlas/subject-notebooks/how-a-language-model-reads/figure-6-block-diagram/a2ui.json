@@ -1,0 +1,173 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "how-a-language-model-reads-6",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "how-a-language-model-reads-6",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaBlockDiagram",
+            "revision": "430629c2c67203ec74d8ccffe6b0b94e436a0685d72975925c8c7b0046ccd8ce",
+            "spec": {
+              "caption": "One attention head: from tokens to weighted values",
+              "data": {
+                "nodes": [
+                  {
+                    "id": "input",
+                    "label": "Input sequence",
+                    "description": "16 tokens × 512 embedding features."
+                  },
+                  {
+                    "id": "query",
+                    "label": "Query projection",
+                    "description": "XWq. Each token produces one 64-feature query."
+                  },
+                  {
+                    "id": "key",
+                    "label": "Key projection",
+                    "description": "XWk. Each token produces one 64-feature key."
+                  },
+                  {
+                    "id": "value",
+                    "label": "Value projection",
+                    "description": "XWv. These vectors carry the content to be mixed."
+                  },
+                  {
+                    "id": "weights",
+                    "label": "Attention weights",
+                    "description": "Compute QKᵀ / √64, mask future positions, then apply row-wise softmax."
+                  },
+                  {
+                    "id": "bypass",
+                    "label": "Values, unchanged",
+                    "description": "The value matrix does not go through softmax."
+                  },
+                  {
+                    "id": "output",
+                    "label": "Weighted output",
+                    "description": "Multiply weights by V. Each token gets a weighted sum of value vectors."
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "input",
+                    "to": "query",
+                    "kind": "flow",
+                    "text": "X · 16 × 512"
+                  },
+                  {
+                    "from": "input",
+                    "to": "key",
+                    "kind": "flow",
+                    "text": "X · 16 × 512"
+                  },
+                  {
+                    "from": "input",
+                    "to": "value",
+                    "kind": "flow",
+                    "text": "X · 16 × 512"
+                  },
+                  {
+                    "from": "query",
+                    "to": "weights",
+                    "kind": "flow",
+                    "text": "Q · 16 × 64"
+                  },
+                  {
+                    "from": "key",
+                    "to": "weights",
+                    "kind": "flow",
+                    "text": "K · 16 × 64"
+                  },
+                  {
+                    "from": "value",
+                    "to": "bypass",
+                    "kind": "flow",
+                    "text": "V · 16 × 64"
+                  },
+                  {
+                    "from": "weights",
+                    "to": "output",
+                    "kind": "flow",
+                    "text": "Weights · 16 × 16"
+                  },
+                  {
+                    "from": "bypass",
+                    "to": "output",
+                    "kind": "flow",
+                    "text": "V · 16 × 64"
+                  }
+                ],
+                "stages": [
+                  [
+                    "input"
+                  ],
+                  [
+                    "query",
+                    "key",
+                    "value"
+                  ],
+                  [
+                    "weights",
+                    "bypass"
+                  ],
+                  [
+                    "output"
+                  ]
+                ],
+                "stageNames": []
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "list",
+                "items": [
+                  "1. Input sequence: 16 tokens × 512 embedding features.",
+                  "2. Query projection: XWq. Each token produces one 64-feature query.",
+                  "3. Key projection: XWk. Each token produces one 64-feature key.",
+                  "4. Value projection: XWv. These vectors carry the content to be mixed.",
+                  "5. Attention weights: Compute QKᵀ / √64, mask future positions, then apply row-wise softmax.",
+                  "6. Values, unchanged: The value matrix does not go through softmax.",
+                  "7. Weighted output: Multiply weights by V. Each token gets a weighted sum of value vectors."
+                ],
+                "ordered": false
+              },
+              {
+                "type": "list",
+                "items": [
+                  "1. Input sequence → 2. Query projection (Flow): X · 16 × 512",
+                  "1. Input sequence → 3. Key projection (Flow): X · 16 × 512",
+                  "1. Input sequence → 4. Value projection (Flow): X · 16 × 512",
+                  "2. Query projection → 5. Attention weights (Flow): Q · 16 × 64",
+                  "3. Key projection → 5. Attention weights (Flow): K · 16 × 64",
+                  "4. Value projection → 6. Values, unchanged (Flow): V · 16 × 64",
+                  "5. Attention weights → 7. Weighted output (Flow): Weights · 16 × 16",
+                  "6. Values, unchanged → 7. Weighted output (Flow): V · 16 × 64"
+                ],
+                "ordered": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "how-a-language-model-reads-6"
+    }
+  }
+}

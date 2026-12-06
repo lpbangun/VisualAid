@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "task": "part-whole-introductory",
+  "kind": "part-whole",
+  "caption": "caption",
+  "fields": {
+    "dataset": "budget"
+  }
+}

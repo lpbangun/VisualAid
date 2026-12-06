@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "task": "block-diagram-advanced",
+  "kind": "block-diagram",
+  "caption": "caption",
+  "fields": {
+    "relationships": [
+      "connection-1",
+      "connection-2",
+      "connection-3",
+      "connection-4",
+      "connection-5",
+      "connection-6",
+      "connection-7",
+      "connection-8"
+    ],
+    "stages": [
+      [
+        "input"
+      ],
+      [
+        "query",
+        "key",
+        "value"
+      ],
+      [
+        "weights",
+        "bypass"
+      ],
+      [
+        "output"
+      ]
+    ]
+  }
+}

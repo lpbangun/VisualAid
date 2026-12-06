@@ -1,0 +1,132 @@
+{
+  "version": 2,
+  "id": "annotated-illustration-introductory",
+  "title": "Where a leaf exchanges gases",
+  "objective": "Locate the features described in the passage.",
+  "task": {
+    "id": "annotated-illustration-introductory",
+    "need": "illustrate",
+    "prompt": "Locate the features described in the passage.",
+    "keep": {
+      "entities": [
+        "epidermis",
+        "palisade",
+        "spongy"
+      ],
+      "relationships": [],
+      "claims": [
+        "description"
+      ]
+    },
+    "asset": "leaf-section"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "annotated-illustration-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Where a leaf exchanges gases",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "description",
+      "text": "A leaf cutaway shows a tightly packed layer of elongated cells over a looser layer with air spaces.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "epidermis-label",
+      "text": "Upper epidermis",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "epidermis-note",
+      "text": "The epidermis is the thin outer cell layer at the top.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "palisade-label",
+      "text": "Palisade cells",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "palisade-note",
+      "text": "Closely packed, elongated cells sit directly below the upper epidermis.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "spongy-label",
+      "text": "Spongy mesophyll",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "spongy-note",
+      "text": "Loosely arranged cells leave gaps through which gases can move.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "epidermis",
+      "label": "epidermis-label",
+      "description": "epidermis-note"
+    },
+    {
+      "id": "palisade",
+      "label": "palisade-label",
+      "description": "palisade-note"
+    },
+    {
+      "id": "spongy",
+      "label": "spongy-label",
+      "description": "spongy-note"
+    }
+  ],
+  "relationships": [],
+  "datasets": []
+}

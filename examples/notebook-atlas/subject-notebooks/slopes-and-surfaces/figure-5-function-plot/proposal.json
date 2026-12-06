@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "task": "function-plot-advanced",
+  "kind": "function-plot",
+  "caption": "caption",
+  "fields": {
+    "dataset": "profile",
+    "curves": [
+      {
+        "formula": "f",
+        "name": "name"
+      },
+      {
+        "formula": "tangent",
+        "name": "tangent-name"
+      }
+    ],
+    "domain": [
+      0,
+      3
+    ],
+    "yDomain": [
+      -1,
+      10
+    ],
+    "relations": [
+      {
+        "type": "slope",
+        "from": 2,
+        "to": 4,
+        "value": 3,
+        "label": "wide"
+      },
+      {
+        "type": "slope",
+        "from": 2,
+        "to": 3,
+        "value": 2.5,
+        "label": "narrow"
+      }
+    ]
+  }
+}

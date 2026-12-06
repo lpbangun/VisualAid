@@ -1,0 +1,120 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "a-city-through-a-century-7",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "a-city-through-a-century-7",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaGroupedBar",
+            "revision": "4f976c0436ebf3abc3ce6ab18760de32203ef33e36eed82588c79b9f63186eb8",
+            "spec": {
+              "caption": "The waterfront became easier to reach from some districts",
+              "data": {
+                "x": {
+                  "label": "District"
+                },
+                "y": {
+                  "label": "Residents within a 15-minute walk",
+                  "unit": "%"
+                },
+                "series": [
+                  "1986",
+                  "2006"
+                ],
+                "rows": [
+                  {
+                    "label": "Old quay",
+                    "entity": "row-0",
+                    "values": [
+                      70,
+                      84
+                    ]
+                  },
+                  {
+                    "label": "Town center",
+                    "entity": "row-1",
+                    "values": [
+                      42,
+                      68
+                    ]
+                  },
+                  {
+                    "label": "North bank",
+                    "entity": "row-2",
+                    "values": [
+                      22,
+                      22
+                    ]
+                  },
+                  {
+                    "label": "East freight yard",
+                    "entity": "row-3",
+                    "values": [
+                      12,
+                      10
+                    ]
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Residents within a 15-minute walk (%)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "District",
+                  "1986",
+                  "2006"
+                ],
+                "rows": [
+                  [
+                    "Old quay",
+                    "70%",
+                    "84%"
+                  ],
+                  [
+                    "Town center",
+                    "42%",
+                    "68%"
+                  ],
+                  [
+                    "North bank",
+                    "22%",
+                    "22%"
+                  ],
+                  [
+                    "East freight yard",
+                    "12%",
+                    "10%"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "a-city-through-a-century-7"
+    }
+  }
+}

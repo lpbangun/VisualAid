@@ -1,0 +1,119 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "a-city-through-a-century-2",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "a-city-through-a-century-2",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaTimeline",
+            "revision": "3e8d970dff0abbdb13ede5f2fe58447a109bfd5750be9d157e50bf3ea87d6158",
+            "spec": {
+              "caption": "A century on Port Alder’s waterfront",
+              "data": {
+                "events": [
+                  {
+                    "id": "harbor",
+                    "label": "Wharf opens",
+                    "description": "Timber cargo starts moving through a public wharf.",
+                    "time": 1906,
+                    "note": "The tram arrives twenty years after the wharf opens."
+                  },
+                  {
+                    "id": "tram",
+                    "label": "Tram reaches the wharf",
+                    "description": "The tram connects the center and the harbor.",
+                    "time": 1926,
+                    "note": "The freight yard follows forty years later."
+                  },
+                  {
+                    "id": "rail",
+                    "label": "Freight moves east",
+                    "description": "A new freight yard outside the center handles most cargo.",
+                    "time": 1966,
+                    "note": "Another forty years pass before the walkway opens."
+                  },
+                  {
+                    "id": "walk",
+                    "label": "Waterfront walk opens",
+                    "description": "A former cargo quay opens as a public walkway.",
+                    "time": 2006,
+                    "note": ""
+                  }
+                ],
+                "axis": {
+                  "label": "Year",
+                  "unit": "1"
+                }
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Four milestones selected from Port Alder’s fictional city records"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Event",
+                  "Year",
+                  "Event order"
+                ],
+                "rows": [
+                  [
+                    "Wharf opens",
+                    "1906",
+                    "1"
+                  ],
+                  [
+                    "Tram reaches the wharf",
+                    "1926",
+                    "2"
+                  ],
+                  [
+                    "Freight moves east",
+                    "1966",
+                    "3"
+                  ],
+                  [
+                    "Waterfront walk opens",
+                    "2006",
+                    "4"
+                  ]
+                ]
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Wharf opens — Timber cargo starts moving through a public wharf. The tram arrives twenty years after the wharf opens.",
+                  "Tram reaches the wharf — The tram connects the center and the harbor. The freight yard follows forty years later.",
+                  "Freight moves east — A new freight yard outside the center handles most cargo. Another forty years pass before the walkway opens.",
+                  "Waterfront walk opens — A former cargo quay opens as a public walkway."
+                ],
+                "ordered": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "a-city-through-a-century-2"
+    }
+  }
+}

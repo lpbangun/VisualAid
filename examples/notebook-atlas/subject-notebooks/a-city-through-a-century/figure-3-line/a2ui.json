@@ -1,0 +1,135 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "a-city-through-a-century-3",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "a-city-through-a-century-3",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaLine",
+            "revision": "1662aae5def563dee4eed50d619d160f5a3914555fa252538643b77b27b0fa53",
+            "spec": {
+              "caption": "Port Alder grows and then levels off",
+              "data": {
+                "series": [
+                  {
+                    "title": "Fictional Port Alder population",
+                    "x": {
+                      "label": "Census year",
+                      "unit": "1"
+                    },
+                    "y": {
+                      "label": "Population",
+                      "unit": "thousand people"
+                    },
+                    "rows": [
+                      {
+                        "label": "1906",
+                        "x": 1906,
+                        "value": 18
+                      },
+                      {
+                        "label": "1926",
+                        "x": 1926,
+                        "value": 31
+                      },
+                      {
+                        "label": "1946",
+                        "x": 1946,
+                        "value": 46
+                      },
+                      {
+                        "label": "1966",
+                        "x": 1966,
+                        "value": 69
+                      },
+                      {
+                        "label": "1986",
+                        "x": 1986,
+                        "value": 75
+                      },
+                      {
+                        "label": "2006",
+                        "x": 2006,
+                        "value": 76
+                      }
+                    ]
+                  }
+                ],
+                "x": {
+                  "label": "Census year",
+                  "unit": "1"
+                },
+                "y": {
+                  "label": "Population",
+                  "unit": "thousand people"
+                }
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Straight segments guide the eye between measured points; they are not additional readings."
+              },
+              {
+                "type": "paragraph",
+                "text": "Fictional Port Alder population · Population (thousand people)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Census year",
+                  "Population (thousand people)"
+                ],
+                "rows": [
+                  [
+                    "1906",
+                    "18 thousand people"
+                  ],
+                  [
+                    "1926",
+                    "31 thousand people"
+                  ],
+                  [
+                    "1946",
+                    "46 thousand people"
+                  ],
+                  [
+                    "1966",
+                    "69 thousand people"
+                  ],
+                  [
+                    "1986",
+                    "75 thousand people"
+                  ],
+                  [
+                    "2006",
+                    "76 thousand people"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "a-city-through-a-century-3"
+    }
+  }
+}

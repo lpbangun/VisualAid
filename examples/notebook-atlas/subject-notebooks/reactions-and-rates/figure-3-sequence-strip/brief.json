@@ -1,0 +1,368 @@
+{
+  "version": 2,
+  "id": "sequence-strip-introductory",
+  "title": "Rates between two measurements",
+  "objective": "Slide the two-point window across this illustrative reaction record and compare average rates.",
+  "task": {
+    "id": "sequence-strip-introductory",
+    "need": "process",
+    "prompt": "Slide the two-point window across this illustrative reaction record and compare average rates.",
+    "keep": {
+      "entities": [
+        "zero",
+        "ten",
+        "twenty",
+        "thirty",
+        "forty",
+        "early",
+        "next",
+        "later",
+        "last"
+      ],
+      "relationships": [
+        "next-1",
+        "next-2",
+        "next-3"
+      ],
+      "claims": [
+        "v-zero",
+        "v-ten",
+        "v-twenty",
+        "v-thirty",
+        "v-forty"
+      ]
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "sequence-strip-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Rates between two measurements",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "v-zero",
+      "text": "0 mL",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "v-ten",
+      "text": "24 mL",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "v-twenty",
+      "text": "40 mL",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "v-thirty",
+      "text": "48 mL",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "v-forty",
+      "text": "52 mL",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "zero-label",
+      "text": "0 s",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "zero-description",
+      "text": "0 mL of product gas has collected.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ten-label",
+      "text": "10 s",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ten-description",
+      "text": "24 mL of product gas has collected.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "twenty-label",
+      "text": "20 s",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "twenty-description",
+      "text": "40 mL of product gas has collected.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "thirty-label",
+      "text": "30 s",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "thirty-description",
+      "text": "48 mL of product gas has collected.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "forty-label",
+      "text": "40 s",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "forty-description",
+      "text": "52 mL of product gas has collected.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "early-label",
+      "text": "First 10 s",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "early-description",
+      "text": "The change is 24 mL in 10 s, or 2.4 mL/s.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "next-label",
+      "text": "10 to 20 s",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "next-description",
+      "text": "The change is 16 mL in 10 s, or 1.6 mL/s.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "later-label",
+      "text": "20 to 30 s",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "later-description",
+      "text": "The change is 8 mL in 10 s, or 0.8 mL/s.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "last-label",
+      "text": "30 to 40 s",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "last-description",
+      "text": "The change is 4 mL in 10 s, or 0.4 mL/s.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "next-1-text",
+      "text": "Move one measurement forward so 10 seconds becomes the start of the interval.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "next-2-text",
+      "text": "Move the measurement window to 20–30 seconds.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "next-3-text",
+      "text": "Move the measurement window to 30–40 seconds.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "zero",
+      "label": "zero-label",
+      "description": "zero-description"
+    },
+    {
+      "id": "ten",
+      "label": "ten-label",
+      "description": "ten-description"
+    },
+    {
+      "id": "twenty",
+      "label": "twenty-label",
+      "description": "twenty-description"
+    },
+    {
+      "id": "thirty",
+      "label": "thirty-label",
+      "description": "thirty-description"
+    },
+    {
+      "id": "forty",
+      "label": "forty-label",
+      "description": "forty-description"
+    },
+    {
+      "id": "early",
+      "label": "early-label",
+      "description": "early-description"
+    },
+    {
+      "id": "next",
+      "label": "next-label",
+      "description": "next-description"
+    },
+    {
+      "id": "later",
+      "label": "later-label",
+      "description": "later-description"
+    },
+    {
+      "id": "last",
+      "label": "last-label",
+      "description": "last-description"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "next-1",
+      "kind": "flow",
+      "from": "early",
+      "to": "next",
+      "claim": "next-1-text"
+    },
+    {
+      "id": "next-2",
+      "kind": "flow",
+      "from": "next",
+      "to": "later",
+      "claim": "next-2-text"
+    },
+    {
+      "id": "next-3",
+      "kind": "flow",
+      "from": "later",
+      "to": "last",
+      "claim": "next-3-text"
+    }
+  ],
+  "datasets": []
+}

@@ -1,0 +1,121 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "reading-a-poem-closely-6",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "reading-a-poem-closely-6",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaConceptGraph",
+            "revision": "87d7a0584501325dac462101a4188d222f209cbda67c7079af73945aa46b162c",
+            "spec": {
+              "caption": "The poem’s objects recur with altered meanings",
+              "data": {
+                "nodes": [
+                  {
+                    "id": "dry",
+                    "label": "Dry ring of light",
+                    "description": "The ring is first a patch on the pier."
+                  },
+                  {
+                    "id": "thumb-ring",
+                    "label": "Ring once worn",
+                    "description": "At the end the ring is connected with a particular person."
+                  },
+                  {
+                    "id": "key-left",
+                    "label": "Key set down",
+                    "description": "The speaker leaves the addressee’s key beneath the bell."
+                  },
+                  {
+                    "id": "cold-key",
+                    "label": "Cold key",
+                    "description": "The key is still part of the scene at dawn and its temperature is stated."
+                  },
+                  {
+                    "id": "bell-dusk",
+                    "label": "Bell as shelter",
+                    "description": "The first stanza places the key beneath the bell."
+                  },
+                  {
+                    "id": "bell-dawn",
+                    "label": "Bell full of rain",
+                    "description": "The bell holds water at dawn."
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "dry",
+                    "to": "thumb-ring",
+                    "kind": "linked",
+                    "text": "The repeated shape ties a public place to an intimate object."
+                  },
+                  {
+                    "from": "key-left",
+                    "to": "cold-key",
+                    "kind": "flow",
+                    "text": "In stanza two the object carries a sensory detail as well as a connection to “you”."
+                  },
+                  {
+                    "from": "bell-dusk",
+                    "to": "bell-dawn",
+                    "kind": "flow",
+                    "text": "The bell shifts from a location for the key to a vessel for rain."
+                  },
+                  {
+                    "from": "bell-dusk",
+                    "to": "key-left",
+                    "kind": "linked",
+                    "text": "The key is placed beneath the bell."
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "list",
+                "items": [
+                  "1. Dry ring of light: The ring is first a patch on the pier.",
+                  "2. Ring once worn: At the end the ring is connected with a particular person.",
+                  "3. Key set down: The speaker leaves the addressee’s key beneath the bell.",
+                  "4. Cold key: The key is still part of the scene at dawn and its temperature is stated.",
+                  "5. Bell as shelter: The first stanza places the key beneath the bell.",
+                  "6. Bell full of rain: The bell holds water at dawn."
+                ],
+                "ordered": false
+              },
+              {
+                "type": "list",
+                "items": [
+                  "1. Dry ring of light · 2. Ring once worn (Link): The repeated shape ties a public place to an intimate object.",
+                  "3. Key set down → 4. Cold key (Flow): In stanza two the object carries a sensory detail as well as a connection to “you”.",
+                  "5. Bell as shelter → 6. Bell full of rain (Flow): The bell shifts from a location for the key to a vessel for rain.",
+                  "5. Bell as shelter · 3. Key set down (Link): The key is placed beneath the bell."
+                ],
+                "ordered": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "reading-a-poem-closely-6"
+    }
+  }
+}

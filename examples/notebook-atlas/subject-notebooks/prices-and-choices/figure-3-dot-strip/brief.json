@@ -1,0 +1,234 @@
+{
+  "version": 2,
+  "id": "dot-strip-introductory",
+  "title": "Six shoppers can value the same item differently",
+  "objective": "Show each shopper’s stated maximum price for a used book, keeping both repeated answers.",
+  "task": {
+    "id": "dot-strip-introductory",
+    "need": "compare",
+    "prompt": "Show each shopper’s stated maximum price for a used book, keeping both repeated answers.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "offers"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "dot-strip-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Six shoppers can value the same item differently",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-0",
+      "text": "Amal",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-0",
+      "text": "Amal is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-1",
+      "text": "Bea",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-1",
+      "text": "Bea is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-2",
+      "text": "Cato",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-2",
+      "text": "Cato is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-3",
+      "text": "Dani",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-3",
+      "text": "Dani is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-4",
+      "text": "Emi",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-4",
+      "text": "Emi is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-5",
+      "text": "Fara",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-5",
+      "text": "Fara is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "offers",
+      "text": "Willingness to pay for one used book",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "row-0",
+      "label": "label-0",
+      "description": "note-0"
+    },
+    {
+      "id": "row-1",
+      "label": "label-1",
+      "description": "note-1"
+    },
+    {
+      "id": "row-2",
+      "label": "label-2",
+      "description": "note-2"
+    },
+    {
+      "id": "row-3",
+      "label": "label-3",
+      "description": "note-3"
+    },
+    {
+      "id": "row-4",
+      "label": "label-4",
+      "description": "note-4"
+    },
+    {
+      "id": "row-5",
+      "label": "label-5",
+      "description": "note-5"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "offers",
+      "claim": "offers",
+      "kind": "category",
+      "x": {
+        "label": "Shopper"
+      },
+      "y": {
+        "label": "Maximum price",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 3
+        },
+        {
+          "entity": "row-1",
+          "y": 5
+        },
+        {
+          "entity": "row-2",
+          "y": 5
+        },
+        {
+          "entity": "row-3",
+          "y": 7
+        },
+        {
+          "entity": "row-4",
+          "y": 7
+        },
+        {
+          "entity": "row-5",
+          "y": 9
+        }
+      ]
+    }
+  ]
+}

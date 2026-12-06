@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "task": "annotated-illustration-introductory",
+  "kind": "annotated-illustration",
+  "caption": "caption",
+  "fields": {
+    "asset": "leaf-section",
+    "description": "description",
+    "parts": [
+      "epidermis",
+      "palisade",
+      "spongy"
+    ],
+    "links": [],
+    "annotations": [
+      {
+        "entity": "epidermis",
+        "type": "callout"
+      },
+      {
+        "entity": "palisade",
+        "type": "callout"
+      },
+      {
+        "entity": "spongy",
+        "type": "callout"
+      }
+    ]
+  }
+}

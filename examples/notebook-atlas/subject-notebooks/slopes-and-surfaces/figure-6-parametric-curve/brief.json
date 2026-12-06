@@ -1,0 +1,391 @@
+{
+  "version": 2,
+  "id": "parametric-curve-advanced",
+  "title": "Two oscillators write a figure eight",
+  "objective": "For an electronics lab, trace this oscilloscope XY signal and show which way it moves through each lobe.",
+  "task": {
+    "id": "parametric-curve-advanced",
+    "need": "other",
+    "prompt": "For an electronics lab, trace this oscilloscope XY signal and show which way it moves through each lobe.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "parametric-curve-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Two oscillators write a figure eight",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "u",
+      "text": "4*sin(t)",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "v",
+      "text": "2*sin(2*t)",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-1-name",
+      "text": "Start",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-1-note",
+      "text": "Initial phase",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-2-name",
+      "text": "R1",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-2-note",
+      "text": "Right crest",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-3-name",
+      "text": "R2",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-3-note",
+      "text": "Maximum horizontal voltage",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-4-name",
+      "text": "R3",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-4-note",
+      "text": "Right trough",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-5-name",
+      "text": "Cross",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-5-note",
+      "text": "Passes the origin again",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-6-name",
+      "text": "L1",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-6-note",
+      "text": "Left crest",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-7-name",
+      "text": "L2",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-7-note",
+      "text": "Minimum horizontal voltage",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-8-name",
+      "text": "L3",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-8-note",
+      "text": "Left trough",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-9-name",
+      "text": "Return",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-9-note",
+      "text": "Completion of the first period",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "x",
+      "text": "Channel X",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "y",
+      "text": "Channel Y",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "point-1",
+      "label": "point-1-name",
+      "description": "point-1-note"
+    },
+    {
+      "id": "point-2",
+      "label": "point-2-name",
+      "description": "point-2-note"
+    },
+    {
+      "id": "point-3",
+      "label": "point-3-name",
+      "description": "point-3-note"
+    },
+    {
+      "id": "point-4",
+      "label": "point-4-name",
+      "description": "point-4-note"
+    },
+    {
+      "id": "point-5",
+      "label": "point-5-name",
+      "description": "point-5-note"
+    },
+    {
+      "id": "point-6",
+      "label": "point-6-name",
+      "description": "point-6-note"
+    },
+    {
+      "id": "point-7",
+      "label": "point-7-name",
+      "description": "point-7-note"
+    },
+    {
+      "id": "point-8",
+      "label": "point-8-name",
+      "description": "point-8-note"
+    },
+    {
+      "id": "point-9",
+      "label": "point-9-name",
+      "description": "point-9-note"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "x",
+      "claim": "x",
+      "kind": "category",
+      "x": {
+        "label": "Point"
+      },
+      "y": {
+        "label": "Component",
+        "unit": "V"
+      },
+      "rows": [
+        {
+          "entity": "point-1",
+          "y": 0
+        },
+        {
+          "entity": "point-2",
+          "y": 2.828427
+        },
+        {
+          "entity": "point-3",
+          "y": 4
+        },
+        {
+          "entity": "point-4",
+          "y": 2.828427
+        },
+        {
+          "entity": "point-5",
+          "y": 0
+        },
+        {
+          "entity": "point-6",
+          "y": -2.828427
+        },
+        {
+          "entity": "point-7",
+          "y": -4
+        },
+        {
+          "entity": "point-8",
+          "y": -2.828427
+        },
+        {
+          "entity": "point-9",
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "y",
+      "claim": "y",
+      "kind": "category",
+      "x": {
+        "label": "Point"
+      },
+      "y": {
+        "label": "Component",
+        "unit": "V"
+      },
+      "rows": [
+        {
+          "entity": "point-1",
+          "y": 0
+        },
+        {
+          "entity": "point-2",
+          "y": 2
+        },
+        {
+          "entity": "point-3",
+          "y": 0
+        },
+        {
+          "entity": "point-4",
+          "y": -2
+        },
+        {
+          "entity": "point-5",
+          "y": 0
+        },
+        {
+          "entity": "point-6",
+          "y": 2
+        },
+        {
+          "entity": "point-7",
+          "y": 0
+        },
+        {
+          "entity": "point-8",
+          "y": -2
+        },
+        {
+          "entity": "point-9",
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

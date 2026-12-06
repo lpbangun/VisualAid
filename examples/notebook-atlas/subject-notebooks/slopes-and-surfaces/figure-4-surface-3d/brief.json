@@ -1,0 +1,219 @@
+{
+  "version": 2,
+  "id": "surface-3d-introductory",
+  "title": "The bowl rises in every direction away from its centre",
+  "objective": "Secondary-school mathematics. Show how the height increases away from the origin. Use the contour floor to connect the landscape to nested rings.",
+  "task": {
+    "id": "surface-3d-introductory",
+    "need": "spatial",
+    "prompt": "Secondary-school mathematics. Show how the height increases away from the origin. Use the contour floor to connect the landscape to nested rings.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": [
+        "formula",
+        "x-domain",
+        "y-domain",
+        "x-measure",
+        "y-measure",
+        "z-measure",
+        "transect-0",
+        "transect-1",
+        "transect-2"
+      ]
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "surface-3d-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "The bowl rises in every direction away from its centre",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "formula",
+      "text": "x^2 + y^2",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "x-domain",
+      "text": "[-2, 2]",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "y-domain",
+      "text": "[-2, 2]",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "x-measure",
+      "text": "Horizontal position",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "y-measure",
+      "text": "Depth position",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "z-measure",
+      "text": "Height",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "transect-0",
+      "text": "-1",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "transect-1",
+      "text": "0",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "transect-2",
+      "text": "1",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "transect-0",
+      "claim": "transect-0",
+      "kind": "numeric",
+      "x": {
+        "label": "Horizontal position",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Height",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "x": -1,
+          "y": 2
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "id": "transect-1",
+      "claim": "transect-1",
+      "kind": "numeric",
+      "x": {
+        "label": "Horizontal position",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Height",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "x": -1,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "id": "transect-2",
+      "claim": "transect-2",
+      "kind": "numeric",
+      "x": {
+        "label": "Horizontal position",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Height",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "x": -1,
+          "y": 2
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 2
+        }
+      ]
+    }
+  ]
+}

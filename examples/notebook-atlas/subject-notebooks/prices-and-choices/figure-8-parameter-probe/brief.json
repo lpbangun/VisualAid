@@ -1,0 +1,514 @@
+{
+  "version": 2,
+  "id": "parameter-probe-advanced",
+  "title": "Three fee policies across account tiers",
+  "objective": "In a public-finance workshop, vary each office’s selected fee schedule independently. Find which office charges most at each account tier.",
+  "task": {
+    "id": "parameter-probe-advanced",
+    "need": "compare",
+    "prompt": "In a public-finance workshop, vary each office’s selected fee schedule independently. Find which office charges most at each account tier.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "a0"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "parameter-probe-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Three fee policies across account tiers",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-0",
+      "text": "Basic",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-0",
+      "text": "Basic is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-1",
+      "text": "Plus",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-1",
+      "text": "Plus is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-2",
+      "text": "Pro",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-2",
+      "text": "Pro is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-3",
+      "text": "Studio",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-3",
+      "text": "Studio is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-4",
+      "text": "Team",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-4",
+      "text": "Team is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-5",
+      "text": "Enterprise",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-5",
+      "text": "Enterprise is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a0",
+      "text": "North / Base",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a1",
+      "text": "North / Revised",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b0",
+      "text": "Central / Base",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b1",
+      "text": "Central / Revised",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "c0",
+      "text": "South / Base",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "c1",
+      "text": "South / Revised",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "base",
+      "text": "Base",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "revised",
+      "text": "Revised",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "office-a",
+      "text": "North schedule",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "office-b",
+      "text": "Central schedule",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "office-c",
+      "text": "South schedule",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "row-0",
+      "label": "label-0",
+      "description": "note-0"
+    },
+    {
+      "id": "row-1",
+      "label": "label-1",
+      "description": "note-1"
+    },
+    {
+      "id": "row-2",
+      "label": "label-2",
+      "description": "note-2"
+    },
+    {
+      "id": "row-3",
+      "label": "label-3",
+      "description": "note-3"
+    },
+    {
+      "id": "row-4",
+      "label": "label-4",
+      "description": "note-4"
+    },
+    {
+      "id": "row-5",
+      "label": "label-5",
+      "description": "note-5"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "a0",
+      "claim": "a0",
+      "kind": "category",
+      "x": {
+        "label": "Account tier"
+      },
+      "y": {
+        "label": "Monthly fee",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 0
+        },
+        {
+          "entity": "row-1",
+          "y": 10
+        },
+        {
+          "entity": "row-2",
+          "y": 25
+        },
+        {
+          "entity": "row-3",
+          "y": 33
+        },
+        {
+          "entity": "row-4",
+          "y": 48
+        },
+        {
+          "entity": "row-5",
+          "y": 85
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "claim": "a1",
+      "kind": "category",
+      "x": {
+        "label": "Account tier"
+      },
+      "y": {
+        "label": "Monthly fee",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 5
+        },
+        {
+          "entity": "row-1",
+          "y": 15
+        },
+        {
+          "entity": "row-2",
+          "y": 25
+        },
+        {
+          "entity": "row-3",
+          "y": 38
+        },
+        {
+          "entity": "row-4",
+          "y": 52
+        },
+        {
+          "entity": "row-5",
+          "y": 83
+        }
+      ]
+    },
+    {
+      "id": "b0",
+      "claim": "b0",
+      "kind": "category",
+      "x": {
+        "label": "Account tier"
+      },
+      "y": {
+        "label": "Monthly fee",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 5
+        },
+        {
+          "entity": "row-1",
+          "y": 10
+        },
+        {
+          "entity": "row-2",
+          "y": 25
+        },
+        {
+          "entity": "row-3",
+          "y": 36
+        },
+        {
+          "entity": "row-4",
+          "y": 54
+        },
+        {
+          "entity": "row-5",
+          "y": 82
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "claim": "b1",
+      "kind": "category",
+      "x": {
+        "label": "Account tier"
+      },
+      "y": {
+        "label": "Monthly fee",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 10
+        },
+        {
+          "entity": "row-1",
+          "y": 15
+        },
+        {
+          "entity": "row-2",
+          "y": 25
+        },
+        {
+          "entity": "row-3",
+          "y": 39
+        },
+        {
+          "entity": "row-4",
+          "y": 50
+        },
+        {
+          "entity": "row-5",
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "c0",
+      "claim": "c0",
+      "kind": "category",
+      "x": {
+        "label": "Account tier"
+      },
+      "y": {
+        "label": "Monthly fee",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 5
+        },
+        {
+          "entity": "row-1",
+          "y": 12
+        },
+        {
+          "entity": "row-2",
+          "y": 25
+        },
+        {
+          "entity": "row-3",
+          "y": 34
+        },
+        {
+          "entity": "row-4",
+          "y": 50
+        },
+        {
+          "entity": "row-5",
+          "y": 88
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "claim": "c1",
+      "kind": "category",
+      "x": {
+        "label": "Account tier"
+      },
+      "y": {
+        "label": "Monthly fee",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 3
+        },
+        {
+          "entity": "row-1",
+          "y": 8
+        },
+        {
+          "entity": "row-2",
+          "y": 25
+        },
+        {
+          "entity": "row-3",
+          "y": 39
+        },
+        {
+          "entity": "row-4",
+          "y": 54
+        },
+        {
+          "entity": "row-5",
+          "y": 89
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "prices-and-choices-7",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "prices-and-choices-7",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaSplitDiagram",
+            "revision": "47c84fa6ecc17606cf8e2d06bd6945298e12eba1f86b7f66376a9d742da6783a",
+            "spec": {
+              "caption": "A $3 tax wedge splits unevenly",
+              "data": {
+                "title": "Incidence relative to the $10 pre-tax price",
+                "unit": "$",
+                "total": "3 $",
+                "portions": [
+                  {
+                    "label": "Buyer price rise",
+                    "note": "Buyer price rise is one category in the source.",
+                    "value": 2,
+                    "start": 0,
+                    "end": 0.6666666666666666
+                  },
+                  {
+                    "label": "Seller net price fall",
+                    "note": "Seller net price fall is one category in the source.",
+                    "value": 1,
+                    "start": 0.6666666666666666,
+                    "end": 1
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Incidence relative to the $10 pre-tax price. Total: 3 $. Portions are listed in the same order as the block, left to right."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Part of the wedge",
+                  "Burden per unit ($)"
+                ],
+                "rows": [
+                  [
+                    "1. Buyer price rise",
+                    "2 $"
+                  ],
+                  [
+                    "2. Seller net price fall",
+                    "1 $"
+                  ]
+                ]
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Buyer price rise: Buyer price rise is one category in the source.",
+                  "Seller net price fall: Seller net price fall is one category in the source."
+                ],
+                "ordered": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "prices-and-choices-7"
+    }
+  }
+}

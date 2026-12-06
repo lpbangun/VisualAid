@@ -1,0 +1,189 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "how-a-language-model-reads-5",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "how-a-language-model-reads-5",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaHeatmap",
+            "revision": "30989b277db021433acf88ab23efddc8e50cd3217c27882ad7b2b1d549abb468",
+            "spec": {
+              "caption": "Which earlier words receive attention?",
+              "data": {
+                "x": {
+                  "label": "Key token"
+                },
+                "y": {
+                  "label": "Attention weight",
+                  "unit": "%"
+                },
+                "series": [
+                  "The",
+                  "blue",
+                  "kite",
+                  "rose"
+                ],
+                "rows": [
+                  {
+                    "label": "The",
+                    "values": [
+                      100,
+                      25,
+                      5,
+                      5
+                    ]
+                  },
+                  {
+                    "label": "blue",
+                    "values": [
+                      0,
+                      75,
+                      45,
+                      10
+                    ]
+                  },
+                  {
+                    "label": "kite",
+                    "values": [
+                      0,
+                      0,
+                      50,
+                      65
+                    ]
+                  },
+                  {
+                    "label": "rose",
+                    "values": [
+                      0,
+                      0,
+                      0,
+                      20
+                    ]
+                  }
+                ],
+                "seriesAxis": "Query token",
+                "orientation": "rows",
+                "texture": "auto",
+                "exact": [
+                  {
+                    "type": "paragraph",
+                    "text": "Attention weight (%)"
+                  },
+                  {
+                    "type": "table",
+                    "headers": [
+                      "Query token",
+                      "The",
+                      "blue",
+                      "kite",
+                      "rose"
+                    ],
+                    "rows": [
+                      [
+                        "The",
+                        "100%",
+                        "0%",
+                        "0%",
+                        "0%"
+                      ],
+                      [
+                        "blue",
+                        "25%",
+                        "75%",
+                        "0%",
+                        "0%"
+                      ],
+                      [
+                        "kite",
+                        "5%",
+                        "45%",
+                        "50%",
+                        "0%"
+                      ],
+                      [
+                        "rose",
+                        "5%",
+                        "10%",
+                        "65%",
+                        "20%"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Darker cells indicate higher values. In the texture view, larger dots indicate higher values. Exact values are available in the table."
+              },
+              {
+                "type": "paragraph",
+                "text": "Attention weight (%)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Query token",
+                  "The",
+                  "blue",
+                  "kite",
+                  "rose"
+                ],
+                "rows": [
+                  [
+                    "The",
+                    "100%",
+                    "0%",
+                    "0%",
+                    "0%"
+                  ],
+                  [
+                    "blue",
+                    "25%",
+                    "75%",
+                    "0%",
+                    "0%"
+                  ],
+                  [
+                    "kite",
+                    "5%",
+                    "45%",
+                    "50%",
+                    "0%"
+                  ],
+                  [
+                    "rose",
+                    "5%",
+                    "10%",
+                    "65%",
+                    "20%"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "how-a-language-model-reads-5"
+    }
+  }
+}

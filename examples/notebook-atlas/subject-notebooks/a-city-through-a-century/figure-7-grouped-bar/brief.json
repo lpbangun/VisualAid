@@ -1,0 +1,219 @@
+{
+  "version": 2,
+  "id": "grouped-bar-advanced",
+  "title": "The waterfront became easier to reach from some districts",
+  "objective": "Compare walking access to the fictional waterfront in two years using the same 15-minute threshold and district boundaries.",
+  "task": {
+    "id": "grouped-bar-advanced",
+    "need": "compare",
+    "prompt": "Compare walking access to the fictional waterfront in two years using the same 15-minute threshold and district boundaries.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "earlier"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "grouped-bar-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "The waterfront became easier to reach from some districts",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-0",
+      "text": "Old quay",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-0",
+      "text": "Old quay is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-1",
+      "text": "Town center",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-1",
+      "text": "Town center is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-2",
+      "text": "North bank",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-2",
+      "text": "North bank is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-3",
+      "text": "East freight yard",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-3",
+      "text": "East freight yard is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "earlier",
+      "text": "1986",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "later",
+      "text": "2006",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "row-0",
+      "label": "label-0",
+      "description": "note-0"
+    },
+    {
+      "id": "row-1",
+      "label": "label-1",
+      "description": "note-1"
+    },
+    {
+      "id": "row-2",
+      "label": "label-2",
+      "description": "note-2"
+    },
+    {
+      "id": "row-3",
+      "label": "label-3",
+      "description": "note-3"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "earlier",
+      "claim": "earlier",
+      "kind": "category",
+      "x": {
+        "label": "District"
+      },
+      "y": {
+        "label": "Residents within a 15-minute walk",
+        "unit": "%"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 70
+        },
+        {
+          "entity": "row-1",
+          "y": 42
+        },
+        {
+          "entity": "row-2",
+          "y": 22
+        },
+        {
+          "entity": "row-3",
+          "y": 12
+        }
+      ]
+    },
+    {
+      "id": "later",
+      "claim": "later",
+      "kind": "category",
+      "x": {
+        "label": "District"
+      },
+      "y": {
+        "label": "Residents within a 15-minute walk",
+        "unit": "%"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 84
+        },
+        {
+          "entity": "row-1",
+          "y": 68
+        },
+        {
+          "entity": "row-2",
+          "y": 22
+        },
+        {
+          "entity": "row-3",
+          "y": 10
+        }
+      ]
+    }
+  ]
+}

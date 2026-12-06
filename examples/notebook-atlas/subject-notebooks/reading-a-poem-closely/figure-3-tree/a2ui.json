@@ -1,0 +1,104 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "reading-a-poem-closely-3",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "reading-a-poem-closely-3",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaTree",
+            "revision": "c98cf41eff1eb09dccc8e43bb4e8128da9866af1d4b49fa2c2a9fe51ce8eacab",
+            "spec": {
+              "caption": "Two stanzas, two times of day",
+              "data": {
+                "layout": [
+                  {
+                    "id": "poem",
+                    "label": "Ring of Light",
+                    "description": "An original poem in two four-line stanzas.",
+                    "depth": 0,
+                    "incoming": null,
+                    "children": 2
+                  },
+                  {
+                    "id": "first",
+                    "label": "Stanza 1",
+                    "description": "A departure scene on a pier.",
+                    "depth": 1,
+                    "incoming": "The first stanza establishes the dusk scene.",
+                    "children": 1
+                  },
+                  {
+                    "id": "dusk",
+                    "label": "At dusk",
+                    "description": "At dusk the ferry folds its wing.",
+                    "depth": 2,
+                    "incoming": "This phrase opens the first stanza.",
+                    "children": 0
+                  },
+                  {
+                    "id": "second",
+                    "label": "Stanza 2",
+                    "description": "A second scene on the same waterfront, with a changed image of the harbor.",
+                    "depth": 1,
+                    "incoming": "The second stanza returns to the pier at dawn.",
+                    "children": 1
+                  },
+                  {
+                    "id": "dawn",
+                    "label": "At dawn",
+                    "description": "At dawn the bell is full of rain.",
+                    "depth": 2,
+                    "incoming": "This phrase opens the second stanza.",
+                    "children": 0
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "list",
+                "items": [
+                  "Ring of Light: An original poem in two four-line stanzas.",
+                  "Stanza 1: A departure scene on a pier.",
+                  "At dusk: At dusk the ferry folds its wing.",
+                  "Stanza 2: A second scene on the same waterfront, with a changed image of the harbor.",
+                  "At dawn: At dawn the bell is full of rain."
+                ],
+                "ordered": false
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Stanza 1 · Ring of Light (Inside): The first stanza establishes the dusk scene.",
+                  "Stanza 2 · Ring of Light (Inside): The second stanza returns to the pier at dawn.",
+                  "At dusk · Stanza 1 (Inside): This phrase opens the first stanza.",
+                  "At dawn · Stanza 2 (Inside): This phrase opens the second stanza."
+                ],
+                "ordered": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "reading-a-poem-closely-3"
+    }
+  }
+}

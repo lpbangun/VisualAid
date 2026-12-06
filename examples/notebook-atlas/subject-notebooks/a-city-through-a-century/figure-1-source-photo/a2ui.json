@@ -1,0 +1,65 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "a-city-through-a-century-1",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/media/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "a-city-through-a-century-1",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaSourcePhoto",
+            "revision": "a002af887cb585f9fab393840a2044303358b08a5880c0211944f8213c17b5a2",
+            "spec": {
+              "caption": "San Francisco after the 1906 earthquake",
+              "data": {
+                "media": {
+                  "id": "san-francisco-1906",
+                  "width": 1920,
+                  "height": 754,
+                  "lane": "source",
+                  "credit": {
+                    "creator": "George R. Lawrence (1869-1938), George R. Lawrence Co.",
+                    "licence": "Public domain",
+                    "source": "https://commons.wikimedia.org/wiki/File:San_Francisco_in_ruin_edit2.jpg",
+                    "title": "San Francisco in ruin edit2.jpg",
+                    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+                  }
+                },
+                "description": "In this aerial panorama, burnt blocks in the foreground give way to the waterfront and bay."
+              },
+              "assets": [
+                "san-francisco-1906"
+              ],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "In this aerial panorama, burnt blocks in the foreground give way to the waterfront and bay."
+              },
+              {
+                "type": "paragraph",
+                "text": "Source photo. San Francisco in ruin edit2.jpg. Creator: George R. Lawrence (1869-1938), George R. Lawrence Co.. Licence: Public domain (https://creativecommons.org/publicdomain/mark/1.0/). Source: https://commons.wikimedia.org/wiki/File:San_Francisco_in_ruin_edit2.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "a-city-through-a-century-1"
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "a-city-through-a-century-4",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "a-city-through-a-century-4",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaStackedBar",
+            "revision": "36dc5ca1f30ecc281d22049fda4f87dd7fa064dee31520e53302041468a976ca",
+            "spec": {
+              "caption": "What took up the same waterfront strip?",
+              "data": {
+                "x": {
+                  "label": "Survey year"
+                },
+                "y": {
+                  "label": "Mapped area",
+                  "unit": "ha"
+                },
+                "series": [
+                  "Cargo",
+                  "Housing",
+                  "Public space"
+                ],
+                "rows": [
+                  {
+                    "label": "1946",
+                    "entity": "row-0",
+                    "values": [
+                      39,
+                      12,
+                      9
+                    ]
+                  },
+                  {
+                    "label": "1986",
+                    "entity": "row-1",
+                    "values": [
+                      17,
+                      20,
+                      23
+                    ]
+                  },
+                  {
+                    "label": "2006",
+                    "entity": "row-2",
+                    "values": [
+                      8,
+                      20,
+                      32
+                    ]
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Mapped area (ha)"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Survey year",
+                  "Cargo",
+                  "Housing",
+                  "Public space",
+                  "Total"
+                ],
+                "rows": [
+                  [
+                    "1946",
+                    "39 ha",
+                    "12 ha",
+                    "9 ha",
+                    "60 ha"
+                  ],
+                  [
+                    "1986",
+                    "17 ha",
+                    "20 ha",
+                    "23 ha",
+                    "60 ha"
+                  ],
+                  [
+                    "2006",
+                    "8 ha",
+                    "20 ha",
+                    "32 ha",
+                    "60 ha"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "a-city-through-a-century-4"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "task": "routing-advanced",
+  "kind": "routing",
+  "caption": "caption",
+  "fields": {
+    "input": "input",
+    "options": [
+      {
+        "relation": "route-a",
+        "selected": false
+      },
+      {
+        "relation": "route-b",
+        "selected": true
+      },
+      {
+        "relation": "route-c",
+        "selected": false
+      },
+      {
+        "relation": "route-d",
+        "selected": false
+      },
+      {
+        "relation": "route-e",
+        "selected": true
+      },
+      {
+        "relation": "route-f",
+        "selected": false
+      }
+    ],
+    "scores": "gate"
+  }
+}

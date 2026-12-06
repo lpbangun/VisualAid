@@ -1,0 +1,273 @@
+{
+  "version": 2,
+  "id": "embedding-plot-introductory",
+  "title": "Word pairs move in a similar direction",
+  "objective": "For a first NLP lesson, use these toy coordinates to show which words are close and compare the two ordered offsets. Do not imply these are measured model outputs.",
+  "task": {
+    "id": "embedding-plot-introductory",
+    "need": "other",
+    "prompt": "For a first NLP lesson, use these toy coordinates to show which words are close and compare the two ordered offsets. Do not imply these are measured model outputs.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "embedding-plot-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Word pairs move in a similar direction",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "analogy",
+      "text": "The two ordered pairs have the same projected offset in this toy embedding.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-1-name",
+      "text": "boy",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-1-note",
+      "text": "Toy point for boy",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-2-name",
+      "text": "girl",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-2-note",
+      "text": "Toy point for girl",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-3-name",
+      "text": "man",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-3-note",
+      "text": "Toy point for man",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-4-name",
+      "text": "woman",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-4-note",
+      "text": "Toy point for woman",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "group-1-name",
+      "text": "Children",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "group-1-note",
+      "text": "The two child words",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "group-2-name",
+      "text": "Adults",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "group-2-note",
+      "text": "The two adult words",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "x",
+      "text": "Axis 1",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "y",
+      "text": "Axis 2",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "point-1",
+      "label": "point-1-name",
+      "description": "point-1-note"
+    },
+    {
+      "id": "point-2",
+      "label": "point-2-name",
+      "description": "point-2-note"
+    },
+    {
+      "id": "point-3",
+      "label": "point-3-name",
+      "description": "point-3-note"
+    },
+    {
+      "id": "point-4",
+      "label": "point-4-name",
+      "description": "point-4-note"
+    },
+    {
+      "id": "group-1",
+      "label": "group-1-name",
+      "description": "group-1-note"
+    },
+    {
+      "id": "group-2",
+      "label": "group-2-name",
+      "description": "group-2-note"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "x",
+      "claim": "x",
+      "kind": "category",
+      "x": {
+        "label": "Point"
+      },
+      "y": {
+        "label": "Component",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "entity": "point-1",
+          "y": -3
+        },
+        {
+          "entity": "point-2",
+          "y": -3
+        },
+        {
+          "entity": "point-3",
+          "y": 2
+        },
+        {
+          "entity": "point-4",
+          "y": 2
+        }
+      ]
+    },
+    {
+      "id": "y",
+      "claim": "y",
+      "kind": "category",
+      "x": {
+        "label": "Point"
+      },
+      "y": {
+        "label": "Component",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "entity": "point-1",
+          "y": -1
+        },
+        {
+          "entity": "point-2",
+          "y": 1
+        },
+        {
+          "entity": "point-3",
+          "y": -1
+        },
+        {
+          "entity": "point-4",
+          "y": 1
+        }
+      ]
+    }
+  ]
+}

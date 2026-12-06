@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "task": "system-3d-introductory",
+  "kind": "system-3d",
+  "caption": "caption",
+  "fields": {
+    "parts": [
+      {
+        "entity": "board",
+        "shape": "board",
+        "at": [
+          0,
+          0,
+          0.04
+        ],
+        "size": [
+          5.95,
+          4.4,
+          0.2
+        ],
+        "material": "neutral"
+      },
+      {
+        "entity": "feed",
+        "shape": "terminal",
+        "at": [
+          -1.72,
+          1.66,
+          0.35
+        ],
+        "size": [
+          0.68,
+          0.6,
+          0.47
+        ],
+        "material": "amber"
+      },
+      {
+        "entity": "main",
+        "shape": "breaker",
+        "at": [
+          0,
+          0.47,
+          0.49
+        ],
+        "size": [
+          1.21,
+          1.22,
+          0.7
+        ],
+        "material": "orange"
+      },
+      {
+        "entity": "light",
+        "shape": "breaker",
+        "at": [
+          -1.56,
+          -1.29,
+          0.47
+        ],
+        "size": [
+          0.98,
+          1.32,
+          0.66
+        ],
+        "material": "teal"
+      },
+      {
+        "entity": "socket",
+        "shape": "breaker",
+        "at": [
+          1.56,
+          -1.29,
+          0.47
+        ],
+        "size": [
+          0.98,
+          1.32,
+          0.66
+        ],
+        "material": "violet"
+      }
+    ],
+    "connections": [
+      {
+        "relation": "incoming",
+        "conduit": "wire",
+        "radius": 0.071,
+        "start": [
+          0.44,
+          0,
+          0
+        ],
+        "end": [
+          0,
+          0.44,
+          -0.18
+        ],
+        "via": [
+          [
+            0,
+            1.66,
+            0.35
+          ]
+        ],
+        "material": "amber"
+      },
+      {
+        "relation": "lights",
+        "conduit": "wire",
+        "radius": 0.071,
+        "start": [
+          -0.19,
+          -0.48,
+          -0.15
+        ],
+        "end": [
+          0,
+          0.46,
+          -0.16
+        ],
+        "via": [
+          [
+            -0.23,
+            -0.36,
+            0.36
+          ],
+          [
+            -1.56,
+            -0.36,
+            0.36
+          ]
+        ],
+        "material": "teal"
+      },
+      {
+        "relation": "sockets",
+        "conduit": "wire",
+        "radius": 0.071,
+        "start": [
+          0.19,
+          -0.48,
+          -0.15
+        ],
+        "end": [
+          0,
+          0.46,
+          -0.16
+        ],
+        "via": [
+          [
+            0.23,
+            -0.36,
+            0.36
+          ],
+          [
+            1.56,
+            -0.36,
+            0.36
+          ]
+        ],
+        "material": "violet"
+      }
+    ],
+    "states": [
+      {
+        "label": "state-0-label",
+        "note": "state-0-note",
+        "highlight": [
+          "feed",
+          "main",
+          "light",
+          "socket"
+        ],
+        "live": [
+          "incoming",
+          "lights",
+          "sockets"
+        ]
+      },
+      {
+        "label": "state-1-label",
+        "note": "state-1-note",
+        "highlight": [
+          "feed",
+          "main",
+          "socket"
+        ],
+        "live": [
+          "incoming",
+          "sockets"
+        ]
+      },
+      {
+        "label": "state-2-label",
+        "note": "state-2-note",
+        "highlight": [
+          "feed"
+        ],
+        "live": [
+          "incoming"
+        ]
+      }
+    ],
+    "order": {
+      "sequence": [
+        "stage-0",
+        "stage-1",
+        "stage-2"
+      ],
+      "links": [
+        "advance-0",
+        "advance-1"
+      ]
+    }
+  }
+}

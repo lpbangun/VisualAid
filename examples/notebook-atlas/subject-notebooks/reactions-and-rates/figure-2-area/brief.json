@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "id": "area-introductory",
+  "title": "Gas collects, then the reaction slows",
+  "objective": "Show how the volume of gas collected during a fizzing reaction accumulates and levels off.",
+  "task": {
+    "id": "area-introductory",
+    "need": "trend",
+    "prompt": "Show how the volume of gas collected during a fizzing reaction accumulates and levels off.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "gas"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "area-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Gas collects, then the reaction slows",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "gas",
+      "text": "Illustrative gas collection",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "gas",
+      "claim": "gas",
+      "kind": "numeric",
+      "x": {
+        "label": "Elapsed time",
+        "unit": "s"
+      },
+      "y": {
+        "label": "Collected gas volume",
+        "unit": "mL"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 23
+        },
+        {
+          "x": 20,
+          "y": 42
+        },
+        {
+          "x": 30,
+          "y": 53
+        },
+        {
+          "x": 40,
+          "y": 57
+        },
+        {
+          "x": 50,
+          "y": 58
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "task": "tree-introductory",
+  "kind": "tree",
+  "caption": "caption",
+  "fields": {
+    "relationships": [
+      "connection-1",
+      "connection-2",
+      "connection-3",
+      "connection-4"
+    ]
+  }
+}

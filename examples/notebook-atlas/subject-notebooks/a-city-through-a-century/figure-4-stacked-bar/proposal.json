@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "task": "stacked-bar-introductory",
+  "kind": "stacked-bar",
+  "caption": "caption",
+  "fields": {
+    "datasets": [
+      "cargo",
+      "homes",
+      "public"
+    ]
+  }
+}

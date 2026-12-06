@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "task": "image-grid-advanced",
+  "kind": "image-grid",
+  "caption": "caption",
+  "fields": {
+    "asset": "historic-map",
+    "description": "description",
+    "basis": {
+      "sha256": "b4ba5c63a38b8946f71f42f111905d2301599283b364ae00b1705c83890149e9",
+      "width": 1920,
+      "height": 1463
+    },
+    "rows": 4,
+    "columns": 4,
+    "cells": [
+      {
+        "row": 2,
+        "column": 2,
+        "entity": "patch-0"
+      },
+      {
+        "row": 2,
+        "column": 3,
+        "entity": "patch-1"
+      }
+    ],
+    "patchMap": {
+      "dataset": "row-masks",
+      "columns": "column-count",
+      "states": [
+        "plain",
+        "named"
+      ]
+    }
+  }
+}

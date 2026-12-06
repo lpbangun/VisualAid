@@ -1,0 +1,267 @@
+{
+  "version": 2,
+  "id": "parameter-probe-advanced",
+  "title": "The same surface slopes differently by direction",
+  "objective": "Choose a compass direction and compare the signed change in height per metre traveled on three model planes.",
+  "task": {
+    "id": "parameter-probe-advanced",
+    "need": "compare",
+    "prompt": "Choose a compass direction and compare the signed change in height per metre traveled on three model planes.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "east"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "parameter-probe-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "The same surface slopes differently by direction",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-0",
+      "text": "Plane A",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-0",
+      "text": "Plane A is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-1",
+      "text": "Plane B",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-1",
+      "text": "Plane B is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-2",
+      "text": "Plane C",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "note-2",
+      "text": "Plane C is one category in the source.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "east",
+      "text": "East",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "north",
+      "text": "North",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "west",
+      "text": "West",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "south",
+      "text": "South",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "direction",
+      "text": "Direction of travel",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "row-0",
+      "label": "label-0",
+      "description": "note-0"
+    },
+    {
+      "id": "row-1",
+      "label": "label-1",
+      "description": "note-1"
+    },
+    {
+      "id": "row-2",
+      "label": "label-2",
+      "description": "note-2"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "east",
+      "claim": "east",
+      "kind": "category",
+      "x": {
+        "label": "Model surface"
+      },
+      "y": {
+        "label": "Directional slope",
+        "unit": "m/m"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 3
+        },
+        {
+          "entity": "row-1",
+          "y": -4
+        },
+        {
+          "entity": "row-2",
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "north",
+      "claim": "north",
+      "kind": "category",
+      "x": {
+        "label": "Model surface"
+      },
+      "y": {
+        "label": "Directional slope",
+        "unit": "m/m"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": 4
+        },
+        {
+          "entity": "row-1",
+          "y": 3
+        },
+        {
+          "entity": "row-2",
+          "y": -5
+        }
+      ]
+    },
+    {
+      "id": "west",
+      "claim": "west",
+      "kind": "category",
+      "x": {
+        "label": "Model surface"
+      },
+      "y": {
+        "label": "Directional slope",
+        "unit": "m/m"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": -3
+        },
+        {
+          "entity": "row-1",
+          "y": 4
+        },
+        {
+          "entity": "row-2",
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "south",
+      "claim": "south",
+      "kind": "category",
+      "x": {
+        "label": "Model surface"
+      },
+      "y": {
+        "label": "Directional slope",
+        "unit": "m/m"
+      },
+      "rows": [
+        {
+          "entity": "row-0",
+          "y": -4
+        },
+        {
+          "entity": "row-1",
+          "y": -3
+        },
+        {
+          "entity": "row-2",
+          "y": 5
+        }
+      ]
+    }
+  ]
+}

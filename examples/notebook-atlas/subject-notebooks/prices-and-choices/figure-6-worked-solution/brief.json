@@ -1,0 +1,279 @@
+{
+  "version": 2,
+  "id": "worked-solution-advanced",
+  "title": "Midpoint elasticity from two observations",
+  "objective": "Economics: make the midpoint denominators and the sign of price elasticity traceable from the two observations.",
+  "task": {
+    "id": "worked-solution-advanced",
+    "need": "process",
+    "prompt": "Economics: make the midpoint denominators and the sign of price elasticity traceable from the two observations.",
+    "keep": {
+      "entities": [
+        "part-0",
+        "part-1",
+        "part-2",
+        "part-3",
+        "part-4",
+        "part-5"
+      ],
+      "relationships": [
+        "edge-0",
+        "edge-1",
+        "edge-2",
+        "edge-3",
+        "edge-4"
+      ],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "worked-solution-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Midpoint elasticity from two observations",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-0",
+      "text": "(P₁, Q₁) = (8, 120)",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "description-0",
+      "text": "The initial price is $8 and demand is 120 units.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-1",
+      "text": "(P₂, Q₂) = (12, 80)",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "description-1",
+      "text": "The new price is $12 and demand is 80 units.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-2",
+      "text": "ΔP/P̄ = 4/10 = 0.4",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "description-2",
+      "text": "Price rises by 40% of its midpoint value.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-3",
+      "text": "ΔQ/Q̄ = −40/100 = −0.4",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "description-3",
+      "text": "Quantity falls by 40% of its midpoint value.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-4",
+      "text": "E = −0.4 ÷ 0.4",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "description-4",
+      "text": "Use the signed quantity change over the price change.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "label-5",
+      "text": "E = −1",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "description-5",
+      "text": "The magnitude is 1: demand is unit elastic over this interval.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "edge-0",
+      "text": "Compare the two observations.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "edge-1",
+      "text": "Divide the $4 increase by the $10 midpoint price.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "edge-2",
+      "text": "Now divide the 40-unit drop by the 100-unit midpoint quantity.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "edge-3",
+      "text": "The two changes now have comparable denominators.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "edge-4",
+      "text": "Evaluate the ratio without dropping the sign.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "part-0",
+      "label": "label-0",
+      "description": "description-0"
+    },
+    {
+      "id": "part-1",
+      "label": "label-1",
+      "description": "description-1"
+    },
+    {
+      "id": "part-2",
+      "label": "label-2",
+      "description": "description-2"
+    },
+    {
+      "id": "part-3",
+      "label": "label-3",
+      "description": "description-3"
+    },
+    {
+      "id": "part-4",
+      "label": "label-4",
+      "description": "description-4"
+    },
+    {
+      "id": "part-5",
+      "label": "label-5",
+      "description": "description-5"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "edge-0",
+      "kind": "flow",
+      "from": "part-0",
+      "to": "part-1",
+      "claim": "edge-0"
+    },
+    {
+      "id": "edge-1",
+      "kind": "flow",
+      "from": "part-1",
+      "to": "part-2",
+      "claim": "edge-1"
+    },
+    {
+      "id": "edge-2",
+      "kind": "flow",
+      "from": "part-2",
+      "to": "part-3",
+      "claim": "edge-2"
+    },
+    {
+      "id": "edge-3",
+      "kind": "flow",
+      "from": "part-3",
+      "to": "part-4",
+      "claim": "edge-3"
+    },
+    {
+      "id": "edge-4",
+      "kind": "flow",
+      "from": "part-4",
+      "to": "part-5",
+      "claim": "edge-4"
+    }
+  ],
+  "datasets": []
+}

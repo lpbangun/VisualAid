@@ -1,0 +1,245 @@
+{
+  "version": 2,
+  "id": "relation-list-advanced",
+  "title": "Three city records answer different questions",
+  "objective": "Connect the fictional city’s historical questions to the source that would answer each one.",
+  "task": {
+    "id": "relation-list-advanced",
+    "need": "other",
+    "prompt": "Connect the fictional city’s historical questions to the source that would answer each one.",
+    "keep": {
+      "entities": [
+        "map",
+        "register",
+        "jobs",
+        "land",
+        "growth",
+        "employment"
+      ],
+      "relationships": [
+        "connection-1",
+        "connection-2",
+        "connection-3"
+      ],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "relation-list-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Three city records answer different questions",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "map-name",
+      "text": "Land-use survey",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "map-note",
+      "text": "The survey measures how many hectares each use covers.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "register-name",
+      "text": "Population register",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "register-note",
+      "text": "The register counts residents within the city boundary.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "jobs-name",
+      "text": "Workplace register",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "jobs-note",
+      "text": "The workplace register counts jobs where the work takes place.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "land-name",
+      "text": "Space for public use",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "land-note",
+      "text": "A question about a change in how land is used.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "growth-name",
+      "text": "Population growth",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "growth-note",
+      "text": "A question about how many people live in the city.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "employment-name",
+      "text": "Job relocation",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "employment-note",
+      "text": "A question about which districts contain jobs.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-1",
+      "text": "Compare mapped hectares in the same boundary.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-2",
+      "text": "Compare resident counts in the same boundary.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "connection-3",
+      "text": "Compare job counts by workplace district.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "map",
+      "label": "map-name",
+      "description": "map-note"
+    },
+    {
+      "id": "register",
+      "label": "register-name",
+      "description": "register-note"
+    },
+    {
+      "id": "jobs",
+      "label": "jobs-name",
+      "description": "jobs-note"
+    },
+    {
+      "id": "land",
+      "label": "land-name",
+      "description": "land-note"
+    },
+    {
+      "id": "growth",
+      "label": "growth-name",
+      "description": "growth-note"
+    },
+    {
+      "id": "employment",
+      "label": "employment-name",
+      "description": "employment-note"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "connection-1",
+      "from": "map",
+      "to": "land",
+      "kind": "linked",
+      "claim": "connection-1"
+    },
+    {
+      "id": "connection-2",
+      "from": "register",
+      "to": "growth",
+      "kind": "linked",
+      "claim": "connection-2"
+    },
+    {
+      "id": "connection-3",
+      "from": "jobs",
+      "to": "employment",
+      "kind": "linked",
+      "claim": "connection-3"
+    }
+  ],
+  "datasets": []
+}

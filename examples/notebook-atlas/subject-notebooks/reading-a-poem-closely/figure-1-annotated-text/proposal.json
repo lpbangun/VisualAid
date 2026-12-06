@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "task": "annotated-text-introductory",
+  "kind": "annotated-text",
+  "caption": "caption",
+  "fields": {
+    "passage": "passage",
+    "annotations": [
+      "time",
+      "sight",
+      "gesture"
+    ]
+  }
+}

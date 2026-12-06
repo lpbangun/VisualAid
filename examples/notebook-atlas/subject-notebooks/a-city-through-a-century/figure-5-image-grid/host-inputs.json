@@ -1,0 +1,9 @@
+{
+  "media": [
+    {
+      "id": "historic-map",
+      "file": "../../media/historic-map/image.jpg",
+      "record": "../../media/historic-map/record.json"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "how-a-language-model-reads-3",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "how-a-language-model-reads-3",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaFlow",
+            "revision": "9dc89d113278722a767d07da926295ba0e5add67fb79cfc3bdb08b7ad88a5b29",
+            "spec": {
+              "caption": "From the prompt to one more token",
+              "data": {
+                "steps": [
+                  {
+                    "id": "part-0",
+                    "label": "Tokenize",
+                    "description": "Map the text to an ordered sequence of token IDs."
+                  },
+                  {
+                    "id": "part-1",
+                    "label": "Read in context",
+                    "description": "Build a representation for each position from the tokens it can attend to."
+                  },
+                  {
+                    "id": "part-2",
+                    "label": "Score candidates",
+                    "description": "Turn the final position’s scores into next-token probabilities."
+                  },
+                  {
+                    "id": "part-3",
+                    "label": "Append a token",
+                    "description": "Choose one candidate and add it to the context for the next prediction."
+                  }
+                ],
+                "edges": [
+                  "The IDs stand for text pieces in order.",
+                  "The final position supplies the context for scoring.",
+                  "The selection rule uses the score distribution."
+                ],
+                "alt": [
+                  {
+                    "type": "list",
+                    "items": [
+                      "Tokenize — Map the text to an ordered sequence of token IDs. The IDs stand for text pieces in order.",
+                      "Read in context — Build a representation for each position from the tokens it can attend to. The final position supplies the context for scoring.",
+                      "Score candidates — Turn the final position’s scores into next-token probabilities. The selection rule uses the score distribution.",
+                      "Append a token — Choose one candidate and add it to the context for the next prediction."
+                    ],
+                    "ordered": true
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "list",
+                "items": [
+                  "Tokenize — Map the text to an ordered sequence of token IDs. The IDs stand for text pieces in order.",
+                  "Read in context — Build a representation for each position from the tokens it can attend to. The final position supplies the context for scoring.",
+                  "Score candidates — Turn the final position’s scores into next-token probabilities. The selection rule uses the score distribution.",
+                  "Append a token — Choose one candidate and add it to the context for the next prediction."
+                ],
+                "ordered": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "how-a-language-model-reads-3"
+    }
+  }
+}

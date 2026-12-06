@@ -1,0 +1,136 @@
+{
+  "version": 2,
+  "id": "multi-line-advanced",
+  "title": "A catalyst changes the energy barrier",
+  "objective": "Compare illustrative catalyzed and uncatalyzed energy paths over the same net reaction.",
+  "task": {
+    "id": "multi-line-advanced",
+    "need": "trend",
+    "prompt": "Compare illustrative catalyzed and uncatalyzed energy paths over the same net reaction.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    },
+    "dataset": "uncatalyzed"
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "multi-line-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "A catalyst changes the energy barrier",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "uncatalyzed",
+      "text": "Uncatalyzed path",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "catalyzed",
+      "text": "Catalyzed path",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "uncatalyzed",
+      "claim": "uncatalyzed",
+      "kind": "numeric",
+      "x": {
+        "label": "Reaction progress",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Relative energy",
+        "unit": "kJ/mol"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 30
+        },
+        {
+          "x": 0.25,
+          "y": 59
+        },
+        {
+          "x": 0.5,
+          "y": 88
+        },
+        {
+          "x": 0.75,
+          "y": 47
+        },
+        {
+          "x": 1,
+          "y": 15
+        }
+      ]
+    },
+    {
+      "id": "catalyzed",
+      "claim": "catalyzed",
+      "kind": "numeric",
+      "x": {
+        "label": "Reaction progress",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Relative energy",
+        "unit": "kJ/mol"
+      },
+      "rows": [
+        {
+          "x": 0,
+          "y": 30
+        },
+        {
+          "x": 0.25,
+          "y": 47
+        },
+        {
+          "x": 0.5,
+          "y": 55
+        },
+        {
+          "x": 0.75,
+          "y": 32
+        },
+        {
+          "x": 1,
+          "y": 15
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "how-a-language-model-reads-7",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "how-a-language-model-reads-7",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaRouting",
+            "revision": "bd8bab70eb800557b9c09567868a421dd156ff050d4ea994a82953679662e630",
+            "spec": {
+              "caption": "Two experts receive a single token",
+              "data": {
+                "source": {
+                  "id": "input",
+                  "label": "Token 17",
+                  "description": "The router scores six experts for this token."
+                },
+                "choices": [
+                  {
+                    "id": "a",
+                    "label": "Expert A",
+                    "description": "Candidate expert.",
+                    "relation": "route-a",
+                    "selected": false,
+                    "note": "A is below the two winning scores.",
+                    "score": 0.06
+                  },
+                  {
+                    "id": "b",
+                    "label": "Expert B",
+                    "description": "Second-highest score.",
+                    "relation": "route-b",
+                    "selected": true,
+                    "note": "The gate sends the token to B.",
+                    "score": 0.32
+                  },
+                  {
+                    "id": "c",
+                    "label": "Expert C",
+                    "description": "Candidate expert.",
+                    "relation": "route-c",
+                    "selected": false,
+                    "note": "C is below the two winning scores.",
+                    "score": 0.12
+                  },
+                  {
+                    "id": "d",
+                    "label": "Expert D",
+                    "description": "Candidate expert.",
+                    "relation": "route-d",
+                    "selected": false,
+                    "note": "D is below the two winning scores.",
+                    "score": 0.03
+                  },
+                  {
+                    "id": "e",
+                    "label": "Expert E",
+                    "description": "Highest score.",
+                    "relation": "route-e",
+                    "selected": true,
+                    "note": "The gate sends the token to E.",
+                    "score": 0.4
+                  },
+                  {
+                    "id": "f",
+                    "label": "Expert F",
+                    "description": "Candidate expert.",
+                    "relation": "route-f",
+                    "selected": false,
+                    "note": "F is below the two winning scores.",
+                    "score": 0.07
+                  }
+                ]
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "Token 17 — The router scores six experts for this token."
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Not selected: Expert A — Candidate expert. Gate score 0.06 on a 0–1 scale. A is below the two winning scores.",
+                  "Selected: Expert B — Second-highest score. Gate score 0.32 on a 0–1 scale. The gate sends the token to B.",
+                  "Not selected: Expert C — Candidate expert. Gate score 0.12 on a 0–1 scale. C is below the two winning scores.",
+                  "Not selected: Expert D — Candidate expert. Gate score 0.03 on a 0–1 scale. D is below the two winning scores.",
+                  "Selected: Expert E — Highest score. Gate score 0.40 on a 0–1 scale. The gate sends the token to E.",
+                  "Not selected: Expert F — Candidate expert. Gate score 0.07 on a 0–1 scale. F is below the two winning scores."
+                ],
+                "ordered": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "how-a-language-model-reads-7"
+    }
+  }
+}

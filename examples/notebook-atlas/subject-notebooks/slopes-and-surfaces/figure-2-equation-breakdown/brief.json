@@ -1,0 +1,182 @@
+{
+  "version": 2,
+  "id": "equation-breakdown-introductory",
+  "title": "Steepness and reference height",
+  "objective": "Distinguish the coefficient that sets a line’s slope from the term that sets its height at x = 0.",
+  "task": {
+    "id": "equation-breakdown-introductory",
+    "need": "other",
+    "prompt": "Distinguish the coefficient that sets a line’s slope from the term that sets its height at x = 0.",
+    "keep": {
+      "entities": [
+        "term-0",
+        "term-1",
+        "term-2",
+        "term-3"
+      ],
+      "relationships": [],
+      "claims": [
+        "formula"
+      ]
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "equation-breakdown-introductory",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Steepness and reference height",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "formula",
+      "text": "y = m*x + b",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "term-0-label",
+      "text": "y",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "term-0-meaning",
+      "text": "The height at a chosen horizontal position.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "term-1-label",
+      "text": "m",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "term-1-meaning",
+      "text": "The change in height for each unit of horizontal distance. Negative m means the line descends to the right.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "term-2-label",
+      "text": "x",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "term-2-meaning",
+      "text": "The signed horizontal distance from the reference position.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "term-3-label",
+      "text": "b",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "term-3-meaning",
+      "text": "The height at the reference position x = 0.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-title",
+      "text": "Line equation terms",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-header-0",
+      "text": "Term",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "table-header-1",
+      "text": "Meaning",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "term-0",
+      "label": "term-0-label",
+      "description": "term-0-meaning"
+    },
+    {
+      "id": "term-1",
+      "label": "term-1-label",
+      "description": "term-1-meaning"
+    },
+    {
+      "id": "term-2",
+      "label": "term-2-label",
+      "description": "term-2-meaning"
+    },
+    {
+      "id": "term-3",
+      "label": "term-3-label",
+      "description": "term-3-meaning"
+    }
+  ],
+  "relationships": [],
+  "datasets": []
+}

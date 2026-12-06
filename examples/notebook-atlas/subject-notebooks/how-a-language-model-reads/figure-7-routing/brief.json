@@ -1,0 +1,370 @@
+{
+  "version": 2,
+  "id": "routing-advanced",
+  "title": "Two experts receive a single token",
+  "objective": "In this toy sparse mixture-of-experts layer, identify the two experts chosen by the gate and the experts it leaves idle.",
+  "task": {
+    "id": "routing-advanced",
+    "need": "process",
+    "prompt": "In this toy sparse mixture-of-experts layer, identify the two experts chosen by the gate and the experts it leaves idle.",
+    "keep": {
+      "entities": [
+        "input",
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "relationships": [
+        "route-a",
+        "route-b",
+        "route-c",
+        "route-d",
+        "route-e",
+        "route-f"
+      ],
+      "claims": [
+        "gate-score"
+      ]
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "routing-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Two experts receive a single token",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "gate-score",
+      "text": "Gate scores for this token",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "input-label",
+      "text": "Token 17",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "input-description",
+      "text": "The router scores six experts for this token.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a-label",
+      "text": "Expert A",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a-description",
+      "text": "Candidate expert.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b-label",
+      "text": "Expert B",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b-description",
+      "text": "Second-highest score.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "c-label",
+      "text": "Expert C",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "c-description",
+      "text": "Candidate expert.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "d-label",
+      "text": "Expert D",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "d-description",
+      "text": "Candidate expert.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "e-label",
+      "text": "Expert E",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "e-description",
+      "text": "Highest score.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f-label",
+      "text": "Expert F",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f-description",
+      "text": "Candidate expert.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-a-text",
+      "text": "A is below the two winning scores.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-b-text",
+      "text": "The gate sends the token to B.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-c-text",
+      "text": "C is below the two winning scores.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-d-text",
+      "text": "D is below the two winning scores.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-e-text",
+      "text": "The gate sends the token to E.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "route-f-text",
+      "text": "F is below the two winning scores.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "input",
+      "label": "input-label",
+      "description": "input-description"
+    },
+    {
+      "id": "a",
+      "label": "a-label",
+      "description": "a-description"
+    },
+    {
+      "id": "b",
+      "label": "b-label",
+      "description": "b-description"
+    },
+    {
+      "id": "c",
+      "label": "c-label",
+      "description": "c-description"
+    },
+    {
+      "id": "d",
+      "label": "d-label",
+      "description": "d-description"
+    },
+    {
+      "id": "e",
+      "label": "e-label",
+      "description": "e-description"
+    },
+    {
+      "id": "f",
+      "label": "f-label",
+      "description": "f-description"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "route-a",
+      "kind": "linked",
+      "from": "input",
+      "to": "a",
+      "claim": "route-a-text"
+    },
+    {
+      "id": "route-b",
+      "kind": "flow",
+      "from": "input",
+      "to": "b",
+      "claim": "route-b-text"
+    },
+    {
+      "id": "route-c",
+      "kind": "linked",
+      "from": "input",
+      "to": "c",
+      "claim": "route-c-text"
+    },
+    {
+      "id": "route-d",
+      "kind": "linked",
+      "from": "input",
+      "to": "d",
+      "claim": "route-d-text"
+    },
+    {
+      "id": "route-e",
+      "kind": "flow",
+      "from": "input",
+      "to": "e",
+      "claim": "route-e-text"
+    },
+    {
+      "id": "route-f",
+      "kind": "linked",
+      "from": "input",
+      "to": "f",
+      "claim": "route-f-text"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "gate",
+      "claim": "gate-score",
+      "kind": "category",
+      "x": {
+        "label": "Expert"
+      },
+      "y": {
+        "label": "Gate score",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "entity": "a",
+          "y": 0.06
+        },
+        {
+          "entity": "b",
+          "y": 0.32
+        },
+        {
+          "entity": "c",
+          "y": 0.12
+        },
+        {
+          "entity": "d",
+          "y": 0.03
+        },
+        {
+          "entity": "e",
+          "y": 0.4
+        },
+        {
+          "entity": "f",
+          "y": 0.07
+        }
+      ]
+    }
+  ]
+}

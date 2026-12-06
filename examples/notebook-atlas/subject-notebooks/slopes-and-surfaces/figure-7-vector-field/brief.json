@@ -1,0 +1,353 @@
+{
+  "version": 2,
+  "id": "vector-field-advanced",
+  "title": "Stable and unstable directions near a saddle",
+  "objective": "For an upper-level ecological modeling course, show the flow in a toy linearization around an equilibrium. Contrast the contracting and expanding axes.",
+  "task": {
+    "id": "vector-field-advanced",
+    "need": "other",
+    "prompt": "For an upper-level ecological modeling course, show the flow in a toy linearization around an equilibrium. Contrast the contracting and expanding axes.",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "status": "checked",
+      "label": "VisualAid authored example",
+      "locator": "vector-field-advanced",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Stable and unstable directions near a saddle",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "u-formula",
+      "text": "2*x",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "v-formula",
+      "text": "-y",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-1-name",
+      "text": "West",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-1-note",
+      "text": "Expanding horizontal deviation",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-2-name",
+      "text": "East",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-2-note",
+      "text": "Expanding horizontal deviation",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-3-name",
+      "text": "North",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-3-note",
+      "text": "Contracting vertical deviation",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-4-name",
+      "text": "South",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-4-note",
+      "text": "Contracting vertical deviation",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-5-name",
+      "text": "Equilibrium",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "point-5-note",
+      "text": "Zero vector",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "u",
+      "text": "Rate x",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "v",
+      "text": "Rate y",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "x",
+      "text": "Deviation x",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "y",
+      "text": "Deviation y",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "point-1",
+      "label": "point-1-name",
+      "description": "point-1-note"
+    },
+    {
+      "id": "point-2",
+      "label": "point-2-name",
+      "description": "point-2-note"
+    },
+    {
+      "id": "point-3",
+      "label": "point-3-name",
+      "description": "point-3-note"
+    },
+    {
+      "id": "point-4",
+      "label": "point-4-name",
+      "description": "point-4-note"
+    },
+    {
+      "id": "point-5",
+      "label": "point-5-name",
+      "description": "point-5-note"
+    }
+  ],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "u",
+      "claim": "u",
+      "kind": "category",
+      "x": {
+        "label": "Point"
+      },
+      "y": {
+        "label": "Component",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "entity": "point-1",
+          "y": -4
+        },
+        {
+          "entity": "point-2",
+          "y": 4
+        },
+        {
+          "entity": "point-3",
+          "y": 0
+        },
+        {
+          "entity": "point-4",
+          "y": 0
+        },
+        {
+          "entity": "point-5",
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "v",
+      "claim": "v",
+      "kind": "category",
+      "x": {
+        "label": "Point"
+      },
+      "y": {
+        "label": "Component",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "entity": "point-1",
+          "y": 0
+        },
+        {
+          "entity": "point-2",
+          "y": 0
+        },
+        {
+          "entity": "point-3",
+          "y": -2
+        },
+        {
+          "entity": "point-4",
+          "y": 2
+        },
+        {
+          "entity": "point-5",
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "x",
+      "claim": "x",
+      "kind": "category",
+      "x": {
+        "label": "Point"
+      },
+      "y": {
+        "label": "Component",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "entity": "point-1",
+          "y": -2
+        },
+        {
+          "entity": "point-2",
+          "y": 2
+        },
+        {
+          "entity": "point-3",
+          "y": 0
+        },
+        {
+          "entity": "point-4",
+          "y": 0
+        },
+        {
+          "entity": "point-5",
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "y",
+      "claim": "y",
+      "kind": "category",
+      "x": {
+        "label": "Point"
+      },
+      "y": {
+        "label": "Component",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "entity": "point-1",
+          "y": 0
+        },
+        {
+          "entity": "point-2",
+          "y": 0
+        },
+        {
+          "entity": "point-3",
+          "y": 2
+        },
+        {
+          "entity": "point-4",
+          "y": -2
+        },
+        {
+          "entity": "point-5",
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

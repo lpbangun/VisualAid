@@ -1,0 +1,84 @@
+{
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "reading-a-poem-closely-1",
+        "catalogId": "https://github.com/lpbangun/VisualAid/catalogs/core/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "reading-a-poem-closely-1",
+        "components": [
+          {
+            "id": "root",
+            "component": "VaAnnotatedText",
+            "revision": "722d30250c173f6ac373553b2bfa1521b58cf35f880bf510f94964e9ac18bff5",
+            "spec": {
+              "caption": "Enter the scene through three phrases",
+              "data": {
+                "text": "At dusk the ferry folds its wing. / The pier keeps one dry ring of light. / I leave your key beneath the bell / and take the stairs that face the tide. // At dawn the bell is full of rain. / The key is cold. The ferry calls. / I climb until the harbor fits / inside the ring your thumb once wore.",
+                "spans": [
+                  {
+                    "start": 0,
+                    "end": 7,
+                    "label": "At dusk",
+                    "description": "The opening sets the scene at the end of daylight."
+                  },
+                  {
+                    "start": 51,
+                    "end": 72,
+                    "label": "one dry ring of light",
+                    "description": "A bright circular patch stands out on the pier. “Dry” gives that light a tactile quality."
+                  },
+                  {
+                    "start": 76,
+                    "end": 92,
+                    "label": "I leave your key",
+                    "description": "The first-person speaker puts down something associated with the person they address."
+                  }
+                ],
+                "notes": {
+                  "type": "list",
+                  "items": [
+                    "“At dusk” — The opening sets the scene at the end of daylight.",
+                    "“one dry ring of light” — A bright circular patch stands out on the pier. “Dry” gives that light a tactile quality.",
+                    "“I leave your key” — The first-person speaker puts down something associated with the person they address."
+                  ],
+                  "ordered": true
+                }
+              },
+              "assets": [],
+              "capabilities": [
+                "render.interact"
+              ]
+            },
+            "alt": [
+              {
+                "type": "paragraph",
+                "text": "At dusk the ferry folds its wing. / The pier keeps one dry ring of light. / I leave your key beneath the bell / and take the stairs that face the tide. // At dawn the bell is full of rain. / The key is cold. The ferry calls. / I climb until the harbor fits / inside the ring your thumb once wore."
+              },
+              {
+                "type": "list",
+                "items": [
+                  "“At dusk” — The opening sets the scene at the end of daylight.",
+                  "“one dry ring of light” — A bright circular patch stands out on the pier. “Dry” gives that light a tactile quality.",
+                  "“I leave your key” — The first-person speaker puts down something associated with the person they address."
+                ],
+                "ordered": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deletion": {
+    "version": "1.0",
+    "deleteSurface": {
+      "surfaceId": "reading-a-poem-closely-1"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+- 1. Input sequence: 16 tokens × 512 embedding features.
+- 2. Query projection: XWq. Each token produces one 64-feature query.
+- 3. Key projection: XWk. Each token produces one 64-feature key.
+- 4. Value projection: XWv. These vectors carry the content to be mixed.
+- 5. Attention weights: Compute QKᵀ / √64, mask future positions, then apply row-wise softmax.
+- 6. Values, unchanged: The value matrix does not go through softmax.
+- 7. Weighted output: Multiply weights by V. Each token gets a weighted sum of value vectors.
+
+- 1. Input sequence → 2. Query projection (Flow): X · 16 × 512
+- 1. Input sequence → 3. Key projection (Flow): X · 16 × 512
+- 1. Input sequence → 4. Value projection (Flow): X · 16 × 512
+- 2. Query projection → 5. Attention weights (Flow): Q · 16 × 64
+- 3. Key projection → 5. Attention weights (Flow): K · 16 × 64
+- 4. Value projection → 6. Values, unchanged (Flow): V · 16 × 64
+- 5. Attention weights → 7. Weighted output (Flow): Weights · 16 × 16
+- 6. Values, unchanged → 7. Weighted output (Flow): V · 16 × 64

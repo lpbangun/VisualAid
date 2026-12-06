@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "task": "source-photo-introductory",
+  "kind": "source-photo",
+  "caption": "caption",
+  "fields": {
+    "asset": "san-francisco-1906",
+    "description": "description"
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "version": 2,
+  "id": "computer-science-primary",
+  "title": "Find the hidden card",
+  "objective": "Explain why a sorted row lets a search discard half at a time.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Which cards can be ruled out after testing the middle card, and why?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Find the hidden card",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Find the hidden card",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "target",
+      "text": "Find the card numbered 12.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "start",
+      "text": "The middle card is 8.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "narrow",
+      "text": "Only positions 5, 6, and 7 remain.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "finish",
+      "text": "Card 12 is at position 6.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a-label",
+      "text": "2",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "a-detail",
+      "text": "First card.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b-label",
+      "text": "4",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "b-detail",
+      "text": "Second card.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "c-label",
+      "text": "6",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "c-detail",
+      "text": "Third card.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "d-label",
+      "text": "8",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "d-detail",
+      "text": "Middle card.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "e-label",
+      "text": "10",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "e-detail",
+      "text": "Fifth card.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f-label",
+      "text": "12",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f-detail",
+      "text": "Target card.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "g-label",
+      "text": "14",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "g-detail",
+      "text": "Last card.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "cards-title",
+      "text": "Sorted cards",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "skip-name",
+      "text": "Keep the three cards on the right",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "skip-note",
+      "text": "The middle card is 8. In this sorted row, 2, 4, 6 and 8 are all too small to be 12.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "found-name",
+      "text": "Turn over the middle card of those three",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "found-note",
+      "text": "The middle card of 10, 12 and 14 is 12. You found it!",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "a",
+      "label": "a-label",
+      "description": "a-detail"
+    },
+    {
+      "id": "b",
+      "label": "b-label",
+      "description": "b-detail"
+    },
+    {
+      "id": "c",
+      "label": "c-label",
+      "description": "c-detail"
+    },
+    {
+      "id": "d",
+      "label": "d-label",
+      "description": "d-detail"
+    },
+    {
+      "id": "e",
+      "label": "e-label",
+      "description": "e-detail"
+    },
+    {
+      "id": "f",
+      "label": "f-label",
+      "description": "f-detail"
+    },
+    {
+      "id": "g",
+      "label": "g-label",
+      "description": "g-detail"
+    },
+    {
+      "id": "skip",
+      "label": "skip-name",
+      "description": "skip-note"
+    },
+    {
+      "id": "found",
+      "label": "found-name",
+      "description": "found-note"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "next-card",
+      "kind": "flow",
+      "from": "skip",
+      "to": "found",
+      "claim": "finish"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "cards",
+      "claim": "cards-title",
+      "kind": "numeric",
+      "x": {
+        "label": "Position",
+        "unit": "1"
+      },
+      "y": {
+        "label": "Number",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 3,
+          "y": 6
+        },
+        {
+          "x": 4,
+          "y": 8
+        },
+        {
+          "x": 5,
+          "y": 10
+        },
+        {
+          "x": 6,
+          "y": 12
+        },
+        {
+          "x": 7,
+          "y": 14
+        }
+      ]
+    }
+  ]
+}

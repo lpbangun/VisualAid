@@ -1,0 +1,44 @@
+{
+  "readerMustSee": "The reader must see the 1-unit square traversed counterclockwise and its 2-unit-area image traversed clockwise, with perpendicular height 1 and determinant −2 → built-in",
+  "proposal": {
+    "version": 1,
+    "task": "answer",
+    "kind": "coordinate-plane",
+    "caption": "det",
+    "fields": {
+      "polygons": [
+        {
+          "vertices": [
+            "o",
+            "e",
+            "one",
+            "f"
+          ],
+          "claim": "square-area",
+          "directed": true
+        },
+        {
+          "vertices": [
+            "o",
+            "u",
+            "w",
+            "v"
+          ],
+          "claim": "image-area",
+          "directed": true
+        }
+      ],
+      "segments": [
+        {
+          "from": "e",
+          "to": "v",
+          "claim": "image-height"
+        }
+      ],
+      "datasets": [
+        "x",
+        "y"
+      ]
+    }
+  }
+}

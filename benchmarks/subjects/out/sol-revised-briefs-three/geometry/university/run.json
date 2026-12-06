@@ -1,0 +1,89 @@
+{
+  "format": 5,
+  "cell": "geometry/university",
+  "fingerprint": "ac5cb79db995453be2fa4daf6634286ed7a6c5aac6ed53289a4fce617316fae1",
+  "writerConfig": {
+    "name": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "turns": [
+    {
+      "raw": "{\n  \"figures\": [\n    {\n      \"readerMustSee\": \"The reader must see the unit square traced counterclockwise and its image traced clockwise. The image’s base of 2 and perpendicular height of 1 give unsigned area 2, while the determinant calculation 2 × (−1) − 0 × 1 = −2 gives the signed area → landmark\",\n      \"proposal\": {\n        \"version\": 1,\n        \"task\": \"answer\",\n        \"kind\": \"coordinate-plane\",\n        \"caption\": \"caption\",\n        \"fields\": {\n          \"datasets\": [\"x\", \"y\"],\n          \"polygons\": [\n            {\n              \"vertices\": [\"o\", \"e\", \"one\", \"f\"],\n              \"claim\": \"square-area\",\n              \"directed\": true\n            },\n            {\n              \"vertices\": [\"o\", \"u\", \"w\", \"v\"],\n              \"claim\": \"image-area\",\n              \"directed\": true\n            }\n          ],\n          \"segments\": [\n            {\n              \"from\": \"e\",\n              \"to\": \"v\",\n              \"claim\": \"image-height\"\n            }\n          ],\n          \"relations\": [\n            {\n              \"type\": \"landmark\",\n              \"from\": 5,\n              \"to\": 7,\n              \"label\": \"det\"\n            }\n          ]\n        }\n      }\n    }\n  ]\n}",
+      "elapsedMs": 23392
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "coordinate-plane",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "x",
+              "y"
+            ],
+            "polygons": [
+              {
+                "vertices": [
+                  "o",
+                  "e",
+                  "one",
+                  "f"
+                ],
+                "claim": "square-area",
+                "directed": true
+              },
+              {
+                "vertices": [
+                  "o",
+                  "u",
+                  "w",
+                  "v"
+                ],
+                "claim": "image-area",
+                "directed": true
+              }
+            ],
+            "segments": [
+              {
+                "from": "e",
+                "to": "v",
+                "claim": "image-height"
+              }
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 5,
+                "to": 7,
+                "label": "det"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see the unit square traced counterclockwise and its image traced clockwise. The image’s base of 2 and perpendicular height of 1 give unsigned area 2, while the determinant calculation 2 × (−1) − 0 × 1 = −2 gives the signed area → landmark",
+        "ok": true,
+        "requestedKind": "coordinate-plane",
+        "kind": "coordinate-plane",
+        "revision": "867bad1392f168ac59d61b4b2d0a8673f37d699d1f389a12c116eeeaf90f2b71",
+        "identity": "f7fbe0320189434a7667a5b0c29224189cfa20d4d0d06582561efb0fe6d1b32f",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 8887
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

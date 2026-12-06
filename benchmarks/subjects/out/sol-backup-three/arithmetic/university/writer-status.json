@@ -1,0 +1,8 @@
+{
+  "writerConfig": {
+    "name": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "issue": null
+}

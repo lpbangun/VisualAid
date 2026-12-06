@@ -1,0 +1,126 @@
+{
+  "signature": "064b952fc6fe976340d6968a5e8dfaa42e61e4bedbc596c8f7d119361d77e35f",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "table",
+        "headers": [
+          "Point",
+          "x",
+          "y",
+          "Description"
+        ],
+        "rows": [
+          [
+            "O",
+            "0",
+            "0",
+            "Point (0, 0)."
+          ],
+          [
+            "e₁",
+            "1",
+            "0",
+            "Point (1, 0)."
+          ],
+          [
+            "e₁ + e₂",
+            "1",
+            "1",
+            "Point (1, 1)."
+          ],
+          [
+            "e₂",
+            "0",
+            "1",
+            "Point (0, 1)."
+          ],
+          [
+            "u",
+            "2",
+            "0",
+            "Image point (2, 0)."
+          ],
+          [
+            "u + v",
+            "3",
+            "-1",
+            "Image point (3, −1)."
+          ],
+          [
+            "v",
+            "1",
+            "-1",
+            "Image point (1, −1)."
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Segment",
+          "Note"
+        ],
+        "rows": [
+          [
+            "e₁ — v",
+            "Perpendicular height 1"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Shape",
+          "Boundary (closed)"
+        ],
+        "rows": [
+          [
+            "Unit square · unsigned area 1 · counterclockwise",
+            "O → e₁ → e₁ + e₂ → e₂ → O"
+          ],
+          [
+            "Image · unsigned area 2 · clockwise",
+            "O → u → u + v → v → O"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "det = 2 × (−1) − 0 × 1 = −2 · u (0) through v (−1)."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 38,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "u → v",
+            "det = 2 × (−1)"
+          ],
+          [
+            "det = 2 × (−1)",
+            "− 0 × 1 = −2"
+          ]
+        ],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 39,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

@@ -1,0 +1,84 @@
+{
+  "format": 5,
+  "cell": "computer-science/primary",
+  "fingerprint": "b7dc0525fab971d7c5f51adb608824cb40800859ed25ea77259c54d9be0c23c9",
+  "writerConfig": {
+    "name": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "turns": [
+    {
+      "raw": "{\n  \"figures\": [\n    {\n      \"readerMustSee\": \"The reader must see that the middle card, 8, is smaller than the target, 12. In the sorted row, every card to the left of 8 is smaller still, so 2, 4, 6, and 8 are ruled out and only 10, 12, and 14 remain. → landmark, reference, comparison, exclude\",\n      \"proposal\": {\n        \"version\": 1,\n        \"task\": \"answer\",\n        \"kind\": \"dot-strip\",\n        \"caption\": \"cards-title\",\n        \"fields\": {\n          \"datasets\": [\"cards\"],\n          \"relations\": [\n            {\"type\": \"landmark\", \"from\": 4, \"label\": \"d-detail\"},\n            {\"type\": \"reference\", \"claim\": \"f-label\", \"value\": 12, \"label\": \"f-detail\"},\n            {\"type\": \"comparison\", \"from\": 4, \"to\": 6, \"operator\": \"less\"},\n            {\"type\": \"exclude\", \"from\": 1, \"to\": 4, \"operator\": \"lte\", \"claim\": \"d-label\", \"value\": 8},\n            {\"type\": \"landmark\", \"from\": 5, \"to\": 7, \"label\": \"narrow\"}\n          ]\n        }\n      }\n    }\n  ]\n}",
+      "elapsedMs": 33013
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "dot-strip",
+          "caption": "cards-title",
+          "fields": {
+            "datasets": [
+              "cards"
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 4,
+                "label": "d-detail"
+              },
+              {
+                "type": "reference",
+                "claim": "f-label",
+                "value": 12,
+                "label": "f-detail"
+              },
+              {
+                "type": "comparison",
+                "from": 4,
+                "to": 6,
+                "operator": "less"
+              },
+              {
+                "type": "exclude",
+                "from": 1,
+                "to": 4,
+                "operator": "lte",
+                "claim": "d-label",
+                "value": 8
+              },
+              {
+                "type": "landmark",
+                "from": 5,
+                "to": 7,
+                "label": "narrow"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see that the middle card, 8, is smaller than the target, 12. In the sorted row, every card to the left of 8 is smaller still, so 2, 4, 6, and 8 are ruled out and only 10, 12, and 14 remain. → landmark, reference, comparison, exclude",
+        "ok": true,
+        "requestedKind": "dot-strip",
+        "kind": "dot-strip",
+        "revision": "ac510bc2427f4f5f39d074d72030eeadd8255995e2f49ebc558e73ae8d41a33e",
+        "identity": "c57e20a9d33c865984fa154c13767914355e301515d19ec41e5c5972b1723cf2",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 4247
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

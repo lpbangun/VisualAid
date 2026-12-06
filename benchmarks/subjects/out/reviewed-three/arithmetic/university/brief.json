@@ -1,0 +1,154 @@
+{
+  "version": 2,
+  "id": "arithmetic-university",
+  "title": "Signed rounding error",
+  "objective": "Separate absolute error from accumulated signed bias.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "Which rounding method has zero signed total on this specific dataset, and why?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Signed rounding error",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Signed rounding error",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "zero",
+      "text": "Ties-to-even signed total: $0.00.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "up",
+      "text": "Ties-up signed total: $0.20.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "even-title",
+      "text": "Ties-to-even",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "higher-title",
+      "text": "Ties-up",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "same-magnitude",
+      "text": "Both methods have the same absolute error on every entry, 0.05 dollars.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "datasets": [
+    {
+      "id": "even",
+      "claim": "zero",
+      "kind": "numeric",
+      "x": {
+        "label": "Exact amount",
+        "unit": "$"
+      },
+      "y": {
+        "label": "Signed error",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "x": 2.45,
+          "y": -0.05
+        },
+        {
+          "x": 2.55,
+          "y": 0.05
+        },
+        {
+          "x": 3.45,
+          "y": -0.05
+        },
+        {
+          "x": 3.55,
+          "y": 0.05
+        }
+      ]
+    },
+    {
+      "id": "higher",
+      "claim": "up",
+      "kind": "numeric",
+      "x": {
+        "label": "Exact amount",
+        "unit": "$"
+      },
+      "y": {
+        "label": "Signed error",
+        "unit": "$"
+      },
+      "rows": [
+        {
+          "x": 2.45,
+          "y": 0.05
+        },
+        {
+          "x": 2.55,
+          "y": 0.05
+        },
+        {
+          "x": 3.45,
+          "y": 0.05
+        },
+        {
+          "x": 3.55,
+          "y": 0.05
+        }
+      ]
+    }
+  ]
+}

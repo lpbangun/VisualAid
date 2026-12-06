@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "fingerprint": "d25b0eb5a33eeb83ac73b9988693e8ac1bd658ba0e12eb75616c99d17776e62b",
+  "judgeConfig": {
+    "name": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":2,\"right_kind_for_job\":2,\"legible_layout\":2,\"verdict\":\"strong\",\"reason\":\"The figure explains that 8 is the middle card and that 2, 4, 6, and 8 are all too small to be 12, then highlights the three cards to the right that remain.\"}",
+  "elapsedMs": 5474
+}

@@ -1,0 +1,51 @@
+{
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 16,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "Both methods have the same absolute error on every entry, 0.05 dollars.",
+            "Both methods have the same absolute error on every entry, 0.05 dollars."
+          ],
+          [
+            "Ties-to-even signed total: $0.00.",
+            "Ties-to-even signed total: $0.00."
+          ],
+          [
+            "Ties-to-even signed total: $0.00.",
+            "Ties-to-even signed total: $0.00."
+          ],
+          [
+            "Ties-up signed total: $0.20.",
+            "Ties-up signed total: $0.20."
+          ]
+        ],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 13,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "Ties-to-even signed total: $0.00.",
+            "Ties-to-even signed total: $0.00."
+          ],
+          [
+            "Ties-up signed total: $0.20.",
+            "Ties-up signed total: $0.20."
+          ]
+        ],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

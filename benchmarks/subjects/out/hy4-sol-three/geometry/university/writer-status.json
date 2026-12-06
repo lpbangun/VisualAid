@@ -1,0 +1,11 @@
+{
+  "writerConfig": {
+    "name": "opencode-go",
+    "model": "opencode-go/hy4",
+    "effort": "high"
+  },
+  "issue": {
+    "code": "writer-or-checkpoint-error",
+    "message": "opencode-go CLI did not complete (terminated). Check CLI login, model availability and rate limits locally."
+  }
+}

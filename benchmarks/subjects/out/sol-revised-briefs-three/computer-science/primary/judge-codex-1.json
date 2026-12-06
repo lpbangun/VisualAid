@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "fingerprint": "1851577042d785abed4fe2206cd3a89175b0632db0db99ffc36297764b13bcf0",
+  "judgeConfig": {
+    "name": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":2,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The sorted number line brackets 2, 4, 6, and 8 as ruled out and shows 8 < 12, with connector lines crossing the comparison and middle-card labels.\"}",
+  "elapsedMs": 11560
+}

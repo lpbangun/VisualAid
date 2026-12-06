@@ -1,0 +1,78 @@
+{
+  "format": 5,
+  "cell": "computer-science/primary",
+  "fingerprint": "faf52dda06f3de54ed4ed370a9adf460844047ceb7d6d4e405e60171f2cafd3c",
+  "writerConfig": {
+    "name": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "turns": [
+    {
+      "raw": "{\n  \"figures\": [\n    {\n      \"readerMustSee\": \"The reader must see that the middle card, 8, is smaller than 12 and that the sorted row puts even smaller cards to its left. Rule out 2, 4, 6 and 8, leaving 10, 12 and 14 on the right → landmark, comparison, exclude\",\n      \"proposal\": {\n        \"version\": 1,\n        \"task\": \"answer\",\n        \"kind\": \"dot-strip\",\n        \"caption\": \"target\",\n        \"fields\": {\n          \"datasets\": [\"cards\"],\n          \"relations\": [\n            {\"type\": \"landmark\", \"from\": 4, \"label\": \"start\"},\n            {\"type\": \"comparison\", \"from\": 4, \"to\": 6, \"operator\": \"less\"},\n            {\"type\": \"exclude\", \"from\": 1, \"to\": 4, \"operator\": \"lte\", \"claim\": \"d-label\", \"value\": 8},\n            {\"type\": \"landmark\", \"from\": 5, \"to\": 7, \"label\": \"skip-name\"}\n          ]\n        }\n      }\n    }\n  ]\n}",
+      "elapsedMs": 30204
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "dot-strip",
+          "caption": "target",
+          "fields": {
+            "datasets": [
+              "cards"
+            ],
+            "relations": [
+              {
+                "type": "landmark",
+                "from": 4,
+                "label": "start"
+              },
+              {
+                "type": "comparison",
+                "from": 4,
+                "to": 6,
+                "operator": "less"
+              },
+              {
+                "type": "exclude",
+                "from": 1,
+                "to": 4,
+                "operator": "lte",
+                "claim": "d-label",
+                "value": 8
+              },
+              {
+                "type": "landmark",
+                "from": 5,
+                "to": 7,
+                "label": "skip-name"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see that the middle card, 8, is smaller than 12 and that the sorted row puts even smaller cards to its left. Rule out 2, 4, 6 and 8, leaving 10, 12 and 14 on the right → landmark, comparison, exclude",
+        "ok": true,
+        "requestedKind": "dot-strip",
+        "kind": "dot-strip",
+        "revision": "9ff510bf16511b4f10c53a7bf4c25a21bd8fcd83138053dc0727f98f327211ef",
+        "identity": "8c364f67aa98c1daf66a4688dc7c6c3ce54abe0e3476aaed2cfa25fef4a5b700",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 6283
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

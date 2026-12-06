@@ -1,0 +1,842 @@
+{
+  "format": 2,
+  "writer": "opencode-go",
+  "totals": {
+    "cells": 3,
+    "completeCells": 0,
+    "matrixCells": 36,
+    "writerBlockedCells": 3,
+    "attempted": 0,
+    "submissions": 0,
+    "compiledFirstTry": 0,
+    "compiledAfterRepair": 0,
+    "fellBack": 0,
+    "failed": 0,
+    "screenshots": 0,
+    "layoutFlags": 0,
+    "compileRate": null
+  },
+  "cells": {
+    "arithmetic/university": {
+      "attempted": 0,
+      "submissions": 0,
+      "writerTurns": 0,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [],
+      "requestedKinds": [],
+      "kinds": [],
+      "families": [],
+      "writerIssue": {
+        "code": "writer-or-checkpoint-error",
+        "message": "opencode-go CLI did not complete (terminated). Check CLI login, model availability and rate limits locally."
+      },
+      "layout": {},
+      "browserDiagnostics": []
+    },
+    "computer-science/primary": {
+      "attempted": 0,
+      "submissions": 0,
+      "writerTurns": 0,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [],
+      "requestedKinds": [],
+      "kinds": [],
+      "families": [],
+      "writerIssue": {
+        "code": "writer-or-checkpoint-error",
+        "message": "opencode-go CLI did not complete (terminated). Check CLI login, model availability and rate limits locally."
+      },
+      "layout": {},
+      "browserDiagnostics": []
+    },
+    "geometry/university": {
+      "attempted": 0,
+      "submissions": 0,
+      "writerTurns": 0,
+      "compiledFirstTry": 0,
+      "compiledAfterRepair": 0,
+      "fellBack": 0,
+      "failed": 0,
+      "proposedKinds": [],
+      "requestedKinds": [],
+      "kinds": [],
+      "families": [],
+      "writerIssue": {
+        "code": "writer-or-checkpoint-error",
+        "message": "opencode-go CLI did not complete (terminated). Check CLI login, model availability and rate limits locally."
+      },
+      "layout": {},
+      "browserDiagnostics": []
+    }
+  },
+  "familyCoverage": {
+    "algebra": [],
+    "arithmetic": [],
+    "biology": [],
+    "chemistry": [],
+    "computer-science": [],
+    "earth-science": [],
+    "economics": [],
+    "geometry": [],
+    "history-civics": [],
+    "language-literature": [],
+    "physics": [],
+    "statistics": []
+  },
+  "unusedFamiliesBySubject": {
+    "algebra": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "arithmetic": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "biology": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "chemistry": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "computer-science": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "earth-science": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "economics": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "geometry": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "history-civics": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "language-literature": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "physics": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ],
+    "statistics": [
+      "quantity",
+      "process",
+      "structure",
+      "image",
+      "language",
+      "scene",
+      "space",
+      "probe"
+    ]
+  },
+  "neverProposedKinds": [
+    "bar",
+    "grouped-bar",
+    "stacked-bar",
+    "part-whole",
+    "line",
+    "multi-line",
+    "area",
+    "slope",
+    "scatter",
+    "histogram",
+    "dot-strip",
+    "box",
+    "heatmap",
+    "threshold-bars",
+    "banded-bars",
+    "stat",
+    "value-table",
+    "flow",
+    "pipeline",
+    "cycle",
+    "timeline",
+    "sequence-strip",
+    "staged-scene",
+    "state-machine",
+    "exchange",
+    "routing",
+    "ordered-list",
+    "concept-graph",
+    "tree",
+    "layer-stack",
+    "block-diagram",
+    "set-diagram",
+    "cell-grid",
+    "split-diagram",
+    "lookup",
+    "comparison-matrix",
+    "side-by-side",
+    "relation-list",
+    "source-photo",
+    "sourced-photo",
+    "annotated-photo",
+    "hotspot-photo",
+    "generated-illustration",
+    "annotated-illustration",
+    "before-after",
+    "image-pair",
+    "image-grid",
+    "image-sequence",
+    "annotated-text",
+    "token-strip",
+    "equation-breakdown",
+    "worked-solution",
+    "code-trace",
+    "analogy-map",
+    "definition-card",
+    "schematic-scene",
+    "cross-section",
+    "exploded-view",
+    "plan-map",
+    "network-schematic",
+    "model-3d",
+    "system-3d",
+    "number-line",
+    "coordinate-plane",
+    "geometry-figure",
+    "function-plot",
+    "parametric-curve",
+    "vector-diagram",
+    "vector-field",
+    "embedding-plot",
+    "contour",
+    "surface-3d",
+    "scatter-3d",
+    "parameter-probe",
+    "sampler",
+    "view-toggle",
+    "predict-reveal",
+    "playback",
+    "live-input",
+    "small-multiples"
+  ],
+  "unusedKinds": [
+    "bar",
+    "grouped-bar",
+    "stacked-bar",
+    "part-whole",
+    "line",
+    "multi-line",
+    "area",
+    "slope",
+    "scatter",
+    "histogram",
+    "dot-strip",
+    "box",
+    "heatmap",
+    "threshold-bars",
+    "banded-bars",
+    "stat",
+    "value-table",
+    "flow",
+    "pipeline",
+    "cycle",
+    "timeline",
+    "sequence-strip",
+    "staged-scene",
+    "state-machine",
+    "exchange",
+    "routing",
+    "ordered-list",
+    "concept-graph",
+    "tree",
+    "layer-stack",
+    "block-diagram",
+    "set-diagram",
+    "cell-grid",
+    "split-diagram",
+    "lookup",
+    "comparison-matrix",
+    "side-by-side",
+    "relation-list",
+    "source-photo",
+    "sourced-photo",
+    "annotated-photo",
+    "hotspot-photo",
+    "generated-illustration",
+    "annotated-illustration",
+    "before-after",
+    "image-pair",
+    "image-grid",
+    "image-sequence",
+    "annotated-text",
+    "token-strip",
+    "equation-breakdown",
+    "worked-solution",
+    "code-trace",
+    "analogy-map",
+    "definition-card",
+    "schematic-scene",
+    "cross-section",
+    "exploded-view",
+    "plan-map",
+    "network-schematic",
+    "model-3d",
+    "system-3d",
+    "number-line",
+    "coordinate-plane",
+    "geometry-figure",
+    "function-plot",
+    "parametric-curve",
+    "vector-diagram",
+    "vector-field",
+    "embedding-plot",
+    "contour",
+    "surface-3d",
+    "scatter-3d",
+    "parameter-probe",
+    "sampler",
+    "view-toggle",
+    "predict-reveal",
+    "playback",
+    "live-input",
+    "small-multiples"
+  ],
+  "writerConfig": {
+    "name": "opencode-go",
+    "model": "opencode-go/hy4",
+    "effort": "high"
+  },
+  "judgeConfig": {
+    "name": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "quality": {
+    "totals": {
+      "strong": 0,
+      "adequate": 0,
+      "weak": 0,
+      "pending": 0,
+      "passed": 0,
+      "evaluated": 0,
+      "cells": 36
+    },
+    "subjects": {
+      "algebra": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 0,
+        "cells": 3
+      },
+      "arithmetic": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 0,
+        "cells": 3
+      },
+      "biology": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 0,
+        "cells": 3
+      },
+      "chemistry": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 0,
+        "cells": 3
+      },
+      "computer-science": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 0,
+        "cells": 3
+      },
+      "earth-science": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 0,
+        "cells": 3
+      },
+      "economics": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 0,
+        "cells": 3
+      },
+      "geometry": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 0,
+        "cells": 3
+      },
+      "history-civics": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 0,
+        "cells": 3
+      },
+      "language-literature": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 0,
+        "cells": 3
+      },
+      "physics": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 0,
+        "cells": 3
+      },
+      "statistics": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 0,
+        "cells": 3
+      }
+    },
+    "levels": {
+      "primary": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 0,
+        "cells": 12
+      },
+      "secondary": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 0,
+        "cells": 12
+      },
+      "university": {
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "passed": 0,
+        "evaluated": 0,
+        "cells": 12
+      }
+    },
+    "kinds": {},
+    "cells": {
+      "algebra/primary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "algebra/secondary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "algebra/university": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "arithmetic/primary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "arithmetic/secondary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "arithmetic/university": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "biology/primary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "biology/secondary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "biology/university": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "chemistry/primary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "chemistry/secondary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "chemistry/university": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "computer-science/primary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "computer-science/secondary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "computer-science/university": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "earth-science/primary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "earth-science/secondary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "earth-science/university": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "economics/primary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "economics/secondary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "economics/university": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "geometry/primary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "geometry/secondary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "geometry/university": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "history-civics/primary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "history-civics/secondary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "history-civics/university": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "language-literature/primary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "language-literature/secondary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "language-literature/university": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "physics/primary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "physics/secondary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "physics/university": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "statistics/primary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "statistics/secondary": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      },
+      "statistics/university": {
+        "pass": null,
+        "strong": 0,
+        "adequate": 0,
+        "weak": 0,
+        "pending": 0,
+        "figures": []
+      }
+    }
+  },
+  "pending": {
+    "writer": [
+      "arithmetic/university",
+      "computer-science/primary",
+      "geometry/university"
+    ],
+    "judge": [
+      "arithmetic/university",
+      "computer-science/primary",
+      "geometry/university"
+    ],
+    "calibration": []
+  }
+}

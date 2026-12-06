@@ -1,0 +1,76 @@
+{
+  "format": 5,
+  "cell": "arithmetic/university",
+  "fingerprint": "0127bcc257be604a83a5207332b70b4c6cd12d4d76c924f28da151bb3c9fa5f0",
+  "writerConfig": {
+    "name": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "turns": [
+    {
+      "raw": "{\n  \"figures\": [\n    {\n      \"readerMustSee\": \"The reader must see that all errors have magnitude $0.05, but ties-to-even has two negative and two positive errors that cancel to $0.00, while ties-up has four positive errors that add to $0.20 → ratio, landmark\",\n      \"proposal\": {\n        \"version\": 1,\n        \"task\": \"answer\",\n        \"kind\": \"dot-strip\",\n        \"caption\": \"caption\",\n        \"fields\": {\n          \"datasets\": [\"even\", \"higher\"],\n          \"relations\": [\n            {\n              \"type\": \"ratio\",\n              \"series\": 1,\n              \"from\": 1,\n              \"to\": 2,\n              \"value\": -1,\n              \"label\": \"same-magnitude\"\n            },\n            {\n              \"type\": \"landmark\",\n              \"series\": 1,\n              \"from\": 1,\n              \"to\": 4,\n              \"label\": \"zero\"\n            },\n            {\n              \"type\": \"landmark\",\n              \"series\": 2,\n              \"from\": 1,\n              \"to\": 4,\n              \"label\": \"up\"\n            }\n          ]\n        }\n      }\n    }\n  ]\n}",
+      "elapsedMs": 23285
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "dot-strip",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "even",
+              "higher"
+            ],
+            "relations": [
+              {
+                "type": "ratio",
+                "series": 1,
+                "from": 1,
+                "to": 2,
+                "value": -1,
+                "label": "same-magnitude"
+              },
+              {
+                "type": "landmark",
+                "series": 1,
+                "from": 1,
+                "to": 4,
+                "label": "zero"
+              },
+              {
+                "type": "landmark",
+                "series": 2,
+                "from": 1,
+                "to": 4,
+                "label": "up"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see that all errors have magnitude $0.05, but ties-to-even has two negative and two positive errors that cancel to $0.00, while ties-up has four positive errors that add to $0.20 → ratio, landmark",
+        "ok": true,
+        "requestedKind": "dot-strip",
+        "kind": "dot-strip",
+        "revision": "3dd64c74cb75177c0bb8945bb8a7ee7b73c4ad6af6887bcb51e0ac6c0d547a5d",
+        "identity": "0fc11ba5b1bf7097b63780f3618e446949c75c0ed385f9be63d6b8fd91462f8f",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 8396
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

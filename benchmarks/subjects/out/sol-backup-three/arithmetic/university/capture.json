@@ -1,0 +1,113 @@
+{
+  "signature": "4aa8d3e58237a4e7197248b8f69f84309c6aa445162a44766cc7f7c35c4566d1",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "One dot per observation at its exact horizontal position; stacked dots separate nearby readings. The short tick below each row marks the median."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ties-to-even · Signed error ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Exact amount ($)",
+          "Signed error ($)"
+        ],
+        "rows": [
+          [
+            "2.45 $",
+            "-0.05 $"
+          ],
+          [
+            "2.55 $",
+            "0.05 $"
+          ],
+          [
+            "3.45 $",
+            "-0.05 $"
+          ],
+          [
+            "3.55 $",
+            "0.05 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Ties-up · Signed error ($)"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Exact amount ($)",
+          "Signed error ($)"
+        ],
+        "rows": [
+          [
+            "2.45 $",
+            "0.05 $"
+          ],
+          [
+            "2.55 $",
+            "0.05 $"
+          ],
+          [
+            "3.45 $",
+            "0.05 $"
+          ],
+          [
+            "3.55 $",
+            "0.05 $"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Exact amount $2.55 (Ties-to-even) ($0.05) is −1 times Exact amount $2.45 (Ties-to-even) (−$0.05)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ties-to-even signed total: $0.00 · Exact amount $2.45 (Ties-to-even) (−$0.05) through Exact amount $3.55 (Ties-to-even) ($0.05)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ties-up signed total: $0.20 · Exact amount $2.45 (Ties-up) ($0.05) through Exact amount $3.55 (Ties-up) ($0.05)."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 24,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [
+          [
+            "−0.06",
+            "−0.04"
+          ],
+          [
+            "−0.04",
+            "−0.02"
+          ]
+        ],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 23,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

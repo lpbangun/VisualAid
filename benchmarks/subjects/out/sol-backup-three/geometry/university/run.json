@@ -1,0 +1,557 @@
+{
+  "format": 5,
+  "cell": "geometry/university",
+  "fingerprint": "a771ae1c39fb0419fdebe5c0851385c72d886c1d36d7057f41700e902d6305fa",
+  "writerConfig": {
+    "name": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "turns": [
+    {
+      "raw": "{\n  \"figures\": [\n    {\n      \"readerMustSee\": \"The reader must see the unit square traced counterclockwise and its image traced clockwise on the same scale. The image base doubles while the perpendicular height stays one unit, so unsigned area grows from 1 to 2 and signed area changes from +1 to −2 → built-in\",\n      \"proposal\": {\n        \"version\": 1,\n        \"task\": \"answer\",\n        \"kind\": \"plan-map\",\n        \"caption\": \"caption\",\n        \"fields\": {\n          \"marks\": [\n            {\n              \"entity\": \"e\",\n              \"kind\": \"path\",\n              \"waypoints\": [{\"x\": 1, \"y\": 5}, {\"x\": 4, \"y\": 5}],\n              \"badge\": {\"x\": 4, \"y\": 6}\n            },\n            {\n              \"entity\": \"one\",\n              \"kind\": \"path\",\n              \"waypoints\": [{\"x\": 4, \"y\": 5}, {\"x\": 4, \"y\": 2}],\n              \"badge\": {\"x\": 4, \"y\": 1}\n            },\n            {\n              \"entity\": \"f\",\n              \"kind\": \"path\",\n              \"waypoints\": [{\"x\": 4, \"y\": 2}, {\"x\": 1, \"y\": 2}],\n              \"badge\": {\"x\": 1, \"y\": 1}\n            },\n            {\n              \"entity\": \"o\",\n              \"kind\": \"path\",\n              \"waypoints\": [{\"x\": 1, \"y\": 2}, {\"x\": 1, \"y\": 5}],\n              \"badge\": {\"x\": 1, \"y\": 6}\n            },\n            {\n              \"entity\": \"u\",\n              \"kind\": \"path\",\n              \"waypoints\": [{\"x\": 6, \"y\": 5}, {\"x\": 12, \"y\": 5}],\n              \"badge\": {\"x\": 12, \"y\": 4}\n            },\n            {\n              \"entity\": \"w\",\n              \"kind\": \"path\",\n              \"waypoints\": [{\"x\": 12, \"y\": 5}, {\"x\": 15, \"y\": 8}],\n              \"badge\": {\"x\": 15, \"y\": 9}\n            },\n            {\n              \"entity\": \"v\",\n              \"kind\": \"path\",\n              \"waypoints\": [{\"x\": 15, \"y\": 8}, {\"x\": 9, \"y\": 8}],\n              \"badge\": {\"x\": 9, \"y\": 9}\n            },\n            {\n              \"entity\": \"o\",\n              \"kind\": \"path\",\n              \"waypoints\": [{\"x\": 9, \"y\": 8}, {\"x\": 6, \"y\": 5}],\n              \"badge\": {\"x\": 6, \"y\": 4}\n            }\n          ],\n          \"relations\": [],\n          \"notes\": [\"det\", \"area\"]\n        }\n      }\n    }\n  ]\n}",
+      "elapsedMs": 84901
+    },
+    {
+      "raw": "{\n  \"figures\": [\n    {\n      \"readerMustSee\": \"The reader must see the unit square above the shared base traced counterclockwise and its mapped parallelogram below the base traced clockwise. The base doubles and the perpendicular height stays one unit, so unsigned area goes from 1 to 2 while signed area goes from +1 to −2 → built-in\",\n      \"proposal\": {\n        \"version\": 1,\n        \"task\": \"answer\",\n        \"kind\": \"plan-map\",\n        \"caption\": \"caption\",\n        \"fields\": {\n          \"marks\": [\n            {\n              \"entity\": \"u\",\n              \"kind\": \"path\",\n              \"waypoints\": [{\"x\": 2, \"y\": 5}, {\"x\": 10, \"y\": 5}],\n              \"badge\": {\"x\": 10, \"y\": 4}\n            },\n            {\n              \"entity\": \"f\",\n              \"kind\": \"path\",\n              \"waypoints\": [{\"x\": 6, \"y\": 5}, {\"x\": 6, \"y\": 1}, {\"x\": 2, \"y\": 1}, {\"x\": 2, \"y\": 5}],\n              \"badge\": {\"x\": 1, \"y\": 1}\n            },\n            {\n              \"entity\": \"v\",\n              \"kind\": \"path\",\n              \"waypoints\": [{\"x\": 10, \"y\": 5}, {\"x\": 14, \"y\": 9}, {\"x\": 6, \"y\": 9}],\n              \"badge\": {\"x\": 6, \"y\": 10}\n            },\n            {\n              \"entity\": \"o\",\n              \"kind\": \"path\",\n              \"waypoints\": [{\"x\": 6, \"y\": 9}, {\"x\": 2, \"y\": 5}],\n              \"badge\": {\"x\": 1, \"y\": 6}\n            },\n            {\n              \"entity\": \"e\",\n              \"kind\": \"path\",\n              \"waypoints\": [{\"x\": 6, \"y\": 5}, {\"x\": 6, \"y\": 9}],\n              \"badge\": {\"x\": 7, \"y\": 4}\n            },\n            {\n              \"entity\": \"one\",\n              \"kind\": \"path\",\n              \"waypoints\": [{\"x\": 5, \"y\": 3}, {\"x\": 6, \"y\": 2}, {\"x\": 7, \"y\": 3}],\n              \"badge\": {\"x\": 7, \"y\": 1}\n            },\n            {\n              \"entity\": \"w\",\n              \"kind\": \"path\",\n              \"waypoints\": [{\"x\": 13, \"y\": 7}, {\"x\": 13, \"y\": 8}, {\"x\": 12, \"y\": 8}],\n              \"badge\": {\"x\": 15, \"y\": 9}\n            }\n          ],\n          \"relations\": [],\n          \"notes\": [\"det\", \"area\"]\n        }\n      }\n    }\n  ]\n}",
+      "elapsedMs": 76221
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "plan-map",
+          "caption": "caption",
+          "fields": {
+            "marks": [
+              {
+                "entity": "e",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 1,
+                    "y": 5
+                  },
+                  {
+                    "x": 4,
+                    "y": 5
+                  }
+                ],
+                "badge": {
+                  "x": 4,
+                  "y": 6
+                }
+              },
+              {
+                "entity": "one",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 4,
+                    "y": 5
+                  },
+                  {
+                    "x": 4,
+                    "y": 2
+                  }
+                ],
+                "badge": {
+                  "x": 4,
+                  "y": 1
+                }
+              },
+              {
+                "entity": "f",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 4,
+                    "y": 2
+                  },
+                  {
+                    "x": 1,
+                    "y": 2
+                  }
+                ],
+                "badge": {
+                  "x": 1,
+                  "y": 1
+                }
+              },
+              {
+                "entity": "o",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 1,
+                    "y": 2
+                  },
+                  {
+                    "x": 1,
+                    "y": 5
+                  }
+                ],
+                "badge": {
+                  "x": 1,
+                  "y": 6
+                }
+              },
+              {
+                "entity": "u",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 6,
+                    "y": 5
+                  },
+                  {
+                    "x": 12,
+                    "y": 5
+                  }
+                ],
+                "badge": {
+                  "x": 12,
+                  "y": 4
+                }
+              },
+              {
+                "entity": "w",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 12,
+                    "y": 5
+                  },
+                  {
+                    "x": 15,
+                    "y": 8
+                  }
+                ],
+                "badge": {
+                  "x": 15,
+                  "y": 9
+                }
+              },
+              {
+                "entity": "v",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 15,
+                    "y": 8
+                  },
+                  {
+                    "x": 9,
+                    "y": 8
+                  }
+                ],
+                "badge": {
+                  "x": 9,
+                  "y": 9
+                }
+              },
+              {
+                "entity": "o",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 9,
+                    "y": 8
+                  },
+                  {
+                    "x": 6,
+                    "y": 5
+                  }
+                ],
+                "badge": {
+                  "x": 6,
+                  "y": 4
+                }
+              }
+            ],
+            "relations": [],
+            "notes": [
+              "det",
+              "area"
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see the unit square traced counterclockwise and its image traced clockwise on the same scale. The image base doubles while the perpendicular height stays one unit, so unsigned area grows from 1 to 2 and signed area changes from +1 to −2 → built-in",
+        "ok": false,
+        "requestedKind": "plan-map",
+        "kind": null,
+        "diagnostics": [
+          {
+            "code": "duplicate-mark",
+            "path": "/fields/marks/7/entity",
+            "message": "This reference already has a mark in the figure.",
+            "repair": "Use each entity or relationship only once. Use separate brief entities for distinct instances.",
+            "severity": "error"
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "plan-map",
+          "caption": "caption",
+          "fields": {
+            "marks": [
+              {
+                "entity": "u",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 2,
+                    "y": 5
+                  },
+                  {
+                    "x": 10,
+                    "y": 5
+                  }
+                ],
+                "badge": {
+                  "x": 10,
+                  "y": 4
+                }
+              },
+              {
+                "entity": "f",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 6,
+                    "y": 5
+                  },
+                  {
+                    "x": 6,
+                    "y": 1
+                  },
+                  {
+                    "x": 2,
+                    "y": 1
+                  },
+                  {
+                    "x": 2,
+                    "y": 5
+                  }
+                ],
+                "badge": {
+                  "x": 1,
+                  "y": 1
+                }
+              },
+              {
+                "entity": "v",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 10,
+                    "y": 5
+                  },
+                  {
+                    "x": 14,
+                    "y": 9
+                  },
+                  {
+                    "x": 6,
+                    "y": 9
+                  }
+                ],
+                "badge": {
+                  "x": 6,
+                  "y": 10
+                }
+              },
+              {
+                "entity": "o",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 6,
+                    "y": 9
+                  },
+                  {
+                    "x": 2,
+                    "y": 5
+                  }
+                ],
+                "badge": {
+                  "x": 1,
+                  "y": 6
+                }
+              },
+              {
+                "entity": "e",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 6,
+                    "y": 5
+                  },
+                  {
+                    "x": 6,
+                    "y": 9
+                  }
+                ],
+                "badge": {
+                  "x": 7,
+                  "y": 4
+                }
+              },
+              {
+                "entity": "one",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 5,
+                    "y": 3
+                  },
+                  {
+                    "x": 6,
+                    "y": 2
+                  },
+                  {
+                    "x": 7,
+                    "y": 3
+                  }
+                ],
+                "badge": {
+                  "x": 7,
+                  "y": 1
+                }
+              },
+              {
+                "entity": "w",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 13,
+                    "y": 7
+                  },
+                  {
+                    "x": 13,
+                    "y": 8
+                  },
+                  {
+                    "x": 12,
+                    "y": 8
+                  }
+                ],
+                "badge": {
+                  "x": 15,
+                  "y": 9
+                }
+              }
+            ],
+            "relations": [],
+            "notes": [
+              "det",
+              "area"
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see the unit square above the shared base traced counterclockwise and its mapped parallelogram below the base traced clockwise. The base doubles and the perpendicular height stays one unit, so unsigned area goes from 1 to 2 while signed area goes from +1 to −2 → built-in",
+        "ok": true,
+        "requestedKind": "plan-map",
+        "kind": "plan-map",
+        "revision": "742efcb01ff84a4f31cb4f0ecedc39a688784dd9a5bb10476b34809657a2d16d",
+        "identity": "c348fc5c22e2d1b6c25649d257b49750c88d602049599943f3215b5df4629758",
+        "diagnostics": []
+      },
+      {
+        "ok": true,
+        "requestedKind": "plan-map",
+        "kind": "plan-map",
+        "revision": "1f73c99f6b01eba9b42aaad1ad9afc33d1c8ea5d0c59ddd9ed451f3fe9a7fcc3",
+        "identity": "da3073e1269c2caf3e2ed264b91e263ac07ac12dd52c604e9de95f3c33c92982",
+        "diagnostics": [],
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "plan-map",
+          "caption": "caption",
+          "fields": {
+            "marks": [
+              {
+                "entity": "u",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 2,
+                    "y": 5
+                  },
+                  {
+                    "x": 6,
+                    "y": 5
+                  },
+                  {
+                    "x": 10,
+                    "y": 5
+                  }
+                ],
+                "badge": {
+                  "x": 10,
+                  "y": 4
+                }
+              },
+              {
+                "entity": "f",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 6,
+                    "y": 5
+                  },
+                  {
+                    "x": 6,
+                    "y": 1
+                  },
+                  {
+                    "x": 2,
+                    "y": 1
+                  },
+                  {
+                    "x": 2,
+                    "y": 5
+                  }
+                ],
+                "badge": {
+                  "x": 1,
+                  "y": 1
+                }
+              },
+              {
+                "entity": "w",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 10,
+                    "y": 5
+                  },
+                  {
+                    "x": 14,
+                    "y": 9
+                  },
+                  {
+                    "x": 6,
+                    "y": 9
+                  }
+                ],
+                "badge": {
+                  "x": 15,
+                  "y": 9
+                }
+              },
+              {
+                "entity": "o",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 6,
+                    "y": 9
+                  },
+                  {
+                    "x": 2,
+                    "y": 5
+                  }
+                ],
+                "badge": {
+                  "x": 1,
+                  "y": 6
+                }
+              },
+              {
+                "entity": "e",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 6,
+                    "y": 5
+                  },
+                  {
+                    "x": 6,
+                    "y": 9
+                  }
+                ],
+                "badge": {
+                  "x": 7,
+                  "y": 4
+                }
+              },
+              {
+                "entity": "one",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 5,
+                    "y": 2
+                  },
+                  {
+                    "x": 6,
+                    "y": 1
+                  },
+                  {
+                    "x": 7,
+                    "y": 2
+                  }
+                ],
+                "badge": {
+                  "x": 7,
+                  "y": 1
+                }
+              },
+              {
+                "entity": "v",
+                "kind": "path",
+                "waypoints": [
+                  {
+                    "x": 7,
+                    "y": 8
+                  },
+                  {
+                    "x": 6,
+                    "y": 9
+                  },
+                  {
+                    "x": 7,
+                    "y": 10
+                  }
+                ],
+                "badge": {
+                  "x": 5,
+                  "y": 10
+                }
+              }
+            ],
+            "relations": [],
+            "notes": [
+              "ou-fact",
+              "ov-fact",
+              "det",
+              "area"
+            ]
+          }
+        },
+        "turn": 2,
+        "selfCheck": true
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[\n  {\n    \"slot\": 1,\n    \"action\": \"revise\",\n    \"proposal\": {\n      \"version\": 1,\n      \"task\": \"answer\",\n      \"kind\": \"plan-map\",\n      \"caption\": \"caption\",\n      \"fields\": {\n        \"marks\": [\n          {\n            \"entity\": \"u\",\n            \"kind\": \"path\",\n            \"waypoints\": [{\"x\": 2, \"y\": 5}, {\"x\": 6, \"y\": 5}, {\"x\": 10, \"y\": 5}],\n            \"badge\": {\"x\": 10, \"y\": 4}\n          },\n          {\n            \"entity\": \"f\",\n            \"kind\": \"path\",\n            \"waypoints\": [{\"x\": 6, \"y\": 5}, {\"x\": 6, \"y\": 1}, {\"x\": 2, \"y\": 1}, {\"x\": 2, \"y\": 5}],\n            \"badge\": {\"x\": 1, \"y\": 1}\n          },\n          {\n            \"entity\": \"w\",\n            \"kind\": \"path\",\n            \"waypoints\": [{\"x\": 10, \"y\": 5}, {\"x\": 14, \"y\": 9}, {\"x\": 6, \"y\": 9}],\n            \"badge\": {\"x\": 15, \"y\": 9}\n          },\n          {\n            \"entity\": \"o\",\n            \"kind\": \"path\",\n            \"waypoints\": [{\"x\": 6, \"y\": 9}, {\"x\": 2, \"y\": 5}],\n            \"badge\": {\"x\": 1, \"y\": 6}\n          },\n          {\n            \"entity\": \"e\",\n            \"kind\": \"path\",\n            \"waypoints\": [{\"x\": 6, \"y\": 5}, {\"x\": 6, \"y\": 9}],\n            \"badge\": {\"x\": 7, \"y\": 4}\n          },\n          {\n            \"entity\": \"one\",\n            \"kind\": \"path\",\n            \"waypoints\": [{\"x\": 5, \"y\": 2}, {\"x\": 6, \"y\": 1}, {\"x\": 7, \"y\": 2}],\n            \"badge\": {\"x\": 7, \"y\": 1}\n          },\n          {\n            \"entity\": \"v\",\n            \"kind\": \"path\",\n            \"waypoints\": [{\"x\": 7, \"y\": 8}, {\"x\": 6, \"y\": 9}, {\"x\": 7, \"y\": 10}],\n            \"badge\": {\"x\": 5, \"y\": 10}\n          }\n        ],\n        \"relations\": [],\n        \"notes\": [\"ou-fact\", \"ov-fact\", \"det\", \"area\"]\n      }\n    }\n  }\n]",
+    "elapsedMs": 70068
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "revised"
+    }
+  ]
+}

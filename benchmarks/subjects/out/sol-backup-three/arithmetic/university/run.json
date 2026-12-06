@@ -1,0 +1,75 @@
+{
+  "format": 5,
+  "cell": "arithmetic/university",
+  "fingerprint": "bb7454f0d66cc86b5881efd3f0e88a0d995972e6a6022bf97d1e0c206d00e939",
+  "writerConfig": {
+    "name": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "turns": [
+    {
+      "raw": "{\n  \"figures\": [\n    {\n      \"readerMustSee\": \"The reader must see that every error has absolute size $0.05. On this ledger, ties-to-even has two negative and two positive errors that cancel to $0.00, and ties-up has four positive errors that add to $0.20 → ratio, landmark\",\n      \"proposal\": {\n        \"version\": 1,\n        \"task\": \"answer\",\n        \"kind\": \"dot-strip\",\n        \"caption\": \"caption\",\n        \"fields\": {\n          \"datasets\": [\"even\", \"higher\"],\n          \"relations\": [\n            {\"type\": \"ratio\", \"series\": 1, \"from\": 1, \"to\": 2, \"value\": -1},\n            {\"type\": \"landmark\", \"series\": 1, \"from\": 1, \"to\": 4, \"label\": \"zero\"},\n            {\"type\": \"landmark\", \"series\": 2, \"from\": 1, \"to\": 4, \"label\": \"up\"}\n          ]\n        }\n      }\n    }\n  ]\n}",
+      "elapsedMs": 23944
+    }
+  ],
+  "slots": [
+    [
+      {
+        "turn": 0,
+        "proposal": {
+          "version": 1,
+          "task": "answer",
+          "kind": "dot-strip",
+          "caption": "caption",
+          "fields": {
+            "datasets": [
+              "even",
+              "higher"
+            ],
+            "relations": [
+              {
+                "type": "ratio",
+                "series": 1,
+                "from": 1,
+                "to": 2,
+                "value": -1
+              },
+              {
+                "type": "landmark",
+                "series": 1,
+                "from": 1,
+                "to": 4,
+                "label": "zero"
+              },
+              {
+                "type": "landmark",
+                "series": 2,
+                "from": 1,
+                "to": 4,
+                "label": "up"
+              }
+            ]
+          }
+        },
+        "readerMustSee": "The reader must see that every error has absolute size $0.05. On this ledger, ties-to-even has two negative and two positive errors that cancel to $0.00, and ties-up has four positive errors that add to $0.20 → ratio, landmark",
+        "ok": true,
+        "requestedKind": "dot-strip",
+        "kind": "dot-strip",
+        "revision": "6ad70a7d7b439a4cc9fe7c14847f2e381e4177abd6c83734c91e01bf391062ad",
+        "identity": "0fc16ab4cde7fd1d55628bacd4a279e922549375d08162ecdb842b4240a65201",
+        "diagnostics": []
+      }
+    ]
+  ],
+  "selfCheck": {
+    "raw": "[{\"slot\":1,\"action\":\"confirm\"}]",
+    "elapsedMs": 8111
+  },
+  "checks": [
+    {
+      "slot": 1,
+      "status": "confirmed"
+    }
+  ]
+}

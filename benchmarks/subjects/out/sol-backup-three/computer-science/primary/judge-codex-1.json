@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "fingerprint": "5015f56f276a01143b9162ab9e73fb6de89670fc5a2edf3e7d784961366558fa",
+  "judgeConfig": {
+    "name": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "raw": "{\"answers_question\":2,\"essential_relation_visible\":2,\"correct_and_not_misleading\":2,\"level_appropriate\":1,\"right_kind_for_job\":1,\"legible_layout\":1,\"verdict\":\"adequate\",\"reason\":\"The bracket and the comparison 8 < 12 show why sorted cards 2, 4, 6, and 8 are ruled out, though leader lines cross two callouts and the position labels add reading effort.\",\"better_kind\":\"sequence-strip\"}",
+  "elapsedMs": 12205
+}

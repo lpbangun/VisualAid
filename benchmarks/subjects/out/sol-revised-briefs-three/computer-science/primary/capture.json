@@ -1,0 +1,91 @@
+{
+  "signature": "cd9fd80dfdb30fa9c43bd2f327874d423faf6fecbca6d224f7c94f196a19e620",
+  "judgeAlternatives": {
+    "1": [
+      {
+        "type": "paragraph",
+        "text": "One dot per observation at its exact horizontal position; stacked dots separate nearby readings. The short tick below each row marks the median."
+      },
+      {
+        "type": "paragraph",
+        "text": "Sorted cards · Number"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Position",
+          "Number"
+        ],
+        "rows": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "4"
+          ],
+          [
+            "3",
+            "6"
+          ],
+          [
+            "4",
+            "8"
+          ],
+          [
+            "5",
+            "10"
+          ],
+          [
+            "6",
+            "12"
+          ],
+          [
+            "7",
+            "14"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The middle card is 8 · Position 4 (8)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Position 4 compared with Position 6: 8 < 12."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ruled out: ≤ 8. Excluded: Position 1 (2), Position 2 (4), Position 3 (6), Position 4 (8). Kept: Position 5 (10), Position 6 (12), Position 7 (14)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep the three cards on the right · Position 5 (10) through Position 7 (14)."
+      }
+    ]
+  },
+  "layout": {
+    "1": {
+      "390": {
+        "textBoxes": 20,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      },
+      "1200": {
+        "textBoxes": 19,
+        "minFontPx": 14,
+        "belowFontFloor": false,
+        "overlaps": [],
+        "clips": [],
+        "invalidImages": [],
+        "empty": false
+      }
+    }
+  },
+  "diagnostics": []
+}

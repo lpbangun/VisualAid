@@ -1,0 +1,15 @@
+{
+  "readerMustSee": "The reader must see the balanced pair of stacks in the first row and all four observations above zero in the second, with each signed total beside its row → built-in",
+  "proposal": {
+    "version": 1,
+    "task": "answer",
+    "kind": "dot-strip",
+    "caption": "same-magnitude",
+    "fields": {
+      "datasets": [
+        "even",
+        "higher"
+      ]
+    }
+  }
+}

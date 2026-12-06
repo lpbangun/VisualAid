@@ -1,0 +1,421 @@
+{
+  "version": 2,
+  "id": "geometry-university",
+  "title": "Determinant and orientation",
+  "objective": "Use a linear map to distinguish signed from unsigned area.",
+  "task": {
+    "id": "answer",
+    "need": "other",
+    "prompt": "What happens to area and orientation when the given matrix maps the unit square?",
+    "keep": {
+      "entities": [],
+      "relationships": [],
+      "claims": []
+    }
+  },
+  "policy": {
+    "visuals": true,
+    "interaction": true,
+    "preferWords": false,
+    "observationConsent": false,
+    "followUp": false
+  },
+  "sources": [
+    {
+      "id": "lesson",
+      "label": "Determinant and orientation",
+      "status": "checked",
+      "locator": "passage.md",
+      "revision": "1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "caption",
+      "text": "Determinant and orientation",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "det",
+      "text": "det = 2 × (−1) − 0 × 1 = −2",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "area",
+      "text": "Unsigned area doubles; orientation reverses.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "o-label",
+      "text": "O",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "o-detail",
+      "text": "Point (0, 0).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "e-label",
+      "text": "e₁",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "e-detail",
+      "text": "Point (1, 0).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f-label",
+      "text": "e₂",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "f-detail",
+      "text": "Point (0, 1).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "one-label",
+      "text": "e₁ + e₂",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "one-detail",
+      "text": "Point (1, 1).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "u-label",
+      "text": "u",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "u-detail",
+      "text": "Image point (2, 0).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "v-label",
+      "text": "v",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "v-detail",
+      "text": "Image point (1, −1).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "w-label",
+      "text": "u + v",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "w-detail",
+      "text": "Image point (3, −1).",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ou-fact",
+      "text": "The mapped base runs right twice the original length.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "ov-fact",
+      "text": "The mapped second vector points below the base.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "uw-fact",
+      "text": "This side runs parallel to the second image vector.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "vw-fact",
+      "text": "This side runs parallel to the image base.",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "square-area",
+      "text": "Unit square · unsigned area 1 · counterclockwise",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "image-area",
+      "text": "Image · unsigned area 2 · clockwise",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "image-height",
+      "text": "Perpendicular height 1",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "x",
+      "text": "x",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    },
+    {
+      "id": "y",
+      "text": "y",
+      "scope": "source-backed",
+      "sources": [
+        "lesson"
+      ],
+      "modelInput": "allow"
+    }
+  ],
+  "entities": [
+    {
+      "id": "o",
+      "label": "o-label",
+      "description": "o-detail"
+    },
+    {
+      "id": "e",
+      "label": "e-label",
+      "description": "e-detail"
+    },
+    {
+      "id": "f",
+      "label": "f-label",
+      "description": "f-detail"
+    },
+    {
+      "id": "one",
+      "label": "one-label",
+      "description": "one-detail"
+    },
+    {
+      "id": "u",
+      "label": "u-label",
+      "description": "u-detail"
+    },
+    {
+      "id": "v",
+      "label": "v-label",
+      "description": "v-detail"
+    },
+    {
+      "id": "w",
+      "label": "w-label",
+      "description": "w-detail"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "ou",
+      "kind": "linked",
+      "from": "o",
+      "to": "u",
+      "claim": "ou-fact"
+    },
+    {
+      "id": "ov",
+      "kind": "linked",
+      "from": "o",
+      "to": "v",
+      "claim": "ov-fact"
+    },
+    {
+      "id": "uw",
+      "kind": "linked",
+      "from": "u",
+      "to": "w",
+      "claim": "uw-fact"
+    },
+    {
+      "id": "vw",
+      "kind": "linked",
+      "from": "v",
+      "to": "w",
+      "claim": "vw-fact"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "x",
+      "claim": "x",
+      "kind": "category",
+      "x": {
+        "label": "Vertex"
+      },
+      "y": {
+        "label": "Coordinate",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "entity": "o",
+          "y": 0
+        },
+        {
+          "entity": "e",
+          "y": 1
+        },
+        {
+          "entity": "one",
+          "y": 1
+        },
+        {
+          "entity": "f",
+          "y": 0
+        },
+        {
+          "entity": "u",
+          "y": 2
+        },
+        {
+          "entity": "w",
+          "y": 3
+        },
+        {
+          "entity": "v",
+          "y": 1
+        }
+      ]
+    },
+    {
+      "id": "y",
+      "claim": "y",
+      "kind": "category",
+      "x": {
+        "label": "Vertex"
+      },
+      "y": {
+        "label": "Coordinate",
+        "unit": "1"
+      },
+      "rows": [
+        {
+          "entity": "o",
+          "y": 0
+        },
+        {
+          "entity": "e",
+          "y": 0
+        },
+        {
+          "entity": "one",
+          "y": 1
+        },
+        {
+          "entity": "f",
+          "y": 1
+        },
+        {
+          "entity": "u",
+          "y": 0
+        },
+        {
+          "entity": "w",
+          "y": -1
+        },
+        {
+          "entity": "v",
+          "y": -1
+        }
+      ]
+    }
+  ]
+}

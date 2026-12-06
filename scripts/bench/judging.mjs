@@ -24,29 +24,39 @@ Return exactly one JSON object with integer fields ${dimensions.join(', ')} (0 m
 
 TASK/LEVEL\n${cell.task}\nPASSAGE\n${cell.passage}\nRENDERED KIND\n${kind}\nPROPOSAL\n${JSON.stringify(proposal)}\nTEXT ALTERNATIVE\n${JSON.stringify(alt)}`;
 
-export async function judgeFigure({ cell, end, screenshot, cachePath, judge, archived = false, replayCapture = false }) {
+const blindJudgePrompt = cell => `Review the attached figure (1200 CSS px viewport, 2x capture) at the specified learner level. Use the task and source to check correctness. Base your assessment on the visible figure and its labels. Evaluate the initial view. If the attachment is unavailable, return {"image_unavailable":true}.
+Return exactly one JSON object with integer fields ${dimensions.join(', ')} (0 missing/wrong, 1 partly met, 2 well met), verdict (strong|adequate|weak), reason (one sentence citing visible evidence or a missing relation), and optionally better_kind (an exact catalog ID). Use a single-line reason and no code fences or other keys. Weak if the visible answer or essential relation is absent, correctness fails, or layout prevents interpretation. Adequate if usable with minor inference or limitations. Strong only if the learner can see the correct relation directly with clear layout and an appropriate form. A list of values without their asked relationship is weak.
+Catalog IDs for better_kind: ${[...kinds.keys()].join(', ')}.
+
+TASK/LEVEL
+${cell.task}
+SOURCE
+${cell.passage}`;
+
+export async function judgeFigure({ cell, end, screenshot, cachePath, judge, judgeConfig = null, archived = false, replayCapture = false }) {
+  const blind = judgeConfig?.name === 'codex';
   const result = cell.host.compile(end.proposal);
   if (!result.ok || (!archived && !replayCapture && result.revision !== end.revision) || !modelClear(cell, result)) return { status: 'not-cleared-or-stale' };
-  if (replayCapture && (judge || !end.alt || end.kind !== result.kind)) return { status: 'not-cleared-or-stale' };
+  if (replayCapture && (judge || (!blind && !end.alt) || end.kind !== result.kind)) return { status: 'not-cleared-or-stale' };
   const png = await readFile(screenshot).catch(error => { if (error.code === 'ENOENT') return null; throw error; });
   if (!png) return { status: 'screenshot-missing' };
-  const prompt = judgePrompt(cell, end.proposal, replayCapture ? end.alt : result.alt, result.kind);
-  const fingerprint = createHash('sha256').update(canonical(['claude', 1, prompt])).update(png).digest('hex');
+  const prompt = blind ? blindJudgePrompt(cell) : judgePrompt(cell, end.proposal, replayCapture ? end.alt : result.alt, result.kind);
+  const fingerprint = createHash('sha256').update(canonical([judgeConfig ?? 'claude', 1, prompt])).update(png).digest('hex');
   const old = await optionalJSON(cachePath);
   const cached = old?.fingerprint === fingerprint && parseVerdict(old.raw);
   if (cached) return { status: 'judged', ...cached };
   if (!judge) return { status: 'not-cached' };
-  // Stage only the cleared screenshot in Claude's working directory. Its only
-  // tool is Read and its sole permission rule names that exact relative file.
+  // Give the reviewer a fresh directory and the cleared PNG under a neutral filename.
   const cwd = await mkdtemp(join(tmpdir(), 'visualaid-judge-'));
   try {
     await writeFile(join(cwd, 'figure.png'), png);
-    const contract = `\n\nFORMAT RETRY: The last answer did not match the JSON contract. Omit the optional better_kind unless it is exactly one of these IDs: ${[...kinds.keys()].join(', ')}. Return exactly one JSON object with the six integer scores, verdict, and a single-line reason. No code fences.`;
+    const formatNote = blind ? 'RESPONSE FORMAT:' : 'FORMAT RETRY: The last answer did not match the JSON contract.';
+    const contract = `\n\n${formatNote} Omit the optional better_kind unless it is exactly one of these IDs: ${[...kinds.keys()].join(', ')}. Return exactly one JSON object with the six integer scores, verdict, and a single-line reason. No code fences.`;
     const prior = old?.fingerprint === fingerprint ? old : null;
     const earlier = prior ? [...(prior.earlier ?? []), { raw: prior.raw, elapsedMs: prior.elapsedMs }] : [];
     while (earlier.length < 2) {
       const { raw, elapsedMs } = await judge(prompt + (earlier.length ? contract : ''), './figure.png', cwd);
-      await writeJSON(cachePath, { format: 1, fingerprint, raw, elapsedMs, ...(earlier.length && { earlier }) });
+      await writeJSON(cachePath, { format: 1, fingerprint, ...(judgeConfig && { judgeConfig }), raw, elapsedMs, ...(earlier.length && { earlier }) });
       const verdict = parseVerdict(raw);
       if (verdict) return { status: 'judged', ...verdict };
       earlier.push({ raw, elapsedMs });

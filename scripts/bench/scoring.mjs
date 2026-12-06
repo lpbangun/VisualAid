@@ -7,7 +7,7 @@ import { kinds, proposalsFrom } from './run.mjs';
 function proposedKinds(run) {
   const proposed = new Set();
   for (const [i, { raw }] of (run?.turns ?? []).entries()) {
-    const candidates = proposalsFrom(raw, i === 0 && run.format >= 2);
+    const candidates = proposalsFrom(raw, run.format >= 5 || (i === 0 && run.format >= 2), run.format);
     if (!Array.isArray(candidates)) continue;
     for (const candidate of candidates) if (kinds.has(candidate?.kind)) proposed.add(candidate.kind);
   }
@@ -112,7 +112,7 @@ export function report(scores, records, review) {
     const count = Object.keys(cells).filter(id => id.startsWith(subject + '/') && !cells[id].writerIssue).length;
     return `| ${subject} | ${count}/3 | ${families.join(', ') || '—'} | ${scores.unusedFamiliesBySubject[subject].join(', ') || '—'} |`;
   });
-  return `# Subject × level benchmark: ${scores.writer}
+  return `# Subject × level benchmark: ${scores.writer}${scores.writerConfig ? ` (${md(scores.writerConfig.model)}, ${md(scores.writerConfig.effort)} effort)` : ''}
 
 ${t.completeCells}/${t.matrixCells} cells completed; ${t.writerBlockedCells} writer-blocked. ${t.attempted} scored slots (${t.submissions} JSON submissions, including repairs). ${t.compileRate === null ? 'No compile rate' : `${(100 * t.compileRate).toFixed(1)}% compiled`} **among scored slots**; blocked cells without proposals are not in that denominator. Fallbacks are a subset of successfully compiled slots.
 
@@ -168,12 +168,15 @@ function qualityReport(scores) {
     const cellRows = Object.entries(q.cells).map(([id, s]) => `| ${id} | ${verdictCounts(s)} | ${s.pass === null ? 'Pending' : s.pass ? 'Pass' : 'Fail'} |`);
     const ratesBy = (key, heading) => Object.entries(q[key]).map(([id, s]) => {
       const earlier = before?.quality?.[key][id];
-      return `| ${heading} | ${id} | ${verdictCounts(s)} | ${s.passed}/${s.cells} (${pct(s.passed,s.cells)}; ${s.evaluated} decided) | ${earlier ? `${earlier.passed}/${earlier.cells} (${pct(earlier.passed,earlier.cells)}; ${earlier.evaluated} decided)` : '—'} |`;
+      const comparison = before ? ` ${earlier ? `${earlier.passed}/${earlier.cells} (${pct(earlier.passed,earlier.cells)}; ${earlier.evaluated} decided)` : '—'} |` : '';
+      return `| ${heading} | ${id} | ${verdictCounts(s)} | ${s.passed}/${s.cells} (${pct(s.passed,s.cells)}; ${s.evaluated} decided) |${comparison}`;
     });
     const reasons = Object.entries(q.cells).flatMap(([id,s]) => s.figures.map(f => f.status === 'judged' ?
       `- [${id} · ${f.slot}](${id}/screenshots/${f.slot}-1200.png) (${f.kind}): **${f.verdict}** — ${md(f.reason)}${f.better_kind ? ` Better kind: \`${f.better_kind}\`.` : ''}` :
       `- ${id} · ${f.slot} (${f.kind}): ${md(f.status)}${f.message ? ` — ${md(f.message)}` : ''}`));
-    sections.push(`## Claude figure judgments\n\nA cell passes only if every slot compiles, every figure is at least adequate and at least one is strong. Pending cells do not count as passes; the rates use all matrix cells in the group. Judgments are for the initial wide picture, not mobile or all interactive states. Dimension scores are in \`scores.json\`.\n\n| Cell | Strong | Adequate | Weak | Ungraded figures | Result |\n|---|---:|---:|---:|---:|---|\n${cellRows.join('\n')}\n\n| Group | Name | Strong | Adequate | Weak | Ungraded | R${currentRound} passes | R${previousRound} passes |\n|---|---|---:|---:|---:|---:|---|---|\n${[...ratesBy('subjects','Subject'), ...ratesBy('levels','Level')].join('\n')}\n\n| Kind | Strong | Adequate | Weak | Ungraded |\n|---|---:|---:|---:|---:|\n${Object.entries(q.kinds).sort().map(([k,s]) => `| ${k} | ${verdictCounts(s)} |`).join('\n')}\n\n### Figure notes\n\n${reasons.join('\n') || 'No judgments yet.'}`);
+    const judge = scores.judgeConfig ? `Codex (${md(scores.judgeConfig.model)}, ${md(scores.judgeConfig.effort)} effort)` : 'Claude';
+    const passes = before ? `R${currentRound} passes | R${previousRound} passes` : 'Passes';
+    sections.push(`## ${judge} figure judgments\n\nA cell passes only if every slot compiles, every figure is at least adequate and at least one is strong. Pending cells do not count as passes; the rates use all matrix cells in the group. Judgments are for the initial wide picture, not mobile or all interactive states. Dimension scores are in \`scores.json\`.\n\n| Cell | Strong | Adequate | Weak | Ungraded figures | Result |\n|---|---:|---:|---:|---:|---|\n${cellRows.join('\n')}\n\n| Group | Name | Strong | Adequate | Weak | Ungraded | ${passes} |\n|---|---|---:|---:|---:|---:|---|${before ? '---|' : ''}\n${[...ratesBy('subjects','Subject'), ...ratesBy('levels','Level')].join('\n')}\n\n| Kind | Strong | Adequate | Weak | Ungraded |\n|---|---:|---:|---:|---:|\n${Object.entries(q.kinds).sort().map(([k,s]) => `| ${k} | ${verdictCounts(s)} |`).join('\n')}\n\n### Figure notes\n\n${reasons.join('\n') || 'No judgments yet.'}`);
   }
   if (b) {
     const c = b.calibration;

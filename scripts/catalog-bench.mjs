@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
-import { root, author, assess, replaySelfCheck, listCells, loadCell, optionalJSON, writeJSON } from './bench/run.mjs';
-import { createJudge, createWriter, writerNames } from './bench/writers.mjs';
+import { root, author, assertWriterConfig, assess, replaySelfCheck, listCells, loadCell, optionalJSON, promptFor, writeJSON } from './bench/run.mjs';
+import { codexDefaults, createJudge, createWriter, judgeEfforts, judgeNames, openCodeGoDefaults, writerNames } from './bench/writers.mjs';
 import { judgeFigure, qualityMatrix, calibrationAgainst } from './bench/judging.mjs';
 import { cellPage, indexPage } from './bench/pages.mjs';
 import { capture, launchBrowser, widths } from './bench/browser.mjs';
@@ -13,34 +13,61 @@ import { report, scoreMatrix } from './bench/scoring.mjs';
 async function main() {
   const { values: args } = parseArgs({ options: { writer: { type: 'string' }, only: { type: 'string', multiple: true },
     judge: { type: 'string' }, calibrate: { type: 'boolean' }, concurrency: { type: 'string', default: '2' },
+    out: { type: 'string' }, briefs: { type: 'string' }, 'judge-model': { type: 'string' }, 'judge-effort': { type: 'string' },
+    'writer-model': { type: 'string' }, 'writer-effort': { type: 'string' },
     offline: { type: 'boolean', default: false }, help: { type: 'boolean' } } });
   if (args.help) {
-    console.log('Usage: node scripts/catalog-bench.mjs --writer claude|pi [--judge claude] [--calibrate] [--only subject/level …] [--concurrency N] [--offline]');
+    console.log('Usage: node scripts/catalog-bench.mjs --writer claude|pi|codex|opencode-go [--writer-model NAME] [--writer-effort LEVEL] [--judge claude|codex] [--judge-model NAME] [--judge-effort LEVEL] [--out PATH] [--briefs DIR] [--calibrate] [--only subject/level …] [--concurrency N] [--offline]');
     return;
   }
   const matrix = await listCells();
   const selected = [...new Set(args.only ?? matrix)];
   const concurrency = Number(args.concurrency);
+  const { 'judge-model': judgeModel, 'judge-effort': judgeEffort, 'writer-model': writerModel, 'writer-effort': writerEffort } = args;
+  const writerDefaults = args.writer === 'codex' ? codexDefaults : args.writer === 'opencode-go' ? openCodeGoDefaults : null;
   if (!writerNames.includes(args.writer) || selected.some(id => !matrix.includes(id)) ||
-      (args.judge && args.judge !== 'claude') || (args.calibrate && (args.judge !== 'claude' || args.writer !== 'claude')) ||
+      (args.judge !== undefined && !judgeNames.includes(args.judge)) || (args.calibrate && (args.judge !== 'claude' || args.writer !== 'claude')) ||
+      (args.briefs !== undefined && (!args.briefs.trim() || !args.out || args.calibrate)) ||
+      (args.out !== undefined && !args.out.trim()) || ((judgeModel !== undefined || judgeEffort !== undefined) && !args.judge) ||
+      ((writerModel !== undefined || writerEffort !== undefined) && !writerDefaults) ||
+      (judgeModel !== undefined && !judgeModel.trim()) || (writerModel !== undefined && !writerModel.trim()) ||
+      (judgeEffort !== undefined && !judgeEfforts.includes(judgeEffort)) ||
+      (writerEffort !== undefined && !judgeEfforts.includes(writerEffort)) ||
+      (writerModel !== undefined && args.writer === 'opencode-go' && !/^opencode-go\/[^/]+$/.test(writerModel)) ||
       !Number.isInteger(concurrency) || concurrency < 1 || concurrency > 12) throw new Error('Invalid benchmark options. Use --help.');
-  const writer = args.offline ? null : createWriter(args.writer);
-  const judge = args.judge && !args.offline ? createJudge() : null;
-  const out = join(root, 'out', args.writer === 'pi' ? 'pi-r3' : args.writer);
+  const loadInput = args.briefs ? id => loadCell(id, { briefPath: join(resolve(args.briefs), id, 'brief.json') }) : loadCell;
+  const writerConfig = writerDefaults && { name: args.writer, model: writerModel ?? writerDefaults.model, effort: writerEffort ?? writerDefaults.effort };
+  const judgeConfig = args.judge === 'codex' ? { name: args.judge, model: judgeModel ?? codexDefaults.model, effort: judgeEffort ?? codexDefaults.effort } : null;
+  const writer = args.offline ? null : createWriter(args.writer, writerConfig ?? {});
+  const judge = args.judge && !args.offline ? createJudge(judgeConfig ?? { name: args.judge, model: judgeModel, effort: judgeEffort }) : null;
+  const out = args.out === undefined ? join(root, 'out', args.writer === 'pi' ? 'pi-r3' : args.writer) : resolve(args.out);
   await mkdir(out, { recursive: true });
+  const readWriterRecords = id => Promise.all(['run.json', 'writer-status.json'].map(path => optionalJSON(join(out, id, path))));
+  // Check existing records before routing any new requests into the directory.
+  for (const id of matrix) {
+    const [run, status] = await readWriterRecords(id);
+    for (const record of [run, status]) assertWriterConfig(record, writerConfig);
+    if (args.briefs && (run || selected.includes(id))) {
+      const cell = await loadInput(id);
+      if (run && createHash('sha256').update(promptFor(cell, null, run.format ?? 1)).digest('hex') !== run.fingerprint)
+        throw new Error(`Recorded inputs differ from the supplied brief for ${id}.`);
+    }
+  }
   // Acquire the writer records first. Completed cells skip the paid runtime
   // even if a previous render/capture was interrupted.
   let exit = 0;
-  let quotaError;
-  const guard = fn => fn && (async (...params) => {
-    if (quotaError) throw quotaError;
+  const quotaErrors = new Map();
+  const writerSubscription = args.writer === 'pi' ? 'codex' : args.writer;
+  const judgeSubscription = args.judge;
+  const guard = (subscription, fn) => fn && (async (...params) => {
+    if (quotaErrors.has(subscription)) throw quotaErrors.get(subscription);
     try { return await fn(...params); }
     catch (error) {
-      if (error.code === 'writer-rate-limited') quotaError = error;
+      if (error.code === 'writer-rate-limited') quotaErrors.set(subscription, error);
       throw error;
     }
   });
-  const guardedWriter = guard(writer), guardedJudge = guard(judge);
+  const guardedWriter = guard(writerSubscription, writer), guardedJudge = guard(judgeSubscription, judge);
   async function pool(items, work) {
     const queue = items.slice();
     await Promise.all(Array.from({ length: Math.min(queue.length, concurrency) }, async () => {
@@ -48,17 +75,18 @@ async function main() {
     }));
   }
   if (guardedWriter) await pool(selected, async id => {
-      if (quotaError) return;
+      if (quotaErrors.has(writerSubscription)) return;
       const dir = join(out, id);
-      const cell = await loadCell(id);
+      const cell = await loadInput(id);
       let issue = null;
-      try { await author(cell, guardedWriter, dir); }
+      try { await author(cell, guardedWriter, dir, writerConfig); }
       catch (error) {
-        issue = { code: error.code === 'writer-rate-limited' ? error.code : 'writer-or-checkpoint-error', message: error.message };
+        const code = ['writer-rate-limited', 'writer-timeout'].includes(error.code) ? error.code : 'writer-or-checkpoint-error';
+        issue = { code, message: error.message };
         console.error(`${id}: ${issue.message}`);
         exit = 1;
       }
-      await writeJSON(join(dir, 'writer-status.json'), { issue });
+      await writeJSON(join(dir, 'writer-status.json'), { ...(writerConfig && { writerConfig }), issue });
   });
 
   // Offline judging replays the captured run, not a new render. A renderer
@@ -70,9 +98,9 @@ async function main() {
   try {
     for (const id of matrix) {
       const dir = join(out, id);
-      const [run, status] = await Promise.all([optionalJSON(join(dir, 'run.json')), optionalJSON(join(dir, 'writer-status.json'))]);
+      const [run, status] = await readWriterRecords(id);
       if (!run && !status) continue;
-      const cell = await loadCell(id);
+      const cell = await loadInput(id);
       const originalSlots = run?.slots;
       if (run) {
         run.slots = assess(cell, run.turns, run.format);
@@ -99,7 +127,7 @@ async function main() {
   async function judgeRecords(dataset, screenshotRoot, cacheRoot, { archived = false, replayCapture = false } = {}) {
     const work = [];
     for (const [id, data] of dataset) {
-      const cell = await loadCell(id);
+      const cell = await loadInput(id);
       data.judgments = {};
       for (const [i, slot] of (data.run?.slots ?? []).entries()) {
         const end = slot.at(-1);
@@ -108,7 +136,7 @@ async function main() {
     }
     await pool(work, async ({ id, slot, cell, end, data }) => {
       const dir = join(cacheRoot, id);
-      const live = selected.includes(id) && !quotaError ? guardedJudge : null;
+      const live = selected.includes(id) && !quotaErrors.has(judgeSubscription) ? guardedJudge : null;
       if (live) await mkdir(dir, { recursive: true });
       try {
         const original = data.originalSlots?.[slot - 1]?.at(-1);
@@ -119,9 +147,11 @@ async function main() {
         const replay = replayCapture || (!archived && !selected.includes(id));
         data.judgments[slot] = replay && !sameProposal ? { status: 'not-cleared-or-stale' } :
           await judgeFigure({ cell, end: replay ? { ...original, alt } : end, screenshot: join(screenshotRoot, id, 'screenshots', `${slot}-1200.png`),
-            cachePath: join(dir, `judge-claude-${slot}.json`), judge: live, archived, replayCapture:replay });
+            cachePath: join(dir, `judge-${args.judge}-${slot}.json`), judge: live, judgeConfig, archived, replayCapture: replay });
       } catch (error) {
-        data.judgments[slot] = { status: error.code === 'writer-rate-limited' ? 'quota-blocked' : 'judge-error', message: error.message };
+        const status = error.code === 'writer-rate-limited' ? 'quota-blocked'
+          : error.code === 'writer-timeout' ? error.code : 'judge-error';
+        data.judgments[slot] = { status, message: error.message };
         console.error(`${id} proposal ${slot}: ${error.message}`);
       }
       if (selected.includes(id) && data.judgments[slot].status !== 'judged') exit = 1;
@@ -129,21 +159,27 @@ async function main() {
     return qualityMatrix(matrix, dataset);
   }
   const scores = scoreMatrix(args.writer, matrix, records);
+  if (writerConfig) scores.writerConfig = writerConfig;
+  if (judgeConfig) scores.judgeConfig = judgeConfig;
   if (args.judge) scores.quality = await judgeRecords(records, out, out, { replayCapture: replayJudgments });
   const readReview = dir => readFile(join(dir, 'review.md'), 'utf8').catch(error => { if (error.code !== 'ENOENT') throw error; return ''; });
   const review = await readReview(out);
   let baselineReview = '';
-  if (args.writer === 'claude') {
+  // A separate targeted run is not a new round of the full matrix.
+  const compareRounds = !args.briefs && (args.out === undefined || selected.length === matrix.length);
+  if (args.writer === 'claude' && (!args.judge || args.judge === 'claude') && (compareRounds || args.calibrate)) {
     const baseline = join(root, 'out', 'claude-r2');
     const previous = await optionalJSON(join(baseline, 'scores.json'));
     baselineReview = await readReview(baseline);
     if (previous) scores.baseline = { totals: previous.totals, kinds: previous.cells && [...new Set(Object.values(previous.cells).flatMap(c => c.kinds))].sort() };
-    const round3 = await optionalJSON(join(root, 'out', 'claude-r3', 'scores.json'));
-    if (round3) scores.round3 = { totals:round3.totals, kinds:[...new Set(Object.values(round3.cells).flatMap(c=>c.kinds))].sort(),
-      quality:{totals:round3.quality.totals,subjects:round3.quality.subjects,levels:round3.quality.levels} };
-    const round4 = await optionalJSON(join(root, 'out', 'claude-r4', 'scores.json'));
-    if (round4) scores.round4 = { totals:round4.totals, kinds:[...new Set(Object.values(round4.cells).flatMap(c=>c.kinds))].sort(),
-      relationUsage:round4.relationUsage, quality:{totals:round4.quality.totals,subjects:round4.quality.subjects,levels:round4.quality.levels} };
+    if (compareRounds) {
+      const round3 = await optionalJSON(join(root, 'out', 'claude-r3', 'scores.json'));
+      if (round3) scores.round3 = { totals:round3.totals, kinds:[...new Set(Object.values(round3.cells).flatMap(c=>c.kinds))].sort(),
+        quality:{totals:round3.quality.totals,subjects:round3.quality.subjects,levels:round3.quality.levels} };
+      const round4 = await optionalJSON(join(root, 'out', 'claude-r4', 'scores.json'));
+      if (round4) scores.round4 = { totals:round4.totals, kinds:[...new Set(Object.values(round4.cells).flatMap(c=>c.kinds))].sort(),
+        relationUsage:round4.relationUsage, quality:{totals:round4.quality.totals,subjects:round4.quality.subjects,levels:round4.quality.levels} };
+    }
     if (args.calibrate) {
       const archived = new Map();
       for (const id of matrix) {
@@ -154,7 +190,7 @@ async function main() {
       scores.baseline.calibration = calibrationAgainst(baselineReview, scores.baseline.quality);
     }
   }
-  if (quotaError) exit = 1;
+  if (quotaErrors.size) exit = 1;
   const writerPending = selected.filter(id => !records.get(id)?.run || records.get(id)?.writerIssue);
   const judgePending = scores.quality ? selected.filter(id => scores.quality.cells[id].pass === null) : [];
   const calibrationPending = scores.baseline?.quality ? selected.filter(id => scores.baseline.quality.cells[id].pass === null) : [];

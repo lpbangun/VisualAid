@@ -4,7 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { calibrationAgainst, dimensions, judgeFigure, parseVerdict, qualityMatrix } from '../../scripts/bench/judging.mjs';
-import { assess, author, loadCell, readJSON, replaySelfCheck, root } from '../../scripts/bench/run.mjs';
+import { assess, author, loadCell, promptFor, readJSON, replaySelfCheck, root } from '../../scripts/bench/run.mjs';
+import { scoreCell } from '../../scripts/bench/scoring.mjs';
 import { discover } from '../../src/catalog/index.mjs';
 
 const proposal = (kind, fields) => ({ version: 1, task: 'answer', kind, caption: 'caption', fields });
@@ -76,6 +77,71 @@ test('new sessions admit different instances of the same kind, not a caption-onl
   assert.equal(repeated[1].at(-1).diagnostics.at(-1).code,'duplicate-figure');
 });
 
+const plan = (proposal, readerMustSee = 'The reader must see the checked marks → built-in') => ({ proposal, readerMustSee });
+const plannedTurn = figures => ({ raw: JSON.stringify({ figures }), elapsedMs: 1 });
+
+test('current authoring repairs one malformed plan and retains the other successful figure', async () => {
+  const cell = await loadCell('arithmetic/primary');
+  const dir = await mkdtemp(join(tmpdir(), 'va-author-repair-'));
+  const readerMustSee = 'The reader must see the shared whole and its component shares → built-in';
+  const outputs = [
+    plannedTurn([plan(bar, `The reader must see A → B and ${'the comparable amounts '.repeat(11)}→ built-in`), { proposal: part }]),
+    plannedTurn([plan(part, readerMustSee)]),
+    { raw: JSON.stringify([1, 2].map(slot => ({ slot, action: 'confirm' }))) },
+  ];
+  const prompts = [];
+  try {
+    const saved = await author(cell, prompt => { prompts.push(prompt); return outputs[prompts.length - 1]; }, dir);
+    assert.deepEqual(saved.slots.map(s => s.map(a => a.ok)), [[true], [false, true]]);
+    assert.equal(saved.slots[1][0].diagnostics[0].path, '/figures/1');
+    assert.equal(saved.slots[1][1].readerMustSee, readerMustSee);
+    assert.match(prompts[1], /exactly 1 replacement figures in failed-slot order/);
+    assert.match(prompts[1], /succeeded and are locked: \[\{"version":1/);
+    assert.ok(prompts[2].includes(readerMustSee));
+    assert.deepEqual(scoreCell(saved).proposedKinds, ['bar', 'part-whole']);
+    assert.equal(scoreCell(saved).compiledAfterRepair, 1);
+    assert.deepEqual(await author(cell, () => assert.fail('cached'), dir), saved);
+    const [outOfBounds] = assess(cell, [plannedTurn([plan(bar, `The reader must see ${'x'.repeat(501)} → built-in`)])], saved.format);
+    assert.equal(outOfBounds[0].diagnostics[0].code, 'invalid-relation-plan');
+    const [mismatched] = assess(cell, [plannedTurn([plan(bar, 'The reader must see the values → built-, in')])], saved.format);
+    assert.equal(mismatched[0].diagnostics[0].code, 'relation-plan-mismatch');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('Round 4b shape failures expose binding errors with current authoring and can be repaired with existing evidence', async () => {
+  for (const [id, expected] of [
+    ['arithmetic/university', ['relation-mismatch', 'relation-plan-mismatch']],
+    ['computer-science/primary', ['encoding-mismatch']],
+    ['geometry/university', ['invalid-field']],
+  ]) {
+    const cell = await loadCell(id);
+    const run = await readJSON(join(root, 'out/claude', id, 'run.json'));
+    assert.deepEqual(assess(cell, run.turns, run.format), run.slots, id);
+    const first = run.turns.slice(0, 1);
+    assert.deepEqual(assess(cell, first, 5).map(s => s[0].diagnostics[0].code), expected, id);
+    const fields = run.slots[0].at(-1).proposal.fields;
+    let replacements;
+    if (id === 'arithmetic/university') {
+      const { fields: source } = run.slots[0][1].proposal;
+      replacements = ['dot-strip', 'scatter'].map(kind => plan(proposal(kind, source), 'The reader must see the signed values around zero → landmark'));
+    } else if (id === 'computer-science/primary') {
+      replacements = [plan(proposal('scatter', { datasets: [fields.dataset], relations: fields.relations }),
+        'The reader must see the ruled-out cards and where the target is → exclude, comparison, landmark')];
+    } else {
+      const traces = fields.traces.map(trace => ({ ...trace, kind: 'wire' }));
+      replacements = [plan(proposal('schematic-scene', { ...fields, traces }), 'The reader must see the corners and linked sides → built-in')];
+    }
+    const repaired = assess(cell, [...first, plannedTurn(replacements)], 5);
+    assert.equal(repaired.length, replacements.length, id);
+    assert.ok(repaired.every(s => s.at(-1).ok), id);
+  }
+  const guide = await loadCell('geometry/university');
+  assert.match(promptFor(guide), /evidenceRequirements.*wire for a checked linked edge/);
+  assert.match(promptFor(guide), /Every selected row must have a nonnegative amount/);
+  assert.match(promptFor(guide), /dataset must be categorical/);
+  assert.doesNotMatch(promptFor(guide, null, 4), /evidenceRequirements/);
+});
+
 test('judge records use the exact PNG and strict verdicts; replay requires matching pixels', async () => {
   assert.deepEqual(parseVerdict(JSON.stringify(verdict('strong'))), verdict('strong'));
   assert.equal(parseVerdict(JSON.stringify({ ...verdict('strong'), reason: 'The visible relation shows 7>3.' })).verdict, 'strong');
@@ -118,4 +184,50 @@ test('quality gates require a strong, no weak/uncompiled figures, and no missing
   assert.equal(q.levels.primary.passed, 1);
   const manual = '| [Weak image](b/primary/screenshots/2-1200.png) |';
   assert.equal(calibrationAgainst(manual, q).agreement, 1);
+});
+
+test('Codex reviews the anonymously staged figure and keeps verdict caches tied to its settings', async () => {
+  const cell = await loadCell('arithmetic/primary');
+  const cleared = assess(cell, [{ raw: JSON.stringify([bar, part]) }])[0].at(-1);
+  const end = { ...cleared, selfCheck: 'PRIVATE CHECK', alt: 'PRIVATE ALTERNATIVE', readerMustSee: 'PRIVATE PLAN' };
+  const dir = await mkdtemp(join(tmpdir(), 'va-blind-review-'));
+  try {
+    const screenshot = join(root, 'out/claude-r2/arithmetic/primary/screenshots/1-1200.png');
+    const png = await readFile(screenshot);
+    const cachePath = join(dir, 'judge.json');
+    const judgeConfig = { name: 'codex', model: 'gpt-6.2-sol', effort: 'high' };
+    const inputs = { cell, end, screenshot, cachePath, judgeConfig };
+    assert.equal((await judgeFigure(inputs)).status, 'not-cached');
+    const scored = await judgeFigure({ ...inputs, judge: async (prompt, path, cwd) => {
+      assert.equal(path, './figure.png');
+      assert.ok(!cwd.startsWith(root));
+      assert.deepEqual(await readFile(join(cwd, path)), png);
+      assert.ok(prompt.includes(cell.task) && prompt.includes(cell.passage));
+      assert.doesNotMatch(prompt, /PRIVATE|PROPOSAL|RENDERED KIND|TEXT ALTERNATIVE|claude-r2/);
+      assert.ok(!prompt.includes(JSON.stringify(end.proposal)));
+      return { raw: JSON.stringify(verdict('strong')), elapsedMs: 1 };
+    } });
+    assert.equal(scored.status, 'judged');
+    assert.deepEqual((await readJSON(cachePath)).judgeConfig, judgeConfig);
+    assert.deepEqual(await judgeFigure({ ...inputs, end: cleared, replayCapture: true }), scored);
+    assert.equal((await judgeFigure({ ...inputs, judgeConfig: { ...judgeConfig, model: 'different' } })).status, 'not-cached');
+    assert.equal((await judgeFigure({ ...inputs, judgeConfig: { ...judgeConfig, effort: 'low' } })).status, 'not-cached');
+    assert.equal((await judgeFigure({ ...inputs, judgeConfig: null })).status, 'not-cached');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('writer authoring resumes only from the same provider configuration', async () => {
+  const cell = await loadCell('arithmetic/primary');
+  const dir = await mkdtemp(join(tmpdir(), 'va-writer-route-'));
+  try {
+    const writerConfig = { name: 'opencode-go', model: 'opencode-go/hy4', effort: 'high' };
+    const responses = [plannedTurn([plan(bar)]), { raw: '[{"slot":1,"action":"confirm"}]', elapsedMs: 1 }];
+    const saved = await author(cell, async () => responses.shift(), dir, writerConfig);
+    assert.deepEqual(saved.writerConfig, writerConfig);
+    const fail = () => assert.fail('Expected the existing run to prevent another writer call.');
+    assert.deepEqual(await author(cell, fail, dir, writerConfig), saved);
+    await assert.rejects(author(cell, fail, dir, { ...writerConfig, effort: 'low' }), /Writer configuration differs/);
+    await assert.rejects(author(cell, fail, dir, { name: 'codex', model: 'gpt-6.2-sol', effort: 'high' }), /Writer configuration differs/);
+    await assert.rejects(author(cell, fail, dir), /Writer configuration differs/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
 });

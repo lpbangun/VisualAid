@@ -85,3 +85,23 @@ test('heatmap arrows track columns and rows; coincident scatter samples stay ind
     assert.deepEqual([...visited],['Sand','Loam']);
   } finally { await browser.close(); }
 });
+
+test('narrow dot strips label repeated signed values and contain multiline series names', {skip:!pw}, async () => {
+  const example = fixture('dot-strip', 'introductory');
+  const data = example.brief.datasets[0];
+  data.rows.forEach((row, index) => { row.y = index % 2 ? 0.05 : -0.05; });
+  example.brief.claims.find(claim => claim.id === data.claim).text = 'Signed total for the first rounding method';
+  const browser = await pw.chromium.launch();
+  try {
+    const page = await browser.newPage({viewport:{width:390,height:850}, offline:true});
+    await show(page, 'dot-strip', example);
+    const plot = page.locator('svg[data-va-plot]:visible');
+    assert.deepEqual(await plot.locator('.va-axis text').allTextContents(), ['−0.05', '0', '0.05']);
+    const fits = await plot.locator('foreignObject').first().evaluate(box => {
+      const label = box.querySelector('bdi').getBoundingClientRect();
+      const bounds = box.getBoundingClientRect();
+      return label.top >= bounds.top - 1 && label.bottom <= bounds.bottom + 1;
+    });
+    assert.equal(fits, true);
+  } finally { await browser.close(); }
+});

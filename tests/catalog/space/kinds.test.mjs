@@ -145,3 +145,27 @@ test('analogy endpoints are ordered, and groups have nonoverlapping membership',
   e.proposal.fields.clusters[1].members[0] = 'point-1';
   error(compileExample(e), '/fields/clusters/1/members/0');
 });
+
+test('coordinate-plane optionally shows each directed polygon edge and closes the accessible traversal', () => {
+  const e = example('coordinate-plane');
+  const legacy = good(compileExample(e));
+  const [polygon] = e.proposal.fields.polygons;
+  polygon.directed = false;
+  assert.deepEqual(good(compileExample(e)), legacy);
+  assert.doesNotMatch(render(legacy), /data-va-polygon-direction/);
+
+  // Reverse the example boundary to check that arrows follow the input order.
+  polygon.vertices.reverse();
+  polygon.directed = true;
+  const directed = good(compileExample(e));
+  const html = render(directed);
+  const points = /<polygon[^>]* points="([^"]+)"/.exec(html)[1].split(' ').map(pair => pair.split(',').map(Number));
+  const arrows = [...html.matchAll(/data-va-polygon-direction="0"[^>]*><g[^>]*><path[^>]* d="M([^L]+)L([^"]+)"/g)];
+  assert.equal(arrows.length, 3 * points.length);
+  for (const [index, [, start, end]] of arrows.slice(0, points.length).entries()) {
+    const [x1, y1] = start.split(' ').map(Number), [x2, y2] = end.split(' ').map(Number);
+    const [a, b] = [points[index], points[(index + 1) % points.length]];
+    assert.ok((x2 - x1) * (b[0] - a[0]) + (y2 - y1) * (b[1] - a[1]) > 0);
+  }
+  assert.ok(directed.alt.some(alt => alt.rows?.some(([, traversal]) => traversal === 'D → C → B → A → D')));
+});

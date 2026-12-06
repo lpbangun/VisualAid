@@ -45,4 +45,5 @@ export function schemaWithRelations(kind, schema) {
 }
 export const relationGuide = Object.fromEntries(Object.entries(relationRules).map(([type,r]) => [type, {
   meaning: r.meaning, required: Object.keys(r.required), optional: Object.keys(r.optional), ...(r.required.operator && {operators:r.required.operator.enum}),
+  ...(type === 'group' && { evidenceRequirements: ['Every selected row must have a nonnegative amount. The value is the sum of those rows. If size is supplied, the sum must be positive and size must divide each amount exactly with at most 64 total units.'] }),
 }]));

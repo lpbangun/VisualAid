@@ -37,7 +37,9 @@ export function mount(root) {
     if (!unit || unit === '1' || unit === 'count' || unit.toLowerCase() === label?.toLowerCase()) return text;
     return unit === '%' || unit === '°' ? `${text}${unit}` : unit.endsWith('$') ? `$${text}${unit === '$' ? '' : space + unit.slice(0,-1).trimEnd()}` : `${text}${space}${unit}`;
   };
-  const joinReading = fields => fields.filter(Boolean).map((value,i,list) => i < list.length-1 ? value.replace(/\.$/u,'') : value).join(' · ');
+  // A mark name may end in literal punctuation (for example, a tokenizer's period).
+  const joinReading = fields => fields.filter(Boolean).map((value, i, list) =>
+    i > 0 && i < list.length - 1 ? value.replace(/\.$/u, '') : value).join(' · ');
   const reading = r => joinReading([r.name, ...r.rows.map(row => row[0] ? `${row[0]}: ${amount(row,'\u00a0')}` : amount(row,'\u00a0'))]);
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const overlaps = (a, b, pad = 0) => a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
